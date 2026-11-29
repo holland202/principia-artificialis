@@ -2,7 +2,8 @@
 """QFI-001 Q5 harness (development run on dev pairs) and Q6 harness (--split test, run once, unchanged).
 
 Registration: Q4_PREREG.md (23679c2) + Q4_AMENDMENT1.md (d9337c3) + Q4_AMENDMENT2.md (2fc82ad), each committed before
-this file existed. Authority: Chad Holland's delegation, PR #181 comment 7141782954. It imports qfi_ref (Amendment 4
+this file existed, and Q4_AMENDMENT3.md (6b413eb), committed after Q5 run 1 (0439fac) and before this change, which
+implements its items 1, 3 and 5 only. Authority: Chad Holland's delegation, PR #181 comment 7141782954. It imports qfi_ref (Amendment 4
 code, 5c6f772), q3_run (rho_drho, split_resolved_support, run_controls, synth_A, rot, load_models, save_npz),
 q3_feasibility_counts (pinned identities) and q4_feasibility_counts (frames, words, split rule); it copies none of
 their functions. Author: Claude (Anthropic, Opus 5.5). SELF-TESTED only. Needs numpy, torch, transformers,
@@ -28,6 +29,11 @@ Implementation choices the registration does not fix (each is disclosed in Q5_RE
   I9  The interchange subset is the first dev pair in list order, theta in {0, 0.5, 1}, all layers, both models,
       with A, dA(h) and dA(h'), plus this harness's F values and flags.
   I10 The digest covers every per-point record, numbers formatted to 10 significant digits, plus tau_q4.
+  I11 Amendment 3: n_distinct is taken from the A that builds rho (in G10, from the scaled A). The U2 noise of the
+      item-5 fixture is the next standard_normal(128) draw of default_rng(3) after A. Fixed-rho controls (S3, N1, N2)
+      use n_distinct = n. P9 and P10 are printed and judged after the Q5 STATE line, in their own
+      "AMENDMENT 3 VERDICT" line; the "VERDICT n of 5" line of Q4_PREREG is unchanged. P9's "Q5 is FEASIBLE" is read
+      as Q5 STATE FEASIBLE.
 
 Usage:  python -I experiments/qfi_001/q5_run.py --selftest                        (G12 only, model-free)
         python -I experiments/qfi_001/q5_run.py [--sabotage] [--cache DIR]       (Q5, dev pairs)
@@ -336,9 +342,18 @@ def sym(X):
     return (X + X.T) / 2.0
 
 
-def flags_q4(p, blocks, n_tokens, tau):
-    """split_resolved_q4 (Q4_PREREG): split_resolved_support exactly as in Q3 (q3_run.split_resolved_support, with
-    its threshold set to tau), structural zeros exactly d - n, no eigenvalue in (eps/2, 1e-6]."""
+def n_distinct_rows(A):
+    """Amendment 3 item 1: the number of distinct rows of A by exact floating-point equality."""
+    return int(np.unique(A, axis=0).shape[0])
+
+
+def flags_q4(p, blocks, n_tokens, tau, n_distinct=None):
+    """split_resolved_q4 (Q4_PREREG as amended by Q4_AMENDMENT3 item 1): split_resolved_support exactly as in Q3
+    (q3_run.split_resolved_support, with its threshold set to tau), structural zeros exactly d - n_distinct, no
+    eigenvalue in (eps/2, 1e-6]. "q4_dn" is the registered rule (exactly d - n zeros), kept alongside (item 3).
+    n_distinct defaults to n_tokens (states given directly as rho, with no A)."""
+    if n_distinct is None:
+        n_distinct = n_tokens
     old = q3.TAU_FLAG
     q3.TAU_FLAG = tau
     try:
@@ -348,9 +363,10 @@ def flags_q4(p, blocks, n_tokens, tau):
     half = EPS / 2
     n_struct = int(np.sum(p <= half))
     n_small = int(np.sum((p > half) & (p <= SMALL)))
-    q4 = bool(srs and n_struct == len(p) - n_tokens and n_small == 0)
-    return {"srs": srs, "q4": q4, "n_struct": n_struct, "n_small": n_small, "tied_kernel": tk, "tied_other": to,
-            "gap_positive": gp, "gap_kernel_support": gks}
+    q4 = bool(srs and n_struct == len(p) - n_distinct and n_small == 0)
+    q4_dn = bool(srs and n_struct == len(p) - n_tokens and n_small == 0)
+    return {"srs": srs, "q4": q4, "q4_dn": q4_dn, "n_distinct": n_distinct, "n_struct": n_struct,
+            "n_small": n_small, "tied_kernel": tk, "tied_other": to, "gap_positive": gp, "gap_kernel_support": gks}
 
 
 def point_geometry(A, dAh, dAh2, n_tokens, tau, tau_reg):
@@ -364,8 +380,9 @@ def point_geometry(A, dAh, dAh2, n_tokens, tau, tau_reg):
     r2 = qfi_ref.qfi_split_ex(rho, drho2)
     p = np.linalg.eigh(rho)[0]
     blocks = qfi_ref.tie_blocks(p)
-    fl = flags_q4(p, blocks, n_tokens, tau)
-    fl_reg = flags_q4(p, blocks, n_tokens, tau_reg)
+    nd = n_distinct_rows(A)
+    fl = flags_q4(p, blocks, n_tokens, tau, nd)
+    fl_reg = flags_q4(p, blocks, n_tokens, tau_reg, nd)
     nA = float(np.sum(A ** 2))
     S1 = float(np.sum(dAh ** 2)) / nA if nA > 0 else 0.0
     S2 = float(np.sum(dAh2 ** 2)) / nA if nA > 0 else 0.0
@@ -374,7 +391,9 @@ def point_geometry(A, dAh, dAh2, n_tokens, tau, tau_reg):
         "F_Q2": r2["F_Q"], "F_C2": r2["F_C"], "F_R2": r2["F_R"], "S2": S2,
         "residual": abs(r1["F_Q"] - r1["F_C"] - r1["F_R"]),
         "tr_err": abs(float(np.trace(rho)) - 1.0), "sym_err": float(np.max(np.abs(raw_rho - raw_rho.T))),
-        "q4": fl["q4"], "srs": fl["srs"], "q4_reg": fl_reg["q4"], "n_struct": fl["n_struct"],
+        "q4": fl["q4"], "srs": fl["srs"], "q4_reg": fl_reg["q4"], "q4_dn": fl["q4_dn"], "n_distinct": nd,
+        "n_tokens": n_tokens,
+        "n_struct": fl["n_struct"],
         "n_small": fl["n_small"], "tied_kernel": fl["tied_kernel"], "tied_other": fl["tied_other"],
         "p_max": float(p[-1]),
         "finite": bool(np.all(np.isfinite(rho)) and np.all(np.isfinite(drho)) and np.all(np.isfinite(drho2))),
@@ -535,7 +554,34 @@ def g9_controls(tau):
     print(f"N2 p=(1-d, d, 0, 0), d=2.5e-13: split_resolved_support={fl['srs']} (expect True) split_resolved_q4="
           f"{fl['q4']} (expect False; structural zeros {fl['n_struct']}, d - n = 2) -> {'PASS' if ok else 'FAIL'}")
     res["N2"] = bool(ok)
+    res.update(g9_amend3_fixture())
     return all(res.values()), res
+
+
+def g9_amend3_fixture():
+    """Q4_AMENDMENT3 item 5 (model-free): random A 7 x 128 from default_rng(3), flags at tau = 1e-6, registered rule
+    (d - n) and amended rule (d - n_distinct). U2's noise is the next draw of the same generator (I11)."""
+    rng = np.random.default_rng(3)
+    A0 = rng.standard_normal((7, D_MODEL))
+    noise = rng.standard_normal(D_MODEL)
+    A1, A2, A3 = A0.copy(), A0.copy(), A0.copy()
+    A1[6] = A0[1]
+    A2[6] = A0[1] + 1e-9 * noise
+    A3[6] = A0[1] + A0[2]
+    cases = [("U0 distinct rows", A0, True, True), ("U1 row 6 = row 1 exactly", A1, False, True),
+             ("U2 row 6 = row 1 + 1e-9 noise", A2, False, False), ("U3 row 6 = row 1 + row 2", A3, False, False)]
+    res = {}
+    for name, A, want_dn, want_q4 in cases:
+        M = A.T @ A
+        rho = sym(M / np.trace(M))
+        pe = np.linalg.eigh(rho)[0]
+        fl = flags_q4(pe, qfi_ref.tie_blocks(pe), A.shape[0], 1e-6, n_distinct_rows(A))
+        ok = fl["q4_dn"] is want_dn and fl["q4"] is want_q4
+        print(f"{name}: n {A.shape[0]} n_distinct {fl['n_distinct']} rank {np.linalg.matrix_rank(A)} zeros "
+              f"{fl['n_struct']} | registered (d-n) {fl['q4_dn']} (expect {want_dn}) | amended (d-n_distinct) "
+              f"{fl['q4']} (expect {want_q4}) -> {'PASS' if ok else 'FAIL'}")
+        res[name.split()[0]] = bool(ok)
+    return res
 
 
 def g10_invariance(models, tok, tau):
@@ -554,7 +600,8 @@ def g10_invariance(models, tok, tau):
             rho, drho = map(sym, q3.rho_drho(s * A, s * dA))
             r = qfi_ref.qfi_split_ex(rho, drho)
             pe = np.linalg.eigh(rho)[0]
-            out.append((rho, drho, r, flags_q4(pe, qfi_ref.tie_blocks(pe), A.shape[0], tau)["q4"]))
+            out.append((rho, drho, r, flags_q4(pe, qfi_ref.tie_blocks(pe), A.shape[0], tau,
+                                               n_distinct_rows(s * A))["q4"]))
         (r0, d0, f0, q0), (r1, d1, f1, q1) = out
         worst_rho = max(worst_rho, float(np.max(np.abs(r1 - r0))))
         worst_drho = max(worst_drho, float(np.max(np.abs(d1 - d0))))
@@ -964,7 +1011,7 @@ def main():
         tau, tau_reg = q5["tau_q4"], q5["tau_registered"]
     g9, _ = g9_controls(tau)
     G["G9"] = bool(g9)
-    print(f"G9 S1-S3, S3 (Q4 flag), N1, N2 -> {'PASS' if g9 else 'FAIL'}")
+    print(f"G9 S1-S3, S3 (Q4 flag), N1, N2, U0-U3 (Amendment 3) -> {'PASS' if g9 else 'FAIL'}")
     if not G["G9"]:
         return stop("G9")
     G["G10"] = g10_invariance(models, tok, tau)
@@ -993,6 +1040,24 @@ def main():
     print(f"G5 split_resolved_q4: " + ", ".join(f"{k} {v}" for k, v in ng5.items()) + f" of {npts // 2} each")
     diff_tau = sum(r["q4"] != r["q4_reg"] for r in records)
     print(f"points whose split_resolved_q4 differs between tau_q4 and the registered tau: {diff_tau}")
+    # Amendment 3 item 3: the registered zero count (d - n) alongside the amended one (d - n_distinct)
+    ng5_dn = {lab: sum(r["q4_dn"] for r in records if r["model"] == lab) for lab in LABELS}
+    print(f"G5 registered rule (d - n zeros, Amendment 3 item 3): "
+          + ", ".join(f"{k} {v}" for k, v in ng5_dn.items()) + f" of {npts // 2} each")
+    a3 = {}
+    for lab in LABELS:
+        row = []
+        for L in range(LAYERS):
+            rs = [r for r in records if r["model"] == lab and r["layer"] == L]
+            ch = [r for r in rs if r["q4"] != r["q4_dn"]]
+            fr = {}
+            for r in ch:
+                fr[r["frame"]] = fr.get(r["frame"], 0) + 1
+            rep = sum(r["n_distinct"] < r["n_tokens"] for r in rs)
+            a3[f"{lab}|L{L}"] = {"changed": len(ch), "to_true": sum(r["q4"] for r in ch), "points_repeated_rows": rep,
+                                 "by_frame": fr}
+            row.append(f"L{L} {len(ch)}" + (f" {fr}" if fr else "") + (f" (repeated rows at {rep})" if rep else ""))
+        print(f"flag changes d - n -> d - n_distinct, {lab}: " + "; ".join(row))
     g4b = g4b_report(records)
     excl = exclusions(records, pairs, a.split)
     profiles(records)
@@ -1013,8 +1078,8 @@ def main():
           f"{resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024:.0f} MiB")
     G["G8"] = bool(t_main < 3600)
 
-    results = {"split": a.split, "registration": ["23679c2", "d9337c3", "2fc82ad"], "tau_q4": tau,
-               "tau_registered": tau_reg, "stage0": s0, "digest": dig, "exclusions":
+    results = {"split": a.split, "registration": ["23679c2", "d9337c3", "2fc82ad", "6b413eb"], "tau_q4": tau,
+               "tau_registered": tau_reg, "stage0": s0, "digest": dig, "amend3_flag_changes": a3, "exclusions":
                {f"{k[0]}|L{k[1]}": v for k, v in excl.items()}, "g4b": g4b,
                "usable_point_share_trained": per_layer_pts,
                "versions": {"python": sys.version.split()[0], "numpy": np.__version__, "torch": torch.__version__,
@@ -1086,6 +1151,19 @@ def main():
             "UNDECIDABLE" if (lstar is None or st.get("undecidable")) else "FEASIBLE")
         print(f"Q5 STATE {state}. Dev gains above are descriptive and in-sample (l* was chosen on them). "
               f"F_R is not interpreted until ChatGPT's d1_sld agreement on the interchange subset is posted (FAST-1).")
+        # Amendment 3 predictions P9, P10 (I11: judged here, outside the registered VERDICT count of Q4_PREREG)
+        f6l0 = {lab: [r for r in records if r["model"] == lab and r["layer"] == 0 and r["frame"] == "F6"]
+                for lab in LABELS}
+        f6_pass = {lab: sum(r["g5"] for r in rs) for lab, rs in f6l0.items()}
+        P9 = bool(all(len(rs) == 88 and f6_pass[lab] == 88 for lab, rs in f6l0.items())
+                  and per_layer_pts[0] == 1.0 and state == "FEASIBLE")
+        P10 = bool(all(a3[f"{lab}|L{L}"]["changed"] == 0 for lab in LABELS for L in range(1, LAYERS)))
+        print(f"P9 detail: F6 layer-0 dev points passing G5: " + ", ".join(f"{k} {v} of {len(f6l0[k])}"
+              for k, v in f6_pass.items()) + f"; trained L0 usable {per_layer_pts[0]:.4f}; Q5 STATE {state}")
+        print(f"P9 {'HELD' if P9 else 'REFUTED'}")
+        print(f"P10 {'HELD' if P10 else 'REFUTED'}")
+        results["P_amend3"] = {"P9": P9, "P10": P10}
+        print(f"AMENDMENT 3 VERDICT {int(P9) + int(P10)} of 2 as registered (P9, P10)")
     else:
         print(f"Q6 VERDICT {st['verdict']}" + (f" ({'; '.join(st['reasons'])})" if st["reasons"] else "")
               + (" OUTCOME-SCREENED" if results["outcome_screened"] else ""))
