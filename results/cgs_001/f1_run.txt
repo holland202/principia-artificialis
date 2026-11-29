@@ -1,0 +1,12 @@
+ENCODING SELF-TEST (known optima; must match)
+  n=4 k=5: SAT in 0.0s  expected SAT  OK
+  n=4 k=4: UNSAT (uncertified) in 0.0s  expected UNSAT  OK
+  n=6 k=12: SAT in 1.2s  expected SAT  OK
+  n=6 k=11: UNSAT (uncertified) in 183.5s  expected UNSAT  OK
+F1 QUERIES (dev namespace only; 180s solve budget each)
+  dev-0 (forbidden 17) k=40: UNKNOWN  solve 180.2s  clauses 7641260
+  dev-1 (forbidden 19) k=40: UNKNOWN  solve 180.2s  clauses 7154780
+  dev-2 (forbidden 12) k=40: UNKNOWN  solve 180.1s  clauses 8857460
+k=29 SAT on 0 of 3; k=40 SAT on 0 of 3
+F1 DECISION UNINFORMATIVE
+EXIT 0

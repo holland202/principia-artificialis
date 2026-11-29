@@ -1,0 +1,8 @@
+ENCODING SELF-TEST (known optima; must match)
+  n=4 k=5: SAT in 0.0s  expected SAT  OK
+  n=4 k=4: UNSAT (uncertified) in 0.0s  expected UNSAT  OK
+  n=6 k=12: SAT in 1.2s  expected SAT  OK
+  n=6 k=11: UNSAT (uncertified) in 177.1s  expected UNSAT  OK
+F1 QUERIES (dev namespace only; 180s solve budget each)
+EXIT 143
+ABORTED by Claude at 2026-11-29T02:18:22Z: first n=10 query (dev-0 k=40) ran ~20 min; the 180 s budget was never enforced (threading.Timer blocked by the GIL inside Cadical195.solve_limited, seen with py-spy). No n=10 result was produced.

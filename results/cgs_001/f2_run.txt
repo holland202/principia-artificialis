@@ -1,0 +1,6 @@
+  dev-0 (forbidden 17): restarts 200  min 32  median 35.0  max 37  18.0s  witness ACCEPT size 32
+  dev-1 (forbidden 19): restarts 200  min 33  median 34.0  max 34  17.5s  witness ACCEPT size 33
+  dev-2 (forbidden 12): restarts 200  min 34  median 35.0  max 36  18.7s  witness ACCEPT size 34
+min <= 31 on 0 of 3
+F2 DECISION CEILING RISK NOT SHOWN  (upper bounds only; not a lower bound)
+EXIT 0
