@@ -8,9 +8,9 @@ an instance at its first UNSAT or UNKNOWN. Every SAT witness is re-checked by no
 Needs: pip install python-sat. Never touches a study seed.
 """
 import json
+import multiprocessing as mp
 import pathlib
 import sys
-import threading
 import time
 
 from pysat.card import CardEnc, EncType
@@ -26,7 +26,7 @@ BUDGET_S = 180
 DEV = ("dev-0", "dev-1", "dev-2")
 
 
-def solve(n, k, forbidden, budget):
+def encode(n, k, forbidden):
     forb = set(map(tuple, forbidden))
     pairs = [(i, j) for i in range(n) for j in range(i + 1, n) if (i, j) not in forb]
     pool = IDPool()
@@ -52,21 +52,37 @@ def solve(n, k, forbidden, budget):
             for w in range(n):
                 gs = [g[(t, p)] for p in touching[w]]
                 clauses += [gs + [-v[(t, w)], v[(t + 1, w)]], gs + [v[(t, w)], -v[(t + 1, w)]]]
-    built = time.time()
+    return pairs, g, clauses
+
+
+def _child(conn, n, k, forbidden):
+    pairs, g, clauses = encode(n, k, forbidden)
+    conn.send(("built", len(clauses)))
     with Cadical195(bootstrap_with=clauses) as s:
-        timer = threading.Timer(budget, s.interrupt)
-        timer.start()
-        t0 = time.time()
-        r = s.solve_limited(expect_interrupt=True)
-        timer.cancel()
+        r = s.solve()
+        net = None
+        if r:
+            model = set(l for l in s.get_model() if l > 0)
+            net = [list(p) for t in range(k) for p in pairs if g[(t, p)] in model]
+        conn.send(("done", r, net))
+
+
+def solve(n, k, forbidden, budget):
+    """Encode in a child process (unbounded), then give the solver `budget` wall seconds; kill on timeout.
+    v1 used threading.Timer + solve_limited, which never fired because the solver call holds the GIL."""
+    parent, child = mp.Pipe()
+    proc = mp.Process(target=_child, args=(child, n, k, forbidden), daemon=True)
+    proc.start()
+    _, nclauses = parent.recv()
+    t0 = time.time()
+    if parent.poll(budget):
+        _, r, net = parent.recv()
         elapsed = round(time.time() - t0, 1)
-        if r is None:
-            return "UNKNOWN", None, elapsed, len(clauses)
-        if r is False:
-            return "UNSAT (uncertified)", None, elapsed, len(clauses)
-        model = set(l for l in s.get_model() if l > 0)
-        net = [list(p) for t in range(k) for p in pairs if g[(t, p)] in model]
-        return "SAT", net, elapsed, len(clauses)
+        proc.join()
+        return ("SAT" if r else "UNSAT (uncertified)"), net, elapsed, nclauses
+    proc.kill()
+    proc.join()
+    return "UNKNOWN", None, round(time.time() - t0, 1), nclauses
 
 
 def main():
