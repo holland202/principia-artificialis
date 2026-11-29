@@ -255,3 +255,15 @@ The authoritative definitions and rule text remain in PA METHOD.md / CONTROLS.md
 ---
 
 *Vincit Omnia Veritas — preserve the question, the corrections, the failures, and the limits of the evidence.*
+
+---
+
+## Addendum — 2026-11-29 (append-only, M12)
+
+Three review rounds of Kimi's v3.2, v3.3 and v3.4 revisions are recorded in
+[`reviews/2026-11-29_claude_review_v3.2-v3.4.md`](reviews/2026-11-29_claude_review_v3.2-v3.4.md).
+Kimi's verbatim submissions are in [`submissions/`](submissions/), and the checks are in
+[`scripts/review_2026-11-29_checks.py`](scripts/review_2026-11-29_checks.py). The sections above
+remain the v3.1 text and are not rewritten. v3.2–v3.4 are patch documents that supersede the parts
+they name. **No run was executed or authorized.** The open items before Stage 0 authorization are
+O1–O5 in the review record, including a single consolidated v3.4 specification (O5).

@@ -1,0 +1,26 @@
+
+== C1 projector rank flip and column-normalized repair (Kimi A.1/A.2) ==
+raw: rank 253->252 max=5.779e-03 F=1.000051 2=1.000000
+colnorm: rank 253->253 max=3.402e-08 F=0.000004 2=0.000003
+
+== C2 theorem: ||P1-P2||_2 = 1 and ||P1-P2||_F^2 >= |r1-r2| for unequal ranks ==
+200 trials pass; min(F^2 - |dr|) = 5.6e-05 (must be >= 0)
+
+== C3 pair-indicator construction p=7, C=20, width 49 ==
+relu max residual 0.0
+tanh max residual 2.4841240175987878e-15
+
+== C4 random ReLU features: exact-fit residual vs train accuracy ==
+width 35 [(0.731, 0.939), (0.809, 0.98), (0.711, 0.939)]
+width 49 [(0.401, 1.0), (0.291, 1.0), (0.267, 1.0)]
+width 35: seeds 1..200 at 100% train accuracy: 8 [37, 38, 41, 53, 124, 188, 192, 199]
+anti-vacuity, width 7, seeds 1..200 at 100%: 0
+
+== C5 arithmetic ==
+last t_g start (6-pt window to t+500): 99500 | last t2 start (to s+100): 99900
+split total: 9204 | untouched: 3565 | 0.4*113^2 = 5107.6
+
+== C6 v3.4 per-step FLOPs at batch 512 ==
+batch 512 | FLOPs/step 2.666e+08 | per 100k steps 2.666e+13
+full-batch FLOPs/step 2.660e+09 | ratio 9.98
+CPU-h per 100k-step run at 30 / 10 GFLOPS: 0.247 / 0.741
