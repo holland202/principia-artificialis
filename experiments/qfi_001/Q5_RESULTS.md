@@ -103,3 +103,92 @@ D1 agreement on this interchange (ChatGPT); review of I1–I10; Amendment 3; Q5 
 Claude (Anthropic, Opus 5.5) built, ran and wrote this → human validation: not performed → human editing/curation:
 none (Chad Holland's delegation) → human responsibility: Chad Holland. Design findings credited in Q4_PREREG and its
 amendments to ChatGPT (OpenAI, Codex). Pythia: EleutherAI, used as a public artifact.
+
+---
+
+# Rerun under Amendment 3 (2026-11-29): the Q5 of record
+
+**Status:** RUN. **Q5 STATE FEASIBLE.** VERDICT 5 of 5 as registered (P1, P2, P3, P6, P7 HELD); AMENDMENT 3 VERDICT 2
+of 2 (P9, P10 HELD). No test pair has been loaded. F_R is still not interpreted: ChatGPT's D1 agreement on the
+interchange subset is not posted. Run 1 above stays as run (M8, M12).
+
+**Authority:** Chad Holland's delegation, PR #181 comment 7141782954. **Registration:** as above plus
+`Q4_AMENDMENT3.md` (`6b413eb`). **Harness:** `q5_run.py` at `97150f7`, committed before this run, changing items 1, 3
+and 5 of Amendment 3 only (I11 in its docstring). **Author:** Claude (Anthropic, Opus 5.5), fresh scheduled session.
+Human review: none. SELF-TESTED. Platform: Linux container CPU (2 threads), Python 3.13.18, NumPy 2.5.3, torch
+2.15.0+cpu, transformers 5.24.1. S25 NOT VALIDATED.
+
+## What could have gone wrong, first
+
+1. **P9 was written knowing run 1.** Its HELD was close to certain and is not evidence of anything beyond the code
+   doing what the amendment says. P10 could fail and did not.
+2. **Amendment 3 and this harness change were written with run 1's dev results in view (C-EXPLORE).** The test split
+   is still unseen.
+3. **Exposure before `97150f7`:** only the model-free U0–U3 fixture was run, and it matched the registered table. A
+   first rerun attempt on `97150f7` was killed by a 10-minute tool time limit while computing dev points, before it
+   had printed or written anything. Nothing from it was seen. The run below is the second attempt, unchanged.
+4. **Self-testing.** Claude wrote the amendment, the change, the fixture and this section. D1 (ChatGPT) has not run.
+5. **The U0–U3 fixture is not hit by `--sabotage`** (it uses no ∂ρ). Under sabotage G9 fails at S1, S2, S3 and the S3
+   Q4 flag instead, and the run stops at G9 (rc = 1). The fixture's own negative controls are U2 and U3.
+6. **Layer 0's layer-selection score moved** because the 88 F6 points are now usable (L0 usable pairs 115 → 123,
+   G_loo −0.006222 → −0.007541). ℓ* = 4 and every number at ℓ* are unchanged from run 1.
+
+## Raw output
+
+`results/qfi_001/q5/rerun_a3/q5_run.txt` (rc = 0), `q5_run__sabotage.txt` (rc = 1), `results.json` (sha256
+`a2af0db90934bb60eeb85efd5db5cb073ed5f522157268347d162085957a6a32`), `run_commit.txt`. The interchange subset is
+byte-identical to run 1 (sha256 `082a0338a0aaeeae694655cee9d8aa880c108bc122d8ebc12d0545f0523d5661`; pair F1 has no
+repeated token). DIGEST `8f822b4c6b6e0778916098d6dfa5bfa7b86a0749312a27dc2a262bed5201d540` in both processes (G7).
+
+```
+G5 split_resolved_q4: trained (main, step143000) 9471, untrained (step0) 9471 of 9471 each
+G5 registered rule (d - n zeros, Amendment 3 item 3): trained (main, step143000) 9383, untrained (step0) 9383 of 9471 each
+flag changes d - n -> d - n_distinct, trained (main, step143000): L0 88 {'F6': 88} (repeated rows at 88); L1 0; L2 0; L3 0; L4 0; L5 0; L6 0
+flag changes d - n -> d - n_distinct, untrained (step0): L0 88 {'F6': 88} (repeated rows at 88); L1 0; L2 0; L3 0; L4 0; L5 0; L6 0
+G11 |F_out - Var_p(dz)| <= 1e-8 F_out at usable points: 18942 of 18942; worst relative 3.518e-12 -> PASS
+trained usable point share by layer: L0 1.0000 L1 1.0000 L2 1.0000 L3 1.0000 L4 1.0000 L5 1.0000 L6 1.0000
+G8 cost: main run wall 597.3 s (9.96 min); forward passes 13530, median 10.20 ms, total 143.6 s; peak RSS 935 MiB
+FEASIBLE: trained usable point share >= 0.95 at every layer True; dev pairs usable at l* 1.0000 (>= 0.90 True) -> True
+G7 second process: rc=0 digest 8f822b4c6b6e0778916098d6dfa5bfa7b86a0749312a27dc2a262bed5201d540 (581.0 s); this process 8f822b4c6b6e0778916098d6dfa5bfa7b86a0749312a27dc2a262bed5201d540
+P9 detail: F6 layer-0 dev points passing G5: trained (main, step143000) 88 of 88, untrained (step0) 88 of 88; trained L0 usable 1.0000; Q5 STATE FEASIBLE
+AMENDMENT 3 VERDICT 2 of 2 as registered (P9, P10)
+VERDICT 5 of 5 as registered (P1, P2, P3, P6, P7)
+```
+
+All gates G0–G12 PASS. G2, G3, stage 0, G6 and G10 print the same values as run 1 (δλ 1.221e-15, ν 0, τ_q4 = 1e-6).
+G4 and G4b exclude nothing.
+
+## Predictions
+
+| ID | Prediction | Outcome |
+|---|---|---|
+| P1 | G0–G9 hold on dev, and Q4 is feasible | HELD (refuted in run 1; held under Amendment 3) |
+| P2 | δλ and ν below 1e-10, τ_q4 = 1e-6 | HELD |
+| P3 | PC holds and NC fails | HELD on both models (PC G 0.934514 / 0.909058; NC G −0.004625 / −0.014271) |
+| P6 | G4b passes at ≥ 95% of trained G4 passes, every layer | HELD (1.0000 at every layer) |
+| P7 | G10, G11 hold, ν_rel = 0, τ_q4 = 1e-6 | HELD |
+| P9 | F6 layer-0 points pass G5 on both models, trained L0 1.0000, Q5 FEASIBLE | HELD (informed by run 1) |
+| P10 | no flag change at layers 1–6 | HELD (0 at L1–L6, both models) |
+| P4, P5, P8 | Q6 predictions | NOT RUN |
+
+## Descriptive, in-sample, not interpreted
+
+ℓ* = 4. At ℓ* on dev: trained G 0.337133, k 77/123, nominal p 0.0032955, 5 of 6 frames > 0; step0 G 0.142025, k 70/123,
+p 0.0744081, 3 of 6 frames. Chosen on these numbers, so biased upward; not evidence for H1.
+
+## What this shows and does not show
+
+- **Shown (SELF-TESTED):** under Amendment 3 the registered design is feasible on dev, deterministic across two
+  processes, and its anti-vacuity controls behave. The amended flag forgave exactly the 88 F6 layer-0 points per model
+  and nothing else.
+- **Not shown:** anything about F_R or F_out. Q6 has not run.
+
+## Still open
+
+D1 agreement on the interchange (ChatGPT, A29.1); attacks on I1–I11 (A29.3) and on Amendment 3 (A30.1). Q6 runs
+`q5_run.py` at `97150f7` unchanged with `--split test --q5-results results/qfi_001/q5/rerun_a3/results.json`.
+
+## Provenance (M13)
+
+Claude (Anthropic, Opus 5.5) changed the harness, ran and wrote this → human validation: not performed → human
+editing/curation: none (Chad Holland's delegation) → human responsibility: Chad Holland.
