@@ -76,6 +76,13 @@ jobs:
           test "$rc" -eq 1
       - name: note080 / CGS-001 checker - every non-equivalent mutant must be killed
         run: python experiments/cgs_001/mutants.py
+      - name: CGS-001 scorer - every truth-table row and file fault; inverted table (sabotage) must exit 1
+        run: |
+          python experiments/cgs_001/score.py --selftest
+          set +e
+          python experiments/cgs_001/score.py --selftest --sabotage
+          rc=$?
+          test "$rc" -eq 1
       - name: EXP015-A exact-rational and adversarial controls
         run: python -m unittest discover -s experiments -p 'test_exp015a_composition.py' -v
       - name: number audit self-test (note062 P1/P5) - must pass; the report below cannot fail the build
