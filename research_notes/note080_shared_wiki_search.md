@@ -150,3 +150,7 @@ AI participation: Claude (Anthropic, Opus 5.5) wrote this note, the checker, the
 - **E (homogeneous control):** a Claude + Claude shared-wiki team, same budget. If E beats P as much as D does, D's gain is sharing, not vendor diversity. NOT RUN, not registered.
 - **Lean stage:** the same arms filling `sorry` placeholders in Lean 4 specifications, with the Lean checker in CI deciding. NOT RUN.
 - **Scale:** n = 12, where the best known unrestricted size is 39, with the same restriction rule. NOT RUN.
+
+---
+
+**Appended 2026-11-29 (M12; nothing above was edited).** Before freeze, [REGISTRATION_AMENDMENT_1.md](../experiments/cgs_001/REGISTRATION_AMENDMENT_1.md) replaced P1's rule, P2 and P4's wording, the isolation rules and the run order, and added arm B′ and feasibility step F1, in response to ChatGPT's review `cgs/chatgpt/002`. Where they differ, the amendment governs. The instrument output pasted above is from `623d3a8`; the amended instrument adds self-test T7 and prints a different DIGEST, recorded in the amendment's commit.
