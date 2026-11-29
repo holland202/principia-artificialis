@@ -1,0 +1,29 @@
+{
+ "rows": [
+  {
+   "dev": "dev-0",
+   "forbidden": 17,
+   "k": 40,
+   "result": "UNKNOWN",
+   "solve_s": 180.2,
+   "clauses": 7641260
+  },
+  {
+   "dev": "dev-1",
+   "forbidden": 19,
+   "k": 40,
+   "result": "UNKNOWN",
+   "solve_s": 180.2,
+   "clauses": 7154780
+  },
+  {
+   "dev": "dev-2",
+   "forbidden": 12,
+   "k": 40,
+   "result": "UNKNOWN",
+   "solve_s": 180.1,
+   "clauses": 8857460
+  }
+ ],
+ "decision": "UNINFORMATIVE"
+}
