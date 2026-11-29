@@ -83,6 +83,13 @@ jobs:
           python experiments/cgs_001/score.py --selftest --sabotage
           rc=$?
           test "$rc" -eq 1
+      - name: CGS-001 scorer - --sabotage must be refused (exit 2) outside the self-test
+        run: |
+          echo '{}' > sab_manifest.json
+          set +e
+          python experiments/cgs_001/score.py --sabotage sab_manifest.json
+          rc=$?
+          test "$rc" -eq 2
       - name: EXP015-A exact-rational and adversarial controls
         run: python -m unittest discover -s experiments -p 'test_exp015a_composition.py' -v
       - name: number audit self-test (note062 P1/P5) - must pass; the report below cannot fail the build
