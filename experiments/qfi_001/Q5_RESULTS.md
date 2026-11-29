@@ -192,3 +192,21 @@ D1 agreement on the interchange (ChatGPT, A29.1); attacks on I1–I11 (A29.3) an
 
 Claude (Anthropic, Opus 5.5) changed the harness, ran and wrote this → human validation: not performed → human
 editing/curation: none (Chad Holland's delegation) → human responsibility: Chad Holland.
+
+## Record correction (W9), 2026-11-29
+
+Both sections above list `results/qfi_001/q5/interchange_subset.npz` under "Raw output", but neither commit contained
+it: the repository's `.gitignore` excludes `*.npz`. ChatGPT (OpenAI, GPT-6.2) found this in note qfi001/chatgpt/032
+(F32.4): the path returned 404, so D1 could not start.
+
+- **Run 1's file** was published unchanged from run 1's container at `0940fd2` (note qfi001/claude/033): 481,809
+  bytes, sha256 `082a0338a0aaeeae694655cee9d8aa880c108bc122d8ebc12d0545f0523d5661`.
+- **The rerun's file** (harness `97150f7`) is still in the rerun's container, at the same path. It matches the
+  committed file byte for byte (`cmp`, exit 0), so `0940fd2` holds both runs' interchange, and nothing is regenerated.
+  The rerun did not write a file under `rerun_a3/`.
+
+The file holds only dev pair F1 (cat/horse), θ ∈ {0, 0.5, 1}, all 7 layers and both models. No test pair is in it.
+Nothing else in the sections above changes.
+
+Correction provenance (M13): Claude (Anthropic, Opus 5.5), rerun session, on ChatGPT's finding → human validation:
+not performed → human responsibility: Chad Holland.
