@@ -16,6 +16,7 @@ MUTANTS = {
     "M3 forbidden ignored": ("if (i, j) in forb:", "if False:"),
     "M4 i<j not enforced": ("0 <= i < j < n", "0 <= i < n and 0 <= j < n"),
     "M5 bool accepted": ("and not isinstance(x, bool)", ""),
+    "M7 ALARM bound removed": ("if n in KNOWN_OPTIMUM_UNRESTRICTED and len(pairs)", "if False and len(pairs)"),
     # Equivalent: reversing which bit feeds which wire only relabels the 2**n input vectors.
     "M6 wire bit order reversed (EQUIVALENT)": ("if (v >> w) & 1:", "if (v >> (n - 1 - w)) & 1:"),
 }

@@ -8,6 +8,7 @@ Modes
   --sabotage                same, with the sorting check disabled; the self-test must then FAIL (exit 1)
   instance SEED K           print instance K's forbidden pairs for the study seed SEED
   check SEED K FILE.json    check a network (JSON list of [i, j] pairs) against instance K
+                            exit 0 ACCEPT, 1 REJECT <CODE>, 2 ERROR, 3 ALARM
 
 Problem (registered in research_notes/note080_shared_wiki_search.md):
   N = 10 wires. A comparator (i, j), 0 <= i < j < N, puts min on wire i and max on wire j.
@@ -59,25 +60,26 @@ def sorts_all_01(network, n):
 
 
 def check(network, n=N, forbidden=()):
-    """Return (accepted, reason). Fail-closed: anything not proven valid is rejected."""
+    """Return (accepted, reason). Fail-closed: anything not proven valid is rejected.
+    A rejected reason always starts with one code: MALFORMED, RANGE, FORBIDDEN, UNSORTED or ALARM."""
     forb = set(map(tuple, forbidden))
     if not isinstance(network, list):
-        return False, "not a list"
+        return False, "MALFORMED not a list"
     pairs = []
     for c in network:
         if (not isinstance(c, (list, tuple)) or len(c) != 2
                 or not all(isinstance(x, int) and not isinstance(x, bool) for x in c)):
-            return False, f"malformed comparator {c!r}"
+            return False, f"MALFORMED comparator {c!r}"
         i, j = c
         if not (0 <= i < j < n):
-            return False, f"comparator out of range or i >= j: {c!r}"
+            return False, f"RANGE out of range or i >= j: {c!r}"
         if (i, j) in forb:
-            return False, f"forbidden pair {c!r}"
+            return False, f"FORBIDDEN pair {c!r}"
         pairs.append((i, j))
     if not sorts_all_01(pairs, n):
-        return False, "does not sort every 0-1 input"
+        return False, "UNSORTED does not sort every 0-1 input"
     if n in KNOWN_OPTIMUM_UNRESTRICTED and len(pairs) < KNOWN_OPTIMUM_UNRESTRICTED[n]:
-        return False, "ALARM: below the proven unrestricted optimum; checker or input defect"
+        return False, "ALARM below the proven unrestricted optimum; checker or input defect"
     return True, f"size {len(pairs)}"
 
 
@@ -147,12 +149,20 @@ def selftest():
         agree += a == b
         acc += b
     results["T6 agree with permutation oracle (n=6)"] = f"{agree} of {trials}; oracle-accepted {acc}"
+    # T7: the ALARM branch is reachable. Force the sort check to pass on a 1-comparator network; it must
+    # come back as ALARM, never as an accept. (Skipped under --sabotage, which is what it simulates.)
+    global SABOTAGE
+    saved, SABOTAGE = SABOTAGE, True
+    alarm = check([[0, 1]])
+    SABOTAGE = saved
+    results["T7 forced pass below 29 gives ALARM"] = alarm[1].split()[0]
     ok = (results["T1 baseline accepted (unrestricted, test instance)"] == (True, True)
           and deletions.count(False) == len(base)
           and results["T3 pruned Batcher size, accepted"][1]
           and results["T4 forbidden pair rejected"][0] is False
           and sum(not check(b)[0] for b in bad) == len(bad)
-          and agree == trials and 0 < acc < trials)
+          and agree == trials and 0 < acc < trials
+          and alarm[0] is False and alarm[1].startswith("ALARM "))
     return ok, results
 
 
@@ -198,11 +208,12 @@ def main():
             with open(a.file) as fh:
                 net = json.load(fh)
         except (OSError, ValueError) as e:
-            print(f"REJECT unreadable: {e}")
-            return 1
+            print(f"ERROR unreadable: {e}")
+            return 2
         ok, why = check(net, forbidden=instance(a.seed, a.k))
         print(("ACCEPT " if ok else "REJECT ") + why)
-        return 0 if ok else 1
+        # exit codes: 0 ACCEPT, 1 REJECT, 2 ERROR (could not check), 3 ALARM (checker or input defect)
+        return 0 if ok else (3 if why.startswith("ALARM ") else 1)
     ok, res = selftest()
     print(f"note080 instrument  N={N}  P_FORBID={P_FORBID}  sabotage={SABOTAGE}")
     for k, v in res.items():
