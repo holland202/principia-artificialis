@@ -1,0 +1,45 @@
+name: cgs-001-receipt
+# Records one CGS-001 round-close receipt (POST_FREEZE_AMENDMENT_4.md) on branch cgs-001-receipts.
+# Dispatch after a session commits its round_<r>/session.json. Input: <ARM>/<agent>/round_<r>, e.g. D/claude/round_1.
+on:
+  workflow_dispatch:
+    inputs:
+      session:
+        description: "<ARM>/<agent>/round_<r>"
+        required: true
+permissions:
+  contents: write
+concurrency:
+  group: cgs-001-receipts
+  cancel-in-progress: false
+jobs:
+  receipt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: switch to the receipts branch (create it if absent)
+        run: |
+          if git ls-remote --exit-code origin refs/heads/cgs-001-receipts; then
+            git fetch origin cgs-001-receipts
+            git checkout -B cgs-001-receipts origin/cgs-001-receipts
+          else
+            git checkout -B cgs-001-receipts
+          fi
+          # keep the scorer and receipt tool from main, so the recorder is the frozen one
+          git checkout origin/main -- experiments/cgs_001/receipt.py
+      - name: record the branch head
+        env:
+          SESSION: ${{ inputs.session }}
+        run: python experiments/cgs_001/receipt.py record "$SESSION"
+      - name: commit and push the receipt as github-actions[bot]
+        env:
+          SESSION: ${{ inputs.session }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiments/cgs_001/RECEIPTS.jsonl
+          git commit -m "CGS-001 receipt: $SESSION"
+          git push origin cgs-001-receipts

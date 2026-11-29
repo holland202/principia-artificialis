@@ -3,7 +3,9 @@
 
 Runs the F2 algorithm (experiments/cgs_001/f2_upper_bound.py, greedy + prune, unchanged) on the three STUDY instances.
 Restart seeds S|<study seed>|<k>|0..199, cap 120 s per instance. Every reported network is re-accepted by the checker.
-Run only after every AI arm session has committed (ARM_PROTOCOL_v2 order), so no AI arm can see its output.
+Run only from a clean checkout of a pinned commit, after all 18 AI-arm receipts exist
+(POST_FREEZE_AMENDMENT_4.md), so no AI arm can see its output. Time is monotonic; the cap is checked at restart
+boundaries, and any overrun is reported per instance.
 
   python experiments/cgs_001/arm_s.py <STUDY_SEED>
 """
@@ -31,9 +33,9 @@ def main(argv):
     for k in (0, 1, 2):
         forb = set(ref.instance(seed, k))
         allowed = [(i, j) for i in range(ref.N) for j in range(i + 1, ref.N) if (i, j) not in forb]
-        t0, sizes, best = time.time(), [], None
+        t0, sizes, best = time.monotonic(), [], None
         for r in range(RESTARTS):
-            if time.time() - t0 > CAP_S:
+            if time.monotonic() - t0 > CAP_S:  # checked at restart boundaries only
                 break
             net = f2.prune(f2.greedy(allowed, random.Random(f"S|{seed}|{k}|{r}")))
             sizes.append(len(net))
@@ -42,7 +44,8 @@ def main(argv):
         acc, why = ref.check([list(c) for c in best], forbidden=sorted(forb))
         ok &= acc
         rows.append({"instance": k, "restarts": len(sizes), "min": len(best), "median": statistics.median(sizes),
-                     "seconds": round(time.time() - t0, 1), "witness_check": ("ACCEPT " if acc else "REJECT ") + why,
+                     "seconds": round(time.monotonic() - t0, 1),
+                     "cap_overrun_s": max(0.0, round(time.monotonic() - t0 - CAP_S, 1)), "witness_check": ("ACCEPT " if acc else "REJECT ") + why,
                      "witness": [list(c) for c in best]})
         print(f"  S instance {k}: restarts {len(sizes)}  min {len(best)}  median {statistics.median(sizes)}  "
               f"witness {rows[-1]['witness_check']}")

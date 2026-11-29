@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""CGS-001 scorer v3: REGISTRATION_AMENDMENT_1.md as changed by _2 and by POST_FREEZE_AMENDMENT_3.md. Stdlib + git.
+"""CGS-001 scorer v4: REGISTRATION_AMENDMENT_1.md as changed by _2 and POST_FREEZE_AMENDMENT_3/_4.md. Stdlib + git.
 
   python experiments/cgs_001/score.py --selftest              # exit 0 iff every registered test passes
   python experiments/cgs_001/score.py --selftest --sabotage   # better/worse swapped; self-test must FAIL (exit 1)
   python experiments/cgs_001/score.py MANIFEST.json           # exit 0 scored, 2 MANIFEST_INVALID (no verdict)
   (--sabotage is refused outside --selftest.)  Every file is read from git at its session's source commit, never
   from the working tree; a slot declared missing whose path exists at that commit is INTEGRITY_FAIL concealed.
+  `sources` must equal the bot-recorded round-close receipts (receipt.py) exactly, or nothing is scored (exit 2,
+  PROVENANCE_INVALID). Git replacement refs are disabled for every git call.
 
 Manifest (amendment 2): {"seed": str, "sources": {"<ARM>/<agent>/round_<r>": "<40-hex sha>", ... 18 sessions},
 "slots": [54 x {"arm","agent","round","instance","status": "submitted"|"missing"[, "path", "sha256"]}]}.
@@ -23,6 +25,9 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 import note080_reference as ref  # noqa: E402
+
+sys.path.insert(0, str(ROOT / "experiments" / "cgs_001"))
+import receipt as rcpt  # noqa: E402
 
 ARMS = ("D", "A", "A2", "B", "B2")
 SESSIONS = [("D", "claude"), ("D", "chatgpt"), ("A", "claude"), ("A2", "claude"), ("B", "chatgpt"), ("B2", "chatgpt")]
@@ -98,7 +103,12 @@ def validate(m):
 
 def git_blob(root, commit, path):
     """Bytes of a regular file at commit:path, or None if absent. Raises OSError if git cannot answer."""
-    ls = subprocess.run(["git", "-C", str(root), "ls-tree", commit, "--", path], capture_output=True, text=True)
+    kind = subprocess.run(["git", "-C", str(root), "cat-file", "-t", commit], capture_output=True, text=True,
+                          env=rcpt.ENV).stdout.strip()
+    if kind != "commit":
+        raise OSError(f"{commit} is not a commit object ({kind or 'absent'})")
+    ls = subprocess.run(["git", "-C", str(root), "ls-tree", commit, "--", path], capture_output=True, text=True,
+                        env=rcpt.ENV)
     if ls.returncode != 0:
         raise OSError(f"git ls-tree failed for {commit}: {ls.stderr.strip()}")
     if not ls.stdout.strip():
@@ -106,7 +116,7 @@ def git_blob(root, commit, path):
     mode, kind = ls.stdout.split()[:2]
     if kind != "blob" or mode != "100644":
         raise OSError(f"not a regular file at {commit}:{path} (mode {mode} {kind})")
-    show = subprocess.run(["git", "-C", str(root), "show", f"{commit}:{path}"], capture_output=True)
+    show = subprocess.run(["git", "-C", str(root), "show", f"{commit}:{path}"], capture_output=True, env=rcpt.ENV)
     if show.returncode != 0:
         raise OSError("git show failed")
     return show.stdout
@@ -129,7 +139,7 @@ def recheck(slot, seed, root, commit):
     try:
         net = json.loads(data)
     except ValueError:
-        return "REJECT MALFORMED", None
+        return "UNPARSEABLE", None  # not a checker invocation, so not counted in CHECKED
     ok, why = ref.check(net, forbidden=ref.instance(seed, slot["instance"]))
     if ok:
         return "ACCEPT", len(net)
@@ -159,8 +169,12 @@ def p1(statuses, alarm):
     return "INSUFFICIENT_EVIDENCE"
 
 
-def score(manifest, root=ROOT, manifest_bytes=b""):
+def score(manifest, root=ROOT, manifest_bytes=b"", receipts_ref=rcpt.RECEIPTS_REF):
     validate(manifest)
+    receipts = rcpt.verify_receipts(root, receipts_ref)
+    if receipts != manifest["sources"]:
+        bad = sorted(k for k in receipts if receipts[k] != manifest["sources"].get(k))
+        raise rcpt.ReceiptInvalid(f"manifest sources differ from receipts for {bad}")
     seed = manifest["seed"]
     best = {a: {k: None for k in INSTANCES} for a in ARMS}
     tainted = set()
@@ -179,6 +193,7 @@ def score(manifest, root=ROOT, manifest_bytes=b""):
                   for r in records)
     statuses = [instance_status({a: (None if (a, k) in tainted else best[a][k]) for a in ARMS}) for k in INSTANCES]
     q1 = all(best[a][k] is not None and best[a][k] < BASELINE for a in ARMS for k in INSTANCES)
+    q1_text = "UNKNOWN (integrity failure)" if integrity else ("PASS" if q1 else "FAIL")
     bat = set(ref.batcher_pruned(ref.N))
     return {
         "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
@@ -186,7 +201,7 @@ def score(manifest, root=ROOT, manifest_bytes=b""):
         "P1": p1(statuses, alarm > 0),
         "P3": "REFUTED" if alarm else ("INSUFFICIENT_EVIDENCE" if integrity or checked == 0 else "HELD"),
         "P4": "HELD" if all(bat & set(ref.instance(seed, k)) for k in INSTANCES) else "REFUTED",
-        "Q1": "PASS" if q1 else "FAIL",
+        "Q1": q1_text,
         "counts": {"checked": checked, "alarm": alarm, "integrity_fail": integrity,
                    "missing": sum(r["result"] == "MISSING" for r in records),
                    "rejected": sum(r["result"].startswith("REJECT") for r in records)},
@@ -195,9 +210,9 @@ def score(manifest, root=ROOT, manifest_bytes=b""):
 
 
 def verdict_lines(r):
-    counted = ["P3", "P4"] if r["Q1"] == "FAIL" else ["P1", "P3", "P4"]
+    counted = ["P1", "P3", "P4"] if r["Q1"] == "PASS" else ["P3", "P4"]
     lines = [f"CHECKED {r['counts']['checked']} submitted networks rechecked from git",
-             f"P1 {r['P1']}" + ("  not counted (Q1 FAIL)" if r["Q1"] == "FAIL" else ""),
+             f"P1 {r['P1']}" + ("" if r["Q1"] == "PASS" else f"  not counted (Q1 {r['Q1']})"),
              f"P3 {r['P3']}", f"P4 {r['P4']}", f"Q1 {r['Q1']}"]
     held = sum(r[p] == "HELD" for p in counted)
     lines.append(f"VERDICT {held} of {len(counted)} as registered")
@@ -298,6 +313,29 @@ def selftest():
         (root / link_path).write_bytes(good)
         commit("restore 2")
 
+        bot_env = {**rcpt.ENV, "GIT_AUTHOR_NAME": rcpt.BOT, "GIT_AUTHOR_EMAIL": "bot@x", "GIT_COMMITTER_NAME": "c",
+                   "GIT_COMMITTER_EMAIL": "c@x"}
+
+        def plumb(*a, inp=None, env=None):
+            return subprocess.run(["git", "-C", d, *a], input=inp, capture_output=True, text=True, check=True,
+                                  env=env or rcpt.ENV).stdout.strip()
+
+        def receipts_commit(lines, parent=None, author=rcpt.BOT):
+            blob = plumb("hash-object", "-w", "--stdin", inp="".join(json.dumps(x) + "\n" for x in lines))
+            t1 = plumb("mktree", inp=f"100644 blob {blob}\tRECEIPTS.jsonl\n")
+            t2 = plumb("mktree", inp=f"040000 tree {t1}\tcgs_001\n")
+            t3 = plumb("mktree", inp=f"040000 tree {t2}\texperiments\n")
+            env = {**bot_env, "GIT_AUTHOR_NAME": author}
+            return plumb("commit-tree", t3, *(["-p", parent] if parent else []), "-m", "receipt", env=env)
+
+        def receipts_for(sources):
+            return [{"session": k, "sha": v} for k, v in sorted(sources.items())]
+
+        def sc(m, lines=None, parent=None, author=rcpt.BOT):
+            c = receipts_commit(receipts_for(m["sources"]) if lines is None else lines, parent, author)
+            plumb("update-ref", "refs/heads/rcpt-test", c)
+            return score(m, root, receipts_ref="rcpt-test")
+
         def full_manifest(src=c_full, status="submitted"):
             slots = []
             for (a, g) in SESSIONS:
@@ -314,7 +352,7 @@ def selftest():
             m = full_manifest()
             mutate(m)
             try:
-                score(m, root)
+                score(m, root, receipts_ref="no-receipts-needed")  # validation runs before receipts
                 expect(name, "scored", "MANIFEST_INVALID")
             except ManifestInvalid:
                 expect(name, "MANIFEST_INVALID", "MANIFEST_INVALID")
@@ -339,24 +377,24 @@ def selftest():
         except ManifestInvalid:
             expect("duplicate JSON key", "MANIFEST_INVALID", "MANIFEST_INVALID")
 
-        r = score(full_manifest(), root)
+        r = sc(full_manifest())
         expect("all baseline: P1, P3, Q1, checked", (r["P1"], r["P3"], r["Q1"], r["counts"]["checked"]),
                ("INSUFFICIENT_EVIDENCE", "HELD", "FAIL", 54))
         expect("Q1 FAIL excludes P1 from count", verdict_lines(r)[0][-2].startswith("VERDICT 2 of 2"), True)
 
         (root / canonical_path("A", "claude", 1, 0)).write_bytes(b"tampered working tree")
-        r = score(full_manifest(), root)
+        r = sc(full_manifest())
         expect("working tree ignored; git blob scored", r["counts"]["integrity_fail"], 0)
         (root / canonical_path("A", "claude", 1, 0)).write_bytes(good)
 
-        r = score(full_manifest(src=c_empty, status="missing"), root)
+        r = sc(full_manifest(src=c_empty, status="missing"))
         expect("all 54 missing and absent: P3, checked", (r["P3"], r["counts"]["checked"]),
                ("INSUFFICIENT_EVIDENCE", 0))
 
         m = full_manifest()
         m["slots"][0]["status"] = "missing"
         del m["slots"][0]["path"], m["slots"][0]["sha256"]
-        r = score(m, root)
+        r = sc(m)
         expect("declared missing but present at commit -> concealed",
                sorted({x["result"] for x in r["records"]}), ["ACCEPT", "INTEGRITY_FAIL concealed"])
         expect("concealment blocks P3", r["P3"], "INSUFFICIENT_EVIDENCE")
@@ -368,13 +406,13 @@ def selftest():
                 s["status"] = "missing"
         for rr in ROUNDS:
             m["sources"][f"B2/chatgpt/round_{rr}"] = c_b2
-        r = score(m, root)
+        r = sc(m)
         expect("declared missing and absent -> INCOMPLETE", (r["instance_status"][1], r["counts"]["missing"]),
                ("INCOMPLETE", 3))
 
         m = full_manifest()
         m["slots"][0]["sha256"] = "0" * 64
-        r = score(m, root)
+        r = sc(m)
         expect("hash mismatch -> INTEGRITY_FAIL hash, P3 not HELD",
                (sorted({x["result"] for x in r["records"]}), r["P3"]),
                (["ACCEPT", "INTEGRITY_FAIL hash"], "INSUFFICIENT_EVIDENCE"))
@@ -383,21 +421,54 @@ def selftest():
 
         m = full_manifest()
         m["sources"]["B2/chatgpt/round_1"] = c_b2
-        r = score(m, root)
+        r = sc(m)
         expect("submitted but absent at source commit -> INTEGRITY_FAIL read", r["counts"]["integrity_fail"], 1)
 
         m = full_manifest()
         m["sources"]["D/claude/round_2"] = c_link
-        r = score(m, root)
+        r = sc(m)
         expect("symlink at slot path -> INTEGRITY_FAIL read", r["counts"]["integrity_fail"], 1)
 
         m = full_manifest()
         m["sources"]["A/claude/round_1"] = c_alarm
         m["slots"][[i for i, s in enumerate(m["slots"]) if (s["arm"], s["round"], s["instance"]) == ("A", 1, 0)][0]]["sha256"] = hashlib.sha256(tiny).hexdigest()
         ref.SABOTAGE = True
-        r = score(m, root)
+        r = sc(m)
         ref.SABOTAGE = False
         expect("ALARM -> P1 IMPLEMENTATION_ERROR, P3 REFUTED", (r["P1"], r["P3"]), ("IMPLEMENTATION_ERROR", "REFUTED"))
+
+        def provenance(name, m, **kw):
+            try:
+                sc(m, **kw)
+                expect(name, "scored", "PROVENANCE_INVALID")
+            except rcpt.ReceiptInvalid:
+                expect(name, "PROVENANCE_INVALID", "PROVENANCE_INVALID")
+
+        m = full_manifest()
+        provenance("older commit substituted in manifest", m,
+                   lines=receipts_for({**m["sources"], "A/claude/round_1": c_alarm}))
+        tree_sha = plumb("rev-parse", c_full + "^{tree}")
+        provenance("tree object as receipt", {**m, "sources": {**m["sources"], "A/claude/round_1": tree_sha}})
+        provenance("17 of 18 receipts", m, lines=receipts_for(m["sources"])[1:])
+        provenance("receipt not authored by the bot", m, author="someone")
+        provenance("second receipt for a session", m, lines=receipts_for(m["sources"]) + receipts_for(m["sources"])[:1])
+        first = receipts_commit(receipts_for(m["sources"]) + [{"session": "A/claude/round_1", "sha": c_alarm}])
+        provenance("receipt line deleted later (not append-only)", m, parent=first)
+        m2 = full_manifest()
+        unparse = b"{not json"
+        p = root / canonical_path("A", "claude", 1, 0)
+        p.write_bytes(unparse)
+        c_bad = commit("unparseable")
+        p.write_bytes(good)
+        commit("restore 3")
+        m2["sources"]["A/claude/round_1"] = c_bad
+        m2["slots"][[i for i, x in enumerate(m2["slots"]) if (x["arm"], x["round"], x["instance"]) == ("A", 1, 0)][0]]["sha256"] = hashlib.sha256(unparse).hexdigest()
+        r = sc(m2)
+        expect("unparseable not counted as CHECKED", (r["counts"]["checked"], "UNPARSEABLE" in {x["result"] for x in r["records"]}), (53, True))
+        m3 = full_manifest()
+        m3["slots"][0]["sha256"] = "0" * 64
+        r = sc(m3)
+        expect("Q1 UNKNOWN on integrity failure, P1 not counted", (r["Q1"].split()[0], verdict_lines(r)[0][-2].endswith("of 2 as registered")), ("UNKNOWN", True))
     print(f"  {len(fails)} failure(s)")
     return not fails
 
@@ -421,6 +492,9 @@ def main(argv):
         r = score(json.loads(raw, object_pairs_hook=no_duplicate_keys), ROOT, raw)
     except (ManifestInvalid, ValueError) as e:
         print(f"MANIFEST_INVALID {e}")
+        return 2
+    except rcpt.ReceiptInvalid as e:
+        print(f"PROVENANCE_INVALID {e}")
         return 2
     lines, canon = verdict_lines(r)
     print(f"MANIFEST {r['manifest_sha256']}")
