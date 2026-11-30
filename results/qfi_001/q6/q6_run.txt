@@ -1,0 +1,105 @@
+QFI-001 Q6 (test) run; sabotage=False; python 3.13.18; numpy 2.5.3; torch 2.15.0+cpu; transformers 5.24.1; threads 2; float64; softmax kept in float64 (in-memory patch)
+Q5 results file results/qfi_001/q5/rerun_a3/results.json sha256 a2af0db90934bb60eeb85efd5db5cb073ed5f522157268347d162085957a6a32
+G12 fixture (invented errors; e_A^2 = 1, e_B^2 = 0.75 on 12 shared pairs for both models)
+shared only              amend1(own N): step0 MSE 1 d 0.00 k 0/12 p 1.0
+                         scale on P:        d 0.00 k 0/12 p 1.0
+add 12 step0-only A2=9   amend1(own N): step0 MSE 5 d 0.20 k 12/12 p 0.000244140625
+                         scale on P:        d 0.00 k 0/12 p 1.0
+empty P: H2-P UNDECIDABLE (empty P)
+SSE_A(P) = 0 on step0: H2-P UNDECIDABLE (zero denominator)
+extra self-checks (not registered): 13 of 13
+G12: PASS
+G0 public: rc=0 ['cases 8, failed 0, impl qfi_ref, numpy 2.5.3']; must-fail: rc=1 ['cases 3, failed 3, impl qfi_ref, numpy 2.5.3'] -> PASS
+R1 trained (main, step143000): rev cf967c0a9a04 identities MATCH
+R1 untrained (step0): rev 56079904bb80 identities MATCH
+G1 identities (lines above are q3_run.load_models' own, labelled R1) True; pair list sha256 ad19d82764d30b7ede6c720f60f51407b790892a0ae3be2760b33b0109c247a4 dev 123 test 241 -> PASS
+G2 attention dtypes ['torch.float64', 'torch.float64', 'torch.float64', 'torch.float64', 'torch.float64', 'torch.float64']; weight not float32-representable at 6 of 6 layers; patch installed True; explore point F_Q(h)=1.527322798e-01 F_Q(h')=1.527322851e-01 rel 3.469e-08 -> PASS
+G3 C-NOISE (Q3 pair 0, theta 0.5, both models, 3 repeats): nu 0.000e+00 nu_rel 0.000e+00 (predicted 0); last-position logits max|d| 0.000e+00 (descriptive)
+stage 0: dlambda 1.221e-15 over 462 points; terms 1e-6, 1e4*dlambda 1.221e-11, 1e4*nu_rel 0.000e+00; tau_q4 = 1e-06 (set by 1e-6); registered tau (absolute nu) = 1e-06
+Q6 uses Q5's tau_q4 = 1e-06 and registered tau = 1e-06 (this run's stage 0 is printed above for comparison)
+S1 commuting: F_Q=0.609999998717 F_C=0.609999998717 F_R=0.000e+00 (Var_p(a)=0.610000000000) -> PASS
+S2 rotation (0,1): F_Q=0.199999999333 F_C=0.000e+00 F_R=0.199999999333 (expect F_Q 0.200000000000) -> PASS
+S3 rotation into kernel (1,3): F_Q=1.199999996000 F_C=0.000e+00 F_R=1.199999996000 split_resolved=False split_resolved_support=True (expect F_Q 1.200000000000, False, True) -> PASS
+S3 (Q4 flag, exact drho): F_Q=1.200000000000 (expect 1.2) split_resolved_q4=True (expect True) -> PASS
+N1 support tie p=(0.4,0.4,0.2), d=5: split_resolved_q4=False (expect False) -> PASS
+N2 p=(1-d, d, 0, 0), d=2.5e-13: split_resolved_support=True (expect True) split_resolved_q4=False (expect False; structural zeros 3, d - n = 2) -> PASS
+U0 distinct rows: n 7 n_distinct 7 rank 7 zeros 121 | registered (d-n) True (expect True) | amended (d-n_distinct) True (expect True) -> PASS
+U1 row 6 = row 1 exactly: n 7 n_distinct 6 rank 6 zeros 122 | registered (d-n) False (expect False) | amended (d-n_distinct) True (expect True) -> PASS
+U2 row 6 = row 1 + 1e-9 noise: n 7 n_distinct 7 rank 7 zeros 122 | registered (d-n) False (expect False) | amended (d-n_distinct) False (expect False) -> PASS
+U3 row 6 = row 1 + row 2: n 7 n_distinct 7 rank 6 zeros 122 | registered (d-n) False (expect False) | amended (d-n_distinct) False (expect False) -> PASS
+G9 S1-S3, S3 (Q4 flag), N1, N2, U0-U3 (Amendment 3) -> PASS
+G10 scale invariance (x1e3): max|d rho| 1.110e-16 max|d drho| 1.214e-17 max rel dF 3.120e-14 flag unchanged True -> PASS
+G6 residual <= 1e-10 max(1, F_Q), |tr rho - 1| <= 1e-12, raw rho symmetric to 1e-14 (I2), finite: 37114 of 37114; worst residual 2.220e-14 tr_err 6.661e-16 sym_err 0.000e+00 -> PASS
+G11 |F_out - Var_p(dz)| <= 1e-8 F_out at usable points: 37114 of 37114; worst relative 3.353e-12 -> PASS
+G4 (all terms) passes: trained (main, step143000) 18557, untrained (step0) 18557 of 18557 each
+G5 split_resolved_q4: trained (main, step143000) 18557, untrained (step0) 18557 of 18557 each
+points whose split_resolved_q4 differs between tau_q4 and the registered tau: 0
+G5 registered rule (d - n zeros, Amendment 3 item 3): trained (main, step143000) 18414, untrained (step0) 18414 of 18557 each
+flag changes d - n -> d - n_distinct, trained (main, step143000): L0 143 {'F6': 143} (repeated rows at 143); L1 0; L2 0; L3 0; L4 0; L5 0; L6 0
+flag changes d - n -> d - n_distinct, untrained (step0): L0 143 {'F6': 143} (repeated rows at 143); L1 0; L2 0; L3 0; L4 0; L5 0; L6 0
+G4b report (Amendment 1 item 1), per model:
+  trained (main, step143000): G4 passes 18557; F_C fail G4b 0 max|dln| 4.712e-06; F_R fail G4b 0 max|dln| 5.650e-06; S fail G4b 0 max|dln| 5.378e-06; F_out fail G4b 0 max|dln| 1.313e-06
+  untrained (step0): G4 passes 18557; F_C fail G4b 0 max|dln| 9.905e-07; F_R fail G4b 0 max|dln| 2.043e-07; S fail G4b 0 max|dln| 2.082e-07; F_out fail G4b 0 max|dln| 1.307e-07
+EXCLUSIONS (Amendment 1 item 4). Point counts failing each term; pairs usable (>= 9 of 11), usable ignoring the F_out terms, and excluded only by an F_out term
+model  L  pts usable    g4_FQ    g4_FC    g4_FR  g4_Fout   g4b_FC   g4b_FR    g4b_S g4b_Fout       g5    fl_FC    fl_FR     fl_S  fl_Fout  pairs usable noFout onlyFout lt9
+trained 0 2651   2651        0        0        0        0        0        0        0        0        0        0        0        0        0    241    241    241        0   0
+trained 1 2651   2651        0        0        0        0        0        0        0        0        0        0        0        0        0    241    241    241        0   0
+trained 2 2651   2651        0        0        0        0        0        0        0        0        0        0        0        0        0    241    241    241        0   0
+trained 3 2651   2651        0        0        0        0        0        0        0        0        0        0        0        0        0    241    241    241        0   0
+trained 4 2651   2651        0        0        0        0        0        0        0        0        0        0        0        0        0    241    241    241        0   0
+trained 5 2651   2651        0        0        0        0        0        0        0        0        0        0        0        0        0    241    241    241        0   0
+trained 6 2651   2651        0        0        0        0        0        0        0        0        0        0        0        0        0    241    241    241        0   0
+step0   0 2651   2651        0        0        0        0        0        0        0        0        0        0        0        0        0    241    241    241        0   0
+step0   1 2651   2651        0        0        0        0        0        0        0        0        0        0        0        0        0    241    241    241        0   0
+step0   2 2651   2651        0        0        0        0        0        0        0        0        0        0        0        0        0    241    241    241        0   0
+step0   3 2651   2651        0        0        0        0        0        0        0        0        0        0        0        0        0    241    241    241        0   0
+step0   4 2651   2651        0        0        0        0        0        0        0        0        0        0        0        0        0    241    241    241        0   0
+step0   5 2651   2651        0        0        0        0        0        0        0        0        0        0        0        0        0    241    241    241        0   0
+step0   6 2651   2651        0        0        0        0        0        0        0        0        0        0        0        0        0    241    241    241        0   0
+usable points by frame (trained / step0), summed over layers:
+  F1: 6083/6083  6083/6083
+  F2: 5698/5698  5698/5698
+  F3: 2233/2233  2233/2233
+  F4: 2695/2695  2695/2695
+  F5: 847/847  847/847
+  F6: 1001/1001  1001/1001
+LAYER PROFILE (descriptive): median F_R/F_Q over usable points, by model and layer
+  trained (main, step143000): L0 9.559e-01  L1 9.895e-01  L2 9.856e-01  L3 9.843e-01  L4 9.859e-01  L5 9.847e-01  L6 9.856e-01
+  untrained (step0): L0 9.219e-01  L1 9.902e-01  L2 9.890e-01  L3 9.883e-01  L4 9.882e-01  L5 9.873e-01  L6 9.870e-01
+trained usable point share by layer: L0 1.0000 L1 1.0000 L2 1.0000 L3 1.0000 L4 1.0000 L5 1.0000 L6 1.0000
+G8 cost: main run wall 776.7 s (12.95 min); forward passes 26510, median 5.83 ms, total 160.4 s; peak RSS 960 MiB
+  trained real (test, frozen dev coefficients): G 0.254904 k 159/241 p 3.98826e-07 frames>0 5 of 6 (tail 0.1094) a=True b=True c=True -> HOLDS
+      frame gains: F1 0.0238 F2 0.3962 F3 0.3938 F4 0.2770 F5 0.3309 F6 -0.7428
+  trained pc   (test, frozen dev coefficients): G 0.930968 k 179/241 p 1.19804e-14 frames>0 6 of 6 (tail 0.0156) a=True b=True c=True -> HOLDS
+      frame gains: F1 0.7909 F2 0.7408 F3 0.9449 F4 0.8941 F5 0.9898 F6 0.9303
+  trained nc   (test, frozen dev coefficients): G -0.024766 k 116/241 p 0.74022 frames>0 3 of 6 (tail 0.6562) a=False b=False c=False -> FAILS
+      frame gains: F1 0.0279 F2 -0.0245 F3 -0.0806 F4 0.0672 F5 -1.3722 F6 0.1817
+  step0 real (test, frozen dev coefficients): G 0.113533 k 131/241 p 0.0987676 frames>0 4 of 6 (tail 0.3438) a=True b=False c=True -> CONTESTED
+      frame gains: F1 0.2307 F2 0.1167 F3 -0.0570 F4 0.1619 F5 0.3053 F6 -0.4377
+  step0 pc   (test, frozen dev coefficients): G 0.895499 k 194/241 p 1.06061e-22 frames>0 6 of 6 (tail 0.0156) a=True b=True c=True -> HOLDS
+      frame gains: F1 0.8692 F2 0.9138 F3 0.9049 F4 0.9163 F5 0.9125 F6 0.6968
+  step0 nc   (test, frozen dev coefficients): G 0.000560 k 121/241 p 0.5 frames>0 3 of 6 (tail 0.6562) a=False b=False c=False -> FAILS
+      frame gains: F1 0.0048 F2 -0.0108 F3 -0.0082 F4 0.0092 F5 -0.0185 F6 0.0299
+  H2-P: |P| 241 k 125 p 0.303209 median d 0.0326967 -> FAILS
+  H2-own: k 125 p 0.303209 median d 0.0326967 -> FAILS
+  d_i (H2-P): -0.2458 -0.08467 -0.1302 -1.032 0.07934 0.1799 -0.07554 0.3912 -0.7574 -0.1987 -0.5499 0.3809 -1.231 0.3453 0.05882 -0.3048 -2.207 -0.3035 -0.2169 0.1897 -0.5351 -0.4525 -0.4494 -0.1037 -1.238 0.5782 -0.4863 0.7334 0.281 0.1057 -0.1379 -0.2786 -0.7011 -0.4686 -0.5256 -0.9084 0.009797 -0.07049 -1.162 -1.07 0.2005 -0.3561 -1.252 -0.05011 -0.0955 0.0327 -0.9696 -0.7739 0.3303 0.5837 0.1999 -0.1226 -0.9334 -0.03346 -0.6551 -0.06801 0.4121 -0.7793 0.7485 -0.1059 -0.06976 0.0317 0.05529 -0.1692 -0.07433 -0.222 0.5005 0.1833 0.2904 -0.431 1.269 -0.02042 0.06867 -0.2004 0.5575 -1.284 0.417 0.255 0.911 -0.5965 -0.6878 -0.2808 -0.1532 -0.7217 0.5939 -0.1363 1.013 0.3031 -0.156 0.9665 -0.002481 -0.5254 -0.6225 -0.6366 0.7173 -1.041 1.175 0.3836 0.6794 0.02323 0.6049 0.2606 -0.1019 0.009425 0.5192 -4.261 0.3517 0.2999 -0.009502 -0.321 0.3322 0.1614 1.057 -0.4643 -1.381 -0.3818 0.2405 -1.986 0.1058 0.1664 0.2141 0.1805 -0.575 1.195 0.3195 0.1581 -0.0879 0.3636 -0.3253 -0.6748 -0.6007 0.2043 0.9557 0.0909 -0.1954 0.4046 -0.3221 -0.06302 -0.6352 -0.2705 -0.4896 -1.161 2.403 0.697 0.2391 -0.1788 1.786 0.5247 0.123 0.1911 0.1909 1.246 -0.2226 -0.2054 0.4075 1.333 0.12 0.9503 -1.133 1.881 3.527 0.1299 0.7649 0.4623 1.12 -2.32 1.592 0.2552 0.7062 -0.2486 -0.2376 0.304 2.59 0.1146 1.064 0.7493 1.948 1.392 -0.3951 0.4624 1.13 0.4035 1.586 0.5975 1.116 -0.2056 1.246 0.4146 -0.521 1.206 0.7728 3.056 0.8173 -0.2404 -0.3224 0.6855 1.033 0.3876 -0.2279 0.2346 0.3523 1.923 1.103 1.534 0.9356 2.167 0.08297 -0.02114 -0.1831 0.6737 -0.3716 -1.828 0.4942 -1.053 -1.129 0.7636 -1.599 -1.35 -2.121 11.89 -0.8598 -1.884 -0.9254 -1.325 6.893 0.6075 -1.035 7.442 -1.729 -0.1769 -1.16 -0.1535 0.1995 -1.13 -1.782 -0.5257 0.9765 0.1144 -0.2579 0.5209 0.5239
+share of otherwise-usable test pairs at l* excluded only by an F_out term: trained (main, step143000) 0.0000, untrained (step0) 0.0000 -> OUTCOME-SCREENED False
+G7 second process: rc=0 digest 7498137c7f73245bdcabb077e944a5a56b84d475d01fcbfbddb1ddd46c164adf (766.2 s); this process 7498137c7f73245bdcabb077e944a5a56b84d475d01fcbfbddb1ddd46c164adf
+G12: PASS
+G0: PASS
+G1: PASS
+G2: PASS
+G3: PASS
+G4: PASS
+G5: PASS
+G6: PASS
+G7: PASS
+G8: PASS
+G9: PASS
+G10: PASS
+G11: PASS
+Q6 VERDICT CONTESTED (H1 trained HOLDS, H1 step0 CONTESTED)
+  registered rule (Q4_PREREG): LEARNED; Amendment 1 rule (H2-own): INDETERMINATE
+interchange: results/qfi_001/q6/interchange_subset.npz sha256 22165d148acad0acb15064e8c23c626f9a4ded8e3704a46ac725c12107d30fb5 (481776 bytes)
+results: results/qfi_001/q6/results.json sha256 6cce420624d8d06a19bde6e9b44e7132954240ef1d18643f302a748b29e122dc
+DIGEST 7498137c7f73245bdcabb077e944a5a56b84d475d01fcbfbddb1ddd46c164adf
