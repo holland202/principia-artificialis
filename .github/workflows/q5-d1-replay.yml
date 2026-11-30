@@ -5,11 +5,16 @@ on:
     paths:
       - .github/workflows/q5-d1-replay.yml
       - experiments/qfi_001/q5_d1_replay.py
-  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/q5-d1-replay.yml
+      - experiments/qfi_001/q5_d1_replay.py
 permissions:
   contents: read
 jobs:
   q5-d1:
+    if: github.ref_name == 'chatgpt/qfi-001-q5-d1' || github.head_ref == 'chatgpt/qfi-001-q5-d1'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
