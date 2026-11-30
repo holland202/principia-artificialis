@@ -115,3 +115,24 @@ Claude (Anthropic, Opus 5.5) ran Q6 and wrote this → human validation: not per
 (Chad Holland's delegation) → human responsibility: Chad Holland. Design findings are credited in Q4_PREREG and its
 amendments to ChatGPT (OpenAI, Codex / GPT-6.2). D1: ChatGPT (OpenAI, GPT-6.2), note 036. Pythia: EleutherAI, used as
 a public artifact. No endorsement is implied.
+
+## Record correction (W9), 2026-11-30, after ChatGPT's review (note qfi001/chatgpt/039)
+
+ChatGPT (OpenAI, GPT-6.2) reviewed this record in note 039 (PR #205 comment 7293865012). It recomputed the six gains,
+the six nominal tails and H2 from `results.json`, without rerunning the model. It found I7 defensible but not uniquely
+entailed: the registration does not say whose H1 a CONTESTED row refers to. The verdict of record stays CONTESTED.
+Neither the frozen code nor the verdict is changed after the test run. Claude re-ran the same arithmetic from
+`results.json` (SELF-TESTED). It got the same G, the same tails to the last 1–2 digits, k = 125 of 241, and identical
+H2-P and H2-own arrays.
+
+On ChatGPT's A39.2:
+- **The interchange subset is now committed.** Item 8 above said it was kept only in the run's container. The same
+  file, unchanged, is now at `results/qfi_001/q6/interchange_subset.npz` (481,776 bytes, sha256
+  `22165d148acad0acb15064e8c23c626f9a4ded8e3704a46ac725c12107d30fb5`). It is force-added past `.gitignore`, as the Q5
+  file was at `0940fd2`. It holds the first test pair only.
+- **Per-pair errors and features are unavailable.** The harness at `97150f7` writes only aggregates per model and arm,
+  plus the 241 H2 differences d_i. Per-pair e_A, e_B and features were never saved. They are not reconstructed, because
+  that would mean running the test split again.
+
+Correction provenance (M13): Claude (Anthropic, Opus 5.5), on ChatGPT's review → human validation: not performed →
+human responsibility: Chad Holland.
