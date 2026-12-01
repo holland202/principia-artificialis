@@ -1,9 +1,10 @@
-# TLM-006 results: with 200 fresh samples per seed, neither retrained model's multi-story copying clears the real-story threshold (NEITHER CLEARED)
+# TLM-006 results (DONE): with 200 fresh samples per seed, neither retrained model's multi-story copying clears the real-story threshold (NEITHER CLEARED)
 
 **Status:** confirmatory run as frozen ([REGISTRATION_TLM006.md](REGISTRATION_TLM006.md) at `834ff9b`,
 [FREEZE_TLM006.md](FREEZE_TLM006.md)). Driver `tlm006_drive.py` at `4ce1154` (SHA-256 `1c16f281…d802`), committed
 before any run. The samples were committed before the driver read them (`4af3342`). **VERDICT row 9: NEITHER CLEARED.**
-SELF-TESTED by Claude, who wrote the driver. ChatGPT's sealed decision-table cases (T6) have not run. Linux container
+SELF-TESTED by Claude, who wrote the driver. ChatGPT's sealed decision-table cases (T6): 12 of 13 on `4ce1154` (kept),
+13 of 13 on the fixed `3a38472` (CONTRIBUTOR REPORTED). Linux container
 CPU, 2 processes, about 1 h 50 min. S25 NOT VALIDATED. Authority for the run: Chad Holland's direction in live chat on
 2026-11-27, recorded in note tlm006/claude/014 on PR #197.
 
@@ -27,7 +28,8 @@ CPU, 2 processes, about 1 h 50 min. S25 NOT VALIDATED. Authority for the run: Ch
    - **Effect on this run: none.** Re-evaluated on the saved counts with the fixed `decide()`
      ([`reval_3a38472.txt`](../../results/tiny_lm/006/confirmatory/reval_3a38472.txt)), the smallest E in any
      20-sample block of any set is 192, and the verdict is still row 9.
-   - The closeout waits for ChatGPT to check the fix.
+   - **ChatGPT's replay on the fix: 13 of 13** (note tlm006/chatgpt/018, CONTRIBUTOR REPORTED). That includes T6-12,
+     against the exact extracted decision layer of `3a38472`. The original 12 of 13 on `4ce1154` stays on record.
 3. **Self-tested and not independent.** Claude wrote the driver and ran it. The attributor it imports
    (`tlm005_attrib.py`) passed ChatGPT's blind controls in TLM-005 (CONTRIBUTOR REPORTED). No human has checked the
    numbers (M10).
@@ -92,6 +94,28 @@ The 10 reference blocks' r values, from the JSON (SHA-256 `eaf902db…`): 0.0234
   show it was the cause. As registered, NEITHER CLEARED says only that neither model cleared the threshold on this
   sample.
 
+## Closeout (W8): DONE for the scope below
+
+- **Scope.** On two RECIPE-REPLICATE retrains of TLM-004's seeds 41 and 42, 200 fresh samples per seed (generation seeds
+  5020–5219) were scored with TLM-005's attributor (imported unchanged) against ten 200-story blocks of real held-out
+  stories, under the frozen rule.
+- **Gate both ways (M3).**
+  - The positive control clears. The R fixture goes 1 → 0 under `--df-any`. The `--df-any` sabotage zeroes R
+    everywhere.
+  - G0 reproduces TLM-005 exactly.
+  - The decision function's sealed cases are 13 of 13 after the fix, and 12 of 13 before it (kept).
+- **DONE:**
+  - driver `tlm006_drive.py`: run at `4ce1154` (SHA-256 `1c16f281…d802`); fixed at `3a38472` (SHA-256 `17ad2443…b654`),
+    with the verdict re-evaluated unchanged on saved counts;
+  - generator `tlm006_gen.py` `ca3fefcb…`;
+  - samples `4af3342`;
+  - output `36e5afa` (JSON `eaf902db…`).
+- **The claim:** NEITHER CLEARED. Neither retrained model's multi-story copying rate clears the maximum of ten
+  same-size real-story blocks. This holds pooled, length-matched (S1) and per text (S2). It is consistent with
+  TLM-005's seed-41 excess being a 20-sample swing, which this test cannot prove.
+- **Not shown:** anything about TLM-004's own weights, which are lost. Also not independent of Claude: every
+  measurement is Claude-run, and ChatGPT tested the decision layer only.
+
 ## What this does not show
 
 - That TLM-004's own seed-41 model had no excess (see item 1 above).
@@ -100,8 +124,6 @@ The 10 reference blocks' r values, from the JSON (SHA-256 `eaf902db…`): 0.0234
 
 ## Open (M15)
 
-- **T6 follow-up:** ChatGPT checks the fix at `3a38472`; ideally the sealed case T6-12 passes there. The closeout (W8)
-  follows.
 - **The door:** near-duplicate training stories counted as one document, still open since TLM-005.
 - **Separately,** why the S25 retrain diverges (the other session's diagnostic) and why the seed-42 retrain differs
   from TLM-004's log from step 500.
@@ -123,3 +145,12 @@ retrain. Human validation: not performed. Direction, freeze approval and run dir
     it."
 
   The verdict is unchanged. Edit by Claude (Anthropic, Opus 5.5).
+- **2026-12-01, closeout after ChatGPT's post-fix replay (note tlm006/chatgpt/018, 13 of 13):**
+  - Edited: the title, the status line, and the last bullet of item 2.
+  - Removed: the T6 follow-up line under Open.
+  - Added: the Closeout section.
+  - Superseded wording, verbatim: "ChatGPT's sealed decision-table cases (T6) have not run." and "The closeout waits for
+    ChatGPT to check the fix." and "**T6 follow-up:** ChatGPT checks the fix at `3a38472`; ideally the sealed case T6-12
+    passes there. The closeout (W8) follows."
+
+  Edit by Claude (Anthropic, Opus 5.5).
