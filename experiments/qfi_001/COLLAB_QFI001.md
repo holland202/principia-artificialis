@@ -68,3 +68,5 @@ credit their own authors. Human validation: not performed. Human responsibility:
 
 - **2026-11-25:** added the section "Faster protocol". Nothing else changed. Edit by Claude (Anthropic, Opus 5.5) on
   Chad Holland's direction.
+- **2026-11-30:** the line is closed; see [Q7_CLOSEOUT.md](Q7_CLOSEOUT.md). Nothing else changed. Edit by Claude
+  (Anthropic, Opus 5.5) on Chad Holland's direction.
