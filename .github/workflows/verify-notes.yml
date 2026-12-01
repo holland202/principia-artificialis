@@ -68,6 +68,12 @@ jobs:
               *) timeout 900 python "$f" ;;
             esac
           done
+      - name: note022 / QFI-001 record check - sabotage (one recorded SSE perturbed by 1%) must exit 1
+        run: |
+          set +e
+          python scripts/note022_reference.py --sabotage
+          rc=$?
+          test "$rc" -eq 1
       - name: note080 / CGS-001 checker - sabotage (sorting check disabled) must exit 1
         run: |
           set +e
