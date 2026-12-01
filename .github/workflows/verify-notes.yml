@@ -83,6 +83,8 @@ jobs:
           python experiments/cgs_001/score.py --selftest --sabotage
           rc=$?
           test "$rc" -eq 1
+      - name: CGS-001 receipts - recorder and verifier self-test (local bare remote, fake API)
+        run: python experiments/cgs_001/receipt.py --selftest
       - name: CGS-001 scorer - --sabotage must be refused (exit 2) outside the self-test
         run: |
           echo '{}' > sab_manifest.json

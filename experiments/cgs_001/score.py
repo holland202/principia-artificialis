@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""CGS-001 scorer v4: REGISTRATION_AMENDMENT_1.md as changed by _2 and POST_FREEZE_AMENDMENT_3/_4.md. Stdlib + git.
+"""CGS-001 scorer v5: REGISTRATION_AMENDMENT_1.md as changed by _2 and POST_FREEZE_AMENDMENT_3/_4/_5.md. Stdlib + git + gh.
 
   python experiments/cgs_001/score.py --selftest              # exit 0 iff every registered test passes
   python experiments/cgs_001/score.py --selftest --sabotage   # better/worse swapped; self-test must FAIL (exit 1)
   python experiments/cgs_001/score.py MANIFEST.json           # exit 0 scored, 2 MANIFEST_INVALID (no verdict)
   (--sabotage is refused outside --selftest.)  Every file is read from git at its session's source commit, never
   from the working tree; a slot declared missing whose path exists at that commit is INTEGRITY_FAIL concealed.
-  `sources` must equal the bot-recorded round-close receipts (receipt.py) exactly, or nothing is scored (exit 2,
-  PROVENANCE_INVALID). Git replacement refs are disabled for every git call.
+  `sources` must equal the round-close receipts (receipt.py v2) exactly, each authenticated against its GitHub Actions
+  run through the API, or nothing is scored (exit 2, PROVENANCE_INVALID). Git replacement refs are disabled for every git call.
 
 Manifest (amendment 2): {"seed": str, "sources": {"<ARM>/<agent>/round_<r>": "<40-hex sha>", ... 18 sessions},
 "slots": [54 x {"arm","agent","round","instance","status": "submitted"|"missing"[, "path", "sha256"]}]}.
@@ -169,9 +169,14 @@ def p1(statuses, alarm):
     return "INSUFFICIENT_EVIDENCE"
 
 
-def score(manifest, root=ROOT, manifest_bytes=b"", receipts_ref=rcpt.RECEIPTS_REF):
+def default_verifier(root):
+    """Real scoring: receipts on the pinned ref, each authenticated against its GitHub Actions run."""
+    return rcpt.verify_receipts(root, rcpt.RECEIPTS_REF, run_check=rcpt.github_run_check(root))[0]
+
+
+def score(manifest, root=ROOT, manifest_bytes=b"", verifier=None):
     validate(manifest)
-    receipts = rcpt.verify_receipts(root, receipts_ref)
+    receipts = (verifier or (lambda: default_verifier(root)))()
     if receipts != manifest["sources"]:
         bad = sorted(k for k in receipts if receipts[k] != manifest["sources"].get(k))
         raise rcpt.ReceiptInvalid(f"manifest sources differ from receipts for {bad}")
@@ -313,14 +318,14 @@ def selftest():
         (root / link_path).write_bytes(good)
         commit("restore 2")
 
-        bot_env = {**rcpt.ENV, "GIT_AUTHOR_NAME": rcpt.BOT, "GIT_AUTHOR_EMAIL": "bot@x", "GIT_COMMITTER_NAME": "c",
+        bot_env = {**rcpt.ENV, "GIT_AUTHOR_NAME": "github-actions[bot]", "GIT_AUTHOR_EMAIL": "bot@x", "GIT_COMMITTER_NAME": "c",
                    "GIT_COMMITTER_EMAIL": "c@x"}
 
         def plumb(*a, inp=None, env=None):
             return subprocess.run(["git", "-C", d, *a], input=inp, capture_output=True, text=True, check=True,
                                   env=env or rcpt.ENV).stdout.strip()
 
-        def receipts_commit(lines, parent=None, author=rcpt.BOT):
+        def receipts_commit(lines, parent=None, author="github-actions[bot]"):
             blob = plumb("hash-object", "-w", "--stdin", inp="".join(json.dumps(x) + "\n" for x in lines))
             t1 = plumb("mktree", inp=f"100644 blob {blob}\tRECEIPTS.jsonl\n")
             t2 = plumb("mktree", inp=f"040000 tree {t1}\tcgs_001\n")
@@ -331,10 +336,9 @@ def selftest():
         def receipts_for(sources):
             return [{"session": k, "sha": v} for k, v in sorted(sources.items())]
 
-        def sc(m, lines=None, parent=None, author=rcpt.BOT):
-            c = receipts_commit(receipts_for(m["sources"]) if lines is None else lines, parent, author)
-            plumb("update-ref", "refs/heads/rcpt-test", c)
-            return score(m, root, receipts_ref="rcpt-test")
+        def sc(m, receipts=None):
+            # receipt authentication has its own tests (receipt.py --selftest); here it is injected
+            return score(m, root, verifier=lambda: dict(m["sources"]) if receipts is None else receipts)
 
         def full_manifest(src=c_full, status="submitted"):
             slots = []
@@ -352,7 +356,7 @@ def selftest():
             m = full_manifest()
             mutate(m)
             try:
-                score(m, root, receipts_ref="no-receipts-needed")  # validation runs before receipts
+                score(m, root, verifier=lambda: {})  # validation runs before receipts
                 expect(name, "scored", "MANIFEST_INVALID")
             except ManifestInvalid:
                 expect(name, "MANIFEST_INVALID", "MANIFEST_INVALID")
@@ -445,15 +449,24 @@ def selftest():
                 expect(name, "PROVENANCE_INVALID", "PROVENANCE_INVALID")
 
         m = full_manifest()
-        provenance("older commit substituted in manifest", m,
-                   lines=receipts_for({**m["sources"], "A/claude/round_1": c_alarm}))
-        tree_sha = plumb("rev-parse", c_full + "^{tree}")
-        provenance("tree object as receipt", {**m, "sources": {**m["sources"], "A/claude/round_1": tree_sha}})
-        provenance("17 of 18 receipts", m, lines=receipts_for(m["sources"])[1:])
-        provenance("receipt not authored by the bot", m, author="someone")
-        provenance("second receipt for a session", m, lines=receipts_for(m["sources"]) + receipts_for(m["sources"])[:1])
-        first = receipts_commit(receipts_for(m["sources"]) + [{"session": "A/claude/round_1", "sha": c_alarm}])
-        provenance("receipt line deleted later (not append-only)", m, parent=first)
+        provenance("older commit substituted in manifest", m, receipts={**m["sources"], "A/claude/round_1": c_alarm})
+        provenance("17 of 18 receipts", m, receipts=dict(list(m["sources"].items())[1:]))
+
+        def raises():
+            raise rcpt.ReceiptInvalid("verifier refused")
+        try:
+            score(m, root, verifier=raises)
+            expect("verifier refusal stops scoring", "scored", "PROVENANCE_INVALID")
+        except rcpt.ReceiptInvalid:
+            expect("verifier refusal stops scoring", "PROVENANCE_INVALID", "PROVENANCE_INVALID")
+        # cgs/chatgpt/011's counterexample against the real verifier: 18 old-style rows, bot author label, no runs
+        forged = receipts_commit(receipts_for(m["sources"]))
+        plumb("update-ref", "refs/heads/rcpt-forged", forged)
+        try:
+            rcpt.verify_receipts(root, "rcpt-forged", run_check=None)
+            expect("18 bot-labelled rows, no close markers, no runs", "accepted", "PROVENANCE_INVALID")
+        except rcpt.ReceiptInvalid:
+            expect("18 bot-labelled rows, no close markers, no runs", "PROVENANCE_INVALID", "PROVENANCE_INVALID")
         m2 = full_manifest()
         unparse = b"{not json"
         p = root / canonical_path("A", "claude", 1, 0)
@@ -489,7 +502,7 @@ def main(argv):
         return 2
     raw = pathlib.Path(args[0]).read_bytes()
     try:
-        r = score(json.loads(raw, object_pairs_hook=no_duplicate_keys), ROOT, raw)
+        r = score(json.loads(raw, object_pairs_hook=no_duplicate_keys), ROOT, raw)  # default_verifier: GitHub runs
     except (ManifestInvalid, ValueError) as e:
         print(f"MANIFEST_INVALID {e}")
         return 2
