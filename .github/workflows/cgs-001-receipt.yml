@@ -1,0 +1,71 @@
+name: cgs-001-receipt
+# Records one CGS-001 round-close receipt (POST_FREEZE_AMENDMENT_4.md as changed by _5.md).
+# Dispatch after a session commits its round_<r>/session.json. Input: <ARM>/<agent>/round_<r>, e.g. D/claude/round_1.
+# namespace=test accepts only T/claude/round_1..3 (branch exp/cgs-001-T-claude) and writes to cgs-001-receipts-test.
+# The receipt line is also uploaded as this run's artifact; the scorer verifies the run and the artifact via the API.
+# The recorder is taken from the dispatch commit (github.sha), never from a later main.
+on:
+  workflow_dispatch:
+    inputs:
+      session:
+        description: "<ARM>/<agent>/round_<r>"
+        required: true
+      namespace:
+        description: "study or test"
+        required: true
+        default: test
+        type: choice
+        options: [test, study]
+permissions:
+  contents: write
+concurrency:
+  group: cgs-001-receipts-${{ inputs.namespace }}
+  cancel-in-progress: false
+jobs:
+  receipt:
+    runs-on: ubuntu-latest
+    env:
+      SESSION: ${{ inputs.session }}
+      NS: ${{ inputs.namespace }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}   # the dispatch commit: the same revision the scorer looks up from the run record
+          fetch-depth: 0
+      - name: log the recorder revision
+        run: |
+          echo "checked-out SHA: $(git rev-parse HEAD)   run head_sha: $GITHUB_SHA"
+          echo "recorder blob: $(git rev-parse HEAD:experiments/cgs_001/receipt.py)"
+          echo "workflow blob: $(git rev-parse HEAD:.github/workflows/cgs-001-receipt.yml)"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: switch to the receipts branch (create it if absent), keeping main's recorder
+        run: |
+          if [ "$NS" = study ]; then RB=cgs-001-receipts; else RB=cgs-001-receipts-test; fi
+          echo "RB=$RB" >> "$GITHUB_ENV"
+          cp experiments/cgs_001/receipt.py "$RUNNER_TEMP/receipt.py"
+          if git ls-remote --exit-code origin "refs/heads/$RB"; then
+            git fetch origin "$RB"
+            git checkout -B "$RB" "origin/$RB"
+          else
+            git checkout --orphan "$RB"
+            git rm -rfq .
+          fi
+      - name: record the close commit
+        run: |
+          if [ "$NS" = study ]; then FLAG=""; else FLAG="--test"; fi
+          python "$RUNNER_TEMP/receipt.py" record "$SESSION" $FLAG
+          echo "ART=cgs-001-receipt-${SESSION//\//-}" >> "$GITHUB_ENV"
+      - name: upload the receipt line as this run's artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.ART }}
+          path: receipt.json
+          retention-days: 90
+      - name: commit and push the receipt
+        run: |
+          rm -f receipt.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiments/cgs_001/
+          git commit -m "CGS-001 receipt ($NS): $SESSION"
+          git push origin "$RB"
