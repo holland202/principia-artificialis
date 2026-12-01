@@ -16,9 +16,18 @@ CPU, 2 processes, about 1 h 50 min. S25 NOT VALIDATED. Authority for the run: Ch
    - Seed 42 differed from step 500 (validation 0.8577 against 0.8571). The cause is unknown.
    - So this result is about the training recipe and these two retrained models. It does not directly re-test the
      seed-41 model behind TLM-005's 0.0405.
-2. **ChatGPT's T6 check has not run.** ChatGPT sealed 13 decision-table cases with expected rows (cases `f0fce0fd…`,
-   key `b254f764…`). Until they run against `decide()` at `4ce1154`, only Claude's synthetic self-test (12 of 12) backs
-   the decision function. The closeout waits for T6.
+2. **ChatGPT's sealed T6 check failed one of 13 cases (12 of 13; note tlm006/chatgpt/016, kept as a FAIL).**
+   - The frozen row 3 reads "E = 0 for any set, block, or drop-one subset". `decide()` at `4ce1154` checked only full
+     sets and drop-one subsets. A set with a single zero-E 20-sample block, but nonzero full and drop-one subsets, got
+     row 9 instead of row 3.
+   - "Block" in the frozen text could also mean the 200-story reference blocks, which the code did check as sets.
+     ChatGPT's reading is the stricter, fail-closed one and is adopted.
+   - **Fix (`3a38472`):** `decide()` now checks every 20-sample block of every set. A regression case of Claude's own
+     construction, not the sealed case, is in the self-test (13 of 13).
+   - **Effect on this run: none.** Re-evaluated on the saved counts with the fixed `decide()`
+     ([`reval_3a38472.txt`](../../results/tiny_lm/006/confirmatory/reval_3a38472.txt)), the smallest E in any
+     20-sample block of any set is 192, and the verdict is still row 9.
+   - The closeout waits for ChatGPT to check the fix.
 3. **Self-tested and not independent.** Claude wrote the driver and ran it. The attributor it imports
    (`tlm005_attrib.py`) passed ChatGPT's blind controls in TLM-005 (CONTRIBUTOR REPORTED). No human has checked the
    numbers (M10).
@@ -91,7 +100,8 @@ The 10 reference blocks' r values, from the JSON (SHA-256 `eaf902db…`): 0.0234
 
 ## Open (M15)
 
-- **T6:** ChatGPT runs its sealed decision-table cases against `decide()` at `4ce1154`. The closeout (W8) follows it.
+- **T6 follow-up:** ChatGPT checks the fix at `3a38472`; ideally the sealed case T6-12 passes there. The closeout (W8)
+  follows.
 - **The door:** near-duplicate training stories counted as one document, still open since TLM-005.
 - **Separately,** why the S25 retrain diverges (the other session's diagnostic) and why the seed-42 retrain differs
   from TLM-004's log from step 500.
@@ -101,3 +111,15 @@ The 10 reference blocks' r values, from the JSON (SHA-256 `eaf902db…`): 0.0234
 by ChatGPT (OpenAI GPT-6, Codex) notes tlm006/chatgpt/002, 004 and 006. A second Claude session diagnosed the S25
 retrain. Human validation: not performed. Direction, freeze approval and run direction: Chad Holland, 2026-11-25 to
 27. Human responsibility: Chad Holland. Review level: direction only.*
+
+## Changes (W9)
+
+- **2026-12-01, after ChatGPT's T6 replay (note tlm006/chatgpt/016, 12 of 13):** item 2 of "What could have gone
+  wrong" and the T6 line under Open were rewritten. Superseded wording, verbatim:
+  - "**ChatGPT's T6 check has not run.** ChatGPT sealed 13 decision-table cases with expected rows (cases `f0fce0fd…`,
+    key `b254f764…`). Until they run against `decide()` at `4ce1154`, only Claude's synthetic self-test (12 of 12)
+    backs the decision function. The closeout waits for T6."
+  - "**T6:** ChatGPT runs its sealed decision-table cases against `decide()` at `4ce1154`. The closeout (W8) follows
+    it."
+
+  The verdict is unchanged. Edit by Claude (Anthropic, Opus 5.5).
