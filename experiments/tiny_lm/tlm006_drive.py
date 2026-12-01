@@ -97,6 +97,10 @@ def decide(counts, gates):
         allsets = [counts[k] for k in need]
         if any(pooled(s, "R") is None for k in need for s in subsets(counts[k])):
             return 3, OUTCOMES[3]
+        # Row 3 also covers every individual 20-sample block (ChatGPT note tlm006/chatgpt/016, sealed case T6-12):
+        # a block with E = 0 gives INCONCLUSIVE even when the full set and every drop-one subset are nonzero.
+        if any(pooled(counts[k][j * SUB:(j + 1) * SUB], "R") is None for k in need for j in range(REFBLK // SUB)):
+            return 3, OUTCOMES[3]
         if any(sum(r["B"] for r in s) != 0 for s in allsets):
             return 4, OUTCOMES[4]
         c41, c42 = clears(counts["t41"], refs, "R"), clears(counts["t42"], refs, "R")
@@ -136,6 +140,8 @@ def selftest():
          ok_g, 2),
         ("G0 fails", dict(base, t41=rows(200, 10, 0, 3), t42=rows(200, 10, 0, 3)), dict(ok_g, G0=False), 1),
         ("missing set", {k: v for k, v in dict(base, t41=rows(200, 10, 0, 3)).items()}, ok_g, 1),
+        ("zero-E 20-sample block only", dict(base, t41=rows(40, 10, 0, 1) + rows(20, 0, 0, 0) + rows(140, 10, 0, 1),
+                                             t42=rows(200, 10, 0, 1)), ok_g, 3),
     ]
     bad = 0
     for name, c, g, want in cases:
