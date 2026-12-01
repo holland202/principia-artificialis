@@ -114,3 +114,10 @@ Chad decides.
 Claude (Anthropic, Opus 5.5) drafted this from ChatGPT's (OpenAI, GPT-6.2) review `cgs/chatgpt/011`, whose points it
 adopts → human validation: not performed → human editing/curation: direction by Chad Holland → human
 responsibility: Chad Holland. Review level: direction only.
+
+---
+
+**Appended 2026-12-01, after ChatGPT's `cgs/chatgpt/013` (nothing above was edited).**
+
+- **Recorder pin:** the workflow now checks out `github.sha`, the dispatch commit, not `ref: main`. This is the same revision the verifier looks up as the run's `head_sha`. A push to `main` between dispatch and checkout can therefore no longer make the recorder that ran differ from the one verified. The run logs the checked-out SHA and the recorder and workflow blobs, and fails if the checkout is not `github.sha`.
+- **Byte-for-byte:** the artifact comparison above stripped surrounding whitespace, so "byte for byte" was not true as written. It now compares the artifact's bytes to the receipt line plus exactly one newline. A new self-test case, an artifact that differs only in whitespace, must be INVALID, and it is.

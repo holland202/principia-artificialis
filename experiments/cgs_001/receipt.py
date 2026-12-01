@@ -155,8 +155,8 @@ def github_run_check(root, repo=REPO, api=None):
             raise ReceiptInvalid(f"run {rec['run_id']} has no single artifact {name}")
         blob = gh(f"repos/{repo}/actions/artifacts/{hit[0]['id']}/zip", raw=True)
         with zipfile.ZipFile(io.BytesIO(blob)) as z:
-            got = z.read("receipt.json").decode().strip()
-        if got != line.strip():
+            got = z.read("receipt.json")
+        if got != (line + "\n").encode():  # byte for byte: the line plus its single newline, nothing stripped
             raise ReceiptInvalid(f"run {rec['run_id']} artifact differs from the receipt line")
     return check
 
@@ -336,6 +336,11 @@ def selftest():
         bad_art = io.BytesIO()
         with zipfile.ZipFile(bad_art, "w") as z:
             z.writestr("receipt.json", line.replace(close, head) + "\n")
+        ws_art = io.BytesIO()
+        with zipfile.ZipFile(ws_art, "w") as z:
+            z.writestr("receipt.json", " " + line + "\n\n")
+        expect("API check: artifact differs only in whitespace",
+               verify([line], github_run_check(here, api=fake_api(mine, art_bytes=ws_art.getvalue()))), "INVALID")
         expect("API check: artifact differs from line",
                verify([line], github_run_check(here, api=fake_api(mine, art_bytes=bad_art.getvalue()))), "INVALID")
     print(f"  {len(fails)} failure(s)")

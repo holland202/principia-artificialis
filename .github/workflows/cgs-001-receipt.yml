@@ -3,6 +3,7 @@ name: cgs-001-receipt
 # Dispatch after a session commits its round_<r>/session.json. Input: <ARM>/<agent>/round_<r>, e.g. D/claude/round_1.
 # namespace=test accepts only T/claude/round_1..3 (branch exp/cgs-001-T-claude) and writes to cgs-001-receipts-test.
 # The receipt line is also uploaded as this run's artifact; the scorer verifies the run and the artifact via the API.
+# The recorder is taken from the dispatch commit (github.sha), never from a later main.
 on:
   workflow_dispatch:
     inputs:
@@ -29,8 +30,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.sha }}   # the dispatch commit: the same revision the scorer looks up from the run record
           fetch-depth: 0
+      - name: log the recorder revision
+        run: |
+          echo "checked-out SHA: $(git rev-parse HEAD)   run head_sha: $GITHUB_SHA"
+          echo "recorder blob: $(git rev-parse HEAD:experiments/cgs_001/receipt.py)"
+          echo "workflow blob: $(git rev-parse HEAD:.github/workflows/cgs-001-receipt.yml)"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - name: switch to the receipts branch (create it if absent), keeping main's recorder
         run: |
           if [ "$NS" = study ]; then RB=cgs-001-receipts; else RB=cgs-001-receipts-test; fi
