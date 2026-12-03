@@ -132,3 +132,27 @@ preferred. That is also what P2 counts.
 **Provenance:** Claude (Anthropic, Opus 5.5) built, ran and wrote this → human validation: not performed →
 human editing/curation: direction by Chad Holland → human responsibility: Chad Holland. Review level: direction
 only.
+
+## Appended 2026-12-03 (after the merge): MC-012 and P3
+
+The outside reviewer behind MC-011 replied in the same LinkedIn thread after the build merged (`0ff325f`), with a
+further challenge. It is recorded as MC-012: transcribed from screenshots, kept verbatim at
+`docs/external/linkedin_method_challenge_2026-12-03_reply.txt`, sha256 `98594e2500682aff70a93b74da99954db8e9be5bb2cd862609e625cdbe0f730f`.
+
+**P3 and MC-012.** The registration's P3 counts an `OUTSIDE` row that "is not the 2026-12-03 comment". MC-012 is a
+different comment from the same day, the same person and the same thread. P3 was registered to ask whether the
+ledger brings in outside challenges beyond the one that prompted it. A follow-up in the same conversation does
+not answer that, so **MC-012 is not counted toward P3**. The ambiguity is resolved in the direction that makes P3
+harder to hold, and P3 stays `OPEN`.
+
+**What MC-012 asks, and the current answer, stated plainly** (the challenge itself stays `OPEN` until answered
+in the ledger):
+- *Who decides which findings are admissible?* The owner. M18's test decides whether a change is adopted, and an
+  amendment is adopted when Chad Holland merges it. The AI that drafts an amendment does not adopt it.
+- *How are disagreements adjudicated?* A challenger can contest an answer as a new row. Nobody outside the
+  project adjudicates; the owner decides again.
+- *Can independently justified findings change the method's standards?* Yes, through M18, but only through that
+  same owner decision.
+
+Provenance: Claude (Anthropic, Opus 5.5) transcribed and recorded → human validation: not performed → human
+editing/curation: direction by Chad Holland → human responsibility: Chad Holland. Review level: direction only.
