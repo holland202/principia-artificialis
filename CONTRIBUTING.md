@@ -34,6 +34,8 @@ Use GitHub Discussions for broader conversations.
 
 Start at [JOIN_RESEARCH.md](JOIN_RESEARCH.md) with **any** well-scoped research idea, or browse [optional research opportunities](RESEARCH_OPPORTUNITIES.md). Open an evidence-pinned issue or forked PR without prior approval. The issue form also accepts an original proposal without an existing PA source. Source review without running code is welcome. Negative findings should remain visible. Anyone may participate through Issues and forked PRs without direct repository write access.
 
+To challenge the method itself rather than a finding, see [METHOD_CHALLENGES.md](METHOD_CHALLENGES.md): any rule can be challenged by its ID, and every challenge gets a recorded answer (Amendment 5).
+
 The volunteer [review playbook](REVIEW_PLAYBOOK.md) is nonbinding guidance, not approval of experiments or science claims. [METHOD.md](METHOD.md), [WORKFLOW.md](WORKFLOW.md), [CONTROLS.md](CONTROLS.md), and [DISCUSSION_NORMS.md](DISCUSSION_NORMS.md) still govern. Formal research freezes, experimental authorization, merges and publication require explicit authorized maintainer decisions. Do not execute reserved research seeds or alter frozen/historical results.
 
 ## Licensing, author credit and publication permission

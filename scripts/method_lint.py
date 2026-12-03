@@ -19,12 +19,19 @@ Structural checks (each violation prints one line with its code):
   RECORD      a record copy no longer matches its md5
   DEPRECATED  a retired outcome word appears in canonical text outside the alias block
   MISSING     a file the check needs is absent (missing means deny)
+  WINDOW      a prediction about the method has no valid closing date (Amendment 5 D2)
+  OVERDUE     a prediction past its closing date is still OPEN, or an OPEN challenge is past its answer-by
+              date, or an OVERDUE row names no next step (Amendment 5 D2, D3). Depends on the calendar
+  SCORER      a scored prediction about the method names no scorer (Amendment 5 D4)
+  LEDGER      a prediction row has an outcome outside the vocabulary
+  CHALLENGE   a challenge row has a bad date, source class or disposition, or a DECLINED row gives no reason
 
 Limits: it cannot see a rule restated in other words without its ID, and coverage sees list items and
 table rows only (prose is inventoried by hand).
 """
 import hashlib
 import re
+from datetime import date
 import subprocess
 import sys
 from pathlib import Path
@@ -33,6 +40,13 @@ ROOT = Path(__file__).resolve().parent.parent
 CANON = {"METHOD.md": r"M\d+", "WORKFLOW.md": r"W\d+", "CONTROLS.md": r"C-[A-Z]+"}
 INVENTORY = "methodology/RULE_INVENTORY.md"
 MANIFEST = "methodology/record/MANIFEST.md"
+PREDICTIONS = "methodology/METHOD_PREDICTIONS.md"  # Amendment 5 D2
+CHALLENGES = "METHOD_CHALLENGES.md"  # Amendment 5 D3
+SCORED = {"HELD", "REFUTED", "INSUFFICIENT_EVIDENCE", "VACUOUS", "NOT RUN", "COULD NOT RUN AS REGISTERED",
+          "IMPLEMENTATION_ERROR", "UNRESOLVED"}
+SOURCE_CLASSES = {"OWNER", "AI", "OUTSIDE"}
+CHALLENGE_DISPOSITIONS = {"OPEN", "ADOPTED", "ADOPTED IN PART", "DOOR", "DECLINED", "WITHDRAWN"}
+ISO = re.compile(r"^(\d{4})-(\d{2})-(\d{2})\b")
 DEPRECATED = [r"\bFAILED\b", r"simulation-only"]
 DISPOSITIONS = {"RULE", "VOCAB", "SUPERSEDED", "REPO", "OPS", "DOOR", "RECORD"}
 DECISIONS = {f"D{i}" for i in range(1, 14)}
@@ -46,7 +60,7 @@ SOURCES = {  # key: (kind, location)
     "EF": ("file", "methodology/record/skills/experiment-first.SKILL.md"),
     "PRW": ("file", "methodology/record/skills/prereg-research-workflow.SKILL.md"),
 }
-REF_KEYS = set(SOURCES) | {"A3", "A4"}  # A3, A4: rules introduced by Amendments 3 and 4 themselves
+REF_KEYS = set(SOURCES) | {"A3", "A4", "A5"}  # rules introduced by Amendments 3, 4 and 5 themselves
 EXPECTED_COUNTS = {"SWAY": 61, "A1": 22, "A2": 37, "TEMPLATE": 3, "CLAUDE": 43, "EF": 14, "PRW": 52}
 
 DEF = re.compile(r"^\s*- \*\*([A-Z][A-Z0-9-]*\d*|C-[A-Z]+)\*\* · (MUST|SHOULD|MAY) · \*\*(.+?)\*\*")
@@ -106,9 +120,83 @@ def table_rows(block_text):
 
 
 # ---------------------------------------------------------------- structural check
-def check(text, raw):
+def parse_date(cell):
+    m = ISO.match(cell.strip().strip("`"))
+    if not m:
+        return None
+    try:
+        return date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    except ValueError:
+        return None
+
+
+def check_ledgers(text, today):
+    """Amendment 5 D2-D4: predictions about the method and challenges to it cannot lapse silently."""
     errs = []
-    for f in list(CANON) + [INVENTORY, MANIFEST]:
+    body = block(text[PREDICTIONS], "predictions", kind="ledger")
+    rows = table_rows(body) if body is not None else []
+    if not rows:
+        errs.append(f"MISSING no prediction rows in {PREDICTIONS}")
+    for row in rows:
+        if len(row) < 7:
+            errs.append(f"LEDGER {row[0] if row else '?'}: needs 7 columns")
+            continue
+        pid, closes, outcome, scorer, where = row[0], row[3], row[4], row[5], row[6]
+        if outcome == "DOOR":
+            continue
+        due = parse_date(closes)
+        if due is None:
+            errs.append(f"WINDOW {pid}: closing date '{closes}' is not YYYY-MM-DD")
+        if outcome in SCORED:
+            if scorer.strip() in ("", "-"):
+                errs.append(f"SCORER {pid}: outcome {outcome} names no scorer")
+        elif outcome == "OPEN":
+            if due is not None and today > due:
+                errs.append(f"OVERDUE {pid}: OPEN past its closing date {due.isoformat()}")
+        elif outcome.startswith("OVERDUE since "):
+            if parse_date(outcome[len("OVERDUE since "):]) is None or where.strip() in ("", "-"):
+                errs.append(f"OVERDUE {pid}: an OVERDUE row needs a date and a next step")
+        else:
+            errs.append(f"LEDGER {pid}: unknown outcome '{outcome}'")
+    body = block(text[CHALLENGES], "challenges", kind="ledger")
+    rows = table_rows(body) if body is not None else []
+    if not rows:
+        errs.append(f"MISSING no challenge rows in {CHALLENGES}")
+    for row in rows:
+        if len(row) < 9:
+            errs.append(f"CHALLENGE {row[0] if row else '?'}: needs 9 columns")
+            continue
+        cid, filed, cls, disp, answer_by, record = row[0], row[1], row[2], row[6], row[7], row[8]
+        if parse_date(filed) is None:
+            errs.append(f"CHALLENGE {cid}: filing date '{filed}' is not YYYY-MM-DD")
+        if cls not in SOURCE_CLASSES:
+            errs.append(f"CHALLENGE {cid}: unknown source class '{cls}'")
+        if disp not in CHALLENGE_DISPOSITIONS:
+            errs.append(f"CHALLENGE {cid}: unknown disposition '{disp}'")
+        if disp == "DECLINED" and record.strip() in ("", "-"):
+            errs.append(f"CHALLENGE {cid}: DECLINED needs the reason in its record column")
+        if disp == "OPEN":
+            due = parse_date(answer_by)
+            if due is None:
+                errs.append(f"CHALLENGE {cid}: OPEN needs an answer-by date")
+            elif today > due:
+                errs.append(f"OVERDUE {cid}: challenge OPEN past its answer-by date {due.isoformat()}")
+    return errs
+
+
+def challenge_tally(text):
+    body = block(text.get(CHALLENGES, ""), "challenges", kind="ledger") or ""
+    tally = {c: 0 for c in sorted(SOURCE_CLASSES)}
+    for row in table_rows(body):
+        if len(row) >= 3 and row[2] in tally:
+            tally[row[2]] += 1
+    return tally
+
+
+def check(text, raw, today=None):
+    today = today or date.today()
+    errs = []
+    for f in list(CANON) + [INVENTORY, MANIFEST, PREDICTIONS, CHALLENGES]:
         if f not in text:
             errs.append(f"MISSING {f}")
     if errs:
@@ -203,6 +291,7 @@ def check(text, raw):
         for pat in DEPRECATED:
             for m in re.finditer(pat, body):
                 errs.append(f"DEPRECATED {f}: '{m.group(0)}' outside the alias block")
+    errs += check_ledgers(text, today)
     return errs
 
 
@@ -283,6 +372,10 @@ def coverage():
 
 
 # ---------------------------------------------------------------- self-test and sabotage
+def _add_row(body, name, row):
+    return body.replace(f"\n<!-- /ledger:{name} -->", f"\n{row}\n<!-- /ledger:{name} -->", 1)
+
+
 def plant(text, raw, kind):
     t, r = dict(text), dict(raw)
     if kind == "DUP":
@@ -309,6 +402,34 @@ def plant(text, raw, kind):
         r[k] = r[k] + b" "
     elif kind == "MISSING":
         t.pop("CONTROLS.md", None)
+    elif kind == "P_OVERDUE":
+        t[PREDICTIONS] = _add_row(t[PREDICTIONS], "predictions",
+                                  "| PLANT-1 | plant | planted | 2000-01-01 | OPEN | - | - |")
+    elif kind == "P_NODATE":
+        t[PREDICTIONS] = _add_row(t[PREDICTIONS], "predictions",
+                                  "| PLANT-2 | plant | planted | soon | OPEN | - | - |")
+    elif kind == "P_NOSCORER":
+        t[PREDICTIONS] = _add_row(t[PREDICTIONS], "predictions",
+                                  "| PLANT-3 | plant | planted | 2000-01-01 | HELD | - | - |")
+    elif kind == "P_UNKNOWN":
+        t[PREDICTIONS] = _add_row(t[PREDICTIONS], "predictions",
+                                  "| PLANT-4 | plant | planted | 2000-01-01 | PASSED | x | - |")
+    elif kind == "C_OVERDUE":
+        t[CHALLENGES] = _add_row(t[CHALLENGES], "challenges",
+                                 "| PLANT-5 | 2000-01-01 | OUTSIDE | plant | M1 | planted | OPEN | 2000-01-15 | - |")
+    elif kind == "C_CLASS":
+        t[CHALLENGES] = _add_row(t[CHALLENGES], "challenges",
+                                 "| PLANT-6 | 2000-01-01 | ROBOT | plant | M1 | planted | DOOR | - | - |")
+    elif kind == "C_DECLINED":
+        t[CHALLENGES] = _add_row(t[CHALLENGES], "challenges",
+                                 "| PLANT-7 | 2000-01-01 | AI | plant | M1 | planted | DECLINED | - | - |")
+    elif kind == "NO_PREDICTIONS":
+        t.pop(PREDICTIONS, None)
+    elif kind == "NO_CHALLENGES":
+        t.pop(CHALLENGES, None)
+    elif kind == "EMPTY_LEDGER":
+        t[PREDICTIONS] = re.sub(r"(<!-- ledger:predictions -->\n).*?(\n<!-- /ledger:predictions -->)",
+                                r"\1| ID | x |\n|---|---|\2", t[PREDICTIONS], flags=re.S)
     elif kind == "EMPTY":
         t["CONTROLS.md"] = "\n".join(x for x in t["CONTROLS.md"].split("\n") if not DEF.match(x))
     return t, r
@@ -317,7 +438,12 @@ def plant(text, raw, kind):
 CLASSES = [("DUP", "DUP"), ("PLACE", "PLACE"), ("INDEX", "INDEX"), ("TRIGGER", "TRIGGER"),
            ("EXCERPT", "EXCERPT"), ("HOME", "HOME"), ("NO_SOURCE", "NO_SOURCE"),
            ("DEPRECATED", "DEPRECATED"), ("RECORD", "RECORD"), ("MISSING", "MISSING"),
-           ("EMPTY", "MISSING")]  # (planted defect, code that must report it)
+           ("EMPTY", "MISSING"),
+           # Amendment 5
+           ("P_OVERDUE", "OVERDUE"), ("P_NODATE", "WINDOW"), ("P_NOSCORER", "SCORER"),
+           ("P_UNKNOWN", "LEDGER"), ("C_OVERDUE", "OVERDUE"), ("C_CLASS", "CHALLENGE"),
+           ("C_DECLINED", "CHALLENGE"), ("NO_PREDICTIONS", "MISSING"), ("NO_CHALLENGES", "MISSING"),
+           ("EMPTY_LEDGER", "MISSING")]  # (planted defect, code that must report it)
 
 
 def selftest():
@@ -350,6 +476,8 @@ def main(argv):
     errs = check(text, raw)
     for e in errs:
         print(e)
+    tally = challenge_tally(text)
+    print("method challenges by source class: " + ", ".join(f"{k} {v}" for k, v in tally.items()))
     print(f"method_lint: {len(errs)} violation(s)")
     return 1 if errs else 0
 

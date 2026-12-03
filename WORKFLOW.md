@@ -70,7 +70,13 @@ There are two paths:
   - what stays open (M15).
 
   The summary says "n of m as registered", never "passed", and says so when the predictions were
-  predictions of failure. *Source: prereg skill §4; experiment-first steps 6 and 10.*
+  predictions of failure.
+
+  The verdict of a registered run is written into the results within 7 days of the run. Until then, a dated
+  `VERDICT NOT RECORDED` line links the raw run. A red check from a workflow that prints a verdict is recorded
+  with the verdict line it printed, never only as "failed".
+  *Source: prereg skill §4; experiment-first steps 6 and 10; Amendment 5 D1 (Sovereign Veritas SEC-004: a
+  `SECURITY_FAIL` verdict recorded 21.9 days late, logged that day only as a CI failure).*
 - **W7** · SHOULD · **CI, commit and merge.**
   - CI reproduces the recorded outcome, across the OS and Python matrix when the result should not
     depend on the platform.
