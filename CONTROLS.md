@@ -87,8 +87,11 @@ controls whose triggers fire apply; the M rules always apply.
   - If outputs on the registered cases were seen before registration, the prediction is a
     retrodiction and is labelled so. Confirmation then comes from fresh evidence (M11).
 
-  **Ledger use since adoption:** 2 entries (F-001 and F-002), both for method amendments, none for a
-  research claim. *Source: SWAY "Damper"; invariants 4 and 5.*
+  **Ledger use:** 27 lines marked `EXPLORATORY` in `FORKS.md` at `ad69c66` (counted 2026-12-03 by
+  `grep -c "| EXPLORATORY |" FORKS.md`), most of them for research claims (PA-SIGMA, PA-JSON, CST-001).
+  Superseded by that recount, verbatim (2026-10-03): "**Ledger use since adoption:** 2 entries (F-001 and
+  F-002), both for method amendments, none for a research claim." (Amendment 5 D7.)
+  *Source: SWAY "Damper"; invariants 4 and 5.*
 - **C-DISCOVER** · MAY · **The discovery loop.**
   - **What exploration allows:** anything except stating a result as true and touching sealed data.
     Peek freely; change the metric or the question; import mathematics from any field; generate
@@ -102,7 +105,9 @@ controls whose triggers fire apply; the M rules always apply.
     4. Crystallize a survivor into a registered claim (M2).
 
   **AVAILABLE — NOT USED SINCE ADOPTION:** no recorded use between 2026-09-22 and 2026-10-03. SWAY's
-  P1–P4, which concern this loop, stay open, and cannot be measured until it is used.
+  P1–P4, which concern this loop, stay open, and cannot be measured until it is used. *Not re-measured since
+  2026-10-03 (Amendment 5 D7); SWAY's P1–P3 now carry a review date in
+  [methodology/METHOD_PREDICTIONS.md](methodology/METHOD_PREDICTIONS.md).*
   *Source: SWAY "Canopy" and "The AI discovery loop".*
 - **C-METHCOMP** · MUST · **Methodology comparison protocol.**
   - A study that compares methods follows its own registered protocol:
@@ -162,3 +167,6 @@ These are kept as doors and are not rules. Each becomes one only through M18.
 - Amendment 4 "Doors": a conflict-of-interest line, the AI's role per study, agreement statistics,
   question-selection bias, measured rather than estimated runtimes, early outside experts, and where
   safety limits are enforced before an agent actuates hardware.
+- Amendment 5 "Doors": confirming a fix with an instrument that re-arms the old probe (SEC-004 Proposal B), a
+  usage review for rules with no recorded use, and a scorer outside the method's authors for predictions about
+  the method.

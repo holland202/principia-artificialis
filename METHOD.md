@@ -220,9 +220,18 @@ A C- control is a MUST only when its trigger (§3) fires.
     contradiction or a superseding rule), in a dated amendment.
   - Predictions about the method are scored when their window closes, and the scoring is appended to
     that amendment's results.
+  - Every prediction about the method has a row in
+    [methodology/METHOD_PREDICTIONS.md](methodology/METHOD_PREDICTIONS.md) with a calendar date by which it
+    closes; an event window also carries a date backstop. Past that date it is scored, or marked
+    `OVERDUE since <date>` with its next step. `scripts/method_lint.py` fails otherwise.
+  - Anyone may challenge a rule, outside people included. Each challenge has a row in
+    [METHOD_CHALLENGES.md](METHOD_CHALLENGES.md) with its source class (owner, AI or outside), and gets an
+    answer within 14 days: adopted, adopted in part, door, declined with the reason, or withdrawn. A declined
+    challenge stays in the ledger.
 
   *Source: the adoption rule of Amendments 1 and 2; Amendment 3 D5 and D6 (Amendment 1's P5 expired
-  unscored).*
+  unscored); Amendment 5 D2 (Amendment 3's P6–P7 and Amendment 4's P1–P3 lapsed unscored) and D3 (an outside
+  reviewer's challenge to the method, 2026-12-03, with no place to record it).*
 
 ## 2. The loop
 

@@ -11,7 +11,8 @@ and [CONTROLS.md](../CONTROLS.md).
   `python scripts/method_lint.py --coverage` re-extracts them and checks this table;
 - normative prose, read and added by hand. Its line column says `prose`, and the coverage check cannot
   see a prose rule that was missed;
-- `A3-Dn` rows for rules that Amendment 3's decisions introduced, and `A4-Dn` rows for Amendment 4's.
+- `A3-Dn` rows for rules that Amendment 3's decisions introduced, `A4-Dn` rows for Amendment 4's, and
+  `A5-Dn` rows for Amendment 5's.
 
 **Hash:** the first 10 hex digits of the sha256 of the item's whitespace-normalized text.
 
@@ -320,3 +321,6 @@ disposition by hand. That is self-tested. Human review: direction only. Responsi
 | A4-D5 | METHOD_SWAY_AMENDMENT_4.md@3400469 | decision | `676f52e637` | Generated inputs: report class coverage and distinct kinds, and a person looks at a sample. | RULE | C-SYNTH |
 | A4-D6 | METHOD_SWAY_AMENDMENT_4.md@3400469 | decision | `945579e32b` | Registrations carry a pre-mortem of how the instrument could record nothing or the wrong thing. | RULE | W2 |
 | A4-D7 | METHOD_SWAY_AMENDMENT_4.md@3400469 | decision | `ab038d03b1` | At least one raw output per prediction is opened before results are written. | RULE | W6 |
+| A5-D1 | METHOD_SWAY_AMENDMENT_5.md@8e8302c | decision | `beeb9b1863` | A verdict is recorded within 7 days, or a dated VERDICT NOT RECORDED line links the raw run; a red verdict check is recorded with its verdict line. | RULE | W6 |
+| A5-D2 | METHOD_SWAY_AMENDMENT_5.md@8e8302c | decision | `42a99020e0` | Every prediction about the method has a ledger row with a closing date; past it, it is scored or marked OVERDUE; the lint checks. | RULE | M18 |
+| A5-D3 | METHOD_SWAY_AMENDMENT_5.md@8e8302c | decision | `00139472a1` | Anyone may challenge a rule; each challenge has a ledger row with its source class and an answer within 14 days. | RULE | M18 |

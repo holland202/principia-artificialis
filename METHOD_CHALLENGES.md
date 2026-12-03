@@ -1,0 +1,45 @@
+# Challenges to the method (Amendment 5, D3)
+
+Principia keeps refuted findings. This file is for the step after that: challenging **the method that judges
+the findings**. Anyone can file one, and a challenge from outside the project is the kind this file most
+needs. Until 2026-12-03, every recorded proposal to change the method came from the owner or from an AI.
+
+## How to challenge a rule
+
+1. Name the rule by its ID in [METHOD.md](METHOD.md), [WORKFLOW.md](WORKFLOW.md) or [CONTROLS.md](CONTROLS.md)
+   (for example M10 or C-HOLDOUT), or say that a rule is missing.
+2. Say what is wrong with it: a case where it gives the wrong answer, a contradiction, a cost that buys
+   nothing, or a failure it lets through.
+3. Open an issue or a pull request, or send it to Chad Holland any way you like. He or an assistant adds the
+   row below, with your words kept verbatim under `docs/external/` (C-EXT). You are credited by name only if you
+   want to be.
+
+## What happens next
+
+- Within 14 days the challenge gets one answer: `ADOPTED` (naming the amendment), `ADOPTED IN PART`, `DOOR`
+  (kept, not adopted yet), `DECLINED` (with the reason) or `WITHDRAWN`.
+- The test is M18's, the same for everyone: a rule changes when a real failure shows the method missed
+  something. A challenge without such a failure can still become a door, and a later failure can promote it.
+- A declined challenge stays in this file. You can contest the answer, and that is a new row.
+- `python scripts/method_lint.py` fails while an `OPEN` row is past its answer-by date, and prints how many
+  challenges came from each source class.
+
+**Source classes:** `OWNER` (Chad Holland), `AI` (any AI system, named), `OUTSIDE` (any other person).
+Rows MC-001 to MC-010 were backfilled on 2026-12-03 from the method's own record. Other repositories were not
+searched.
+
+<!-- ledger:challenges -->
+| ID | Date | Source class | Who | Rule(s) | Challenge (short) | Disposition | Answer by | Record |
+|---|---|---|---|---|---|---|---|---|
+| MC-001 | 2026-09-30 | AI | ChatGPT (OpenAI) | SWAY | Methodology review, 15 recommendations | ADOPTED IN PART | - | METHOD_SWAY_AMENDMENT_1.md: adopted items and doors |
+| MC-002 | 2026-09-30 | AI | Grok (xAI) | SWAY | Working constraint: no new instruments in the amendment | ADOPTED | - | METHOD_SWAY_AMENDMENT_1.md, adoption rule |
+| MC-003 | 2026-10-03 | OWNER | Chad Holland | SWAY | Experiment-first procedure as working practice | ADOPTED IN PART | - | Amendment 2 draft; items 10-13 adopted through Amendment 3 (D11) |
+| MC-004 | 2026-10-03 | AI | Claude (Anthropic, Opus 5.5) | SWAY, Amendments 1-2 | Simplification audit: duplicated rules, unused machinery, contradictions | ADOPTED | - | METHOD_SWAY_AMENDMENT_3.md; FORKS.md F-002 |
+| MC-005 | 2026-10-03 | AI | ChatGPT (OpenAI) | SWAY, Amendments 1-2 | Architecture suggestions C1-C10 | ADOPTED IN PART | - | METHOD_SWAY_AMENDMENT_3.md D12: C3, C6 and C10's ratio not adopted |
+| MC-006 | 2026-10-22 | OWNER | Chad Holland, with Claude (Anthropic, Opus 5.5) comparing | M, W and C rules | Research-design and AI-research material collected by the owner | ADOPTED | - | METHOD_SWAY_AMENDMENT_4.md |
+| MC-007 | 2026-10-22 | AI | ChatGPT (OpenAI) | C-HOLDOUT, C-DESIGN | Preliminary audit: held-out trigger too broad; deterministic-test boundary | ADOPTED | - | METHOD_SWAY_AMENDMENT_4_REVISIONS.md R1, R2 |
+| MC-008 | 2026-11-03 | AI | Claude (Anthropic, Opus 5.5) | W6 | Proposal A: a verdict not recorded within a set time gets a dated placeholder | ADOPTED | - | METHOD_SWAY_AMENDMENT_5.md D1 |
+| MC-009 | 2026-11-03 | AI | Claude (Anthropic, Opus 5.5) | W3, W6 | Proposal B: confirm a fix with an instrument that re-arms the old probe | DOOR | - | METHOD_SWAY_AMENDMENT_5.md, Doors: one case so far |
+| MC-010 | 2026-11-26 | AI | Claude (Anthropic, Opus 5.5) | vocabulary | A FORMALLY VERIFIED evidence level for machine-checked proofs | DOOR | - | PR #191, which records it as a door |
+| MC-011 | 2026-12-03 | OUTSIDE | an outside reviewer (AI ethics and governance); name withheld until she agrees to be credited | M18 | Openness to refuting findings is not openness to correcting the method that judges them; the standards of examination must stay open to scrutiny | ADOPTED | - | METHOD_SWAY_AMENDMENT_5.md D3; text at docs/external/linkedin_method_challenge_2026-12-03.txt |
+<!-- /ledger:challenges -->
