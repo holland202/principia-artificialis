@@ -1,0 +1,249 @@
+clamp/V  CANNOT BE SHOWN TO FAIL
+  #1   line 3   IFNEG     if x < lo:                         -> if not x < lo:                     survived
+  #2   line 3   COMPARE   x < lo                             -> x <= lo                            survived
+  #3   line 4   RETURN    return lo                          -> return None                        survived
+  #4   line 5   IFNEG     if x > hi:                         -> if not x > hi:                     survived
+  #5   line 5   COMPARE   x > hi                             -> x >= hi                            survived
+  #6   line 6   RETURN    return hi                          -> return None                        survived
+  #7   line 7   RETURN    return x                           -> return None                        survived
+clamp/E  CAN FAIL
+  #1   line 3   IFNEG     if x < lo:                         -> if not x < lo:                     killed (assert)
+  #2   line 3   COMPARE   x < lo                             -> x <= lo                            survived
+  #3   line 4   RETURN    return lo                          -> return None                        killed (assert)
+  #4   line 5   IFNEG     if x > hi:                         -> if not x > hi:                     killed (assert)
+  #5   line 5   COMPARE   x > hi                             -> x >= hi                            survived
+  #6   line 6   RETURN    return hi                          -> return None                        survived
+  #7   line 7   RETURN    return x                           -> return None                        killed (assert)
+clamp/B  CAN FAIL
+  #1   line 3   IFNEG     if x < lo:                         -> if not x < lo:                     killed (assert)
+  #2   line 3   COMPARE   x < lo                             -> x <= lo                            survived
+  #3   line 4   RETURN    return lo                          -> return None                        killed (assert)
+  #4   line 5   IFNEG     if x > hi:                         -> if not x > hi:                     killed (assert)
+  #5   line 5   COMPARE   x > hi                             -> x >= hi                            survived
+  #6   line 6   RETURN    return hi                          -> return None                        killed (assert)
+  #7   line 7   RETURN    return x                           -> return None                        killed (assert)
+is_leap/V  CAN FAIL
+  #1   line 3   RETURN    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0) -> return None                        killed (assert)
+  #2   line 3   COMPARE   year % 4 == 0                      -> year % 4 != 0                      survived
+  #3   line 3   ARITH     year % 4                           -> year // 4                          survived
+  #4   line 3   BOOL      year % 4 == 0 and (year % 100 != 0 or year % 400 == 0) -> year % 4 == 0 or (year % 100 != 0 or year % 400 == 0) survived
+  #5   line 3   CONST     4                                  -> 5                                  survived
+  #6   line 3   CONST     0                                  -> 1                                  survived
+  #7   line 3   COMPARE   year % 100 != 0                    -> year % 100 == 0                    survived
+  #8   line 3   ARITH     year % 100                         -> year // 100                        survived
+  #9   line 3   BOOL      year % 100 != 0 or year % 400 == 0 -> year % 100 != 0 and year % 400 == 0 survived
+  #10  line 3   CONST     100                                -> 101                                survived
+  #11  line 3   CONST     0                                  -> 1                                  survived
+  #12  line 3   COMPARE   year % 400 == 0                    -> year % 400 != 0                    survived
+  #13  line 3   ARITH     year % 400                         -> year // 400                        survived
+  #14  line 3   CONST     400                                -> 401                                survived
+  #15  line 3   CONST     0                                  -> 1                                  survived
+is_leap/E  CAN FAIL
+  #1   line 3   RETURN    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0) -> return None                        killed (assert)
+  #2   line 3   COMPARE   year % 4 == 0                      -> year % 4 != 0                      killed (assert)
+  #3   line 3   ARITH     year % 4                           -> year // 4                          killed (assert)
+  #4   line 3   BOOL      year % 4 == 0 and (year % 100 != 0 or year % 400 == 0) -> year % 4 == 0 or (year % 100 != 0 or year % 400 == 0) killed (assert)
+  #5   line 3   CONST     4                                  -> 5                                  killed (assert)
+  #6   line 3   CONST     0                                  -> 1                                  killed (assert)
+  #7   line 3   COMPARE   year % 100 != 0                    -> year % 100 == 0                    killed (assert)
+  #8   line 3   ARITH     year % 100                         -> year // 100                        survived
+  #9   line 3   BOOL      year % 100 != 0 or year % 400 == 0 -> year % 100 != 0 and year % 400 == 0 killed (assert)
+  #10  line 3   CONST     100                                -> 101                                survived
+  #11  line 3   CONST     0                                  -> 1                                  survived
+  #12  line 3   COMPARE   year % 400 == 0                    -> year % 400 != 0                    survived
+  #13  line 3   ARITH     year % 400                         -> year // 400                        survived
+  #14  line 3   CONST     400                                -> 401                                survived
+  #15  line 3   CONST     0                                  -> 1                                  survived
+is_leap/B  CAN FAIL
+  #1   line 3   RETURN    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0) -> return None                        killed (assert)
+  #2   line 3   COMPARE   year % 4 == 0                      -> year % 4 != 0                      killed (assert)
+  #3   line 3   ARITH     year % 4                           -> year // 4                          killed (assert)
+  #4   line 3   BOOL      year % 4 == 0 and (year % 100 != 0 or year % 400 == 0) -> year % 4 == 0 or (year % 100 != 0 or year % 400 == 0) killed (assert)
+  #5   line 3   CONST     4                                  -> 5                                  killed (assert)
+  #6   line 3   CONST     0                                  -> 1                                  killed (assert)
+  #7   line 3   COMPARE   year % 100 != 0                    -> year % 100 == 0                    killed (assert)
+  #8   line 3   ARITH     year % 100                         -> year // 100                        killed (assert)
+  #9   line 3   BOOL      year % 100 != 0 or year % 400 == 0 -> year % 100 != 0 and year % 400 == 0 killed (assert)
+  #10  line 3   CONST     100                                -> 101                                killed (assert)
+  #11  line 3   CONST     0                                  -> 1                                  killed (assert)
+  #12  line 3   COMPARE   year % 400 == 0                    -> year % 400 != 0                    killed (assert)
+  #13  line 3   ARITH     year % 400                         -> year // 400                        killed (assert)
+  #14  line 3   CONST     400                                -> 401                                killed (assert)
+  #15  line 3   CONST     0                                  -> 1                                  killed (assert)
+bsearch/V  CAN FAIL
+  #1   line 3   CONST     0                                  -> 1                                  survived
+  #2   line 3   ARITH     len(xs) - 1                        -> len(xs) + 1                        survived
+  #3   line 3   CONST     1                                  -> 2                                  survived
+  #4   line 4   COMPARE   lo <= hi                           -> lo < hi                            survived
+  #5   line 5   ARITH     (lo + hi) // 2                     -> (lo + hi) / 2                      killed (error)
+  #6   line 5   ARITH     lo + hi                            -> lo - hi                            survived
+  #7   line 5   CONST     2                                  -> 3                                  survived
+  #8   line 6   IFNEG     if xs[mid] == target:              -> if not xs[mid] == target:          survived
+  #9   line 6   COMPARE   xs[mid] == target                  -> xs[mid] != target                  survived
+  #10  line 7   RETURN    return mid                         -> return None                        killed (assert)
+  #11  line 8   IFNEG     if xs[mid] < target:               -> if not xs[mid] < target:           survived
+  #12  line 8   COMPARE   xs[mid] < target                   -> xs[mid] <= target                  survived
+  #13  line 9   ARITH     mid + 1                            -> mid - 1                            survived
+  #14  line 9   CONST     1                                  -> 2                                  survived
+  #15  line 11  ARITH     mid - 1                            -> mid + 1                            survived
+  #16  line 11  CONST     1                                  -> 2                                  survived
+  #17  line 12  RETURN    return -1                          -> return None                        survived
+  #18  line 12  CONST     1                                  -> 2                                  survived
+bsearch/E  CAN FAIL
+  #1   line 3   CONST     0                                  -> 1                                  survived
+  #2   line 3   ARITH     len(xs) - 1                        -> len(xs) + 1                        survived
+  #3   line 3   CONST     1                                  -> 2                                  survived
+  #4   line 4   COMPARE   lo <= hi                           -> lo < hi                            survived
+  #5   line 5   ARITH     (lo + hi) // 2                     -> (lo + hi) / 2                      killed (error)
+  #6   line 5   ARITH     lo + hi                            -> lo - hi                            killed (assert)
+  #7   line 5   CONST     2                                  -> 3                                  killed (budget)
+  #8   line 6   IFNEG     if xs[mid] == target:              -> if not xs[mid] == target:          killed (assert)
+  #9   line 6   COMPARE   xs[mid] == target                  -> xs[mid] != target                  killed (assert)
+  #10  line 7   RETURN    return mid                         -> return None                        killed (assert)
+  #11  line 8   IFNEG     if xs[mid] < target:               -> if not xs[mid] < target:           killed (assert)
+  #12  line 8   COMPARE   xs[mid] < target                   -> xs[mid] <= target                  survived
+  #13  line 9   ARITH     mid + 1                            -> mid - 1                            killed (budget)
+  #14  line 9   CONST     1                                  -> 2                                  killed (assert)
+  #15  line 11  ARITH     mid - 1                            -> mid + 1                            survived
+  #16  line 11  CONST     1                                  -> 2                                  survived
+  #17  line 12  RETURN    return -1                          -> return None                        survived
+  #18  line 12  CONST     1                                  -> 2                                  survived
+bsearch/B  CAN FAIL
+  #1   line 3   CONST     0                                  -> 1                                  killed (assert)
+  #2   line 3   ARITH     len(xs) - 1                        -> len(xs) + 1                        killed (error)
+  #3   line 3   CONST     1                                  -> 2                                  killed (assert)
+  #4   line 4   COMPARE   lo <= hi                           -> lo < hi                            killed (assert)
+  #5   line 5   ARITH     (lo + hi) // 2                     -> (lo + hi) / 2                      killed (error)
+  #6   line 5   ARITH     lo + hi                            -> lo - hi                            killed (assert)
+  #7   line 5   CONST     2                                  -> 3                                  killed (budget)
+  #8   line 6   IFNEG     if xs[mid] == target:              -> if not xs[mid] == target:          killed (assert)
+  #9   line 6   COMPARE   xs[mid] == target                  -> xs[mid] != target                  killed (assert)
+  #10  line 7   RETURN    return mid                         -> return None                        killed (assert)
+  #11  line 8   IFNEG     if xs[mid] < target:               -> if not xs[mid] < target:           killed (assert)
+  #12  line 8   COMPARE   xs[mid] < target                   -> xs[mid] <= target                  survived
+  #13  line 9   ARITH     mid + 1                            -> mid - 1                            killed (budget)
+  #14  line 9   CONST     1                                  -> 2                                  killed (assert)
+  #15  line 11  ARITH     mid - 1                            -> mid + 1                            killed (budget)
+  #16  line 11  CONST     1                                  -> 2                                  killed (assert)
+  #17  line 12  RETURN    return -1                          -> return None                        killed (assert)
+  #18  line 12  CONST     1                                  -> 2                                  killed (assert)
+median/V  CANNOT BE SHOWN TO FAIL
+  #1   line 5   ARITH     n // 2                             -> n / 2                              survived
+  #2   line 5   CONST     2                                  -> 3                                  survived
+  #3   line 6   IFNEG     if n % 2 == 1:                     -> if not n % 2 == 1:                 survived
+  #4   line 6   COMPARE   n % 2 == 1                         -> n % 2 != 1                         survived
+  #5   line 6   ARITH     n % 2                              -> n // 2                             survived
+  #6   line 6   CONST     2                                  -> 3                                  survived
+  #7   line 6   CONST     1                                  -> 2                                  survived
+  #8   line 7   RETURN    return s[mid]                      -> return None                        survived
+  #9   line 8   RETURN    return (s[mid - 1] + s[mid]) / 2   -> return None                        survived
+  #10  line 8   ARITH     (s[mid - 1] + s[mid]) / 2          -> (s[mid - 1] + s[mid]) * 2          survived
+  #11  line 8   ARITH     s[mid - 1] + s[mid]                -> s[mid - 1] - s[mid]                survived
+  #12  line 8   ARITH     mid - 1                            -> mid + 1                            survived
+  #13  line 8   CONST     1                                  -> 2                                  survived
+  #14  line 8   CONST     2                                  -> 3                                  survived
+median/E  CAN FAIL
+  #1   line 5   ARITH     n // 2                             -> n / 2                              killed (error)
+  #2   line 5   CONST     2                                  -> 3                                  survived
+  #3   line 6   IFNEG     if n % 2 == 1:                     -> if not n % 2 == 1:                 killed (assert)
+  #4   line 6   COMPARE   n % 2 == 1                         -> n % 2 != 1                         killed (assert)
+  #5   line 6   ARITH     n % 2                              -> n // 2                             survived
+  #6   line 6   CONST     2                                  -> 3                                  killed (assert)
+  #7   line 6   CONST     1                                  -> 2                                  killed (assert)
+  #8   line 7   RETURN    return s[mid]                      -> return None                        killed (assert)
+  #9   line 8   RETURN    return (s[mid - 1] + s[mid]) / 2   -> return None                        survived
+  #10  line 8   ARITH     (s[mid - 1] + s[mid]) / 2          -> (s[mid - 1] + s[mid]) * 2          survived
+  #11  line 8   ARITH     s[mid - 1] + s[mid]                -> s[mid - 1] - s[mid]                survived
+  #12  line 8   ARITH     mid - 1                            -> mid + 1                            survived
+  #13  line 8   CONST     1                                  -> 2                                  survived
+  #14  line 8   CONST     2                                  -> 3                                  survived
+median/B  CAN FAIL
+  #1   line 5   ARITH     n // 2                             -> n / 2                              killed (error)
+  #2   line 5   CONST     2                                  -> 3                                  killed (assert)
+  #3   line 6   IFNEG     if n % 2 == 1:                     -> if not n % 2 == 1:                 killed (assert)
+  #4   line 6   COMPARE   n % 2 == 1                         -> n % 2 != 1                         killed (assert)
+  #5   line 6   ARITH     n % 2                              -> n // 2                             survived
+  #6   line 6   CONST     2                                  -> 3                                  killed (assert)
+  #7   line 6   CONST     1                                  -> 2                                  killed (assert)
+  #8   line 7   RETURN    return s[mid]                      -> return None                        killed (assert)
+  #9   line 8   RETURN    return (s[mid - 1] + s[mid]) / 2   -> return None                        killed (assert)
+  #10  line 8   ARITH     (s[mid - 1] + s[mid]) / 2          -> (s[mid - 1] + s[mid]) * 2          killed (assert)
+  #11  line 8   ARITH     s[mid - 1] + s[mid]                -> s[mid - 1] - s[mid]                killed (assert)
+  #12  line 8   ARITH     mid - 1                            -> mid + 1                            killed (assert)
+  #13  line 8   CONST     1                                  -> 2                                  killed (assert)
+  #14  line 8   CONST     2                                  -> 3                                  killed (assert)
+letter_grade/V  CAN FAIL
+  #1   line 3   IFNEG     if score >= 90:                    -> if not score >= 90:                survived
+  #2   line 3   COMPARE   score >= 90                        -> score > 90                         survived
+  #3   line 3   CONST     90                                 -> 91                                 survived
+  #4   line 4   RETURN    return 'A'                         -> return None                        killed (error)
+  #5   line 5   IFNEG     if score >= 80:                    -> if not score >= 80:                survived
+  #6   line 5   COMPARE   score >= 80                        -> score > 80                         survived
+  #7   line 5   CONST     80                                 -> 81                                 survived
+  #8   line 6   RETURN    return 'B'                         -> return None                        survived
+  #9   line 7   IFNEG     if score >= 70:                    -> if not score >= 70:                survived
+  #10  line 7   COMPARE   score >= 70                        -> score > 70                         survived
+  #11  line 7   CONST     70                                 -> 71                                 survived
+  #12  line 8   RETURN    return 'C'                         -> return None                        survived
+  #13  line 9   IFNEG     if score >= 60:                    -> if not score >= 60:                survived
+  #14  line 9   COMPARE   score >= 60                        -> score > 60                         survived
+  #15  line 9   CONST     60                                 -> 61                                 survived
+  #16  line 10  RETURN    return 'D'                         -> return None                        survived
+  #17  line 11  RETURN    return 'F'                         -> return None                        survived
+letter_grade/E  CAN FAIL
+  #1   line 3   IFNEG     if score >= 90:                    -> if not score >= 90:                killed (assert)
+  #2   line 3   COMPARE   score >= 90                        -> score > 90                         survived
+  #3   line 3   CONST     90                                 -> 91                                 survived
+  #4   line 4   RETURN    return 'A'                         -> return None                        killed (assert)
+  #5   line 5   IFNEG     if score >= 80:                    -> if not score >= 80:                killed (assert)
+  #6   line 5   COMPARE   score >= 80                        -> score > 80                         survived
+  #7   line 5   CONST     80                                 -> 81                                 survived
+  #8   line 6   RETURN    return 'B'                         -> return None                        survived
+  #9   line 7   IFNEG     if score >= 70:                    -> if not score >= 70:                killed (assert)
+  #10  line 7   COMPARE   score >= 70                        -> score > 70                         survived
+  #11  line 7   CONST     70                                 -> 71                                 survived
+  #12  line 8   RETURN    return 'C'                         -> return None                        survived
+  #13  line 9   IFNEG     if score >= 60:                    -> if not score >= 60:                killed (assert)
+  #14  line 9   COMPARE   score >= 60                        -> score > 60                         survived
+  #15  line 9   CONST     60                                 -> 61                                 survived
+  #16  line 10  RETURN    return 'D'                         -> return None                        survived
+  #17  line 11  RETURN    return 'F'                         -> return None                        killed (assert)
+letter_grade/B  CAN FAIL
+  #1   line 3   IFNEG     if score >= 90:                    -> if not score >= 90:                killed (assert)
+  #2   line 3   COMPARE   score >= 90                        -> score > 90                         killed (assert)
+  #3   line 3   CONST     90                                 -> 91                                 killed (assert)
+  #4   line 4   RETURN    return 'A'                         -> return None                        killed (assert)
+  #5   line 5   IFNEG     if score >= 80:                    -> if not score >= 80:                killed (assert)
+  #6   line 5   COMPARE   score >= 80                        -> score > 80                         killed (assert)
+  #7   line 5   CONST     80                                 -> 81                                 killed (assert)
+  #8   line 6   RETURN    return 'B'                         -> return None                        killed (assert)
+  #9   line 7   IFNEG     if score >= 70:                    -> if not score >= 70:                killed (assert)
+  #10  line 7   COMPARE   score >= 70                        -> score > 70                         killed (assert)
+  #11  line 7   CONST     70                                 -> 71                                 killed (assert)
+  #12  line 8   RETURN    return 'C'                         -> return None                        killed (assert)
+  #13  line 9   IFNEG     if score >= 60:                    -> if not score >= 60:                killed (assert)
+  #14  line 9   COMPARE   score >= 60                        -> score > 60                         killed (assert)
+  #15  line 9   CONST     60                                 -> 61                                 killed (assert)
+  #16  line 10  RETURN    return 'D'                         -> return None                        killed (assert)
+  #17  line 11  RETURN    return 'F'                         -> return None                        killed (assert)
+count_vowels/V  CAN FAIL
+  #1   line 3   CONST     0                                  -> 1                                  survived
+  #2   line 5   IFNEG     if ch in 'aeiou':                  -> if not ch in 'aeiou':              survived
+  #3   line 5   COMPARE   ch in 'aeiou'                      -> ch not in 'aeiou'                  survived
+  #4   line 6   AUGASSIGN count += 1                         -> count -= 1                         killed (assert)
+  #5   line 6   CONST     1                                  -> 2                                  survived
+  #6   line 7   RETURN    return count                       -> return None                        killed (error)
+count_vowels/E  CAN FAIL
+  #1   line 3   CONST     0                                  -> 1                                  killed (assert)
+  #2   line 5   IFNEG     if ch in 'aeiou':                  -> if not ch in 'aeiou':              killed (assert)
+  #3   line 5   COMPARE   ch in 'aeiou'                      -> ch not in 'aeiou'                  killed (assert)
+  #4   line 6   AUGASSIGN count += 1                         -> count -= 1                         killed (assert)
+  #5   line 6   CONST     1                                  -> 2                                  killed (assert)
+  #6   line 7   RETURN    return count                       -> return None                        killed (assert)
+count_vowels/B  CAN FAIL
+  #1   line 3   CONST     0                                  -> 1                                  killed (assert)
+  #2   line 5   IFNEG     if ch in 'aeiou':                  -> if not ch in 'aeiou':              killed (assert)
+  #3   line 5   COMPARE   ch in 'aeiou'                      -> ch not in 'aeiou'                  killed (assert)
+  #4   line 6   AUGASSIGN count += 1                         -> count -= 1                         killed (assert)
+  #5   line 6   CONST     1                                  -> 2                                  killed (assert)
+  #6   line 7   RETURN    return count                       -> return None                        killed (assert)
