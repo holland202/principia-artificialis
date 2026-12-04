@@ -29,7 +29,8 @@ import receipt as R  # noqa: E402
 import note081_corpus as C  # noqa: E402
 
 # Pinned in a separate commit after the first registered run (held tuple, digest).
-RECORDED = None
+RECORDED = ((True, True, True, True, True, True, True),
+            "de12151910e9f8c5c163a889e083951e80d5ad0f9c9ef9e4e540ff58080150e8")
 
 
 def run_all(sabotage=False):
