@@ -29,13 +29,13 @@ REPO = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(REPO, "library"))
 import librarian as L  # noqa: E402
 
-RES = os.path.join(REPO, "results", "note082")
-CANDS = os.path.join(RES, "candidates.json")
-OBS = os.path.join(RES, "observations.json")
+SETS = {"run1": os.path.join(REPO, "results", "note082"),            # the registered run
+        "a1": os.path.join(REPO, "results", "note082", "a1")}       # Amendment 1, run 2
 
-# Pinned in a separate commit after the registered run: (held tuple, digest).
-RECORDED = ((True, False, False, True, True, True, True),
-            "b23d9c4cf1cba98de1102bbaee884102cc3cdf4d18aa6f006119abd4427afc53")
+# Pinned in separate commits after each registered run: (held tuple, digest).
+RECORDED = {"run1": ((True, False, False, True, True, True, True),
+                     "b23d9c4cf1cba98de1102bbaee884102cc3cdf4d18aa6f006119abd4427afc53"),
+            "a1": None}
 
 
 def plants(cands):
@@ -87,8 +87,14 @@ def crawler_of(e):
             "model": "hf", "dataset": "hf"}[e["kind"]]
 
 
-def run(mode):
+def run(mode, set_name="run1"):
     sabotage = mode == "sabotage"
+    RES = SETS[set_name]
+    CANDS = os.path.join(RES, "candidates.json")
+    OBS = os.path.join(RES, "observations.json")
+    if mode == "live" and set_name == "run1":
+        print("run 1 is recorded; a new live run is --live --set a1")
+        return 2
     t0 = L.parse_iso("2026-12-05T00:00:00Z") if mode != "live" else L.utc_now()
     at = L.iso(t0)
     if mode == "live":
@@ -129,7 +135,8 @@ def run(mode):
 
     print("note082 | %s | python %s | %s | crawled %s" % (
         {"live": "registered LIVE run", "replay": "replay of the recorded run",
-         "sabotage": "SABOTAGE replay (gate disabled)"}[mode], platform.python_version(), L.VERSION, at))
+         "sabotage": "SABOTAGE replay (gate disabled)"}[mode] + " [%s]" % set_name,
+        platform.python_version(), L.VERSION, at))
     # ---- feasibility counts ----
     real = [e for e in cat["entries"] if not e.get("planted")]
     per = {}
@@ -205,6 +212,27 @@ def run(mode):
     print("  P7 catalogue digest twice: %s" % ("identical" if held["P7"] else "DIFFERENT"))
 
     order = ["P1", "P2", "P3", "P4", "P5", "P6", "P7"]
+    p9_events = []
+    if set_name == "a1":  # A1-P9: run 1's facts, stored with an absolute interpreter path, recheck PASS
+        if mode == "live":
+            olds = [e for e in L.fold(L.read_ledger(), t0)["entries"]
+                    if e["kind"] == "fact" and e.get("admitted_at") and os.path.isabs(e["check"]["cmd"][0])]
+            olds_ids = [e["id"] for e in olds]
+            for e in olds:
+                out = L.judge(e["check"], adm_obs.observe(e["check"]), e["check"]["expect_line"])
+                p9_events.append({"event": "CHECK", "id": e["id"], "at": at, "outcome": out, "note": "A1-P9 recheck"})
+            with open(os.path.join(RES, "p9.json"), "w") as f:
+                json.dump([[e["id"], e["check"]] for e in olds], f, indent=1, sort_keys=True)
+        else:
+            with open(os.path.join(RES, "p9.json")) as f:
+                olds = json.load(f)
+            for eid, chk in olds:
+                out = L.judge(chk, adm_obs.observe(chk), chk["expect_line"]) if not sabotage else "PASS"
+                p9_events.append({"id": eid, "outcome": out})
+        outs = [e["outcome"] for e in p9_events]
+        held["P9"] = len(outs) == 5 and all(o == "PASS" for o in outs)
+        print("  P9 run-1 facts with an absolute interpreter path, rechecked: %s" % ", ".join(outs))
+        order = order + ["P9"]
     for p in order:
         print("  %s  %s" % (p, "HELD" if held[p] else "REFUTED"))
     if sabotage:
@@ -218,15 +246,29 @@ def run(mode):
     if mode == "live":
         with open(OBS, "w", encoding="utf-8") as f:
             json.dump(record, f, indent=1, ensure_ascii=False, sort_keys=True)
-        L.append(events)  # the library's first growth: write the real ledger
+        # Amendment 1: append only what the library does not hold; an admission of an entry it already
+        # holds is recorded as a recheck (CHECK PASS), never as a second ADMIT.
+        old = L.fold(L.read_ledger(), t0)
+        held_ids = {e["id"]: e for e in old["entries"]}
+        out_events = []
+        for ev in events:
+            e_old = held_ids.get(ev["id"])
+            if e_old is None:
+                out_events.append(ev)
+            elif ev["event"] == "ADMIT" and e_old.get("admitted_at"):
+                out_events.append({"event": "CHECK", "id": ev["id"], "at": ev["at"], "outcome": "PASS",
+                                   "note": "A1 re-crawl"})
+        out_events += p9_events
+        L.append(out_events)
         L.write_catalog(L.fold(L.read_ledger(), t0))
-        print("library ledger and catalogue written")
+        print("library ledger: %d events appended; catalogue written" % len(out_events))
         return 0
     outcome = (tuple(held[p] for p in order), dg)
-    if RECORDED is None:
+    RECORDED_SET = RECORDED[set_name]
+    if RECORDED_SET is None:
         print("RECORDED not pinned yet")
         return 1 if sabotage else 0
-    if outcome == RECORDED:
+    if outcome == RECORDED_SET:
         print("RECORDED match")
         return 0
     print("RECORDED MISMATCH")
@@ -235,4 +277,5 @@ def run(mode):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    sys.exit(run("live" if "--live" in a else "sabotage" if "--sabotage" in a else "replay"))
+    set_name = a[a.index("--set") + 1] if "--set" in a else "run1"
+    sys.exit(run("live" if "--live" in a else "sabotage" if "--sabotage" in a else "replay", set_name))

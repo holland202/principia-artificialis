@@ -39,7 +39,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 LEDGER = os.path.join(HERE, "ledger.jsonl")
 CATALOG = os.path.join(HERE, "catalog.json")
-VERSION = "librarian 1.0"
+VERSION = "librarian 1.1"
 
 HALF_LIFE_DAYS = {"reproduce": 30.0, "file_contains": 30.0, "api_field": 90.0}
 CHECK_TYPES = ("reproduce", "file_contains", "api_field", "exists")
@@ -113,7 +113,10 @@ class Observer:
         t = check["type"]
         try:
             if t == "reproduce":
-                p = subprocess.run(check["cmd"], cwd=self.repo, capture_output=True, text=True,
+                cmd = list(check["cmd"])
+                if os.path.basename(cmd[0]).startswith("python"):  # Amendment 1: run with this interpreter
+                    cmd[0] = sys.executable
+                p = subprocess.run(cmd, cwd=self.repo, capture_output=True, text=True,
                                    timeout=REPRODUCE_TIMEOUT)
                 lines = [ln.strip() for ln in p.stdout.splitlines() if ln.strip()]
                 return {"rc": p.returncode, "lines": lines}
@@ -192,7 +195,7 @@ def judge(check, obs, expected):
         return "UNREACHABLE"
     t = check["type"]
     if t == "reproduce":
-        return "PASS" if obs.get("rc") == 0 and norm(expected) in obs.get("lines", []) else "FAIL"
+        return "PASS" if obs.get("rc") == 0 and str(expected).strip() in obs.get("lines", []) else "FAIL"
     if t == "file_contains":
         return "PASS" if "text" in obs and expected in obs["text"] else "FAIL"
     if t == "api_field":
@@ -346,11 +349,11 @@ DIGEST = re.compile(r"^\s*DIGEST\s+([0-9a-f]{16,})\s*$")
 
 def ci_cmd(script):
     name = os.path.basename(script)
-    if name == "note060_reference.py":
-        return [sys.executable, script, "--selftest"]
+    if name == "note060_reference.py":  # Amendment 1: a portable interpreter name, not a path
+        return ["python", script, "--selftest"]
     if name == "note061_reference.py":
-        return [sys.executable, script, "."]
-    return [sys.executable, script]
+        return ["python", script, "."]
+    return ["python", script]
 
 
 def note_status_map():
@@ -393,7 +396,7 @@ def crawl_estate(observer):
             d = DIGEST.match(ln)
             if m:
                 claim = "Running %s prints “%s”: note %s's prediction %s %s." % (
-                    rel, norm(ln), num, m.group(1), m.group(2))
+                    rel, ln, num, m.group(1), m.group(2))  # Amendment 1: exact line, ends stripped
                 kind, title = "finding", "note %s %s %s" % (num, m.group(1), m.group(2))
             elif d:
                 claim = "Running %s prints the result fingerprint %s." % (rel, d.group(1))
@@ -404,7 +407,7 @@ def crawl_estate(observer):
                           "source": {"url": "https://github.com/holland202/principia-artificialis/blob/main/" + rel,
                                      "ref": rel},
                           "source_label": label,
-                          "check": {"type": "reproduce", "cmd": cmd, "expect_line": norm(ln)}})
+                          "check": {"type": "reproduce", "cmd": cmd, "expect_line": ln}})
     return cands
 
 

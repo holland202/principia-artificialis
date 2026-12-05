@@ -1,0 +1,57 @@
+[
+ [
+  "04a9ef07ecd9",
+  {
+   "cmd": [
+    "/usr/local/bin/python3",
+    "scripts/note081_reference.py"
+   ],
+   "expect_line": "DIGEST de12151910e9f8c5c163a889e083951e80d5ad0f9c9ef9e4e540ff58080150e8",
+   "type": "reproduce"
+  }
+ ],
+ [
+  "a12e981b4871",
+  {
+   "cmd": [
+    "/usr/local/bin/python3",
+    "scripts/note078_reference.py"
+   ],
+   "expect_line": "DIGEST c20ab3a00385be45ce58611401af3cbe816690db4051e3f805169d1aa9fd7ba2",
+   "type": "reproduce"
+  }
+ ],
+ [
+  "c0478cb6a840",
+  {
+   "cmd": [
+    "/usr/local/bin/python3",
+    "scripts/note067_reference.py"
+   ],
+   "expect_line": "DIGEST 44e15cac2d627520307e0901e38f75c5b5669f598ff822a0daf523ae09a0725d",
+   "type": "reproduce"
+  }
+ ],
+ [
+  "ca9e72ca0115",
+  {
+   "cmd": [
+    "/usr/local/bin/python3",
+    "scripts/note080_reference.py"
+   ],
+   "expect_line": "DIGEST 59ca4860c30d5420a027fa3fa6e07df66a4f607cfd710d369835365df4a59c45",
+   "type": "reproduce"
+  }
+ ],
+ [
+  "de8ae9e90ee5",
+  {
+   "cmd": [
+    "/usr/local/bin/python3",
+    "scripts/note066_reference.py"
+   ],
+   "expect_line": "DIGEST 2db69064d8a970c9ceff2167826626d683674fbb238d68721ab19cac0d382592",
+   "type": "reproduce"
+  }
+ ]
+]

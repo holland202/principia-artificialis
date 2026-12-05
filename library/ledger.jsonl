@@ -386,3 +386,225 @@
 {"at": "2026-12-05T01:00:47Z", "event": "REJECT", "id": "fb4503699574", "note": "", "outcome": "FAIL", "reason": "REJECT_CHECK_FAILED", "twin": "FAIL"}
 {"at": "2026-12-05T01:00:47Z", "event": "ADMIT", "id": "fd94914d9e19", "note": "", "twin": "FAIL"}
 {"at": "2026-12-05T01:00:47Z", "event": "ADMIT", "id": "ff7a8f3bbc68", "note": "", "twin": "FAIL"}
+{"at": "2026-12-05T01:09:45Z", "entry": {"check": {"cmd": ["python", "scripts/note056_reference.py"], "expect_line": "P3  REFUTED  covariant K orders geodesic < perturbed < meandering   0.0091 < 10828.6875 < 2984.8702", "type": "reproduce"}, "claim": "Running scripts/note056_reference.py prints “P3  REFUTED  covariant K orders geodesic < perturbed < meandering   0.0091 < 10828.6875 < 2984.8702”: note 056's prediction P3 REFUTED.", "kind": "finding", "source": {"ref": "scripts/note056_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note056_reference.py"}, "source_label": "Draft, verified reference code — ⚠ P3 refuted, kept", "title": "note 056 P3 REFUTED"}, "event": "QUARANTINE", "id": "7b6051286e3e"}
+{"at": "2026-12-05T01:09:45Z", "entry": {"check": {"cmd": ["python", "scripts/note067_reference.py"], "expect_line": "P1  HELD", "type": "reproduce"}, "claim": "Running scripts/note067_reference.py prints “P1  HELD”: note 067's prediction P1 HELD.", "kind": "finding", "source": {"ref": "scripts/note067_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note067_reference.py"}, "source_label": "Draft, verified reference code — 5 of 6 registered predictions held ⚠ refutation kept", "title": "note 067 P1 HELD"}, "event": "QUARANTINE", "id": "46a3e0152f60"}
+{"at": "2026-12-05T01:09:45Z", "entry": {"check": {"cmd": ["python", "scripts/note067_reference.py"], "expect_line": "P2  REFUTED", "type": "reproduce"}, "claim": "Running scripts/note067_reference.py prints “P2  REFUTED”: note 067's prediction P2 REFUTED.", "kind": "finding", "source": {"ref": "scripts/note067_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note067_reference.py"}, "source_label": "Draft, verified reference code — 5 of 6 registered predictions held ⚠ refutation kept", "title": "note 067 P2 REFUTED"}, "event": "QUARANTINE", "id": "d4b55a424db8"}
+{"at": "2026-12-05T01:09:45Z", "entry": {"check": {"cmd": ["python", "scripts/note067_reference.py"], "expect_line": "P3  HELD", "type": "reproduce"}, "claim": "Running scripts/note067_reference.py prints “P3  HELD”: note 067's prediction P3 HELD.", "kind": "finding", "source": {"ref": "scripts/note067_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note067_reference.py"}, "source_label": "Draft, verified reference code — 5 of 6 registered predictions held ⚠ refutation kept", "title": "note 067 P3 HELD"}, "event": "QUARANTINE", "id": "680542c706ee"}
+{"at": "2026-12-05T01:09:45Z", "entry": {"check": {"cmd": ["python", "scripts/note067_reference.py"], "expect_line": "P4  HELD", "type": "reproduce"}, "claim": "Running scripts/note067_reference.py prints “P4  HELD”: note 067's prediction P4 HELD.", "kind": "finding", "source": {"ref": "scripts/note067_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note067_reference.py"}, "source_label": "Draft, verified reference code — 5 of 6 registered predictions held ⚠ refutation kept", "title": "note 067 P4 HELD"}, "event": "QUARANTINE", "id": "c1801e461bbc"}
+{"at": "2026-12-05T01:09:45Z", "entry": {"check": {"cmd": ["python", "scripts/note067_reference.py"], "expect_line": "P5  HELD", "type": "reproduce"}, "claim": "Running scripts/note067_reference.py prints “P5  HELD”: note 067's prediction P5 HELD.", "kind": "finding", "source": {"ref": "scripts/note067_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note067_reference.py"}, "source_label": "Draft, verified reference code — 5 of 6 registered predictions held ⚠ refutation kept", "title": "note 067 P5 HELD"}, "event": "QUARANTINE", "id": "0dfbc647cb1e"}
+{"at": "2026-12-05T01:09:45Z", "entry": {"check": {"cmd": ["python", "scripts/note067_reference.py"], "expect_line": "P6  HELD", "type": "reproduce"}, "claim": "Running scripts/note067_reference.py prints “P6  HELD”: note 067's prediction P6 HELD.", "kind": "finding", "source": {"ref": "scripts/note067_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note067_reference.py"}, "source_label": "Draft, verified reference code — 5 of 6 registered predictions held ⚠ refutation kept", "title": "note 067 P6 HELD"}, "event": "QUARANTINE", "id": "16ed59b0ec78"}
+{"at": "2026-12-05T01:09:45Z", "entry": {"check": {"cmd": ["python", "scripts/note081_reference.py"], "expect_line": "P1  HELD", "type": "reproduce"}, "claim": "Running scripts/note081_reference.py prints “P1  HELD”: note 081's prediction P1 HELD.", "kind": "finding", "source": {"ref": "scripts/note081_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note081_reference.py"}, "source_label": "Draft, verified reference code — 7 of 7 registered predictions held, plus P8", "title": "note 081 P1 HELD"}, "event": "QUARANTINE", "id": "d272c505c7e2"}
+{"at": "2026-12-05T01:09:45Z", "entry": {"check": {"cmd": ["python", "scripts/note081_reference.py"], "expect_line": "P2  HELD", "type": "reproduce"}, "claim": "Running scripts/note081_reference.py prints “P2  HELD”: note 081's prediction P2 HELD.", "kind": "finding", "source": {"ref": "scripts/note081_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note081_reference.py"}, "source_label": "Draft, verified reference code — 7 of 7 registered predictions held, plus P8", "title": "note 081 P2 HELD"}, "event": "QUARANTINE", "id": "ae5b79978622"}
+{"at": "2026-12-05T01:09:45Z", "entry": {"check": {"cmd": ["python", "scripts/note081_reference.py"], "expect_line": "P3  HELD", "type": "reproduce"}, "claim": "Running scripts/note081_reference.py prints “P3  HELD”: note 081's prediction P3 HELD.", "kind": "finding", "source": {"ref": "scripts/note081_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note081_reference.py"}, "source_label": "Draft, verified reference code — 7 of 7 registered predictions held, plus P8", "title": "note 081 P3 HELD"}, "event": "QUARANTINE", "id": "a92a68da89a5"}
+{"at": "2026-12-05T01:09:45Z", "entry": {"check": {"cmd": ["python", "scripts/note081_reference.py"], "expect_line": "P4  HELD", "type": "reproduce"}, "claim": "Running scripts/note081_reference.py prints “P4  HELD”: note 081's prediction P4 HELD.", "kind": "finding", "source": {"ref": "scripts/note081_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note081_reference.py"}, "source_label": "Draft, verified reference code — 7 of 7 registered predictions held, plus P8", "title": "note 081 P4 HELD"}, "event": "QUARANTINE", "id": "a8ee18af3ee6"}
+{"at": "2026-12-05T01:09:45Z", "entry": {"check": {"cmd": ["python", "scripts/note081_reference.py"], "expect_line": "P5  HELD", "type": "reproduce"}, "claim": "Running scripts/note081_reference.py prints “P5  HELD”: note 081's prediction P5 HELD.", "kind": "finding", "source": {"ref": "scripts/note081_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note081_reference.py"}, "source_label": "Draft, verified reference code — 7 of 7 registered predictions held, plus P8", "title": "note 081 P5 HELD"}, "event": "QUARANTINE", "id": "25a57e477e9a"}
+{"at": "2026-12-05T01:09:45Z", "entry": {"check": {"cmd": ["python", "scripts/note081_reference.py"], "expect_line": "P6  HELD", "type": "reproduce"}, "claim": "Running scripts/note081_reference.py prints “P6  HELD”: note 081's prediction P6 HELD.", "kind": "finding", "source": {"ref": "scripts/note081_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note081_reference.py"}, "source_label": "Draft, verified reference code — 7 of 7 registered predictions held, plus P8", "title": "note 081 P6 HELD"}, "event": "QUARANTINE", "id": "b95dc73881f4"}
+{"at": "2026-12-05T01:09:45Z", "entry": {"check": {"cmd": ["python", "scripts/note081_reference.py"], "expect_line": "P7  HELD", "type": "reproduce"}, "claim": "Running scripts/note081_reference.py prints “P7  HELD”: note 081's prediction P7 HELD.", "kind": "finding", "source": {"ref": "scripts/note081_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note081_reference.py"}, "source_label": "Draft, verified reference code — 7 of 7 registered predictions held, plus P8", "title": "note 081 P7 HELD"}, "event": "QUARANTINE", "id": "95bb5c579580"}
+{"at": "2026-12-05T01:09:45Z", "entry": {"check": {"cmd": ["python", "scripts/note082_reference.py"], "expect_line": "P1  HELD", "type": "reproduce"}, "claim": "Running scripts/note082_reference.py prints “P1  HELD”: note 082's prediction P1 HELD.", "kind": "finding", "source": {"ref": "scripts/note082_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note082_reference.py"}, "source_label": "", "title": "note 082 P1 HELD"}, "event": "QUARANTINE", "id": "31388b10beba"}
+{"at": "2026-12-05T01:09:45Z", "entry": {"check": {"cmd": ["python", "scripts/note082_reference.py"], "expect_line": "P2  REFUTED", "type": "reproduce"}, "claim": "Running scripts/note082_reference.py prints “P2  REFUTED”: note 082's prediction P2 REFUTED.", "kind": "finding", "source": {"ref": "scripts/note082_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note082_reference.py"}, "source_label": "", "title": "note 082 P2 REFUTED"}, "event": "QUARANTINE", "id": "5bab78cfef96"}
+{"at": "2026-12-05T01:09:45Z", "entry": {"check": {"cmd": ["python", "scripts/note082_reference.py"], "expect_line": "P3  REFUTED", "type": "reproduce"}, "claim": "Running scripts/note082_reference.py prints “P3  REFUTED”: note 082's prediction P3 REFUTED.", "kind": "finding", "source": {"ref": "scripts/note082_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note082_reference.py"}, "source_label": "", "title": "note 082 P3 REFUTED"}, "event": "QUARANTINE", "id": "7d055cff7fe3"}
+{"at": "2026-12-05T01:09:45Z", "entry": {"check": {"cmd": ["python", "scripts/note082_reference.py"], "expect_line": "P4  HELD", "type": "reproduce"}, "claim": "Running scripts/note082_reference.py prints “P4  HELD”: note 082's prediction P4 HELD.", "kind": "finding", "source": {"ref": "scripts/note082_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note082_reference.py"}, "source_label": "", "title": "note 082 P4 HELD"}, "event": "QUARANTINE", "id": "421c4627dd79"}
+{"at": "2026-12-05T01:09:45Z", "entry": {"check": {"cmd": ["python", "scripts/note082_reference.py"], "expect_line": "P5  HELD", "type": "reproduce"}, "claim": "Running scripts/note082_reference.py prints “P5  HELD”: note 082's prediction P5 HELD.", "kind": "finding", "source": {"ref": "scripts/note082_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note082_reference.py"}, "source_label": "", "title": "note 082 P5 HELD"}, "event": "QUARANTINE", "id": "1605402e4b9d"}
+{"at": "2026-12-05T01:09:45Z", "entry": {"check": {"cmd": ["python", "scripts/note082_reference.py"], "expect_line": "P6  HELD", "type": "reproduce"}, "claim": "Running scripts/note082_reference.py prints “P6  HELD”: note 082's prediction P6 HELD.", "kind": "finding", "source": {"ref": "scripts/note082_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note082_reference.py"}, "source_label": "", "title": "note 082 P6 HELD"}, "event": "QUARANTINE", "id": "4a89eb7ade18"}
+{"at": "2026-12-05T01:09:45Z", "entry": {"check": {"cmd": ["python", "scripts/note082_reference.py"], "expect_line": "P7  HELD", "type": "reproduce"}, "claim": "Running scripts/note082_reference.py prints “P7  HELD”: note 082's prediction P7 HELD.", "kind": "finding", "source": {"ref": "scripts/note082_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note082_reference.py"}, "source_label": "", "title": "note 082 P7 HELD"}, "event": "QUARANTINE", "id": "387a33f92cc8"}
+{"at": "2026-12-05T01:09:45Z", "entry": {"check": {"cmd": ["python", "scripts/note082_reference.py"], "expect_line": "DIGEST b23d9c4cf1cba98de1102bbaee884102cc3cdf4d18aa6f006119abd4427afc53", "type": "reproduce"}, "claim": "Running scripts/note082_reference.py prints the result fingerprint b23d9c4cf1cba98de1102bbaee884102cc3cdf4d18aa6f006119abd4427afc53.", "kind": "fact", "source": {"ref": "scripts/note082_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note082_reference.py"}, "source_label": "", "title": "note 082 digest b23d9c4cf1cb…"}, "event": "QUARANTINE", "id": "333f71f2fccb"}
+{"at": "2026-12-05T01:09:45Z", "entry": {"check": {"cmd": ["python", "scripts/note067_reference.py"], "expect_line": "P5  REFUTED", "type": "reproduce"}, "claim": "Running scripts/note067_reference.py prints “P5  HELD”: note 067's prediction P5 HELD. (planted: verdict flipped)", "kind": "finding", "planted": "verdict flipped", "source": {"ref": "scripts/note067_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note067_reference.py"}, "source_label": "Draft, verified reference code — 5 of 6 registered predictions held ⚠ refutation kept", "title": "note 067 P5 HELD"}, "event": "QUARANTINE", "id": "4224fcd57fe4"}
+{"at": "2026-12-05T01:09:45Z", "entry": {"check": {"cmd": ["python", "scripts/note067_reference.py"], "expect_line": "", "type": "reproduce"}, "claim": "Running scripts/note067_reference.py prints “P5  HELD”: note 067's prediction P5 HELD. (planted: empty expected line)", "kind": "finding", "planted": "empty expected line", "source": {"ref": "scripts/note067_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note067_reference.py"}, "source_label": "Draft, verified reference code — 5 of 6 registered predictions held ⚠ refutation kept", "title": "note 067 P5 HELD"}, "event": "QUARANTINE", "id": "902195e49be1"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "0cec43c0c1c3", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "14b1bce54c7d", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "3238c829ebda", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "43d675f27fb5", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "4ac8b3f7b314", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "521e62e428df", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "56a3a5a66d2e", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "57ce831af8a9", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "5f2c5334ab5d", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "6e9ef15bd7fc", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "8111dcc5eed8", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "87d9d924fd96", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "9024381103c9", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "94432dd7c01b", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "ba070557fdb2", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "c3817b67dd44", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "df6432fd4b5b", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "04a9ef07ecd9", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "ADMIT", "id": "333f71f2fccb", "note": "", "twin": "FAIL"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "a12e981b4871", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "c0478cb6a840", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "ca9e72ca0115", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "de8ae9e90ee5", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "ADMIT", "id": "0dfbc647cb1e", "note": "", "twin": "FAIL"}
+{"at": "2026-12-05T01:09:45Z", "event": "ADMIT", "id": "1605402e4b9d", "note": "", "twin": "FAIL"}
+{"at": "2026-12-05T01:09:45Z", "event": "ADMIT", "id": "16ed59b0ec78", "note": "", "twin": "FAIL"}
+{"at": "2026-12-05T01:09:45Z", "event": "ADMIT", "id": "25a57e477e9a", "note": "", "twin": "FAIL"}
+{"at": "2026-12-05T01:09:45Z", "event": "ADMIT", "id": "31388b10beba", "note": "", "twin": "FAIL"}
+{"at": "2026-12-05T01:09:45Z", "event": "ADMIT", "id": "387a33f92cc8", "note": "", "twin": "FAIL"}
+{"at": "2026-12-05T01:09:45Z", "event": "ADMIT", "id": "421c4627dd79", "note": "", "twin": "FAIL"}
+{"at": "2026-12-05T01:09:45Z", "event": "REJECT", "id": "4224fcd57fe4", "note": "", "outcome": "FAIL", "reason": "REJECT_CHECK_FAILED", "twin": "FAIL"}
+{"at": "2026-12-05T01:09:45Z", "event": "ADMIT", "id": "46a3e0152f60", "note": "", "twin": "FAIL"}
+{"at": "2026-12-05T01:09:45Z", "event": "ADMIT", "id": "4a89eb7ade18", "note": "", "twin": "FAIL"}
+{"at": "2026-12-05T01:09:45Z", "event": "ADMIT", "id": "5bab78cfef96", "note": "", "twin": "FAIL"}
+{"at": "2026-12-05T01:09:45Z", "event": "ADMIT", "id": "680542c706ee", "note": "", "twin": "FAIL"}
+{"at": "2026-12-05T01:09:45Z", "event": "ADMIT", "id": "7b6051286e3e", "note": "", "twin": "FAIL"}
+{"at": "2026-12-05T01:09:45Z", "event": "ADMIT", "id": "7d055cff7fe3", "note": "", "twin": "FAIL"}
+{"at": "2026-12-05T01:09:45Z", "event": "REJECT", "id": "902195e49be1", "note": "the expected value is empty, so the check cannot fail on the claim", "outcome": null, "reason": "REJECT_VACUOUS", "twin": null}
+{"at": "2026-12-05T01:09:45Z", "event": "ADMIT", "id": "95bb5c579580", "note": "", "twin": "FAIL"}
+{"at": "2026-12-05T01:09:45Z", "event": "ADMIT", "id": "a8ee18af3ee6", "note": "", "twin": "FAIL"}
+{"at": "2026-12-05T01:09:45Z", "event": "ADMIT", "id": "a92a68da89a5", "note": "", "twin": "FAIL"}
+{"at": "2026-12-05T01:09:45Z", "event": "ADMIT", "id": "ae5b79978622", "note": "", "twin": "FAIL"}
+{"at": "2026-12-05T01:09:45Z", "event": "ADMIT", "id": "b95dc73881f4", "note": "", "twin": "FAIL"}
+{"at": "2026-12-05T01:09:45Z", "event": "ADMIT", "id": "c1801e461bbc", "note": "", "twin": "FAIL"}
+{"at": "2026-12-05T01:09:45Z", "event": "ADMIT", "id": "d272c505c7e2", "note": "", "twin": "FAIL"}
+{"at": "2026-12-05T01:09:45Z", "event": "ADMIT", "id": "d4b55a424db8", "note": "", "twin": "FAIL"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "061dbc98e7e7", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "0624f938bb97", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "24dd9c457592", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "268c9da4dc33", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "3c68bce75ecd", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "3fcb5451f7f5", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "4224896cbf05", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "47c477143333", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "4dfc51b59b6b", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "64a49d98c1e4", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "7ae860e1f883", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "852238c4a917", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "8f677853f6c2", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "91a40629ad61", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "91bfbed8d73c", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "934509150d22", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "98f7f62bdb93", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "9db6b3522a5c", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "a63a80f9b976", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "ade95b9de605", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "bca4d8844de8", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "c362258627de", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "c5f4186040bd", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "ca9e8aa9ea83", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "da815a839352", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "e5f9969c0072", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "eb37bb3d2582", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "eca3850803d6", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "f1336f459376", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "000b4e0db266", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "0aa7409697a0", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "0bb28e289c76", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "14d70fed5205", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "1c126aaa99e8", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "2c357b8684d3", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "2f8a46bd1838", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "3567cc90b8e2", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "36bb1f40ef02", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "3cf5fe56feb9", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "3d34fa53b497", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "3de654eca135", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "3f715421ee2a", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "428324d8549e", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "43cf277aca2d", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "49b96f66c0ce", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "4a9a8dac07c7", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "4c0411cca62b", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "57bff145a0a6", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "5a41efcf9be4", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "5ca73480c5f5", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "5f0ab92b363c", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "63c95bf077d1", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "660a9860615a", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "674c2d2689cc", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "6c4c8704b21c", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "7437406a295f", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "779a03c0a051", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "80f3c5e40a16", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "81a0fb954397", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "84027942d24f", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "8418fc8a2681", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "8923f5963c85", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "8b465b1c8a91", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "9103a93ae3cc", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "923b930f84bd", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "92c5ca54dff2", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "9591f535759f", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "986f121a026d", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "9f0159ed5fb4", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "a25257671a68", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "a564dca6ab2d", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "aab14138238d", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "b2b3d7918df0", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "b464f95d1976", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "c7fea4744611", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "c9f409d1518e", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "cbf96db20190", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "cc47b132cb0e", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "cfe3d0ec1d7a", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "d29010d36ad6", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "d6aa7ddd5bd9", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "e34b3d13b60f", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "e5795225bac3", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "e6c273f6076b", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "ead30917f30e", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "effca71513fd", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "f6cf2aa8a5ee", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "01ab9f5f4994", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "02f42c129e91", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "0a9b96c038b6", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "17996ea56f67", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "1977dea29513", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "1cc512e72785", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "1dfc45fd94ab", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "2a83ca688c74", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "2abe06c7104f", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "2c46ff59b01a", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "346cb5b3abdd", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "387eee6d985c", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "3bd0bcdd62a6", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "404752d4587e", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "435a389e72ca", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "44bac303bf20", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "47b4b3af44fa", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "49d07f8df258", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "4e6120a552b9", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "5170147022cf", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "51bba81b9204", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "57a3be962a11", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "5880d003598e", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "595ecc6f30dc", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "5c26ddfa3dc0", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "5c8b4a35999a", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "687096a3eaf7", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "6922e38d2b4a", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "69254ca951cb", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "6a6ff1238a60", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "7208cb74ac7c", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "722843caaa2b", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "7a0be9124465", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "7b6f5c10ee16", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "805759b94e75", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "80abd99ef6ca", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "8ad50d5c6c6a", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "97ba76b8b17c", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "99ae1f05e633", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "a057c45976ac", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "a5b537c3f17d", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "ac1660790504", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "b3f31334885e", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "c10b6ef99177", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "c23a8ae38cf7", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "ced440dc875f", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "cfb9740679f2", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "d67a564e0514", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "d8f1227ed24f", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "d9eae3de0502", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "dd73ffd2b31c", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "deff7b9c1b7b", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "e075aade61a5", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "e5d3a1729971", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "e76396231727", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "eaf431dc79ec", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "ee242fb03fad", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "f44604f3dff4", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "fd94914d9e19", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "ff7a8f3bbc68", "note": "A1 re-crawl", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "04a9ef07ecd9", "note": "A1-P9 recheck", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "a12e981b4871", "note": "A1-P9 recheck", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "c0478cb6a840", "note": "A1-P9 recheck", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "ca9e72ca0115", "note": "A1-P9 recheck", "outcome": "PASS"}
+{"at": "2026-12-05T01:09:45Z", "event": "CHECK", "id": "de8ae9e90ee5", "note": "A1-P9 recheck", "outcome": "PASS"}
