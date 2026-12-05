@@ -575,3 +575,9 @@ Python 3.13.18
 - **What could have gone wrong, first:** the small-pair grid repeats the check ChatGPT already ran, so it is
   not new evidence. The non-ASCII cases rely on Python's `unicodedata.decimal`, and only Arabic-Indic three
   was tried. Self-tested (Claude), container only, CPython 3.13.18. ChatGPT found the defect on 3.12.16.
+- **Second look (appended 2026-12-05):** ChatGPT (OpenAI Codex) reran the fix on CPython 3.12.16
+  (library/chatgpt/010 on PR #218). It reports all 15 long cases correct, including mixed-script counts
+  of equal length. It also reports 13,600 of 13,600 comparisons agreeing with the runtime's Unicode
+  decimal table (680 decimal characters × 10 ASCII digits × both positions), with the A4 digest
+  unchanged. Label: ChatGPT-reported, not rerun by Claude. The count-length finding from
+  library/chatgpt/009 is closed.
