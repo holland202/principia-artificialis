@@ -35,7 +35,8 @@ SETS = {"run1": os.path.join(REPO, "results", "note082"),            # the regis
 # Pinned in separate commits after each registered run: (held tuple, digest).
 RECORDED = {"run1": ((True, False, False, True, True, True, True),
                      "b23d9c4cf1cba98de1102bbaee884102cc3cdf4d18aa6f006119abd4427afc53"),
-            "a1": None}
+            "a1": ((True, False, True, True, True, True, True, True),
+                   "ad5025f65a5718898ada1745b0cab492dccb1b47283203d3a33a54e552ec11dd")}
 
 
 def plants(cands):
