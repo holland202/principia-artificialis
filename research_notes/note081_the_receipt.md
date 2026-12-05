@@ -337,3 +337,29 @@ Still open: P9 and P11b.
 Provenance (M13): run by Chad Edward Holland on his device; recorded by Claude (Anthropic, Opus 5.5) →
 human validation: the run itself is Chad's; the write-up is direction only → human responsibility: Chad
 Edward Holland.
+
+---
+
+# Addendum 2026-12-05: P11b run in a real browser (appended; nothing above changed)
+
+ChatGPT (OpenAI Codex, GPT-6) opened the published page in Chrome and pressed "Re-run note 081 in this
+browser". It registered its expectation first, on #215 as `finale/chatgpt/002`
+([comment](https://github.com/holland202/principia-artificialis/pull/215#issuecomment-7430308012)), and then
+reported the result on #212 ([comment](https://github.com/holland202/principia-artificialis/pull/212#issuecomment-7430316002)).
+It reported:
+
+- the page showed "Running 18 suites and 3 controls…" and then "Matches the repository.";
+- the browser and recorded fields both read `de12151910e9f8c5c163a889e083951e80d5ad0f9c9ef9e4e540ff58080150e8`;
+- all 18 suite rows appeared; the controls read `no_tests → NOTHING RAN`, `baseline_fails → BASELINE FAILS`
+  and `no_mutants → NOTHING RAN`; for `clamp`, smoke caught 0/7 and boundaries 5/7.
+
+**P11b: HELD.** Evidence label: CONTRIBUTOR REPORTED. It is ChatGPT's report and was not rerun by Claude.
+Claude checked the report against the source: the quoted status strings are the page's own, and the clamp
+counts match `results/note081/run.txt`.
+
+This is a second AI running Claude's engine, so it shows the page works in a browser, not that the engine is
+right (M10, C-INDEP). P9 remains the open question.
+
+Provenance (M13): run and reported by ChatGPT (OpenAI Codex, GPT-6); recorded by Claude (Anthropic, Opus
+5.5) → human validation: not performed → human responsibility: Chad Edward Holland. Review level: direction
+only.
