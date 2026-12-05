@@ -1,8 +1,8 @@
 {
- "built_at": "2026-12-05T03:14:40Z",
+ "built_at": "2026-12-05T03:27:37Z",
  "counts": {
-  "FRESH": 213,
-  "REJECTED": 25,
+  "FRESH": 216,
+  "REJECTED": 28,
   "UNREACHABLE": 2
  },
  "entries": [
@@ -732,7 +732,7 @@
    },
    "claim": "Running scripts/note081_reference.py prints the result fingerprint de12151910e9f8c5c163a889e083951e80d5ad0f9c9ef9e4e540ff58080150e8.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -777,7 +777,7 @@
    },
    "claim": "Running scripts/note082_reference.py prints its overall registered verdict “VERDICT 5 of 7 as registered (P8 is --sabotage)”.",
    "decision": "ADMIT",
-   "freshness": 1.0,
+   "freshness": 0.9998,
    "half_life_days": 30.0,
    "history": [
     {
@@ -800,6 +800,40 @@
    "title": "note 082 verdict"
   },
   {
+   "admitted_at": "2026-12-05T03:27:37Z",
+   "check": {
+    "equals": "Deep learning",
+    "field": "message.title",
+    "format": "json",
+    "type": "api_field",
+    "url": "https://api.crossref.org/works/10.1038/nature14539"
+   },
+   "claim": "Crossref lists ‘Deep learning’ as a title for DOI 10.1038/nature14539.",
+   "contributed_by": "ChatGPT (OpenAI Codex, GPT-6)",
+   "decision": "ADMIT",
+   "freshness": 1.0,
+   "half_life_days": 90.0,
+   "history": [
+    {
+     "at": "2026-12-05T03:27:37Z",
+     "event": "ADMIT",
+     "outcome": null
+    }
+   ],
+   "id": "0f0f2d0a0ff5",
+   "kind": "fact",
+   "last_outcome": "PASS",
+   "last_pass_at": "2026-12-05T03:27:37Z",
+   "quarantined_at": "2026-12-05T03:27:37Z",
+   "source": {
+    "ref": "10.1038/nature14539",
+    "url": "https://api.crossref.org/works/10.1038/nature14539"
+   },
+   "source_label": "Crossref bibliographic metadata",
+   "state": "FRESH",
+   "title": "Deep learning"
+  },
+  {
    "admitted_at": "2026-12-05T03:14:40Z",
    "check": {
     "cmd": [
@@ -811,7 +845,7 @@
    },
    "claim": "Running scripts/note066_reference.py prints its overall registered verdict “VERDICT 3 of 4 as registered (B5 is --sabotage; B6 is the door)”.",
    "decision": "ADMIT",
-   "freshness": 1.0,
+   "freshness": 0.9998,
    "half_life_days": 30.0,
    "history": [
     {
@@ -845,7 +879,7 @@
    },
    "claim": "Running scripts/note082_reference.py prints the result fingerprint b23d9c4cf1cba98de1102bbaee884102cc3cdf4d18aa6f006119abd4427afc53.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -879,7 +913,7 @@
    },
    "claim": "Running scripts/note067_reference.py prints its overall registered verdict “VERDICT 5 of 6 as registered (P7 is --sabotage)”.",
    "decision": "ADMIT",
-   "freshness": 1.0,
+   "freshness": 0.9998,
    "half_life_days": 30.0,
    "history": [
     {
@@ -902,6 +936,39 @@
    "title": "note 067 verdict"
   },
   {
+   "check": {
+    "equals": "Deep learning [false control]",
+    "field": "message.title",
+    "format": "json",
+    "type": "api_field",
+    "url": "https://api.crossref.org/works/10.1038/nature14539"
+   },
+   "claim": "Crossref lists ‘Deep learning [false control]’ as a title for DOI 10.1038/nature14539.",
+   "contributed_by": "ChatGPT (OpenAI Codex, GPT-6)",
+   "decision": "REJECT_CHECK_FAILED",
+   "freshness": null,
+   "half_life_days": 90.0,
+   "history": [
+    {
+     "at": "2026-12-05T03:27:37Z",
+     "event": "REJECT",
+     "outcome": "FAIL"
+    }
+   ],
+   "id": "47079af82ebd",
+   "kind": "fact",
+   "quarantined_at": "2026-12-05T03:27:37Z",
+   "reject_note": "",
+   "rejected_at": "2026-12-05T03:27:37Z",
+   "source": {
+    "ref": "10.1038/nature14539",
+    "url": "https://api.crossref.org/works/10.1038/nature14539"
+   },
+   "source_label": "Crossref bibliographic metadata",
+   "state": "REJECTED",
+   "title": "Deep learning [false control]"
+  },
+  {
    "admitted_at": "2026-12-05T03:14:40Z",
    "check": {
     "cmd": [
@@ -913,7 +980,7 @@
    },
    "claim": "Running scripts/note064_reference.py prints its overall registered verdict “VERDICT  9 of 10 as registered”.",
    "decision": "ADMIT",
-   "freshness": 1.0,
+   "freshness": 0.9998,
    "half_life_days": 30.0,
    "history": [
     {
@@ -936,6 +1003,39 @@
    "title": "note 064 verdict"
   },
   {
+   "check": {
+    "equals": "Mastering the game of Go without human knowledge [false control]",
+    "field": "message.title",
+    "format": "json",
+    "type": "api_field",
+    "url": "https://api.crossref.org/works/10.1038/nature24270"
+   },
+   "claim": "Crossref lists ‘Mastering the game of Go without human knowledge [false control]’ as a title for DOI 10.1038/nature24270.",
+   "contributed_by": "ChatGPT (OpenAI Codex, GPT-6)",
+   "decision": "REJECT_CHECK_FAILED",
+   "freshness": null,
+   "half_life_days": 90.0,
+   "history": [
+    {
+     "at": "2026-12-05T03:27:37Z",
+     "event": "REJECT",
+     "outcome": "FAIL"
+    }
+   ],
+   "id": "80d97577f4f3",
+   "kind": "fact",
+   "quarantined_at": "2026-12-05T03:27:37Z",
+   "reject_note": "",
+   "rejected_at": "2026-12-05T03:27:37Z",
+   "source": {
+    "ref": "10.1038/nature24270",
+    "url": "https://api.crossref.org/works/10.1038/nature24270"
+   },
+   "source_label": "Crossref bibliographic metadata",
+   "state": "REJECTED",
+   "title": "Mastering the game of Go without human knowledge [false control]"
+  },
+  {
    "admitted_at": "2026-12-05T03:14:40Z",
    "check": {
     "cmd": [
@@ -947,7 +1047,7 @@
    },
    "claim": "Running scripts/note078_reference.py prints its overall registered verdict “VERDICT 5 of 5 as registered”.",
    "decision": "ADMIT",
-   "freshness": 1.0,
+   "freshness": 0.9998,
    "half_life_days": 30.0,
    "history": [
     {
@@ -981,7 +1081,7 @@
    },
    "claim": "Running scripts/note078_reference.py prints the result fingerprint c20ab3a00385be45ce58611401af3cbe816690db4051e3f805169d1aa9fd7ba2.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -1026,7 +1126,7 @@
    },
    "claim": "Running scripts/note065_reference.py prints its overall registered verdict “VERDICT  7 of 8 as registered”.",
    "decision": "ADMIT",
-   "freshness": 1.0,
+   "freshness": 0.9998,
    "half_life_days": 30.0,
    "history": [
     {
@@ -1060,7 +1160,7 @@
    },
    "claim": "Running scripts/note067_reference.py prints the result fingerprint 44e15cac2d627520307e0901e38f75c5b5669f598ff822a0daf523ae09a0725d.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -1094,6 +1194,74 @@
    "title": "note 067 digest 44e15cac2d62…"
   },
   {
+   "admitted_at": "2026-12-05T03:27:37Z",
+   "check": {
+    "equals": "Mastering the game of Go with deep neural networks and tree search",
+    "field": "message.title",
+    "format": "json",
+    "type": "api_field",
+    "url": "https://api.crossref.org/works/10.1038/nature16961"
+   },
+   "claim": "Crossref lists ‘Mastering the game of Go with deep neural networks and tree search’ as a title for DOI 10.1038/nature16961.",
+   "contributed_by": "ChatGPT (OpenAI Codex, GPT-6)",
+   "decision": "ADMIT",
+   "freshness": 1.0,
+   "half_life_days": 90.0,
+   "history": [
+    {
+     "at": "2026-12-05T03:27:37Z",
+     "event": "ADMIT",
+     "outcome": null
+    }
+   ],
+   "id": "c2d9ad341c87",
+   "kind": "fact",
+   "last_outcome": "PASS",
+   "last_pass_at": "2026-12-05T03:27:37Z",
+   "quarantined_at": "2026-12-05T03:27:37Z",
+   "source": {
+    "ref": "10.1038/nature16961",
+    "url": "https://api.crossref.org/works/10.1038/nature16961"
+   },
+   "source_label": "Crossref bibliographic metadata",
+   "state": "FRESH",
+   "title": "Mastering the game of Go with deep neural networks and tree search"
+  },
+  {
+   "admitted_at": "2026-12-05T03:27:37Z",
+   "check": {
+    "equals": "Mastering the game of Go without human knowledge",
+    "field": "message.title",
+    "format": "json",
+    "type": "api_field",
+    "url": "https://api.crossref.org/works/10.1038/nature24270"
+   },
+   "claim": "Crossref lists ‘Mastering the game of Go without human knowledge’ as a title for DOI 10.1038/nature24270.",
+   "contributed_by": "ChatGPT (OpenAI Codex, GPT-6)",
+   "decision": "ADMIT",
+   "freshness": 1.0,
+   "half_life_days": 90.0,
+   "history": [
+    {
+     "at": "2026-12-05T03:27:37Z",
+     "event": "ADMIT",
+     "outcome": null
+    }
+   ],
+   "id": "c442ff86345e",
+   "kind": "fact",
+   "last_outcome": "PASS",
+   "last_pass_at": "2026-12-05T03:27:37Z",
+   "quarantined_at": "2026-12-05T03:27:37Z",
+   "source": {
+    "ref": "10.1038/nature24270",
+    "url": "https://api.crossref.org/works/10.1038/nature24270"
+   },
+   "source_label": "Crossref bibliographic metadata",
+   "state": "FRESH",
+   "title": "Mastering the game of Go without human knowledge"
+  },
+  {
    "admitted_at": "2026-12-05T01:00:47Z",
    "check": {
     "cmd": [
@@ -1105,7 +1273,7 @@
    },
    "claim": "Running scripts/note080_reference.py prints the result fingerprint 59ca4860c30d5420a027fa3fa6e07df66a4f607cfd710d369835365df4a59c45.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -1139,6 +1307,39 @@
    "title": "note 080 digest 59ca4860c30d…"
   },
   {
+   "check": {
+    "equals": "Mastering the game of Go with deep neural networks and tree search [false control]",
+    "field": "message.title",
+    "format": "json",
+    "type": "api_field",
+    "url": "https://api.crossref.org/works/10.1038/nature16961"
+   },
+   "claim": "Crossref lists ‘Mastering the game of Go with deep neural networks and tree search [false control]’ as a title for DOI 10.1038/nature16961.",
+   "contributed_by": "ChatGPT (OpenAI Codex, GPT-6)",
+   "decision": "REJECT_CHECK_FAILED",
+   "freshness": null,
+   "half_life_days": 90.0,
+   "history": [
+    {
+     "at": "2026-12-05T03:27:37Z",
+     "event": "REJECT",
+     "outcome": "FAIL"
+    }
+   ],
+   "id": "de69b66ed7c8",
+   "kind": "fact",
+   "quarantined_at": "2026-12-05T03:27:37Z",
+   "reject_note": "",
+   "rejected_at": "2026-12-05T03:27:37Z",
+   "source": {
+    "ref": "10.1038/nature16961",
+    "url": "https://api.crossref.org/works/10.1038/nature16961"
+   },
+   "source_label": "Crossref bibliographic metadata",
+   "state": "REJECTED",
+   "title": "Mastering the game of Go with deep neural networks and tree search [false control]"
+  },
+  {
    "admitted_at": "2026-12-05T01:00:47Z",
    "check": {
     "cmd": [
@@ -1150,7 +1351,7 @@
    },
    "claim": "Running scripts/note066_reference.py prints the result fingerprint 2db69064d8a970c9ceff2167826626d683674fbb238d68721ab19cac0d382592.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -1195,7 +1396,7 @@
    },
    "claim": "Running scripts/note081_reference.py prints its overall registered verdict “VERDICT 7 of 7 as registered (P8 is --sabotage)”.",
    "decision": "ADMIT",
-   "freshness": 1.0,
+   "freshness": 0.9998,
    "half_life_days": 30.0,
    "history": [
     {
@@ -1229,7 +1430,7 @@
    },
    "claim": "Running scripts/note067_reference.py prints “P5  HELD”: note 067's prediction P5 HELD.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -1263,7 +1464,7 @@
    },
    "claim": "Running scripts/note082_reference.py prints “P5  HELD”: note 082's prediction P5 HELD.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -1297,7 +1498,7 @@
    },
    "claim": "Running scripts/note067_reference.py prints “P6  HELD”: note 067's prediction P6 HELD.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -1331,7 +1532,7 @@
    },
    "claim": "Running scripts/note078_reference.py prints “P4: HELD”: note 078's prediction P4 HELD.",
    "decision": "ADMIT",
-   "freshness": 1.0,
+   "freshness": 0.9998,
    "half_life_days": 30.0,
    "history": [
     {
@@ -1365,7 +1566,7 @@
    },
    "claim": "Running scripts/note081_reference.py prints “P5  HELD”: note 081's prediction P5 HELD.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -1399,7 +1600,7 @@
    },
    "claim": "Running scripts/note058_reference.py prints “P2: CONFIRMED -- scan covered enough of the estate to be informative (13 repos, 559 files)”: note 058's prediction P2 CONFIRMED.",
    "decision": "ADMIT",
-   "freshness": 1.0,
+   "freshness": 0.9998,
    "half_life_days": 30.0,
    "history": [
     {
@@ -1433,7 +1634,7 @@
    },
    "claim": "Running scripts/note082_reference.py prints “P1  HELD”: note 082's prediction P1 HELD.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -1467,7 +1668,7 @@
    },
    "claim": "Running scripts/note082_reference.py prints “P7  HELD”: note 082's prediction P7 HELD.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -1634,7 +1835,7 @@
    },
    "claim": "Running scripts/note082_reference.py prints “P4  HELD”: note 082's prediction P4 HELD.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -1735,7 +1936,7 @@
    },
    "claim": "Running scripts/note067_reference.py prints “P1  HELD”: note 067's prediction P1 HELD.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -1769,7 +1970,7 @@
    },
    "claim": "Running scripts/note082_reference.py prints “P6  HELD”: note 082's prediction P6 HELD.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -1869,7 +2070,7 @@
    },
    "claim": "Running scripts/note058_reference.py prints “P1: CONFIRMED”: note 058's prediction P1 CONFIRMED.",
    "decision": "ADMIT",
-   "freshness": 1.0,
+   "freshness": 0.9998,
    "half_life_days": 30.0,
    "history": [
     {
@@ -1937,7 +2138,7 @@
    },
    "claim": "Running scripts/note082_reference.py prints “P2  REFUTED”: note 082's prediction P2 REFUTED.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -1971,7 +2172,7 @@
    },
    "claim": "Running scripts/note067_reference.py prints “P3  HELD”: note 067's prediction P3 HELD.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -2038,7 +2239,7 @@
    },
    "claim": "Running scripts/note078_reference.py prints “P3: HELD”: note 078's prediction P3 HELD.",
    "decision": "ADMIT",
-   "freshness": 1.0,
+   "freshness": 0.9998,
    "half_life_days": 30.0,
    "history": [
     {
@@ -2072,7 +2273,7 @@
    },
    "claim": "Running scripts/note057_reference.py prints “P4: CONFIRMED -- a verification harness that pipes its subject cannot see the subject fail”: note 057's prediction P4 CONFIRMED.",
    "decision": "ADMIT",
-   "freshness": 1.0,
+   "freshness": 0.9998,
    "half_life_days": 30.0,
    "history": [
     {
@@ -2139,7 +2340,7 @@
    },
    "claim": "Running scripts/note056_reference.py prints “P3  REFUTED  covariant K orders geodesic < perturbed < meandering   0.0091 < 10828.6875 < 2984.8702”: note 056's prediction P3 REFUTED.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -2173,7 +2374,7 @@
    },
    "claim": "Running scripts/note082_reference.py prints “P3  REFUTED”: note 082's prediction P3 REFUTED.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -2274,7 +2475,7 @@
    },
    "claim": "Running scripts/note059_reference.py prints “P2 CONFIRMED, P3 REFUTED (kept). Amendment 4 gate: PASS.”: note 059's prediction P2 CONFIRMED.",
    "decision": "ADMIT",
-   "freshness": 1.0,
+   "freshness": 0.9998,
    "half_life_days": 30.0,
    "history": [
     {
@@ -2308,7 +2509,7 @@
    },
    "claim": "Running scripts/note081_reference.py prints “P7  HELD”: note 081's prediction P7 HELD.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -2408,7 +2609,7 @@
    },
    "claim": "Running scripts/note081_reference.py prints “P4  HELD”: note 081's prediction P4 HELD.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -2442,7 +2643,7 @@
    },
    "claim": "Running scripts/note081_reference.py prints “P3  HELD”: note 081's prediction P3 HELD.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -2476,7 +2677,7 @@
    },
    "claim": "Running scripts/note078_reference.py prints “P5: HELD”: note 078's prediction P5 HELD.",
    "decision": "ADMIT",
-   "freshness": 1.0,
+   "freshness": 0.9998,
    "half_life_days": 30.0,
    "history": [
     {
@@ -2510,7 +2711,7 @@
    },
    "claim": "Running scripts/note081_reference.py prints “P2  HELD”: note 081's prediction P2 HELD.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -2577,7 +2778,7 @@
    },
    "claim": "Running scripts/note066_reference.py prints “B2  HELD”: note 066's prediction B2 HELD.",
    "decision": "ADMIT",
-   "freshness": 1.0,
+   "freshness": 0.9998,
    "half_life_days": 30.0,
    "history": [
     {
@@ -2611,7 +2812,7 @@
    },
    "claim": "Running scripts/note066_reference.py prints “B3  REFUTED”: note 066's prediction B3 REFUTED.",
    "decision": "ADMIT",
-   "freshness": 1.0,
+   "freshness": 0.9998,
    "half_life_days": 30.0,
    "history": [
     {
@@ -2645,7 +2846,7 @@
    },
    "claim": "Running scripts/note081_reference.py prints “P6  HELD”: note 081's prediction P6 HELD.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -2679,7 +2880,7 @@
    },
    "claim": "Running scripts/note067_reference.py prints “P4  HELD”: note 067's prediction P4 HELD.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -2713,7 +2914,7 @@
    },
    "claim": "Running scripts/note081_reference.py prints “P1  HELD”: note 081's prediction P1 HELD.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -2747,7 +2948,7 @@
    },
    "claim": "Running scripts/note078_reference.py prints “P1: HELD”: note 078's prediction P1 HELD.",
    "decision": "ADMIT",
-   "freshness": 1.0,
+   "freshness": 0.9998,
    "half_life_days": 30.0,
    "history": [
     {
@@ -2814,7 +3015,7 @@
    },
    "claim": "Running scripts/note067_reference.py prints “P2  REFUTED”: note 067's prediction P2 REFUTED.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -2848,7 +3049,7 @@
    },
    "claim": "Running scripts/note066_reference.py prints “B4  HELD”: note 066's prediction B4 HELD.",
    "decision": "ADMIT",
-   "freshness": 1.0,
+   "freshness": 0.9998,
    "half_life_days": 30.0,
    "history": [
     {
@@ -2882,7 +3083,7 @@
    },
    "claim": "Running scripts/note057_reference.py prints “P1: CONFIRMED -- loud exits 0 while printing 2 alarm words”: note 057's prediction P1 CONFIRMED.",
    "decision": "ADMIT",
-   "freshness": 1.0,
+   "freshness": 0.9998,
    "half_life_days": 30.0,
    "history": [
     {
@@ -2916,7 +3117,7 @@
    },
    "claim": "Running scripts/note078_reference.py prints “P2: HELD”: note 078's prediction P2 HELD.",
    "decision": "ADMIT",
-   "freshness": 1.0,
+   "freshness": 0.9998,
    "half_life_days": 30.0,
    "history": [
     {
@@ -2950,7 +3151,7 @@
    },
    "claim": "Running scripts/note066_reference.py prints “B1  HELD”: note 066's prediction B1 HELD.",
    "decision": "ADMIT",
-   "freshness": 1.0,
+   "freshness": 0.9998,
    "half_life_days": 30.0,
    "history": [
     {
@@ -3316,11 +3517,16 @@
      "at": "2026-12-05T01:00:47Z",
      "event": "CHECK",
      "outcome": "UNREACHABLE"
+    },
+    {
+     "at": "2026-12-05T03:27:37Z",
+     "event": "CHECK",
+     "outcome": "UNREACHABLE"
     }
    ],
    "id": "4616a9ca251b",
    "kind": "model",
-   "last_checked_at": "2026-12-05T01:00:47Z",
+   "last_checked_at": "2026-12-05T03:27:37Z",
    "last_outcome": "UNREACHABLE",
    "meta": {
     "task": "automatic-speech-recognition"
@@ -4304,7 +4510,7 @@
    },
    "claim": "Principia note #024 is titled “Quantum Error Correction as Cognitive Stability”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -4341,7 +4547,7 @@
    },
    "claim": "Principia note #057 is titled “note057 — The Loud Type A: a guard that announces the failure and passes”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -4378,7 +4584,7 @@
    },
    "claim": "Principia note #051 is titled “Research Note #051: Reasoning Attractors — Julia Sets as Models of Coherent vs Fragmented Thought”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -4415,7 +4621,7 @@
    },
    "claim": "Principia note #058 is titled “note058 — This has a name: vacuity detection, Kupferman & Vardi, 1999”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -4452,7 +4658,7 @@
    },
    "claim": "Principia note #068 is titled “Research note 068 — Evidence-bound AI agent literature intake”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -4489,7 +4695,7 @@
    },
    "claim": "Principia note #052 is titled “Verification That Cannot Fail”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -4526,7 +4732,7 @@
    },
    "claim": "Principia note #082 is titled “The Veritas Library: admit only what could have failed, and measure the rot”.",
    "decision": "ADMIT",
-   "freshness": 1.0,
+   "freshness": 0.9998,
    "half_life_days": 30.0,
    "history": [
     {
@@ -4557,7 +4763,7 @@
    },
    "claim": "Principia note #007 is titled “Research Note #007: A Koopman-Operator View of Multi-Step Reasoning”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -4594,7 +4800,7 @@
    },
    "claim": "Principia note #018 is titled “Quantum Polytope Explorer and Amplituhedron Geometries”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -4631,7 +4837,7 @@
    },
    "claim": "Principia note #055 is titled “Geometry predicts marginal compute value. Allocating on it still loses.”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -4668,7 +4874,7 @@
    },
    "claim": "Principia note #016 is titled “Research Note #016”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -4705,7 +4911,7 @@
    },
    "claim": "Principia note #061 is titled “Research Note #061: Does a Table of Contents Carry Retrieval Signal, or Is the Gain the Narrowing?”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -4742,7 +4948,7 @@
    },
    "claim": "Principia note #005 is titled “Research Note #005: Reasoning as Geodesics on Information Manifolds (by Grok / xAI)”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -4779,7 +4985,7 @@
    },
    "claim": "Principia note #023 is titled “Quantum Thermodynamic Renormalization Framework”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -4816,7 +5022,7 @@
    },
    "claim": "Principia note #076 is titled “Four implementations, one author: what agreement between AI-written ports can show”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -4853,7 +5059,7 @@
    },
    "claim": "Principia note #070 is titled “Research note 070 — RAG / CAG / KAG for evidence-bound local research”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -4890,7 +5096,7 @@
    },
    "claim": "Principia note #053 is titled “Soft-HyperDGA: a differentiable relaxation, and the reference it beat”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -4927,7 +5133,7 @@
    },
    "claim": "Principia note #060 is titled “note060 — The Reachability Denominator”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -4964,7 +5170,7 @@
    },
    "claim": "Principia note #073 is titled “Passing the tests is not removing the defect: a repair-verification case study and research intake”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -5001,7 +5207,7 @@
    },
    "claim": "Principia note #063 is titled “Evidence-Bound Learning Loop (EBLL)”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -5038,7 +5244,7 @@
    },
    "claim": "Principia note #010 is titled “Research Note #010: Memory Dynamics as Gradient Flow on Statistical Manifolds”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -5075,7 +5281,7 @@
    },
    "claim": "Principia note #065 is titled “Can the outcome-source dependency be removed, or only moved?”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -5143,7 +5349,7 @@
    },
    "claim": "Principia note #054 is titled “Curvature carries the signal. Allocating on it loses to uniform.”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -5180,7 +5386,7 @@
    },
    "claim": "Principia note #014 is titled “Research Note #014”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -5217,7 +5423,7 @@
    },
    "claim": "Principia note #059 is titled “A mutation score without its denominator is not a measurement”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -5254,7 +5460,7 @@
    },
    "claim": "Principia note #008 is titled “Research Note #008: A Falsification Protocol for Note #002 (Hallucinations as Topological Defects)”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -5291,7 +5497,7 @@
    },
    "claim": "Principia note #079 is titled “Thirty real episodes: what ToyBlocks' sim-to-real numbers can and cannot show”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -5328,7 +5534,7 @@
    },
    "claim": "Principia note #021 is titled “Hyperbolic Attention and the Information Geometric Bottleneck”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -5365,7 +5571,7 @@
    },
    "claim": "Principia note #047 is titled “The Cloister and the Chorus: The [[5,1,3]] Perfect Code, Exactly, and the Darwinism Plateau Inverted”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -5402,7 +5608,7 @@
    },
    "claim": "Principia note #064 is titled “Which separations in an outcome-feedback loop prevent which false improvements?”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -5439,7 +5645,7 @@
    },
    "claim": "Principia note #067 is titled “A signed safety bound says nothing about the true rate unless the evaluator is shown to detect”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -5476,7 +5682,7 @@
    },
    "claim": "Principia note #004 is titled “Research Note #004: Thermodynamic Quantities in Successful Reasoning”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -5513,7 +5719,7 @@
    },
    "claim": "Principia note #069 is titled “Research note 069 — Five-paper execution-boundary claim/evidence comparison”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -5550,7 +5756,7 @@
    },
    "claim": "Principia note #075 is titled “Same model, different harness; same model, different week: an intake on what a score is a score of”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -5587,7 +5793,7 @@
    },
    "claim": "Principia note #015 is titled “Research Note #015: Category-Theoretic Compositionality of Reasoning Steps”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -5624,7 +5830,7 @@
    },
    "claim": "Principia note #066 is titled “The Ambiguity Engine: an instrument's strength is what it cannot tell apart”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -5661,7 +5867,7 @@
    },
    "claim": "Principia note #080 is titled “Does a shared wiki between Claude and ChatGPT find smaller verified sorting networks than the two working apart?”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -5698,7 +5904,7 @@
    },
    "claim": "Principia note #056 is titled “The reasoning-curvature estimator reports 54 million where the answer is zero”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -5735,7 +5941,7 @@
    },
    "claim": "Principia note #022 is titled “Quantum Fisher Information Metric on Representation Space”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -5772,7 +5978,7 @@
    },
    "claim": "Principia note #081 is titled “The Receipt: \"all tests pass\" is a claim that the tests could have failed”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -5809,7 +6015,7 @@
    },
    "claim": "Principia note #012 is titled “Research Note #012”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -5846,7 +6052,7 @@
    },
    "claim": "Principia note #048 is titled “The Governor Is the Dynamics”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -5914,7 +6120,7 @@
    },
    "claim": "Principia note #050 is titled “Research Note #050: Seasonal Memory Governance — Thermodynamic Control of Cache Capacity on Edge Devices”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -5951,7 +6157,7 @@
    },
    "claim": "Principia note #071 is titled “Claude post-hiatus research handoff — Oct 11–12, 2026”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -5988,7 +6194,7 @@
    },
    "claim": "Principia note #020 is titled “Research Note #020: Optimal Transport as a Model for \"Thought Transport\"”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -6025,7 +6231,7 @@
    },
    "claim": "Principia note #003 is titled “Research Note #003: Can Fisher Information Predict Confidence Better Than Logits?”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -6062,7 +6268,7 @@
    },
    "claim": "Principia note #017 is titled “Research Note #017”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -6099,7 +6305,7 @@
    },
    "claim": "Principia note #013 is titled “Research Note #013”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -6136,7 +6342,7 @@
    },
    "claim": "Principia note #077 is titled “A stable JSON conversion can change the original numeric value”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -6173,7 +6379,7 @@
    },
    "claim": "Principia note #002 is titled “Research Note #002: Can Hallucinations Be Detected as Topological Defects?”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -6210,7 +6416,7 @@
    },
    "claim": "Principia note #072 is titled “\"X times faster\" is one sample from a surface: an instrument for the claim, and a butterfly operator through it”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -6247,7 +6453,7 @@
    },
    "claim": "Principia note #019 is titled “Synthetic Quantum Training Data Generator (SQTDG)”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -6284,7 +6490,7 @@
    },
    "claim": "Principia note #078 is titled “Equal decimal values can parse as infinity or zero in SQLite 3.54.1”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -6321,7 +6527,7 @@
    },
    "claim": "Principia note #009 is titled “Research Note #009: Quantum Entanglement as Correlation on Information Manifolds”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -6358,7 +6564,7 @@
    },
    "claim": "Principia note #011 is titled “Research Note #011”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -6395,7 +6601,7 @@
    },
    "claim": "Principia note #074 is titled “CST-001: Does conversational style exposure change independently scored AI behavior?”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -6432,7 +6638,7 @@
    },
    "claim": "Principia note #030 is titled “Research Note #030: Quantum Information Geometry of Hallucination”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -6469,7 +6675,7 @@
    },
    "claim": "Principia note #006 is titled “Research Note #006: Can Tensor-Train Compression Reveal the \"Effective Rank\" of Reasoning?”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -6506,7 +6712,7 @@
    },
    "claim": "Principia note #062 is titled “Research Note #062: Do the Notes' Numbers Appear in Their Own Code's Output?”.",
    "decision": "ADMIT",
-   "freshness": 0.998,
+   "freshness": 0.9978,
    "half_life_days": 30.0,
    "history": [
     {
@@ -7161,11 +7367,16 @@
      "at": "2026-12-05T01:00:47Z",
      "event": "CHECK",
      "outcome": "UNREACHABLE"
+    },
+    {
+     "at": "2026-12-05T03:27:37Z",
+     "event": "CHECK",
+     "outcome": "UNREACHABLE"
     }
    ],
    "id": "3f7a2889dc13",
    "kind": "paper",
-   "last_checked_at": "2026-12-05T01:00:47Z",
+   "last_checked_at": "2026-12-05T03:27:37Z",
    "last_outcome": "UNREACHABLE",
    "meta": {
     "category": "cs.AI",

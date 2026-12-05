@@ -1,0 +1,104 @@
+[
+  {
+    "kind": "fact",
+    "title": "Deep learning",
+    "claim": "Crossref lists ‘Deep learning’ as a title for DOI 10.1038/nature14539.",
+    "source": {
+      "ref": "10.1038/nature14539",
+      "url": "https://api.crossref.org/works/10.1038/nature14539"
+    },
+    "source_label": "Crossref bibliographic metadata",
+    "check": {
+      "type": "api_field",
+      "url": "https://api.crossref.org/works/10.1038/nature14539",
+      "format": "json",
+      "field": "message.title",
+      "equals": "Deep learning"
+    }
+  },
+  {
+    "kind": "fact",
+    "title": "Deep learning [false control]",
+    "claim": "Crossref lists ‘Deep learning [false control]’ as a title for DOI 10.1038/nature14539.",
+    "source": {
+      "ref": "10.1038/nature14539",
+      "url": "https://api.crossref.org/works/10.1038/nature14539"
+    },
+    "source_label": "Crossref bibliographic metadata",
+    "check": {
+      "type": "api_field",
+      "url": "https://api.crossref.org/works/10.1038/nature14539",
+      "format": "json",
+      "field": "message.title",
+      "equals": "Deep learning [false control]"
+    }
+  },
+  {
+    "kind": "fact",
+    "title": "Mastering the game of Go with deep neural networks and tree search",
+    "claim": "Crossref lists ‘Mastering the game of Go with deep neural networks and tree search’ as a title for DOI 10.1038/nature16961.",
+    "source": {
+      "ref": "10.1038/nature16961",
+      "url": "https://api.crossref.org/works/10.1038/nature16961"
+    },
+    "source_label": "Crossref bibliographic metadata",
+    "check": {
+      "type": "api_field",
+      "url": "https://api.crossref.org/works/10.1038/nature16961",
+      "format": "json",
+      "field": "message.title",
+      "equals": "Mastering the game of Go with deep neural networks and tree search"
+    }
+  },
+  {
+    "kind": "fact",
+    "title": "Mastering the game of Go with deep neural networks and tree search [false control]",
+    "claim": "Crossref lists ‘Mastering the game of Go with deep neural networks and tree search [false control]’ as a title for DOI 10.1038/nature16961.",
+    "source": {
+      "ref": "10.1038/nature16961",
+      "url": "https://api.crossref.org/works/10.1038/nature16961"
+    },
+    "source_label": "Crossref bibliographic metadata",
+    "check": {
+      "type": "api_field",
+      "url": "https://api.crossref.org/works/10.1038/nature16961",
+      "format": "json",
+      "field": "message.title",
+      "equals": "Mastering the game of Go with deep neural networks and tree search [false control]"
+    }
+  },
+  {
+    "kind": "fact",
+    "title": "Mastering the game of Go without human knowledge",
+    "claim": "Crossref lists ‘Mastering the game of Go without human knowledge’ as a title for DOI 10.1038/nature24270.",
+    "source": {
+      "ref": "10.1038/nature24270",
+      "url": "https://api.crossref.org/works/10.1038/nature24270"
+    },
+    "source_label": "Crossref bibliographic metadata",
+    "check": {
+      "type": "api_field",
+      "url": "https://api.crossref.org/works/10.1038/nature24270",
+      "format": "json",
+      "field": "message.title",
+      "equals": "Mastering the game of Go without human knowledge"
+    }
+  },
+  {
+    "kind": "fact",
+    "title": "Mastering the game of Go without human knowledge [false control]",
+    "claim": "Crossref lists ‘Mastering the game of Go without human knowledge [false control]’ as a title for DOI 10.1038/nature24270.",
+    "source": {
+      "ref": "10.1038/nature24270",
+      "url": "https://api.crossref.org/works/10.1038/nature24270"
+    },
+    "source_label": "Crossref bibliographic metadata",
+    "check": {
+      "type": "api_field",
+      "url": "https://api.crossref.org/works/10.1038/nature24270",
+      "format": "json",
+      "field": "message.title",
+      "equals": "Mastering the game of Go without human knowledge [false control]"
+    }
+  }
+]
