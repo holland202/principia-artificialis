@@ -122,7 +122,8 @@ ol.steps{padding-left:1.2em}ol.steps li{margin:0 0 10px}
 const $ = (s) => document.querySelector(s);
 const SHELVES = [["paper", "Papers (arXiv, cs.AI)", "#3b5b8c"], ["model", "Models (Hugging Face)", "#7a4e8a"],
   ["dataset", "Datasets (Hugging Face)", "#2f7a73"], ["note", "Principia notes", "#9a5b2e"],
-  ["finding", "Findings re-proven by code", "#b0412f"], ["fact", "Result fingerprints", "#5b6b2f"]];
+  ["finding", "Findings re-proven by code", "#b0412f"], ["fact", "Result fingerprints", "#5b6b2f"],
+  ["reference", "References (Crossref)", "#6b5a3a"]];
 const COLOR = Object.fromEntries(SHELVES.map(([k, , c]) => [k, c]));
 let CAT = null, sel = null;
 const now = Date.now();

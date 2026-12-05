@@ -41,10 +41,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 LEDGER = os.path.join(HERE, "ledger.jsonl")
 CATALOG = os.path.join(HERE, "catalog.json")
-VERSION = "librarian 1.2"
+VERSION = "librarian 1.3"
 
 HALF_LIFE_DAYS = {"reproduce": 30.0, "file_contains": 30.0, "api_field": 90.0}
 CHECK_TYPES = ("reproduce", "file_contains", "api_field", "exists")
+KINDS = ("paper", "model", "dataset", "note", "finding", "fact", "reference")  # shelves in library.html
 TWIN_SUFFIX = " ≠"
 UA = "VeritasLibrary/1.0 (Principia Artificialis note082; https://github.com/holland202/principia-artificialis)"
 REPRODUCE_TIMEOUT = 900
@@ -511,6 +512,18 @@ def quarantine_events(cands, at, extra=None):
     return out
 
 
+def first_seen(qevents, events):
+    """Quarantine events whose id is in neither the ledger nor earlier in the same batch (librarian 1.3:
+    1.2 deduplicated only against the ledger, so one file holding a candidate twice wrote it twice)."""
+    known = {e["id"] for e in events if e["event"] == "QUARANTINE"}
+    out = []
+    for q in qevents:
+        if q["id"] not in known:
+            known.add(q["id"])
+            out.append(q)
+    return out
+
+
 def admit_pending(events, observer, at, sabotage=False):
     """Decide every entry still in quarantine (or unreachable). Returns new events."""
     cat = fold(events, parse_iso(at))
@@ -579,15 +592,15 @@ def main(argv):
         for i, c in enumerate(cands):
             ok = (isinstance(c, dict) and {"kind", "claim", "title", "source", "check"} <= set(c)
                   and isinstance(c["source"], dict) and {"url", "ref"} <= set(c["source"])
-                  and isinstance(c["check"], dict) and c["check"].get("type") in CHECK_TYPES)
+                  and isinstance(c["check"], dict) and c["check"].get("type") in CHECK_TYPES
+                  and c["kind"] in KINDS)
             if not ok:
                 bad.append(i)
         if bad or not by.strip():
             print("refused: malformed candidates at %s%s" % (bad[:10], "" if by.strip() else "; --by is required"),
                   file=sys.stderr)
             return 2
-        known = {e["id"] for e in events if e["event"] == "QUARANTINE"}
-        new = [q for q in quarantine_events(cands, at, extra={"contributed_by": by}) if q["id"] not in known]
+        new = first_seen(quarantine_events(cands, at, extra={"contributed_by": by}), events)
         append(new)
         print("candidates %d, new to quarantine %d (contributed by %s)" % (len(cands), len(new), by))
         return 0
@@ -604,8 +617,7 @@ def main(argv):
             c, skipped = crawl_hf()
             cands += c
             print("hf items without a license tag (skipped):", skipped)
-        known = {e["id"] for e in events if e["event"] == "QUARANTINE"}
-        new = [q for q in quarantine_events(cands, at) if q["id"] not in known]
+        new = first_seen(quarantine_events(cands, at), events)
         append(new)
         print("candidates %d, new to quarantine %d" % (len(cands), len(new)))
         return 0
