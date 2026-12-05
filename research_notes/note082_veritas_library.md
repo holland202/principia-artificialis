@@ -550,3 +550,28 @@ self-test cases stay as they are.
 
 Provenance: ChatGPT (OpenAI Codex) found the defect → Claude (Anthropic, Opus 5.5) reproduced it and
 registered this fix → human validation: not performed → human direction: Chad Edward Holland.
+
+### Amendment 4, fix 1 — results (appended 2026-12-05)
+
+**All three held; the control fired.** Raw output, `results/note082/a4/fix1.txt`:
+```
+== F1-a
+VERDICT 4 of 4 as registered
+DIGEST 03cc484bd7b3643aab6b5b837f2d72f101ee982b32407a305d1a9b19fd047cd6
+RECORDED match
+exit 0
+== F1-b, F1-c (librarian.py selftest)
+PARSER SELFTEST 16 of 16
+COUNT CASES 20410 of 20410
+exit 0
+== control (1.6 comparison)
+control fires: Exceeds the limit (4300 digits) for integer string conversio
+== python
+Python 3.13.18
+```
+- **F1-a:** the A4 replay still matches its RECORDED digest, so no classification it prints changed.
+- **F1-b and F1-c:** 20,410 cases, none raised and none misclassified. That is 6 boundary cases,
+  2 non-ASCII-digit cases, and 101 × 101 × 2 small pairs.
+- **What could have gone wrong, first:** the small-pair grid repeats the check ChatGPT already ran, so it is
+  not new evidence. The non-ASCII cases rely on Python's `unicodedata.decimal`, and only Arabic-Indic three
+  was tried. Self-tested (Claude), container only, CPython 3.13.18. ChatGPT found the defect on 3.12.16.

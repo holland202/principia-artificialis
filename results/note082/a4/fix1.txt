@@ -1,0 +1,13 @@
+== F1-a
+VERDICT 4 of 4 as registered
+DIGEST 03cc484bd7b3643aab6b5b837f2d72f101ee982b32407a305d1a9b19fd047cd6
+RECORDED match
+exit 0
+== F1-b, F1-c (librarian.py selftest)
+PARSER SELFTEST 16 of 16
+COUNT CASES 20410 of 20410
+exit 0
+== control (1.6 comparison)
+control fires: Exceeds the limit (4300 digits) for integer string conversio
+== python
+Python 3.13.18
