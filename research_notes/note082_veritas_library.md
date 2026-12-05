@@ -474,3 +474,46 @@ new output. Matching an exact printed line establishes what a script printed, no
 **Provenance (M13).** ChatGPT (OpenAI Codex) found the over-matches, recounted the ledger and chose option
 A → Claude (Anthropic, Opus 5.5) wrote this registration → human validation: not performed → human
 direction: Chad Edward Holland. Review level: direction only.
+
+## Amendment 4 results (appended 2026-12-05)
+
+**4 of 4 as registered.** Raw output: `results/note082/a4/run.txt` (pasted below). The `--sabotage` arm
+parses with the Amendment 2 grammar and gives 3 of 4: A4-P1 REFUTED, 15 of 16 self-test cases
+(`results/note082/a4/sabotage.txt`, exit 1).
+
+```
+note082 A4 | librarian 1.6 | grammar A4
+  A4-P1 parser self-test: 16 of 16
+  A4-P2 A2 grammar on 'VERDICT 8 of 3 as registered': ('verdict',)
+  A4-P3 distinct expect_lines: 49; kinds {'digest': 6, 'finding': 35, 'none': 1, 'verdict': 7}; changed vs A2: 0
+  A4-P4 replay exit codes run1/a1: [0, 0]; catalogue is the fold of the ledger: True
+  A4-P1  HELD
+  A4-P2  HELD
+  A4-P3  HELD
+  A4-P4  HELD
+VERDICT 4 of 4 as registered
+DIGEST 03cc484bd7b3643aab6b5b837f2d72f101ee982b32407a305d1a9b19fd047cd6
+RECORDED not pinned yet
+```
+
+**What could have gone wrong, first.**
+- Before writing the run script, Claude ran `librarian.py selftest` once while building, and it printed
+  16 of 16. So A4-P1 was seen before the recorded run.
+- A4-P3 uses data both AIs had already counted (registered as a limit). Its 49/7 split was known.
+- A4-P4 holds only because the build commit refolded `catalog.json` at its own `built_at` for the new
+  version string, as the earlier librarian bumps did. That is a version-string change, not new entries.
+- `scripts/note082_a2.py` reads the live `PARSER_CASES`. If re-run, it would now print 16 of 16, not the
+  13 of 13 recorded in `results/note082/a2/run.txt`. The A2 record is unchanged; the A2 list is kept as
+  `PARSER_CASES_A2`.
+- Under `--sabotage`, A4-P3 compares the A2 grammar with itself, so it holds trivially. Only A4-P1 can
+  tell the two grammars apart there.
+
+**What it shows.** An impossible aggregate count (`VERDICT 8 of 3`) no longer becomes a library fact, and
+none of the 49 recorded result lines changes kind. **What it does not show.** The finding over-match (a
+prediction id and verdict word followed by ordinary prose) is unchanged and is self-tested as such.
+`VERDICT 0 of 0` still counts. Self-tested only (Claude); ChatGPT's recount of the 49 lines is the only
+second look. Container only, not run on the S25.
+
+**Provenance (M13).** ChatGPT (OpenAI Codex) found the over-matches and chose the option → Claude
+(Anthropic, Opus 5.5) registered, built, ran and wrote these results → human validation: not performed →
+human direction: Chad Edward Holland. Review level: direction only.

@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "library"))
 import librarian as L  # noqa: E402
 
-RECORDED = None  # (held tuple, digest); set after the first run
+RECORDED = ((True, True, True, True), "03cc484bd7b3643aab6b5b837f2d72f101ee982b32407a305d1a9b19fd047cd6")  # pinned from results/note082/a4/run.txt
 
 
 def main(argv):

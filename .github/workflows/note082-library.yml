@@ -72,5 +72,9 @@ jobs:
           print("ingest gate ok: duplicate written once, unknown kind, non-array and incomplete checks refused;",
                 len(ents), "ledger candidates pass intake; control fires")
           PY
+      - name: Amendment 4 replays to RECORDED; --sabotage (A2 grammar) must exit 1
+        run: |
+          python scripts/note082_a4.py
+          set +e; python scripts/note082_a4.py --sabotage; test "$?" -eq 1 || exit 1
       - name: query works offline
         run: python library/librarian.py query attention
