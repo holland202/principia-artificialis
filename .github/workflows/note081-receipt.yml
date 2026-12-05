@@ -1,9 +1,9 @@
 name: note081-receipt
 on:
   push:
-    paths: ['scripts/receipt.py', 'scripts/note081_*', 'receipt.html', '.github/workflows/note081-receipt.yml']
+    paths: ['scripts/receipt.py', 'scripts/receipt_batch.py', 'scripts/note081_*', 'receipt.html', '.github/workflows/note081-receipt.yml']
   pull_request:
-    paths: ['scripts/receipt.py', 'scripts/note081_*', 'receipt.html', '.github/workflows/note081-receipt.yml']
+    paths: ['scripts/receipt.py', 'scripts/receipt_batch.py', 'scripts/note081_*', 'receipt.html', '.github/workflows/note081-receipt.yml']
 jobs:
   engine:
     runs-on: ubuntu-latest
@@ -21,6 +21,8 @@ jobs:
           set +e
           python scripts/note081_reference.py --sabotage
           test "$?" -eq 1
+      - name: receipt_batch self-test (FINALE-001 runner; toy items only) must pass 9 of 9
+        run: python scripts/receipt_batch.py --selftest
       - name: receipt CLI exit codes (0 can fail, 1 cannot be shown to fail, 2 nothing ran)
         run: |
           set +e
