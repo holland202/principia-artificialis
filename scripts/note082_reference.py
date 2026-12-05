@@ -34,7 +34,8 @@ CANDS = os.path.join(RES, "candidates.json")
 OBS = os.path.join(RES, "observations.json")
 
 # Pinned in a separate commit after the registered run: (held tuple, digest).
-RECORDED = None
+RECORDED = ((True, False, False, True, True, True, True),
+            "b23d9c4cf1cba98de1102bbaee884102cc3cdf4d18aa6f006119abd4427afc53")
 
 
 def plants(cands):
