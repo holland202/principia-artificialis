@@ -41,7 +41,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 LEDGER = os.path.join(HERE, "ledger.jsonl")
 CATALOG = os.path.join(HERE, "catalog.json")
-VERSION = "librarian 1.3"
+VERSION = "librarian 1.4"
 
 HALF_LIFE_DAYS = {"reproduce": 30.0, "file_contains": 30.0, "api_field": 90.0}
 CHECK_TYPES = ("reproduce", "file_contains", "api_field", "exists")
@@ -512,6 +512,47 @@ def quarantine_events(cands, at, extra=None):
     return out
 
 
+def _text(v):
+    return isinstance(v, str) and bool(v.strip())
+
+
+def _str(v):  # an expected value may be empty: emptiness is the gate's vacuity rule to record, not intake's
+    return isinstance(v, str)
+
+
+CHECK_FIELDS = {  # librarian 1.4: required fields per check type, with the type each must have
+    "reproduce": {"cmd": lambda v: isinstance(v, list) and bool(v) and all(_text(x) for x in v),
+                  "expect_line": _str},
+    "file_contains": {"path": _text, "text": _str},
+    "api_field": {"url": lambda v: _text(v) and v.startswith(("https://", "http://")), "field": _text,
+                  "equals": _str, "format": lambda v: v in ("json", "atom")},
+    "exists": {"url": lambda v: _text(v) and v.startswith(("https://", "http://"))},
+}
+
+
+def candidate_problems(c):
+    """Why a contributed candidate cannot enter quarantine (empty list: it can). Intake only: whether a
+    well-formed claim is true is the gate's question, not this one's."""
+    if not isinstance(c, dict):
+        return ["not an object"]
+    out = ["missing or empty %r" % k for k in ("kind", "claim", "title") if not _text(c.get(k))]
+    if c.get("kind") not in KINDS:
+        out.append("kind %r is not a shelf %s" % (c.get("kind"), KINDS))
+    src = c.get("source")
+    if not (isinstance(src, dict) and _text(src.get("url")) and _text(src.get("ref"))):
+        out.append("source needs non-empty url and ref")
+    chk = c.get("check")
+    if not isinstance(chk, dict) or chk.get("type") not in CHECK_FIELDS:
+        out.append("check.type must be one of %s" % (tuple(CHECK_FIELDS),))
+    else:
+        for k, ok in CHECK_FIELDS[chk["type"]].items():
+            if k == "format" and k not in chk:
+                continue  # api_field format defaults to json
+            if not ok(chk.get(k)):
+                out.append("check.%s missing or wrong type for %s" % (k, chk["type"]))
+    return out
+
+
 def first_seen(qevents, events):
     """Quarantine events whose id is in neither the ledger nor earlier in the same batch (librarian 1.3:
     1.2 deduplicated only against the ledger, so one file holding a candidate twice wrote it twice)."""
@@ -588,16 +629,13 @@ def main(argv):
         by = rest[2] if len(rest) > 2 else ""
         with open(rest[0], encoding="utf-8") as f:
             cands = json.load(f)
-        bad = []
-        for i, c in enumerate(cands):
-            ok = (isinstance(c, dict) and {"kind", "claim", "title", "source", "check"} <= set(c)
-                  and isinstance(c["source"], dict) and {"url", "ref"} <= set(c["source"])
-                  and isinstance(c["check"], dict) and c["check"].get("type") in CHECK_TYPES
-                  and c["kind"] in KINDS)
-            if not ok:
-                bad.append(i)
+        if not isinstance(cands, list):
+            print("refused: the file must hold a JSON array of candidates, not %s" % type(cands).__name__,
+                  file=sys.stderr)
+            return 2
+        bad = [(i, why) for i, c in enumerate(cands) for why in candidate_problems(c)[:1]]
         if bad or not by.strip():
-            print("refused: malformed candidates at %s%s" % (bad[:10], "" if by.strip() else "; --by is required"),
+            print("refused: malformed candidates %s%s" % (bad[:10], "" if by.strip() else "; --by is required"),
                   file=sys.stderr)
             return 2
         new = first_seen(quarantine_events(cands, at, extra={"contributed_by": by}), events)

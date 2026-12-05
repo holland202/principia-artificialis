@@ -36,7 +36,7 @@ jobs:
           PY
       - name: librarian parser self-test (Amendment 2, 13 registered cases)
         run: python library/librarian.py selftest
-      - name: ingest gate (librarian 1.3) - one event per id within a batch; unknown kinds refused
+      - name: ingest gate (librarian 1.3-1.4) - one event per id per batch; malformed input refused
         run: |
           python - <<'PY'
           import json, os, subprocess, sys, tempfile
@@ -55,7 +55,17 @@ jobs:
           r = subprocess.run([sys.executable, "library/librarian.py", "ingest", os.path.join(d, "c.json"),
                               "--by", "CI"], capture_output=True, text=True)
           assert r.returncode == 2 and "malformed" in r.stderr, (r.returncode, r.stderr)
-          print("ingest gate ok: duplicate written once, unknown kind refused, control fires")
+          # librarian 1.4 (library/chatgpt/004): the file must be an array; each check carries its own fields
+          for body, why in (({}, "a JSON object is not a batch"),
+                            ([dict(c, check={"type": "api_field"})], "api_field without url/field/equals")):
+              json.dump(body, open(os.path.join(d, "c.json"), "w"))
+              r = subprocess.run([sys.executable, "library/librarian.py", "ingest", os.path.join(d, "c.json"),
+                                  "--by", "CI"], capture_output=True, text=True)
+              assert r.returncode == 2 and "refused" in r.stderr, (why, r.returncode, r.stderr)
+          ents = [e["entry"] for e in L.read_ledger() if e["event"] == "QUARANTINE"]
+          assert ents and not [e for e in ents if L.candidate_problems(e)], "intake would refuse a ledger entry"
+          print("ingest gate ok: duplicate written once, unknown kind, non-array and incomplete checks refused;",
+                len(ents), "ledger candidates pass intake; control fires")
           PY
       - name: query works offline
         run: python library/librarian.py query attention
