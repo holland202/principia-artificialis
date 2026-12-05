@@ -30,11 +30,11 @@ BLOCKS = 6
 SEEDS = (0, 1, 2, 3, 4)
 RECORDED = None    # (held tuple, digest); pinned after the first live run
 
-PATCHES = [  # (file, old, new): patch 1 = CPU, patch 2 = save the per-sample decisions evaluate.py computes
+PATCHES = [  # (file, old, new[, count]): patch 1 = CPU, patch 2 = save the per-sample decisions evaluate.py computes
     ("CPT/language/lib/models.py", "model.eval().cuda()", "model.eval()"),
     ("CPT/language/lib/utils.py", 'def make_inputs(tokenizer, prompts, device="cuda", pass_encoding=False):',
      'def make_inputs(tokenizer, prompts, device="cpu", pass_encoding=False):'),
-    ("CPT/language/evaluate.py", 'inputs["input_ids"].cuda()', 'inputs["input_ids"]'),
+    ("CPT/language/evaluate.py", 'inputs["input_ids"].cuda()', 'inputs["input_ids"]', 2),
     ("CPT/language/evaluate.py", "    with open(os.path.join(args.path_fwd_rst_path, SAVE_JSON_NAME), \"w\") as f:",
      "    json.dump({\"li\": [li for li in range(len(line_data)) if li in causal_path_result_zip],"
      " \"org\": sample_wise_result[\"org_decision\"], \"path\": sample_wise_result[\"path_decision\"]},"
@@ -112,12 +112,12 @@ def live(sabotage):
     assert sh(["git", "-C", src, "rev-parse", "HEAD"]).strip() == PIN
     sh(["git", "-C", src, "checkout", "-q", "--", "."])  # undo earlier patches before re-applying
     patched = {}
-    for rel, old, new in PATCHES:
+    for rel, old, new, *count in PATCHES:
         p = os.path.join(src, rel)
         s = open(p, encoding="utf-8").read()
-        assert s.count(old) == 1, ("patch anchor not unique", rel, old[:60])
+        assert s.count(old) == (count[0] if count else 1), ("patch anchor count", rel, old[:60])
         open(p, "w", encoding="utf-8").write(s.replace(old, new))
-    for rel in sorted({r for r, _, _ in PATCHES}):
+    for rel in sorted({patch[0] for patch in PATCHES}):
         patched[rel] = hashlib.sha256(open(os.path.join(src, rel), "rb").read()).hexdigest()
 
     cpt = load_published(os.path.join(src, PUBLISHED))
