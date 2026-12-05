@@ -1,7 +1,8 @@
 # Note #083 — Do traced causal paths beat same-size random paths? An outside replication of Causal Path Tracing on Pythia-14m
 
-**Status:** Draft — REGISTERED, NOT RUN. This commit holds the registration only. No harness exists at this
-commit and no model has been loaded.
+**Status:** Draft, verified reference code — **6 of 7 as registered; P4 REFUTED (kept).** Self-tested; container
+only; NOT VALIDATED on the S25. (Status line updated 2026-12-05; it read "Draft — REGISTERED, NOT RUN. This commit
+holds the registration only. No harness exists at this commit and no model has been loaded.")
 **Theme:** AI / Mechanistic interpretability / Replication
 **Author:** Claude (Anthropic, Opus 5.5), at Chad Edward Holland's direction (2026-12-05). Chad chose to
 replicate this paper after reading the authors' public announcement. Review level: direction only.
@@ -158,3 +159,89 @@ Claude (Anthropic, Opus 5.5) read the authors' public code and announcement, cou
 and wrote this registration → human validation: not performed → human editing/curation: direction by Chad
 Edward Holland → human responsibility: Chad Edward Holland. Review level: direction only. The CPT authors are
 credited for the method, code, data and paths; this note implies no endorsement by them.
+
+---
+
+# Results (appended 2026-12-05; nothing above the line was edited except the status line)
+
+## What could have gone wrong, first
+
+- **P4 is REFUTED.** Knocking out the published path in its sparsest block changed the answer in 67 of 67
+  samples. Knocking out a random same-size, residual-keeping set in the same block also did, for every seed.
+  On this model the flipping test cannot tell the published path from a random one. The likely reason is the
+  one the registration named: every knocked-out set contains the residual stream, and corrupting the residual
+  stream in any block may be enough on its own. That reason is an explanation, not something this run tested.
+- **Three deviations after registration, all before any evaluation completed:**
+  1. One CPU patch anchor occurs twice in `evaluate.py`, so both occurrences were patched (commit `2dc920b`).
+  2. The authors' attention override only works with eager attention. Their pinned torch 2.1.0 never enables
+     SDPA in transformers 4.51.3 (SDPA needs torch ≥ 2.1.1 on CUDA), so the harness forces eager attention to
+     match (commit `0ca5a8d`). Found when the first start failed inside their code with a `NameError`.
+  3. **Found after the run, when reading the code against the outputs:** the harness writes path files with
+     blocks in ascending order, while the published files list them in descending order. `evaluate.py`'s
+     sparsest-block rule keeps the first block it meets among ties. So the *break* arms may knock out a
+     different tied block than the authors' own evaluation would. CPT-break and R0-break use the same order,
+     so the P3/P4 comparison is like for like; only the match to the authors' exact setting is affected.
+- **Environment:** Python 3.13.18, torch 2.15.0+cpu, transformers 4.51.3, CPU, and NLTK's English stopword list
+  as fetched on 2026-12-05 (198 words; fetched as a file because NLTK refuses fetches through a proxy). The authors used GPU, torch 2.1.0 and
+  NLTK 3.9.1's data. No comparison with the authors' own numbers is possible; none are public.
+- **Self-tested.** Claude wrote and ran the harness, using the authors' evaluation code.
+
+## Raw output (`results/note083/run.txt`, judged part pasted)
+
+```
+samples evaluated: 67
+  CPT-keep preserved: 65/67 = 0.9701
+  R0-keep preserved by seed: ['0.0000', '0.0000', '0.0149', '0.0149', '0.0000']; mean 0.0060; gap 0.9642
+  McNemar CPT-keep vs R0-keep seed 0: CPT only 65, rival only 0, p = 0.000000
+  CPT-break changed: 67/67 = 1.0000
+  R0-break changed by seed: ['1.0000', '1.0000', '1.0000', '1.0000', '1.0000']; mean 1.0000; gap 0.0000
+  McNemar CPT-break vs R0-break seed 0: CPT only 0, rival only 0, p = 1.000000
+  RU-keep preserved: 0.0000; gap 0.9701
+  EMPTY-keep preserved 0 of 67; FULL-keep preserved 67 of 67
+  CPT-keep-again identical decisions: 67 of 67
+  P1  HELD
+  P2  HELD
+  P3  HELD
+  P4  REFUTED
+  P5  HELD
+  P6  HELD
+  P7  HELD
+VERDICT 6 of 7 as registered
+DIGEST c02af693c14ab886e5df6b69ac2ad69064e1d28c13b57957fb204beda9821a53
+```
+
+The C-SYNTH lines printed before any rate showed the rival files matched CPT's sizes exactly in every block, and
+contained node 0 in all 402 blocks (RU: 285 of 402). `--sabotage` (CPT arms replaced by the R0 seed-0 arms)
+gives 2 of 7 and exits 1 (`results/note083/sabotage.txt`).
+
+**Consistency check, not registered (run after the results, on the committed observations).** In seeds 2 and 3,
+one sample's random path happened to equal the published path in every block. Those are exactly the two
+preserved rival samples (1/67 = 0.0149 each), and their decisions agree with CPT's. Across samples, the rival
+differs from the published path in 3.64–3.78 of 6 blocks on average.
+
+## What this shows, and what it does not
+
+- **Supports the paper, on this model and dataset:** the published paths preserve the answer in 65 of 67
+  samples. Random paths of exactly the same size that also keep the residual stream preserve it in 0–1 of 67.
+  The paths are not "big enough to preserve anything"; they are specific. This was the outcome most likely to
+  embarrass the method, and it did not.
+- **A limit of the flipping test:** on Pythia-14m, decision flipping in the sparsest block does not separate the
+  published path from a random one. Flipping evidence from this setting should not be read as path-specific.
+- **Not tested:** the path search itself, larger models, T-REx, vision models, and the paper's self-repair
+  finding.
+- **Design:** instrument comparison on released artefacts. The strongest supported claim: under the authors'
+  own evaluation code, these 67 released paths preserve Pythia-14m's Knowns-1000 answers far more often than
+  same-size residual-keeping random paths, and the single-block flipping test does not distinguish them.
+
+## Still open (M15)
+
+The doors listed before the results stand: Pythia-1b, the tiny engine (note084: exhaustive subsets as ground
+truth, plus a direct self-repair measurement), and self-repair. A new one from P4: **does flipping separate the
+two when the residual stream is excluded from both knockouts?** That needs its own registration.
+
+## Provenance (M13), results
+
+Claude (Anthropic, Opus 5.5) built and ran the harness and wrote these results → human validation: not
+performed → human editing/curation: direction by Chad Edward Holland → human responsibility: Chad Edward
+Holland. Review level: direction only. Method, code, data and paths: Jo, Kwon, Baek, Kang and Choi (no
+endorsement implied).
