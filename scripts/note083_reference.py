@@ -28,7 +28,7 @@ PUBLISHED = "CPT/paper_results/traced_causal_paths/language/rome_factual_1000_py
 NODES = 6          # Pythia-14m: residual, MLP, 4 heads (parallel residual)
 BLOCKS = 6
 SEEDS = (0, 1, 2, 3, 4)
-RECORDED = None    # (held tuple, digest); pinned after the first live run
+RECORDED = ((True, True, True, False, True, True, True), "c02af693c14ab886e5df6b69ac2ad69064e1d28c13b57957fb204beda9821a53")  # results/note083/run.txt
 
 PATCHES = [  # (file, old, new[, count]): patch 1 = CPU, patch 2 = save the per-sample decisions evaluate.py computes
     ("CPT/language/lib/models.py", "model.eval().cuda()", "model.eval()"),

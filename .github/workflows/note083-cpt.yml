@@ -1,0 +1,22 @@
+name: note083-cpt-replication
+on:
+  push:
+    paths: ['scripts/note083_reference.py', 'results/note083/**', '.github/workflows/note083-cpt.yml']
+  pull_request:
+    paths: ['scripts/note083_reference.py', 'results/note083/**', '.github/workflows/note083-cpt.yml']
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '${{ matrix.python }}'}
+      - name: replay the committed observations to RECORDED (exit 0)
+        run: python scripts/note083_reference.py
+      - name: --sabotage (CPT arms replaced by the R0 seed-0 rival) must exit 1
+        run: |
+          set +e
+          python scripts/note083_reference.py --sabotage; test "$?" -eq 1 || exit 1
