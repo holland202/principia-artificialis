@@ -3,7 +3,7 @@
 **Status:** Draft, verified reference code — 7 of 7 registered predictions held, plus P8 (sabotage).
 Self-tested on a constructed corpus, so the 7 of 7 is weak evidence (see "What could have gone wrong").
 Registration `3e0feff` (pushed before any code existed); engine, harness and raw output `ed0bd4a`; RECORDED
-pinned `7fbd578`. Container only; NOT VALIDATED on the S25. (Status line updated 2026-12-04; the
+pinned `7fbd578`. Run in the container first; P10 held on the S25 on 2026-12-04 (see the addendum; this sentence read "Container only; NOT VALIDATED on the S25." until then). (Status line updated 2026-12-04; the
 registration's wording was "Draft — REGISTERED, NOT RUN. This commit contains the registration and the frozen
 corpus (`scripts/note081_corpus.py`) only. No engine, harness or page exists at this commit.")
 **Theme:** Verification / Evaluation / Evidence
@@ -305,3 +305,35 @@ command-line exit codes, and runs the page's worker code under Pyodide in Node (
 Claude (Anthropic, Opus 5.5) designed, registered, wrote and ran everything in this note, at Chad Edward
 Holland's direction on 2026-12-04 → human validation: not performed → human editing/curation: direction
 only → human responsibility: Chad Edward Holland.
+
+---
+
+# Addendum 2026-12-04: P10 run on the S25 (appended; nothing above changed)
+
+Chad Edward Holland ran `python scripts/note081_reference.py` on his Samsung Galaxy S25 Ultra under Termux at
+2026-12-04 18:47 CT, from `~/Principia-Artificialis` after pulling merge `deb945d`, and pasted the terminal
+output into the conversation. It is committed unedited as `results/note081/run_s25_2026-12-04_as_pasted.txt`
+(sha256 `324c86b7a8e2092604dab59d5ba6e7a6e77413a7d1a3c414c00dabb1d7675fd9`). Its last lines:
+
+```
+note081 | registered run | python 3.14.10 | receipt.py 1.0 | budget=200000 alpha=0.05
+VERDICT 7 of 7 as registered (P8 is --sabotage)
+DIGEST de12151910e9f8c5c163a889e083951e80d5ad0f9c9ef9e4e540ff58080150e8
+RECORDED match
+```
+
+**P10: HELD.** The S25 gives the same DIGEST as the container runs on CPython 3.11–3.14.6 (x86_64) and the
+Pyodide run. Evidence label: CONTRIBUTOR REPORTED (a pasted terminal transcript; Claude did not see the device).
+
+- In the paste, the `P5` and `P6 no_tests` lines appear joined on one line. That is the terminal's line
+  wrapping in the copy, not the harness's output; the harness prints them on separate lines. The file keeps
+  the paste as received.
+- The paste does not print the machine architecture. "aarch64" rests on the device being the S25, not on
+  the output.
+- `--sabotage` was not run on the device.
+
+Still open: P9 and P11b.
+
+Provenance (M13): run by Chad Edward Holland on his device; recorded by Claude (Anthropic, Opus 5.5) →
+human validation: the run itself is Chad's; the write-up is direction only → human responsibility: Chad
+Edward Holland.

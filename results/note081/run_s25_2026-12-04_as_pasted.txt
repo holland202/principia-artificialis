@@ -1,0 +1,49 @@
+SOVEREIGN_EVOLUTION ~/Principia-Artificialis $ python scripts/note081_reference.py
+note081 | registered run | python 3.14.10 | receipt.py 1.0 | budget=200000 alpha=0.05
+  clamp         V  tests 1  cov  3/5  0.6000  mutants   7  killed   0 (a0 e0 b0)  rate 0.0000  95% [0.0000, 0.4096]  CANNOT BE SHOWN TO FAIL
+  clamp         E  tests 2  cov  4/5  0.8000  mutants   7  killed   4 (a4 e0 b0)  rate 0.5714  95% [0.1841, 0.9010]  CAN FAIL
+  clamp         B  tests 3  cov  5/5  1.0000  mutants   7  killed   5 (a5 e0 b0)  rate 0.7143  95% [0.2904, 0.9633]  CAN FAIL
+  is_leap       V  tests 1  cov  1/1  1.0000  mutants  15  killed   1 (a1 e0 b0)  rate 0.0667  95% [0.0017, 0.3195]  CAN FAIL
+  is_leap       E  tests 1  cov  1/1  1.0000  mutants  15  killed   8 (a8 e0 b0)  rate 0.5333  95% [0.2659, 0.7873]  CAN FAIL
+  is_leap       B  tests 2  cov  1/1  1.0000  mutants  15  killed  15 (a15 e0 b0)  rate 1.0000  95% [0.7820, 1.0000]  CAN FAIL
+  bsearch       V  tests 1  cov  5/9  0.5556  mutants  18  killed   2 (a1 e1 b0)  rate 0.1111  95% [0.0138, 0.3471]  CAN FAIL
+  bsearch       E  tests 1  cov  7/9  0.7778  mutants  18  killed   9 (a6 e1 b2)  rate 0.5000  95% [0.2602, 0.7398]  CAN FAIL
+  bsearch       B  tests 3  cov  9/9  1.0000  mutants  18  killed  17 (a12 e2 b3)  rate 0.9444  95% [0.7271, 0.9986]  CAN FAIL
+  median        V  tests 1  cov  5/6  0.8333  mutants  14  killed   0 (a0 e0 b0)  rate 0.0000  95% [0.0000, 0.2316]  CANNOT BE SHOWN TO FAIL
+  median        E  tests 1  cov  5/6  0.8333  mutants  14  killed   6 (a5 e1 b0)  rate 0.4286  95% [0.1766, 0.7114]  CAN FAIL
+  median        B  tests 2  cov  6/6  1.0000  mutants  14  killed  13 (a12 e1 b0)  rate 0.9286  95% [0.6613, 0.9982]  CAN FAIL
+  letter_grade  V  tests 1  cov  2/9  0.2222  mutants  17  killed   1 (a0 e1 b0)  rate 0.0588  95% [0.0015, 0.2869]  CAN FAIL
+  letter_grade  E  tests 1  cov  6/9  0.6667  mutants  17  killed   6 (a6 e0 b0)  rate 0.3529  95% [0.1421, 0.6167]  CAN FAIL
+  letter_grade  B  tests 1  cov  9/9  1.0000  mutants  17  killed  17 (a17 e0 b0)  rate 1.0000  95% [0.8049, 1.0000]  CAN FAIL
+  count_vowels  V  tests 1  cov  5/5  1.0000  mutants   6  killed   2 (a1 e1 b0)  rate 0.3333  95% [0.0433, 0.7772]  CAN FAIL
+  count_vowels  E  tests 1  cov  5/5  1.0000  mutants   6  killed   6 (a6 e0 b0)  rate 1.0000  95% [0.5407, 1.0000]  CAN FAIL
+  count_vowels  B  tests 1  cov  5/5  1.0000  mutants   6  killed   6 (a6 e0 b0)  rate 1.0000  95% [0.5407, 1.0000]  CAN FAIL
+  POOLED V  killed 6 of 77 = 0.0779  95% [0.0291, 0.1619]  coverage 21/35 = 0.6000
+  POOLED E  killed 39 of 77 = 0.5065  95% [0.3900, 0.6224]  coverage 28/35 = 0.8000
+  POOLED B  killed 73 of 77 = 0.9481  95% [0.8723, 0.9857]  coverage 35/35 = 1.0000
+  B survivors (to be classified by hand after the run; exploration):
+    clamp         line 3 COMPARE   x < lo  ->  x <= lo
+    clamp         line 5 COMPARE   x > hi  ->  x >= hi
+    bsearch       line 8 COMPARE   xs[mid] < target  ->  xs[mid] <= target
+    median        line 6 ARITH     n % 2  ->  n // 2
+  control no_tests        NOTHING RAN  exit 2  rate reported: False
+  control baseline_fails  BASELINE FAILS  exit 3  rate reported: False
+  control no_mutants      NOTHING RAN  exit 2  rate reported: False
+  P1 V suites with coverage >= 0.80 and kill rate <= 0.10: 2 of 6 ['is_leap', 'median']
+  P2 pooled V 0.0779 < E 0.5065 < B 0.9481 ; V upper 0.1619 < B lower 0.8723
+  P3/P4 pooled B kill rate 0.9481 (P3 needs >= 0.85, P4 needs < 1.00)
+  P5 second run digest identical                                            P6 no_tests        status NOTHING RAN, receipt exit 2, command-line exit 2 -> ok
+  P6 no_mutants      status NOTHING RAN, receipt exit 2, command-line exit 2 -> ok
+  P6 baseline_fails  status BASELINE FAILS, receipt exit 3, command-line exit 3 -> ok
+  P7 coverage ratio V/B 0.6000 (>= 0.50)  kill-rate ratio V/B 0.0822 (<= 0.25)
+  P1  HELD
+  P2  HELD
+  P3  HELD
+  P4  HELD
+  P5  HELD
+  P6  HELD
+  P7  HELD
+VERDICT 7 of 7 as registered (P8 is --sabotage)
+DIGEST de12151910e9f8c5c163a889e083951e80d5ad0f9c9ef9e4e540ff58080150e8
+RECORDED match
+[Γ] SOVEREIGN_EVOLUTION ~/Principia-Artificialis $
