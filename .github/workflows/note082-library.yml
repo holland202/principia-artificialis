@@ -34,5 +34,7 @@ jobs:
           assert L.catalog_digest(again) == L.catalog_digest(cat), "catalog.json does not match the ledger"
           print("catalog matches ledger:", cat["counts"])
           PY
+      - name: librarian parser self-test (Amendment 2, 13 registered cases)
+        run: python library/librarian.py selftest
       - name: query works offline
         run: python library/librarian.py query attention

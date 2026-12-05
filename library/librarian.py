@@ -39,7 +39,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 LEDGER = os.path.join(HERE, "ledger.jsonl")
 CATALOG = os.path.join(HERE, "catalog.json")
-VERSION = "librarian 1.1"
+VERSION = "librarian 1.2"
 
 HALF_LIFE_DAYS = {"reproduce": 30.0, "file_contains": 30.0, "api_field": 90.0}
 CHECK_TYPES = ("reproduce", "file_contains", "api_field", "exists")
@@ -343,8 +343,44 @@ def write_catalog(cat, path=CATALOG):
 # crawlers -> candidates (never admitted directly)
 # --------------------------------------------------------------------------
 
-FINDING = re.compile(r"^\s*(P\d+[a-z]?)\s+(HELD|REFUTED)\b")
+FINDING = re.compile(r"^\s*([PB]\d+[a-z]?)\s*:?\s+(HELD|REFUTED|CONFIRMED)\b")  # Amendment 2
 DIGEST = re.compile(r"^\s*DIGEST\s+([0-9a-f]{16,})\s*$")
+VERDICT = re.compile(r"^\s*VERDICT\s+\d+\s+of\s+\d+\s+as registered\b")  # Amendment 2
+
+
+def parse_line(ln):
+    """('finding', id, verdict) | ('digest', hex) | ('verdict',) | None. PASS/FAIL alone is never a finding."""
+    m = FINDING.match(ln)
+    if m:
+        return ("finding", m.group(1), m.group(2))
+    d = DIGEST.match(ln)
+    if d:
+        return ("digest", d.group(1))
+    if VERDICT.match(ln):
+        return ("verdict",)
+    return None
+
+
+PARSER_CASES = [  # registered in note082 Amendment 2, before the code
+    ("P1  HELD", "finding"), ("P2: HELD", "finding"), ("P3: CONFIRMED -- scan covered enough", "finding"),
+    ("B2 HELD", "finding"), ("P10a REFUTED", "finding"),
+    ("VERDICT 7 of 8 as registered (P8 is --sabotage)", "verdict"),
+    ("P3 THE TEST FAIL pred vs uniform", None), ("[PASS] TypeA-1 verify, no fail path", None),
+    ("controls: PASS", None), ("P1 kx > uniform FAIL", None), ("SELFTEST PASS", None),
+    ("P4 is the door", None), ("VERDICT PASS", None),
+]
+
+
+def parser_selftest():
+    ok = 0
+    for line, want in PARSER_CASES:
+        got = parse_line(line)
+        kind = got[0] if got else None
+        good = kind == want
+        ok += good
+        print("  %s  %-50r -> %s (want %s)" % ("PASS" if good else "FAIL", line, kind, want))
+    print("PARSER SELFTEST %d of %d" % (ok, len(PARSER_CASES)))
+    return ok == len(PARSER_CASES)
 
 
 def ci_cmd(script):
@@ -392,17 +428,19 @@ def crawl_estate(observer):
         num = s[4:7]
         label = (notes.get(num) or [("", "", "")])[0][0]
         for ln in obs["lines"]:
-            m = FINDING.match(ln)
-            d = DIGEST.match(ln)
-            if m:
-                claim = "Running %s prints “%s”: note %s's prediction %s %s." % (
-                    rel, ln, num, m.group(1), m.group(2))  # Amendment 1: exact line, ends stripped
-                kind, title = "finding", "note %s %s %s" % (num, m.group(1), m.group(2))
-            elif d:
-                claim = "Running %s prints the result fingerprint %s." % (rel, d.group(1))
-                kind, title = "fact", "note %s digest %s…" % (num, d.group(1)[:12])
-            else:
+            got = parse_line(ln)  # Amendment 2
+            if got is None:
                 continue
+            if got[0] == "finding":
+                claim = "Running %s prints “%s”: note %s's prediction %s %s." % (
+                    rel, ln, num, got[1], got[2])  # Amendment 1: exact line, ends stripped
+                kind, title = "finding", "note %s %s %s" % (num, got[1], got[2])
+            elif got[0] == "digest":
+                claim = "Running %s prints the result fingerprint %s." % (rel, got[1])
+                kind, title = "fact", "note %s digest %s…" % (num, got[1][:12])
+            else:
+                claim = "Running %s prints its overall registered verdict “%s”." % (rel, ln)
+                kind, title = "fact", "note %s verdict" % num
             cands.append({"kind": kind, "claim": claim, "title": title,
                           "source": {"url": "https://github.com/holland202/principia-artificialis/blob/main/" + rel,
                                      "ref": rel},
@@ -528,6 +566,8 @@ def main(argv):
     at = iso(now)
     events = read_ledger()
     obs = Observer()
+    if cmd == "selftest":
+        return 0 if parser_selftest() else 1
     if cmd == "crawl":
         which = rest[0] if rest else "all"
         cands = []

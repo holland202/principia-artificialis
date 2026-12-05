@@ -389,3 +389,43 @@ uniform`, `[PASS] TypeA-1 verify, no fail path`, `controls: PASS`, `P1 kx > unif
   above 4. This is a count, printed, not a threshold chosen to pass.
 - **A2-P5:** with the librarian's sabotage on, the parser self-test's must-not cases still produce
   nothing. The parser does not depend on the gate, so this checks the two are separate.
+
+## Amendment 2 results (appended 2026-12-05)
+
+**5 of 5 as registered.** Raw output: `results/note082/a2/run.txt`. The 22 new entries are listed there;
+the lines below omit them and the 13 self-test lines:
+
+```
+note082 A2 | librarian 1.2 | crawled 2026-12-05T03:14:40Z
+PARSER SELFTEST 13 of 13
+  A2-P2 previously admitted estate findings/facts: 27; regenerated with the same id: 27; missing: []
+  new estate candidates: 22 (of 107 crawled)
+  A2-P3 first-pass admission of new candidates: 22/22 = 1.0000
+  A2-P4 scripts with an admitted finding or VERDICT fact: before 4, after 11
+    scripts/note056_reference.py
+    scripts/note057_reference.py
+    scripts/note058_reference.py
+    scripts/note059_reference.py
+    scripts/note064_reference.py
+    scripts/note065_reference.py
+    scripts/note066_reference.py
+    scripts/note067_reference.py
+    scripts/note078_reference.py
+    scripts/note081_reference.py
+    scripts/note082_reference.py
+  A2-P5 must-not lines parse to nothing (the parser takes no sabotage switch, so this is true by construction)
+  A2-P1  HELD
+  A2-P2  HELD
+  A2-P3  HELD
+  A2-P4  HELD
+  A2-P5  HELD
+VERDICT 5 of 5 as registered
+catalog: {'FRESH': 213, 'REJECTED': 25, 'UNREACHABLE': 2}
+```
+
+- **Coverage:** scripts with an admitted finding or VERDICT fact went from **4 to 11** of 35. 24 still print
+  verdicts only as PASS/FAIL gate lines or in prose, which the parser deliberately ignores.
+- **A2-P5 is true by construction** (the parser takes no sabotage switch). It shows nothing beyond A2-P1.
+- **One quirk, read by hand:** note059 prints `P2 CONFIRMED, P3 REFUTED (kept). Amendment 4 gate: PASS.` on
+  one line. The entry's claim quotes the whole line, but its short title names only P2.
+- Self-tested only; container only.
