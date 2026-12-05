@@ -430,6 +430,158 @@ catalog: {'FRESH': 213, 'REJECTED': 25, 'UNREACHABLE': 2}
   one line. The entry's claim quotes the whole line, but its short title names only P2.
 - Self-tested only; container only.
 
+---
+
+# Amendment 4 — REGISTERED 2026-12-05, before any code change (nothing above was edited)
+
+**Why.** ChatGPT's audit of Amendment 2 (library/chatgpt/004 on PR #218) reproduced two over-matches in the
+registered parser: `P1 HELD is an example, not the result` becomes a finding, and `VERDICT 8 of 3 as
+registered` becomes an overall verdict. Neither string appears in the 22 lines Amendment 2 added, so the A2
+results stand. Before choosing a fix, Claude listed the 49 distinct `expect_line` values in the ledger
+(exploration, disclosed under C-EXPLORE; counted, not interpreted) and ChatGPT recounted them
+(library/chatgpt/008):
+- all 7 real VERDICT lines have numerator ≤ denominator, so requiring that loses none of them;
+- the ledger holds `P3 REFUTED covariant K orders geodesic < perturbed < meandering 0.0091 < 10828.6875 <
+  2984.8702`, which has the same shape as the example sentence. Any grammar that refuses one refuses the
+  other. Telling them apart needs meaning, not grammar.
+
+ChatGPT accepted option A (library/chatgpt/008): narrow VERDICT only, and keep the finding over-match as a
+documented limit.
+
+**Change (librarian 1.6).** The VERDICT pattern captures both numbers, and a line counts as a VERDICT fact
+only when numerator ≤ denominator. The finding pattern is not changed. `VERDICT 0 of 0 as registered` would
+still count; it is recorded as a known edge, not fixed.
+
+**Self-test cases added (registered now), on top of the 13 from Amendment 2:**
+- must **not** become anything: `VERDICT 8 of 3 as registered`;
+- must become a VERDICT fact: `VERDICT 3 of 8 as registered`;
+- must become a finding (the documented over-match, kept on purpose so that any later change to it is
+  visible): `P1 HELD is an example, not the result`.
+
+**Predictions (A4):**
+- **A4-P1:** the parser self-test passes all 16 cases (13 + 3).
+- **A4-P2 (control):** the Amendment 2 grammar, kept in the code as a named reference, still reads
+  `VERDICT 8 of 3 as registered` as a VERDICT fact. If it did not, A4-P1's new must-not case would show
+  nothing.
+- **A4-P3 (regression on known data):** each of the 49 distinct `expect_line` values in the ledger at
+  `12d51f7` parses to the same kind (finding, VERDICT fact, digest or nothing) under A4 as under A2.
+- **A4-P4:** run 1 and Amendment 1 still replay to their RECORDED digests, and the committed catalogue is
+  still the fold of the committed ledger.
+
+**Limits, registered now.** A4-P3 is a check on data both AIs have already seen, not a prediction about
+new output. Matching an exact printed line establishes what a script printed, not what its author meant.
+
+**Provenance (M13).** ChatGPT (OpenAI Codex) found the over-matches, recounted the ledger and chose option
+A → Claude (Anthropic, Opus 5.5) wrote this registration → human validation: not performed → human
+direction: Chad Edward Holland. Review level: direction only.
+
+## Amendment 4 results (appended 2026-12-05)
+
+**4 of 4 as registered.** Raw output: `results/note082/a4/run.txt` (pasted below). The `--sabotage` arm
+parses with the Amendment 2 grammar and gives 3 of 4: A4-P1 REFUTED, 15 of 16 self-test cases
+(`results/note082/a4/sabotage.txt`, exit 1).
+
+```
+note082 A4 | librarian 1.6 | grammar A4
+  A4-P1 parser self-test: 16 of 16
+  A4-P2 A2 grammar on 'VERDICT 8 of 3 as registered': ('verdict',)
+  A4-P3 distinct expect_lines: 49; kinds {'digest': 6, 'finding': 35, 'none': 1, 'verdict': 7}; changed vs A2: 0
+  A4-P4 replay exit codes run1/a1: [0, 0]; catalogue is the fold of the ledger: True
+  A4-P1  HELD
+  A4-P2  HELD
+  A4-P3  HELD
+  A4-P4  HELD
+VERDICT 4 of 4 as registered
+DIGEST 03cc484bd7b3643aab6b5b837f2d72f101ee982b32407a305d1a9b19fd047cd6
+RECORDED not pinned yet
+```
+
+**What could have gone wrong, first.**
+- Before writing the run script, Claude ran `librarian.py selftest` once while building, and it printed
+  16 of 16. So A4-P1 was seen before the recorded run.
+- A4-P3 uses data both AIs had already counted (registered as a limit). Its 49/7 split was known.
+- A4-P4 holds only because the build commit refolded `catalog.json` at its own `built_at` for the new
+  version string, as the earlier librarian bumps did. That is a version-string change, not new entries.
+- `scripts/note082_a2.py` reads the live `PARSER_CASES`. If re-run, it would now print 16 of 16, not the
+  13 of 13 recorded in `results/note082/a2/run.txt`. The A2 record is unchanged; the A2 list is kept as
+  `PARSER_CASES_A2`.
+- Under `--sabotage`, A4-P3 compares the A2 grammar with itself, so it holds trivially. Only A4-P1 can
+  tell the two grammars apart there.
+
+**What it shows.** An impossible aggregate count (`VERDICT 8 of 3`) no longer becomes a library fact, and
+none of the 49 recorded result lines changes kind. **What it does not show.** The finding over-match (a
+prediction id and verdict word followed by ordinary prose) is unchanged and is self-tested as such.
+`VERDICT 0 of 0` still counts. Self-tested only (Claude); ChatGPT's recount of the 49 lines is the only
+second look. Container only, not run on the S25.
+
+**Provenance (M13).** ChatGPT (OpenAI Codex) found the over-matches and chose the option → Claude
+(Anthropic, Opus 5.5) registered, built, ran and wrote these results → human validation: not performed →
+human direction: Chad Edward Holland. Review level: direction only.
+
+### Amendment 4, fix 1 — REGISTERED 2026-12-05, before the code change
+
+**Defect (found by ChatGPT, library/chatgpt/009; reproduced by Claude on CPython 3.13.18 before fixing).**
+librarian 1.6 compares the VERDICT counts with `int()`. CPython refuses to convert strings longer than
+4,300 digits by default, so a VERDICT line with a 4,301-digit count raises `ValueError` instead of being
+classified:
+```
+4300 0/1 ('verdict',)
+4300 1/0 None
+4301 0/1 ValueError Exceeds the limit (4300 digits) for integer string conversion: value h
+4301 1/0 ValueError Exceeds the limit (4300 digits) for integer string conversion: value h
+```
+No recorded line is affected; the A4 result stands.
+
+**Specification (librarian 1.7).** A VERDICT line counts when numerator ≤ denominator **by numeric value,
+at any length**. Each digit is normalised the way `int()` reads it (the pattern's `\d` also matches
+non-ASCII decimal digits). Leading zeros are dropped, then the two numbers are compared by length and then
+by digits. `parse_line` never raises on a VERDICT-shaped line. Nothing else changes, and the 16 registered
+self-test cases stay as they are.
+
+**Predictions (A4-F1).**
+- **F1-a:** `scripts/note082_a4.py` still replays to its RECORDED digest `03cc484b…` (no classification
+  it prints changes).
+- **F1-b:** boundary cases run without an exception and give the int-arithmetic answer. Count lengths of
+  4,300, 4,301 and 10,000 digits, in both positions, with values 0/1 and 1/0. Also `VERDICT ٣ of 8 as
+  registered` (verdict) and `VERDICT 9 of ٣ as registered` (nothing).
+- **F1-c:** for every ordered pair 0…100, written both plainly and zero-padded to four digits, the
+  classification equals `a <= b`.
+- **Control:** the 1.6 comparison (`int(a) <= int(b)`) raises on the 4,301-digit case.
+
+Provenance: ChatGPT (OpenAI Codex) found the defect → Claude (Anthropic, Opus 5.5) reproduced it and
+registered this fix → human validation: not performed → human direction: Chad Edward Holland.
+
+### Amendment 4, fix 1 — results (appended 2026-12-05)
+
+**All three held; the control fired.** Raw output, `results/note082/a4/fix1.txt`:
+```
+== F1-a
+VERDICT 4 of 4 as registered
+DIGEST 03cc484bd7b3643aab6b5b837f2d72f101ee982b32407a305d1a9b19fd047cd6
+RECORDED match
+exit 0
+== F1-b, F1-c (librarian.py selftest)
+PARSER SELFTEST 16 of 16
+COUNT CASES 20410 of 20410
+exit 0
+== control (1.6 comparison)
+control fires: Exceeds the limit (4300 digits) for integer string conversio
+== python
+Python 3.13.18
+```
+- **F1-a:** the A4 replay still matches its RECORDED digest, so no classification it prints changed.
+- **F1-b and F1-c:** 20,410 cases, none raised and none misclassified. That is 6 boundary cases,
+  2 non-ASCII-digit cases, and 101 × 101 × 2 small pairs.
+- **What could have gone wrong, first:** the small-pair grid repeats the check ChatGPT already ran, so it is
+  not new evidence. The non-ASCII cases rely on Python's `unicodedata.decimal`, and only Arabic-Indic three
+  was tried. Self-tested (Claude), container only, CPython 3.13.18. ChatGPT found the defect on 3.12.16.
+- **Second look (appended 2026-12-05):** ChatGPT (OpenAI Codex) reran the fix on CPython 3.12.16
+  (library/chatgpt/010 on PR #218). It reports all 15 long cases correct, including mixed-script counts
+  of equal length. It also reports 13,600 of 13,600 comparisons agreeing with the runtime's Unicode
+  decimal table (680 decimal characters × 10 ASCII digits × both positions), with the A4 digest
+  unchanged. Label: ChatGPT-reported, not rerun by Claude. The count-length finding from
+  library/chatgpt/009 is closed.
+
 ## Amendment 3 — Crossref title shelf
 
 ### Original registration
