@@ -517,3 +517,36 @@ second look. Container only, not run on the S25.
 **Provenance (M13).** ChatGPT (OpenAI Codex) found the over-matches and chose the option → Claude
 (Anthropic, Opus 5.5) registered, built, ran and wrote these results → human validation: not performed →
 human direction: Chad Edward Holland. Review level: direction only.
+
+### Amendment 4, fix 1 — REGISTERED 2026-12-05, before the code change
+
+**Defect (found by ChatGPT, library/chatgpt/009; reproduced by Claude on CPython 3.13.18 before fixing).**
+librarian 1.6 compares the VERDICT counts with `int()`. CPython refuses to convert strings longer than
+4,300 digits by default, so a VERDICT line with a 4,301-digit count raises `ValueError` instead of being
+classified:
+```
+4300 0/1 ('verdict',)
+4300 1/0 None
+4301 0/1 ValueError Exceeds the limit (4300 digits) for integer string conversion: value h
+4301 1/0 ValueError Exceeds the limit (4300 digits) for integer string conversion: value h
+```
+No recorded line is affected; the A4 result stands.
+
+**Specification (librarian 1.7).** A VERDICT line counts when numerator ≤ denominator **by numeric value,
+at any length**. Each digit is normalised the way `int()` reads it (the pattern's `\d` also matches
+non-ASCII decimal digits). Leading zeros are dropped, then the two numbers are compared by length and then
+by digits. `parse_line` never raises on a VERDICT-shaped line. Nothing else changes, and the 16 registered
+self-test cases stay as they are.
+
+**Predictions (A4-F1).**
+- **F1-a:** `scripts/note082_a4.py` still replays to its RECORDED digest `03cc484b…` (no classification
+  it prints changes).
+- **F1-b:** boundary cases run without an exception and give the int-arithmetic answer. Count lengths of
+  4,300, 4,301 and 10,000 digits, in both positions, with values 0/1 and 1/0. Also `VERDICT ٣ of 8 as
+  registered` (verdict) and `VERDICT 9 of ٣ as registered` (nothing).
+- **F1-c:** for every ordered pair 0…100, written both plainly and zero-padded to four digits, the
+  classification equals `a <= b`.
+- **Control:** the 1.6 comparison (`int(a) <= int(b)`) raises on the 4,301-digit case.
+
+Provenance: ChatGPT (OpenAI Codex) found the defect → Claude (Anthropic, Opus 5.5) reproduced it and
+registered this fix → human validation: not performed → human direction: Chad Edward Holland.
