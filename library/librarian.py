@@ -41,7 +41,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 LEDGER = os.path.join(HERE, "ledger.jsonl")
 CATALOG = os.path.join(HERE, "catalog.json")
-VERSION = "librarian 1.5"
+VERSION = "librarian 1.6"
 
 HALF_LIFE_DAYS = {"reproduce": 30.0, "file_contains": 30.0, "api_field": 90.0}
 CHECK_TYPES = ("reproduce", "file_contains", "api_field", "exists")
@@ -348,18 +348,23 @@ def write_catalog(cat, path=CATALOG):
 
 FINDING = re.compile(r"^\s*([PB]\d+[a-z]?)\s*:?\s+(HELD|REFUTED|CONFIRMED)\b")  # Amendment 2
 DIGEST = re.compile(r"^\s*DIGEST\s+([0-9a-f]{16,})\s*$")
-VERDICT = re.compile(r"^\s*VERDICT\s+\d+\s+of\s+\d+\s+as registered\b")  # Amendment 2
+VERDICT_A2 = re.compile(r"^\s*VERDICT\s+\d+\s+of\s+\d+\s+as registered\b")  # Amendment 2, kept as the A4 control
+VERDICT = re.compile(r"^\s*VERDICT\s+(\d+)\s+of\s+(\d+)\s+as registered\b")  # Amendment 4: numerator <= denominator
 
 
-def parse_line(ln):
-    """('finding', id, verdict) | ('digest', hex) | ('verdict',) | None. PASS/FAIL alone is never a finding."""
+def parse_line(ln, grammar="A4"):
+    """('finding', id, verdict) | ('digest', hex) | ('verdict',) | None. PASS/FAIL alone is never a finding.
+    grammar="A2" reproduces the Amendment 2 parser exactly (the Amendment 4 control)."""
     m = FINDING.match(ln)
-    if m:
+    if m:  # unchanged in A4; the over-match on prose after the verdict word is a documented limit
         return ("finding", m.group(1), m.group(2))
     d = DIGEST.match(ln)
     if d:
         return ("digest", d.group(1))
-    if VERDICT.match(ln):
+    if grammar == "A2":
+        return ("verdict",) if VERDICT_A2.match(ln) else None
+    v = VERDICT.match(ln)
+    if v and int(v.group(1)) <= int(v.group(2)):
         return ("verdict",)
     return None
 
@@ -371,6 +376,11 @@ PARSER_CASES = [  # registered in note082 Amendment 2, before the code
     ("P3 THE TEST FAIL pred vs uniform", None), ("[PASS] TypeA-1 verify, no fail path", None),
     ("controls: PASS", None), ("P1 kx > uniform FAIL", None), ("SELFTEST PASS", None),
     ("P4 is the door", None), ("VERDICT PASS", None),
+]
+PARSER_CASES_A2 = list(PARSER_CASES)
+PARSER_CASES = PARSER_CASES_A2 + [  # registered in note082 Amendment 4, before the code
+    ("VERDICT 8 of 3 as registered", None), ("VERDICT 3 of 8 as registered", "verdict"),
+    ("P1 HELD is an example, not the result", "finding"),  # documented over-match, kept on purpose
 ]
 
 

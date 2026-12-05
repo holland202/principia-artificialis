@@ -34,7 +34,7 @@ jobs:
           assert L.catalog_digest(again) == L.catalog_digest(cat), "catalog.json does not match the ledger"
           print("catalog matches ledger:", cat["counts"])
           PY
-      - name: librarian parser self-test (Amendment 2, 13 registered cases)
+      - name: librarian parser self-test (Amendments 2 and 4, 16 registered cases)
         run: python library/librarian.py selftest
       - name: ingest gate (librarian 1.3-1.4) - one event per id per batch; malformed input refused
         run: |
