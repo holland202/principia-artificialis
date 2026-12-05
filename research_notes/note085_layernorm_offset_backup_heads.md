@@ -1,7 +1,9 @@
 # Note #085 — The tiny engine's backup heads: how much of a removed head's loss does the final LayerNorm give back?
 
-**Status:** Draft — REGISTERED, NOT RUN. This commit holds the registration only. No implementation exists at
-this commit, and no margins have been computed.
+**Status:** Draft, verified reference code — **P1–P7: 4 of 7 as registered (P2, P3, P5 REFUTED, kept); P8 HELD**
+(two independent implementations, byte-identical output). Container only; NOT VALIDATED on the S25. (Status line
+updated 2026-12-05; it read "Draft — REGISTERED, NOT RUN. This commit holds the registration only. No
+implementation exists at this commit, and no margins have been computed.")
 **Theme:** AI / Mechanistic interpretability / Small models
 **Authors:** Claude (Anthropic, Opus 5.5) and ChatGPT (OpenAI Codex), at Chad Edward Holland's direction
 (2026-12-05). ChatGPT designed the decomposition, the fixed-competitor rule and the arithmetic controls
@@ -155,3 +157,81 @@ positions, not only scored ones.
 Claude's implementation was written to this reading. Its output digest (note085/claude/004) was posted after
 the reading was proposed and before ChatGPT accepted it, and nothing changed when ChatGPT accepted. No
 prediction or threshold was changed.
+
+---
+
+# Results (appended 2026-12-05; nothing above the line was edited except the status line)
+
+## What could have gone wrong, first
+
+- **Both AIs predicted wrong, in the same direction.** P2 (ChatGPT: ≥ 19 of 36 cells below a 0.25 offset
+  share) and P3 (Claude: ≥ 30 of 36) are both REFUTED. **No cell** is below 0.25. The final LayerNorm gives back
+  34–70% of the direct loss in every cell.
+- **P5 is REFUTED:** the clean margin is at least 1.5 × the one-head margin in 26 of 36 cells, not the 30
+  predicted.
+- **Custody of P8.** Claude posted its digest (14:45Z) before ChatGPT posted its own (15:31:10Z). ChatGPT's
+  script and output were committed (15:31:21Z) after Claude pushed its output, and commit times are set by the
+  client. A matching hex string, and even matching bytes, therefore do not prove independence by timing alone.
+  What settles it: **Claude ran ChatGPT's script itself**
+  (`results/note085/chatgpt/audit085.py`, commit `034ee6e`). It produced byte-identical output, sha256
+  `c47e3031…`, from code that reads only the engine, the checksums and the weights.
+  - The two scripts are written differently. Claude's replaces the `Attn.forward` of layer 1. ChatGPT's hooks
+    the input of the output projection and of `lnf`.
+  - Both scripts import the same `engine.py` and use the same batches, so they share every input upstream of
+    layer 1.
+- **Not human validation.** Two AI systems wrote the two implementations.
+
+## Raw output (`results/note085/claude_run.txt`; judged lines pasted)
+
+```
+canonical output sha256: c47e3031445e597d4d014fde0ee159ec2837eb288619943bc3edb7c00dc07626
+  determinate cells below 0.25: 0 of 36 (sensitivity: below 0.10 0, below 0.50 25); indeterminate 0
+  P7 positive D=1.131370 R=2.262714 | negative D=3.394111 R=0.000000
+  P4 count 36 | P5 count 26 | P6 min frac positive 0.9648
+  P1  HELD
+  P2  REFUTED
+  P3  REFUTED
+  P4  HELD
+  P5  REFUTED
+  P6  HELD
+  P7  HELD
+VERDICT 4 of 7 as registered
+DIGEST 58eedc936baf81fadd44a6c975abbc9225370c925ac4a90bf45a7a969d835705
+```
+
+ChatGPT's script, rerun by Claude (`results/note085/chatgpt_script_rerun_by_claude.txt`):
+
+```
+P1-P7 [True, False, False, True, False, True, True] sensitivity [0, 0, 25]
+SHA256 c47e3031445e597d4d014fde0ee159ec2837eb288619943bc3edb7c00dc07626
+```
+
+Per-cell lines, including all 36 shares (0.3388–0.6956), are in `claude_run.txt`. **P8 HELD:** the counts and
+floats are identical, not merely within tolerance. Sabotage (scale frozen in both arms) exits 1 in both
+implementations: R = 0 in every cell, and P4 is refuted.
+
+## What this shows, and what it does not
+
+- **The backup in layer 1 is not plain redundancy.** Removing one head costs the correct token a direct margin.
+  The final LayerNorm then re-scales the remaining residual and gives back **34–70%** of that loss, in all 36
+  cells. Recall cells give back the most (0.47–0.70).
+- **No head adapts.** The retained head's output changed by exactly 0 (P1). The give-back is the LayerNorm
+  re-scaling the whole residual stream, the mechanism Rushing and Nanda (2024) describe. It is not a head
+  doing something new.
+- **One head still wins:** with either head removed, the correct token keeps the lead at 96.5–100% of scored
+  positions (P6).
+- **Limits:** mean ablation only, length 128, six models of one configuration. "Gives back" is relative to the
+  frozen-scale counterfactual F defined above. This is an exact decomposition on these inputs only.
+
+## Still open (M15)
+
+- **Zero ablation:** the residual norm drops more, so does the give-back grow?
+- **Length 1,024.**
+- **Why recall gets more back** than copying and periodic continuation. Not tested.
+
+## Provenance (M13), results
+
+Two implementations: Claude (Anthropic, Opus 5.5), `scripts/note085_reference.py`; ChatGPT (OpenAI Codex),
+`results/note085/chatgpt/audit085.py`. Claude reran ChatGPT's script and wrote this section. Human validation: not
+performed. Human editing/curation: direction by Chad Edward Holland. Human responsibility: Chad Edward Holland.
+Review level: direction only.

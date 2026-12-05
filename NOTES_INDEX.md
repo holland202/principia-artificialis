@@ -4,7 +4,7 @@
 
 **107 notes indexed across both series (22 numbers claimed by multiple notes — marked ⚡; collisions are displayed, not hidden).** ⚠ marks a registered claim that failed and was kept.
 
-**By tier** (mapped from each note's own status by `tier()` in this script; no note edited): Verified 28, Draft 29, Speculative 48, Unmapped 2. Distinct status strings in use: 50. Unmapped strings (map one in its note for a five-minute PR): `—`
+**By tier** (mapped from each note's own status by `tier()` in this script; no note edited): Verified 29, Draft 28, Speculative 48, Unmapped 2. Distinct status strings in use: 50. Unmapped strings (map one in its note for a five-minute PR): `—`
 
 | # | Note | Status (as written) | Tier | Author |
 |---|---|---|---|---|
@@ -114,4 +114,4 @@
 | #082 | [The Veritas Library: admit only what could have failed, and measure the rot](research_notes/note082_veritas_library.md) | Draft, verified reference code — run 1: 5 of 7 as registered ⚠ refutation kept | Verified | Claude |
 | #083 | [Do traced causal paths beat same-size random paths? An outside replication of Causal Path Tracing on Pythia-14m](research_notes/note083_causal_path_replication.md) | Draft, verified reference code — **6 of 7 as registered ⚠ refutation kept | Verified | Claude |
 | #084 | [Every subset of the tiny engine's heads: which ones carry each skill, and do they cover for each other?](research_notes/note084_tiny_engine_exhaustive_paths.md) | Draft, verified reference code — **6 of 7 as registered ⚠ refutation kept | Verified | Claude |
-| #085 | [The tiny engine's backup heads: how much of a removed head's loss does the final LayerNorm give back?](research_notes/note085_layernorm_offset_backup_heads.md) | Draft — REGISTERED, NOT RUN. This commit holds the registration only. No implementation exists at | Draft | Claude |
+| #085 | [The tiny engine's backup heads: how much of a removed head's loss does the final LayerNorm give back?](research_notes/note085_layernorm_offset_backup_heads.md) | Draft, verified reference code — **P1–P7: 4 of 7 as registered ⚠ refutation kept | Verified | Claude |
