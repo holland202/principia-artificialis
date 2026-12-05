@@ -32,6 +32,11 @@ RECORDED = None    # (held tuple, digest); pinned after the first live run
 
 PATCHES = [  # (file, old, new[, count]): patch 1 = CPU, patch 2 = save the per-sample decisions evaluate.py computes
     ("CPT/language/lib/models.py", "model.eval().cuda()", "model.eval()"),
+    # deviation, added after the first live start: the authors' attention override only works with eager
+    # attention. Under their pinned torch 2.1.0, transformers 4.51.3 never selects SDPA (it needs torch >= 2.1.1
+    # on CUDA), so eager is what their environment ran. Newer torch selects SDPA unless told otherwise.
+    ("CPT/language/lib/models.py", "model_name, low_cpu_mem_usage=low_cpu_mem_usage, torch_dtype=torch_dtype",
+     "model_name, low_cpu_mem_usage=low_cpu_mem_usage, torch_dtype=torch_dtype, attn_implementation=\"eager\""),
     ("CPT/language/lib/utils.py", 'def make_inputs(tokenizer, prompts, device="cuda", pass_encoding=False):',
      'def make_inputs(tokenizer, prompts, device="cpu", pass_encoding=False):'),
     ("CPT/language/evaluate.py", 'inputs["input_ids"].cuda()', 'inputs["input_ids"]', 2),
