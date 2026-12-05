@@ -1,0 +1,48 @@
+note083 | CPT replication on Pythia-14m / Knowns-1000 | pin 6bd459e
+C-SYNTH path files (before any rate):
+  CPT    sizes [(2, 46), (3, 79), (4, 77), (5, 89), (6, 111)]; node 0 in 402 of 402 blocks
+  EMPTY  sizes [(0, 402)]; node 0 in 0 of 402 blocks
+  FULL   sizes [(6, 402)]; node 0 in 402 of 402 blocks
+  R0s0   sizes [(2, 46), (3, 79), (4, 77), (5, 89), (6, 111)]; node 0 in 402 of 402 blocks
+  R0s1   sizes [(2, 46), (3, 79), (4, 77), (5, 89), (6, 111)]; node 0 in 402 of 402 blocks
+  R0s2   sizes [(2, 46), (3, 79), (4, 77), (5, 89), (6, 111)]; node 0 in 402 of 402 blocks
+  R0s3   sizes [(2, 46), (3, 79), (4, 77), (5, 89), (6, 111)]; node 0 in 402 of 402 blocks
+  R0s4   sizes [(2, 46), (3, 79), (4, 77), (5, 89), (6, 111)]; node 0 in 402 of 402 blocks
+  RU0    sizes [(2, 46), (3, 79), (4, 77), (5, 89), (6, 111)]; node 0 in 285 of 402 blocks
+  ran CPT    keep         114 s (total   114 s)
+  ran CPT    break        111 s (total   225 s)
+  ran CPT    keep-again   114 s (total   339 s)
+  ran EMPTY  keep         115 s (total   454 s)
+  ran FULL   keep         116 s (total   570 s)
+  ran RU0    keep         115 s (total   685 s)
+  ran R0s0   keep         118 s (total   804 s)
+  ran R0s0   break        120 s (total   923 s)
+  ran R0s1   keep         116 s (total  1040 s)
+  ran R0s1   break        116 s (total  1156 s)
+  ran R0s2   keep         114 s (total  1271 s)
+  ran R0s2   break        116 s (total  1387 s)
+  ran R0s3   keep         116 s (total  1503 s)
+  ran R0s3   break        115 s (total  1618 s)
+  ran R0s4   keep         115 s (total  1733 s)
+  ran R0s4   break        119 s (total  1852 s)
+environment: {"patched_sha256": {"CPT/language/evaluate.py": "57a8c5ca8d5b7e24d5d8100536e0d9a3badf9f1c6f5efcb2b953b50fe27c92db", "CPT/language/lib/models.py": "4bcf7090c2303d659442d0c3a87014760be41cf8fd761d151d5ce01bc0d9636f", "CPT/language/lib/utils.py": "72aefa514800671c1f9d7cb57f059eec2610a5e5d48a404b18b3c87f315508b3"}, "pin": "6bd459e0b981f6f37f00d55e50572a3f67128222", "python": "3.13.18", "torch": "2.15.0+cpu", "transformers": "4.51.3"}
+samples evaluated: 67
+  CPT-keep preserved: 65/67 = 0.9701
+  R0-keep preserved by seed: ['0.0000', '0.0000', '0.0149', '0.0149', '0.0000']; mean 0.0060; gap 0.9642
+  McNemar CPT-keep vs R0-keep seed 0: CPT only 65, rival only 0, p = 0.000000
+  CPT-break changed: 67/67 = 1.0000
+  R0-break changed by seed: ['1.0000', '1.0000', '1.0000', '1.0000', '1.0000']; mean 1.0000; gap 0.0000
+  McNemar CPT-break vs R0-break seed 0: CPT only 0, rival only 0, p = 1.000000
+  RU-keep preserved: 0.0000; gap 0.9701
+  EMPTY-keep preserved 0 of 67; FULL-keep preserved 67 of 67
+  CPT-keep-again identical decisions: 67 of 67
+  P1  HELD
+  P2  HELD
+  P3  HELD
+  P4  REFUTED
+  P5  HELD
+  P6  HELD
+  P7  HELD
+VERDICT 6 of 7 as registered
+DIGEST c02af693c14ab886e5df6b69ac2ad69064e1d28c13b57957fb204beda9821a53
+RECORDED not pinned yet

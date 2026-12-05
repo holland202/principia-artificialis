@@ -1,0 +1,23 @@
+note083 | CPT replication on Pythia-14m / Knowns-1000 | pin 6bd459e | SABOTAGE
+environment: {"patched_sha256": {"CPT/language/evaluate.py": "57a8c5ca8d5b7e24d5d8100536e0d9a3badf9f1c6f5efcb2b953b50fe27c92db", "CPT/language/lib/models.py": "4bcf7090c2303d659442d0c3a87014760be41cf8fd761d151d5ce01bc0d9636f", "CPT/language/lib/utils.py": "72aefa514800671c1f9d7cb57f059eec2610a5e5d48a404b18b3c87f315508b3"}, "pin": "6bd459e0b981f6f37f00d55e50572a3f67128222", "python": "3.13.18", "torch": "2.15.0+cpu", "transformers": "4.51.3"}
+samples evaluated: 67
+  CPT-keep preserved: 0/67 = 0.0000
+  R0-keep preserved by seed: ['0.0000', '0.0000', '0.0149', '0.0149', '0.0000']; mean 0.0060; gap -0.0060
+  McNemar CPT-keep vs R0-keep seed 0: CPT only 0, rival only 0, p = 1.000000
+  CPT-break changed: 67/67 = 1.0000
+  R0-break changed by seed: ['1.0000', '1.0000', '1.0000', '1.0000', '1.0000']; mean 1.0000; gap 0.0000
+  McNemar CPT-break vs R0-break seed 0: CPT only 0, rival only 0, p = 1.000000
+  RU-keep preserved: 0.0000; gap 0.0000
+  EMPTY-keep preserved 0 of 67; FULL-keep preserved 67 of 67
+  CPT-keep-again identical decisions: 1 of 67
+  P1  REFUTED
+  P2  REFUTED
+  P3  HELD
+  P4  REFUTED
+  P5  REFUTED
+  P6  HELD
+  P7  REFUTED
+VERDICT 2 of 7 as registered
+DIGEST d14c67386b980a519214e2000cd5f979b85b22e4254c668804dcf70ecf35cd65
+RECORDED not pinned yet
+exit 1
