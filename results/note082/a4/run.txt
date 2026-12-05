@@ -1,0 +1,12 @@
+note082 A4 | librarian 1.6 | grammar A4
+  A4-P1 parser self-test: 16 of 16
+  A4-P2 A2 grammar on 'VERDICT 8 of 3 as registered': ('verdict',)
+  A4-P3 distinct expect_lines: 49; kinds {'digest': 6, 'finding': 35, 'none': 1, 'verdict': 7}; changed vs A2: 0
+  A4-P4 replay exit codes run1/a1: [0, 0]; catalogue is the fold of the ledger: True
+  A4-P1  HELD
+  A4-P2  HELD
+  A4-P3  HELD
+  A4-P4  HELD
+VERDICT 4 of 4 as registered
+DIGEST 03cc484bd7b3643aab6b5b837f2d72f101ee982b32407a305d1a9b19fd047cd6
+RECORDED not pinned yet
