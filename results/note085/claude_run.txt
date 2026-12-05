@@ -1,0 +1,70 @@
+note085 | Claude's implementation
+  seed 1 periodic scored 28712
+  seed 1 recall   scored 6400
+  seed 1 copy     scored 16128
+  seed 2 periodic scored 28712
+  seed 2 recall   scored 6400
+  seed 2 copy     scored 16128
+  seed 3 periodic scored 28712
+  seed 3 recall   scored 6400
+  seed 3 copy     scored 16128
+  seed 4 periodic scored 28712
+  seed 4 recall   scored 6400
+  seed 4 copy     scored 16128
+  seed 5 periodic scored 28712
+  seed 5 recall   scored 6400
+  seed 5 copy     scored 16128
+  seed 6 periodic scored 28712
+  seed 6 recall   scored 6400
+  seed 6 copy     scored 16128
+canonical output sha256: c47e3031445e597d4d014fde0ee159ec2837eb288619943bc3edb7c00dc07626
+cells: 36
+  1/copy/L1H0      scored 16128 eligible 16013 sum_D   74580.0268 sum_R  34316.1073 share 0.4601 | margin clean 9.959 one 6.627 | correct one 0.9976 joint 0.9748 | switch 0.6504 | retained change 0.0e+00
+  1/copy/L1H1      scored 16128 eligible 16109 sum_D   96784.2754 sum_R  34239.0762 share 0.3538 | margin clean 9.959 one 4.895 | correct one 0.9771 joint 0.9748 | switch 0.7155 | retained change 0.0e+00
+  1/periodic/L1H0  scored 28712 eligible 28524 sum_D  131933.8377 sum_R  57380.0372 share 0.4349 | margin clean 9.747 one 6.346 | correct one 0.9967 joint 0.9773 | switch 0.6325 | retained change 0.0e+00
+  1/periodic/L1H1  scored 28712 eligible 28619 sum_D  166869.3326 sum_R  57068.2772 share 0.3420 | margin clean 9.747 one 4.788 | correct one 0.9796 joint 0.9773 | switch 0.7023 | retained change 0.0e+00
+  1/recall/L1H0    scored  6400 eligible  6397 sum_D   30964.7328 sum_R  18709.3972 share 0.6042 | margin clean 10.691 one 8.004 | correct one 0.9997 joint 0.9945 | switch 0.6141 | retained change 0.0e+00
+  1/recall/L1H1    scored  6400 eligible  6399 sum_D   39924.1733 sum_R  19814.2998 share 0.4963 | margin clean 10.691 one 6.396 | correct one 0.9948 joint 0.9945 | switch 0.7056 | retained change 0.0e+00
+  2/copy/L1H0      scored 16128 eligible 16117 sum_D  101051.7476 sum_R  35928.2806 share 0.3555 | margin clean 10.096 one 4.763 | correct one 0.9648 joint 0.9642 | switch 0.7278 | retained change 0.0e+00
+  2/copy/L1H1      scored 16128 eligible 15940 sum_D   71271.2038 sum_R  35858.8199 share 0.5031 | margin clean 10.096 one 7.094 | correct one 0.9989 joint 0.9642 | switch 0.6446 | retained change 0.0e+00
+  2/periodic/L1H0  scored 28712 eligible 28634 sum_D  172668.2671 sum_R  58501.7580 share 0.3388 | margin clean 9.807 one 4.636 | correct one 0.9738 joint 0.9715 | switch 0.7126 | retained change 0.0e+00
+  2/periodic/L1H1  scored 28712 eligible 28454 sum_D  126431.8188 sum_R  59441.4022 share 0.4701 | margin clean 9.807 one 6.710 | correct one 0.9965 joint 0.9715 | switch 0.6303 | retained change 0.0e+00
+  2/recall/L1H0    scored  6400 eligible  6400 sum_D   41884.6994 sum_R  22313.7730 share 0.5327 | margin clean 10.977 one 6.729 | correct one 0.9962 joint 0.9962 | switch 0.7184 | retained change 0.0e+00
+  2/recall/L1H1    scored  6400 eligible  6395 sum_D   29126.6408 sum_R  20260.3631 share 0.6956 | margin clean 10.977 one 8.686 | correct one 1.0000 joint 0.9962 | switch 0.6848 | retained change 0.0e+00
+  3/copy/L1H0      scored 16128 eligible 16094 sum_D   94165.8602 sum_R  37051.4714 share 0.3935 | margin clean 10.174 one 5.464 | correct one 0.9922 joint 0.9895 | switch 0.7143 | retained change 0.0e+00
+  3/copy/L1H1      scored 16128 eligible 16101 sum_D   81174.8067 sum_R  36538.5294 share 0.4501 | margin clean 10.174 one 6.550 | correct one 0.9971 joint 0.9895 | switch 0.6433 | retained change 0.0e+00
+  3/periodic/L1H0  scored 28712 eligible 28650 sum_D  161830.1568 sum_R  62108.8689 share 0.3838 | margin clean 9.925 one 5.321 | correct one 0.9914 joint 0.9890 | switch 0.7093 | retained change 0.0e+00
+  3/periodic/L1H1  scored 28712 eligible 28611 sum_D  141183.7578 sum_R  60970.9251 share 0.4319 | margin clean 9.925 one 6.273 | correct one 0.9969 joint 0.9890 | switch 0.6502 | retained change 0.0e+00
+  3/recall/L1H0    scored  6400 eligible  6398 sum_D   37803.3166 sum_R  22105.0153 share 0.5847 | margin clean 10.876 one 7.283 | correct one 0.9994 joint 0.9988 | switch 0.7156 | retained change 0.0e+00
+  3/recall/L1H1    scored  6400 eligible  6399 sum_D   33204.3024 sum_R  19630.0045 share 0.5912 | margin clean 10.876 one 7.916 | correct one 0.9994 joint 0.9988 | switch 0.6362 | retained change 0.0e+00
+  4/copy/L1H0      scored 16128 eligible 16109 sum_D   88545.1145 sum_R  37183.1094 share 0.4199 | margin clean 9.750 one 5.377 | correct one 0.9936 joint 0.9907 | switch 0.7143 | retained change 0.0e+00
+  4/copy/L1H1      scored 16128 eligible 16110 sum_D   82426.9516 sum_R  30726.3030 share 0.3728 | margin clean 9.750 one 5.798 | correct one 0.9969 joint 0.9907 | switch 0.5966 | retained change 0.0e+00
+  4/periodic/L1H0  scored 28712 eligible 28643 sum_D  154779.5799 sum_R  64645.1449 share 0.4177 | margin clean 9.582 one 5.351 | correct one 0.9922 joint 0.9899 | switch 0.6954 | retained change 0.0e+00
+  4/periodic/L1H1  scored 28712 eligible 28631 sum_D  142804.7927 sum_R  53617.9709 share 0.3755 | margin clean 9.582 one 5.761 | correct one 0.9956 joint 0.9899 | switch 0.5944 | retained change 0.0e+00
+  4/recall/L1H0    scored  6400 eligible  6399 sum_D   36238.8523 sum_R  19952.1491 share 0.5506 | margin clean 10.374 one 6.727 | correct one 0.9991 joint 0.9988 | switch 0.6908 | retained change 0.0e+00
+  4/recall/L1H1    scored  6400 eligible  6397 sum_D   34026.3867 sum_R  15929.8934 share 0.4682 | margin clean 10.374 one 6.814 | correct one 0.9994 joint 0.9988 | switch 0.5820 | retained change 0.0e+00
+  5/copy/L1H0      scored 16128 eligible 16115 sum_D   89831.6276 sum_R  38027.2042 share 0.4233 | margin clean 10.065 one 5.649 | correct one 0.9945 joint 0.9921 | switch 0.7305 | retained change 0.0e+00
+  5/copy/L1H1      scored 16128 eligible 16108 sum_D   83225.1667 sum_R  33574.4244 share 0.4034 | margin clean 10.065 one 6.165 | correct one 0.9974 joint 0.9921 | switch 0.6356 | retained change 0.0e+00
+  5/periodic/L1H0  scored 28712 eligible 28651 sum_D  155413.2773 sum_R  64141.8166 share 0.4127 | margin clean 9.813 one 5.525 | correct one 0.9923 joint 0.9905 | switch 0.7186 | retained change 0.0e+00
+  5/periodic/L1H1  scored 28712 eligible 28636 sum_D  144819.4922 sum_R  55383.4474 share 0.3824 | margin clean 9.813 one 5.915 | correct one 0.9966 joint 0.9905 | switch 0.6270 | retained change 0.0e+00
+  5/recall/L1H0    scored  6400 eligible  6397 sum_D   36208.9133 sum_R  24179.8093 share 0.6678 | margin clean 10.904 one 7.905 | correct one 0.9997 joint 0.9992 | switch 0.7216 | retained change 0.0e+00
+  5/recall/L1H1    scored  6400 eligible  6398 sum_D   34059.0696 sum_R  20716.5493 share 0.6083 | margin clean 10.904 one 7.995 | correct one 0.9995 joint 0.9992 | switch 0.6445 | retained change 0.0e+00
+  6/copy/L1H0      scored 16128 eligible 16090 sum_D   83877.2201 sum_R  37509.1762 share 0.4472 | margin clean 10.121 one 6.242 | correct one 0.9935 joint 0.9877 | switch 0.6858 | retained change 0.0e+00
+  6/copy/L1H1      scored 16128 eligible 16090 sum_D   89256.5768 sum_R  36143.8531 share 0.4049 | margin clean 10.121 one 5.830 | correct one 0.9939 joint 0.9877 | switch 0.6762 | retained change 0.0e+00
+  6/periodic/L1H0  scored 28712 eligible 28594 sum_D  145043.8797 sum_R  62098.2722 share 0.4281 | margin clean 9.831 one 6.032 | correct one 0.9939 joint 0.9867 | switch 0.6514 | retained change 0.0e+00
+  6/periodic/L1H1  scored 28712 eligible 28618 sum_D  155525.1330 sum_R  58981.0815 share 0.3792 | margin clean 9.831 one 5.541 | correct one 0.9917 joint 0.9867 | switch 0.6624 | retained change 0.0e+00
+  6/recall/L1H0    scored  6400 eligible  6399 sum_D   34564.8816 sum_R  22227.1641 share 0.6431 | margin clean 10.925 one 8.082 | correct one 0.9995 joint 0.9992 | switch 0.6661 | retained change 0.0e+00
+  6/recall/L1H1    scored  6400 eligible  6398 sum_D   35933.9193 sum_R  21728.9757 share 0.6047 | margin clean 10.925 one 7.857 | correct one 0.9997 joint 0.9992 | switch 0.6430 | retained change 0.0e+00
+  determinate cells below 0.25: 0 of 36 (sensitivity: below 0.10 0, below 0.50 25); indeterminate 0
+  P7 positive D=1.131370 R=2.262714 | negative D=3.394111 R=0.000000
+  P4 count 36 | P5 count 26 | P6 min frac positive 0.9648
+  P1  HELD
+  P2  REFUTED
+  P3  REFUTED
+  P4  HELD
+  P5  REFUTED
+  P6  HELD
+  P7  HELD
+VERDICT 4 of 7 as registered (P8 is judged on PR #222 by comparing digests and values)
+DIGEST 58eedc936baf81fadd44a6c975abbc9225370c925ac4a90bf45a7a969d835705
+RECORDED not pinned yet
