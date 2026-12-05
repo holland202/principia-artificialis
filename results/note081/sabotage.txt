@@ -1,0 +1,122 @@
+note081 | SABOTAGE (mutator disabled) | python 3.13.18 | receipt.py 1.0 | budget=200000 alpha=0.05
+  clamp         V  tests 1  cov  3/5  0.6000  mutants   7  killed   0 (a0 e0 b0)  rate 0.0000  95% [0.0000, 0.4096]  CANNOT BE SHOWN TO FAIL
+  clamp         E  tests 2  cov  4/5  0.8000  mutants   7  killed   0 (a0 e0 b0)  rate 0.0000  95% [0.0000, 0.4096]  CANNOT BE SHOWN TO FAIL
+  clamp         B  tests 3  cov  5/5  1.0000  mutants   7  killed   0 (a0 e0 b0)  rate 0.0000  95% [0.0000, 0.4096]  CANNOT BE SHOWN TO FAIL
+  is_leap       V  tests 1  cov  1/1  1.0000  mutants  15  killed   0 (a0 e0 b0)  rate 0.0000  95% [0.0000, 0.2180]  CANNOT BE SHOWN TO FAIL
+  is_leap       E  tests 1  cov  1/1  1.0000  mutants  15  killed   0 (a0 e0 b0)  rate 0.0000  95% [0.0000, 0.2180]  CANNOT BE SHOWN TO FAIL
+  is_leap       B  tests 2  cov  1/1  1.0000  mutants  15  killed   0 (a0 e0 b0)  rate 0.0000  95% [0.0000, 0.2180]  CANNOT BE SHOWN TO FAIL
+  bsearch       V  tests 1  cov  5/9  0.5556  mutants  18  killed   0 (a0 e0 b0)  rate 0.0000  95% [0.0000, 0.1853]  CANNOT BE SHOWN TO FAIL
+  bsearch       E  tests 1  cov  7/9  0.7778  mutants  18  killed   0 (a0 e0 b0)  rate 0.0000  95% [0.0000, 0.1853]  CANNOT BE SHOWN TO FAIL
+  bsearch       B  tests 3  cov  9/9  1.0000  mutants  18  killed   0 (a0 e0 b0)  rate 0.0000  95% [0.0000, 0.1853]  CANNOT BE SHOWN TO FAIL
+  median        V  tests 1  cov  5/6  0.8333  mutants  14  killed   0 (a0 e0 b0)  rate 0.0000  95% [0.0000, 0.2316]  CANNOT BE SHOWN TO FAIL
+  median        E  tests 1  cov  5/6  0.8333  mutants  14  killed   0 (a0 e0 b0)  rate 0.0000  95% [0.0000, 0.2316]  CANNOT BE SHOWN TO FAIL
+  median        B  tests 2  cov  6/6  1.0000  mutants  14  killed   0 (a0 e0 b0)  rate 0.0000  95% [0.0000, 0.2316]  CANNOT BE SHOWN TO FAIL
+  letter_grade  V  tests 1  cov  2/9  0.2222  mutants  17  killed   0 (a0 e0 b0)  rate 0.0000  95% [0.0000, 0.1951]  CANNOT BE SHOWN TO FAIL
+  letter_grade  E  tests 1  cov  6/9  0.6667  mutants  17  killed   0 (a0 e0 b0)  rate 0.0000  95% [0.0000, 0.1951]  CANNOT BE SHOWN TO FAIL
+  letter_grade  B  tests 1  cov  9/9  1.0000  mutants  17  killed   0 (a0 e0 b0)  rate 0.0000  95% [0.0000, 0.1951]  CANNOT BE SHOWN TO FAIL
+  count_vowels  V  tests 1  cov  5/5  1.0000  mutants   6  killed   0 (a0 e0 b0)  rate 0.0000  95% [0.0000, 0.4593]  CANNOT BE SHOWN TO FAIL
+  count_vowels  E  tests 1  cov  5/5  1.0000  mutants   6  killed   0 (a0 e0 b0)  rate 0.0000  95% [0.0000, 0.4593]  CANNOT BE SHOWN TO FAIL
+  count_vowels  B  tests 1  cov  5/5  1.0000  mutants   6  killed   0 (a0 e0 b0)  rate 0.0000  95% [0.0000, 0.4593]  CANNOT BE SHOWN TO FAIL
+  POOLED V  killed 0 of 77 = 0.0000  95% [0.0000, 0.0468]  coverage 21/35 = 0.6000
+  POOLED E  killed 0 of 77 = 0.0000  95% [0.0000, 0.0468]  coverage 28/35 = 0.8000
+  POOLED B  killed 0 of 77 = 0.0000  95% [0.0000, 0.0468]  coverage 35/35 = 1.0000
+  B survivors (to be classified by hand after the run; exploration):
+    clamp         line 3 IFNEG     if x < lo:  ->  if not x < lo:
+    clamp         line 3 COMPARE   x < lo  ->  x <= lo
+    clamp         line 4 RETURN    return lo  ->  return None
+    clamp         line 5 IFNEG     if x > hi:  ->  if not x > hi:
+    clamp         line 5 COMPARE   x > hi  ->  x >= hi
+    clamp         line 6 RETURN    return hi  ->  return None
+    clamp         line 7 RETURN    return x  ->  return None
+    is_leap       line 3 RETURN    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)  ->  return None
+    is_leap       line 3 COMPARE   year % 4 == 0  ->  year % 4 != 0
+    is_leap       line 3 ARITH     year % 4  ->  year // 4
+    is_leap       line 3 BOOL      year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)  ->  year % 4 == 0 or (year % 100 != 0 or year % 400 == 0)
+    is_leap       line 3 CONST     4  ->  5
+    is_leap       line 3 CONST     0  ->  1
+    is_leap       line 3 COMPARE   year % 100 != 0  ->  year % 100 == 0
+    is_leap       line 3 ARITH     year % 100  ->  year // 100
+    is_leap       line 3 BOOL      year % 100 != 0 or year % 400 == 0  ->  year % 100 != 0 and year % 400 == 0
+    is_leap       line 3 CONST     100  ->  101
+    is_leap       line 3 CONST     0  ->  1
+    is_leap       line 3 COMPARE   year % 400 == 0  ->  year % 400 != 0
+    is_leap       line 3 ARITH     year % 400  ->  year // 400
+    is_leap       line 3 CONST     400  ->  401
+    is_leap       line 3 CONST     0  ->  1
+    bsearch       line 3 CONST     0  ->  1
+    bsearch       line 3 ARITH     len(xs) - 1  ->  len(xs) + 1
+    bsearch       line 3 CONST     1  ->  2
+    bsearch       line 4 COMPARE   lo <= hi  ->  lo < hi
+    bsearch       line 5 ARITH     (lo + hi) // 2  ->  (lo + hi) / 2
+    bsearch       line 5 ARITH     lo + hi  ->  lo - hi
+    bsearch       line 5 CONST     2  ->  3
+    bsearch       line 6 IFNEG     if xs[mid] == target:  ->  if not xs[mid] == target:
+    bsearch       line 6 COMPARE   xs[mid] == target  ->  xs[mid] != target
+    bsearch       line 7 RETURN    return mid  ->  return None
+    bsearch       line 8 IFNEG     if xs[mid] < target:  ->  if not xs[mid] < target:
+    bsearch       line 8 COMPARE   xs[mid] < target  ->  xs[mid] <= target
+    bsearch       line 9 ARITH     mid + 1  ->  mid - 1
+    bsearch       line 9 CONST     1  ->  2
+    bsearch       line 11 ARITH     mid - 1  ->  mid + 1
+    bsearch       line 11 CONST     1  ->  2
+    bsearch       line 12 RETURN    return -1  ->  return None
+    bsearch       line 12 CONST     1  ->  2
+    median        line 5 ARITH     n // 2  ->  n / 2
+    median        line 5 CONST     2  ->  3
+    median        line 6 IFNEG     if n % 2 == 1:  ->  if not n % 2 == 1:
+    median        line 6 COMPARE   n % 2 == 1  ->  n % 2 != 1
+    median        line 6 ARITH     n % 2  ->  n // 2
+    median        line 6 CONST     2  ->  3
+    median        line 6 CONST     1  ->  2
+    median        line 7 RETURN    return s[mid]  ->  return None
+    median        line 8 RETURN    return (s[mid - 1] + s[mid]) / 2  ->  return None
+    median        line 8 ARITH     (s[mid - 1] + s[mid]) / 2  ->  (s[mid - 1] + s[mid]) * 2
+    median        line 8 ARITH     s[mid - 1] + s[mid]  ->  s[mid - 1] - s[mid]
+    median        line 8 ARITH     mid - 1  ->  mid + 1
+    median        line 8 CONST     1  ->  2
+    median        line 8 CONST     2  ->  3
+    letter_grade  line 3 IFNEG     if score >= 90:  ->  if not score >= 90:
+    letter_grade  line 3 COMPARE   score >= 90  ->  score > 90
+    letter_grade  line 3 CONST     90  ->  91
+    letter_grade  line 4 RETURN    return 'A'  ->  return None
+    letter_grade  line 5 IFNEG     if score >= 80:  ->  if not score >= 80:
+    letter_grade  line 5 COMPARE   score >= 80  ->  score > 80
+    letter_grade  line 5 CONST     80  ->  81
+    letter_grade  line 6 RETURN    return 'B'  ->  return None
+    letter_grade  line 7 IFNEG     if score >= 70:  ->  if not score >= 70:
+    letter_grade  line 7 COMPARE   score >= 70  ->  score > 70
+    letter_grade  line 7 CONST     70  ->  71
+    letter_grade  line 8 RETURN    return 'C'  ->  return None
+    letter_grade  line 9 IFNEG     if score >= 60:  ->  if not score >= 60:
+    letter_grade  line 9 COMPARE   score >= 60  ->  score > 60
+    letter_grade  line 9 CONST     60  ->  61
+    letter_grade  line 10 RETURN    return 'D'  ->  return None
+    letter_grade  line 11 RETURN    return 'F'  ->  return None
+    count_vowels  line 3 CONST     0  ->  1
+    count_vowels  line 5 IFNEG     if ch in 'aeiou':  ->  if not ch in 'aeiou':
+    count_vowels  line 5 COMPARE   ch in 'aeiou'  ->  ch not in 'aeiou'
+    count_vowels  line 6 AUGASSIGN count += 1  ->  count -= 1
+    count_vowels  line 6 CONST     1  ->  2
+    count_vowels  line 7 RETURN    return count  ->  return None
+  control no_tests        NOTHING RAN  exit 2  rate reported: False
+  control baseline_fails  BASELINE FAILS  exit 3  rate reported: False
+  control no_mutants      NOTHING RAN  exit 2  rate reported: False
+  P1 V suites with coverage >= 0.80 and kill rate <= 0.10: 3 of 6 ['is_leap', 'median', 'count_vowels']
+  P2 pooled V 0.0000 < E 0.0000 < B 0.0000 ; V upper 0.0468 < B lower 0.0000
+  P3/P4 pooled B kill rate 0.0000 (P3 needs >= 0.85, P4 needs < 1.00)
+  P5 second run digest identical
+  P6 no_tests        status NOTHING RAN, receipt exit 2, command-line exit 2 -> ok
+  P6 no_mutants      status NOTHING RAN, receipt exit 2, command-line exit 2 -> ok
+  P6 baseline_fails  status BASELINE FAILS, receipt exit 3, command-line exit 3 -> ok
+  P7 coverage ratio V/B 0.6000 (>= 0.50)  kill-rate ratio V/B inf (<= 0.25)
+  P1  HELD
+  P2  REFUTED
+  P3  REFUTED
+  P4  HELD
+  P5  HELD
+  P6  HELD
+  P7  REFUTED
+  P8  HELD (sabotage: P2 and P3 must both be REFUTED)
+VERDICT 4 of 7 as registered (P8 is --sabotage)
+DIGEST a310773d39d49e2dc12e8b21d5a44598174d83c0085c0ae6e52958ab90cfd630
+RECORDED not pinned yet

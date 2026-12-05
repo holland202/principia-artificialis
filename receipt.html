@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Receipt</title>
+<meta name="description" content="Paste a Python function and its tests. This page breaks the code in small ways and checks whether the tests notice. Runs in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE   precise, plain, a little dry: a till slip, not a sales page
+   IDEA    a thermal till receipt that prints proof a test could have failed
+   PICTURE the receipt itself: torn paper, a rubber stamp, a strip of every mutant
+   COLOUR  stone counter, paper white, thermal ink; stamp blue for "can fail", stamp red for "cannot"
+   TYPE    Archivo heads, Inter text, IBM Plex Mono on the paper; LAYOUT tool left, receipt right, stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#e7e3db,#161513);--panel:light-dark(#f4f1ea,#201e1b);--ink:light-dark(#191817,#ece8e0);--soft:light-dark(#5b5750,#a8a298);--line:light-dark(#cdc7bb,#3a3732);--paper:#fbfaf6;--blue:#2140b8;--red:#c8312a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .5em}
+a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:"IBM Plex Mono",monospace;font-size:.92em}
+[hidden]{display:none!important}
+button{font:600 15px/1 Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:start}
+.lede{max-width:60ch;color:var(--soft);margin:0 0 22px}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+label{display:block;font-weight:600;margin:14px 0 6px}
+label small{font-weight:400;color:var(--soft)}
+textarea{width:100%;min-height:190px;resize:vertical;padding:12px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:15px/1.5 "IBM Plex Mono",monospace;tab-size:4;white-space:pre;overflow:auto}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+#print{background:var(--ink);color:var(--bg);border-color:var(--ink);font-size:16px;padding:0 26px}
+#print:disabled{opacity:.45;cursor:wait}
+#st{color:var(--soft);font-size:14px}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.tool{order:2}.slot{order:1}}
+</style>
+<section class="band"><div class="wrap">
+  <h1>All tests pass. Could they have failed?</h1>
+  <p class="lede">Paste a Python function and the tests for it. This page makes dozens of small broken copies of the function and checks whether the tests notice each one. You get a receipt: what ran, what was caught, an honest interval, and every change the tests missed. It runs entirely in your browser, and nothing you paste leaves this page.</p>
+  <div class="top">
+    <div class="tool">
+      <div class="chips" role="group" aria-label="Examples">
+        <button data-ex="ai" aria-pressed="true">Typical AI-written tests</button>
+        <button data-ex="happy" aria-pressed="false">Happy path</button>
+        <button data-ex="edge" aria-pressed="false">Boundaries</button>
+        <button data-ex="blank" aria-pressed="false">Blank</button>
+      </div>
+      <label for="code">Code under test <small>one file, standard library only</small></label>
+      <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <label for="tests">Tests <small>functions named <code>test_…</code> using plain <code>assert</code></small></label>
+      <textarea id="tests" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <div class="go"><button id="print" disabled>Print receipt</button><span id="st" role="status">Loading Python…</span></div>
+    </div>
+    <div class="slot" aria-live="polite"><article id="rcpt" class="paper"></article>
+      <div class="go" id="copies" hidden><button id="cpText">Copy receipt as text</button><button id="cpJson">Copy JSON</button><span id="cpSt" class="mut"></span></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.slot{position:sticky;top:16px}
+@media(max-width:860px){.slot{position:static}}
+.paper{--zz:10px;background:var(--paper);color:#1b1a18;font:14px/1.45 "IBM Plex Mono",monospace;padding:30px 22px 34px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.18));
+ -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/var(--zz) 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/var(--zz) 51% repeat-x;
+ mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/var(--zz) 51% repeat-x,conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) top/var(--zz) 51% repeat-x}
+.paper.printing{animation:feed .9s cubic-bezier(.2,.7,.2,1)}
+@keyframes feed{from{transform:translateY(-14px);opacity:0;clip-path:inset(0 0 100% 0)}to{transform:none;opacity:1;clip-path:inset(0)}}
+.hd{text-align:center;border-bottom:1px dashed #9a958b;padding-bottom:12px;margin-bottom:12px}
+.hd b{display:block;font:800 30px/1 Archivo,sans-serif;letter-spacing:.02em}
+.hd span{display:block;font-size:12px;color:#5f5a52}
+.stamp{display:inline-block;margin:6px 0 14px;padding:6px 12px;border:3px solid currentColor;border-radius:6px;font:800 19px/1.1 Archivo,sans-serif;transform:rotate(-2.5deg);mix-blend-mode:multiply}
+.stamp.ok{color:var(--blue)}.stamp.no{color:var(--red)}.stamp.na{color:#6d675d}
+.row{display:flex;gap:8px;align-items:baseline}.row span{white-space:nowrap}
+.row i{flex:1;border-bottom:1px dotted #a7a196;transform:translateY(-4px)}
+.row b{font-weight:600;white-space:nowrap;text-align:right}
+.meter{position:relative;height:14px;margin:8px 0 4px;background:repeating-linear-gradient(90deg,#e8e4da 0 1px,transparent 1px 10%);border:1px solid #1b1a18}
+.meter .f{position:absolute;inset:0 auto 0 0;background:#1b1a18}
+.meter .ci{position:absolute;top:-5px;bottom:-5px;border-inline:2px solid var(--red);border-block:0}
+.meter .ci::after{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid var(--red)}
+.mut{font-size:12px;color:#5f5a52}
+.strip{display:flex;flex-wrap:wrap;gap:3px;margin:10px 0 4px}
+.strip s{width:11px;height:15px;border:1.5px solid #1b1a18;text-decoration:none}
+.strip s.k{background:#1b1a18}.strip s.v{border-color:var(--red);background:repeating-linear-gradient(45deg,transparent 0 2px,rgba(200,49,42,.35) 2px 3px)}
+.say{border-top:1px dashed #9a958b;border-bottom:1px dashed #9a958b;margin:12px 0;padding:12px 0;font-family:Inter,sans-serif;font-size:15px;line-height:1.5}
+.miss h4{font:600 13px/1 "IBM Plex Mono",monospace;margin:0 0 8px}
+.miss li{list-style:none;margin:0 0 8px;padding-left:0}
+.miss code{font-size:13px}.miss del{color:#5f5a52;text-decoration:line-through}.miss ins{text-decoration:none;color:var(--red);font-weight:600}
+.bar{display:block;height:44px;margin:14px auto 4px;width:100%}
+.ft{text-align:center;font-size:11px;color:#6d675d;word-break:break-all}
+.wait{text-align:center;padding:40px 0;color:#6d675d}.wait b{display:block;font:800 22px Archivo,sans-serif;color:#1b1a18;margin-bottom:6px}
+</style>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(20px,3vw,40px)}
+.band.alt{background:var(--panel);border-block:1px solid var(--line)}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:800}
+.rep table{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px}
+.rep th,.rep td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+.rep td.n,.rep th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.verdict{font:600 16px/1.4 Inter,sans-serif;margin-top:14px}
+ol.read{padding-left:1.2em}ol.read li{margin:0 0 10px}
+.limits li{margin:0 0 8px}
+.copyline{display:flex;gap:10px;align-items:stretch;margin:10px 0}
+.copyline pre{flex:1;margin:0;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.small{font-size:14px;color:var(--soft)}
+</style>
+
+<section class="band alt"><div class="wrap two">
+  <div>
+    <h2>How to read the receipt</h2>
+    <ol class="read">
+      <li><b>Tests run, baseline.</b> The denominator. If no <code>test_</code> function is found, or one fails on your unmodified code, there is no receipt. The page refuses to show a rate.</li>
+      <li><b>Mutants, killed, survived.</b> Each mutant is your function with one small change: <code>&lt;</code> becomes <code>&lt;=</code>, <code>+</code> becomes <code>-</code>, a number goes up by one, an <code>if</code> is flipped, a <code>return</code> gives <code>None</code>. A mutant is killed when at least one test fails on it. An infinite loop counts as caught too, because a step budget stops it even inside <code>except Exception: pass</code>.</li>
+      <li><b>Kill rate and the 95% interval.</b> The interval is exact (Clopper–Pearson). With a handful of mutants it is wide, and a wide interval is the honest answer.</li>
+      <li><b>Residual.</b> One minus the interval's lower end: how often a fault like these could still slip past these tests. "Cannot be shown to fail" means every broken copy passed.</li>
+      <li><b>Unnoticed changes.</b> The part you can act on. Each survivor is a test you have not written yet, or a change that makes no difference (an <i>equivalent mutant</i>; no tool can always tell which).</li>
+    </ol>
+  </div>
+  <div>
+    <h2>What it cannot tell you</h2>
+    <ul class="limits">
+      <li>Mutants are not real bugs. Whether catching simple mutants predicts catching real faults is studied, not settled (Just et al., FSE 2014, 357 real faults in Java). The residual is about this page's mutants only.</li>
+      <li>Line coverage is shown beside the kill rate because it is the usual stand-in. A suite can run every line and still check nothing.</li>
+      <li>One file, top-level <code>test_</code> functions, plain <code>assert</code>, standard library only. No pytest fixtures, no imports from your project, no network.</li>
+      <li>A loop inside C code (for example <code>sum(range(10**12))</code>) is invisible to the step budget. The page stops any run after 20 seconds and says so.</li>
+      <li>Nothing here is new: mutation testing dates to 1978 (DeMillo, Lipton and Sayward), and mutmut, MutPy and Cosmic Ray do it for whole projects. What is new is four honest numbers on one slip, with nothing to install.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band rep"><div class="wrap">
+  <h2>Check this page against the research note</h2>
+  <p class="lede">Note 081 registered eight predictions before this engine existed, then ran it on 18 frozen test suites. Press the button to run the same engine on the same suites here, and compare the fingerprint of every result with the one recorded in the repository.</p>
+  <div class="go"><button id="repro" disabled>Re-run note 081 in this browser</button><span id="repSt" class="small"></span></div>
+  <div class="scroll" id="repOut"></div>
+</div></section>
+
+<section class="band alt"><div class="wrap two">
+  <div>
+    <h2>Use it on your phone or in CI</h2>
+    <p>The same file runs from a shell, Termux included. Exit codes are made for gates: 0 can fail, 1 cannot be shown to fail, 2 nothing ran, 3 baseline fails.</p>
+    <div class="copyline"><pre><code id="cmd">python scripts/receipt.py code.py tests.py</code></pre><button data-copy="cmd">Copy</button></div>
+    <p class="small">Paste the text receipt into a pull request when an agent tells you its tests pass.</p>
+  </div>
+  <div>
+    <h2>Where it comes from</h2>
+    <p>Principia Artificialis is an open research notebook that keeps its failures. This page closes a line of notes on checks that cannot fail: <a href="https://github.com/holland202/principia-artificialis/blob/main/research_notes/note052_verification_that_cannot_fail.md">052</a>, <a href="https://github.com/holland202/principia-artificialis/blob/main/research_notes/note057_the_loud_type_a.md">057</a>, <a href="https://github.com/holland202/principia-artificialis/blob/main/research_notes/note058_kv_vacuity.md">058</a>, <a href="https://github.com/holland202/principia-artificialis/blob/main/research_notes/note059_mutation_score_denominator.md">059</a>, <a href="https://github.com/holland202/principia-artificialis/blob/main/research_notes/note067_evaluator_sensitivity_bound.md">067</a>, <a href="https://github.com/holland202/principia-artificialis/blob/main/research_notes/note073_repair_verification_intake.md">073</a> and <a href="https://github.com/holland202/principia-artificialis/blob/main/research_notes/note081_the_receipt.md">081</a>.</p>
+    <p class="small">Engine, page and note written by Claude (Anthropic, Opus 5.5) at Chad Edward Holland's direction, December 2026. Self-tested; not independently reviewed. Human responsibility: Chad Edward Holland.</p>
+  </div>
+</div></section>
+
+<script type="text/x-python" id="src-receipt"></script>
+<script type="text/x-python" id="src-corpus"></script>
+<script type="text/x-python" id="src-reference"></script>
+<script>
+{
+const CDN = "https://cdn.jsdelivr.net/pyodide/v0.29.0/full/";
+const LOCAL = document.querySelector("meta[name=pyodide-base]");
+const PYODIDE = LOCAL ? new URL(LOCAL.content, location.href).href : CDN;
+const RAW = "https://raw.githubusercontent.com/holland202/principia-artificialis/main/scripts/";
+const LIMIT_MS = 20000;
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = (x) => (100 * x).toFixed(1) + "%";
+
+const CODE = `def shipping_cost(weight_kg, express=False):
+    if weight_kg <= 0:
+        raise ValueError("weight must be positive")
+    cost = 5 + 2 * weight_kg
+    if weight_kg > 20:
+        cost += 15
+    if express:
+        cost = cost * 2
+    return cost
+`;
+const EX = {
+  ai: [CODE, `def test_shipping_cost_returns_a_number():
+    cost = shipping_cost(3)
+    assert cost > 0
+
+def test_express_costs_more():
+    assert shipping_cost(3, express=True) > shipping_cost(3)
+`],
+  happy: [CODE, `def test_standard_parcel():
+    assert shipping_cost(3) == 11
+
+def test_express_parcel():
+    assert shipping_cost(3, express=True) == 22
+`],
+  edge: [CODE, `def test_rejects_non_positive_weights():
+    for w in (0, -1):
+        try:
+            shipping_cost(w)
+        except ValueError:
+            continue
+        assert False, "accepted %r" % w
+
+def test_small_parcels():
+    assert shipping_cost(1) == 7
+    assert shipping_cost(3) == 11
+
+def test_surcharge_starts_above_20_kg():
+    assert shipping_cost(20) == 45
+    assert shipping_cost(21) == 62
+
+def test_express_doubles_everything():
+    assert shipping_cost(3, express=True) == 22
+    assert shipping_cost(21, express=True) == 124
+`],
+  blank: ["", ""],
+};
+
+const WORKER = `
+let py = null;
+self.onmessage = async (e) => {
+  const m = e.data;
+  try {
+    if (m.type === "init") {
+      importScripts(m.base + "pyodide.js");
+      self.postMessage({type: "stage", text: "Starting Python…"});
+      py = await loadPyodide({indexURL: m.base});
+      for (const [n, s] of Object.entries(m.files)) py.FS.writeFile(n, s);
+      py.runPython("import sys\\nsys.path.insert(0, '.')\\nimport receipt");
+      self.postMessage({type: "ready", engine: py.runPython("receipt.ENGINE")});
+    } else if (m.type === "receipt") {
+      py.globals.set("CODE", m.code); py.globals.set("TESTS", m.tests);
+      const out = py.runPython("import json, receipt\\n_r = json.loads(receipt.issue_receipt_json(CODE, TESTS))\\njson.dumps({'r': _r, 'text': receipt.render(_r)})");
+      self.postMessage({type: "receipt", out});
+    } else if (m.type === "repro") {
+      const out = py.runPython([
+        "import json, note081_reference as H, note081_corpus as C",
+        "s, c = H.run_all(False)",
+        "dg = H.digest(H.canonical(s, c))",
+        "rows = [[f, st, s[(f, st)].get('mutants'), s[(f, st)].get('killed'), s[(f, st)].get('kill_rate'), s[(f, st)].get('ci95'), s[(f, st)]['status']] for f in C.FUNCTIONS for st in C.STYLES]",
+        "json.dumps({'digest': dg, 'recorded': H.RECORDED[1] if H.RECORDED else None, 'rows': rows, 'controls': {k: v['status'] for k, v in c.items()}})"
+      ].join("\\n"));
+      self.postMessage({type: "repro", out});
+    }
+  } catch (err) { self.postMessage({type: "fail", text: String(err).slice(0, 400)}); }
+};`;
+
+let worker = null, files = null, engineSha = "", timer = null, started = false, last = null;
+
+async function source(name, id) {
+  const inline = document.getElementById(id);
+  if (inline && inline.textContent.trim()) return inline.textContent.replace(/^\n/, "");
+  for (const url of ["scripts/" + name, RAW + name]) {
+    try { const r = await fetch(url); if (r.ok) return await r.text(); } catch (e) {}
+  }
+  throw new Error("could not load " + name);
+}
+async function sha256(text) {
+  try {
+    const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+  } catch (e) { return ""; }
+}
+function boot() {
+  worker = new Worker(URL.createObjectURL(new Blob([WORKER], {type: "text/javascript"})));
+  worker.onmessage = onMsg;
+  worker.onerror = (e) => { $("#st").textContent = "Python could not start: " + (e.message || "worker error"); };
+  worker.postMessage({type: "init", base: PYODIDE, files});
+  clearTimeout(boot.t);
+  boot.t = setTimeout(() => { if ($("#print").disabled && !started) $("#st").textContent = "Python is taking a long time to start. A slow connection, or a browser that blocks WebAssembly, can cause this."; }, 90000);
+}
+function onMsg(e) {
+  const m = e.data;
+  if (m.type === "stage") $("#st").textContent = m.text;
+  else if (m.type === "ready") {
+    $("#st").textContent = "Ready. " + m.engine + (engineSha ? " · sha256 " + engineSha.slice(0, 12) : "");
+    $("#print").disabled = false; $("#repro").disabled = false;
+    if (!started) { started = true; run(); }
+  } else if (m.type === "receipt") { clearTimeout(timer); done(); show(JSON.parse(m.out)); }
+  else if (m.type === "repro") { clearTimeout(timer); done(); repro(JSON.parse(m.out)); }
+  else if (m.type === "fail") { clearTimeout(timer); done(); $("#st").textContent = "Engine error: " + m.text; }
+}
+function busy(label) { $("#print").disabled = true; $("#repro").disabled = true; $("#st").textContent = label; }
+function done() { $("#print").disabled = false; $("#repro").disabled = false; }
+function guard(onTimeout) {
+  timer = setTimeout(() => { worker.terminate(); onTimeout(); boot(); }, LIMIT_MS);
+}
+function run() {
+  busy("Printing…");
+  worker.postMessage({type: "receipt", code: $("#code").value, tests: $("#tests").value});
+  guard(() => show({r: {status: "ENGINE ERROR", statement: "No receipt: the run took longer than 20 seconds, most likely a loop inside C code that the step budget cannot see. Python is restarting."}, text: ""}));
+}
+
+function barcode(hex) {
+  let x = 0, bars = "";
+  for (const ch of hex.slice(0, 48)) {
+    const v = parseInt(ch, 16);
+    for (let b = 0; b < 4; b++) { const w = (v >> b) & 1 ? 2.2 : 1; bars += `<rect x="${x.toFixed(1)}" width="${w}" height="44"/>`; x += w + 1.4; }
+  }
+  return `<svg class="bar" viewBox="0 0 ${x.toFixed(1)} 44" preserveAspectRatio="none" aria-hidden="true" fill="#1b1a18">${bars}</svg>`;
+}
+async function show(o) {
+  const r = o.r; last = o;
+  const cls = r.status === "CAN FAIL" ? "ok" : r.status === "CANNOT BE SHOWN TO FAIL" ? "no" : "na";
+  const when = new Date().toLocaleString([], {dateStyle: "medium", timeStyle: "short"});
+  const row = (a, b) => `<div class="row"><span>${a}</span><i></i><b>${b}</b></div>`;
+  let h = `<div class="hd"><span>PRINCIPIA ARTIFICIALIS · NOTE 081</span><b>RECEIPT</b><span>${esc(when)} · ${esc(r.engine || "receipt.py")}</span></div>`;
+  h += `<div style="text-align:center"><span class="stamp ${cls}">${esc(r.status)}</span></div>`;
+  if (r.n_tests !== undefined) h += row("Tests run", r.n_tests);
+  if (r.coverage && r.coverage.rate !== null) h += row("Line coverage", `${r.coverage.hit}/${r.coverage.total} · ${pct(r.coverage.rate)}`);
+  if (r.baseline) h += row("Baseline", "FAILS in " + esc(r.baseline.test));
+  if (r.killed !== undefined) {
+    h += row("Broken copies made", r.mutants);
+    h += row("Caught by the tests", r.killed);
+    h += `<div class="mut" style="text-align:right">assert ${r.kills_by.assert} · error ${r.kills_by.error} · loop ${r.kills_by.budget}</div>`;
+    h += row("Not noticed", r.survived);
+    h += row("Kill rate", pct(r.kill_rate));
+    h += `<div class="meter" role="img" aria-label="kill rate ${pct(r.kill_rate)}, 95 percent interval ${pct(r.ci95[0])} to ${pct(r.ci95[1])}"><div class="f" style="width:${100 * r.kill_rate}%"></div><div class="ci" style="left:${100 * r.ci95[0]}%;width:${100 * (r.ci95[1] - r.ci95[0])}%"></div></div>`;
+    h += `<div class="mut" style="display:flex;justify-content:space-between"><span>0%</span><span>95% interval ${pct(r.ci95[0])} – ${pct(r.ci95[1])}</span><span>100%</span></div>`;
+    h += row("Residual", "up to " + pct(r.residual));
+    h += `<div class="strip" aria-label="one square per broken copy; filled = caught, hatched red = not noticed">${r.mutant_log.map((m) => `<s class="${m.outcome === "killed" ? "k" : "v"}" title="line ${m.line}: ${esc(m.before)} → ${esc(m.after)} (${m.outcome})"></s>`).join("")}</div>`;
+    h += `<div class="mut">■ caught &nbsp; ▨ not noticed</div>`;
+  }
+  h += `<div class="say">${esc(r.statement || "")}</div>`;
+  if (r.baseline && r.baseline.detail) h += `<div class="mut">${esc(r.baseline.detail)}</div>`;
+  const surv = (r.mutant_log || []).filter((m) => m.outcome === "survived");
+  if (surv.length) h += `<div class="miss"><h4>UNNOTICED CHANGES</h4><ul style="padding:0;margin:0">${surv.map((m) => `<li><span class="mut">line ${m.line} · ${esc(m.op.toLowerCase())}</span><br><code><del>${esc(m.before)}</del> → <ins>${esc(m.after)}</ins></code></li>`).join("")}</ul></div>`;
+  const rh = await sha256(JSON.stringify(r));
+  if (rh) h += barcode(rh) + `<div class="ft">receipt ${rh.slice(0, 32)}<br>engine sha256 ${esc(engineSha.slice(0, 32))}</div>`;
+  const el = $("#rcpt"); el.innerHTML = h;
+  el.classList.remove("printing"); void el.offsetWidth; el.classList.add("printing");
+  $("#copies").hidden = !o.text;
+  $("#st").textContent = "Printed. " + (r.status === "CAN FAIL" ? "These tests can fail." : r.status === "CANNOT BE SHOWN TO FAIL" ? "These tests never failed." : "No receipt.");
+  if ($("#print").dataset.clicked) el.scrollIntoView({behavior: "smooth", block: "nearest"});
+}
+function repro(o) {
+  const ok = o.recorded && o.digest === o.recorded;
+  let h = `<table><thead><tr><th>Function</th><th>Suite</th><th class="n">Mutants</th><th class="n">Caught</th><th class="n">Rate</th><th class="n">95% interval</th><th>Status</th></tr></thead><tbody>`;
+  const name = {V: "smoke", E: "happy path", B: "boundaries"};
+  h += o.rows.map(([f, s, n, k, rate, ci, st]) => `<tr><td><code>${esc(f)}</code></td><td>${name[s] || esc(s)}</td><td class="n">${n}</td><td class="n">${k}</td><td class="n">${pct(rate)}</td><td class="n">${pct(ci[0])} – ${pct(ci[1])}</td><td>${esc(st)}</td></tr>`).join("");
+  h += `</tbody></table><p class="small">Controls: ${Object.entries(o.controls).map(([k, v]) => esc(k) + " → " + esc(v)).join(" · ")}</p>`;
+  h += `<p class="verdict">${ok ? "Same fingerprint as the recorded run." : "Fingerprint differs from the recorded run."}<br><span class="small">this browser <code>${esc(o.digest)}</code><br>recorded <code>${esc(o.recorded || "not pinned")}</code></span></p>`;
+  $("#repOut").innerHTML = h;
+  $("#repSt").textContent = ok ? "Matches the repository." : "Does not match. That is worth an issue on GitHub.";
+}
+
+for (const b of document.querySelectorAll("[data-ex]")) b.addEventListener("click", () => {
+  for (const o of document.querySelectorAll("[data-ex]")) o.setAttribute("aria-pressed", String(o === b));
+  [$("#code").value, $("#tests").value] = EX[b.dataset.ex];
+  if (b.dataset.ex !== "blank" && !$("#print").disabled) run();
+});
+for (const t of [$("#code"), $("#tests")]) t.addEventListener("keydown", (e) => {
+  if (e.key !== "Tab" || e.shiftKey) return;
+  e.preventDefault(); const s = t.selectionStart; t.setRangeText("    ", s, t.selectionEnd, "end");
+});
+$("#print").addEventListener("click", () => { $("#print").dataset.clicked = "1"; run(); });
+$("#repro").addEventListener("click", () => {
+  busy("Running 18 suites…"); $("#repSt").textContent = "Running 18 suites and 3 controls…";
+  worker.postMessage({type: "repro"});
+  guard(() => { $("#repSt").textContent = "Stopped after 20 seconds."; });
+});
+async function copy(text, btn) {
+  try { await navigator.clipboard.writeText(text); $("#cpSt").textContent = "Copied."; }
+  catch (e) { $("#cpSt").textContent = "Copy was blocked here; select the text instead."; }
+}
+$("#cpText").addEventListener("click", () => last && copy(last.text));
+$("#cpJson").addEventListener("click", () => last && copy(JSON.stringify(last.r, null, 2)));
+for (const b of document.querySelectorAll("[data-copy]")) b.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent); b.textContent = "Copied"; } catch (e) { b.textContent = "Blocked"; }
+});
+
+[$("#code").value, $("#tests").value] = EX.ai;
+$("#rcpt").innerHTML = `<div class="wait"><b>Warming up the printer</b>Downloading Python into this tab, once (about 10 MB).<br>After that, everything runs here.</div>`;
+(async () => {
+  try {
+    files = {"receipt.py": await source("receipt.py", "src-receipt")};
+    engineSha = await sha256(files["receipt.py"]);
+    try {
+      files["note081_corpus.py"] = await source("note081_corpus.py", "src-corpus");
+      files["note081_reference.py"] = await source("note081_reference.py", "src-reference");
+    } catch (e) { $("#repSt").textContent = "The note's corpus could not be loaded here."; }
+    $("#st").textContent = "Downloading Python…";
+    boot();
+  } catch (e) { $("#st").textContent = "Could not load the engine: " + e.message; }
+})();
+}
+</script>
+</body>
+</html>
