@@ -76,5 +76,15 @@ jobs:
         run: |
           python scripts/note082_a4.py
           set +e; python scripts/note082_a4.py --sabotage; test "$?" -eq 1 || exit 1
+      - name: A4 fix 1 control - the 1.6 int() comparison raises on a 4,301-digit count
+        run: |
+          python - <<'PY'
+          z = "0" * 4300 + "1"
+          try:
+              int(z) <= int("0")
+              raise SystemExit("control did not fire: int() accepted 4,301 digits on this interpreter")
+          except ValueError:
+              print("control fires: int() refuses 4,301 digits")
+          PY
       - name: query works offline
         run: python library/librarian.py query attention

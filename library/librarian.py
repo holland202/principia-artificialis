@@ -34,6 +34,7 @@ import subprocess
 import sys
 import time
 import urllib.error
+import unicodedata
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -41,7 +42,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 LEDGER = os.path.join(HERE, "ledger.jsonl")
 CATALOG = os.path.join(HERE, "catalog.json")
-VERSION = "librarian 1.6"
+VERSION = "librarian 1.7"
 
 HALF_LIFE_DAYS = {"reproduce": 30.0, "file_contains": 30.0, "api_field": 90.0}
 CHECK_TYPES = ("reproduce", "file_contains", "api_field", "exists")
@@ -364,9 +365,42 @@ def parse_line(ln, grammar="A4"):
     if grammar == "A2":
         return ("verdict",) if VERDICT_A2.match(ln) else None
     v = VERDICT.match(ln)
-    if v and int(v.group(1)) <= int(v.group(2)):
+    if v and count_le(v.group(1), v.group(2)):
         return ("verdict",)
     return None
+
+
+def count_le(a, b):
+    """a <= b for two strings of decimal digits, by value, at any length (A4 fix 1: int() refuses more
+    than 4,300 digits by default). Digits are read as int() reads them, so non-ASCII decimals count."""
+    a = "".join(str(unicodedata.decimal(ch)) for ch in a).lstrip("0") or "0"
+    b = "".join(str(unicodedata.decimal(ch)) for ch in b).lstrip("0") or "0"
+    return (len(a), a) <= (len(b), b)
+
+
+def count_cases():
+    """A4 fix 1, F1-b and F1-c as registered. Returns (passed, total, failures)."""
+    cases = []
+    for n in (4300, 4301, 10000):
+        z = "0" * (n - 1)
+        cases += [("VERDICT %s0 of %s1 as registered" % (z, z), "verdict"),
+                  ("VERDICT %s1 of %s0 as registered" % (z, z), None)]
+    cases += [("VERDICT \u0663 of 8 as registered", "verdict"), ("VERDICT 9 of \u0663 as registered", None)]
+    for a in range(101):
+        for b in range(101):
+            want = "verdict" if a <= b else None
+            cases += [("VERDICT %d of %d as registered" % (a, b), want),
+                      ("VERDICT %04d of %04d as registered" % (a, b), want)]
+    bad = []
+    for line, want in cases:
+        try:
+            got = parse_line(line)
+            got = got[0] if got else None
+        except Exception as e:  # the registered property: never raises
+            got = "raised %s" % type(e).__name__
+        if got != want:
+            bad.append((line[:60], want, got))
+    return len(cases) - len(bad), len(cases), bad
 
 
 PARSER_CASES = [  # registered in note082 Amendment 2, before the code
@@ -653,7 +687,10 @@ def main(argv):
         print("candidates %d, new to quarantine %d (contributed by %s)" % (len(cands), len(new), by))
         return 0
     if cmd == "selftest":
-        return 0 if parser_selftest() else 1
+        ok = parser_selftest()
+        passed, total, bad = count_cases()
+        print("COUNT CASES %d of %d%s" % (passed, total, "" if not bad else " FAILED: %r" % bad[:5]))
+        return 0 if ok and not bad else 1
     if cmd == "crawl":
         which = rest[0] if rest else "all"
         cands = []
