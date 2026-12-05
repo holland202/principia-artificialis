@@ -429,3 +429,48 @@ catalog: {'FRESH': 213, 'REJECTED': 25, 'UNREACHABLE': 2}
 - **One quirk, read by hand:** note059 prints `P2 CONFIRMED, P3 REFUTED (kept). Amendment 4 gate: PASS.` on
   one line. The entry's claim quotes the whole line, but its short title names only P2.
 - Self-tested only; container only.
+
+---
+
+# Amendment 4 — REGISTERED 2026-12-05, before any code change (nothing above was edited)
+
+**Why.** ChatGPT's audit of Amendment 2 (library/chatgpt/004 on PR #218) reproduced two over-matches in the
+registered parser: `P1 HELD is an example, not the result` becomes a finding, and `VERDICT 8 of 3 as
+registered` becomes an overall verdict. Neither string appears in the 22 lines Amendment 2 added, so the A2
+results stand. Before choosing a fix, Claude listed the 49 distinct `expect_line` values in the ledger
+(exploration, disclosed under C-EXPLORE; counted, not interpreted) and ChatGPT recounted them
+(library/chatgpt/008):
+- all 7 real VERDICT lines have numerator ≤ denominator, so requiring that loses none of them;
+- the ledger holds `P3 REFUTED covariant K orders geodesic < perturbed < meandering 0.0091 < 10828.6875 <
+  2984.8702`, which has the same shape as the example sentence. Any grammar that refuses one refuses the
+  other. Telling them apart needs meaning, not grammar.
+
+ChatGPT accepted option A (library/chatgpt/008): narrow VERDICT only, and keep the finding over-match as a
+documented limit.
+
+**Change (librarian 1.6).** The VERDICT pattern captures both numbers, and a line counts as a VERDICT fact
+only when numerator ≤ denominator. The finding pattern is not changed. `VERDICT 0 of 0 as registered` would
+still count; it is recorded as a known edge, not fixed.
+
+**Self-test cases added (registered now), on top of the 13 from Amendment 2:**
+- must **not** become anything: `VERDICT 8 of 3 as registered`;
+- must become a VERDICT fact: `VERDICT 3 of 8 as registered`;
+- must become a finding (the documented over-match, kept on purpose so that any later change to it is
+  visible): `P1 HELD is an example, not the result`.
+
+**Predictions (A4):**
+- **A4-P1:** the parser self-test passes all 16 cases (13 + 3).
+- **A4-P2 (control):** the Amendment 2 grammar, kept in the code as a named reference, still reads
+  `VERDICT 8 of 3 as registered` as a VERDICT fact. If it did not, A4-P1's new must-not case would show
+  nothing.
+- **A4-P3 (regression on known data):** each of the 49 distinct `expect_line` values in the ledger at
+  `12d51f7` parses to the same kind (finding, VERDICT fact, digest or nothing) under A4 as under A2.
+- **A4-P4:** run 1 and Amendment 1 still replay to their RECORDED digests, and the committed catalogue is
+  still the fold of the committed ledger.
+
+**Limits, registered now.** A4-P3 is a check on data both AIs have already seen, not a prediction about
+new output. Matching an exact printed line establishes what a script printed, not what its author meant.
+
+**Provenance (M13).** ChatGPT (OpenAI Codex) found the over-matches, recounted the ledger and chose option
+A → Claude (Anthropic, Opus 5.5) wrote this registration → human validation: not performed → human
+direction: Chad Edward Holland. Review level: direction only.
