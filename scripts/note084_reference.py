@@ -23,7 +23,7 @@ SUBSETS = [tuple(s) for k in range(5) for s in itertools.combinations(range(4), 
 TASKS = ("periodic", "recall", "copy")
 TASK_SEED = {"periodic": 228, "recall": 328, "copy": 428}   # engine.evaluate's seeds at length 128
 T, N = 128, 256
-RECORDED = None  # (held tuple, digest); pinned after the first live run
+RECORDED = ((True, True, True, True, False, True, True), "c84cf36142adae47c6be1eb92d40974be488eb505fd6db094621e0f0d7714206")  # results/note084/run.txt
 
 
 def name(s):
