@@ -137,3 +137,43 @@ negative twin applies M3 to every single entry, not only to the harness.
 - **P10 (UNRUN — device).** The harness on the S25 gives the same planted-entry verdicts.
 - **P11 (UNRUN — agents).** An AI agent answering a question from `catalog.json` cites a FRESH entry rather
   than a STALE one when both match.
+
+---
+
+# Amendment 1 — REGISTERED 2026-12-05, before any code change (nothing above was edited)
+
+Run 1 (`01cad63`, pinned `991eda2`) gave **5 of 7 as registered: P2 and P3 REFUTED**. Both stay refuted.
+Results are written up in full after the second run; this amendment registers only what changes and what
+run 2 is predicted to show.
+
+**What run 1 showed (observed, not yet interpreted further):**
+- P2: the planted "model does not exist" entry ended UNREACHABLE. Hugging Face's API answered `HTTP 401`
+  with the body `{"error":"Invalid username or password."}` for a repository that does not exist, not
+  404. My plant assumed 404.
+- P3: estate admission 63/77. All 14 rejections were findings whose script prints the verdict with two
+  spaces (`P1  HELD`). The crawler collapsed internal whitespace when it wrote the claim, and the
+  librarian, comparing against the exact line, rejected the mis-copied claims.
+- Not covered by a prediction: `reproduce` commands store the container's absolute interpreter path
+  (`/usr/local/bin/python3`), which would not run on the S25 or in CI.
+
+**Changes (librarian 1.1):**
+1. The estate crawler writes `expect_line` and the claim from the output line with only its ends
+   stripped, as the registered check rule already says.
+2. `reproduce` commands are stored as `["python", script, ...]`, and the observer runs any command whose
+   first element's file name starts with `python` with the interpreter running the librarian. This also
+   makes run 1's stored commands portable without editing them.
+3. **No change** to how HTTP 401 is classified. A 401 cannot tell "does not exist" from "private", so
+   UNREACHABLE ("could not look") is the honest outcome. P2's refutation was a registration error about
+   Hugging Face's API, not a defect of the gate: the ghost model was not admitted.
+4. The harness gets a second record set, `results/note082/a1/`, replayable offline like run 1. In the live
+   run it appends to the library ledger only entries the ledger does not already hold, and it re-checks the
+   ledger's already-admitted `reproduce` entries (CHECK events).
+
+**Run 2 predictions (same protocol, fresh live crawl):**
+- **A1-P1, P4, P5, P6, P7:** HELD, as in run 1.
+- **A1-P2:** REFUTED again, for the same reason. The ghost model ends UNREACHABLE; the other 5 false
+  entries are REJECTED `CHECK_FAILED`.
+- **A1-P3:** HELD. Each crawler admits at least 95% of its reachable candidates on the first pass.
+- **A1-P9 (portability):** all 5 run-1 `fact` entries (stored with the absolute interpreter path) PASS
+  their recheck under change 2.
+- Expected verdict: `VERDICT 6 of 7 as registered`, with P2 the one refutation.
