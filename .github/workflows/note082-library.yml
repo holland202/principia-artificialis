@@ -1,0 +1,38 @@
+name: note082-library
+on:
+  push:
+    paths: ['library/**', 'scripts/note082_*', 'results/note082/**', 'library.html', '.github/workflows/note082-library.yml']
+  pull_request:
+    paths: ['library/**', 'scripts/note082_*', 'results/note082/**', 'library.html', '.github/workflows/note082-library.yml']
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '${{ matrix.python }}'}
+      - name: run 1 replays to RECORDED (exit 0)
+        run: python scripts/note082_reference.py
+      - name: run 2 (Amendment 1) replays to RECORDED (exit 0)
+        run: python scripts/note082_reference.py --set a1
+      - name: --sabotage (gate disabled) must exit 1, both runs
+        run: |
+          set +e
+          python scripts/note082_reference.py --sabotage; test "$?" -eq 1 || exit 1
+          python scripts/note082_reference.py --set a1 --sabotage; test "$?" -eq 1 || exit 1
+      - name: the committed catalogue is the fold of the committed ledger
+        run: |
+          python - <<'PY'
+          import json, sys
+          sys.path.insert(0, "library")
+          import librarian as L
+          cat = json.load(open("library/catalog.json"))
+          again = L.fold(L.read_ledger(), L.parse_iso(cat["built_at"]))
+          assert L.catalog_digest(again) == L.catalog_digest(cat), "catalog.json does not match the ledger"
+          print("catalog matches ledger:", cat["counts"])
+          PY
+      - name: query works offline
+        run: python library/librarian.py query attention

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Veritas Library</title>
+<meta name="description" content="A library of AI knowledge where nothing gets on a shelf without a check that could have failed. Checks are re-run; stale means re-check, not wrong.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE   calm, exact, a reading room: every book has a slip that says how we know
+   IDEA    a library's stacks; each admitted claim is a book spine, the librarian at the door
+   PICTURE the shelves themselves: one spine per entry, coloured by kind, fading as its last check ages
+   COLOUR  walnut and lamplight at night, stone and paper by day; stamp blue for admitted, stamp red for turned away
+   TYPE    Archivo heads, Inter text, IBM Plex Mono for slips; LAYOUT shelves first, the slip beside them, then the door */
+:root{color-scheme:light dark;--bg:light-dark(#ebe6dc,#1b1512);--panel:light-dark(#f6f2ea,#241c17);--ink:light-dark(#1c1714,#efe7da);--soft:light-dark(#5d554b,#b3a796);--line:light-dark(#cfc6b7,#3d322a);--wood:light-dark(#8a6a4f,#4a3626);--blue:#2140b8;--red:#c8312a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .5em}
+a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-family:"IBM Plex Mono",monospace;font-size:.92em}
+button,input,select{font:600 15px/1 Inter,sans-serif;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+button{padding:0 16px;cursor:pointer}input,select{padding:0 12px;font-weight:400;font-size:16px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,.spine:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+.lede{max-width:66ch;color:var(--soft);margin:0 0 20px}
+.tally{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 22px;font-variant-numeric:tabular-nums}
+.tally div{display:flex;flex-direction:column}.tally b{font:800 clamp(26px,3.4vw,36px)/1 Archivo,sans-serif}.tally span{color:var(--soft);font-size:14px}
+.tally .door b{color:var(--red)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+.tools input{flex:1 1 240px}
+.room{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+@media(max-width:860px){.room{grid-template-columns:minmax(0,1fr)}}
+.shelf{margin:0 0 22px}
+.shelf h3{font:600 14px/1.2 Inter,sans-serif;color:var(--soft);margin:0 0 6px;display:flex;justify-content:space-between}
+.books{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px;padding:10px 8px 0;min-height:60px;border-bottom:12px solid var(--wood);box-shadow:0 10px 14px -10px rgba(0,0,0,.45)}
+.spine{width:var(--w);height:var(--h);border-radius:2px 2px 0 0;background:var(--c);position:relative;cursor:pointer;border:0;padding:0;min-height:0;box-shadow:inset -2px 0 0 rgba(0,0,0,.18),inset 1px 0 0 rgba(255,255,255,.25);transition:transform .15s,opacity .2s,filter .2s}
+.spine::after{content:"";position:absolute;left:2px;right:2px;top:12%;height:3px;background:rgba(255,255,255,.55)}
+.spine:hover,.spine.on{transform:translateY(-8px)}
+.spine.dim{opacity:.12}
+.spine.aging{filter:saturate(.45)}.spine.stale{filter:grayscale(1) brightness(.85)}
+.spine.failed{background:repeating-linear-gradient(45deg,var(--red) 0 3px,transparent 3px 6px),var(--c)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft);margin:-6px 0 18px}
+.legend i{display:inline-block;width:10px;height:14px;border-radius:2px;margin-right:6px;vertical-align:-2px}
+.slip{position:sticky;top:16px;background:#fbfaf6;color:#1b1a18;padding:22px 20px;font:14px/1.5 "IBM Plex Mono",monospace;filter:drop-shadow(0 12px 18px rgba(0,0,0,.2));border-top:6px solid var(--blue)}
+@media(max-width:860px){.slip{position:static}}
+.slip h4{font:800 13px/1.2 Archivo,sans-serif;letter-spacing:.04em;margin:0 0 10px;color:#5f5a52}
+.slip .claim{font:600 17px/1.4 Inter,sans-serif;margin:0 0 14px}
+.slip .row{display:flex;gap:8px;align-items:baseline;margin:3px 0}.slip .row span{white-space:nowrap;color:#5f5a52}.slip .row i{flex:1;border-bottom:1px dotted #a7a196;transform:translateY(-4px)}.slip .row b{text-align:right;font-weight:600}
+.slip .meter{height:10px;border:1px solid #1b1a18;margin:10px 0 4px;position:relative}.slip .meter div{position:absolute;inset:0 auto 0 0;background:#1b1a18}
+.slip ol{padding-left:1.2em;margin:8px 0 0;font-size:12.5px}
+.stamp{display:inline-block;padding:4px 10px;border:3px solid currentColor;border-radius:6px;font:800 16px/1.1 Archivo,sans-serif;transform:rotate(-2deg);margin:0 0 12px}
+.FRESH{color:var(--blue)}.AGING{color:#8a6a12}.STALE{color:#6d675d}.FAILED,.REJECTED{color:var(--red)}.UNREACHABLE{color:#6d675d}
+.muted{color:var(--soft);font-size:14px}
+</style>
+<section class="band"><div class="wrap">
+  <h1>The Veritas Library</h1>
+  <p class="lede">A library of AI knowledge with a strict librarian. Nothing gets on a shelf unless it carries a check, and the check is shown, at the door, that it could have failed. Checks are re-run over time. A book that hasn't been re-checked fades. Faded means "re-check before you trust it", not "wrong". Nothing is ever thrown away.</p>
+  <div class="tally" id="tally" aria-live="polite"><div><b>…</b><span>loading the catalogue</span></div></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search titles and claims" aria-label="Search the library">
+    <select id="kind" aria-label="Shelf"><option value="">All shelves</option></select>
+    <select id="state" aria-label="State"><option value="">Any state</option><option>FRESH</option><option>AGING</option><option>STALE</option><option>FAILED</option></select>
+  </div>
+  <div class="legend" id="legend"></div>
+  <div class="room">
+    <div id="stacks" aria-label="Shelves: one spine per admitted entry"></div>
+    <aside class="slip" id="slip" aria-live="polite"><h4>CATALOGUE SLIP</h4><div class="claim">Tap a spine to read its slip: the claim, where it came from, how it was checked, and how fresh that check is.</div></aside>
+  </div>
+</div></section>
+
+<style>
+.door-band{background:var(--panel);border-block:1px solid var(--line)}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:800}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:clamp(20px,3vw,40px)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tag{display:inline-block;font:600 12px/1 Inter,sans-serif;padding:3px 7px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+ol.steps{padding-left:1.2em}ol.steps li{margin:0 0 10px}
+.copyline{display:flex;gap:10px;align-items:stretch;margin:10px 0}
+.copyline pre{flex:1;margin:0;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft)}}
+</style>
+<section class="band door-band"><div class="wrap">
+  <h2>Turned away at the door</h2>
+  <p class="lede">Every refusal stays on record. Some were planted on purpose to test the librarian: false titles, a wrong licence, a flipped verdict, a model that doesn't exist, checks that could never fail. The rest were real mistakes the librarian caught. The 14 rows from notes 056, 067 and 081 look right on screen, but they are not: the scripts print two spaces before the verdict (<code>P1&nbsp;&nbsp;HELD</code>), and the first crawler squeezed them to one. The librarian compared against the real output and refused them. Their correctly copied versions are on the shelves.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Why</th><th>Claim</th><th>Planted?</th></tr></thead><tbody id="door"></tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div>
+    <h2>How a book gets on a shelf</h2>
+    <ol class="steps">
+      <li><b>Found.</b> A crawler brings a candidate: a prediction re-proven by running Principia's code, a note, an arXiv AI paper's title, a Hugging Face model's licence. It waits in quarantine.</li>
+      <li><b>Checked.</b> The librarian re-fetches the source or re-runs the code itself. The claim must match.</li>
+      <li><b>Proven able to fail.</b> The same check is run with the expected answer altered. If that still passes, the check is worthless and the entry is refused as <i>vacuous</i>.</li>
+      <li><b>Shelved, then aged.</b> Freshness halves every 30 days for code and files, every 90 for paper metadata, until the next passing check.</li>
+      <li><b>Never deleted.</b> A failed recheck marks a book <i>failed</i>; a newer entry can replace it. The ledger only grows.</li>
+    </ol>
+  </div>
+  <div>
+    <h2>For AI agents</h2>
+    <p>The whole catalogue is one JSON file. Each entry has its claim, its source, its check, its evidence label and the time of its last passing check. Prefer FRESH entries, and treat STALE ones as unconfirmed.</p>
+    <div class="copyline"><pre><code id="url">https://holland202.github.io/principia-artificialis/library/catalog.json</code></pre><button data-copy="url">Copy</button></div>
+    <p>From a shell, Termux included:</p>
+    <div class="copyline"><pre><code id="cli">python library/librarian.py query attention</code></pre><button data-copy="cli">Copy</button></div>
+    <h2 style="margin-top:28px">What it is not</h2>
+    <p class="muted">Not big: OpenAlex already catalogues hundreds of millions of works, and this library links out rather than competing on size. Not independent: Claude wrote the librarian, the crawlers and the planted tests, so all of it is self-tested. A passing check means the source still says this, not that the source is right. Paper titles and licence tags are metadata: no paper text is copied. Research note: <a href="https://github.com/holland202/principia-artificialis/blob/main/research_notes/note082_veritas_library.md">note 082</a>, with every failure kept. Built by Claude (Anthropic, Opus 5.5) at Chad Edward Holland's direction; human responsibility, Chad Edward Holland.</p>
+  </div>
+</div></section>
+
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const SHELVES = [["paper", "Papers (arXiv, cs.AI)", "#3b5b8c"], ["model", "Models (Hugging Face)", "#7a4e8a"],
+  ["dataset", "Datasets (Hugging Face)", "#2f7a73"], ["note", "Principia notes", "#9a5b2e"],
+  ["finding", "Findings re-proven by code", "#b0412f"], ["fact", "Result fingerprints", "#5b6b2f"]];
+const COLOR = Object.fromEntries(SHELVES.map(([k, , c]) => [k, c]));
+let CAT = null, sel = null;
+const now = Date.now();
+const hash = (s) => { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+
+function live(e) {  // freshness recomputed against today, exactly as the librarian defines it
+  if (e.superseded_by) return ["SUPERSEDED", null];
+  if (e.state === "REJECTED" || e.state === "QUARANTINE") return [e.state, null];
+  if (e.last_outcome === "FAIL") return ["FAILED", null];
+  if (e.last_outcome === "UNREACHABLE" || e.state === "UNREACHABLE") return ["UNREACHABLE", null];
+  const days = (now - Date.parse(e.last_pass_at)) / 864e5;
+  const f = Math.pow(0.5, Math.max(days, 0) / e.half_life_days);
+  return [f > 0.5 ? "FRESH" : f > 0.25 ? "AGING" : "STALE", f];
+}
+const shelved = (e) => ["FRESH", "AGING", "STALE", "FAILED"].includes(live(e)[0]);
+
+function tally() {
+  const es = CAT.entries, n = (f) => es.filter(f).length;
+  const items = [[n(shelved), "on the shelves"], [n((e) => live(e)[0] === "FRESH"), "fresh"],
+    [n((e) => ["AGING", "STALE"].includes(live(e)[0])), "need a re-check"],
+    [n((e) => e.state === "REJECTED"), "turned away", "door"], [n((e) => e.state === "UNREACHABLE"), "could not look"]];
+  $("#tally").innerHTML = items.map(([v, l, c]) => `<div class="${c || ""}"><b>${v}</b><span>${l}</span></div>`).join("")
+    + `<div><b style="font-size:18px">${new Date(CAT.built_at).toLocaleDateString()}</b><span>catalogue built</span></div>`;
+}
+
+function draw() {
+  const q = $("#q").value.trim().toLowerCase(), k = $("#kind").value, s = $("#state").value;
+  const box = $("#stacks"); box.textContent = "";
+  for (const [kind, label] of SHELVES) {
+    if (k && k !== kind) continue;
+    const es = CAT.entries.filter((e) => e.kind === kind && shelved(e));
+    if (!es.length) continue;
+    const shelf = document.createElement("div"); shelf.className = "shelf";
+    const h = document.createElement("h3"); h.innerHTML = `<span></span><span></span>`;
+    h.firstChild.textContent = label; h.lastChild.textContent = es.length;
+    const books = document.createElement("div"); books.className = "books";
+    for (const e of es) {
+      const [st] = live(e), r = hash(e.id);
+      const b = document.createElement("button");
+      b.className = "spine " + st.toLowerCase() + (sel === e.id ? " on" : "");
+      b.style.cssText = `--w:${10 + (r % 9)}px;--h:${74 + ((r >> 5) % 58)}px;--c:${COLOR[kind]}`;
+      b.setAttribute("aria-label", e.title || e.claim);
+      b.title = e.title || e.claim;
+      const hit = (!q || (e.title + " " + e.claim).toLowerCase().includes(q)) && (!s || s === st);
+      if (!hit) b.classList.add("dim");
+      b.addEventListener("click", () => { sel = e.id; slip(e); for (const o of box.querySelectorAll(".spine.on")) o.classList.remove("on"); b.classList.add("on"); });
+      books.appendChild(b);
+    }
+    shelf.append(h, books); box.appendChild(shelf);
+  }
+}
+
+function slip(e) {
+  const [st, f] = live(e);
+  const el = $("#slip"); el.textContent = "";
+  const add = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text !== undefined) x.textContent = text; el.appendChild(x); return x; };
+  add("h4", "", "CATALOGUE SLIP · " + e.id);
+  add("div", "stamp " + st, st);
+  add("div", "claim", e.claim);
+  const row = (a, b) => { const r = add("div", "row"); const s1 = document.createElement("span"); s1.textContent = a; const i = document.createElement("i"); const s2 = document.createElement("b"); s2.textContent = b; r.append(s1, i, s2); };
+  row("Shelf", e.kind);
+  row("Source label", e.source_label || "none");
+  row("Check", e.check.type.replace("_", " "));
+  if (e.last_pass_at) row("Last passed", new Date(e.last_pass_at).toLocaleString([], {dateStyle: "medium", timeStyle: "short"}));
+  row("Half-life", e.half_life_days + " days");
+  if (f !== null) {
+    row("Freshness", (100 * f).toFixed(1) + "%");
+    const m = add("div", "meter"); const d = document.createElement("div"); d.style.width = (100 * f) + "%"; m.appendChild(d);
+  }
+  const what = {reproduce: "re-runs " + (e.check.cmd || []).slice(1).join(" ") + " and needs the line “" + (e.check.expect_line || "") + "”",
+    file_contains: "reads " + e.check.path + " and needs the exact title",
+    api_field: "re-fetches the source's own API and needs the same " + (e.check.field === "tags" ? "licence tag" : "title")}[e.check.type] || "";
+  add("p", "", "The check " + what + ".").style.margin = "12px 0 6px";
+  const a = add("a", ""); a.href = e.source.url; a.textContent = "Open the source →"; a.rel = "noopener";
+  const ol = add("ol");
+  for (const h of e.history) { const li = document.createElement("li"); li.textContent = h.at.slice(0, 16).replace("T", " ") + " " + h.event + (h.outcome ? " · " + h.outcome : ""); ol.appendChild(li); }
+}
+
+function door() {
+  const rej = CAT.entries.filter((e) => e.state === "REJECTED" || e.state === "UNREACHABLE");
+  rej.sort((a, b) => (a.planted ? 1 : 0) - (b.planted ? 1 : 0) || a.id.localeCompare(b.id));
+  const tb = $("#door"); tb.textContent = "";
+  for (const e of rej) {
+    const tr = document.createElement("tr");
+    const why = e.state === "UNREACHABLE" ? "could not look" : e.decision === "REJECT_VACUOUS" ? "check could never fail" : "check failed";
+    const cells = [why, e.claim, e.planted ? "yes: " + e.planted : "no"];
+    cells.forEach((t, i) => { const td = document.createElement("td"); td.dataset.l = ["Why", "Claim", "Planted?"][i]; if (i === 0) { const s = document.createElement("span"); s.className = "tag " + (e.state === "UNREACHABLE" ? "UNREACHABLE" : "REJECTED"); s.textContent = t; td.appendChild(s); } else td.textContent = t; tr.appendChild(td); });
+    tb.appendChild(tr);
+  }
+}
+
+function legend() {
+  $("#legend").innerHTML = SHELVES.map(([k, l, c]) => `<span><i style="background:${c}"></i>${l.split(" (")[0]}</span>`).join("")
+    + `<span>Faded colour = aging · grey = stale · red hatching = failed re-check</span>`;
+  for (const [k, l] of SHELVES) { const o = document.createElement("option"); o.value = k; o.textContent = l; $("#kind").appendChild(o); }
+}
+
+for (const id of ["#q", "#kind", "#state"]) $(id).addEventListener("input", draw);
+for (const b of document.querySelectorAll("[data-copy]")) b.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(document.getElementById(b.dataset.copy).textContent); b.textContent = "Copied"; } catch (e) { b.textContent = "Blocked"; }
+});
+
+legend();
+fetch("library/catalog.json").then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((c) => {
+  CAT = c; tally(); draw(); door();
+  const first = CAT.entries.find((e) => e.kind === "finding" && shelved(e)) || CAT.entries.find(shelved);
+  if (first) { sel = first.id; slip(first); draw(); }
+}).catch((e) => { $("#tally").innerHTML = ""; const d = document.createElement("div"); d.textContent = "The catalogue could not be loaded (" + e.message + ")."; $("#tally").appendChild(d); });
+}
+</script>
+</body>
+</html>

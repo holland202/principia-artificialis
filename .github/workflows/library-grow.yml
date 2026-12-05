@@ -1,0 +1,32 @@
+name: library-grow
+# The Veritas Library grows here: crawl, admit through the librarian, re-check what is shelved.
+# It never touches main. Each run pushes a new dated branch for a person to review and merge.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 9 * * 1'   # Mondays 09:17 UTC
+permissions:
+  contents: write
+jobs:
+  grow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}
+      - run: pip install numpy
+      - name: crawl, admit, re-check, fold
+        run: |
+          python library/librarian.py crawl all
+          python library/librarian.py admit
+          python library/librarian.py recheck
+          python library/librarian.py fold
+      - name: push a review branch (never main)
+        run: |
+          git config user.name "veritas-library-bot"
+          git config user.email "actions@users.noreply.github.com"
+          b="library-growth/$(date -u +%Y-%m-%d-%H%M)"
+          git checkout -b "$b"
+          git add library/ledger.jsonl library/catalog.json
+          git commit -m "library growth $(date -u +%Y-%m-%d): crawl, admit, re-check (automated; review before merge)" || exit 0
+          git push origin "$b"
