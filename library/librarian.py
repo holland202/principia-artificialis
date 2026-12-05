@@ -9,6 +9,8 @@ to fail. Standard library only; runs in Termux, CI and the container.
   python library/librarian.py recheck                        re-run checks on admitted entries
   python library/librarian.py fold                           rebuild catalog.json from the ledger
   python library/librarian.py query WORDS...                 search the catalogue (for agents and people)
+  python library/librarian.py ingest FILE.json --by NAME     a contributor's candidates -> QUARANTINE
+  python library/librarian.py selftest                       the verdict parser's registered cases
 
 Design (registered in research_notes/note082_veritas_library.md):
   * The ledger (library/ledger.jsonl) is append-only. The catalogue is a fold of it.
@@ -566,6 +568,29 @@ def main(argv):
     at = iso(now)
     events = read_ledger()
     obs = Observer()
+    if cmd == "ingest":  # a contributor's crawler hands in candidates; only the gate can admit them
+        if len(rest) < 2 or rest[1] != "--by":
+            print("usage: librarian.py ingest CANDIDATES.json --by 'Name (model)'", file=sys.stderr)
+            return 2
+        by = rest[2] if len(rest) > 2 else ""
+        with open(rest[0], encoding="utf-8") as f:
+            cands = json.load(f)
+        bad = []
+        for i, c in enumerate(cands):
+            ok = (isinstance(c, dict) and {"kind", "claim", "title", "source", "check"} <= set(c)
+                  and isinstance(c["source"], dict) and {"url", "ref"} <= set(c["source"])
+                  and isinstance(c["check"], dict) and c["check"].get("type") in CHECK_TYPES)
+            if not ok:
+                bad.append(i)
+        if bad or not by.strip():
+            print("refused: malformed candidates at %s%s" % (bad[:10], "" if by.strip() else "; --by is required"),
+                  file=sys.stderr)
+            return 2
+        known = {e["id"] for e in events if e["event"] == "QUARANTINE"}
+        new = [q for q in quarantine_events(cands, at, extra={"contributed_by": by}) if q["id"] not in known]
+        append(new)
+        print("candidates %d, new to quarantine %d (contributed by %s)" % (len(cands), len(new), by))
+        return 0
     if cmd == "selftest":
         return 0 if parser_selftest() else 1
     if cmd == "crawl":
