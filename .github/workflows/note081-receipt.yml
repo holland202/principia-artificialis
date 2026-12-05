@@ -21,7 +21,7 @@ jobs:
           set +e
           python scripts/note081_reference.py --sabotage
           test "$?" -eq 1
-      - name: receipt_batch self-test (FINALE-001 runner; toy items only) must pass 9 of 9
+      - name: receipt_batch self-test (FINALE-001 runner; toy items only) must pass 12 of 12
         run: python scripts/receipt_batch.py --selftest
       - name: receipt CLI exit codes (0 can fail, 1 cannot be shown to fail, 2 nothing ran)
         run: |

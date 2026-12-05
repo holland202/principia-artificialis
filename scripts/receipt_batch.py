@@ -11,7 +11,7 @@ Input: JSON Lines, one function per line:
   A HumanEval-style arm can instead be {"humaneval_check": "<source defining check(candidate)>",
   "entry_point": "<name>"}; it is wrapped as a single test_ function that calls check().
 
-  python scripts/receipt_batch.py ITEMS.jsonl --arms human,ai [--out RESULT.json] [--sabotage]
+  python scripts/receipt_batch.py ITEMS.jsonl --arms human,ai [--expect-ids IDS.txt] [--out RESULT.json] [--sabotage]
   python scripts/receipt_batch.py --selftest
 
 Output: one line per item and arm, then the paired comparison of the two named arms:
@@ -20,7 +20,8 @@ Output: one line per item and arm, then the paired comparison of the two named a
   * primary: exact McNemar test on paired "CANNOT BE SHOWN TO FAIL" statuses;
   * secondary: exact two-sided sign test on paired kill rates (ties dropped and counted);
   * a DIGEST over every per-item, per-arm outcome.
-Exit codes: 0 completed; 2 nothing eligible; 4 engine error. A comparison is reported, never
+Exit codes: 0 completed; 2 nothing eligible, a repeated item id, or an id set that differs
+from --expect-ids (one id per line: the registered sample); 4 engine error. A comparison is reported, never
 turned into an exit code: a finding is not a build failure.
 
 Provenance: Claude (Anthropic, Opus 5.5) at Chad Edward Holland's direction, 2026-12-05 →
@@ -31,6 +32,10 @@ Self-test record: the first run scored 6 of 9. Claude's weak toy_max arm was
 `assert biggest([1, 5, 2]) is not None`, which Claude expected to catch nothing; it caught
 the "return None" mutant (1 of 4), as note081's corpus already showed for such checks.
 The toy was changed to a call with no assertion. The runner itself was not changed.
+
+1.1 (2026-12-05), after ChatGPT's audit finale/chatgpt/006 on #217: repeated item ids were
+accepted and multiplied the paired n (one row: p = 1; ten copies of it: p = 0.001953). Ids are
+now checked for duplicates and against --expect-ids; S9 now asserts exact statuses on both arms.
 """
 
 import hashlib
@@ -42,7 +47,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import receipt as R  # noqa: E402
 
-RUNNER = "receipt_batch.py 1.0"
+RUNNER = "receipt_batch.py 1.1"
 
 
 def arm_tests(arm):
@@ -78,7 +83,22 @@ def run_items(items, arm_names, sabotage=False):
     return rows
 
 
+def check_ids(ids, expected=None):
+    """The paired unit is a distinct problem: refuse repeated ids, and a set that differs from the registered one."""
+    seen, dup = set(), []
+    for i in ids:
+        if i in seen:
+            dup.append(i)
+        seen.add(i)
+    if dup:
+        raise ValueError("duplicate item ids (each problem must appear once): %s" % sorted(set(dup))[:10])
+    if expected is not None and seen != set(expected):
+        raise ValueError("item ids differ from the registered sample: missing %s, unexpected %s"
+                         % (sorted(set(expected) - seen)[:10], sorted(seen - set(expected))[:10]))
+
+
 def compare(rows, a, b):
+    check_ids([r["id"] for r in rows])  # 1.1: ChatGPT's audit (finale/chatgpt/006) showed repeated ids inflate n
     ok = ("CAN FAIL", "CANNOT BE SHOWN TO FAIL")
     elig = [r for r in rows if r["arms"][a]["status"] in ok and r["arms"][b]["status"] in ok]
     excluded = {}
@@ -162,8 +182,35 @@ def selftest():
     rows2, _, dg2 = report(SELF_ITEMS, ["strong", "weak"])
     check("S8 deterministic: identical digest on a second run", dg == dg2)
     rows_s, c_s, _ = report(SELF_ITEMS, ["strong", "weak"], sabotage=True)
-    check("S9 anti-vacuity: with the mutator disabled the strong arm is never CAN FAIL",
-          all(r["arms"]["strong"]["status"] != "CAN FAIL" for r in rows_s))
+    got = {(r["id"], a): r["arms"][a]["status"] for r in rows_s for a in ("strong", "weak")}
+    want = {(i, a): "CANNOT BE SHOWN TO FAIL" for i in ("toy_abs", "toy_max", "toy_badtest", "toy_humaneval")
+            for a in ("strong", "weak")}
+    want[("toy_badtest", "weak")] = "BASELINE FAILS"  # a suite that fails on correct code still fails
+    check("S9 anti-vacuity: with the mutator disabled, every arm that passes its baseline is exactly "
+          "CANNOT BE SHOWN TO FAIL and the baseline failure is preserved (both arms)", got == want)
+    row = {"id": "toy", "arms": {"h": {"status": "CAN FAIL", "kill_rate": 1.0},
+                                  "a": {"status": "CANNOT BE SHOWN TO FAIL", "kill_rate": 0.0}}}
+    try:
+        compare([dict(row) for _ in range(10)], "h", "a")
+        refused = False
+    except ValueError:
+        refused = True
+    check("S10 ten copies of one id are refused before any comparison (finale/chatgpt/006)", refused)
+    try:
+        check_ids(["a", "b"], expected=["a", "c"])
+        refused = False
+    except ValueError:
+        refused = True
+    check("S11 an id set that differs from the registered sample is refused", refused)
+    import subprocess, tempfile
+    with tempfile.TemporaryDirectory() as d:
+        fp = os.path.join(d, "items.jsonl")
+        with open(fp, "w") as f:
+            for _ in range(2):
+                f.write(json.dumps(SELF_ITEMS[0]) + "\n")
+        rc = subprocess.run([sys.executable, os.path.abspath(__file__), fp, "--arms", "strong,weak"],
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode
+    check("S12 the command line exits 2 on a file with a repeated id", rc == 2)
     n = sum(results)
     print("SELFTEST %d of %d" % (n, len(results)))
     return 0 if n == len(results) else 1
@@ -182,6 +229,15 @@ def main(argv):
         for ln in f:
             if ln.strip():
                 items.append(json.loads(ln))
+    expected = None
+    if "--expect-ids" in argv:
+        with open(argv[argv.index("--expect-ids") + 1], encoding="utf-8") as f:
+            expected = [ln.strip() for ln in f if ln.strip()]
+    try:
+        check_ids([it["id"] for it in items], expected)
+    except ValueError as e:
+        print("REFUSED: %s" % e, file=sys.stderr)
+        return 2
     print("%s | %s | %d items | arms %s%s" % (RUNNER, R.ENGINE, len(items), ",".join(arm_names),
                                             " | SABOTAGE (mutator disabled)" if "--sabotage" in argv else ""))
     try:

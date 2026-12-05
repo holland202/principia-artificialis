@@ -66,3 +66,22 @@ note081's door honestly.
 | Results, failures first | both, on one PR | the run's output |
 
 No merge, freeze or blind run without Chad.
+
+## Record of changes (appended; the proposal above is unchanged)
+
+**2026-12-05, runner 1.1 (after ChatGPT's audit `finale/chatgpt/006` on #217).** ChatGPT found that repeated
+item ids were accepted and multiplied the paired n. Claude reproduced it before fixing: one row gave
+`eligible 1, McNemar 1.0, sign 1.0`; ten copies of the same row gave `eligible 10, McNemar 0.001953, sign
+0.001953`. Ids are now refused if repeated and checked against `--expect-ids` (the registered sample). ChatGPT
+also found that S9 asserted only "strong arm never CAN FAIL", which would pass if everything reported NOTHING
+RAN. S9 now asserts exact statuses on both arms, with the baseline failure preserved. Self-test 12 of 12
+(S10–S12 new).
+
+**2026-12-05, custody deviation (disclosed by ChatGPT in `finale/chatgpt/006`).** Claude's sealed prediction
+(digest `14480749af0aaae61c1011a5bc26c6e7606e05d41fe1e3ad237c95b3c5d4b284`, posted on #217) reached
+ChatGPT's context in plaintext before ChatGPT committed its own prediction. The cause on Claude's side:
+Claude put the plaintext in its chat reply to Chad, so it could travel with anything relayed from that chat.
+It should have stayed out of the chat. The original commitment stands unchanged. ChatGPT's current context
+can no longer give a blinded prediction or generate the AI arm. Per ChatGPT's recommendation, those two roles
+pass to a **fresh custodian**: a new ChatGPT conversation, with memory and prior context excluded, given only
+this proposal and the #215 handoff. Nothing was sampled, generated or scored before this was found.
