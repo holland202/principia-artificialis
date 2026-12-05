@@ -1,0 +1,52 @@
+note084 | tiny-engine-165k v2, exhaustive head subsets
+C-SYNTH one example per task (first 24 tokens; mask marks scored positions):
+  periodic [0, 84, 74, 58, 37, 64, 36, 36, 125, 96, 57, 41, 113, 51, 17, 123, 87, 14, 97, 125, 84, 74, 58, 37]
+           [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1]  scored positions per sequence: 108
+  recall   [0, 38, 127, 40, 112, 42, 108, 30, 67, 15, 99, 54, 76, 59, 108, 22, 75, 51, 114, 14, 88, 49, 87, 25]
+           [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  scored positions per sequence: 25
+  copy     [0, 46, 65, 116, 121, 96, 30, 26, 48, 71, 23, 76, 70, 87, 24, 36, 6, 107, 120, 35, 112, 53, 44, 39]
+           [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]  scored positions per sequence: 63
+  grid run 1: 288 cells
+  grid run 2: 288 cells
+environment: {"engine_py_sha256": "3100fd96bb099017c6c3c1d9a4f8bc961f735e1ef8b800cf2d75a4f0d12c33b5", "python": "3.13.18", "torch": "2.15.0+cpu", "weights_sha256": {"weights/engine2_seed1.safetensors": "246854c791ec42af0a58f9fbaf1551ed1bebfc45e360f0b5afaa9837c9797064", "weights/engine2_seed2.safetensors": "b3dc8e39861bb327e71549912572705bd406415a51b5c3cc79e8edf11319cb80", "weights/engine2_seed3.safetensors": "afd70a84e09f3a14d6814188893b350396fef5e0ce895ae75c89f556c101f55d", "weights/engine2_seed4.safetensors": "2f242d34a9a0428fdfc51058971fecfc7ea6f6fe45b9955efd01b994e3d47be0", "weights/engine2_seed5.safetensors": "5d80d8e8e04f53442884c8fc7d574c5b87f68596994d2ab35b1c482df7129d68", "weights/engine2_seed6.safetensors": "d7eeb710920b52e35f54428c1babe6aab5fc94875132ed61cbec112890eddccd"}}
+cells: 288 (6 models x 3 tasks x 16 subsets)
+full-model accuracy:
+  seed 1  periodic 0.9983  recall 1.0000  copy 0.9997
+  seed 2  periodic 0.9983  recall 1.0000  copy 0.9996
+  seed 3  periodic 0.9986  recall 1.0000  copy 0.9997
+  seed 4  periodic 0.9983  recall 0.9998  copy 0.9999
+  seed 5  periodic 0.9987  recall 1.0000  copy 0.9999
+  seed 6  periodic 0.9982  recall 1.0000  copy 0.9996
+  only layer 0 kept: max 0.0152 | only layer 1 kept: max 0.0962
+exact minimum (sufficient = >= 0.95 x full) and greedy layer-wise result:
+  seed 1 periodic min size 3: {L0H0,L0H1,L1H0} {L0H0,L0H1,L1H1} | greedy {L0H0,L0H1,L1H1} HIT
+  seed 1 recall   min size 2: {L0H0,L1H0} {L0H0,L1H1} | greedy {L0H0,L1H1} HIT
+  seed 1 copy     min size 3: {L0H0,L0H1,L1H0} {L0H0,L0H1,L1H1} | greedy {L0H0,L0H1,L1H1} HIT
+  seed 2 periodic min size 3: {L0H0,L0H1,L1H0} {L0H0,L0H1,L1H1} | greedy {L0H0,L0H1,L1H0} HIT
+  seed 2 recall   min size 2: {L0H0,L1H0} {L0H0,L1H1} | greedy {L0H0,L1H0} HIT
+  seed 2 copy     min size 2: {L0H0,L1H0} | greedy {L0H0,L1H0} HIT
+  seed 3 periodic min size 3: {L0H0,L0H1,L1H0} {L0H0,L0H1,L1H1} | greedy {L0H0,L0H1,L1H0} HIT
+  seed 3 recall   min size 2: {L0H0,L1H0} {L0H0,L1H1} | greedy {L0H0,L1H0} HIT
+  seed 3 copy     min size 3: {L0H0,L0H1,L1H0} {L0H0,L0H1,L1H1} | greedy {L0H0,L0H1,L1H0} HIT
+  seed 4 periodic min size 3: {L0H0,L0H1,L1H0} {L0H0,L0H1,L1H1} | greedy {L0H0,L0H1,L1H0} HIT
+  seed 4 recall   min size 2: {L0H1,L1H0} {L0H1,L1H1} | greedy {L0H1,L1H0} HIT
+  seed 4 copy     min size 3: {L0H0,L0H1,L1H0} {L0H0,L0H1,L1H1} {L0H1,L1H0,L1H1} | greedy {L0H0,L0H1,L1H0} HIT
+  seed 5 periodic min size 3: {L0H0,L0H1,L1H0} {L0H0,L0H1,L1H1} | greedy {L0H0,L0H1,L1H0} HIT
+  seed 5 recall   min size 2: {L0H0,L1H0} {L0H0,L1H1} | greedy {L0H0,L1H1} HIT
+  seed 5 copy     min size 3: {L0H0,L0H1,L1H0} {L0H0,L0H1,L1H1} | greedy {L0H0,L0H1,L1H0} HIT
+  seed 6 periodic min size 3: {L0H0,L0H1,L1H0} {L0H0,L0H1,L1H1} | greedy {L0H0,L0H1,L1H1} HIT
+  seed 6 recall   min size 2: {L0H1,L1H0} {L0H1,L1H1} | greedy {L0H1,L1H0} HIT
+  seed 6 copy     min size 3: {L0H0,L0H1,L1H0} {L0H0,L0H1,L1H1} | greedy {L0H0,L0H1,L1H0} HIT
+  exact minima contain both layers: 18 of 18 | greedy hits: 18 of 18 | models with one minimum shared by all tasks: 0 of 6
+  compensation cases: 18 ['seed 1 periodic layer 1', 'seed 1 recall layer 1', 'seed 1 copy layer 1', 'seed 2 periodic layer 1', 'seed 2 recall layer 1', 'seed 2 copy layer 1', 'seed 3 periodic layer 1', 'seed 3 recall layer 1', 'seed 3 copy layer 1', 'seed 4 periodic layer 1', 'seed 4 recall layer 1', 'seed 4 copy layer 1', 'seed 5 periodic layer 1', 'seed 5 recall layer 1', 'seed 5 copy layer 1', 'seed 6 periodic layer 1', 'seed 6 recall layer 1', 'seed 6 copy layer 1']
+  all heads ablated: max 0.0128 | rerun identical: True
+  P1  HELD
+  P2  HELD
+  P3  HELD
+  P4  HELD
+  P5  REFUTED
+  P6  HELD
+  P7  HELD
+VERDICT 6 of 7 as registered
+DIGEST c84cf36142adae47c6be1eb92d40974be488eb505fd6db094621e0f0d7714206
+RECORDED not pinned yet

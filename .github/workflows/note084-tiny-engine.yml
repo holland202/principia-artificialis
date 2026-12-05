@@ -1,0 +1,24 @@
+name: note084-tiny-engine-paths
+on:
+  push:
+    paths: ['scripts/note084_reference.py', 'results/note084/**', '.github/workflows/note084-tiny-engine.yml']
+  pull_request:
+    paths: ['scripts/note084_reference.py', 'results/note084/**', '.github/workflows/note084-tiny-engine.yml']
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '${{ matrix.python }}'}
+      - name: judging self-test on hand-made grids
+        run: python scripts/note084_reference.py --selftest
+      - name: replay the committed grid to RECORDED (exit 0)
+        run: python scripts/note084_reference.py
+      - name: --sabotage (ablation as a no-op) must exit 1
+        run: |
+          set +e
+          python scripts/note084_reference.py --sabotage; test "$?" -eq 1 || exit 1
