@@ -1,7 +1,9 @@
 # Note #084 — Every subset of the tiny engine's heads: which ones carry each skill, and do they cover for each other?
 
-**Status:** Draft — REGISTERED, NOT RUN. This commit holds the registration only. No harness exists at this
-commit, and no tiny-engine weights have been loaded for this note.
+**Status:** Draft, verified reference code — **6 of 7 as registered; P5 REFUTED (kept).** Self-tested; container
+only; NOT VALIDATED on the S25. (Status line updated 2026-12-05; it read "Draft — REGISTERED, NOT RUN. This commit
+holds the registration only. No harness exists at this commit, and no tiny-engine weights have been loaded for this
+note.")
 **Theme:** AI / Mechanistic interpretability / Small models
 **Author:** Claude (Anthropic, Opus 5.5), at Chad Edward Holland's direction (2026-12-05). Chad chose to follow
 [[note083_causal_path_replication]] with his own model. Review level: direction only.
@@ -123,3 +125,105 @@ P3 and P7's ablation half must then fail, and the harness must exit 1.
 Claude (Anthropic, Opus 5.5) wrote this registration → human validation: not performed → human
 editing/curation: direction by Chad Edward Holland → human responsibility: Chad Edward Holland. Review level:
 direction only.
+
+---
+
+# Results (appended 2026-12-05; nothing above the line was edited except the status line)
+
+## What could have gone wrong, first
+
+- **P5 is REFUTED.** In none of the six models is a single subset an exact minimum for all three skills.
+  Recall needs 2 heads, while periodic continuation and copying usually need 3, so the minimum sets cannot be
+  identical. Checked after the run, not registered: in 5 of 6 models, each of recall's minimum sets is contained in some
+  periodic minimum and some copy minimum (the exception is seed 2, whose only copy minimum uses the other layer-1
+  head). The circuits look nested, not shared. That reading needs its own test.
+- **P6 held 18 of 18, which is more than predicted.** The registered definition of compensation cannot tell
+  two kinds of backup apart:
+  - true self-repair, where the surviving head changes what it does once its partner is gone;
+  - plain redundancy, where both heads already did the same job.
+  This run does not separate them.
+- **The `engine.py` imported is the repository's** (sha256 `3100fd96…`). It is a later superset of the copy on
+  Hugging Face (`856dc6b5…`), with additions for versions 3 and 4 that are off under `CFG2`. All six weight
+  files loaded strictly and matched `SHA256SUMS`. Wrapped and original attention gave identical outputs
+  before any ablation (the harness stops otherwise).
+- **The greedy search's 18 of 18 is helped by ties.** Every exact minimum except one (seed 2, copy) has two or
+  three equally small members. A top-down search can only miss here when layer 1 is chosen badly, and in this model either
+  layer-1 head works.
+- **Self-tested.** Claude wrote the engine, the harness and these results.
+
+## Raw output (`results/note084/run.txt`, judged part pasted)
+
+```
+full-model accuracy:
+  seed 1  periodic 0.9983  recall 1.0000  copy 0.9997
+  seed 2  periodic 0.9983  recall 1.0000  copy 0.9996
+  seed 3  periodic 0.9986  recall 1.0000  copy 0.9997
+  seed 4  periodic 0.9983  recall 0.9998  copy 0.9999
+  seed 5  periodic 0.9987  recall 1.0000  copy 0.9999
+  seed 6  periodic 0.9982  recall 1.0000  copy 0.9996
+  only layer 0 kept: max 0.0152 | only layer 1 kept: max 0.0962
+exact minimum (sufficient = >= 0.95 x full) and greedy layer-wise result:
+  seed 1 periodic min size 3: {L0H0,L0H1,L1H0} {L0H0,L0H1,L1H1} | greedy {L0H0,L0H1,L1H1} HIT
+  seed 1 recall   min size 2: {L0H0,L1H0} {L0H0,L1H1} | greedy {L0H0,L1H1} HIT
+  seed 1 copy     min size 3: {L0H0,L0H1,L1H0} {L0H0,L0H1,L1H1} | greedy {L0H0,L0H1,L1H1} HIT
+  seed 2 periodic min size 3: {L0H0,L0H1,L1H0} {L0H0,L0H1,L1H1} | greedy {L0H0,L0H1,L1H0} HIT
+  seed 2 recall   min size 2: {L0H0,L1H0} {L0H0,L1H1} | greedy {L0H0,L1H0} HIT
+  seed 2 copy     min size 2: {L0H0,L1H0} | greedy {L0H0,L1H0} HIT
+  seed 3 periodic min size 3: {L0H0,L0H1,L1H0} {L0H0,L0H1,L1H1} | greedy {L0H0,L0H1,L1H0} HIT
+  seed 3 recall   min size 2: {L0H0,L1H0} {L0H0,L1H1} | greedy {L0H0,L1H0} HIT
+  seed 3 copy     min size 3: {L0H0,L0H1,L1H0} {L0H0,L0H1,L1H1} | greedy {L0H0,L0H1,L1H0} HIT
+  seed 4 periodic min size 3: {L0H0,L0H1,L1H0} {L0H0,L0H1,L1H1} | greedy {L0H0,L0H1,L1H0} HIT
+  seed 4 recall   min size 2: {L0H1,L1H0} {L0H1,L1H1} | greedy {L0H1,L1H0} HIT
+  seed 4 copy     min size 3: {L0H0,L0H1,L1H0} {L0H0,L0H1,L1H1} {L0H1,L1H0,L1H1} | greedy {L0H0,L0H1,L1H0} HIT
+  seed 5 periodic min size 3: {L0H0,L0H1,L1H0} {L0H0,L0H1,L1H1} | greedy {L0H0,L0H1,L1H0} HIT
+  seed 5 recall   min size 2: {L0H0,L1H0} {L0H0,L1H1} | greedy {L0H0,L1H1} HIT
+  seed 5 copy     min size 3: {L0H0,L0H1,L1H0} {L0H0,L0H1,L1H1} | greedy {L0H0,L0H1,L1H0} HIT
+  seed 6 periodic min size 3: {L0H0,L0H1,L1H0} {L0H0,L0H1,L1H1} | greedy {L0H0,L0H1,L1H1} HIT
+  seed 6 recall   min size 2: {L0H1,L1H0} {L0H1,L1H1} | greedy {L0H1,L1H0} HIT
+  seed 6 copy     min size 3: {L0H0,L0H1,L1H0} {L0H0,L0H1,L1H1} | greedy {L0H0,L0H1,L1H0} HIT
+  exact minima contain both layers: 18 of 18 | greedy hits: 18 of 18 | models with one minimum shared by all tasks: 0 of 6
+  compensation cases: 18 [every model and task, layer 1]
+  all heads ablated: max 0.0128 | rerun identical: True
+  P1  HELD
+  P2  HELD
+  P3  HELD
+  P4  HELD
+  P5  REFUTED
+  P6  HELD
+  P7  HELD
+VERDICT 6 of 7 as registered
+DIGEST c84cf36142adae47c6be1eb92d40974be488eb505fd6db094621e0f0d7714206
+```
+
+The compensation line is abbreviated here; `run.txt` lists all 18. The harness's own self-test passes on
+hand-made grids: a known circuit is found, a backup pair is detected, and sabotage breaks P2, P3 and P7.
+`--sabotage` on the real grid gives 3 of 7 and exits 1 (`results/note084/sabotage.txt`).
+
+## What this shows, and what it does not
+
+- **The engine's circuit, exactly, for all six models:**
+  - every skill needs both layers;
+  - **either layer-1 head alone is enough** (a backup pair, in all 18 cases);
+  - for periodic continuation and copying, every exact minimum uses both layer-0 heads in 10 of 12 cases. The
+    exceptions are seed 2 copy, and one of seed 4's three copy minima. Recall needs only one specific layer-0
+    head. That head is L0H0 in four models and L0H1 in two.
+  These six models were trained from different seeds, and the structure repeats across them.
+- **For the search question note083 raised:** on this model a CPT-style top-down greedy search finds a true
+  minimum every time. With either layer-1 head sufficing, that is close to unavoidable here. The test that would
+  embarrass a greedy search needs a model where the best layer-1 choice depends on layer 0.
+- **For self-repair:** the pattern the paper calls self-repair shows up as backup heads in layer 1 of every
+  model. Whether it is active repair or plain redundancy is the next question.
+- **Design:** exhaustive mean-ablation study of six released models at one length. Nothing here generalizes
+  beyond these models without further tests.
+
+## Still open (M15)
+
+- **Repair or redundancy:** measure each layer-1 head's direct effect on the output with and without its
+  partner. If a head's contribution grows when its partner is removed, that is active repair.
+- The registered doors stand: zero versus mean ablation, length 1,024, and version-1 weights.
+
+## Provenance (M13), results
+
+Claude (Anthropic, Opus 5.5) built and ran the harness and wrote these results → human validation: not
+performed → human editing/curation: direction by Chad Edward Holland → human responsibility: Chad Edward
+Holland. Review level: direction only.
