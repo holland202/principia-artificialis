@@ -362,19 +362,21 @@ def _statement(r):
         return "No receipt: " + r.get("reason", s.lower()) + ". No rate is reported."
     n_t, n, k = r["n_tests"], r["mutants"], r["killed"]
     cov = r["coverage"]["rate"]
-    cov_s = (" Line coverage was %s, and coverage alone would not show this." % _pct(cov)) if cov is not None else ""
+    cov_s = (" Line coverage was %s; coverage counts lines that ran, not checks that could fail." % _pct(cov)) if cov is not None else ""
     t = "test" if n_t == 1 else "tests"
     if s == "CANNOT BE SHOWN TO FAIL":
         return ("%d %s passed, and they also passed on every one of %d deliberately broken copies "
                 "of the code. On this evidence the passing result does not show these tests can "
                 "fail (kill rate 0 of %d, 95%% interval 0 to %s).%s"
                 % (n_t, t, n, n, _pct(r["ci95"][1]), cov_s))
+    left = ("Every change was noticed." if n == k else
+            "%d change%s went unnoticed; %s listed below." % (n - k, "" if n - k == 1 else "s",
+                                                             "it is" if n - k == 1 else "they are"))
     return ("%d %s passed. They also rejected %d of %d deliberately broken copies of the code "
             "(%s; 95%% interval %s to %s). If one fault like these were in the code, these tests "
-            "could let it through up to %s of the time. %d change%s went unnoticed; they are listed "
-            "below.%s"
+            "could let it through up to %s of the time. %s%s"
             % (n_t, t, k, n, _pct(r["kill_rate"]), _pct(r["ci95"][0]), _pct(r["ci95"][1]),
-               _pct(r["residual"]), n - k, "" if n - k == 1 else "s", cov_s))
+               _pct(r["residual"]), left, cov_s))
 
 
 def issue_receipt_json(code, tests, budget=BUDGET):

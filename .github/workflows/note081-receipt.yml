@@ -1,0 +1,47 @@
+name: note081-receipt
+on:
+  push:
+    paths: ['scripts/receipt.py', 'scripts/note081_*', 'receipt.html', '.github/workflows/note081-receipt.yml']
+  pull_request:
+    paths: ['scripts/receipt.py', 'scripts/note081_*', 'receipt.html', '.github/workflows/note081-receipt.yml']
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.12', '3.13', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '${{ matrix.python }}'}
+      - name: note081 harness reproduces RECORDED (exit 0)
+        run: python scripts/note081_reference.py
+      - name: note081 --sabotage (mutator disabled) must exit 1
+        run: |
+          set +e
+          python scripts/note081_reference.py --sabotage
+          test "$?" -eq 1
+      - name: receipt CLI exit codes (0 can fail, 1 cannot be shown to fail, 2 nothing ran)
+        run: |
+          set +e
+          python scripts/receipt.py --demo; test "$?" -eq 0 || exit 1
+          printf 'def f(x):\n    return x + 1\n' > c.py
+          printf 'def test_runs():\n    f(1)\n' > t.py
+          python scripts/receipt.py c.py t.py; test "$?" -eq 1 || exit 1
+          printf 'def helper():\n    pass\n' > t.py
+          python scripts/receipt.py c.py t.py; test "$?" -eq 2 || exit 1
+  page:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: the page's own worker code under Pyodide 0.29.0 reproduces RECORDED (P11, not a browser)
+        run: |
+          npm i --no-save --prefix "$RUNNER_TEMP/pyo" pyodide@0.29.0
+          NODE_PATH="$RUNNER_TEMP/pyo/node_modules" node scripts/note081_page_check.js receipt.html .
+      - name: page check --sabotage (one operator disabled in the engine) must exit 1
+        run: |
+          set +e
+          NODE_PATH="$RUNNER_TEMP/pyo/node_modules" node scripts/note081_page_check.js receipt.html . --sabotage
+          test "$?" -eq 1
