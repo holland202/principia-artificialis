@@ -1,0 +1,34 @@
+note082 | registered LIVE run [a1] | python 3.13.18 | librarian 1.1 | crawled 2026-12-05T01:09:45Z
+  candidates by kind: {"dataset": 17, "fact": 6, "finding": 21, "model": 29, "note": 58, "paper": 60}
+  hf items without a license tag (skipped): {"dataset": 13, "model": 1}
+  crawler estate candidates  85  admitted  85  rejected   0  unreachable   0
+  crawler arxiv  candidates  60  admitted  60  rejected   0  unreachable   0
+  crawler hf     candidates  46  admitted  46  rejected   0  unreachable   0
+  plants:
+    false       license altered        -> REJECT_CHECK_FAILED  cb5fce5de346
+    false       model does not exist   -> UNREACHABLE          4616a9ca251b
+    false       note title altered     -> REJECT_CHECK_FAILED  a2fd0c9d6bef
+    false       title altered          -> REJECT_CHECK_FAILED  fb4503699574
+    false       title swapped          -> REJECT_CHECK_FAILED  16703cca8e72
+    false       verdict flipped        -> REJECT_CHECK_FAILED  4224fcd57fe4
+    unreachable unreachable source     -> UNREACHABLE          3f7a2889dc13
+    vacuous     empty expected field   -> REJECT_VACUOUS       5633999fc409
+    vacuous     empty expected line    -> REJECT_VACUOUS       902195e49be1
+    vacuous     empty expected text    -> REJECT_VACUOUS       5d6f022c09c9
+    vacuous     existence check        -> REJECT_VACUOUS       8700d9b3a210
+  P3 first-pass admission: estate 85/85 = 1.0000, arxiv 60/60 = 1.0000, hf 46/46 = 1.0000
+  P5 states at 0.5/1.5/2.5 half-lives: FRESH AGING STALE ; after FAIL: FAILED ; after SUPERSEDE: SUPERSEDED
+  P6 ledger after quarantine is a byte prefix of the final ledger: True
+  P7 catalogue digest twice: identical
+  P9 run-1 facts with an absolute interpreter path, rechecked: PASS, PASS, PASS, PASS, PASS
+  P1  HELD
+  P2  REFUTED
+  P3  HELD
+  P4  HELD
+  P5  HELD
+  P6  HELD
+  P7  HELD
+  P9  HELD
+VERDICT 7 of 8 as registered (P8 is --sabotage)
+DIGEST ad5025f65a5718898ada1745b0cab492dccb1b47283203d3a33a54e552ec11dd
+library ledger: 222 events appended; catalogue written

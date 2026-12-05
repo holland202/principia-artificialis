@@ -1,0 +1,570 @@
+#!/usr/bin/env python3
+"""librarian.py — the Veritas Library's librarian (Principia Artificialis note082).
+
+Nothing gets on a shelf without a check that is shown, at admission, to be able
+to fail. Standard library only; runs in Termux, CI and the container.
+
+  python library/librarian.py crawl [estate|arxiv|hf|all]   candidates -> QUARANTINE
+  python library/librarian.py admit                          run every quarantined check
+  python library/librarian.py recheck                        re-run checks on admitted entries
+  python library/librarian.py fold                           rebuild catalog.json from the ledger
+  python library/librarian.py query WORDS...                 search the catalogue (for agents and people)
+
+Design (registered in research_notes/note082_veritas_library.md):
+  * The ledger (library/ledger.jsonl) is append-only. The catalogue is a fold of it.
+  * Check outcomes: PASS, FAIL (source reached and disagrees), UNREACHABLE (could not look).
+    UNREACHABLE never becomes PASS or FAIL.
+  * Negative twin: at admission each check is judged again with its expected value
+    altered. Admitted only if the real check PASSES and the twin FAILS; otherwise VACUOUS.
+  * Freshness is separate from truth: f = 0.5 ** (days since last PASS / half-life).
+
+Provenance: Claude (Anthropic, Opus 5.5) at Chad Edward Holland's direction,
+2026-12-04 -> human validation: not performed -> human responsibility: Chad
+Edward Holland. Self-tested only.
+"""
+
+import datetime as _dt
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+import xml.etree.ElementTree as ET
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+LEDGER = os.path.join(HERE, "ledger.jsonl")
+CATALOG = os.path.join(HERE, "catalog.json")
+VERSION = "librarian 1.1"
+
+HALF_LIFE_DAYS = {"reproduce": 30.0, "file_contains": 30.0, "api_field": 90.0}
+CHECK_TYPES = ("reproduce", "file_contains", "api_field", "exists")
+TWIN_SUFFIX = " ≠"
+UA = "VeritasLibrary/1.0 (Principia Artificialis note082; https://github.com/holland202/principia-artificialis)"
+REPRODUCE_TIMEOUT = 900
+FETCH_TIMEOUT = 30
+
+
+# --------------------------------------------------------------------------
+# time and ids
+# --------------------------------------------------------------------------
+
+def utc_now():
+    return _dt.datetime.now(_dt.timezone.utc).replace(microsecond=0)
+
+
+def iso(t):
+    return t.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def parse_iso(s):
+    return _dt.datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=_dt.timezone.utc)
+
+
+def entry_id(kind, ref, claim):
+    return hashlib.sha256(json.dumps([kind, ref, claim]).encode()).hexdigest()[:12]
+
+
+def norm(s):
+    return " ".join(str(s).split())
+
+
+# --------------------------------------------------------------------------
+# observing a source (the only part that touches the world)
+# --------------------------------------------------------------------------
+
+class Observer:
+    """Fetches raw material for checks. In replay mode it reads recorded observations."""
+
+    def __init__(self, repo=REPO, replay=None, record=None):
+        self.repo = repo
+        self.replay = replay            # dict key -> observation, or None for live
+        self.record = record            # dict to fill with observations, or None
+        self._cache = {}
+        self._last_arxiv = 0.0
+
+    @staticmethod
+    def key(check):
+        t = check["type"]
+        if t == "reproduce":
+            return "reproduce:" + json.dumps(check["cmd"])
+        if t == "file_contains":
+            return "file:" + check["path"]
+        return t + ":" + check.get("url", "")
+
+    def observe(self, check):
+        k = self.key(check)
+        if k in self._cache:
+            return self._cache[k]
+        if self.replay is not None:
+            obs = self.replay.get(k, {"unreachable": "not in the replay record"})
+        else:
+            obs = self._live(check)
+        self._cache[k] = obs
+        if self.record is not None:
+            self.record[k] = obs
+        return obs
+
+    def _live(self, check):
+        t = check["type"]
+        try:
+            if t == "reproduce":
+                cmd = list(check["cmd"])
+                if os.path.basename(cmd[0]).startswith("python"):  # Amendment 1: run with this interpreter
+                    cmd[0] = sys.executable
+                p = subprocess.run(cmd, cwd=self.repo, capture_output=True, text=True,
+                                   timeout=REPRODUCE_TIMEOUT)
+                lines = [ln.strip() for ln in p.stdout.splitlines() if ln.strip()]
+                return {"rc": p.returncode, "lines": lines}
+            if t == "file_contains":
+                path = os.path.join(self.repo, check["path"])
+                if not os.path.isfile(path):
+                    return {"missing": True}
+                with open(path, encoding="utf-8", errors="replace") as f:
+                    return {"text": f.read()}
+            if t in ("api_field", "exists"):
+                return self._fetch(check)
+        except subprocess.TimeoutExpired:
+            return {"unreachable": "timeout after %d s" % REPRODUCE_TIMEOUT}
+        except Exception as e:  # fail closed: could not look
+            return {"unreachable": "%s: %s" % (type(e).__name__, str(e)[:160])}
+        return {"unreachable": "unknown check type"}
+
+    def _fetch(self, check):
+        url = check["url"]
+        if "arxiv.org" in url:  # arXiv asks for no more than one request every 3 seconds
+            wait = 3.1 - (time.time() - self._last_arxiv)
+            if wait > 0:
+                time.sleep(wait)
+            self._last_arxiv = time.time()
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        try:
+            with urllib.request.urlopen(req, timeout=FETCH_TIMEOUT) as r:
+                raw = r.read()
+                status = r.status
+        except urllib.error.HTTPError as e:
+            if e.code in (404, 410):
+                return {"status": e.code}
+            return {"unreachable": "HTTP %d" % e.code}
+        except Exception as e:
+            return {"unreachable": "%s: %s" % (type(e).__name__, str(e)[:160])}
+        obs = {"status": status, "sha256": hashlib.sha256(raw).hexdigest()}
+        if check["type"] == "api_field":
+            try:
+                obs["value"] = extract(raw, check.get("format", "json"), check["field"])
+            except Exception as e:
+                obs["value"] = None
+                obs["parse_error"] = "%s: %s" % (type(e).__name__, str(e)[:120])
+        return obs
+
+
+ATOM = "{http://www.w3.org/2005/Atom}"
+
+
+def extract(raw, fmt, field):
+    """Read one field. JSON: dotted path. Atom: 'entry/title' style path (first match)."""
+    if fmt == "atom":
+        node = ET.fromstring(raw)
+        for part in field.split("/"):
+            node = node.find(ATOM + part) if node is not None else None
+        return norm(node.text) if node is not None and node.text else None
+    data = json.loads(raw)
+    for part in field.split("."):
+        if isinstance(data, dict):
+            data = data.get(part)
+        else:
+            return None
+    return data
+
+
+# --------------------------------------------------------------------------
+# judging (pure; no I/O)
+# --------------------------------------------------------------------------
+
+def expected_of(check):
+    return {"reproduce": "expect_line", "file_contains": "text", "api_field": "equals"}.get(check["type"])
+
+
+def judge(check, obs, expected):
+    """PASS / FAIL / UNREACHABLE for one observation and one expected value."""
+    if "unreachable" in obs:
+        return "UNREACHABLE"
+    t = check["type"]
+    if t == "reproduce":
+        return "PASS" if obs.get("rc") == 0 and str(expected).strip() in obs.get("lines", []) else "FAIL"
+    if t == "file_contains":
+        return "PASS" if "text" in obs and expected in obs["text"] else "FAIL"
+    if t == "api_field":
+        if obs.get("status") in (404, 410):
+            return "FAIL"
+        v = obs.get("value")
+        if isinstance(v, list):
+            return "PASS" if expected in v else "FAIL"
+        return "PASS" if v is not None and norm(v) == norm(expected) else "FAIL"
+    return "FAIL"
+
+
+def vacuity_reason(check):
+    t = check.get("type")
+    if t not in CHECK_TYPES:
+        return "unknown check type %r" % t
+    if t == "exists":
+        return "an existence check cannot tell a true claim from a false one about the same object"
+    exp = check.get(expected_of(check), "")
+    if not str(exp).strip():
+        return "the expected value is empty, so the check cannot fail on the claim"
+    return None
+
+
+def admission(check, observer, sabotage=False):
+    """Run one check with its negative twin. Returns (decision, outcome, twin_outcome, note)."""
+    if sabotage:  # the gate switched off: no vacuity rule, no twin, every check passes
+        return "ADMIT", "PASS", None, "sabotage: gate disabled"
+    why = vacuity_reason(check)
+    if why:
+        return "REJECT_VACUOUS", None, None, why
+    obs = observer.observe(check)
+    exp = str(check[expected_of(check)])
+    outcome = judge(check, obs, exp)
+    if outcome == "UNREACHABLE":
+        return "UNREACHABLE", outcome, None, obs.get("unreachable", "")
+    twin = judge(check, obs, exp + TWIN_SUFFIX)
+    if outcome == "FAIL":
+        return "REJECT_CHECK_FAILED", outcome, twin, ""
+    if twin != "FAIL":
+        return "REJECT_VACUOUS", outcome, twin, "the negative twin also passed"
+    return "ADMIT", outcome, twin, ""
+
+
+# --------------------------------------------------------------------------
+# ledger and fold
+# --------------------------------------------------------------------------
+
+def read_ledger(path=LEDGER):
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        return [json.loads(ln) for ln in f if ln.strip()]
+
+
+def append(events, path=LEDGER):
+    with open(path, "a", encoding="utf-8") as f:
+        for e in events:
+            f.write(json.dumps(e, sort_keys=True, ensure_ascii=False) + "\n")
+
+
+def freshness(last_pass, half_life, now):
+    if not last_pass:
+        return 0.0
+    days = (now - parse_iso(last_pass)).total_seconds() / 86400.0
+    return 0.5 ** (max(days, 0.0) / half_life)
+
+
+def state_of(e, now):
+    if e.get("superseded_by"):
+        return "SUPERSEDED"
+    if e["decision"] in ("REJECT_VACUOUS", "REJECT_CHECK_FAILED"):
+        return "REJECTED"
+    if e["decision"] in ("QUARANTINE", "UNREACHABLE") and not e.get("admitted_at"):
+        return "UNREACHABLE" if e["decision"] == "UNREACHABLE" else "QUARANTINE"
+    last = e.get("last_outcome")
+    if last == "FAIL":
+        return "FAILED"
+    if last == "UNREACHABLE":
+        return "UNREACHABLE"
+    f = freshness(e.get("last_pass_at"), e["half_life_days"], now)
+    if f > 0.5:
+        return "FRESH"
+    if f > 0.25:
+        return "AGING"
+    return "STALE"
+
+
+def fold(events, now):
+    """The catalogue is a pure function of the ledger and a clock."""
+    entries = {}
+    for ev in events:
+        k, eid = ev["event"], ev["id"]
+        if k == "QUARANTINE":
+            if eid not in entries:
+                e = dict(ev["entry"])
+                e.update(id=eid, decision="QUARANTINE", quarantined_at=ev["at"], history=[],
+                         half_life_days=HALF_LIFE_DAYS.get(e["check"]["type"], 30.0))
+                entries[eid] = e
+            continue
+        e = entries.get(eid)
+        if e is None:
+            continue
+        if k == "ADMIT":
+            e.update(decision="ADMIT", admitted_at=ev["at"], last_outcome="PASS", last_pass_at=ev["at"])
+        elif k == "REJECT":
+            e.update(decision=ev["reason"], rejected_at=ev["at"], reject_note=ev.get("note", ""))
+        elif k == "CHECK":
+            if ev["outcome"] == "UNREACHABLE" and not e.get("admitted_at"):
+                e["decision"] = "UNREACHABLE"
+            e["last_outcome"] = ev["outcome"]
+            e["last_checked_at"] = ev["at"]
+            if ev["outcome"] == "PASS":
+                e["last_pass_at"] = ev["at"]
+        elif k == "SUPERSEDE":
+            e["superseded_by"] = ev["by"]
+        e["history"].append({"at": ev["at"], "event": k, "outcome": ev.get("outcome") or ev.get("reason")})
+    out = []
+    for e in entries.values():
+        e["state"] = state_of(e, now)
+        e["freshness"] = round(freshness(e.get("last_pass_at"), e["half_life_days"], now), 4) \
+            if e.get("last_pass_at") else None
+        out.append(e)
+    out.sort(key=lambda e: (e["kind"], e["id"]))
+    counts = {}
+    for e in out:
+        counts[e["state"]] = counts.get(e["state"], 0) + 1
+    return {"library": "The Veritas Library", "librarian": VERSION, "built_at": iso(now),
+            "half_life_days": HALF_LIFE_DAYS, "counts": counts, "entries": out}
+
+
+def catalog_digest(cat):
+    c = dict(cat)
+    c.pop("built_at", None)
+    return hashlib.sha256(json.dumps(c, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def write_catalog(cat, path=CATALOG):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(cat, f, indent=1, ensure_ascii=False, sort_keys=True)
+        f.write("\n")
+
+
+# --------------------------------------------------------------------------
+# crawlers -> candidates (never admitted directly)
+# --------------------------------------------------------------------------
+
+FINDING = re.compile(r"^\s*(P\d+[a-z]?)\s+(HELD|REFUTED)\b")
+DIGEST = re.compile(r"^\s*DIGEST\s+([0-9a-f]{16,})\s*$")
+
+
+def ci_cmd(script):
+    name = os.path.basename(script)
+    if name == "note060_reference.py":  # Amendment 1: a portable interpreter name, not a path
+        return ["python", script, "--selftest"]
+    if name == "note061_reference.py":
+        return ["python", script, "."]
+    return ["python", script]
+
+
+def note_status_map():
+    """note number -> (status, title, path) from NOTES_INDEX.md rows."""
+    rows = {}
+    path = os.path.join(REPO, "NOTES_INDEX.md")
+    if not os.path.exists(path):
+        return rows
+    pat = re.compile(r"^\| #(\d{3}) \| \[(.+?)\]\((research_notes/[^)]+|notes/[^)]+)\) \| (.*?) \|")
+    with open(path, encoding="utf-8") as f:
+        for ln in f:
+            m = pat.match(ln)
+            if m:
+                rows.setdefault(m.group(1), []).append((m.group(4).strip(), m.group(2), m.group(3)))
+    return rows
+
+
+def crawl_estate(observer):
+    cands = []
+    notes = note_status_map()
+    for num in sorted(notes):
+        for status, title, path in notes[num]:
+            claim = "Principia note #%s is titled “%s”." % (num, title)
+            cands.append({"kind": "note", "claim": claim, "title": title,
+                          "source": {"url": "https://github.com/holland202/principia-artificialis/blob/main/" + path,
+                                     "ref": path},
+                          "source_label": status,
+                          "check": {"type": "file_contains", "path": path, "text": title}})
+    scripts = sorted(f for f in os.listdir(os.path.join(REPO, "scripts")) if re.match(r"note\d{3}_reference\.py$", f))
+    for s in scripts:
+        rel = "scripts/" + s
+        cmd = ci_cmd(rel)
+        obs = observer.observe({"type": "reproduce", "cmd": cmd})
+        if "lines" not in obs:
+            continue
+        num = s[4:7]
+        label = (notes.get(num) or [("", "", "")])[0][0]
+        for ln in obs["lines"]:
+            m = FINDING.match(ln)
+            d = DIGEST.match(ln)
+            if m:
+                claim = "Running %s prints “%s”: note %s's prediction %s %s." % (
+                    rel, ln, num, m.group(1), m.group(2))  # Amendment 1: exact line, ends stripped
+                kind, title = "finding", "note %s %s %s" % (num, m.group(1), m.group(2))
+            elif d:
+                claim = "Running %s prints the result fingerprint %s." % (rel, d.group(1))
+                kind, title = "fact", "note %s digest %s…" % (num, d.group(1)[:12])
+            else:
+                continue
+            cands.append({"kind": kind, "claim": claim, "title": title,
+                          "source": {"url": "https://github.com/holland202/principia-artificialis/blob/main/" + rel,
+                                     "ref": rel},
+                          "source_label": label,
+                          "check": {"type": "reproduce", "cmd": cmd, "expect_line": ln}})
+    return cands
+
+
+def _get(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=FETCH_TIMEOUT) as r:
+        return r.read()
+
+
+def crawl_arxiv(n=60):
+    raw = _get("https://export.arxiv.org/api/query?search_query=cat:cs.AI&sortBy=submittedDate"
+               "&sortOrder=descending&start=0&max_results=%d" % n)
+    root = ET.fromstring(raw)
+    cands = []
+    for ent in root.findall(ATOM + "entry"):
+        aid = ent.find(ATOM + "id").text.strip().rsplit("/abs/", 1)[-1]
+        base = re.sub(r"v\d+$", "", aid)
+        title = norm(ent.find(ATOM + "title").text)
+        author = ent.find(ATOM + "author/" + ATOM + "name")
+        published = (ent.find(ATOM + "published").text or "")[:10]
+        cands.append({"kind": "paper", "claim": "arXiv:%s is titled “%s”." % (base, title),
+                      "title": title,
+                      "meta": {"first_author": norm(author.text) if author is not None else None,
+                               "published": published, "category": "cs.AI"},
+                      "source": {"url": "https://arxiv.org/abs/" + base, "ref": "arXiv:" + base},
+                      "source_label": "PREPRINT (not peer reviewed)",
+                      "check": {"type": "api_field", "format": "atom", "field": "entry/title",
+                                "url": "https://export.arxiv.org/api/query?id_list=" + base,
+                                "equals": title}})
+    return cands
+
+
+def crawl_hf(n=30):
+    cands, skipped = [], {"model": 0, "dataset": 0}
+    for kind, api, page in (("model", "models", ""), ("dataset", "datasets", "datasets/")):
+        items = json.loads(_get("https://huggingface.co/api/%s?sort=downloads&direction=-1&limit=%d" % (api, n)))
+        for it in items:
+            lic = [t for t in it.get("tags", []) if t.startswith("license:")]
+            if not lic:
+                skipped[kind] += 1
+                continue
+            hid = it["id"]
+            cands.append({"kind": kind,
+                          "claim": "Hugging Face %s %s declares the license tag “%s”." % (kind, hid, lic[0]),
+                          "title": hid, "meta": {"task": it.get("pipeline_tag")},
+                          "source": {"url": "https://huggingface.co/" + page + hid, "ref": "hf:%s/%s" % (kind, hid)},
+                          "source_label": "SELF-DECLARED by the uploader",
+                          "check": {"type": "api_field", "format": "json", "field": "tags",
+                                    "url": "https://huggingface.co/api/%s/%s" % (api, hid), "equals": lic[0]}})
+    return cands, skipped
+
+
+def quarantine_events(cands, at, extra=None):
+    out = []
+    for c in cands:
+        e = dict(c)
+        if extra:
+            e.update(extra)
+        eid = entry_id(e["kind"], e["source"]["ref"], e["claim"])
+        out.append({"event": "QUARANTINE", "id": eid, "at": at, "entry": e})
+    return out
+
+
+def admit_pending(events, observer, at, sabotage=False):
+    """Decide every entry still in quarantine (or unreachable). Returns new events."""
+    cat = fold(events, parse_iso(at))
+    new = []
+    for e in cat["entries"]:
+        if e["decision"] not in ("QUARANTINE", "UNREACHABLE"):
+            continue
+        dec, outcome, twin, note = admission(e["check"], observer, sabotage)
+        if dec == "ADMIT":
+            new.append({"event": "ADMIT", "id": e["id"], "at": at, "twin": twin, "note": note})
+        elif dec == "UNREACHABLE":
+            new.append({"event": "CHECK", "id": e["id"], "at": at, "outcome": "UNREACHABLE", "note": note})
+        else:
+            new.append({"event": "REJECT", "id": e["id"], "at": at, "reason": dec, "outcome": outcome,
+                        "twin": twin, "note": note})
+    return new
+
+
+def recheck_admitted(events, observer, at):
+    cat = fold(events, parse_iso(at))
+    new = []
+    for e in cat["entries"]:
+        if not e.get("admitted_at") or e.get("superseded_by"):
+            continue
+        obs = observer.observe(e["check"])
+        outcome = judge(e["check"], obs, str(e["check"][expected_of(e["check"])]))
+        new.append({"event": "CHECK", "id": e["id"], "at": at, "outcome": outcome})
+    return new
+
+
+def query(cat, words, limit=20):
+    ws = [w.lower() for w in words]
+    hits = []
+    for e in cat["entries"]:
+        if e["state"] in ("REJECTED", "QUARANTINE"):
+            continue
+        text = (e.get("title", "") + " " + e["claim"]).lower()
+        if all(w in text for w in ws):
+            hits.append(e)
+    rank = {"FRESH": 0, "AGING": 1, "STALE": 2, "UNREACHABLE": 3, "FAILED": 4, "SUPERSEDED": 5}
+    hits.sort(key=lambda e: (rank.get(e["state"], 9), e["id"]))
+    return hits[:limit]
+
+
+# --------------------------------------------------------------------------
+# command line
+# --------------------------------------------------------------------------
+
+def main(argv):
+    if not argv or argv[0] in ("-h", "--help"):
+        print(__doc__)
+        return 0
+    cmd, rest = argv[0], argv[1:]
+    now = utc_now()
+    at = iso(now)
+    events = read_ledger()
+    obs = Observer()
+    if cmd == "crawl":
+        which = rest[0] if rest else "all"
+        cands = []
+        if which in ("estate", "all"):
+            cands += crawl_estate(obs)
+        if which in ("arxiv", "all"):
+            cands += crawl_arxiv()
+        if which in ("hf", "all"):
+            c, skipped = crawl_hf()
+            cands += c
+            print("hf items without a license tag (skipped):", skipped)
+        known = {e["id"] for e in events if e["event"] == "QUARANTINE"}
+        new = [q for q in quarantine_events(cands, at) if q["id"] not in known]
+        append(new)
+        print("candidates %d, new to quarantine %d" % (len(cands), len(new)))
+        return 0
+    if cmd == "admit":
+        new = admit_pending(events, obs, at)
+        append(new)
+        print("decided %d" % len(new))
+    elif cmd == "recheck":
+        new = recheck_admitted(events, obs, at)
+        append(new)
+        print("rechecked %d" % len(new))
+    elif cmd == "query":
+        cat = fold(events, now)
+        for e in query(cat, rest):
+            print("[%s] %s  (%s)  %s" % (e["state"], e["claim"], e.get("source_label", ""), e["source"]["url"]))
+        return 0
+    elif cmd != "fold":
+        print("unknown command %r" % cmd, file=sys.stderr)
+        return 2
+    cat = fold(read_ledger(), now)
+    write_catalog(cat)
+    print("catalog: %s" % json.dumps(cat["counts"], sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

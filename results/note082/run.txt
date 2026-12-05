@@ -1,0 +1,46 @@
+note082 | registered LIVE run | python 3.13.18 | librarian 1.0 | crawled 2026-12-05T01:00:47Z
+  candidates by kind: {"dataset": 17, "fact": 5, "finding": 14, "model": 29, "note": 58, "paper": 60}
+  hf items without a license tag (skipped): {"dataset": 13, "model": 1}
+  crawler estate candidates  77  admitted  63  rejected  14  unreachable   0
+  crawler arxiv  candidates  60  admitted  60  rejected   0  unreachable   0
+  crawler hf     candidates  46  admitted  46  rejected   0  unreachable   0
+    real rejected: [REJECT_CHECK_FAILED] 3b37ca56a6b7  Running scripts/note081_reference.py prints “P7 HELD”: note 081's prediction P7 HELD.
+    real rejected: [REJECT_CHECK_FAILED] 3bec661d0e39  Running scripts/note067_reference.py prints “P2 REFUTED”: note 067's prediction P2 REFUTED.
+    real rejected: [REJECT_CHECK_FAILED] 4036db43a2f9  Running scripts/note067_reference.py prints “P5 HELD”: note 067's prediction P5 HELD.
+    real rejected: [REJECT_CHECK_FAILED] 4578350e9374  Running scripts/note081_reference.py prints “P3 HELD”: note 081's prediction P3 HELD.
+    real rejected: [REJECT_CHECK_FAILED] 4d92b8704666  Running scripts/note067_reference.py prints “P6 HELD”: note 067's prediction P6 HELD.
+    real rejected: [REJECT_CHECK_FAILED] 5625061422c7  Running scripts/note081_reference.py prints “P6 HELD”: note 081's prediction P6 HELD.
+    real rejected: [REJECT_CHECK_FAILED] 697f52e566eb  Running scripts/note081_reference.py prints “P1 HELD”: note 081's prediction P1 HELD.
+    real rejected: [REJECT_CHECK_FAILED] 712e6206c798  Running scripts/note067_reference.py prints “P1 HELD”: note 067's prediction P1 HELD.
+    real rejected: [REJECT_CHECK_FAILED] 8e40a5424855  Running scripts/note067_reference.py prints “P4 HELD”: note 067's prediction P4 HELD.
+    real rejected: [REJECT_CHECK_FAILED] 9b4e2d5573e5  Running scripts/note081_reference.py prints “P4 HELD”: note 081's prediction P4 HELD.
+    real rejected: [REJECT_CHECK_FAILED] 9f3f0a53f3f3  Running scripts/note081_reference.py prints “P5 HELD”: note 081's prediction P5 HELD.
+    real rejected: [REJECT_CHECK_FAILED] b279251f4cc0  Running scripts/note067_reference.py prints “P3 HELD”: note 067's prediction P3 HELD.
+    real rejected: [REJECT_CHECK_FAILED] d4b4b81d032c  Running scripts/note081_reference.py prints “P2 HELD”: note 081's prediction P2 HELD.
+    real rejected: [REJECT_CHECK_FAILED] f065b3d2a11a  Running scripts/note056_reference.py prints “P3 REFUTED covariant K orders geodesic < perturbed < meandering 0
+  plants:
+    false       license altered        -> REJECT_CHECK_FAILED  cb5fce5de346
+    false       model does not exist   -> UNREACHABLE          4616a9ca251b
+    false       note title altered     -> REJECT_CHECK_FAILED  a2fd0c9d6bef
+    false       title altered          -> REJECT_CHECK_FAILED  fb4503699574
+    false       title swapped          -> REJECT_CHECK_FAILED  16703cca8e72
+    false       verdict flipped        -> REJECT_CHECK_FAILED  3ce14928e7ef
+    unreachable unreachable source     -> UNREACHABLE          3f7a2889dc13
+    vacuous     empty expected field   -> REJECT_VACUOUS       5633999fc409
+    vacuous     empty expected line    -> REJECT_VACUOUS       5b16227e524e
+    vacuous     empty expected text    -> REJECT_VACUOUS       5d6f022c09c9
+    vacuous     existence check        -> REJECT_VACUOUS       8700d9b3a210
+  P3 first-pass admission: estate 63/77 = 0.8182, arxiv 60/60 = 1.0000, hf 46/46 = 1.0000
+  P5 states at 0.5/1.5/2.5 half-lives: FRESH AGING STALE ; after FAIL: FAILED ; after SUPERSEDE: SUPERSEDED
+  P6 ledger after quarantine is a byte prefix of the final ledger: True
+  P7 catalogue digest twice: identical
+  P1  HELD
+  P2  REFUTED
+  P3  REFUTED
+  P4  HELD
+  P5  HELD
+  P6  HELD
+  P7  HELD
+VERDICT 5 of 7 as registered (P8 is --sabotage)
+DIGEST b23d9c4cf1cba98de1102bbaee884102cc3cdf4d18aa6f006119abd4427afc53
+library ledger and catalogue written

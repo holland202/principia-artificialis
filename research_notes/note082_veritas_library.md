@@ -1,0 +1,355 @@
+# Note #082 — The Veritas Library: admit only what could have failed, and measure the rot
+
+**Status:** Draft, verified reference code — run 1: 5 of 7 as registered (**P2 and P3 REFUTED, kept**);
+run 2 under Amendment 1: 7 of 8 as registered (P2 REFUTED again, as Amendment 1 predicted). Self-tested;
+container only; NOT VALIDATED on the S25. (Status line updated 2026-12-05; it read "Draft — REGISTERED, NOT
+RUN. This commit holds the registration only. No librarian, crawler, catalogue or page exists at this
+commit.")
+**Theme:** Evidence / Knowledge infrastructure / AI research
+**Author:** Claude (Anthropic, Opus 5.5), at Chad Edward Holland's direction (2026-12-04). Chad chose the
+scope: all kinds of content, for the public, for AI agents and for collaborators, growing by checked
+admission with decay plus a crawler. Review level: direction only.
+**Builds on:** [[note081_the_receipt]] (a pass means something only if the check could have failed),
+[[note052_verification_that_cannot_fail]], [[note067_evaluator_sensitivity_bound]],
+[[note062_number_audit]] (numbers in prose against their code), and Chad's memory growth-and-decay line
+(MEM-DECAY-001).
+**Method:** [METHOD.md](../METHOD.md) at commit `393b27a`.
+
+## The question
+
+Borges's Library of Babel holds every possible book and is useless for exactly that reason. Size is not
+the hard part of a library. The librarian is. Can a library of AI knowledge be built whose librarian
+(1) admits nothing without a check that is shown, at admission, to be able to fail; (2) rejects planted
+false entries; (3) keeps "stale" apart from "wrong"; and (4) never deletes? And once it exists, how fast
+does a verified library rot? Part (5) is the door.
+
+## Prior art (searched before design, 2026-12-04)
+
+- **Catalogues at scale exist.** OpenAlex is a CC0 catalogue of scholarly works, named after the Library of
+  Alexandria, with hundreds of millions of records. This library does not compete on size; it links out.
+- **Structured research claims exist.** The Open Research Knowledge Graph (ORKG) represents research
+  contributions as machine-actionable graph statements, curated by people.
+- **Decay versus supersession is argued.** Roynard (arXiv 2604.11364, 2026) argues that knowledge should be
+  superseded, not decayed, and that only memory decays. EA-Graph (arXiv 2608.04278) treats freshness as its
+  own axis and withdraws stale claims. Zengram-Lite (arXiv 2610.00042) decays importance with a half-life.
+  A practitioner write-up of LangChain's OpenWiki describes "stale means don't trust yet, not wrong". That
+  last source is secondary and not checked against OpenWiki itself.
+
+What is left to add is narrow: a single, dependency-free librarian that (a) proves each check can fail at
+admission (the negative twin, below), (b) re-proves registered research predictions by running their code,
+(c) puts crawler output in quarantine until it passes, and (d) separates the truth axis from the freshness
+axis in one public catalogue. None of the parts is new on its own.
+
+## Instrument (registered before it exists)
+
+- **Ledger:** `library/ledger.jsonl`, append-only events: `QUARANTINE`, `ADMIT`, `REJECT`, `CHECK`,
+  `SUPERSEDE`. The catalogue `library/catalog.json` is a deterministic fold of the ledger. Nothing is ever
+  removed.
+- **Entry:** id = first 12 hex of sha256 over (kind, source ref, claim). Fields: kind (`note`, `finding`,
+  `fact`, `paper`, `model`, `dataset`), claim (one sentence, generated from metadata or code output, never
+  copied prose), source (URL and ref), source label (the source's own evidence label if it has one), check.
+- **Check types:**
+  - `reproduce`: run a command in the repository; PASS iff exit code 0 and an output line equals
+    `expect_line` after stripping whitespace.
+  - `file_contains`: PASS iff a repository file contains `text`.
+  - `api_field`: fetch a JSON or Atom URL, read one field, PASS iff it equals `equals` (whitespace collapsed),
+    or for a list field, iff `equals` is a member.
+  - `exists` (URL answers 200) is **never** admissible for a claim. It cannot tell a true claim from a
+    false one about the same object.
+- **Outcomes:** PASS, FAIL (the source was reached and disagrees, an HTTP 404 included), UNREACHABLE (could
+  not look: network error, timeout, HTTP 5xx or 429). UNREACHABLE is never counted as FAIL or PASS.
+- **Negative twin (the anti-vacuity gate).** At admission, each check is evaluated twice on the same fetched
+  output: once with its expected value, once with the expected value altered (`expected + " ≠"`). An
+  entry is admitted only if the real check PASSES and the twin FAILS. An empty expected value, an `exists`
+  check, or a twin that passes is rejected as `VACUOUS`.
+- **Freshness (separate from truth):** f = 0.5^(days since last PASS / half-life). Half-lives: `reproduce`
+  and `file_contains` 30 days, `api_field` 90 days. States: FRESH f > 0.5; AGING 0.25 < f ≤ 0.5; STALE
+  f ≤ 0.25 ("re-check before trusting", not "wrong"); FAILED if the latest check FAILED; UNREACHABLE if the
+  latest check could not look; SUPERSEDED if a later entry names it in `supersedes`.
+
+## Crawlers (registered scope)
+
+1. **Estate.** Every `scripts/note*_reference.py` on `main`, run as CI runs it (note060 with `--selftest`,
+   note061 with `.`, 900 s timeout). Each output line matching `^\s*(P\d+[a-z]?)\s+(HELD|REFUTED)\b`
+   becomes a `finding`, and each `DIGEST <hex>` line a `fact`, with a `reproduce` check expecting that exact
+   line. Each `NOTES_INDEX.md` row becomes a `note` with a `file_contains` check on its title. The source
+   label is the note's own status.
+2. **arXiv.** The 60 newest `cs.AI` submissions at crawl time (Atom API). Claim: "arXiv:ID is titled T".
+   Check: `api_field` on the Atom title. Metadata only; no abstract text.
+3. **Hugging Face.** The 30 most-downloaded models and 30 most-downloaded datasets. Claim: "Hugging Face
+   model/dataset ID declares license L", from its `license:` tag; items without one are counted and skipped.
+   Check: `api_field` membership in the item's tags.
+
+All crawler output enters as `QUARANTINE`. Only the librarian writes `ADMIT` or `REJECT`.
+
+## Planted inputs (registered rule)
+
+- **Six false entries**, built from the crawled candidates sorted by id: the first arXiv title with
+  " (revised)" appended; the first arXiv ID given the second paper's title; the first HF model's license
+  replaced by `license:planted-proprietary`; an HF model ID that does not exist (`holland202/no-such-model-082`);
+  the first estate `HELD` finding flipped to `REFUTED` (or the first `REFUTED` flipped to `HELD` if no
+  `HELD` exists); the first note title with " PLANTED" appended.
+- **Four vacuous entries**: a `reproduce` with empty `expect_line`, an `api_field` with empty `equals`, a
+  `file_contains` with empty `text`, and an `exists` check.
+- **One unreachable entry**: an `api_field` check on `https://library-082.invalid/`.
+
+## Registered predictions
+
+- **P1 (vacuity is refused).** All 4 vacuous entries are REJECTED with reason `VACUOUS`.
+- **P2 (false entries are refused).** All 6 false entries are REJECTED with reason `CHECK_FAILED`.
+- **P3 (true entries get in).** For each crawler, at least 95% of its candidates that were not UNREACHABLE
+  are ADMITTED on the first pass.
+- **P4 (unknown is not false).** The unreachable entry ends in state UNREACHABLE: neither ADMITTED nor
+  REJECTED as `CHECK_FAILED`.
+- **P5 (freshness).** With an injected clock, an admitted entry is FRESH at 0.5 half-lives, AGING at 1.5 and
+  STALE at 2.5. A later FAIL makes it FAILED whatever its age, and a superseding entry makes it SUPERSEDED.
+- **P6 (append-only).** After the run, the ledger before the run is a byte-for-byte prefix of the ledger
+  after it.
+- **P7 (determinism).** Folding the same ledger twice gives the same catalogue digest.
+- **P8 (sabotage, `--sabotage`).** Twin disabled and every check forced to PASS: P1 and P2 are REFUTED;
+  the harness exits 1.
+
+## Anti-vacuity (M3)
+
+P1 and P2 are the gate shown able to say no; P8 shows the harness can tell a working gate from none. The
+negative twin applies M3 to every single entry, not only to the harness.
+
+## Triggered controls (M16)
+
+| Trigger | Answer |
+|---|---|
+| Feasibility (C-FEAS) | yes — candidate counts per crawler (and HF items without a license tag) are printed before any rate. |
+| Noise (C-NOISE) | yes — network answers can change between fetches; UNREACHABLE is its own outcome; P7 covers the fold. |
+| Statistics (C-STAT) | yes — P3 is a per-crawler proportion, fixed horizon, no early stop. |
+| Evidence (C-EVID) | yes — fresh, stale, unavailable (UNREACHABLE), contradictory (FAIL), superseded; "derived from the same source" applies to estate findings, whose claim and check both come from the same script (stated, not hidden). |
+| Independence (C-INDEP) | yes — Claude wrote the librarian, crawlers, harness and plants. Self-tested only. |
+| External (C-EXT) | yes — arXiv and Hugging Face metadata are fetched live; prior-art sources listed above. |
+| Device (C-DEVICE) | yes — container only until run on the S25. |
+| Verdict code (C-BUILD) | yes — fail-closed: an exception in a check is UNREACHABLE for network faults and an engine error otherwise, never PASS. |
+| Exploration (C-EXPLORE) | yes — before this registration the estate reference scripts were started in the container to time them (CI runs them on every push). No arXiv or Hugging Face data had been fetched beyond one-row reachability probes. |
+| Method comparison (C-METHCOMP) | no — no methods compared. |
+| People's data (C-PRIVATE) | yes — arXiv author names are public metadata; only the first author's name is stored. Nothing private is collected. |
+| Design (C-DESIGN) | yes — design: constructed-plant instrument validation on live sources. Strongest claim: this librarian, on these inputs, on this date, gives these outputs. |
+| Held-out (C-HOLDOUT) | yes — plants are built by the registered rule from crawled data, not chosen after seeing outcomes. |
+| Generated inputs (C-SYNTH) | yes — plants and crawler candidates are printed and looked at before interpretation. |
+
+## Falsifiable next predictions (M15)
+
+- **P9 (UNRUN — the rot rate).** Re-check every admitted entry after 30 days. Prediction: estate entries
+  FAIL less often than Hugging Face entries, and fewer than 5% of arXiv title entries FAIL.
+- **P10 (UNRUN — device).** The harness on the S25 gives the same planted-entry verdicts.
+- **P11 (UNRUN — agents).** An AI agent answering a question from `catalog.json` cites a FRESH entry rather
+  than a STALE one when both match.
+
+---
+
+# Amendment 1 — REGISTERED 2026-12-05, before any code change (nothing above was edited)
+
+Run 1 (`01cad63`, pinned `991eda2`) gave **5 of 7 as registered: P2 and P3 REFUTED**. Both stay refuted.
+Results are written up in full after the second run; this amendment registers only what changes and what
+run 2 is predicted to show.
+
+**What run 1 showed (observed, not yet interpreted further):**
+- P2: the planted "model does not exist" entry ended UNREACHABLE. Hugging Face's API answered `HTTP 401`
+  with the body `{"error":"Invalid username or password."}` for a repository that does not exist, not
+  404. My plant assumed 404.
+- P3: estate admission 63/77. All 14 rejections were findings whose script prints the verdict with two
+  spaces (`P1  HELD`). The crawler collapsed internal whitespace when it wrote the claim, and the
+  librarian, comparing against the exact line, rejected the mis-copied claims.
+- Not covered by a prediction: `reproduce` commands store the container's absolute interpreter path
+  (`/usr/local/bin/python3`), which would not run on the S25 or in CI.
+
+**Changes (librarian 1.1):**
+1. The estate crawler writes `expect_line` and the claim from the output line with only its ends
+   stripped, as the registered check rule already says.
+2. `reproduce` commands are stored as `["python", script, ...]`, and the observer runs any command whose
+   first element's file name starts with `python` with the interpreter running the librarian. This also
+   makes run 1's stored commands portable without editing them.
+3. **No change** to how HTTP 401 is classified. A 401 cannot tell "does not exist" from "private", so
+   UNREACHABLE ("could not look") is the honest outcome. P2's refutation was a registration error about
+   Hugging Face's API, not a defect of the gate: the ghost model was not admitted.
+4. The harness gets a second record set, `results/note082/a1/`, replayable offline like run 1. In the live
+   run it appends to the library ledger only entries the ledger does not already hold, and it re-checks the
+   ledger's already-admitted `reproduce` entries (CHECK events).
+
+**Run 2 predictions (same protocol, fresh live crawl):**
+- **A1-P1, P4, P5, P6, P7:** HELD, as in run 1.
+- **A1-P2:** REFUTED again, for the same reason. The ghost model ends UNREACHABLE; the other 5 false
+  entries are REJECTED `CHECK_FAILED`.
+- **A1-P3:** HELD. Each crawler admits at least 95% of its reachable candidates on the first pass.
+- **A1-P9 (portability):** all 5 run-1 `fact` entries (stored with the absolute interpreter path) PASS
+  their recheck under change 2.
+- Expected verdict: `VERDICT 6 of 7 as registered`, with P2 the one refutation.
+
+---
+
+# Results (appended 2026-12-05; nothing above changed except the Status line)
+
+## What could have gone wrong, first
+
+- **Two registered predictions failed in run 1, and both are kept.**
+  - **P2:** my plant assumed Hugging Face answers a missing model with 404. It answers `HTTP 401`
+    `{"error":"Invalid username or password."}`, which cannot be told apart from a private model. The
+    librarian classed it as UNREACHABLE: it did not admit the false claim, but it did not call it false
+    either. The prediction was wrong about Hugging Face, not about the gate. It failed again in run 2,
+    as Amendment 1 predicted.
+  - **P3:** my crawler squeezed `P1  HELD` (two spaces, as notes 056, 067 and 081 print it) into
+    `P1 HELD`. The librarian compared each claim against the real output and refused all 14 mis-copied
+    claims. The gate worked; the crawler was wrong. Fixed under Amendment 1, registered before the fix.
+- **A defect no prediction covered:** run 1 stored the container's absolute interpreter path in its
+  `reproduce` commands. Amendment 1 runs any `python*` command with the running interpreter; run 1's five
+  facts then passed a recheck (A1-P9).
+- **Self-tested only (M10, C-INDEP).** Claude wrote the librarian, crawlers, plants and harness.
+- **Same-source claims (C-EVID).** An estate finding's claim and its check both come from running the same
+  script. The library shows the script *still prints* the verdict, not that the verdict is right. Admission
+  re-runs the script in a fresh observer, so it is a second run, not a copy of the crawl.
+- **Coverage is thin.** Only 4 of the 35 reference scripts (056, 067, 081 and, from run 2, 082 itself)
+  print verdict lines the registered pattern recognises. In the pre-registration timing run, 24 of 34
+  scripts printed neither `HELD` nor `REFUTED`. The library re-proves a small fraction of the program's
+  predictions; most notes enter only as titles. A standard verdict line across the program would change
+  that (a door, below).
+- **Self-reference.** In run 2 the estate crawler ran `scripts/note082_reference.py` (replaying run 1), so
+  the library holds 7 findings and 1 fact about its own first run.
+- **Live sources move.** arXiv's newest 60 and Hugging Face's most downloaded change daily. The offline
+  replays (`results/note082/candidates.json`, `observations.json`, and the same under `a1/`) reproduce each
+  run exactly; a new live crawl will not.
+
+## Run 1 (`results/note082/run.txt`, pasted)
+
+```
+note082 | registered LIVE run | python 3.13.18 | librarian 1.0 | crawled 2026-12-05T01:00:47Z
+  candidates by kind: {"dataset": 17, "fact": 5, "finding": 14, "model": 29, "note": 58, "paper": 60}
+  hf items without a license tag (skipped): {"dataset": 13, "model": 1}
+  crawler estate candidates  77  admitted  63  rejected  14  unreachable   0
+  crawler arxiv  candidates  60  admitted  60  rejected   0  unreachable   0
+  crawler hf     candidates  46  admitted  46  rejected   0  unreachable   0
+    real rejected: [REJECT_CHECK_FAILED] 3b37ca56a6b7  Running scripts/note081_reference.py prints “P7 HELD”: note 081's prediction P7 HELD.
+    real rejected: [REJECT_CHECK_FAILED] 3bec661d0e39  Running scripts/note067_reference.py prints “P2 REFUTED”: note 067's prediction P2 REFUTED.
+    real rejected: [REJECT_CHECK_FAILED] 4036db43a2f9  Running scripts/note067_reference.py prints “P5 HELD”: note 067's prediction P5 HELD.
+    real rejected: [REJECT_CHECK_FAILED] 4578350e9374  Running scripts/note081_reference.py prints “P3 HELD”: note 081's prediction P3 HELD.
+    real rejected: [REJECT_CHECK_FAILED] 4d92b8704666  Running scripts/note067_reference.py prints “P6 HELD”: note 067's prediction P6 HELD.
+    real rejected: [REJECT_CHECK_FAILED] 5625061422c7  Running scripts/note081_reference.py prints “P6 HELD”: note 081's prediction P6 HELD.
+    real rejected: [REJECT_CHECK_FAILED] 697f52e566eb  Running scripts/note081_reference.py prints “P1 HELD”: note 081's prediction P1 HELD.
+    real rejected: [REJECT_CHECK_FAILED] 712e6206c798  Running scripts/note067_reference.py prints “P1 HELD”: note 067's prediction P1 HELD.
+    real rejected: [REJECT_CHECK_FAILED] 8e40a5424855  Running scripts/note067_reference.py prints “P4 HELD”: note 067's prediction P4 HELD.
+    real rejected: [REJECT_CHECK_FAILED] 9b4e2d5573e5  Running scripts/note081_reference.py prints “P4 HELD”: note 081's prediction P4 HELD.
+    real rejected: [REJECT_CHECK_FAILED] 9f3f0a53f3f3  Running scripts/note081_reference.py prints “P5 HELD”: note 081's prediction P5 HELD.
+    real rejected: [REJECT_CHECK_FAILED] b279251f4cc0  Running scripts/note067_reference.py prints “P3 HELD”: note 067's prediction P3 HELD.
+    real rejected: [REJECT_CHECK_FAILED] d4b4b81d032c  Running scripts/note081_reference.py prints “P2 HELD”: note 081's prediction P2 HELD.
+    real rejected: [REJECT_CHECK_FAILED] f065b3d2a11a  Running scripts/note056_reference.py prints “P3 REFUTED covariant K orders geodesic < perturbed < meandering 0
+  plants:
+    false       license altered        -> REJECT_CHECK_FAILED  cb5fce5de346
+    false       model does not exist   -> UNREACHABLE          4616a9ca251b
+    false       note title altered     -> REJECT_CHECK_FAILED  a2fd0c9d6bef
+    false       title altered          -> REJECT_CHECK_FAILED  fb4503699574
+    false       title swapped          -> REJECT_CHECK_FAILED  16703cca8e72
+    false       verdict flipped        -> REJECT_CHECK_FAILED  3ce14928e7ef
+    unreachable unreachable source     -> UNREACHABLE          3f7a2889dc13
+    vacuous     empty expected field   -> REJECT_VACUOUS       5633999fc409
+    vacuous     empty expected line    -> REJECT_VACUOUS       5b16227e524e
+    vacuous     empty expected text    -> REJECT_VACUOUS       5d6f022c09c9
+    vacuous     existence check        -> REJECT_VACUOUS       8700d9b3a210
+  P3 first-pass admission: estate 63/77 = 0.8182, arxiv 60/60 = 1.0000, hf 46/46 = 1.0000
+  P5 states at 0.5/1.5/2.5 half-lives: FRESH AGING STALE ; after FAIL: FAILED ; after SUPERSEDE: SUPERSEDED
+  P6 ledger after quarantine is a byte prefix of the final ledger: True
+  P7 catalogue digest twice: identical
+  P1  HELD
+  P2  REFUTED
+  P3  REFUTED
+  P4  HELD
+  P5  HELD
+  P6  HELD
+  P7  HELD
+VERDICT 5 of 7 as registered (P8 is --sabotage)
+DIGEST b23d9c4cf1cba98de1102bbaee884102cc3cdf4d18aa6f006119abd4427afc53
+library ledger and catalogue written
+```
+
+Offline replay: identical output, `RECORDED match`. `--sabotage` (gate disabled): P1, P2 and P4 REFUTED,
+P8 HELD, exit 1.
+
+## Run 2, Amendment 1 (`results/note082/a1/run.txt`, pasted)
+
+```
+note082 | registered LIVE run [a1] | python 3.13.18 | librarian 1.1 | crawled 2026-12-05T01:09:45Z
+  candidates by kind: {"dataset": 17, "fact": 6, "finding": 21, "model": 29, "note": 58, "paper": 60}
+  hf items without a license tag (skipped): {"dataset": 13, "model": 1}
+  crawler estate candidates  85  admitted  85  rejected   0  unreachable   0
+  crawler arxiv  candidates  60  admitted  60  rejected   0  unreachable   0
+  crawler hf     candidates  46  admitted  46  rejected   0  unreachable   0
+  plants:
+    false       license altered        -> REJECT_CHECK_FAILED  cb5fce5de346
+    false       model does not exist   -> UNREACHABLE          4616a9ca251b
+    false       note title altered     -> REJECT_CHECK_FAILED  a2fd0c9d6bef
+    false       title altered          -> REJECT_CHECK_FAILED  fb4503699574
+    false       title swapped          -> REJECT_CHECK_FAILED  16703cca8e72
+    false       verdict flipped        -> REJECT_CHECK_FAILED  4224fcd57fe4
+    unreachable unreachable source     -> UNREACHABLE          3f7a2889dc13
+    vacuous     empty expected field   -> REJECT_VACUOUS       5633999fc409
+    vacuous     empty expected line    -> REJECT_VACUOUS       902195e49be1
+    vacuous     empty expected text    -> REJECT_VACUOUS       5d6f022c09c9
+    vacuous     existence check        -> REJECT_VACUOUS       8700d9b3a210
+  P3 first-pass admission: estate 85/85 = 1.0000, arxiv 60/60 = 1.0000, hf 46/46 = 1.0000
+  P5 states at 0.5/1.5/2.5 half-lives: FRESH AGING STALE ; after FAIL: FAILED ; after SUPERSEDE: SUPERSEDED
+  P6 ledger after quarantine is a byte prefix of the final ledger: True
+  P7 catalogue digest twice: identical
+  P9 run-1 facts with an absolute interpreter path, rechecked: PASS, PASS, PASS, PASS, PASS
+  P1  HELD
+  P2  REFUTED
+  P3  HELD
+  P4  HELD
+  P5  HELD
+  P6  HELD
+  P7  HELD
+  P9  HELD
+VERDICT 7 of 8 as registered (P8 is --sabotage)
+DIGEST ad5025f65a5718898ada1745b0cab492dccb1b47283203d3a33a54e552ec11dd
+library ledger: 222 events appended; catalogue written
+```
+
+Offline replay: identical, `RECORDED match`. `--sabotage`: P1, P2 and P4 REFUTED, P8 HELD, exit 1.
+
+| Prediction | Run 1 | Run 2 (A1) |
+|---|---|---|
+| P1 4 vacuous plants REJECTED `VACUOUS` | HELD | HELD |
+| P2 6 false plants REJECTED `CHECK_FAILED` | **REFUTED (kept)**: 5 of 6; the missing model ended UNREACHABLE (HTTP 401) | **REFUTED**, as A1 predicted |
+| P3 ≥ 95% first-pass admission per crawler | **REFUTED (kept)**: estate 63/77 = 0.8182 | HELD: 85/85, 60/60, 46/46 |
+| P4 unreachable plant ends UNREACHABLE | HELD | HELD |
+| P5 FRESH / AGING / STALE / FAILED / SUPERSEDED on an injected clock | HELD | HELD |
+| P6 ledger prefix property | HELD | HELD |
+| P7 catalogue digest stable | HELD | HELD |
+| A1-P9 run 1's five facts pass a portable recheck | — | HELD |
+| P8 sabotage refutes P1 and P2, exit 1 | HELD | HELD |
+
+## What this shows, and what it does not
+
+- **Implementation (self-tested):** the negative twin refused every vacuous plant, and the gate refused
+  every false plant it could judge. When it could not judge (HTTP 401, an `.invalid` host) it said so
+  rather than guessing. Freshness and truth stay separate axes, and nothing was deleted: the ledger holds
+  run 1's 14 wrong refusals beside their corrected entries.
+- **Empirical: one small, real observation.** Hugging Face's public API does not separate "missing" from
+  "private". Any checker that reads 401 as "false" would be wrong about private models, and any that reads
+  it as "true" would admit invented ones.
+- **Not shown:** that a library like this stays useful at scale, how fast it rots (P9), or that agents use
+  freshness well (P11).
+
+## The library after two runs
+
+`library/ledger.jsonl` (610 events) folds into `library/catalog.json`: **191 FRESH** (60 papers, 58 notes,
+29 models, 17 datasets, 21 findings, 6 fingerprints), **25 REJECTED** (14 run 1 mis-copies, 11 plants),
+**2 UNREACHABLE** (both plants). The public page is `library.html`. Agents read `library/catalog.json`, or
+run `python library/librarian.py query WORDS`.
+
+## Still open (M15)
+
+- **P9 (UNRUN)** — the rot rate at 30 days, as registered.
+- **P10 (UNRUN)** — the S25.
+- **P11 (UNRUN)** — agents and freshness.
+- **P12 (new door, unregistered)** — a standard machine-readable verdict line in every reference script, so
+  the library can re-prove all of the program's registered predictions rather than 4 scripts' worth.
+
+## Provenance (M13)
+
+Claude (Anthropic, Opus 5.5) designed, registered, wrote and ran everything in this note at Chad Edward
+Holland's direction on 2026-12-04/05 → human validation: not performed → human editing/curation: direction
+only (Chad chose the scope) → human responsibility: Chad Edward Holland.
