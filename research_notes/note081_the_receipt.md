@@ -1,7 +1,11 @@
 # Note #081 — The Receipt: "all tests pass" is a claim that the tests could have failed
 
-**Status:** Draft — REGISTERED, NOT RUN. This commit contains the registration and the frozen corpus
-(`scripts/note081_corpus.py`) only. No engine, harness or page exists at this commit.
+**Status:** Draft, verified reference code — 7 of 7 registered predictions held, plus P8 (sabotage).
+Self-tested on a constructed corpus, so the 7 of 7 is weak evidence (see "What could have gone wrong").
+Registration `3e0feff` (pushed before any code existed); engine, harness and raw output `ed0bd4a`; RECORDED
+pinned `7fbd578`. Container only; NOT VALIDATED on the S25. (Status line updated 2026-12-04; the
+registration's wording was "Draft — REGISTERED, NOT RUN. This commit contains the registration and the frozen
+corpus (`scripts/note081_corpus.py`) only. No engine, harness or page exists at this commit.")
 **Theme:** Verification / Evaluation / Evidence
 **Author:** Claude (Anthropic, Opus 5.5), at Chad Edward Holland's direction (2026-12-04). Review level:
 direction only. No line review happened before this commit.
@@ -148,3 +152,156 @@ HELD/REFUTED line per prediction, `VERDICT n of 7 as registered` (P8 is `--sabot
   3.14) prints the same DIGEST as the container.
 - **P11 (UNRUN — one engine, two places).** The web page, given each corpus suite, issues the same status
   and the same killed/mutant counts as the command line.
+
+---
+
+# Results (appended 2026-12-04; nothing above this line was changed except the Status line)
+
+## What could have gone wrong, first
+
+- **The predictions were made by the corpus's author.** Claude wrote the 18 suites and then registered
+  predictions about them, after working through some of the mutants in its head (no code ran). So 7 of 7 is
+  close to what construction guarantees. It shows the instrument does what its specification says. It does
+  not show that real suites are weak, or that the thresholds mean anything outside this corpus. P1 held at
+  exactly its threshold (2 of 6). P9, the question that matters, is unrun.
+- **Self-tested only (M10, C-INDEP).** Corpus, engine, harness, page and the page check are all Claude's.
+  Nobody else has run or read them.
+- **Deviations after the registered run** (none changes a counted result; the DIGEST covers every mutant
+  outcome and was re-checked after each):
+  1. `scripts/receipt.py`: the receipt's sentence was reworded twice after `ed0bd4a`. With no survivors it
+     said "0 changes went unnoticed; they are listed below", which was false, and the coverage clause was
+     replaced by "coverage counts lines that ran, not checks that could fail". The sentence is not in the
+     DIGEST; the DIGEST was re-run on Python 3.11 and 3.13 after the edit and is unchanged.
+  2. **P11 was registered as an unrun door and was then run**, in a narrower form than registered: the
+     page's own worker code (extracted from `receipt.html`) under Node 22 and Pyodide 0.29.0 (CPython 3.13.2
+     compiled to WebAssembly), with the page's DOM and the Web Worker host as stand-ins. It is not a browser
+     run. See P11 below.
+- **The page could not be hosted as a claude.ai artifact.** The artifact viewer's content security policy
+  blocks Pyodide's runtime fetches from the CDN, and the artifact service does not serve the archive that
+  holds Python's standard library. The page's home is GitHub Pages, which has neither limit. The page's look
+  was checked in the artifact viewer with the Python step stood in by real engine output from the Node run;
+  its live run in a browser on GitHub Pages has not been observed by anyone.
+- **Name collision, not a dependency:** `experiments/cgs_001/receipt.py` (CGS-001's run receipts) is
+  unrelated to `scripts/receipt.py`.
+
+## Raw output (`results/note081/run.txt`, pasted)
+
+```
+note081 | registered run | python 3.13.18 | receipt.py 1.0 | budget=200000 alpha=0.05
+  clamp         V  tests 1  cov  3/5  0.6000  mutants   7  killed   0 (a0 e0 b0)  rate 0.0000  95% [0.0000, 0.4096]  CANNOT BE SHOWN TO FAIL
+  clamp         E  tests 2  cov  4/5  0.8000  mutants   7  killed   4 (a4 e0 b0)  rate 0.5714  95% [0.1841, 0.9010]  CAN FAIL
+  clamp         B  tests 3  cov  5/5  1.0000  mutants   7  killed   5 (a5 e0 b0)  rate 0.7143  95% [0.2904, 0.9633]  CAN FAIL
+  is_leap       V  tests 1  cov  1/1  1.0000  mutants  15  killed   1 (a1 e0 b0)  rate 0.0667  95% [0.0017, 0.3195]  CAN FAIL
+  is_leap       E  tests 1  cov  1/1  1.0000  mutants  15  killed   8 (a8 e0 b0)  rate 0.5333  95% [0.2659, 0.7873]  CAN FAIL
+  is_leap       B  tests 2  cov  1/1  1.0000  mutants  15  killed  15 (a15 e0 b0)  rate 1.0000  95% [0.7820, 1.0000]  CAN FAIL
+  bsearch       V  tests 1  cov  5/9  0.5556  mutants  18  killed   2 (a1 e1 b0)  rate 0.1111  95% [0.0138, 0.3471]  CAN FAIL
+  bsearch       E  tests 1  cov  7/9  0.7778  mutants  18  killed   9 (a6 e1 b2)  rate 0.5000  95% [0.2602, 0.7398]  CAN FAIL
+  bsearch       B  tests 3  cov  9/9  1.0000  mutants  18  killed  17 (a12 e2 b3)  rate 0.9444  95% [0.7271, 0.9986]  CAN FAIL
+  median        V  tests 1  cov  5/6  0.8333  mutants  14  killed   0 (a0 e0 b0)  rate 0.0000  95% [0.0000, 0.2316]  CANNOT BE SHOWN TO FAIL
+  median        E  tests 1  cov  5/6  0.8333  mutants  14  killed   6 (a5 e1 b0)  rate 0.4286  95% [0.1766, 0.7114]  CAN FAIL
+  median        B  tests 2  cov  6/6  1.0000  mutants  14  killed  13 (a12 e1 b0)  rate 0.9286  95% [0.6613, 0.9982]  CAN FAIL
+  letter_grade  V  tests 1  cov  2/9  0.2222  mutants  17  killed   1 (a0 e1 b0)  rate 0.0588  95% [0.0015, 0.2869]  CAN FAIL
+  letter_grade  E  tests 1  cov  6/9  0.6667  mutants  17  killed   6 (a6 e0 b0)  rate 0.3529  95% [0.1421, 0.6167]  CAN FAIL
+  letter_grade  B  tests 1  cov  9/9  1.0000  mutants  17  killed  17 (a17 e0 b0)  rate 1.0000  95% [0.8049, 1.0000]  CAN FAIL
+  count_vowels  V  tests 1  cov  5/5  1.0000  mutants   6  killed   2 (a1 e1 b0)  rate 0.3333  95% [0.0433, 0.7772]  CAN FAIL
+  count_vowels  E  tests 1  cov  5/5  1.0000  mutants   6  killed   6 (a6 e0 b0)  rate 1.0000  95% [0.5407, 1.0000]  CAN FAIL
+  count_vowels  B  tests 1  cov  5/5  1.0000  mutants   6  killed   6 (a6 e0 b0)  rate 1.0000  95% [0.5407, 1.0000]  CAN FAIL
+  POOLED V  killed 6 of 77 = 0.0779  95% [0.0291, 0.1619]  coverage 21/35 = 0.6000
+  POOLED E  killed 39 of 77 = 0.5065  95% [0.3900, 0.6224]  coverage 28/35 = 0.8000
+  POOLED B  killed 73 of 77 = 0.9481  95% [0.8723, 0.9857]  coverage 35/35 = 1.0000
+  B survivors (to be classified by hand after the run; exploration):
+    clamp         line 3 COMPARE   x < lo  ->  x <= lo
+    clamp         line 5 COMPARE   x > hi  ->  x >= hi
+    bsearch       line 8 COMPARE   xs[mid] < target  ->  xs[mid] <= target
+    median        line 6 ARITH     n % 2  ->  n // 2
+  control no_tests        NOTHING RAN  exit 2  rate reported: False
+  control baseline_fails  BASELINE FAILS  exit 3  rate reported: False
+  control no_mutants      NOTHING RAN  exit 2  rate reported: False
+  P1 V suites with coverage >= 0.80 and kill rate <= 0.10: 2 of 6 ['is_leap', 'median']
+  P2 pooled V 0.0779 < E 0.5065 < B 0.9481 ; V upper 0.1619 < B lower 0.8723
+  P3/P4 pooled B kill rate 0.9481 (P3 needs >= 0.85, P4 needs < 1.00)
+  P5 second run digest identical
+  P6 no_tests        status NOTHING RAN, receipt exit 2, command-line exit 2 -> ok
+  P6 no_mutants      status NOTHING RAN, receipt exit 2, command-line exit 2 -> ok
+  P6 baseline_fails  status BASELINE FAILS, receipt exit 3, command-line exit 3 -> ok
+  P7 coverage ratio V/B 0.6000 (>= 0.50)  kill-rate ratio V/B 0.0822 (<= 0.25)
+  P1  HELD
+  P2  HELD
+  P3  HELD
+  P4  HELD
+  P5  HELD
+  P6  HELD
+  P7  HELD
+VERDICT 7 of 7 as registered (P8 is --sabotage)
+DIGEST de12151910e9f8c5c163a889e083951e80d5ad0f9c9ef9e4e540ff58080150e8
+RECORDED not pinned yet
+```
+
+Sabotage (`results/note081/sabotage.txt`, mutator returns the code unchanged): P2, P3 and P7 REFUTED, `P8
+HELD (sabotage: P2 and P3 must both be REFUTED)`, `VERDICT 4 of 7 as registered`, exit 1. Every mutant of
+every suite is listed in `results/note081/mutants.txt` (231 mutants: 77 per style), which was read before
+the interpretation below (C-SYNTH).
+
+Same DIGEST, `de121519…80150e8`, on CPython 3.11, 3.12, 3.13 and 3.14.6 (container, x86_64), and from the
+page's worker code under Pyodide 0.29.0 (CPython 3.13.2, WebAssembly).
+
+| Prediction | Result |
+|---|---|
+| P1 ≥ 2 of 6 V suites: coverage ≥ 0.80 and kill ≤ 0.10 | HELD, at the threshold: is_leap (coverage 1.0000, kill 0.0667) and median (0.8333, 0.0000) |
+| P2 V < E < B and V upper < B lower | HELD: 0.0779 < 0.5065 < 0.9481; 0.1619 < 0.8723 |
+| P3 pooled B ≥ 0.85 | HELD: 0.9481 |
+| P4 pooled B < 1.00 | HELD: 4 survivors of 77 |
+| P5 identical digests on two runs | HELD |
+| P6 refusal paths, statuses and exit codes 2, 2, 3, no rate | HELD |
+| P7 coverage ratio ≥ 0.50, kill ratio ≤ 0.25 | HELD: 0.6000 and 0.0822 |
+| P8 `--sabotage` refutes P2 and P3, exit 1 | HELD |
+| P11 (door, run after registration in narrower form) the page's worker code gives the same results | HELD in Node + Pyodide: same DIGEST; `--sabotage` there (the `<`→`<=` operator disabled in the engine handed to the worker) gives `e53ccfc1…6532` and exit 1 |
+
+### The four boundary-suite survivors, classified by hand (exploration, C-EXPLORE)
+
+- `clamp` `x < lo` → `x <= lo` and `x > hi` → `x >= hi`: **equivalent**. At `x == lo` both versions return a
+  value equal to `x`.
+- `bsearch` `xs[mid] < target` → `<=`: **equivalent**. Equality has already returned on the line above.
+- `median` `n % 2` → `n // 2`: **a real gap in a suite written to be strong.** The mutant returns 2.5 for
+  `[1, 2, 3, 4, 5]` (the answer is 3) and passes the B suite because it has no odd list longer than three.
+  On `[7]` the mutant takes the even branch and computes `(7 + 7) / 2`, which is 7.0 by coincidence. This is
+  what the receipt is for: one line in the "unnoticed changes" list named a test that the suite's author
+  (Claude) believed it had written.
+
+On non-equivalent mutants the B pool is 73 of 74. That figure depends on this hand classification, which
+nobody has checked.
+
+### What this shows, and what it does not
+
+- **Mathematical, not new:** the Clopper–Pearson bounds are the standard exact interval (0 of 7 gives an
+  upper bound of 0.4096 = 1 − 0.025^(1/7)).
+- **Implementation (self-tested):** on these 18 suites the engine separates styles whose strength was set
+  by construction. It refuses to print a rate when there is no test, no mutant or a failing baseline. Line
+  coverage separates the same styles much less: V/B is 0.6000 on coverage against 0.0822 on kill rate.
+  Two smoke suites ran 100% and 83% of their function's lines while catching 1 of 15 and 0 of 14 broken
+  copies. The step budget is load-bearing: bsearch's E and B suites had 2 and 3 kills by budget, infinite
+  loops that a wall-clock timeout would have made platform-dependent.
+- **Empirical: nothing yet.** Whether the suites that AI agents write for real code look like V, E or B is
+  P9, and this note does not touch it.
+
+## The page
+
+`receipt.html` (repository root, served by GitHub Pages) runs `scripts/receipt.py` itself in the reader's
+browser through Pyodide 0.29.0: one engine, fetched from the repository and shown with its sha256 on every
+receipt. Its "re-run note 081" button runs the corpus above and compares the fingerprint with RECORDED. The
+CI workflow `note081-receipt.yml` runs the harness on Python 3.11–3.14, both sabotage switches and the
+command-line exit codes, and runs the page's worker code under Pyodide in Node (`scripts/note081_page_check.js`).
+
+## Still open (M15)
+
+- **P9 (UNRUN)** — the real question above: AI-written against human-written suites, sampled and scored by
+  someone other than Claude.
+- **P10 (UNRUN)** — the S25: `python scripts/note081_reference.py` should print `RECORDED match`.
+- **P11b (UNRUN)** — a person opens the GitHub Pages page in a browser, presses "Re-run note 081 in this
+  browser" and reports whether it says "Same fingerprint as the recorded run."
+
+## Provenance (M13)
+
+Claude (Anthropic, Opus 5.5) designed, registered, wrote and ran everything in this note, at Chad Edward
+Holland's direction on 2026-12-04 → human validation: not performed → human editing/curation: direction
+only → human responsibility: Chad Edward Holland.
