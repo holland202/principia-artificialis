@@ -27,7 +27,7 @@ TASKS = ("periodic", "recall", "copy")
 TASK_SEED = {"periodic": 228, "recall": 328, "copy": 428}
 N, T = 256, 128
 HEADS = ("L1H0", "L1H1")
-RECORDED = None
+RECORDED = ((True, False, False, True, False, True, True), "58eedc936baf81fadd44a6c975abbc9225370c925ac4a90bf45a7a969d835705")  # results/note085/claude_run.txt
 
 
 def canonical(obj):

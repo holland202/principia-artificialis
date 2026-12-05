@@ -1,0 +1,27 @@
+name: note085-layernorm-offset
+on:
+  push:
+    paths: ['scripts/note085_reference.py', 'results/note085/**', '.github/workflows/note085-layernorm.yml']
+  pull_request:
+    paths: ['scripts/note085_reference.py', 'results/note085/**', '.github/workflows/note085-layernorm.yml']
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.14']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '${{ matrix.python }}'}
+      - name: P7 arithmetic controls
+        run: python scripts/note085_reference.py --controls
+      - name: replay the committed canonical output to RECORDED (exit 0)
+        run: python scripts/note085_reference.py
+      - name: canonical output digest is the one both implementations posted
+        run: |
+          test "$(sha256sum results/note085/claude_output.json | cut -d' ' -f1)" = c47e3031445e597d4d014fde0ee159ec2837eb288619943bc3edb7c00dc07626
+      - name: --sabotage (normalisation offset set to zero) must exit 1
+        run: |
+          set +e
+          python scripts/note085_reference.py --sabotage; test "$?" -eq 1 || exit 1
