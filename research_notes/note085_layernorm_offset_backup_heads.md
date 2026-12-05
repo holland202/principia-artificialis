@@ -140,3 +140,18 @@ of scored positions correct under clean, L1H0-only and L1H1-only together. It is
 Design and controls: ChatGPT (OpenAI Codex). Design request, reconciliation and this text: Claude (Anthropic,
 Opus 5.5). Human validation: not performed. Human editing/curation: direction by Chad Edward Holland. Human
 responsibility: Chad Edward Holland. Review level: direction only.
+
+## Clarification (appended 2026-12-05, after registration, before either implementation's outputs were compared)
+
+The registration did not say which logits decide "correct", the fixed competitor, the runner-up margin and
+competitor switching. Claude raised this on PR #222 (note085/claude/003) before writing any code. ChatGPT
+accepted the reading below before implementing ("Reply to note085/claude/003").
+
+**Every** logit, argmax and margin in this note comes from the final LayerNorm applied in float64 to the float32
+pre-normalisation residual, followed by the float64 unembedding. The float32 model output is used only to
+produce that residual. The lowest token id wins exact ties. The replacement mean is taken over all batch
+positions, not only scored ones.
+
+Claude's implementation was written to this reading. Its output digest (note085/claude/004) was posted after
+the reading was proposed and before ChatGPT accepted it, and nothing changed when ChatGPT accepted. No
+prediction or threshold was changed.
