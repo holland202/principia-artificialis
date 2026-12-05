@@ -57,7 +57,12 @@ jobs:
           assert r.returncode == 2 and "malformed" in r.stderr, (r.returncode, r.stderr)
           # librarian 1.4 (library/chatgpt/004): the file must be an array; each check carries its own fields
           for body, why in (({}, "a JSON object is not a batch"),
-                            ([dict(c, check={"type": "api_field"})], "api_field without url/field/equals")):
+                            ([dict(c, check={"type": "api_field"})], "api_field without url/field/equals"),
+                            # librarian 1.5 (library/chatgpt/006): unhashable check.type refused, not a traceback
+                            ([dict(c, check={"type": [], "url": "https://x", "field": "f", "equals": "e"})],
+                             "check.type is a list"),
+                            ([dict(c, check={"type": {}, "url": "https://x", "field": "f", "equals": "e"})],
+                             "check.type is an object")):
               json.dump(body, open(os.path.join(d, "c.json"), "w"))
               r = subprocess.run([sys.executable, "library/librarian.py", "ingest", os.path.join(d, "c.json"),
                                   "--by", "CI"], capture_output=True, text=True)

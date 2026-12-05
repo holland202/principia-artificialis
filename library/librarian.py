@@ -41,7 +41,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 LEDGER = os.path.join(HERE, "ledger.jsonl")
 CATALOG = os.path.join(HERE, "catalog.json")
-VERSION = "librarian 1.4"
+VERSION = "librarian 1.5"
 
 HALF_LIFE_DAYS = {"reproduce": 30.0, "file_contains": 30.0, "api_field": 90.0}
 CHECK_TYPES = ("reproduce", "file_contains", "api_field", "exists")
@@ -542,7 +542,7 @@ def candidate_problems(c):
     if not (isinstance(src, dict) and _text(src.get("url")) and _text(src.get("ref"))):
         out.append("source needs non-empty url and ref")
     chk = c.get("check")
-    if not isinstance(chk, dict) or chk.get("type") not in CHECK_FIELDS:
+    if not isinstance(chk, dict) or not isinstance(chk.get("type"), str) or chk["type"] not in CHECK_FIELDS:
         out.append("check.type must be one of %s" % (tuple(CHECK_FIELDS),))
     else:
         for k, ok in CHECK_FIELDS[chk["type"]].items():
