@@ -122,7 +122,8 @@ ol.steps{padding-left:1.2em}ol.steps li{margin:0 0 10px}
 const $ = (s) => document.querySelector(s);
 const SHELVES = [["paper", "Papers (arXiv, cs.AI)", "#3b5b8c"], ["model", "Models (Hugging Face)", "#7a4e8a"],
   ["dataset", "Datasets (Hugging Face)", "#2f7a73"], ["note", "Principia notes", "#9a5b2e"],
-  ["finding", "Findings re-proven by code", "#b0412f"], ["fact", "Result fingerprints", "#5b6b2f"]];
+  ["finding", "Findings re-proven by code", "#b0412f"], ["fact", "Result fingerprints", "#5b6b2f"],
+  ["reference", "References (Crossref)", "#6b5a3a"]];
 const COLOR = Object.fromEntries(SHELVES.map(([k, , c]) => [k, c]));
 let CAT = null, sel = null;
 const now = Date.now();
@@ -185,6 +186,7 @@ function slip(e) {
   const row = (a, b) => { const r = add("div", "row"); const s1 = document.createElement("span"); s1.textContent = a; const i = document.createElement("i"); const s2 = document.createElement("b"); s2.textContent = b; r.append(s1, i, s2); };
   row("Shelf", e.kind);
   row("Source label", e.source_label || "none");
+  row("Contributed by", e.contributed_by || "the library's own crawler");
   row("Check", e.check.type.replace("_", " "));
   if (e.last_pass_at) row("Last passed", new Date(e.last_pass_at).toLocaleString([], {dateStyle: "medium", timeStyle: "short"}));
   row("Half-life", e.half_life_days + " days");

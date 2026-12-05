@@ -1,0 +1,60 @@
+note082 A2 | librarian 1.2 | crawled 2026-12-05T03:14:40Z
+  PASS  'P1  HELD'                                         -> finding (want finding)
+  PASS  'P2: HELD'                                         -> finding (want finding)
+  PASS  'P3: CONFIRMED -- scan covered enough'             -> finding (want finding)
+  PASS  'B2 HELD'                                          -> finding (want finding)
+  PASS  'P10a REFUTED'                                     -> finding (want finding)
+  PASS  'VERDICT 7 of 8 as registered (P8 is --sabotage)'  -> verdict (want verdict)
+  PASS  'P3 THE TEST FAIL pred vs uniform'                 -> None (want None)
+  PASS  '[PASS] TypeA-1 verify, no fail path'              -> None (want None)
+  PASS  'controls: PASS'                                   -> None (want None)
+  PASS  'P1 kx > uniform FAIL'                             -> None (want None)
+  PASS  'SELFTEST PASS'                                    -> None (want None)
+  PASS  'P4 is the door'                                   -> None (want None)
+  PASS  'VERDICT PASS'                                     -> None (want None)
+PARSER SELFTEST 13 of 13
+  A2-P2 previously admitted estate findings/facts: 27; regenerated with the same id: 27; missing: []
+  new estate candidates: 22 (of 107 crawled)
+    + 2d45fa65a530 note    Principia note #082 is titled “The Veritas Library: admit only what could have failed, and measure the rot”.
+    + e5f4389bc56a finding Running scripts/note057_reference.py prints “P1: CONFIRMED -- loud exits 0 while printing 2 alarm words”: note 057's pre
+    + 6b6906bbabac finding Running scripts/note057_reference.py prints “P4: CONFIRMED -- a verification harness that pipes its subject cannot see t
+    + 5738859173ec finding Running scripts/note058_reference.py prints “P1: CONFIRMED”: note 058's prediction P1 CONFIRMED.
+    + 27be1da4cb66 finding Running scripts/note058_reference.py prints “P2: CONFIRMED -- scan covered enough of the estate to be informative (13 re
+    + 90354c797f62 finding Running scripts/note059_reference.py prints “P2 CONFIRMED, P3 REFUTED (kept). Amendment 4 gate: PASS.”: note 059's predi
+    + 63ec72fe080c fact    Running scripts/note064_reference.py prints its overall registered verdict “VERDICT  9 of 10 as registered”.
+    + a3210b26ee23 fact    Running scripts/note065_reference.py prints its overall registered verdict “VERDICT  7 of 8 as registered”.
+    + eecffa03c8f8 finding Running scripts/note066_reference.py prints “B1  HELD”: note 066's prediction B1 HELD.
+    + b41c2a05131c finding Running scripts/note066_reference.py prints “B2  HELD”: note 066's prediction B2 HELD.
+    + b959a41f7e99 finding Running scripts/note066_reference.py prints “B3  REFUTED”: note 066's prediction B3 REFUTED.
+    + e56c7fd65447 finding Running scripts/note066_reference.py prints “B4  HELD”: note 066's prediction B4 HELD.
+    + 29c8648ab410 fact    Running scripts/note066_reference.py prints its overall registered verdict “VERDICT 3 of 4 as registered (B5 is --sabota
+    + 404d9b5c3384 fact    Running scripts/note067_reference.py prints its overall registered verdict “VERDICT 5 of 6 as registered (P7 is --sabota
+    + d28fa3755191 finding Running scripts/note078_reference.py prints “P1: HELD”: note 078's prediction P1 HELD.
+    + ebadb23d12af finding Running scripts/note078_reference.py prints “P2: HELD”: note 078's prediction P2 HELD.
+    + 69b13cb48165 finding Running scripts/note078_reference.py prints “P3: HELD”: note 078's prediction P3 HELD.
+    + 21f48ae97bbc finding Running scripts/note078_reference.py prints “P4: HELD”: note 078's prediction P4 HELD.
+    + aa7217f69cc1 finding Running scripts/note078_reference.py prints “P5: HELD”: note 078's prediction P5 HELD.
+    + 931bb84638e2 fact    Running scripts/note078_reference.py prints its overall registered verdict “VERDICT 5 of 5 as registered”.
+    + e7932abfd531 fact    Running scripts/note081_reference.py prints its overall registered verdict “VERDICT 7 of 7 as registered (P8 is --sabota
+    + 0870dce0f026 fact    Running scripts/note082_reference.py prints its overall registered verdict “VERDICT 5 of 7 as registered (P8 is --sabota
+  A2-P3 first-pass admission of new candidates: 22/22 = 1.0000
+  A2-P4 scripts with an admitted finding or VERDICT fact: before 4, after 11
+    scripts/note056_reference.py
+    scripts/note057_reference.py
+    scripts/note058_reference.py
+    scripts/note059_reference.py
+    scripts/note064_reference.py
+    scripts/note065_reference.py
+    scripts/note066_reference.py
+    scripts/note067_reference.py
+    scripts/note078_reference.py
+    scripts/note081_reference.py
+    scripts/note082_reference.py
+  A2-P5 must-not lines parse to nothing (the parser takes no sabotage switch, so this is true by construction)
+  A2-P1  HELD
+  A2-P2  HELD
+  A2-P3  HELD
+  A2-P4  HELD
+  A2-P5  HELD
+VERDICT 5 of 5 as registered
+catalog: {'FRESH': 213, 'REJECTED': 25, 'UNREACHABLE': 2}

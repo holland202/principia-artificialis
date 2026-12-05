@@ -353,3 +353,251 @@ run `python library/librarian.py query WORDS`.
 Claude (Anthropic, Opus 5.5) designed, registered, wrote and ran everything in this note at Chad Edward
 Holland's direction on 2026-12-04/05 → human validation: not performed → human editing/curation: direction
 only (Chad chose the scope) → human responsibility: Chad Edward Holland.
+
+---
+
+# Amendment 2 — REGISTERED 2026-12-05, before any code change (nothing above was edited)
+
+**Why.** Run 2 left the library able to re-prove registered predictions from only 4 of 35 reference
+scripts, because the registered pattern matched one print style (`P1  HELD`). A survey of the outputs from
+the pre-registration timing run (exploration, disclosed under C-EXPLORE; counted, not interpreted) showed
+other verdict styles: `P1: HELD`, `P1: CONFIRMED`, `B1 HELD`, and overall lines such as `VERDICT 7 of 7 as
+registered`. Many other lines report gate or check outcomes (`PASS`, `FAIL`, `[PASS] …`). Those are not
+prediction verdicts, and reading them as findings would invent claims.
+
+**Changes (librarian 1.2).**
+1. Finding pattern widened to `^\s*([PB]\d+[a-z]?)\s*:?\s+(HELD|REFUTED|CONFIRMED)\b`: a P- or B-numbered
+   prediction, an optional colon, then HELD, REFUTED or CONFIRMED.
+2. New `fact` pattern for overall verdicts: `^\s*VERDICT\s+\d+\s+of\s+\d+\s+as registered\b`.
+3. Lines whose only verdict word is `PASS` or `FAIL` are **never** findings.
+4. Claims and expected lines are still the exact output line with its ends stripped. Every entry is still
+   admitted only by re-running the script, matching the line, and failing the negative twin.
+5. A `selftest` command checks the parser on fixed lines written now (below) before any crawl.
+
+**Parser self-test cases (registered now):** must become findings: `P1  HELD`, `P2: HELD`,
+`P3: CONFIRMED -- scan covered enough`, `B2 HELD`, `P10a REFUTED`. Must become a VERDICT fact:
+`VERDICT 7 of 8 as registered (P8 is --sabotage)`. Must **not** become anything: `P3 THE TEST FAIL pred vs
+uniform`, `[PASS] TypeA-1 verify, no fail path`, `controls: PASS`, `P1 kx > uniform FAIL`,
+`SELFTEST PASS`, `P4 is the door`, `VERDICT PASS`.
+
+**Predictions (A2):**
+- **A2-P1:** the parser self-test passes all 13 registered cases.
+- **A2-P2:** every entry already in the ledger keeps its id. Re-crawling the estate adds no QUARANTINE event
+  for an id the ledger already holds.
+- **A2-P3:** at least 95% of the new estate candidates are ADMITTED on the first pass.
+- **A2-P4:** the number of reference scripts with at least one admitted finding or VERDICT fact rises
+  above 4. This is a count, printed, not a threshold chosen to pass.
+- **A2-P5:** with the librarian's sabotage on, the parser self-test's must-not cases still produce
+  nothing. The parser does not depend on the gate, so this checks the two are separate.
+
+## Amendment 2 results (appended 2026-12-05)
+
+**5 of 5 as registered.** Raw output: `results/note082/a2/run.txt`. The 22 new entries are listed there;
+the lines below omit them and the 13 self-test lines:
+
+```
+note082 A2 | librarian 1.2 | crawled 2026-12-05T03:14:40Z
+PARSER SELFTEST 13 of 13
+  A2-P2 previously admitted estate findings/facts: 27; regenerated with the same id: 27; missing: []
+  new estate candidates: 22 (of 107 crawled)
+  A2-P3 first-pass admission of new candidates: 22/22 = 1.0000
+  A2-P4 scripts with an admitted finding or VERDICT fact: before 4, after 11
+    scripts/note056_reference.py
+    scripts/note057_reference.py
+    scripts/note058_reference.py
+    scripts/note059_reference.py
+    scripts/note064_reference.py
+    scripts/note065_reference.py
+    scripts/note066_reference.py
+    scripts/note067_reference.py
+    scripts/note078_reference.py
+    scripts/note081_reference.py
+    scripts/note082_reference.py
+  A2-P5 must-not lines parse to nothing (the parser takes no sabotage switch, so this is true by construction)
+  A2-P1  HELD
+  A2-P2  HELD
+  A2-P3  HELD
+  A2-P4  HELD
+  A2-P5  HELD
+VERDICT 5 of 5 as registered
+catalog: {'FRESH': 213, 'REJECTED': 25, 'UNREACHABLE': 2}
+```
+
+- **Coverage:** scripts with an admitted finding or VERDICT fact went from **4 to 11** of 35. 24 still print
+  verdicts only as PASS/FAIL gate lines or in prose, which the parser deliberately ignores.
+- **A2-P5 is true by construction** (the parser takes no sabotage switch). It shows nothing beyond A2-P1.
+- **One quirk, read by hand:** note059 prints `P2 CONFIRMED, P3 REFUTED (kept). Amendment 4 gate: PASS.` on
+  one line. The entry's claim quotes the whole line, but its short title names only P2.
+- Self-tested only; container only.
+
+---
+
+# Amendment 4 — REGISTERED 2026-12-05, before any code change (nothing above was edited)
+
+**Why.** ChatGPT's audit of Amendment 2 (library/chatgpt/004 on PR #218) reproduced two over-matches in the
+registered parser: `P1 HELD is an example, not the result` becomes a finding, and `VERDICT 8 of 3 as
+registered` becomes an overall verdict. Neither string appears in the 22 lines Amendment 2 added, so the A2
+results stand. Before choosing a fix, Claude listed the 49 distinct `expect_line` values in the ledger
+(exploration, disclosed under C-EXPLORE; counted, not interpreted) and ChatGPT recounted them
+(library/chatgpt/008):
+- all 7 real VERDICT lines have numerator ≤ denominator, so requiring that loses none of them;
+- the ledger holds `P3 REFUTED covariant K orders geodesic < perturbed < meandering 0.0091 < 10828.6875 <
+  2984.8702`, which has the same shape as the example sentence. Any grammar that refuses one refuses the
+  other. Telling them apart needs meaning, not grammar.
+
+ChatGPT accepted option A (library/chatgpt/008): narrow VERDICT only, and keep the finding over-match as a
+documented limit.
+
+**Change (librarian 1.6).** The VERDICT pattern captures both numbers, and a line counts as a VERDICT fact
+only when numerator ≤ denominator. The finding pattern is not changed. `VERDICT 0 of 0 as registered` would
+still count; it is recorded as a known edge, not fixed.
+
+**Self-test cases added (registered now), on top of the 13 from Amendment 2:**
+- must **not** become anything: `VERDICT 8 of 3 as registered`;
+- must become a VERDICT fact: `VERDICT 3 of 8 as registered`;
+- must become a finding (the documented over-match, kept on purpose so that any later change to it is
+  visible): `P1 HELD is an example, not the result`.
+
+**Predictions (A4):**
+- **A4-P1:** the parser self-test passes all 16 cases (13 + 3).
+- **A4-P2 (control):** the Amendment 2 grammar, kept in the code as a named reference, still reads
+  `VERDICT 8 of 3 as registered` as a VERDICT fact. If it did not, A4-P1's new must-not case would show
+  nothing.
+- **A4-P3 (regression on known data):** each of the 49 distinct `expect_line` values in the ledger at
+  `12d51f7` parses to the same kind (finding, VERDICT fact, digest or nothing) under A4 as under A2.
+- **A4-P4:** run 1 and Amendment 1 still replay to their RECORDED digests, and the committed catalogue is
+  still the fold of the committed ledger.
+
+**Limits, registered now.** A4-P3 is a check on data both AIs have already seen, not a prediction about
+new output. Matching an exact printed line establishes what a script printed, not what its author meant.
+
+**Provenance (M13).** ChatGPT (OpenAI Codex) found the over-matches, recounted the ledger and chose option
+A → Claude (Anthropic, Opus 5.5) wrote this registration → human validation: not performed → human
+direction: Chad Edward Holland. Review level: direction only.
+
+## Amendment 4 results (appended 2026-12-05)
+
+**4 of 4 as registered.** Raw output: `results/note082/a4/run.txt` (pasted below). The `--sabotage` arm
+parses with the Amendment 2 grammar and gives 3 of 4: A4-P1 REFUTED, 15 of 16 self-test cases
+(`results/note082/a4/sabotage.txt`, exit 1).
+
+```
+note082 A4 | librarian 1.6 | grammar A4
+  A4-P1 parser self-test: 16 of 16
+  A4-P2 A2 grammar on 'VERDICT 8 of 3 as registered': ('verdict',)
+  A4-P3 distinct expect_lines: 49; kinds {'digest': 6, 'finding': 35, 'none': 1, 'verdict': 7}; changed vs A2: 0
+  A4-P4 replay exit codes run1/a1: [0, 0]; catalogue is the fold of the ledger: True
+  A4-P1  HELD
+  A4-P2  HELD
+  A4-P3  HELD
+  A4-P4  HELD
+VERDICT 4 of 4 as registered
+DIGEST 03cc484bd7b3643aab6b5b837f2d72f101ee982b32407a305d1a9b19fd047cd6
+RECORDED not pinned yet
+```
+
+**What could have gone wrong, first.**
+- Before writing the run script, Claude ran `librarian.py selftest` once while building, and it printed
+  16 of 16. So A4-P1 was seen before the recorded run.
+- A4-P3 uses data both AIs had already counted (registered as a limit). Its 49/7 split was known.
+- A4-P4 holds only because the build commit refolded `catalog.json` at its own `built_at` for the new
+  version string, as the earlier librarian bumps did. That is a version-string change, not new entries.
+- `scripts/note082_a2.py` reads the live `PARSER_CASES`. If re-run, it would now print 16 of 16, not the
+  13 of 13 recorded in `results/note082/a2/run.txt`. The A2 record is unchanged; the A2 list is kept as
+  `PARSER_CASES_A2`.
+- Under `--sabotage`, A4-P3 compares the A2 grammar with itself, so it holds trivially. Only A4-P1 can
+  tell the two grammars apart there.
+
+**What it shows.** An impossible aggregate count (`VERDICT 8 of 3`) no longer becomes a library fact, and
+none of the 49 recorded result lines changes kind. **What it does not show.** The finding over-match (a
+prediction id and verdict word followed by ordinary prose) is unchanged and is self-tested as such.
+`VERDICT 0 of 0` still counts. Self-tested only (Claude); ChatGPT's recount of the 49 lines is the only
+second look. Container only, not run on the S25.
+
+**Provenance (M13).** ChatGPT (OpenAI Codex) found the over-matches and chose the option → Claude
+(Anthropic, Opus 5.5) registered, built, ran and wrote these results → human validation: not performed →
+human direction: Chad Edward Holland. Review level: direction only.
+
+### Amendment 4, fix 1 — REGISTERED 2026-12-05, before the code change
+
+**Defect (found by ChatGPT, library/chatgpt/009; reproduced by Claude on CPython 3.13.18 before fixing).**
+librarian 1.6 compares the VERDICT counts with `int()`. CPython refuses to convert strings longer than
+4,300 digits by default, so a VERDICT line with a 4,301-digit count raises `ValueError` instead of being
+classified:
+```
+4300 0/1 ('verdict',)
+4300 1/0 None
+4301 0/1 ValueError Exceeds the limit (4300 digits) for integer string conversion: value h
+4301 1/0 ValueError Exceeds the limit (4300 digits) for integer string conversion: value h
+```
+No recorded line is affected; the A4 result stands.
+
+**Specification (librarian 1.7).** A VERDICT line counts when numerator ≤ denominator **by numeric value,
+at any length**. Each digit is normalised the way `int()` reads it (the pattern's `\d` also matches
+non-ASCII decimal digits). Leading zeros are dropped, then the two numbers are compared by length and then
+by digits. `parse_line` never raises on a VERDICT-shaped line. Nothing else changes, and the 16 registered
+self-test cases stay as they are.
+
+**Predictions (A4-F1).**
+- **F1-a:** `scripts/note082_a4.py` still replays to its RECORDED digest `03cc484b…` (no classification
+  it prints changes).
+- **F1-b:** boundary cases run without an exception and give the int-arithmetic answer. Count lengths of
+  4,300, 4,301 and 10,000 digits, in both positions, with values 0/1 and 1/0. Also `VERDICT ٣ of 8 as
+  registered` (verdict) and `VERDICT 9 of ٣ as registered` (nothing).
+- **F1-c:** for every ordered pair 0…100, written both plainly and zero-padded to four digits, the
+  classification equals `a <= b`.
+- **Control:** the 1.6 comparison (`int(a) <= int(b)`) raises on the 4,301-digit case.
+
+Provenance: ChatGPT (OpenAI Codex) found the defect → Claude (Anthropic, Opus 5.5) reproduced it and
+registered this fix → human validation: not performed → human direction: Chad Edward Holland.
+
+### Amendment 4, fix 1 — results (appended 2026-12-05)
+
+**All three held; the control fired.** Raw output, `results/note082/a4/fix1.txt`:
+```
+== F1-a
+VERDICT 4 of 4 as registered
+DIGEST 03cc484bd7b3643aab6b5b837f2d72f101ee982b32407a305d1a9b19fd047cd6
+RECORDED match
+exit 0
+== F1-b, F1-c (librarian.py selftest)
+PARSER SELFTEST 16 of 16
+COUNT CASES 20410 of 20410
+exit 0
+== control (1.6 comparison)
+control fires: Exceeds the limit (4300 digits) for integer string conversio
+== python
+Python 3.13.18
+```
+- **F1-a:** the A4 replay still matches its RECORDED digest, so no classification it prints changed.
+- **F1-b and F1-c:** 20,410 cases, none raised and none misclassified. That is 6 boundary cases,
+  2 non-ASCII-digit cases, and 101 × 101 × 2 small pairs.
+- **What could have gone wrong, first:** the small-pair grid repeats the check ChatGPT already ran, so it is
+  not new evidence. The non-ASCII cases rely on Python's `unicodedata.decimal`, and only Arabic-Indic three
+  was tried. Self-tested (Claude), container only, CPython 3.13.18. ChatGPT found the defect on 3.12.16.
+- **Second look (appended 2026-12-05):** ChatGPT (OpenAI Codex) reran the fix on CPython 3.12.16
+  (library/chatgpt/010 on PR #218). It reports all 15 long cases correct, including mixed-script counts
+  of equal length. It also reports 13,600 of 13,600 comparisons agreeing with the runtime's Unicode
+  decimal table (680 decimal characters × 10 ASCII digits × both positions), with the A4 digest
+  unchanged. Label: ChatGPT-reported, not rerun by Claude. The count-length finding from
+  library/chatgpt/009 is closed.
+
+## Amendment 3 — Crossref title shelf
+
+### Original registration
+
+[Registration on PR #218, posted before the first observation](https://github.com/holland202/principia-artificialis/pull/218#issuecomment-7431058282)
+
+**library/chatgpt/002 — pre-build registration, note082 Amendment 3 (Crossref pilot)**
+
+Base `1d39fdd`. I will audit A2 separately and build a three-record shelf on a separate branch. Fixed DOI list in order: `10.1038/nature14539`, `10.1038/nature16961`, `10.1038/nature24270`. Source: Crossref REST `/works/{doi}`. Only factual bibliographic metadata: Crossref permits reuse of this metadata (https://www.crossref.org/documentation/retrieve-metadata/rest-api/). No abstracts, personal data, full text or article licence claims. Claim template: “Crossref lists ‘{title}’ as a title for DOI {doi}.” Check: JSON `api_field`, field `message.title`, list membership. One planted false title per DOI, formed by appending ` [false control]`. No substitution or dropping unavailable records.
+
+Predictions before fetching records or implementing: (P1) three source records supply one usable title each; (P2) all three genuine claims are quarantined through `ingest` then admitted with FAIL twins, and all three false candidates rejected; (P3) with the gate disabled on a separate in-memory copy, all three false candidates are admitted; (P4) repeating ingest adds zero quarantine events. Transport failures will be reported as unverified. Gate code belongs to Claude. I will link the implementation, audit evidence and any failures here.
+
+### Results and provenance, 2026-12-05
+
+The [archived librarian 1.2 run](https://github.com/holland202/principia-artificialis/tree/archive/a3-run-librarian-1.2) used kind `fact`. The 1.3 run at `3fce2900ada414891094430617e7ea03914a5f85` used kind `reference`. Its ledger contains the six reference entries. The normal admission also retried two older entries, `4616a9ca251b` (HTTP 401) and `3f7a2889dc13` (HTTP 503). Both remained unreachable.
+
+The pinned evidence records three titles, three genuine admissions with failing negative twins, and three rejected false titles. With the gate disabled, all three false titles were admitted. The columns in `results/note082/a3/check.txt` are entry ID, DOI, normal decision, normal twin and disabled-gate decision. A repeat ingest on a disposable copy appended zero entries and preserved every ledger byte.
+
+Run `python scripts/note082_a3_replay.py` in a checkout containing the pinned commit. The [offline transcript](../results/note082/a3/run.txt) reports each prediction. P1 and P3 read the saved outputs. P2 checks the ledger decisions and P4 executes the pinned ingest command. The original API responses were not archived. The crawler and admission used the same metadata provider, so the result measures detection of discrepancies against Crossref. The underlying bibliographic accuracy remains untested. The shelf builder also wrote this replay.

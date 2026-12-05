@@ -1,0 +1,13 @@
+Offline evidence replay at 3fce2900ada414891094430617e7ea03914a5f85
+P1 reads saved crawler output. P3 reads saved disabled-gate decisions.
+P1 10.1038/nature14539 Deep learning
+P3 gate off 56bdb83ac897 ['ADMIT']
+P1 10.1038/nature16961 Mastering the game of Go with deep neural networks and tree search
+P3 gate off f283b7989c79 ['ADMIT']
+P1 10.1038/nature24270 Mastering the game of Go without human knowledge
+P3 gate off 5e5ccd82be27 ['ADMIT']
+P4 candidates 6, new to quarantine 0 (contributed by ChatGPT (OpenAI Codex, GPT-6)) exit 0
+A3-P1 HELD
+A3-P2 HELD
+A3-P3 HELD
+A3-P4 HELD

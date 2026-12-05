@@ -9,6 +9,8 @@ to fail. Standard library only; runs in Termux, CI and the container.
   python library/librarian.py recheck                        re-run checks on admitted entries
   python library/librarian.py fold                           rebuild catalog.json from the ledger
   python library/librarian.py query WORDS...                 search the catalogue (for agents and people)
+  python library/librarian.py ingest FILE.json --by NAME     a contributor's candidates -> QUARANTINE
+  python library/librarian.py selftest                       the verdict parser's registered cases
 
 Design (registered in research_notes/note082_veritas_library.md):
   * The ledger (library/ledger.jsonl) is append-only. The catalogue is a fold of it.
@@ -32,6 +34,7 @@ import subprocess
 import sys
 import time
 import urllib.error
+import unicodedata
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -39,10 +42,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 LEDGER = os.path.join(HERE, "ledger.jsonl")
 CATALOG = os.path.join(HERE, "catalog.json")
-VERSION = "librarian 1.1"
+VERSION = "librarian 1.7"
 
 HALF_LIFE_DAYS = {"reproduce": 30.0, "file_contains": 30.0, "api_field": 90.0}
 CHECK_TYPES = ("reproduce", "file_contains", "api_field", "exists")
+KINDS = ("paper", "model", "dataset", "note", "finding", "fact", "reference")  # shelves in library.html
 TWIN_SUFFIX = " ≠"
 UA = "VeritasLibrary/1.0 (Principia Artificialis note082; https://github.com/holland202/principia-artificialis)"
 REPRODUCE_TIMEOUT = 900
@@ -343,8 +347,87 @@ def write_catalog(cat, path=CATALOG):
 # crawlers -> candidates (never admitted directly)
 # --------------------------------------------------------------------------
 
-FINDING = re.compile(r"^\s*(P\d+[a-z]?)\s+(HELD|REFUTED)\b")
+FINDING = re.compile(r"^\s*([PB]\d+[a-z]?)\s*:?\s+(HELD|REFUTED|CONFIRMED)\b")  # Amendment 2
 DIGEST = re.compile(r"^\s*DIGEST\s+([0-9a-f]{16,})\s*$")
+VERDICT_A2 = re.compile(r"^\s*VERDICT\s+\d+\s+of\s+\d+\s+as registered\b")  # Amendment 2, kept as the A4 control
+VERDICT = re.compile(r"^\s*VERDICT\s+(\d+)\s+of\s+(\d+)\s+as registered\b")  # Amendment 4: numerator <= denominator
+
+
+def parse_line(ln, grammar="A4"):
+    """('finding', id, verdict) | ('digest', hex) | ('verdict',) | None. PASS/FAIL alone is never a finding.
+    grammar="A2" reproduces the Amendment 2 parser exactly (the Amendment 4 control)."""
+    m = FINDING.match(ln)
+    if m:  # unchanged in A4; the over-match on prose after the verdict word is a documented limit
+        return ("finding", m.group(1), m.group(2))
+    d = DIGEST.match(ln)
+    if d:
+        return ("digest", d.group(1))
+    if grammar == "A2":
+        return ("verdict",) if VERDICT_A2.match(ln) else None
+    v = VERDICT.match(ln)
+    if v and count_le(v.group(1), v.group(2)):
+        return ("verdict",)
+    return None
+
+
+def count_le(a, b):
+    """a <= b for two strings of decimal digits, by value, at any length (A4 fix 1: int() refuses more
+    than 4,300 digits by default). Digits are read as int() reads them, so non-ASCII decimals count."""
+    a = "".join(str(unicodedata.decimal(ch)) for ch in a).lstrip("0") or "0"
+    b = "".join(str(unicodedata.decimal(ch)) for ch in b).lstrip("0") or "0"
+    return (len(a), a) <= (len(b), b)
+
+
+def count_cases():
+    """A4 fix 1, F1-b and F1-c as registered. Returns (passed, total, failures)."""
+    cases = []
+    for n in (4300, 4301, 10000):
+        z = "0" * (n - 1)
+        cases += [("VERDICT %s0 of %s1 as registered" % (z, z), "verdict"),
+                  ("VERDICT %s1 of %s0 as registered" % (z, z), None)]
+    cases += [("VERDICT \u0663 of 8 as registered", "verdict"), ("VERDICT 9 of \u0663 as registered", None)]
+    for a in range(101):
+        for b in range(101):
+            want = "verdict" if a <= b else None
+            cases += [("VERDICT %d of %d as registered" % (a, b), want),
+                      ("VERDICT %04d of %04d as registered" % (a, b), want)]
+    bad = []
+    for line, want in cases:
+        try:
+            got = parse_line(line)
+            got = got[0] if got else None
+        except Exception as e:  # the registered property: never raises
+            got = "raised %s" % type(e).__name__
+        if got != want:
+            bad.append((line[:60], want, got))
+    return len(cases) - len(bad), len(cases), bad
+
+
+PARSER_CASES = [  # registered in note082 Amendment 2, before the code
+    ("P1  HELD", "finding"), ("P2: HELD", "finding"), ("P3: CONFIRMED -- scan covered enough", "finding"),
+    ("B2 HELD", "finding"), ("P10a REFUTED", "finding"),
+    ("VERDICT 7 of 8 as registered (P8 is --sabotage)", "verdict"),
+    ("P3 THE TEST FAIL pred vs uniform", None), ("[PASS] TypeA-1 verify, no fail path", None),
+    ("controls: PASS", None), ("P1 kx > uniform FAIL", None), ("SELFTEST PASS", None),
+    ("P4 is the door", None), ("VERDICT PASS", None),
+]
+PARSER_CASES_A2 = list(PARSER_CASES)
+PARSER_CASES = PARSER_CASES_A2 + [  # registered in note082 Amendment 4, before the code
+    ("VERDICT 8 of 3 as registered", None), ("VERDICT 3 of 8 as registered", "verdict"),
+    ("P1 HELD is an example, not the result", "finding"),  # documented over-match, kept on purpose
+]
+
+
+def parser_selftest():
+    ok = 0
+    for line, want in PARSER_CASES:
+        got = parse_line(line)
+        kind = got[0] if got else None
+        good = kind == want
+        ok += good
+        print("  %s  %-50r -> %s (want %s)" % ("PASS" if good else "FAIL", line, kind, want))
+    print("PARSER SELFTEST %d of %d" % (ok, len(PARSER_CASES)))
+    return ok == len(PARSER_CASES)
 
 
 def ci_cmd(script):
@@ -392,17 +475,19 @@ def crawl_estate(observer):
         num = s[4:7]
         label = (notes.get(num) or [("", "", "")])[0][0]
         for ln in obs["lines"]:
-            m = FINDING.match(ln)
-            d = DIGEST.match(ln)
-            if m:
-                claim = "Running %s prints “%s”: note %s's prediction %s %s." % (
-                    rel, ln, num, m.group(1), m.group(2))  # Amendment 1: exact line, ends stripped
-                kind, title = "finding", "note %s %s %s" % (num, m.group(1), m.group(2))
-            elif d:
-                claim = "Running %s prints the result fingerprint %s." % (rel, d.group(1))
-                kind, title = "fact", "note %s digest %s…" % (num, d.group(1)[:12])
-            else:
+            got = parse_line(ln)  # Amendment 2
+            if got is None:
                 continue
+            if got[0] == "finding":
+                claim = "Running %s prints “%s”: note %s's prediction %s %s." % (
+                    rel, ln, num, got[1], got[2])  # Amendment 1: exact line, ends stripped
+                kind, title = "finding", "note %s %s %s" % (num, got[1], got[2])
+            elif got[0] == "digest":
+                claim = "Running %s prints the result fingerprint %s." % (rel, got[1])
+                kind, title = "fact", "note %s digest %s…" % (num, got[1][:12])
+            else:
+                claim = "Running %s prints its overall registered verdict “%s”." % (rel, ln)
+                kind, title = "fact", "note %s verdict" % num
             cands.append({"kind": kind, "claim": claim, "title": title,
                           "source": {"url": "https://github.com/holland202/principia-artificialis/blob/main/" + rel,
                                      "ref": rel},
@@ -471,6 +556,59 @@ def quarantine_events(cands, at, extra=None):
     return out
 
 
+def _text(v):
+    return isinstance(v, str) and bool(v.strip())
+
+
+def _str(v):  # an expected value may be empty: emptiness is the gate's vacuity rule to record, not intake's
+    return isinstance(v, str)
+
+
+CHECK_FIELDS = {  # librarian 1.4: required fields per check type, with the type each must have
+    "reproduce": {"cmd": lambda v: isinstance(v, list) and bool(v) and all(_text(x) for x in v),
+                  "expect_line": _str},
+    "file_contains": {"path": _text, "text": _str},
+    "api_field": {"url": lambda v: _text(v) and v.startswith(("https://", "http://")), "field": _text,
+                  "equals": _str, "format": lambda v: v in ("json", "atom")},
+    "exists": {"url": lambda v: _text(v) and v.startswith(("https://", "http://"))},
+}
+
+
+def candidate_problems(c):
+    """Why a contributed candidate cannot enter quarantine (empty list: it can). Intake only: whether a
+    well-formed claim is true is the gate's question, not this one's."""
+    if not isinstance(c, dict):
+        return ["not an object"]
+    out = ["missing or empty %r" % k for k in ("kind", "claim", "title") if not _text(c.get(k))]
+    if c.get("kind") not in KINDS:
+        out.append("kind %r is not a shelf %s" % (c.get("kind"), KINDS))
+    src = c.get("source")
+    if not (isinstance(src, dict) and _text(src.get("url")) and _text(src.get("ref"))):
+        out.append("source needs non-empty url and ref")
+    chk = c.get("check")
+    if not isinstance(chk, dict) or not isinstance(chk.get("type"), str) or chk["type"] not in CHECK_FIELDS:
+        out.append("check.type must be one of %s" % (tuple(CHECK_FIELDS),))
+    else:
+        for k, ok in CHECK_FIELDS[chk["type"]].items():
+            if k == "format" and k not in chk:
+                continue  # api_field format defaults to json
+            if not ok(chk.get(k)):
+                out.append("check.%s missing or wrong type for %s" % (k, chk["type"]))
+    return out
+
+
+def first_seen(qevents, events):
+    """Quarantine events whose id is in neither the ledger nor earlier in the same batch (librarian 1.3:
+    1.2 deduplicated only against the ledger, so one file holding a candidate twice wrote it twice)."""
+    known = {e["id"] for e in events if e["event"] == "QUARANTINE"}
+    out = []
+    for q in qevents:
+        if q["id"] not in known:
+            known.add(q["id"])
+            out.append(q)
+    return out
+
+
 def admit_pending(events, observer, at, sabotage=False):
     """Decide every entry still in quarantine (or unreachable). Returns new events."""
     cat = fold(events, parse_iso(at))
@@ -528,6 +666,31 @@ def main(argv):
     at = iso(now)
     events = read_ledger()
     obs = Observer()
+    if cmd == "ingest":  # a contributor's crawler hands in candidates; only the gate can admit them
+        if len(rest) < 2 or rest[1] != "--by":
+            print("usage: librarian.py ingest CANDIDATES.json --by 'Name (model)'", file=sys.stderr)
+            return 2
+        by = rest[2] if len(rest) > 2 else ""
+        with open(rest[0], encoding="utf-8") as f:
+            cands = json.load(f)
+        if not isinstance(cands, list):
+            print("refused: the file must hold a JSON array of candidates, not %s" % type(cands).__name__,
+                  file=sys.stderr)
+            return 2
+        bad = [(i, why) for i, c in enumerate(cands) for why in candidate_problems(c)[:1]]
+        if bad or not by.strip():
+            print("refused: malformed candidates %s%s" % (bad[:10], "" if by.strip() else "; --by is required"),
+                  file=sys.stderr)
+            return 2
+        new = first_seen(quarantine_events(cands, at, extra={"contributed_by": by}), events)
+        append(new)
+        print("candidates %d, new to quarantine %d (contributed by %s)" % (len(cands), len(new), by))
+        return 0
+    if cmd == "selftest":
+        ok = parser_selftest()
+        passed, total, bad = count_cases()
+        print("COUNT CASES %d of %d%s" % (passed, total, "" if not bad else " FAILED: %r" % bad[:5]))
+        return 0 if ok and not bad else 1
     if cmd == "crawl":
         which = rest[0] if rest else "all"
         cands = []
@@ -539,8 +702,7 @@ def main(argv):
             c, skipped = crawl_hf()
             cands += c
             print("hf items without a license tag (skipped):", skipped)
-        known = {e["id"] for e in events if e["event"] == "QUARANTINE"}
-        new = [q for q in quarantine_events(cands, at) if q["id"] not in known]
+        new = first_seen(quarantine_events(cands, at), events)
         append(new)
         print("candidates %d, new to quarantine %d" % (len(cands), len(new)))
         return 0

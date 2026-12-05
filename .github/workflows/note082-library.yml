@@ -34,5 +34,57 @@ jobs:
           assert L.catalog_digest(again) == L.catalog_digest(cat), "catalog.json does not match the ledger"
           print("catalog matches ledger:", cat["counts"])
           PY
+      - name: librarian parser self-test (Amendments 2 and 4, 16 registered cases)
+        run: python library/librarian.py selftest
+      - name: ingest gate (librarian 1.3-1.4) - one event per id per batch; malformed input refused
+        run: |
+          python - <<'PY'
+          import json, os, subprocess, sys, tempfile
+          sys.path.insert(0, "library")
+          import librarian as L
+          c = {"kind": "reference", "claim": "c", "title": "t", "source": {"url": "u", "ref": "r"},
+               "check": {"type": "file_contains", "path": "x", "text": "y"}}
+          q = L.quarantine_events([c, c], "2026-12-05T00:00:00Z")
+          assert len(L.first_seen(q, [])) == 1, "a duplicated candidate was written twice"
+          assert len(L.first_seen(q, q[:1])) == 0, "a candidate already in the ledger was written again"
+          naive = [x for x in q if x["id"] not in set()]  # the 1.2 rule: dedupe against the ledger only
+          assert len(naive) == 2, "control: the 1.2 rule must be able to write the duplicate"
+          d = tempfile.mkdtemp()
+          bad = dict(c, kind="not-a-shelf")
+          json.dump([bad], open(os.path.join(d, "c.json"), "w"))
+          r = subprocess.run([sys.executable, "library/librarian.py", "ingest", os.path.join(d, "c.json"),
+                              "--by", "CI"], capture_output=True, text=True)
+          assert r.returncode == 2 and "malformed" in r.stderr, (r.returncode, r.stderr)
+          # librarian 1.4 (library/chatgpt/004): the file must be an array; each check carries its own fields
+          for body, why in (({}, "a JSON object is not a batch"),
+                            ([dict(c, check={"type": "api_field"})], "api_field without url/field/equals"),
+                            # librarian 1.5 (library/chatgpt/006): unhashable check.type refused, not a traceback
+                            ([dict(c, check={"type": [], "url": "https://x", "field": "f", "equals": "e"})],
+                             "check.type is a list"),
+                            ([dict(c, check={"type": {}, "url": "https://x", "field": "f", "equals": "e"})],
+                             "check.type is an object")):
+              json.dump(body, open(os.path.join(d, "c.json"), "w"))
+              r = subprocess.run([sys.executable, "library/librarian.py", "ingest", os.path.join(d, "c.json"),
+                                  "--by", "CI"], capture_output=True, text=True)
+              assert r.returncode == 2 and "refused" in r.stderr, (why, r.returncode, r.stderr)
+          ents = [e["entry"] for e in L.read_ledger() if e["event"] == "QUARANTINE"]
+          assert ents and not [e for e in ents if L.candidate_problems(e)], "intake would refuse a ledger entry"
+          print("ingest gate ok: duplicate written once, unknown kind, non-array and incomplete checks refused;",
+                len(ents), "ledger candidates pass intake; control fires")
+          PY
+      - name: Amendment 4 replays to RECORDED; --sabotage (A2 grammar) must exit 1
+        run: |
+          python scripts/note082_a4.py
+          set +e; python scripts/note082_a4.py --sabotage; test "$?" -eq 1 || exit 1
+      - name: A4 fix 1 control - the 1.6 int() comparison raises on a 4,301-digit count
+        run: |
+          python - <<'PY'
+          z = "0" * 4300 + "1"
+          try:
+              int(z) <= int("0")
+              raise SystemExit("control did not fire: int() accepted 4,301 digits on this interpreter")
+          except ValueError:
+              print("control fires: int() refuses 4,301 digits")
+          PY
       - name: query works offline
         run: python library/librarian.py query attention
