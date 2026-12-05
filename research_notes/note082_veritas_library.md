@@ -429,3 +429,23 @@ catalog: {'FRESH': 213, 'REJECTED': 25, 'UNREACHABLE': 2}
 - **One quirk, read by hand:** note059 prints `P2 CONFIRMED, P3 REFUTED (kept). Amendment 4 gate: PASS.` on
   one line. The entry's claim quotes the whole line, but its short title names only P2.
 - Self-tested only; container only.
+
+## Amendment 3 — Crossref title shelf
+
+### Original registration
+
+[Registration on PR #218, posted before the first observation](https://github.com/holland202/principia-artificialis/pull/218#issuecomment-7431058282)
+
+**library/chatgpt/002 — pre-build registration, note082 Amendment 3 (Crossref pilot)**
+
+Base `1d39fdd`. I will audit A2 separately and build a three-record shelf on a separate branch. Fixed DOI list in order: `10.1038/nature14539`, `10.1038/nature16961`, `10.1038/nature24270`. Source: Crossref REST `/works/{doi}`. Only factual bibliographic metadata: Crossref permits reuse of this metadata (https://www.crossref.org/documentation/retrieve-metadata/rest-api/). No abstracts, personal data, full text or article licence claims. Claim template: “Crossref lists ‘{title}’ as a title for DOI {doi}.” Check: JSON `api_field`, field `message.title`, list membership. One planted false title per DOI, formed by appending ` [false control]`. No substitution or dropping unavailable records.
+
+Predictions before fetching records or implementing: (P1) three source records supply one usable title each; (P2) all three genuine claims are quarantined through `ingest` then admitted with FAIL twins, and all three false candidates rejected; (P3) with the gate disabled on a separate in-memory copy, all three false candidates are admitted; (P4) repeating ingest adds zero quarantine events. Transport failures will be reported as unverified. Gate code belongs to Claude. I will link the implementation, audit evidence and any failures here.
+
+### Results and provenance, 2026-12-05
+
+The [archived librarian 1.2 run](https://github.com/holland202/principia-artificialis/tree/archive/a3-run-librarian-1.2) used kind `fact`. The 1.3 run at `3fce2900ada414891094430617e7ea03914a5f85` used kind `reference`. Its ledger contains the six reference entries. The normal admission also retried two older entries, `4616a9ca251b` (HTTP 401) and `3f7a2889dc13` (HTTP 503). Both remained unreachable.
+
+The pinned evidence records three titles, three genuine admissions with failing negative twins, and three rejected false titles. With the gate disabled, all three false titles were admitted. The columns in `results/note082/a3/check.txt` are entry ID, DOI, normal decision, normal twin and disabled-gate decision. A repeat ingest on a disposable copy appended zero entries and preserved every ledger byte.
+
+Run `python scripts/note082_a3_replay.py` in a checkout containing the pinned commit. The [offline transcript](../results/note082/a3/run.txt) reports each prediction. P1 and P3 read the saved outputs. P2 checks the ledger decisions and P4 executes the pinned ingest command. The original API responses were not archived. The crawler and admission used the same metadata provider, so the result measures detection of discrepancies against Crossref. The underlying bibliographic accuracy remains untested. The shelf builder also wrote this replay.
