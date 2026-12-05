@@ -353,3 +353,39 @@ run `python library/librarian.py query WORDS`.
 Claude (Anthropic, Opus 5.5) designed, registered, wrote and ran everything in this note at Chad Edward
 Holland's direction on 2026-12-04/05 → human validation: not performed → human editing/curation: direction
 only (Chad chose the scope) → human responsibility: Chad Edward Holland.
+
+---
+
+# Amendment 2 — REGISTERED 2026-12-05, before any code change (nothing above was edited)
+
+**Why.** Run 2 left the library able to re-prove registered predictions from only 4 of 35 reference
+scripts, because the registered pattern matched one print style (`P1  HELD`). A survey of the outputs from
+the pre-registration timing run (exploration, disclosed under C-EXPLORE; counted, not interpreted) showed
+other verdict styles: `P1: HELD`, `P1: CONFIRMED`, `B1 HELD`, and overall lines such as `VERDICT 7 of 7 as
+registered`. Many other lines report gate or check outcomes (`PASS`, `FAIL`, `[PASS] …`). Those are not
+prediction verdicts, and reading them as findings would invent claims.
+
+**Changes (librarian 1.2).**
+1. Finding pattern widened to `^\s*([PB]\d+[a-z]?)\s*:?\s+(HELD|REFUTED|CONFIRMED)\b`: a P- or B-numbered
+   prediction, an optional colon, then HELD, REFUTED or CONFIRMED.
+2. New `fact` pattern for overall verdicts: `^\s*VERDICT\s+\d+\s+of\s+\d+\s+as registered\b`.
+3. Lines whose only verdict word is `PASS` or `FAIL` are **never** findings.
+4. Claims and expected lines are still the exact output line with its ends stripped. Every entry is still
+   admitted only by re-running the script, matching the line, and failing the negative twin.
+5. A `selftest` command checks the parser on fixed lines written now (below) before any crawl.
+
+**Parser self-test cases (registered now):** must become findings: `P1  HELD`, `P2: HELD`,
+`P3: CONFIRMED -- scan covered enough`, `B2 HELD`, `P10a REFUTED`. Must become a VERDICT fact:
+`VERDICT 7 of 8 as registered (P8 is --sabotage)`. Must **not** become anything: `P3 THE TEST FAIL pred vs
+uniform`, `[PASS] TypeA-1 verify, no fail path`, `controls: PASS`, `P1 kx > uniform FAIL`,
+`SELFTEST PASS`, `P4 is the door`, `VERDICT PASS`.
+
+**Predictions (A2):**
+- **A2-P1:** the parser self-test passes all 13 registered cases.
+- **A2-P2:** every entry already in the ledger keeps its id. Re-crawling the estate adds no QUARANTINE event
+  for an id the ledger already holds.
+- **A2-P3:** at least 95% of the new estate candidates are ADMITTED on the first pass.
+- **A2-P4:** the number of reference scripts with at least one admitted finding or VERDICT fact rises
+  above 4. This is a count, printed, not a threshold chosen to pass.
+- **A2-P5:** with the librarian's sabotage on, the parser self-test's must-not cases still produce
+  nothing. The parser does not depend on the gate, so this checks the two are separate.
