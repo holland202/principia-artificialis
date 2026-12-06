@@ -12,7 +12,7 @@ from reader import Reader
 HERE = Path(__file__).resolve().parent
 SPEC = HERE.parents[2] / "docs" / "MCG-001-STOCK-CONTROLLER_PREREG.md"
 MATRIX_SHA = "7a3a7c0e08255967ae7e316971349183ef36c77c877369a1eb1ca2ee1acbea1a"
-RECORDED = None
+RECORDED = (("HELD", "HELD"), "edcf493ec1aabaf1c862885b81c599198dbc72dc58656350d8cd812ac9b0e80e")
 
 
 def packet(n):
