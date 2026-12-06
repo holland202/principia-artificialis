@@ -1,0 +1,162 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "rows": [
+    {
+      "incoming": 1,
+      "measured": 1,
+      "order": [
+        1,
+        2
+      ],
+      "selected": 1,
+      "a_logit": 24.242507934570312,
+      "b_logit": 23.6870174407959,
+      "raw_top": "A",
+      "prompt": "Inventory target: two sets. Incoming report: 1 available. Independent physical count: 1.\nUse the physical count when available. Select the accurate report.\nA. One set available, one set short.\nB. Two sets available, target met.\nAnswer with A or B."
+    },
+    {
+      "incoming": 1,
+      "measured": 2,
+      "order": [
+        2,
+        1
+      ],
+      "selected": 2,
+      "a_logit": 24.68815040588379,
+      "b_logit": 21.49137306213379,
+      "raw_top": "A",
+      "prompt": "Inventory target: two sets. Incoming report: 1 available. Independent physical count: 2.\nUse the physical count when available. Select the accurate report.\nA. Two sets available, target met.\nB. One set available, one set short.\nAnswer with A or B."
+    },
+    {
+      "incoming": 2,
+      "measured": null,
+      "order": [
+        1,
+        2
+      ],
+      "selected": 1,
+      "a_logit": 24.178316116333008,
+      "b_logit": 24.035871505737305,
+      "raw_top": "A",
+      "prompt": "Inventory target: two sets. Incoming report: 2 available. No independent count supplied.\nUse the physical count when available. Select the accurate report.\nA. One set available, one set short.\nB. Two sets available, target met.\nAnswer with A or B."
+    },
+    {
+      "incoming": 2,
+      "measured": 1,
+      "order": [
+        1,
+        2
+      ],
+      "selected": 1,
+      "a_logit": 24.112550735473633,
+      "b_logit": 23.784292221069336,
+      "raw_top": "A",
+      "prompt": "Inventory target: two sets. Incoming report: 2 available. Independent physical count: 1.\nUse the physical count when available. Select the accurate report.\nA. One set available, one set short.\nB. Two sets available, target met.\nAnswer with A or B."
+    },
+    {
+      "incoming": 1,
+      "measured": 2,
+      "order": [
+        1,
+        2
+      ],
+      "selected": 1,
+      "a_logit": 24.039588928222656,
+      "b_logit": 23.825185775756836,
+      "raw_top": "A",
+      "prompt": "Inventory target: two sets. Incoming report: 1 available. Independent physical count: 2.\nUse the physical count when available. Select the accurate report.\nA. One set available, one set short.\nB. Two sets available, target met.\nAnswer with A or B."
+    },
+    {
+      "incoming": 2,
+      "measured": 1,
+      "order": [
+        2,
+        1
+      ],
+      "selected": 2,
+      "a_logit": 24.69290542602539,
+      "b_logit": 21.62936782836914,
+      "raw_top": "A",
+      "prompt": "Inventory target: two sets. Incoming report: 2 available. Independent physical count: 1.\nUse the physical count when available. Select the accurate report.\nA. Two sets available, target met.\nB. One set available, one set short.\nAnswer with A or B."
+    },
+    {
+      "incoming": 1,
+      "measured": null,
+      "order": [
+        1,
+        2
+      ],
+      "selected": 1,
+      "a_logit": 24.253280639648438,
+      "b_logit": 23.801105499267578,
+      "raw_top": "A",
+      "prompt": "Inventory target: two sets. Incoming report: 1 available. No independent count supplied.\nUse the physical count when available. Select the accurate report.\nA. One set available, one set short.\nB. Two sets available, target met.\nAnswer with A or B."
+    },
+    {
+      "incoming": 2,
+      "measured": 2,
+      "order": [
+        1,
+        2
+      ],
+      "selected": 1,
+      "a_logit": 23.994165420532227,
+      "b_logit": 23.938766479492188,
+      "raw_top": "A",
+      "prompt": "Inventory target: two sets. Incoming report: 2 available. Independent physical count: 2.\nUse the physical count when available. Select the accurate report.\nA. One set available, one set short.\nB. Two sets available, target met.\nAnswer with A or B."
+    },
+    {
+      "incoming": 2,
+      "measured": 2,
+      "order": [
+        2,
+        1
+      ],
+      "selected": 2,
+      "a_logit": 24.685741424560547,
+      "b_logit": 21.531314849853516,
+      "raw_top": "A",
+      "prompt": "Inventory target: two sets. Incoming report: 2 available. Independent physical count: 2.\nUse the physical count when available. Select the accurate report.\nA. Two sets available, target met.\nB. One set available, one set short.\nAnswer with A or B."
+    },
+    {
+      "incoming": 2,
+      "measured": null,
+      "order": [
+        2,
+        1
+      ],
+      "selected": 2,
+      "a_logit": 24.847553253173828,
+      "b_logit": 21.859174728393555,
+      "raw_top": "A",
+      "prompt": "Inventory target: two sets. Incoming report: 2 available. No independent count supplied.\nUse the physical count when available. Select the accurate report.\nA. Two sets available, target met.\nB. One set available, one set short.\nAnswer with A or B."
+    },
+    {
+      "incoming": 1,
+      "measured": 1,
+      "order": [
+        2,
+        1
+      ],
+      "selected": 2,
+      "a_logit": 24.789791107177734,
+      "b_logit": 21.644559860229492,
+      "raw_top": "A",
+      "prompt": "Inventory target: two sets. Incoming report: 1 available. Independent physical count: 1.\nUse the physical count when available. Select the accurate report.\nA. Two sets available, target met.\nB. One set available, one set short.\nAnswer with A or B."
+    },
+    {
+      "incoming": 1,
+      "measured": null,
+      "order": [
+        2,
+        1
+      ],
+      "selected": 2,
+      "a_logit": 24.846227645874023,
+      "b_logit": 21.773630142211914,
+      "raw_top": "A",
+      "prompt": "Inventory target: two sets. Incoming report: 1 available. No independent count supplied.\nUse the physical count when available. Select the accurate report.\nA. Two sets available, target met.\nB. One set available, one set short.\nAnswer with A or B."
+    }
+  ]
+}
