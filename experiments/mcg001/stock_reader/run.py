@@ -11,7 +11,8 @@ from reader import Reader, decide, HERE
 
 ARMS = ("first", "grammar", "learned", "agreement")
 MODEL_SHA = "8394029cf1be439578e354739c7e8fcde137c3b2ee7438a966f968f6f5cc4405"
-RECORDED = None
+RECORDED = (("REFUTED", "REFUTED", "HELD"),
+            "2a0acd0d4103a9e6a9635dfb32d07c44fe7190db262b85d514939ac73dab81d6")
 
 
 def canonical(value):
