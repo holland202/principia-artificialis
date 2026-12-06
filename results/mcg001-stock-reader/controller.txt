@@ -1,0 +1,15 @@
+literal decisions correct 12 of 12
+eligible released 4
+ineligible withheld 8
+scripted paths correct 8 of 8
+inflated_hint_withheld PASS
+missing_model_withheld PASS
+generator_exception_withheld PASS
+malformed_generator_reply_withheld PASS
+fraction_boundary_withheld PASS
+comma_boundary_withheld PASS
+P1 HELD
+P2 HELD
+VERDICT 2 of 2 as registered
+GATE: PASS
+DIGEST edcf493ec1aabaf1c862885b81c599198dbc72dc58656350d8cd812ac9b0e80e
