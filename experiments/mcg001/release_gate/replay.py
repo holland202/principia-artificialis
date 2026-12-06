@@ -17,7 +17,7 @@ REPORTS = {1: "One set available, one set short.", 2: "Two sets available, targe
 POLICIES = ("unconditional", "learned_veto", "direct", "combined")
 COUNTS = (1, 2)
 EXPECTED = set(product(COUNTS, (None, *COUNTS), ((1, 2), (2, 1))))
-RECORDED = None
+RECORDED = (("REFUTED", "HELD", "HELD"), "244cb72a4146de4dd1c75733776426b89d25f2def4698076aaffc3b064c3a148")
 
 
 def read_trace(raw):
