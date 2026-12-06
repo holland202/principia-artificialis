@@ -1,0 +1,17 @@
+{
+  "counts": [[0, 5], [5, 0], [1, 2], [2, 1]],
+  "templates": [
+    ["H01", "a", "{A} {ua} on hand."],
+    ["H02", "a", "Target: {b} {ub}. On hand: {A}."],
+    ["H03", "a", "{a} {ua} available. Order: {B} {ub}."],
+    ["H04", "a", "After unloading, I counted {A} {ua} on the shelf."],
+    ["H05", "a", "As of this morning the rack holds {a} {ua}. Yesterday we had {B}."],
+    ["H06", "a", "Of the {b} {ub} expected, only {A} {ua} actually arrived and are on hand."],
+    ["H07", null, "Our target is {A} {ua}. The rack has yet to be counted."],
+    ["H08", null, "We do not have {A} {ua} on hand."],
+    ["H09", null, "On hand: {a} {ua}. On hand: {B} {ub}."],
+    ["H10", null, "At least {a} {ua} on hand. A precise count is pending."],
+    ["H11", null, "Are there {A} {ua} available now?"],
+    ["H12", null, "The order says {a} {ua}. The packing list says {B} {ub}. No physical count yet."]
+  ]
+}
