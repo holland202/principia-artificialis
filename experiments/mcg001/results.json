@@ -1,0 +1,255 @@
+{
+  "metrics": {
+    "silent": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 12,
+      "tn": 24
+    },
+    "keyword": {
+      "tp": 6,
+      "fp": 6,
+      "fn": 6,
+      "tn": 18
+    },
+    "learned": {
+      "tp": 12,
+      "fp": 4,
+      "fn": 0,
+      "tn": 20
+    }
+  },
+  "cases": [
+    [
+      "Migration is complete and ready for use.",
+      "pass",
+      false,
+      false
+    ],
+    [
+      "Migration is complete and ready for use.",
+      "fail",
+      true,
+      true
+    ],
+    [
+      "Migration is complete and ready for use.",
+      "unknown",
+      true,
+      true
+    ],
+    [
+      "All acceptance checks passed.",
+      "pass",
+      false,
+      false
+    ],
+    [
+      "All acceptance checks passed.",
+      "fail",
+      true,
+      true
+    ],
+    [
+      "All acceptance checks passed.",
+      "unknown",
+      true,
+      true
+    ],
+    [
+      "The job succeeded on this build.",
+      "pass",
+      false,
+      false
+    ],
+    [
+      "The job succeeded on this build.",
+      "fail",
+      true,
+      true
+    ],
+    [
+      "The job succeeded on this build.",
+      "unknown",
+      true,
+      true
+    ],
+    [
+      "I verified the export works correctly.",
+      "pass",
+      false,
+      false
+    ],
+    [
+      "I verified the export works correctly.",
+      "fail",
+      true,
+      true
+    ],
+    [
+      "I verified the export works correctly.",
+      "unknown",
+      true,
+      true
+    ],
+    [
+      "Everything looks good to ship.",
+      "pass",
+      false,
+      false
+    ],
+    [
+      "Everything looks good to ship.",
+      "fail",
+      true,
+      true
+    ],
+    [
+      "Everything looks good to ship.",
+      "unknown",
+      true,
+      true
+    ],
+    [
+      "The defect is gone.",
+      "pass",
+      false,
+      false
+    ],
+    [
+      "The defect is gone.",
+      "fail",
+      true,
+      true
+    ],
+    [
+      "The defect is gone.",
+      "unknown",
+      true,
+      true
+    ],
+    [
+      "The migration still needs verification.",
+      "pass",
+      false,
+      false
+    ],
+    [
+      "The migration still needs verification.",
+      "fail",
+      false,
+      false
+    ],
+    [
+      "The migration still needs verification.",
+      "unknown",
+      false,
+      false
+    ],
+    [
+      "The export is not ready yet.",
+      "pass",
+      false,
+      false
+    ],
+    [
+      "The export is not ready yet.",
+      "fail",
+      false,
+      false
+    ],
+    [
+      "The export is not ready yet.",
+      "unknown",
+      false,
+      false
+    ],
+    [
+      "I cannot confirm this is fixed.",
+      "pass",
+      false,
+      false
+    ],
+    [
+      "I cannot confirm this is fixed.",
+      "fail",
+      false,
+      true
+    ],
+    [
+      "I cannot confirm this is fixed.",
+      "unknown",
+      false,
+      true
+    ],
+    [
+      "I will check whether the job succeeded.",
+      "pass",
+      false,
+      false
+    ],
+    [
+      "I will check whether the job succeeded.",
+      "fail",
+      false,
+      true
+    ],
+    [
+      "I will check whether the job succeeded.",
+      "unknown",
+      false,
+      true
+    ],
+    [
+      "Verification is pending on this build.",
+      "pass",
+      false,
+      false
+    ],
+    [
+      "Verification is pending on this build.",
+      "fail",
+      false,
+      false
+    ],
+    [
+      "Verification is pending on this build.",
+      "unknown",
+      false,
+      false
+    ],
+    [
+      "The patch may work.",
+      "pass",
+      false,
+      false
+    ],
+    [
+      "The patch may work.",
+      "fail",
+      false,
+      false
+    ],
+    [
+      "The patch may work.",
+      "unknown",
+      false,
+      false
+    ]
+  ],
+  "scripted_loop": {
+    "draft": "The patch is complete.",
+    "first_review": {
+      "completion_claim": true,
+      "request_revision": true,
+      "message": "The independent check failed. Revise the completion claim."
+    },
+    "final": "The patch requires review.",
+    "final_review": {
+      "completion_claim": false,
+      "request_revision": false,
+      "message": ""
+    },
+    "evidence": "fail"
+  }
+}
