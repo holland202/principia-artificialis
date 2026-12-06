@@ -1,0 +1,28 @@
+name: MCG-001 release gate replay
+on:
+  pull_request:
+    paths:
+      - 'experiments/mcg001/release_gate/**'
+      - 'experiments/mcg001/monitor.py'
+      - 'experiments/mcg001/weights.json'
+      - '.github/workflows/mcg001-release-gate.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Compare recorded and sabotage outputs
+        working-directory: experiments/mcg001/release_gate
+        run: |
+          python replay.py > "${RUNNER_TEMP}/mcg001-raw.txt"
+          diff -u raw.txt "${RUNNER_TEMP}/mcg001-raw.txt"
+          code=0
+          python replay.py --sabotage > "${RUNNER_TEMP}/mcg001-sabotage.txt" || code=$?
+          test "$code" -eq 1
+          diff -u sabotage.txt "${RUNNER_TEMP}/mcg001-sabotage.txt"
