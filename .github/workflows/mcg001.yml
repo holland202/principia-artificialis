@@ -31,3 +31,10 @@ jobs:
         with:
           name: mcg001-live-trace
           path: experiments/mcg001/live_trace.json
+      - name: Run the stock reader on a fresh Qwen draft and bounded revision
+        working-directory: experiments/mcg001
+        run: python stock_reader/live_cpu.py > stock_reader_trace.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mcg001-stock-reader-live
+          path: experiments/mcg001/stock_reader_trace.json

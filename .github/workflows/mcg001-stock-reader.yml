@@ -1,0 +1,37 @@
+name: MCG-001 stock reader
+on:
+  pull_request:
+    paths:
+      - 'experiments/mcg001/stock_reader/**'
+      - 'results/mcg001-stock-reader/**'
+      - '.github/workflows/mcg001-stock-reader.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+        working-directory: experiments/mcg001/stock_reader
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Refit, replay, compare all decisions and plant a wrong release
+        run: |
+          python fit.py
+          git diff --exit-code -- weights.json
+          python -m unittest -v test_reader
+          python run.py --trace trace.tmp > raw.tmp
+          diff --strip-trailing-cr -u ../../../results/mcg001-stock-reader/raw.txt raw.tmp
+          diff --strip-trailing-cr -u ../../../results/mcg001-stock-reader/trace.jsonl trace.tmp
+          status=0
+          python run.py --sabotage > sabotage.tmp || status=$?
+          test "$status" -eq 1
+          diff --strip-trailing-cr -u ../../../results/mcg001-stock-reader/sabotage.txt sabotage.tmp
