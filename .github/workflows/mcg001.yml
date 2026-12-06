@@ -1,0 +1,27 @@
+name: MCG-001 CPU smoke test
+on:
+  pull_request:
+    paths:
+      - 'experiments/mcg001/**'
+      - '.github/workflows/mcg001.yml'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python train_eval.py && git diff --exit-code
+        working-directory: experiments/mcg001
+      - run: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.48.3
+      - run: python live.py > live_trace.json && cat live_trace.json
+        working-directory: experiments/mcg001
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mcg001-live-trace
+          path: experiments/mcg001/live_trace.json
