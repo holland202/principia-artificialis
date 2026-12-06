@@ -4,6 +4,8 @@ on:
     paths:
       - 'experiments/mcg001/stock_reader/**'
       - 'results/mcg001-stock-reader/**'
+      - 'docs/MCG-001-STOCK-CONTROLLER_PREREG.md'
+      - 'experiments/mcg001/local_chat.py'
       - '.github/workflows/mcg001-stock-reader.yml'
 permissions:
   contents: read
@@ -35,3 +37,10 @@ jobs:
           python run.py --sabotage > sabotage.tmp || status=$?
           test "$status" -eq 1
           diff --strip-trailing-cr -u ../../../results/mcg001-stock-reader/sabotage.txt sabotage.tmp
+          python check_controller.py --trace controller.tmp > controller.raw
+          diff --strip-trailing-cr -u ../../../results/mcg001-stock-reader/controller.json controller.tmp
+          diff --strip-trailing-cr -u ../../../results/mcg001-stock-reader/controller.txt controller.raw
+          status=0
+          python check_controller.py --sabotage > controller-sabotage.tmp || status=$?
+          test "$status" -eq 1
+          diff --strip-trailing-cr -u ../../../results/mcg001-stock-reader/controller-sabotage.txt controller-sabotage.tmp
