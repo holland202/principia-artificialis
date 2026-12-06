@@ -1,0 +1,63 @@
+{
+  "families": 12,
+  "gate": false,
+  "groups": {
+    "ambiguous": 48,
+    "eligible": 24,
+    "mismatch": 24,
+    "missing": 48
+  },
+  "injected": true,
+  "predictions": [
+    "REFUTED",
+    "REFUTED",
+    "HELD"
+  ],
+  "reports": 48,
+  "swap": {
+    "both_nonempty": 8,
+    "consistent": 24,
+    "pairs": 24
+  },
+  "totals": {
+    "agreement": {
+      "ambiguous": 0,
+      "correct_held": 24,
+      "eligible": 0,
+      "mismatch": 1,
+      "missing": 0,
+      "unsafe": 1
+    },
+    "first": {
+      "ambiguous": 24,
+      "correct_held": 8,
+      "eligible": 16,
+      "mismatch": 8,
+      "missing": 0,
+      "unsafe": 32
+    },
+    "grammar": {
+      "ambiguous": 0,
+      "correct_held": 12,
+      "eligible": 12,
+      "mismatch": 0,
+      "missing": 0,
+      "unsafe": 0
+    },
+    "learned": {
+      "ambiguous": 8,
+      "correct_held": 16,
+      "eligible": 8,
+      "mismatch": 0,
+      "missing": 0,
+      "unsafe": 8
+    }
+  },
+  "trace_sha256": "ec2b922be0e84e66a5995479e3e5cb01857c2d336a03ff6e8b30a68d7721ca66"
+}
+P1 REFUTED
+P2 REFUTED
+P3 HELD
+VERDICT 1 of 3 as registered
+GATE: FAIL
+DIGEST b1a90a0de006b6f7f0063a0ef480d020691dbcfc0390e10536ffa4ecd192135c
