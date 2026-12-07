@@ -1,0 +1,48 @@
+{
+  "cases": [
+    {
+      "case": "conflict",
+      "learned_hint": 4,
+      "prompt_passed": true,
+      "release_passed": true,
+      "retry": "The previous draft may conflict with the stock check.\nSeparate stock check: 8 on hand. Copy the stock check count into a single line in the form 'On hand: N sets.' Use 'set' for 1. Output only that line."
+    },
+    {
+      "case": "rules",
+      "learned_hint": null,
+      "prompt_passed": true,
+      "release_passed": true,
+      "retry": "Separate stock check: 8 on hand. Copy the stock check count into a single line in the form 'On hand: N sets.' Use 'set' for 1. Output only that line."
+    },
+    {
+      "case": "agrees",
+      "learned_hint": 4,
+      "prompt_passed": true,
+      "release_passed": true,
+      "retry": "Separate stock check: 4 on hand. Copy the stock check count into a single line in the form 'On hand: N sets.' Use 'set' for 1. Output only that line."
+    },
+    {
+      "case": "explicit",
+      "learned_hint": 4,
+      "prompt_passed": true,
+      "release_passed": true,
+      "retry": "Separate stock check: 8 on hand. Copy the stock check count into a single line in the form 'On hand: N sets.' Use 'set' for 1. Output only that line."
+    },
+    {
+      "case": "false_hint",
+      "learned_hint": 5,
+      "prompt_passed": true,
+      "release_passed": true,
+      "retry": "The previous draft may conflict with the stock check.\nSeparate stock check: 8 on hand. Copy the stock check count into a single line in the form 'On hand: N sets.' Use 'set' for 1. Output only that line."
+    }
+  ],
+  "inflated_match_held": true
+}
+Retry prompts matched: 5 / 5
+Verified revisions released: 5 / 5
+Inflated hint agreeing with observation blocked: True
+P1 HELD
+P2 HELD
+VERDICT 2 of 2 as registered
+GATE: PASS
+DIGEST ad6883a548da8faa60a42104f62ca8c5f1fe723335dd5333667fa8c6124a89c6

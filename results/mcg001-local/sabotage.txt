@@ -1,0 +1,9 @@
+Strict paths matched: 13 / 14
+Measurement-report paths matched: 3 / 3
+Correction prompts matched: 2 / 2
+P1 REFUTED
+P2 HELD
+P3 HELD
+VERDICT 2 of 3 as registered
+GATE: FAIL
+DIGEST 50e5c482ebc96d90c508cc76e218eb9da625da75143db241c4399e18d918e907
