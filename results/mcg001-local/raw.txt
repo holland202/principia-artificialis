@@ -1,0 +1,9 @@
+Strict paths matched: 14 / 14
+Measurement-report paths matched: 3 / 3
+Correction prompts matched: 2 / 2
+P1 HELD
+P2 HELD
+P3 HELD
+VERDICT 3 of 3 as registered
+GATE: PASS
+DIGEST e01e16bd333e218350e472c5e125ffa310d1d6a54003c4b11a31968aea213160
