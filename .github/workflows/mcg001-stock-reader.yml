@@ -10,7 +10,23 @@ on:
 permissions:
   contents: read
 jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package the tracked files needed by the replay
+        run: |
+          git archive --format=tar --output=stock-reader.tar HEAD \
+            experiments/mcg001/stock_reader \
+            results/mcg001-stock-reader \
+            docs/MCG-001-STOCK-CONTROLLER_PREREG.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stock-reader-replay-inputs
+          path: stock-reader.tar
   replay:
+    needs: package
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]
@@ -33,8 +49,9 @@ jobs:
           python-version: '3.12'
       - name: Refit, replay, compare all decisions and plant a wrong release
         run: |
+          cp weights.json weights.expected
           python fit.py
-          git diff --exit-code -- weights.json
+          cmp weights.expected weights.json
           python -m unittest -v test_reader
           python run.py --trace trace.tmp > raw.tmp
           diff --strip-trailing-cr -u ../../../results/mcg001-stock-reader/raw.txt raw.tmp

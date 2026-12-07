@@ -65,3 +65,5 @@ OpenAI Codex GPT-6.2 Sol authored the model, fixtures, implementation, runs and 
 ## 2026-12-06 CI checkout correction
 
 The first Ubuntu matrix job replayed the sealed artifacts. The Windows job failed during checkout before either prediction runner executed. Git reported `error: invalid path 'brain.html /file-graph.html'` for an existing repository path. The matrix now checks out only its inputs and executables. Both scorers and sealed records retain their original identities. [Original matrix run](https://github.com/holland202/principia-artificialis/actions/runs/47732772757)
+
+Git for Windows also rejected the original path during sparse checkout. The next workflow packages the exact tracked replay inputs from the Ubuntu checkout and runs both platform jobs from that archive. This avoids checking out the unrelated path on Windows. [Sparse-checkout attempt](https://github.com/holland202/principia-artificialis/actions/runs/47732905677)
