@@ -37,13 +37,12 @@ jobs:
         shell: bash
         working-directory: experiments/mcg001/stock_reader
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
         with:
-          sparse-checkout: |
-            /experiments/mcg001/stock_reader/
-            /results/mcg001-stock-reader/
-            /docs/MCG-001-STOCK-CONTROLLER_PREREG.md
-          sparse-checkout-cone-mode: false
+          name: stock-reader-replay-inputs
+      - name: Extract the replay files
+        working-directory: .
+        run: tar -xf stock-reader.tar
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
