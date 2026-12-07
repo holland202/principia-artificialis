@@ -4,6 +4,7 @@ on:
     paths:
       - 'experiments/mcg001/stock_reader/**'
       - 'results/mcg001-stock-reader/**'
+      - 'results/mcg001-local/**'
       - 'docs/MCG-001-STOCK-CONTROLLER_PREREG.md'
       - 'experiments/mcg001/local_chat.py'
       - '.github/workflows/mcg001-stock-reader.yml'
@@ -20,6 +21,8 @@ jobs:
           git archive --format=tar --output=stock-reader.tar HEAD \
             experiments/mcg001/stock_reader \
             results/mcg001-stock-reader \
+            results/mcg001-local \
+            experiments/mcg001/local_chat.py \
             docs/MCG-001-STOCK-CONTROLLER_PREREG.md
       - uses: actions/upload-artifact@v4
         with:
@@ -66,3 +69,12 @@ jobs:
           python check_controller.py --sabotage > controller-sabotage.tmp || status=$?
           test "$status" -eq 1
           diff --strip-trailing-cr -u ../../../results/mcg001-stock-reader/controller-sabotage.txt controller-sabotage.tmp
+      - name: Replay the local workflow and reject a planted wrong release
+        run: |
+          python check_inner_voice.py --trace local-trace.tmp > local-raw.tmp
+          cmp ../../../results/mcg001-local/trace.json local-trace.tmp
+          diff --strip-trailing-cr -u ../../../results/mcg001-local/raw.txt local-raw.tmp
+          status=0
+          python check_inner_voice.py --sabotage > local-sabotage.tmp || status=$?
+          test "$status" -eq 1
+          diff --strip-trailing-cr -u ../../../results/mcg001-local/sabotage.txt local-sabotage.tmp

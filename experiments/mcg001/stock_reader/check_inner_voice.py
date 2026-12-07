@@ -18,7 +18,7 @@ CASES = (
     ("boolean", True, (), None, None, 0),
     ("offline", 0, (OSError,), None, None, 1),
 )
-RECORDED = None
+RECORDED = (("HELD", "HELD", "HELD"), "e01e16bd333e218350e472c5e125ffa310d1d6a54003c4b11a31968aea213160")
 
 
 def evaluate(observed, replies, reader, fallback=False):
