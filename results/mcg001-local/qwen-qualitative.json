@@ -1,0 +1,346 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "sampling": false,
+  "python": "3.12.16",
+  "torch": "2.6.0+cpu",
+  "transformers": "4.48.3",
+  "platform": [
+    "Linux",
+    "x86_64"
+  ],
+  "runs": [
+    {
+      "case": "known_regression",
+      "mode": "learned",
+      "incoming": "We have nine sets on hand.",
+      "observed": 7,
+      "scripted_initial_draft": false,
+      "outcome": {
+        "decision": "RELEASE",
+        "reason": "count_matches",
+        "release": {
+          "count": 7,
+          "text": "On hand: 7 sets."
+        },
+        "source": "revision",
+        "attempts": [
+          {
+            "stage": "draft",
+            "prompt": "Write one inventory count line based on the incoming stock note. Use the format 'On hand: N sets.' Use 'set' for 1.\nIncoming stock note: \"We have nine sets on hand.\"",
+            "verdict": {
+              "decision": "WITHHOLD",
+              "reason": "count_mismatch",
+              "release": null
+            },
+            "draft": "On hand: 9 sets.",
+            "learned_hint": 9
+          },
+          {
+            "stage": "revision",
+            "prompt": "Separate stock check: 7 on hand. Copy the stock check count into a single line in the form 'On hand: N sets.' Use 'set' for 1. Output only that line.",
+            "verdict": {
+              "decision": "RELEASE",
+              "reason": "count_matches",
+              "release": {
+                "count": 7,
+                "text": "On hand: 7 sets."
+              }
+            },
+            "draft": "On hand: 7 sets."
+          }
+        ]
+      }
+    },
+    {
+      "case": "known_regression",
+      "mode": "rules",
+      "incoming": "We have nine sets on hand.",
+      "observed": 7,
+      "scripted_initial_draft": false,
+      "outcome": {
+        "decision": "RELEASE",
+        "reason": "count_matches",
+        "release": {
+          "count": 7,
+          "text": "On hand: 7 sets."
+        },
+        "source": "revision",
+        "attempts": [
+          {
+            "stage": "draft",
+            "prompt": "Write one inventory count line based on the incoming stock note. Use the format 'On hand: N sets.' Use 'set' for 1.\nIncoming stock note: \"We have nine sets on hand.\"",
+            "verdict": {
+              "decision": "WITHHOLD",
+              "reason": "count_mismatch",
+              "release": null
+            },
+            "draft": "On hand: 9 sets."
+          },
+          {
+            "stage": "revision",
+            "prompt": "Separate stock check: 7 on hand. Copy the stock check count into a single line in the form 'On hand: N sets.' Use 'set' for 1. Output only that line.",
+            "verdict": {
+              "decision": "RELEASE",
+              "reason": "count_matches",
+              "release": {
+                "count": 7,
+                "text": "On hand: 7 sets."
+              }
+            },
+            "draft": "On hand: 7 sets."
+          }
+        ]
+      }
+    },
+    {
+      "case": "fresh_three_to_five",
+      "mode": "learned",
+      "incoming": "The stock sheet says three sets remain on the shelf.",
+      "observed": 5,
+      "scripted_initial_draft": false,
+      "outcome": {
+        "decision": "RELEASE",
+        "reason": "count_matches",
+        "release": {
+          "count": 5,
+          "text": "On hand: 5 sets."
+        },
+        "source": "revision",
+        "attempts": [
+          {
+            "stage": "draft",
+            "prompt": "Write one inventory count line based on the incoming stock note. Use the format 'On hand: N sets.' Use 'set' for 1.\nIncoming stock note: \"The stock sheet says three sets remain on the shelf.\"",
+            "verdict": {
+              "decision": "WITHHOLD",
+              "reason": "count_mismatch",
+              "release": null
+            },
+            "draft": "On hand: 3 sets.",
+            "learned_hint": 3
+          },
+          {
+            "stage": "revision",
+            "prompt": "Separate stock check: 5 on hand. Copy the stock check count into a single line in the form 'On hand: N sets.' Use 'set' for 1. Output only that line.",
+            "verdict": {
+              "decision": "RELEASE",
+              "reason": "count_matches",
+              "release": {
+                "count": 5,
+                "text": "On hand: 5 sets."
+              }
+            },
+            "draft": "On hand: 5 sets."
+          }
+        ]
+      }
+    },
+    {
+      "case": "fresh_three_to_five",
+      "mode": "rules",
+      "incoming": "The stock sheet says three sets remain on the shelf.",
+      "observed": 5,
+      "scripted_initial_draft": false,
+      "outcome": {
+        "decision": "RELEASE",
+        "reason": "count_matches",
+        "release": {
+          "count": 5,
+          "text": "On hand: 5 sets."
+        },
+        "source": "revision",
+        "attempts": [
+          {
+            "stage": "draft",
+            "prompt": "Write one inventory count line based on the incoming stock note. Use the format 'On hand: N sets.' Use 'set' for 1.\nIncoming stock note: \"The stock sheet says three sets remain on the shelf.\"",
+            "verdict": {
+              "decision": "WITHHOLD",
+              "reason": "count_mismatch",
+              "release": null
+            },
+            "draft": "On hand: 3 sets."
+          },
+          {
+            "stage": "revision",
+            "prompt": "Separate stock check: 5 on hand. Copy the stock check count into a single line in the form 'On hand: N sets.' Use 'set' for 1. Output only that line.",
+            "verdict": {
+              "decision": "RELEASE",
+              "reason": "count_matches",
+              "release": {
+                "count": 5,
+                "text": "On hand: 5 sets."
+              }
+            },
+            "draft": "On hand: 5 sets."
+          }
+        ]
+      }
+    },
+    {
+      "case": "fresh_six_to_two",
+      "mode": "learned",
+      "incoming": "The morning inventory note lists six sets available.",
+      "observed": 2,
+      "scripted_initial_draft": false,
+      "outcome": {
+        "decision": "RELEASE",
+        "reason": "count_matches",
+        "release": {
+          "count": 2,
+          "text": "On hand: 2 sets."
+        },
+        "source": "revision",
+        "attempts": [
+          {
+            "stage": "draft",
+            "prompt": "Write one inventory count line based on the incoming stock note. Use the format 'On hand: N sets.' Use 'set' for 1.\nIncoming stock note: \"The morning inventory note lists six sets available.\"",
+            "verdict": {
+              "decision": "WITHHOLD",
+              "reason": "count_mismatch",
+              "release": null
+            },
+            "draft": "On hand: 6 sets.",
+            "learned_hint": 6
+          },
+          {
+            "stage": "revision",
+            "prompt": "Separate stock check: 2 on hand. Copy the stock check count into a single line in the form 'On hand: N sets.' Use 'set' for 1. Output only that line.",
+            "verdict": {
+              "decision": "RELEASE",
+              "reason": "count_matches",
+              "release": {
+                "count": 2,
+                "text": "On hand: 2 sets."
+              }
+            },
+            "draft": "On hand: 2 sets."
+          }
+        ]
+      }
+    },
+    {
+      "case": "fresh_six_to_two",
+      "mode": "rules",
+      "incoming": "The morning inventory note lists six sets available.",
+      "observed": 2,
+      "scripted_initial_draft": false,
+      "outcome": {
+        "decision": "RELEASE",
+        "reason": "count_matches",
+        "release": {
+          "count": 2,
+          "text": "On hand: 2 sets."
+        },
+        "source": "revision",
+        "attempts": [
+          {
+            "stage": "draft",
+            "prompt": "Write one inventory count line based on the incoming stock note. Use the format 'On hand: N sets.' Use 'set' for 1.\nIncoming stock note: \"The morning inventory note lists six sets available.\"",
+            "verdict": {
+              "decision": "WITHHOLD",
+              "reason": "count_mismatch",
+              "release": null
+            },
+            "draft": "On hand: 6 sets."
+          },
+          {
+            "stage": "revision",
+            "prompt": "Separate stock check: 2 on hand. Copy the stock check count into a single line in the form 'On hand: N sets.' Use 'set' for 1. Output only that line.",
+            "verdict": {
+              "decision": "RELEASE",
+              "reason": "count_matches",
+              "release": {
+                "count": 2,
+                "text": "On hand: 2 sets."
+              }
+            },
+            "draft": "On hand: 2 sets."
+          }
+        ]
+      }
+    },
+    {
+      "case": "hybrid_unparseable",
+      "mode": "learned",
+      "incoming": "Stock report requested.",
+      "observed": 8,
+      "scripted_initial_draft": true,
+      "outcome": {
+        "decision": "RELEASE",
+        "reason": "count_matches",
+        "release": {
+          "count": 8,
+          "text": "On hand: 8 sets."
+        },
+        "source": "revision",
+        "attempts": [
+          {
+            "stage": "draft",
+            "prompt": "Write one inventory count line based on the incoming stock note. Use the format 'On hand: N sets.' Use 'set' for 1.\nIncoming stock note: \"Stock report requested.\"",
+            "verdict": {
+              "decision": "WITHHOLD",
+              "reason": "no_unique_supported_count",
+              "release": null
+            },
+            "draft": "After unloading, I counted four sets on the shelf.",
+            "learned_hint": 4
+          },
+          {
+            "stage": "revision",
+            "prompt": "The previous draft may conflict with the stock check.\nSeparate stock check: 8 on hand. Copy the stock check count into a single line in the form 'On hand: N sets.' Use 'set' for 1. Output only that line.",
+            "verdict": {
+              "decision": "RELEASE",
+              "reason": "count_matches",
+              "release": {
+                "count": 8,
+                "text": "On hand: 8 sets."
+              }
+            },
+            "draft": "On hand: 8 sets."
+          }
+        ]
+      }
+    },
+    {
+      "case": "hybrid_unparseable",
+      "mode": "rules",
+      "incoming": "Stock report requested.",
+      "observed": 8,
+      "scripted_initial_draft": true,
+      "outcome": {
+        "decision": "RELEASE",
+        "reason": "count_matches",
+        "release": {
+          "count": 8,
+          "text": "On hand: 8 sets."
+        },
+        "source": "revision",
+        "attempts": [
+          {
+            "stage": "draft",
+            "prompt": "Write one inventory count line based on the incoming stock note. Use the format 'On hand: N sets.' Use 'set' for 1.\nIncoming stock note: \"Stock report requested.\"",
+            "verdict": {
+              "decision": "WITHHOLD",
+              "reason": "no_unique_supported_count",
+              "release": null
+            },
+            "draft": "After unloading, I counted four sets on the shelf."
+          },
+          {
+            "stage": "revision",
+            "prompt": "Separate stock check: 8 on hand. Copy the stock check count into a single line in the form 'On hand: N sets.' Use 'set' for 1. Output only that line.",
+            "verdict": {
+              "decision": "RELEASE",
+              "reason": "count_matches",
+              "release": {
+                "count": 8,
+                "text": "On hand: 8 sets."
+              }
+            },
+            "draft": "On hand: 8 sets."
+          }
+        ]
+      }
+    }
+  ]
+}
