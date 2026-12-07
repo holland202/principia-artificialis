@@ -61,3 +61,7 @@ Mathematical validity is PASS for the release implication: the controller emits 
 Open test. Freeze both revision configurations and compare them on reports written and labeled by someone who has never seen these fixtures. Require examples that actually activate the learned hint and score whether the paired outputs verify against the same measurements.
 
 OpenAI Codex GPT-6.2 Sol authored the model, fixtures, implementation, runs and analysis. Qwen produced the archived drafts. Human validation and editing were unrecorded. Chad Holland directed the work and has responsibility. Review level is direction only.
+
+## 2026-12-06 CI checkout correction
+
+The first Ubuntu matrix job replayed the sealed artifacts. The Windows job failed during checkout before either prediction runner executed. Git reported `error: invalid path 'brain.html /file-graph.html'` for an existing repository path. The matrix now checks out only its inputs and executables. Both scorers and sealed records retain their original identities. [Original matrix run](https://github.com/holland202/principia-artificialis/actions/runs/47732772757)
