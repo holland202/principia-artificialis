@@ -78,3 +78,9 @@ jobs:
           python check_inner_voice.py --sabotage > local-sabotage.tmp || status=$?
           test "$status" -eq 1
           diff --strip-trailing-cr -u ../../../results/mcg001-local/sabotage.txt local-sabotage.tmp
+          python check_hint.py > hint.tmp
+          diff --strip-trailing-cr -u ../../../results/mcg001-local/hint.txt hint.tmp
+          status=0
+          python check_hint.py --sabotage > hint-sabotage.tmp || status=$?
+          test "$status" -eq 1
+          diff --strip-trailing-cr -u ../../../results/mcg001-local/hint-sabotage.txt hint-sabotage.tmp

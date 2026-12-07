@@ -8,7 +8,7 @@ from inner_voice import Reader, stock_report
 
 WARN = "The previous draft may conflict with the stock check.\n"
 PROSE = "After unloading, I counted four sets on the shelf."
-RECORDED = None
+RECORDED = (("HELD", "HELD"), "ad6883a548da8faa60a42104f62ca8c5f1fe723335dd5333667fa8c6124a89c6")
 
 
 def main():
