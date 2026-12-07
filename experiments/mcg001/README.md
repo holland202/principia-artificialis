@@ -7,3 +7,15 @@ python live.py exercises a separate, pinned Qwen instruction model on CPU with t
 
 Research code and review: https://github.com/holland202/principia-artificialis
 Monitor release: https://huggingface.co/holland202/mcg001-completion-monitor
+
+## Stock report controller
+
+The trained reader can suggest a count during one revision. The controller releases a canonical inventory statement when an explicit report count matches the separately supplied observation. Run from the repository root with Python 3.12 or newer.
+
+```bash
+python experiments/mcg001/stock_reader/review.py --observed 1 --draft 'On hand: one set.'
+```
+
+To use a local OpenAI-compatible model server, supply `--task 'Write the current stock report.' --model LOCAL_MODEL_ID` in place of `--draft`. The default endpoint is localhost. Add `--trace` to inspect candidate counts and, in generator mode, the attempted drafts. The `release` field is null on a hold.
+
+The [SWAY record](../../docs/MCG-001-STOCK-READER_RESULTS.md) includes the initial unsafe releases, follow-up checks and CPU Qwen drafts.
