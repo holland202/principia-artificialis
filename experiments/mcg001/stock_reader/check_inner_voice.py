@@ -32,7 +32,8 @@ def evaluate(observed, replies, reader, fallback=False):
             raise OSError("test backend unavailable")
         return reply
 
-    return stock_report(write, observed, NOTE, reader=reader, from_measurement=fallback), prompts
+    return stock_report(write, observed, NOTE, reader=reader, from_measurement=fallback,
+                        replay_numeric_hint=True), prompts
 
 
 def matches(value, expected, source):

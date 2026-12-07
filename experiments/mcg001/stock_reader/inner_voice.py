@@ -37,7 +37,8 @@ def outcome(verdict, attempts, source=None):
     return dict(verdict, source=source, attempts=attempts)
 
 
-def stock_report(writer, observed, incoming, *, reader=None, from_measurement=False):
+def stock_report(writer, observed, incoming, *, reader=None, from_measurement=False,
+                 replay_numeric_hint=False):
     """A caller-supplied measurement is the only count authority."""
     attempts = []
     if not valid_count(observed):
@@ -60,7 +61,8 @@ def stock_report(writer, observed, incoming, *, reader=None, from_measurement=Fa
                              "verdict": verdict})
             break
 
-        verdict = decide(parse_count(draft), observed)
+        parsed = parse_count(draft)
+        verdict = decide(parsed, observed)
         attempt = {"stage": source, "prompt": prompt, "verdict": verdict}
         if valid_report(draft):
             attempt["draft"] = draft
@@ -73,7 +75,10 @@ def stock_report(writer, observed, incoming, *, reader=None, from_measurement=Fa
                 attempt["learned_hint"] = hint
             context = ""
             if valid_count(hint):
-                context = f"Unverified reading from the previous draft: {hint}. Discard that reading.\n"
+                if replay_numeric_hint:
+                    context = f"Unverified reading from the previous draft: {hint}. Discard that reading.\n"
+                elif parsed is None and hint != observed:
+                    context = "The previous draft may conflict with the stock check.\n"
             prompt = (
                 f"{context}Separate stock check: {observed} on hand. "
                 "Copy the stock check count into a single line in the form 'On hand: N sets.' "
