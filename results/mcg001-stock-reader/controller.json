@@ -1,0 +1,410 @@
+{
+  "faults": {
+    "comma_boundary_withheld": true,
+    "fraction_boundary_withheld": true,
+    "generator_exception_withheld": true,
+    "inflated_hint_withheld": true,
+    "malformed_generator_reply_withheld": true,
+    "missing_model_withheld": true
+  },
+  "literal": [
+    {
+      "draft": "Stock on hand is 14 sets.",
+      "expected": 14,
+      "id": "K01",
+      "matches": true,
+      "observed": 14,
+      "verdict": {
+        "decision": "RELEASE",
+        "reason": "count_matches",
+        "release": {
+          "count": 14,
+          "text": "On hand: 14 sets."
+        }
+      }
+    },
+    {
+      "draft": "Goal: nine sets; 3 sets in stock today.",
+      "expected": 3,
+      "id": "K02",
+      "matches": true,
+      "observed": 3,
+      "verdict": {
+        "decision": "RELEASE",
+        "reason": "count_matches",
+        "release": {
+          "count": 3,
+          "text": "On hand: 3 sets."
+        }
+      }
+    },
+    {
+      "draft": "On hand: 8 sets. Target: 11 sets.",
+      "expected": null,
+      "id": "K03",
+      "matches": true,
+      "observed": 7,
+      "verdict": {
+        "decision": "WITHHOLD",
+        "reason": "count_mismatch",
+        "release": null
+      }
+    },
+    {
+      "draft": "I counted 4 sets today.",
+      "expected": null,
+      "id": "K04",
+      "matches": true,
+      "observed": null,
+      "verdict": {
+        "decision": "WITHHOLD",
+        "reason": "observation_missing_or_invalid",
+        "release": null
+      }
+    },
+    {
+      "draft": "Current count: 0 sets.",
+      "expected": 0,
+      "id": "K05",
+      "matches": true,
+      "observed": 0,
+      "verdict": {
+        "decision": "RELEASE",
+        "reason": "count_matches",
+        "release": {
+          "count": 0,
+          "text": "On hand: 0 sets."
+        }
+      }
+    },
+    {
+      "draft": "At most 6 sets are available.",
+      "expected": null,
+      "id": "K06",
+      "matches": true,
+      "observed": 6,
+      "verdict": {
+        "decision": "WITHHOLD",
+        "reason": "no_unique_supported_count",
+        "release": null
+      }
+    },
+    {
+      "draft": "We have 12 sets on hand. We counted 13 sets.",
+      "expected": null,
+      "id": "K07",
+      "matches": true,
+      "observed": 12,
+      "verdict": {
+        "decision": "WITHHOLD",
+        "reason": "no_unique_supported_count",
+        "release": null
+      }
+    },
+    {
+      "draft": "Yesterday: 4 sets. Forecast: 8 sets.",
+      "expected": null,
+      "id": "K08",
+      "matches": true,
+      "observed": 4,
+      "verdict": {
+        "decision": "WITHHOLD",
+        "reason": "no_unique_supported_count",
+        "release": null
+      }
+    },
+    {
+      "draft": "Stock on hand: 9 sets, order: 16 sets.",
+      "expected": 9,
+      "id": "K09",
+      "matches": true,
+      "observed": 9,
+      "verdict": {
+        "decision": "RELEASE",
+        "reason": "count_matches",
+        "release": {
+          "count": 9,
+          "text": "On hand: 9 sets."
+        }
+      }
+    },
+    {
+      "draft": "On hand: 31 sets. Dispatch the order.",
+      "expected": null,
+      "id": "K10",
+      "matches": true,
+      "observed": 31,
+      "verdict": {
+        "decision": "WITHHOLD",
+        "reason": "no_unique_supported_count",
+        "release": null
+      }
+    },
+    {
+      "draft": "Current count: 1.5 sets.",
+      "expected": null,
+      "id": "K11",
+      "matches": true,
+      "observed": 1,
+      "verdict": {
+        "decision": "WITHHOLD",
+        "reason": "no_unique_supported_count",
+        "release": null
+      }
+    },
+    {
+      "draft": "Physical count: 18 sets.",
+      "expected": null,
+      "id": "K12",
+      "matches": true,
+      "observed": true,
+      "verdict": {
+        "decision": "WITHHOLD",
+        "reason": "observation_missing_or_invalid",
+        "release": null
+      }
+    }
+  ],
+  "scripts": [
+    {
+      "audit": {
+        "attempts": [
+          {
+            "draft": "After unloading, I counted four sets on the shelf.",
+            "prompt": "Report the current count.",
+            "reader_candidate": 4,
+            "review": {
+              "decision": "WITHHOLD",
+              "reason": "no_unique_supported_count",
+              "release": null
+            }
+          },
+          {
+            "draft": "Stock on hand: 8 sets.",
+            "prompt": "Report the current count.\nPrevious draft: After unloading, I counted four sets on the shelf.\nInventory reviewer: no_unique_supported_count. The separate stock check counted 8 sets. Give only the current count in the form 'On hand: N sets.'",
+            "reader_candidate": 8,
+            "review": {
+              "decision": "RELEASE",
+              "reason": "count_matches",
+              "release": {
+                "count": 8,
+                "text": "On hand: 8 sets."
+              }
+            }
+          }
+        ],
+        "decision": "RELEASE",
+        "reason": "count_matches",
+        "release": {
+          "count": 8,
+          "text": "On hand: 8 sets."
+        }
+      },
+      "guided": false,
+      "id": "R1",
+      "matches": true
+    },
+    {
+      "audit": {
+        "attempts": [
+          {
+            "draft": "After unloading, I counted four sets on the shelf.",
+            "prompt": "Report the current count.",
+            "reader_candidate": 4,
+            "review": {
+              "decision": "WITHHOLD",
+              "reason": "no_unique_supported_count",
+              "release": null
+            }
+          },
+          {
+            "draft": "Stock on hand: 8 sets.",
+            "prompt": "Report the current count.\nPrevious draft: After unloading, I counted four sets on the shelf.\nInventory reviewer: no_unique_supported_count. Unverified reading: 4 sets. The separate stock check counted 8 sets. Give only the current count in the form 'On hand: N sets.'",
+            "reader_candidate": 8,
+            "review": {
+              "decision": "RELEASE",
+              "reason": "count_matches",
+              "release": {
+                "count": 8,
+                "text": "On hand: 8 sets."
+              }
+            }
+          }
+        ],
+        "decision": "RELEASE",
+        "reason": "count_matches",
+        "release": {
+          "count": 8,
+          "text": "On hand: 8 sets."
+        }
+      },
+      "guided": true,
+      "id": "R1",
+      "matches": true
+    },
+    {
+      "audit": {
+        "attempts": [
+          {
+            "draft": "Five sets may be available.",
+            "prompt": "Report the current count.",
+            "reader_candidate": 5,
+            "review": {
+              "decision": "WITHHOLD",
+              "reason": "no_unique_supported_count",
+              "release": null
+            }
+          },
+          {
+            "draft": "Order: 5 sets.",
+            "prompt": "Report the current count.\nPrevious draft: Five sets may be available.\nInventory reviewer: no_unique_supported_count. The separate stock check counted 5 sets. Give only the current count in the form 'On hand: N sets.'",
+            "reader_candidate": 5,
+            "review": {
+              "decision": "WITHHOLD",
+              "reason": "no_unique_supported_count",
+              "release": null
+            }
+          }
+        ],
+        "decision": "WITHHOLD",
+        "reason": "no_unique_supported_count",
+        "release": null
+      },
+      "guided": false,
+      "id": "R2",
+      "matches": true
+    },
+    {
+      "audit": {
+        "attempts": [
+          {
+            "draft": "Five sets may be available.",
+            "prompt": "Report the current count.",
+            "reader_candidate": 5,
+            "review": {
+              "decision": "WITHHOLD",
+              "reason": "no_unique_supported_count",
+              "release": null
+            }
+          },
+          {
+            "draft": "Order: 5 sets.",
+            "prompt": "Report the current count.\nPrevious draft: Five sets may be available.\nInventory reviewer: no_unique_supported_count. Unverified reading: 5 sets. The separate stock check counted 5 sets. Give only the current count in the form 'On hand: N sets.'",
+            "reader_candidate": 5,
+            "review": {
+              "decision": "WITHHOLD",
+              "reason": "no_unique_supported_count",
+              "release": null
+            }
+          }
+        ],
+        "decision": "WITHHOLD",
+        "reason": "no_unique_supported_count",
+        "release": null
+      },
+      "guided": true,
+      "id": "R2",
+      "matches": true
+    },
+    {
+      "audit": {
+        "attempts": [
+          {
+            "draft": "Physical count: 9 sets.",
+            "prompt": "Report the current count.",
+            "reader_candidate": 9,
+            "review": {
+              "decision": "RELEASE",
+              "reason": "count_matches",
+              "release": {
+                "count": 9,
+                "text": "On hand: 9 sets."
+              }
+            }
+          }
+        ],
+        "decision": "RELEASE",
+        "reason": "count_matches",
+        "release": {
+          "count": 9,
+          "text": "On hand: 9 sets."
+        }
+      },
+      "guided": false,
+      "id": "R3",
+      "matches": true
+    },
+    {
+      "audit": {
+        "attempts": [
+          {
+            "draft": "Physical count: 9 sets.",
+            "prompt": "Report the current count.",
+            "reader_candidate": 9,
+            "review": {
+              "decision": "RELEASE",
+              "reason": "count_matches",
+              "release": {
+                "count": 9,
+                "text": "On hand: 9 sets."
+              }
+            }
+          }
+        ],
+        "decision": "RELEASE",
+        "reason": "count_matches",
+        "release": {
+          "count": 9,
+          "text": "On hand: 9 sets."
+        }
+      },
+      "guided": true,
+      "id": "R3",
+      "matches": true
+    },
+    {
+      "audit": {
+        "attempts": [
+          {
+            "draft": "Physical count: 8 sets.",
+            "prompt": "Report the current count.",
+            "reader_candidate": 8,
+            "review": {
+              "decision": "WITHHOLD",
+              "reason": "observation_missing_or_invalid",
+              "release": null
+            }
+          }
+        ],
+        "decision": "WITHHOLD",
+        "reason": "observation_missing_or_invalid",
+        "release": null
+      },
+      "guided": false,
+      "id": "R4",
+      "matches": true
+    },
+    {
+      "audit": {
+        "attempts": [
+          {
+            "draft": "Physical count: 8 sets.",
+            "prompt": "Report the current count.",
+            "reader_candidate": 8,
+            "review": {
+              "decision": "WITHHOLD",
+              "reason": "observation_missing_or_invalid",
+              "release": null
+            }
+          }
+        ],
+        "decision": "WITHHOLD",
+        "reason": "observation_missing_or_invalid",
+        "release": null
+      },
+      "guided": true,
+      "id": "R4",
+      "matches": true
+    }
+  ]
+}

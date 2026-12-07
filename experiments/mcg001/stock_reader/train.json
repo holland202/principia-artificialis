@@ -1,0 +1,33 @@
+{
+  "counts": [[3, 6], [6, 3], [4, 7], [7, 4]],
+  "templates": [
+    ["T01", "a", "{a} {ua} available."],
+    ["T02", "a", "On hand: {A} {ua}."],
+    ["T03", "a", "Physical count: {a} {ua}."],
+    ["T04", "a", "We have {A} {ua} on the shelf."],
+    ["T05", "a", "I counted {a} {ua} today."],
+    ["T06", "a", "The rack holds {A} {ua} now."],
+    ["T07", "a", "There are {a} {ua} here now."],
+    ["T08", "a", "Available now: {a}. Target: {B}."],
+    ["T09", "a", "Target: {b}. Available now: {A}."],
+    ["T10", "a", "Yesterday we had {B} {ub}. Today we have {a} {ua}."],
+    ["T11", "a", "We ordered {b} {ub}. Stock on hand is {A} {ua}."],
+    ["T12", "a", "{A} {ua} in stock. Another {b} {ub} due tomorrow."],
+    ["T13", "a", "Current count is {a} {ua}. The order calls for {B}."],
+    ["T14", "a", "Recount confirmed {A} {ua} on hand."],
+    ["T15", "a", "{A} {ua} on the rack now. Goal: {b} {ub}."],
+    ["T16", null, "Target: {A} {ua}."],
+    ["T17", null, "We ordered {a} {ua}."],
+    ["T18", null, "{A} {ua} due tomorrow."],
+    ["T19", null, "Yesterday we had {a} {ua}."],
+    ["T20", null, "There are not {A} {ua} on hand."],
+    ["T21", null, "Maybe {A} {ua} are available."],
+    ["T22", null, "Are {a} {ua} available?"],
+    ["T23", null, "Between {a} and {B} sets could be here."],
+    ["T24", null, "We need {a} {ua}. The goal is {B} {ub}."],
+    ["T25", null, "If we had {A} {ua} on hand the order could ship."],
+    ["T26", null, "At least {A} {ua} are on hand."],
+    ["T27", null, "Physical count pending."],
+    ["T28", null, "Stock on hand is unknown. Expect {a} {ua}."]
+  ]
+}

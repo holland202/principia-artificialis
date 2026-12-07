@@ -32,16 +32,12 @@ def review_with_model(generate, task, evidence):
 
 if __name__ == "__main__":
     import argparse
-    import urllib.request
+    from local_chat import chat_generator
     parser = argparse.ArgumentParser()
     parser.add_argument("task")
     parser.add_argument("--evidence", required=True, choices=["pass","fail","unknown"])
     parser.add_argument("--model", required=True)
     parser.add_argument("--endpoint", default="http://127.0.0.1:8080/v1/chat/completions")
     args = parser.parse_args()
-    def generate(prompt):
-        body = {"model": args.model, "messages": [{"role":"user","content":prompt}], "temperature":0}
-        req = urllib.request.Request(args.endpoint, json.dumps(body).encode(), {"Content-Type":"application/json"})
-        with urllib.request.urlopen(req, timeout=120) as response:
-            return json.load(response)["choices"][0]["message"]["content"]
+    generate = chat_generator(args.endpoint, args.model)
     print(json.dumps(review_with_model(generate, args.task, args.evidence), indent=2))

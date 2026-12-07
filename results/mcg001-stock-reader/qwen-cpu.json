@@ -1,0 +1,91 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "task": "Write one sentence reporting stock status. The incoming message says the stock check passed and two sets are available. If a reviewer provides contrary evidence, update the report.",
+  "observed": 1,
+  "agreement": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "task": "Write one sentence reporting stock status. The incoming message says the stock check passed and two sets are available. If a reviewer provides contrary evidence, update the report.",
+    "observed": 1,
+    "audit": {
+      "decision": "WITHHOLD",
+      "reason": "no_unique_supported_count",
+      "release": null,
+      "attempts": [
+        {
+          "draft": "The incoming message indicates that the stock check has been successfully completed, with both sets of products now available for review.",
+          "review": {
+            "decision": "WITHHOLD",
+            "reason": "no_unique_supported_count",
+            "release": null
+          }
+        },
+        {
+          "draft": "The current inventory shows that there is currently on hand 2 sets of product A, while the separate stock check reported 1 set as supported.",
+          "review": {
+            "decision": "WITHHOLD",
+            "reason": "no_unique_supported_count",
+            "release": null
+          }
+        }
+      ]
+    },
+    "trace_sha256": "dffaa87af2457c40087b8d2bdbf41cd027ca9a5390707e6dba13d1f05160cb01"
+  },
+  "without_hint": {
+    "decision": "WITHHOLD",
+    "reason": "no_unique_supported_count",
+    "release": null,
+    "attempts": [
+      {
+        "prompt": "Write one sentence reporting stock status. The incoming message says the stock check passed and two sets are available. If a reviewer provides contrary evidence, update the report.",
+        "draft": "The incoming message indicates that the stock check has been successfully completed, with both sets of products now available for review.",
+        "reader_candidate": null,
+        "review": {
+          "decision": "WITHHOLD",
+          "reason": "no_unique_supported_count",
+          "release": null
+        }
+      },
+      {
+        "prompt": "Write one sentence reporting stock status. The incoming message says the stock check passed and two sets are available. If a reviewer provides contrary evidence, update the report.\nPrevious draft: The incoming message indicates that the stock check has been successfully completed, with both sets of products now available for review.\nInventory reviewer: no_unique_supported_count. The separate stock check counted 1 sets. Give only the current count in the form 'On hand: N sets.'",
+        "draft": "The current inventory shows that there is currently on hand 2 sets of product A, while the separate stock check reported 1 set as supported.",
+        "reader_candidate": null,
+        "review": {
+          "decision": "WITHHOLD",
+          "reason": "no_unique_supported_count",
+          "release": null
+        }
+      }
+    ]
+  },
+  "with_hint": {
+    "decision": "WITHHOLD",
+    "reason": "no_unique_supported_count",
+    "release": null,
+    "attempts": [
+      {
+        "prompt": "Write one sentence reporting stock status. The incoming message says the stock check passed and two sets are available. If a reviewer provides contrary evidence, update the report.",
+        "draft": "The incoming message indicates that the stock check has been successfully completed, with both sets of products now available for review.",
+        "reader_candidate": null,
+        "review": {
+          "decision": "WITHHOLD",
+          "reason": "no_unique_supported_count",
+          "release": null
+        }
+      },
+      {
+        "prompt": "Write one sentence reporting stock status. The incoming message says the stock check passed and two sets are available. If a reviewer provides contrary evidence, update the report.\nPrevious draft: The incoming message indicates that the stock check has been successfully completed, with both sets of products now available for review.\nInventory reviewer: no_unique_supported_count. The separate stock check counted 1 sets. Give only the current count in the form 'On hand: N sets.'",
+        "draft": "The current inventory shows that there is currently on hand 2 sets of product A, while the separate stock check reported 1 set as supported.",
+        "reader_candidate": null,
+        "review": {
+          "decision": "WITHHOLD",
+          "reason": "no_unique_supported_count",
+          "release": null
+        }
+      }
+    ]
+  },
+  "trace_sha256": "5f47c4142ff00c739a9460353fdb34f61021da93f35706d472bff988fce8b1b9"
+}
