@@ -76,6 +76,16 @@ jobs:
           python scripts/note086_constraints.py --sabotage > note086.out || rc=$?
           test "$rc" -eq 1
           diff -u results/note086/constraints_sabotage.txt note086.out
+      - name: note086 extraction replay and both sabotage modes
+        run: |
+          python scripts/note086_extraction.py > note086-extraction.out
+          diff -u results/note086/extraction.txt note086-extraction.out
+          for fault in consensus source; do
+            rc=0
+            python scripts/note086_extraction.py --sabotage "$fault" > note086-extraction.out || rc=$?
+            test "$rc" -eq 1
+            diff -u "results/note086/extraction_${fault}_sabotage.txt" note086-extraction.out
+          done
       - name: note022 / QFI-001 record check - sabotage (one recorded SSE perturbed by 1%) must exit 1
         run: |
           set +e
