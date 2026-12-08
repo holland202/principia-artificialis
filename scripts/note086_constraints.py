@@ -13,7 +13,10 @@ DOMAIN = (0, 1, 2)
 FULL_BUDGET = 6
 SHORT_BUDGET = 5
 EXPECTED_COUNTS = (156, 423, 144, 6)
-RECORDED = None
+RECORDED = (
+    ("HELD", "HELD", "HELD", "HELD"),
+    "38dd2bdb18a69ac01a1de6c94d9d6a81fd2c7ecf6e69e4def03fe15a9b3269ec",
+)
 
 
 class Finding(NamedTuple):
@@ -208,8 +211,6 @@ def main():
     parser.add_argument("--sabotage", action="store_true", help="substitute single-start closure for full coverage")
     args = parser.parse_args()
     outcomes, digest = run(single_start if args.sabotage else full_loop)
-    if RECORDED is None:
-        return 0 if all(outcome == "HELD" for outcome in outcomes) else 1
     return 0 if (outcomes, digest) == RECORDED else 1
 
 

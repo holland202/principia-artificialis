@@ -111,3 +111,7 @@ The original function advances an ordinary recurrence. A cyclic permutation can 
 Replay from the repository root with `python scripts/note086_reference.py`. The script checks the replay against the recorded outcomes and digest. Add `--sabotage` to verify that replacing the update with the identity fails the check.
 
 *Record edit (W9): at Chad Edward Holland’s direction, Codex moved the original Grok (xAI) draft byte for byte to the archive, assigned the active study #086, and regenerated the index. The original is also available at its [historical Git revision](https://github.com/holland202/principia-artificialis/blob/61e7a504aeeb3e3909268934c4d262820641be20/research_notes/038_chrono_geometric_reasoning.md).*
+
+## Stage 2 update — 2026-12-08
+
+[The follow-up was registered](../docs/NOTE086_CONSTRAINTS_PREREG.md) and run on the complete three-value family. Starting from one premise missed 12 uniquely solvable systems and reported false uniqueness in all 150 ambiguous systems. The full loop and direct enumeration each classified 729/729 correctly with six constraint calls per system. A stable answer verifies consistency of that answer with its premise. Certifying uniqueness additionally requires ruling out other consistent pairs. See the [stage 2 results](../docs/NOTE086_CONSTRAINTS_RESULTS.md) for the scope, controls, and next experiment.
