@@ -1,0 +1,11 @@
+original curvature=0.7, steps=50, closure tolerance=1e-10
+dimension-independent relative residual lower bound=0.385796
+N | minimum residual | constant ratio after 50 | alternating ratio after 50 | shift constant residual | shift impulse residual | shift impulse first return
+4 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.414214 | 4
+8 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.414214 | 8
+16 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.414214 | 16
+P1 REFUTED
+P2 REFUTED
+P3 HELD
+VERDICT 1 of 3 as registered
+DIGEST de9ff54f5eb9be53fa3940723c858769ade9ecae0a83fd0af350c81cd68ea692
