@@ -115,3 +115,7 @@ Replay from the repository root with `python scripts/note086_reference.py`. The 
 ## Stage 2 update — 2026-12-08
 
 [The follow-up was registered](../docs/NOTE086_CONSTRAINTS_PREREG.md) and run on the complete three-value family. Starting from one premise missed 12 uniquely solvable systems and reported false uniqueness in all 150 ambiguous systems. The full loop and direct enumeration each classified 729/729 correctly with six constraint calls per system. A stable answer verifies consistency of that answer with its premise. Certifying uniqueness additionally requires ruling out other consistent pairs. See the [stage 2 results](../docs/NOTE086_CONSTRAINTS_RESULTS.md) for the scope, controls, and next experiment.
+
+## Stage 3 update — 2026-12-08
+
+[Registered extraction simulations](../docs/NOTE086_EXTRACTION_PREREG.md) distinguish known omissions from silent substitutions. With one erased entry, checking all compatible completions preserved 1,485 correct definitive verdicts out of 4,374 cases without a wrong definitive verdict. With one substituted entry, the unchecked exact verifier issued 2,250 false unique verdicts in 8,748 cases. A separate trusted-source comparison withheld all changed inputs. See the [stage 3 results](../docs/NOTE086_EXTRACTION_RESULTS.md) for the full coverage curve and both negative controls.

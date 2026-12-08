@@ -17,7 +17,10 @@ SLOT_BITS = tuple(1 << index for index in range(SLOTS))
 EXPECTED_ERASURE_COUNTS = (729, 4374, 10935, 14580, 10935, 4374, 729)
 EXPECTED_EDGES = 139968
 EXPECTED_SUBSTITUTIONS = 8748
-RECORDED = None
+RECORDED = (
+    ("HELD", "HELD", "HELD", "HELD"),
+    "7f78f8d837b63df22cde36ef6516c1c1529ef5b1347b4671e51465d29555b899",
+)
 
 
 @cache
@@ -216,8 +219,6 @@ def main():
     consensus = zero_fill if args.sabotage == "consensus" else completion_consensus
     source_check = completeness_only if args.sabotage == "source" else source_match
     outcomes, digest = run(consensus, source_check)
-    if RECORDED is None:
-        return 0 if all(outcome == "HELD" for outcome in outcomes) else 1
     return 0 if (outcomes, digest) == RECORDED else 1
 
 
