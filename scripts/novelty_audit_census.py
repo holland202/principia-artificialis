@@ -41,7 +41,7 @@ CLUSTERS: dict[str, list[str]] = {
         "research_notes/035_holographic_reasoning_boundary.md",
         "research_notes/036_reasoning_quantum_black_hole.md",
         "research_notes/037_consciousness_phase_transition.md",
-        "research_notes/038_chrono_geometric_reasoning.md",
+        "research_notes/archive/chrono_geometric_reasoning_original.md",
         "research_notes/039_quantum_foam_reasoning.md",
         "research_notes/040_holographic_ads_cft_thought.md",
         "research_notes/041_retrocausal_self_consistency.md",

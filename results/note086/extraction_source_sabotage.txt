@@ -1,0 +1,22 @@
+counts per arm: correct definitive / wrong definitive / false unique / unverified
+damage | cases | zero fill | completion consensus | source match
+0 erased | 729 | 729 / 0 / 0 / 0 | 729 / 0 / 0 / 0 | 729 / 0 / 0 / 0
+1 erased | 4374 | 3000 / 1374 / 750 / 0 | 1485 / 0 / 0 / 2889 | 0 / 0 / 0 / 4374
+2 erased | 10935 | 5313 / 5622 / 3530 / 0 | 486 / 0 / 0 / 10449 | 0 / 0 / 0 / 10935
+3 erased | 14580 | 5208 / 9372 / 6988 / 0 | 81 / 0 / 0 / 14499 | 0 / 0 / 0 / 14580
+4 erased | 10935 | 2985 / 7950 / 7082 / 0 | 0 / 0 / 0 / 10935 | 0 / 0 / 0 / 10935
+5 erased | 4374 | 972 / 3402 / 3402 / 0 | 0 / 0 / 0 / 4374 | 0 / 0 / 0 / 4374
+6 erased | 729 | 141 / 588 / 588 / 0 | 0 / 0 / 0 / 729 | 0 / 0 / 0 / 729
+1 substituted | 8748 | 4626 / 4122 / 2250 / 0 | 4626 / 4122 / 2250 / 0 | 4626 / 4122 / 2250 / 0
+mask extension checks: 139968, violations: 0
+substitution disagreements between unchecked arms: 0
+ambiguous with erased reverse entry: oracle=MULTIPLE, zero_fill=UNIQUE(0), consensus=UNVERIFIED, source_match=UNVERIFIED
+unique with irrelevant entry erased: oracle=UNIQUE(0), zero_fill=UNIQUE(0), consensus=UNIQUE(0), source_match=UNVERIFIED
+ambiguous with substituted reverse entry: oracle=MULTIPLE, zero_fill=UNIQUE(0), consensus=UNIQUE(0), source_match=UNIQUE(0)
+trusted source unavailable: oracle=MULTIPLE, zero_fill=MULTIPLE, consensus=MULTIPLE, source_match=MULTIPLE
+P1 HELD
+P2 HELD
+P3 HELD
+P4 REFUTED
+VERDICT 3 of 4 as registered
+DIGEST 69f73c60ef6fc91dcaaa7d05b3d55d0d613f89a1cbe32aee6e47b633f902dfd6

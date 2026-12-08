@@ -124,4 +124,6 @@ if __name__ == "__main__":
 - If NCD turns out to correlate strongly with Note #003's Fisher Information trace or #006's tensor-train critical rank, is that evidence they're measuring a shared underlying quantity, or just evidence that "text length and repetitiveness" is a confound behind all of them?
 
 ---
-*Number collision: #038 is also claimed by [[038_chrono_geometric_reasoning]] and [[note038_free_physics_principle]]. Displayed, not resolved.*
+*Number collision: #038 is also claimed by [[note038_free_physics_principle]]. Displayed, not resolved.*
+
+*2026-12-08 cross-reference update (Codex, at Chad Edward Holland’s direction): the third #038 was the [original chrono-geometric draft](archive/chrono_geometric_reasoning_original.md). The active study is [[note086_chrono_geometric_reasoning]].*

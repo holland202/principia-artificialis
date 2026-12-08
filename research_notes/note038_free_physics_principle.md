@@ -99,4 +99,6 @@ improve this note (that is what add-only means).
 you've paid for it.*
 
 ---
-*Number collision: #038 is also claimed by [[038_chrono_geometric_reasoning]] and [[038_normalized_compression_distance]]. Displayed, not resolved.*
+*Number collision: #038 is also claimed by [[038_normalized_compression_distance]]. Displayed, not resolved.*
+
+*2026-12-08 cross-reference update (Codex, at Chad Edward Holland’s direction): the third #038 was the [original chrono-geometric draft](archive/chrono_geometric_reasoning_original.md). The active study is [[note086_chrono_geometric_reasoning]].*
