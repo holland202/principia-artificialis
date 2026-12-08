@@ -1,0 +1,19 @@
+domain size=3, systems=729, full budget=6, short budget=5
+solutions | systems | direct correct | loop correct | single correct | single NONE | single UNIQUE
+0 | 156 | 156 | 156 | 156 | 156 | 0
+1 | 423 | 423 | 423 | 411 | 12 | 411
+2 | 144 | 144 | 144 | 0 | 0 | 144
+3 | 6 | 6 | 6 | 0 | 0 | 6
+direct: exactly 6 calls on 729/729; correctly UNVERIFIED at 5 calls on 729/729
+loop: exactly 6 calls on 729/729; correctly UNVERIFIED at 5 calls on 729/729
+single start: 567/729 correct; 162/729 incorrect
+contradictory cycle: oracle=NONE, single=NONE
+unique outside the starting cycle: oracle=UNIQUE(2), single=NONE
+stable but ambiguous: oracle=MULTIPLE, single=UNIQUE(0)
+unique answer reached: oracle=UNIQUE(1), single=UNIQUE(1)
+P1 HELD
+P2 HELD
+P3 HELD
+P4 HELD
+VERDICT 4 of 4 as registered
+DIGEST 38dd2bdb18a69ac01a1de6c94d9d6a81fd2c7ecf6e69e4def03fe15a9b3269ec
