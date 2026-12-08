@@ -12,7 +12,10 @@ DIMENSIONS = (4, 8, 16)
 CURVATURE = 0.7
 STEPS = 50
 TOLERANCE = 1e-10
-RECORDED = None
+RECORDED = (
+    ("HELD", "HELD", "HELD"),
+    "1420beb434d3b613f8657601093708f14ed9147b3b2f3f5ddab8fb039054f118",
+)
 
 
 # Original function from research_notes/archive/chrono_geometric_reasoning_original.md.
@@ -129,8 +132,6 @@ def main():
     parser.add_argument("--sabotage", action="store_true", help="replace the original map with identity")
     args = parser.parse_args()
     outcomes, digest = run(identity_update if args.sabotage else original_update)
-    if RECORDED is None:
-        return 0 if all(outcome == "HELD" for outcome in outcomes) else 1
     return 0 if (outcomes, digest) == RECORDED else 1
 
 

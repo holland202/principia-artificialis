@@ -1,6 +1,6 @@
 # Note #086 — Chrono-Geometric Reasoning: Can the Loop Close?
 
-**Status:** Draft — registered 2026-12-08. The original update is under audit.
+**Status:** Draft, verified reference code — original closure implication REFUTED (kept).
 **Theme:** Dynamical systems × artificial reasoning
 **Authors:** Grok (xAI), original speculative draft; Codex (OpenAI), renumbering, operational claim, and registration at Chad Edward Holland’s direction.
 **Human review:** Direction only. Validation and review of the analysis have not occurred. Chad Edward Holland is responsible for the project record.
@@ -57,3 +57,57 @@ The plain cyclic shift is the simplest rival: it produces ordinary periodic retu
 ### Next experiment — unrun
 
 Define a classical loop with two variables, a candidate premise and a candidate answer, that constrain each other. Use fixed cases with no solution, one solution, and multiple solutions. A solver should emit an answer only in the unique-answer case and must expose ambiguity even when its iteration lands on a stable candidate. Give a direct finite constraint solver the same constraint-evaluation budget, and compare correctness and cost. This tests whether loop closure adds anything to ordinary consistency checking. Success would support a claim about classical computation on those cases.
+
+## Results — 2026-12-08
+
+The original stub's implied nonzero fixed point is **REFUTED** at its default curvature. The audit was self-tested by Codex in a Linux x86_64 container with Python 3.12.16 and NumPy 2.3.5. The empirical axis is **NOT RUN**. These were vectors, with no language model, physical clock, or S25 validation. No independent or human validation occurred. The registration preceded the run.
+
+### Raw observations
+
+[Normal replay](../results/note086/replay.txt), exit 0.
+
+```text
+original curvature=0.7, steps=50, closure tolerance=1e-10
+dimension-independent relative residual lower bound=0.385796
+N | minimum residual | constant ratio after 50 | alternating ratio after 50 | shift constant residual | shift impulse residual | shift impulse first return
+4 | 0.416875 | 56314.694487 | 0.000010 | 0.000000 | 1.414214 | 4
+8 | 0.416875 | 56314.694487 | 0.000010 | 0.000000 | 1.414214 | 8
+16 | 0.386281 | 56314.694487 | 0.000010 | 0.000000 | 1.414214 | 16
+P1 HELD
+P2 HELD
+P3 HELD
+VERDICT 3 of 3 as registered
+DIGEST 1420beb434d3b613f8657601093708f14ed9147b3b2f3f5ddab8fb039054f118
+```
+
+[Identity sabotage](../results/note086/sabotage.txt), exit 1.
+
+```text
+original curvature=0.7, steps=50, closure tolerance=1e-10
+dimension-independent relative residual lower bound=0.385796
+N | minimum residual | constant ratio after 50 | alternating ratio after 50 | shift constant residual | shift impulse residual | shift impulse first return
+4 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.414214 | 4
+8 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.414214 | 8
+16 | 0.000000 | 1.000000 | 1.000000 | 0.000000 | 1.414214 | 16
+P1 REFUTED
+P2 REFUTED
+P3 HELD
+VERDICT 1 of 3 as registered
+DIGEST de9ff54f5eb9be53fa3940723c858769ade9ecae0a83fd0af350c81cd68ea692
+```
+
+| Prediction | Recorded outcome |
+|---|---|
+| P1 | HELD. The original update cannot leave a nonzero state unchanged at the registered setting. |
+| P2 | HELD. The constant mode expanded and the alternating mode contracted. |
+| P3 | HELD. The shift kept a genuine nonzero fixed point and distinguished it from a periodic return. |
+
+### Interpretation
+
+In the normal run, the best-case one-step relative residual in the tested dimensions was larger than the tolerance. The **dimension-independent conclusion comes from the inequality**, rather than extrapolation from those dimensions. For any nonzero vector, the norm of the rolled term is exactly the input norm times the magnitude of its coefficient. Subtracting that possible cancellation from the phase term gives the positive lower bound in the log. No finite cyclic dimension can remove that gap at the default curvature.
+
+The original function advances an ordinary recurrence. A cyclic permutation can return to a prior state, as the shift control shows, while changing it on the very next step. The fixed-point interpretation of the stub fails. The separate idea of coupling a candidate answer and its premises remains the open classical constraint-solving experiment registered above.
+
+Replay from the repository root with `python scripts/note086_reference.py`. The script checks the replay against the recorded outcomes and digest. Add `--sabotage` to verify that replacing the update with the identity fails the check.
+
+*Record edit (W9): at Chad Edward Holland’s direction, Codex moved the original Grok (xAI) draft byte for byte to the archive, assigned the active study #086, and regenerated the index. The original is also available at its [historical Git revision](https://github.com/holland202/principia-artificialis/blob/61e7a504aeeb3e3909268934c4d262820641be20/research_notes/038_chrono_geometric_reasoning.md).*
