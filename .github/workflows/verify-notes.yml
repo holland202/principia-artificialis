@@ -68,6 +68,14 @@ jobs:
               *) timeout 900 python "$f" ;;
             esac
           done
+      - name: note086 constraint-loop replay and single-start sabotage
+        run: |
+          python scripts/note086_constraints.py > note086.out
+          diff -u results/note086/constraints.txt note086.out
+          rc=0
+          python scripts/note086_constraints.py --sabotage > note086.out || rc=$?
+          test "$rc" -eq 1
+          diff -u results/note086/constraints_sabotage.txt note086.out
       - name: note022 / QFI-001 record check - sabotage (one recorded SSE perturbed by 1%) must exit 1
         run: |
           set +e
