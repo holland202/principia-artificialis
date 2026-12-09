@@ -110,6 +110,9 @@ There are two paths:
 
   *Source: Amendment 3 D8.*
 
+**Execution aid.** For multi-stage work, the [work graph worksheet](methodology/WORK_GRAPH.md)
+shows how to record an acceptance check and its evidence at each handoff.
+
 **Repository-specific additions** live with the repository, not here. Examples: Principia's
 note-numbering and `NOTES_INDEX.md` rules in CLAUDE.md, and sovereign-veritas's challenge protocol in
 its `CHALLENGE.md`. Where one of them restates a rule, it cites the ID.
