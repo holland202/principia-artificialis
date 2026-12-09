@@ -1,0 +1,33 @@
+name: Q5 D1 dev replay
+on:
+  push:
+    branches: [chatgpt/qfi-001-q5-d1]
+    paths:
+      - .github/workflows/q5-d1-replay.yml
+      - experiments/qfi_001/q5_d1_replay.py
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/q5-d1-replay.yml
+      - experiments/qfi_001/q5_d1_replay.py
+permissions:
+  contents: read
+jobs:
+  q5-d1:
+    if: github.ref_name == 'chatgpt/qfi-001-q5-d1' || github.head_ref == 'chatgpt/qfi-001-q5-d1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Replay pinned dev evidence only
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: python experiments/qfi_001/q5_d1_replay.py
