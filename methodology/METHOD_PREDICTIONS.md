@@ -38,7 +38,7 @@ Earlier values of a row are kept in the history (M12).
 | A5-P1 | METHOD_SWAY_AMENDMENT_5.md | The build lints clean, every new planted class is detected, sabotage exits 1, coverage PASS | 2026-12-10 (the build PR; backstop) | HELD | Claude (Anthropic, Opus 5.5); self-scored | METHOD_SWAY_AMENDMENT_5_RESULTS.md |
 | A5-P2 | METHOD_SWAY_AMENDMENT_5.md | At least 2 of A3-P6, A3-P7, A4-P1, A4-P2 get a scored outcome with a named scorer (A4-P3, scored in the build, does not count) | 2027-01-31 | OPEN | - | - |
 | A5-P3 | METHOD_SWAY_AMENDMENT_5.md | At least one challenge row with source class OUTSIDE besides MC-011 | 2027-03-31 | OPEN | - | - |
-| A6-P1 | METHOD_SWAY_AMENDMENT_6.md | The build lints clean, coverage and selftest exit 0, and the four new bullets are in place | 2026-12-19 (the build PR; backstop) | OPEN | - | - |
+| A6-P1 | METHOD_SWAY_AMENDMENT_6.md | The build lints clean, coverage and selftest exit 0, and the four new bullets are in place | 2026-12-19 (the build PR; backstop) | HELD | Claude (Anthropic, Opus 5.5); self-scored | METHOD_SWAY_AMENDMENT_6_RESULTS.md, P1 |
 | A6-P2 | METHOD_SWAY_AMENDMENT_6.md | In the first 3 instruments or gates built or promoted after adoption, the mutation check finds a surviving mutant the planted cases missed, in at least 1 | 2027-03-31 (backstop) | OPEN | - | - |
 | A6-P3 | METHOD_SWAY_AMENDMENT_6.md | At least one accuracy or false-positive/negative claim in the estate is judged on blind cases sealed before the run | 2027-03-31 | OPEN | - | scorer other than Claude |
 <!-- /ledger:predictions -->

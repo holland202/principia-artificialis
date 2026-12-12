@@ -58,9 +58,14 @@ controls whose triggers fire apply; the M rules always apply.
   - Each specific claim taken from outside material is checked against the source cited for that claim,
     not only against the material that repeats it. AI-generated summaries are outside material. A claim
     not found at its cited source is recorded as not found there, and is not used.
+  - **Live sources.** Material from a source that can change (a live API, a docket, a web page, a dataset
+    revision) records its retrieval time. If the record is merged more than 72 hours after retrieval, the
+    source is fetched again first, and any change is appended as a dated update, never edited into the
+    earlier snapshot.
 
   *Source: prereg skill §6 (the Perplexity record; Amos Tipton's question; the "Dependent Evidence"
-  drafter); Amendment 4 D4 (two AI summaries citing pages that do not contain their claims).*
+  drafter); Amendment 4 D4 (two AI summaries citing pages that do not contain their claims); Amendment 6 D3
+  (PR #229: a docket matter recorded as open had been determined before merge).*
 - **C-DEVICE** · MUST · **Device claims.**
   - A claim about a device or platform needs a run on it, with the output pasted verbatim.
   - File identity is checked by md5 after every transfer between machines.
@@ -75,9 +80,14 @@ controls whose triggers fire apply; the M rules always apply.
   - **Vetoes never vote.** A veto is a separate fail-closed condition, never a value inside an
     aggregate. When it fires, the verdict is DENY or UNVERIFIED, whatever the other signals say.
   - M3, M5 and M10 apply to all verdict code.
+  - **Mutation check.** Before verdict code is promoted or declared DONE (W8), its own code is mutated: with
+    a tool (Cosmic Ray or mutmut) or, where no tool runs, with at least five hand-written mutants that cover
+    each veto, each comparison and each fail-closed branch. Every surviving mutant is killed by a new
+    registered test or recorded with the reason it is equivalent. Report killed / total.
 
   *Source: SWAY build rules 1–2 (`eprocess.py`'s generator guard; FIX-6, where 69.2 °C CRITICAL was
-  outvoted to ALLOW).*
+  outvoted to ALLOW); Amendment 6 D1 (veritas-sentinel's gate passed every registered probe while skipping
+  its digest recompute; PR #228's two mutants that one checker missed).*
 - **C-EXPLORE** · MUST · **Exploration is disclosed.**
   - Exploratory moves that feed a claim are logged, one line each, in the repository's append-only
     `FORKS.md`: date, fork id, what was tried, code identity, data identity, environment, observation,
@@ -144,8 +154,14 @@ controls whose triggers fire apply; the M rules always apply.
   - A result judged on the deciding data is labelled in-sample and does not count toward the claim.
   - Not triggered by verification that chooses nothing from the evidence it judges, such as a deterministic
     test of fixed cases.
+  - **Blind cases for accuracy.** A claim about a detector's, classifier's or gate's accuracy, false-positive
+    or false-negative behaviour, or any rate, is judged only on cases written and labelled by someone who has
+    not seen its rules or code, sealed by sha256 before the first run. Cases written by the author, or with
+    the rules in view, support conformance to the authors' intent, never accuracy. Analysis changed after the
+    seal is opened is labelled post-blind.
 
-  *Source: Amendment 4 D3 (EGRR: the same calibration inputs used for selection and evaluation); revision R1.*
+  *Source: Amendment 4 D3 (EGRR: the same calibration inputs used for selection and evaluation); revision R1;
+  Amendment 6 D2 (veritas-sentinel: fixtures holding the rules' own phrases reported as false-positive tests).*
 - **C-SYNTH** · MUST · **Generated inputs are looked at.**
   - Before a result from generated or synthetic inputs counts, report how the cases fall across the
     outcome classes they are meant to reach.

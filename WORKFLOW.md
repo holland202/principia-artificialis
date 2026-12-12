@@ -50,7 +50,14 @@ There are two paths:
   *Source: prereg skill §3; experiment-first step 5.*
 - **W5** · SHOULD · **Attack.** After the run, try counterexamples, malformed inputs and boundary cases,
   and ask which assumption would have to break for the conclusion to be wrong. An attack by the author
-  is labelled self-tested (M10). *Source: experiment-first step 8.*
+  is labelled self-tested (M10).
+  - A review of a pull request, result or registration lists what it inspected: files, commit, and
+    commands run with their exit codes. A review that opened none of them is labelled `DESCRIPTION-ONLY`;
+    it may ask questions, but it is not cited as a review in any result or verdict. An AI review names its
+    model (M13).
+
+  *Source: experiment-first step 8; Amendment 6 D4 (five 2026-12-09 audit notes that opened no files and
+  asked for artifacts already committed).*
 - **W6** · MUST · **Write the results.** `docs/<ID>_RESULTS.md`, or the note, opens with what could have
   gone wrong (M8):
   - self-testing;

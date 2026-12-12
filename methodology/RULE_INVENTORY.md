@@ -12,7 +12,7 @@ and [CONTROLS.md](../CONTROLS.md).
 - normative prose, read and added by hand. Its line column says `prose`, and the coverage check cannot
   see a prose rule that was missed;
 - `A3-Dn` rows for rules that Amendment 3's decisions introduced, `A4-Dn` rows for Amendment 4's, and
-  `A5-Dn` rows for Amendment 5's.
+  `A5-Dn` rows for Amendment 5's, and `A6-Dn` rows for Amendment 6's.
 
 **Hash:** the first 10 hex digits of the sha256 of the item's whitespace-normalized text.
 
@@ -324,3 +324,7 @@ disposition by hand. That is self-tested. Human review: direction only. Responsi
 | A5-D1 | METHOD_SWAY_AMENDMENT_5.md@8e8302c | decision | `beeb9b1863` | A verdict is recorded within 7 days, or a dated VERDICT NOT RECORDED line links the raw run; a red verdict check is recorded with its verdict line. | RULE | W6 |
 | A5-D2 | METHOD_SWAY_AMENDMENT_5.md@8e8302c | decision | `42a99020e0` | Every prediction about the method has a ledger row with a closing date; past it, it is scored or marked OVERDUE; the lint checks. | RULE | M18 |
 | A5-D3 | METHOD_SWAY_AMENDMENT_5.md@8e8302c | decision | `00139472a1` | Anyone may challenge a rule; each challenge has a ledger row with its source class and an answer within 14 days. | RULE | M18 |
+| A6-D1 | METHOD_SWAY_AMENDMENT_6.md@47c321d | decision | `f7500a7c59` | Verdict code is mutation-checked before promotion or DONE; each surviving mutant is killed by a new test or recorded as equivalent; killed / total reported. | RULE | C-BUILD |
+| A6-D2 | METHOD_SWAY_AMENDMENT_6.md@47c321d | decision | `e48c35ef6a` | Accuracy, false-positive, false-negative or rate claims are judged only on blind cases sealed before the run; author-written cases support conformance only. | RULE | C-HOLDOUT |
+| A6-D3 | METHOD_SWAY_AMENDMENT_6.md@47c321d | decision | `ba7320d86d` | A live outside source records its retrieval time and is re-fetched before a merge more than 72 hours later; changes are appended. | RULE | C-EXT |
+| A6-D4 | METHOD_SWAY_AMENDMENT_6.md@47c321d | decision | `23f98f094e` | A review lists what it inspected; one that opened nothing is DESCRIPTION-ONLY and is not cited as a review; an AI review names its model. | RULE | W5 |
