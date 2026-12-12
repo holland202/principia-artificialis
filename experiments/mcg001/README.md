@@ -19,3 +19,27 @@ python experiments/mcg001/stock_reader/review.py --observed 1 --draft 'On hand: 
 To use a local OpenAI-compatible model server, supply `--task 'Write the current stock report.' --model LOCAL_MODEL_ID` in place of `--draft`. The default endpoint is localhost. Add `--trace` to inspect candidate counts and, in generator mode, the attempted drafts. The `release` field is null on a hold.
 
 The [SWAY record](../../docs/MCG-001-STOCK-READER_RESULTS.md) includes the initial unsafe releases, follow-up checks and CPU Qwen drafts.
+
+## Run the local inner voice
+
+From the repository root, give the workflow an incoming note and a separately measured integer count. It checks one draft and at most one revision. A release contains only the verified count, with `source: draft` or `source: revision`.
+
+For a local chat server on port 8080, replace `LOCAL_MODEL_ID` with its model identifier.
+
+```bash
+python -m experiments.mcg001.stock_reader.inner_voice --model LOCAL_MODEL_ID \
+  --incoming "After unloading, I counted four sets on the shelf." --observed 1
+```
+
+To run the pinned Qwen model directly on a Linux CPU, install the runtime with Python 3.12. The first run downloads the public checkpoint. Set `HF_HUB_OFFLINE=1` once the checkpoint is cached to run from local files.
+
+```bash
+python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install transformers==4.48.3 numpy==1.26.4
+python -m experiments.mcg001.stock_reader.inner_voice --cpu-qwen \
+  --incoming "After unloading, I counted four sets on the shelf." --observed 1 --trace
+```
+
+The reader can add a warning when it finds a possible conflict in a draft the strict parser cannot read. The warning carries no competing number. Use `--rules-only` to bypass the learned reader entirely, or `--trace` to inspect the drafts and hints. A hold returns exit status 1 and a null release. Use `--from-measurement` if you explicitly want a report issued directly from the supplied count after a generator failure or rejected revision. It is labeled `source: measurement`. Missing or invalid observations always withhold.
+
+[Implementation checks and actual CPU runs](../../docs/MCG-001-LOCAL-RESULTS.md)
