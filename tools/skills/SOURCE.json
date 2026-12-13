@@ -1,0 +1,25 @@
+{
+  "source_repository": "https://github.com/holland202/sovereign-veritas",
+  "source_commit": "477c2e29a97d317a46e271febadfa1cc67cada3f",
+  "generator": "tools/skills/build.py in the source repository (not present here)",
+  "files": {
+    ".claude/skills/artifacts/SKILL.md": "defa832ea45eb63f3de9418ca35f1d75391a2ffd545fe6ce4d5fb0e3288270f0",
+    ".claude/skills/assumptions/SKILL.md": "8a0e733d3b3e15f9742555c7abae50a381860c7344ba712bced5123c55b77c0f",
+    ".claude/skills/attest/SKILL.md": "848b3c4f0f1a5e51e4b357ffa306be4596fea8109697a754c5e4ba1d9c6e3620",
+    ".claude/skills/brief/SKILL.md": "37fe3ccbcb6b9147f8aac471951402ead88d2b37d066e349576c80f533869fa4",
+    ".claude/skills/devil/SKILL.md": "5c133587d1cbad6987a4562ecdaf3de3ecd38fa2bbde9f955aa12def5a887d9d",
+    ".claude/skills/ghost/SKILL.md": "210f333b8d5a6a7445d44d0f12d1ab0b0bde3fec7b04cb50372e0bbf886e05fe",
+    ".claude/skills/godmode/SKILL.md": "b7586ec7dc20a50536b8296f6530357e8290bb6873391a6a16bf779110de27a4",
+    ".claude/skills/lockin/SKILL.md": "20d999929ac4b7f853a3d5c3db313dfc7f8b465af71bee96ace85f3bbacc5cbd",
+    ".claude/skills/matrix/SKILL.md": "ff52eb4b13fc0b929e6158c2a49a80297913201066eb6d53bdf63de3edef811e",
+    ".claude/skills/ooda/SKILL.md": "9bd4a2dc2dda512d667811ddd05e292b201a86e05a56cdd7df86528658c05921",
+    ".claude/skills/premortem/SKILL.md": "2db5f2c72483c10deec69b1b30145730daf8e687a2a8e7e04af2a578c173d75f",
+    ".claude/skills/redteam/SKILL.md": "d2cacb72499b8a448056ec3a9c2fa45b359c7d89e761376a0833915c48117f4a",
+    ".claude/skills/roast/SKILL.md": "abe0fc679977e37a2a036358ad53dcccc1ffec31d9ee2b0498b8a87531e78876",
+    ".claude/skills/secondorder/SKILL.md": "f179dc9142ac660baf4924fbd9bfcad8bea0f54be8beaa1ca3031e570cdfc2ce",
+    ".claude/skills/silent/SKILL.md": "b5ef154b0c1e300c9475ad906dc7af2911e806a1228c4e5c5dc1827e00584c9d",
+    ".claude/skills/steal/SKILL.md": "c9dd5504532088ea7f3b1cf8996c1d45ec3e7a6a0befb583a1c3e680ca63a185",
+    ".claude/skills/steelman/SKILL.md": "69dc2dd408c2985739afb7317947738e2cab8589a6a288ebd815a4ccd3f133de",
+    ".claude/skills/veritas/SKILL.md": "e42538a4c7f6566af1f59d55f33be32798c33cce997feda4d3c170207aeed4bd"
+  }
+}
