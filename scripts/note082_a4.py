@@ -14,6 +14,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "library"))
 import librarian as L  # noqa: E402
 
+A4_LEDGER_EVENTS = 654  # the ledger at 62e2c4e, the commit that recorded the A4 run
+
 RECORDED = ((True, True, True, True), "03cc484bd7b3643aab6b5b837f2d72f101ee982b32407a305d1a9b19fd047cd6")  # pinned from results/note082/a4/run.txt
 
 
@@ -40,7 +42,11 @@ def main(argv):
 
     # A4-P3: every distinct expect_line in the ledger parses to the same kind under A2 and the grammar in force
     events = L.read_ledger()
-    lines = sorted({e["entry"]["check"]["expect_line"] for e in events if e["event"] == "QUARANTINE"
+    # Deviation recorded in note082 Amendment 5 (2026-12-13): A4-P3 was registered on the ledger as it
+    # stood when A4 ran (654 events at 62e2c4e). The ledger is append-only, so that is its first 654
+    # events; reading the whole live ledger made the replay fail as soon as the library grew.
+    a4_events = events[:A4_LEDGER_EVENTS]
+    lines = sorted({e["entry"]["check"]["expect_line"] for e in a4_events if e["event"] == "QUARANTINE"
                     and e["entry"]["check"]["type"] == "reproduce"})
     kind = lambda ln, gr: (L.parse_line(ln, gr) or ("none",))[0]
     changed = [ln for ln in lines if kind(ln, "A2") != kind(ln, g)]
