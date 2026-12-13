@@ -42,7 +42,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 LEDGER = os.path.join(HERE, "ledger.jsonl")
 CATALOG = os.path.join(HERE, "catalog.json")
-VERSION = "librarian 1.7"
+VERSION = "librarian 1.8"
 
 HALF_LIFE_DAYS = {"reproduce": 30.0, "file_contains": 30.0, "api_field": 90.0}
 CHECK_TYPES = ("reproduce", "file_contains", "api_field", "exists")
@@ -288,8 +288,13 @@ def state_of(e, now):
     return "STALE"
 
 
-def fold(events, now):
-    """The catalogue is a pure function of the ledger and a clock."""
+def fold(events, now, repeat_admit_resets=False):
+    """The catalogue is a pure function of the ledger and a clock.
+
+    Librarian 1.8 (note082 Amendment 5): an ADMIT on an entry that is already admitted is kept in its
+    history as a REPEAT and changes nothing else, so a forked run cannot hide a CHECK FAIL recorded
+    between two admissions. repeat_admit_resets=True restores the 1.7 rule, for the A5 sabotage arm only.
+    """
     entries = {}
     for ev in events:
         k, eid = ev["event"], ev["id"]
@@ -304,6 +309,9 @@ def fold(events, now):
         if e is None:
             continue
         if k == "ADMIT":
+            if e.get("admitted_at") and not repeat_admit_resets:
+                e["history"].append({"at": ev["at"], "event": k, "outcome": "REPEAT"})
+                continue
             e.update(decision="ADMIT", admitted_at=ev["at"], last_outcome="PASS", last_pass_at=ev["at"])
         elif k == "REJECT":
             e.update(decision=ev["reason"], rejected_at=ev["at"], reject_note=ev.get("note", ""))
