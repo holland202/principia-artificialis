@@ -674,3 +674,82 @@ NOT VALIDATED on the S25. A5 does not change admission, re-check or any check ty
 rule, and registered this at Chad Edward Holland's direction (2026-12-13) → human validation: not
 performed → human responsibility: Chad Edward Holland. Review level: direction only. Review requested from
 ChatGPT before merge.
+
+## Amendment 5 results (appended 2026-12-13)
+
+**6 of 6 as registered.** `--sabotage` folds with the librarian 1.7 rule and gives 4 of 6, exit 1: A5-P1
+and A5-P3 REFUTED (`results/note082/a5/sabotage.txt`).
+
+### What could have gone wrong, first
+
+- **The old rule hid no failure in the real data.** `27be1da4cb66` was admitted on `main` and never admitted
+  again, so it is FAILED under both rules (A5-P4 holds under `--sabotage` too). The 1.7 rule's real damage here
+  was to move 32 admission times from 2026-12-05 to 2026-12-07, which would have shortened the measured age
+  for P9's rot rate. The hidden-failure case is shown only on a constructed four-event ledger (A5-P1).
+- **Three predictions restate counts seen before registration.** A5-P2's 1491, the 32 under the 1.7 rule,
+  and A5-P5's 1174 and 317 were known. They test the code path and the landing, not a forecast.
+- **Landing broke the Amendment 4 replay, which nobody had registered.** A4-P3 counted distinct
+  `expect_line`s in the whole live ledger and required 49. After landing there are 57, so A4 printed 3 of 4
+  (A4-P3 REFUTED, `changed vs A2: 0` still true on all 57). This would have happened the first time any
+  growth reached `main`. Deviation: `scripts/note082_a4.py` now reads the ledger's first 654 events, the
+  ledger as A4 saw it at `62e2c4e` (byte-identical). A4 replays to its recorded digest
+  `03cc484bd7b3643aab6b5b837f2d72f101ee982b32407a305d1a9b19fd047cd6` again and its `--sabotage` still exits 1.
+  A4's registration and recorded results are unchanged.
+- **The guard was only self-tested, plus one unregistered look.** On a full-history clone it returned exit 1
+  against `main` (both growth branches unmerged) and exit 0 against this branch. On a shallow clone it
+  returned exit 2, as designed. It has not yet run inside the workflow.
+- **Until this merges, the old workflow is still on `main`.** If Monday's scheduled run (09:17 UTC) starts
+  before the merge, it will fork once more; that branch can be landed the same way.
+- Self-tested only (Claude). Container only, NOT VALIDATED on the S25. ChatGPT review requested, not yet done.
+
+### Raw output (`results/note082/a5/run.txt`, pasted)
+
+```
+note082 A5 | librarian 1.8 | fold rule 1.8
+  A5-P1 constructed ledger: admitted_at 2026-01-01T00:00:01Z, last_outcome FAIL, state FAILED
+  A5-P2 lines: base 668 + run1 317 + run2 506 = 1491; committed 1491; branches start with base: True; committed == combined: True
+  A5-P3 admitted ids 313; ids with more than one ADMIT 32; admitted_at != first ADMIT: 0
+  A5-P4 27be1da4cb66: state FAILED, CHECK FAIL events 2, last_outcome FAIL
+  A5-P5 rival (run 2 only): 1174 lines, 27be1da4cb66 CHECK FAIL events 1 (combined 2); events lost 317
+  A5-P6 growth_guard --selftest: exit 0, 4/4 self-tests passed
+  catalogue at 2026-12-08T00:00:00Z (reported, not predicted): {"FAILED": 1, "FRESH": 312, "REJECTED": 28, "UNREACHABLE": 2}
+  A5-P1  HELD
+  A5-P2  HELD
+  A5-P3  HELD
+  A5-P4  HELD
+  A5-P5  HELD
+  A5-P6  HELD
+VERDICT 6 of 6 as registered
+DIGEST c35edf45f165d0eff90dab48ff7c8529ecc07f28f7bfabd6004ab3e2694eae51
+RECORDED not pinned yet
+```
+
+### Predictions
+
+| ID | Result | Sabotage (1.7 fold) |
+|---|---|---|
+| A5-P1 constructed re-admission keeps FAIL | HELD | REFUTED (PASS, admitted at t3) |
+| A5-P2 nothing lost: 1491 lines, main is a prefix | HELD | HELD |
+| A5-P3 admitted_at is the first ADMIT | HELD (0 of 313 differ) | REFUTED (32 differ) |
+| A5-P4 27be1da4cb66 stays FAILED, 2 CHECK FAIL | HELD | HELD |
+| A5-P5 simplest rival (run 2 only) loses 317 events and one FAIL | HELD | HELD |
+| A5-P6 guard self-test 4/4 | HELD | HELD |
+
+### What this shows, and what it does not
+
+It shows that both growth runs are now on one ledger with every event kept, that a repeated admission no
+longer rewrites an entry, and that the workflow can refuse to fork. It does not show that the library is
+correct: no check type, admission rule or re-check changed. It does not settle `27be1da4cb66`: the claim it
+records (note058 P2 CONFIRMED) still prints, with a different file count, and the entry stays FAILED as the
+librarian judged it (P12, below).
+
+### Still open (M15)
+
+- **P12 (UNRUN)** — stale versus wrong for entries whose expected line embeds a live count.
+- **P9 (UNRUN)** — the rot rate at 30 days, due on or after 2027-01-04; admission times are now the first
+  admissions.
+- **P10, P11 (UNRUN)** — the S25, and agents with freshness.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) registered, built, ran and wrote these results at
+Chad Edward Holland's direction → human validation: not performed → human responsibility: Chad Edward
+Holland. Review level: direction only.

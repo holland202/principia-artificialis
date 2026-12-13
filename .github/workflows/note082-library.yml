@@ -88,3 +88,18 @@ jobs:
           PY
       - name: query works offline
         run: python library/librarian.py query attention
+  amendment5:
+    # A5 reads three registered commits from history, so this job needs the full clone.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Amendment 5 replays to RECORDED; --sabotage (1.7 fold) must exit 1
+        run: |
+          python scripts/note082_a5.py
+          set +e; python scripts/note082_a5.py --sabotage; test "$?" -eq 1 || exit 1
+      - name: growth guard can fire (self-test)
+        run: python library/growth_guard.py --selftest

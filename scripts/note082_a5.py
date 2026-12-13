@@ -21,7 +21,7 @@ RUN2 = "1896a44d19180e65460e2b5555262eb06c37283d"   # library-growth/2026-12-07-
 CLOCK = "2026-12-08T00:00:00Z"
 WATCHED = "27be1da4cb66"
 
-RECORDED = None
+RECORDED = ((True, True, True, True, True, True), "c35edf45f165d0eff90dab48ff7c8529ecc07f28f7bfabd6004ab3e2694eae51")  # pinned from results/note082/a5/run.txt
 
 
 def ledger_at(rev):
