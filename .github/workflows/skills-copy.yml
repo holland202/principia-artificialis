@@ -1,0 +1,35 @@
+name: Research-skill copies
+
+# The 18 skills in .claude/skills are copies of the generated output in
+# holland202/sovereign-veritas. This checks them against the pinned manifest
+# tools/skills/SOURCE.json, then proves the check can fail.
+
+on:
+  pull_request:
+    paths:
+      - '.claude/skills/**'
+      - 'tools/skills/**'
+      - '.github/workflows/skills-copy.yml'
+  push:
+    branches: [main]
+    paths:
+      - '.claude/skills/**'
+      - 'tools/skills/**'
+      - '.github/workflows/skills-copy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Research-skill copies match their pinned source (and the check can fail)
+        run: |
+          python3 tools/skills/check_copy.py
+          python3 tools/skills/check_copy.py --selftest
