@@ -1,0 +1,18 @@
+note082 A5 | librarian 1.8 | fold rule 1.7 (SABOTAGE)
+  A5-P1 constructed ledger: admitted_at 2026-01-03T00:00:00Z, last_outcome PASS, state STALE
+  A5-P2 lines: base 668 + run1 317 + run2 506 = 1491; committed 1491; branches start with base: True; committed == combined: True
+  A5-P3 admitted ids 313; ids with more than one ADMIT 32; admitted_at != first ADMIT: 32
+  A5-P4 27be1da4cb66: state FAILED, CHECK FAIL events 2, last_outcome FAIL
+  A5-P5 rival (run 2 only): 1174 lines, 27be1da4cb66 CHECK FAIL events 1 (combined 2); events lost 317
+  A5-P6 growth_guard --selftest: exit 0, 4/4 self-tests passed
+  catalogue at 2026-12-08T00:00:00Z (reported, not predicted): {"FAILED": 1, "FRESH": 312, "REJECTED": 28, "UNREACHABLE": 2}
+  A5-P1  REFUTED
+  A5-P2  HELD
+  A5-P3  REFUTED
+  A5-P4  HELD
+  A5-P5  HELD
+  A5-P6  HELD
+VERDICT 4 of 6 as registered
+DIGEST 2f338abc1d6a7bfe9e9676f80c5695dac459a516f6214bf8a25c7d546638a63d
+RECORDED not pinned yet
+exit=1

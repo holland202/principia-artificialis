@@ -1,6 +1,7 @@
 name: library-grow
 # The Veritas Library grows here: crawl, admit through the librarian, re-check what is shelved.
 # It never touches main. Each run pushes a new dated branch for a person to review and merge.
+# note082 Amendment 5: it stops if an earlier growth branch is still unmerged, so runs cannot fork.
 on:
   workflow_dispatch:
   schedule:
@@ -12,6 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history: the guard checks every library-growth branch against main
+      - name: refuse to fork (an earlier growth run is not merged into main yet)
+        run: python library/growth_guard.py
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       - run: pip install numpy
