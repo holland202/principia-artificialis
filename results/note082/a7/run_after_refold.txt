@@ -1,0 +1,33 @@
+note082 A7 | librarian 1.9 | rules 1.9
+  P13-P1 drift -> DRIFTED (last_pass_at 2026-12-14T00:00:01Z); then exact again -> FRESH; changed verdict -> FAILED
+  P13-P2 admitted 4 of 4 pending; SUPERSEDE events [('abb01664cd1b', 'b42051d1c049')]
+  P13-P3 librarian drift_class vs A6 on 10 cases: 0 differ []
+  real run (1.9): appended 336 events: {"QUARANTINE": 7, "ADMIT": 7, "REJECT": 0, "CHECK": 319, "SUPERSEDE": 3}
+  outcomes appended: {"PASS": 313, "DRIFT": 0, "FAIL": 4, "UNREACHABLE": 2}
+  note058 P2 27be1da4cb66 SUPERSEDED  (13 repos, 559 files)
+  note058 P2 00e0b940056a SUPERSEDED  (13 repos, 567 files)
+  note058 P2 1cb18ee7feb6 SUPERSEDED  (13 repos, 583 files)
+  note058 P2 bf1a90bfcd7a FRESH       (13 repos, 594 files)
+  P13-P6 ids (not note058 P2) whose state differs 1.9 vs 1.8: 0 []
+  P13-P9 rival: note058 P2 live entries 3, FRESH 0 (DRIFTED, DRIFTED, DRIFTED)
+  P13-P8 note082_reference.py                       exit 0 (want 0)
+  P13-P8 note082_reference.py --set a1              exit 0 (want 0)
+  P13-P8 note082_a4.py                              exit 0 (want 0)
+  P13-P8 note082_a5.py                              exit 0 (want 0)
+  P13-P8 note082_a6.py --selftest                   exit 0 (want 0)
+  P13-P8 note082_reference.py --sabotage            exit 1 (want 1)
+  P13-P8 note082_reference.py --set a1 --sabotage   exit 1 (want 1)
+  P13-P8 note082_a4.py --sabotage                   exit 1 (want 1)
+  P13-P8 note082_a5.py --sabotage                   exit 1 (want 1)
+  P13-P8 note082_a6.py --selftest --sabotage        exit 1 (want 1)
+  P13-P1  HELD
+  P13-P2  HELD
+  P13-P3  HELD
+  P13-P4  HELD
+  P13-P5  HELD
+  P13-P6  HELD
+  P13-P7  HELD
+  P13-P8  HELD
+  P13-P9  HELD
+VERDICT 9 of 9 as registered
+DIGEST c377dbe9f2c5bab3c7beddbf27225aa25d37e20fdd21081aa5987d0c94c67a86

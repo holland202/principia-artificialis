@@ -42,7 +42,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 LEDGER = os.path.join(HERE, "ledger.jsonl")
 CATALOG = os.path.join(HERE, "catalog.json")
-VERSION = "librarian 1.8"
+VERSION = "librarian 1.9"
 
 HALF_LIFE_DAYS = {"reproduce": 30.0, "file_contains": 30.0, "api_field": 90.0}
 CHECK_TYPES = ("reproduce", "file_contains", "api_field", "exists")
@@ -212,6 +212,42 @@ def judge(check, obs, expected):
     return "FAIL"
 
 
+_DIGITS = re.compile(r"\d+")
+
+
+def _masked_finding(line):
+    """(prediction id, verdict word, rest with digit runs masked) or None. Amendment 6's rule."""
+    m = FINDING.match(line)
+    if not m:
+        return None
+    return (m.group(1), m.group(2), _DIGITS.sub("#", line[m.end():].strip()))
+
+
+def drift_class(kind, expected, obs):
+    """Librarian 1.9 (note082 Amendment 7), the rule registered in Amendment 6, unchanged: PASS / DRIFTED /
+    FAILED / UNREACHABLE. DRIFTED: a finding whose script exits 0 and still prints the same prediction id and
+    verdict word, with only digits after the verdict word changed. Facts are never DRIFTED."""
+    if "unreachable" in obs:
+        return "UNREACHABLE"
+    if judge({"type": "reproduce"}, obs, expected) == "PASS":
+        return "PASS"
+    if kind != "finding" or obs.get("rc") != 0:
+        return "FAILED"
+    want = _masked_finding(str(expected).strip())
+    if want is None:
+        return "FAILED"
+    return "DRIFTED" if any(_masked_finding(ln) == want for ln in obs.get("lines", [])) else "FAILED"
+
+
+def finding_key(e):
+    """Librarian 1.9: (cmd, prediction id) for an admitted `reproduce` finding, else None."""
+    chk = e.get("check", {})
+    if e.get("kind") != "finding" or chk.get("type") != "reproduce":
+        return None
+    m = FINDING.match(str(chk.get("expect_line", "")))
+    return (json.dumps(chk.get("cmd")), m.group(1)) if m else None
+
+
 def vacuity_reason(check):
     t = check.get("type")
     if t not in CHECK_TYPES:
@@ -278,6 +314,8 @@ def state_of(e, now):
     last = e.get("last_outcome")
     if last == "FAIL":
         return "FAILED"
+    if last == "DRIFT":  # librarian 1.9: re-checked, same verdict, numbers moved
+        return "DRIFTED"
     if last == "UNREACHABLE":
         return "UNREACHABLE"
     f = freshness(e.get("last_pass_at"), e["half_life_days"], now)
@@ -617,9 +655,18 @@ def first_seen(qevents, events):
     return out
 
 
-def admit_pending(events, observer, at, sabotage=False):
-    """Decide every entry still in quarantine (or unreachable). Returns new events."""
+def admit_pending(events, observer, at, sabotage=False, supersede=True):
+    """Decide every entry still in quarantine (or unreachable). Returns new events.
+
+    Librarian 1.9 (note082 Amendment 7): admitting a finding supersedes every other admitted, not yet
+    superseded finding with the same (cmd, prediction id), earlier ones in this batch included.
+    supersede=False restores the 1.8 behaviour."""
     cat = fold(events, parse_iso(at))
+    live = {}
+    for e in cat["entries"]:
+        k = finding_key(e)
+        if k and e.get("admitted_at") and not e.get("superseded_by"):
+            live.setdefault(k, []).append(e["id"])
     new = []
     for e in cat["entries"]:
         if e["decision"] not in ("QUARANTINE", "UNREACHABLE"):
@@ -627,6 +674,11 @@ def admit_pending(events, observer, at, sabotage=False):
         dec, outcome, twin, note = admission(e["check"], observer, sabotage)
         if dec == "ADMIT":
             new.append({"event": "ADMIT", "id": e["id"], "at": at, "twin": twin, "note": note})
+            k = finding_key(e)
+            if supersede and k:
+                for old in live.get(k, []):
+                    new.append({"event": "SUPERSEDE", "id": old, "at": at, "by": e["id"]})
+                live[k] = [e["id"]]
         elif dec == "UNREACHABLE":
             new.append({"event": "CHECK", "id": e["id"], "at": at, "outcome": "UNREACHABLE", "note": note})
         else:
@@ -635,14 +687,20 @@ def admit_pending(events, observer, at, sabotage=False):
     return new
 
 
-def recheck_admitted(events, observer, at):
+def recheck_admitted(events, observer, at, drift=True):
+    """Librarian 1.9: a failed `reproduce` finding whose line only drifted is recorded as DRIFT, not FAIL.
+    drift=False restores the 1.8 behaviour."""
     cat = fold(events, parse_iso(at))
     new = []
     for e in cat["entries"]:
         if not e.get("admitted_at") or e.get("superseded_by"):
             continue
         obs = observer.observe(e["check"])
-        outcome = judge(e["check"], obs, str(e["check"][expected_of(e["check"])]))
+        exp = str(e["check"][expected_of(e["check"])])
+        outcome = judge(e["check"], obs, exp)
+        if drift and outcome == "FAIL" and e["check"]["type"] == "reproduce" \
+                and drift_class(e["kind"], exp, obs) == "DRIFTED":
+            outcome = "DRIFT"
         new.append({"event": "CHECK", "id": e["id"], "at": at, "outcome": outcome})
     return new
 
@@ -656,7 +714,7 @@ def query(cat, words, limit=20):
         text = (e.get("title", "") + " " + e["claim"]).lower()
         if all(w in text for w in ws):
             hits.append(e)
-    rank = {"FRESH": 0, "AGING": 1, "STALE": 2, "UNREACHABLE": 3, "FAILED": 4, "SUPERSEDED": 5}
+    rank = {"FRESH": 0, "AGING": 1, "STALE": 2, "DRIFTED": 3, "UNREACHABLE": 4, "FAILED": 5, "SUPERSEDED": 6}
     hits.sort(key=lambda e: (rank.get(e["state"], 9), e["id"]))
     return hits[:limit]
 

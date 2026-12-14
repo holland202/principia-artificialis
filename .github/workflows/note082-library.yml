@@ -107,3 +107,7 @@ jobs:
         run: |
           python scripts/note082_a6.py --selftest
           set +e; python scripts/note082_a6.py --selftest --sabotage; test "$?" -eq 1 || exit 1
+      - name: Amendment 7 (librarian 1.9) constructed cases hold; --sabotage (1.8 behaviour) must exit 1
+        run: |
+          python scripts/note082_a7.py --selftest
+          set +e; python scripts/note082_a7.py --selftest --sabotage; test "$?" -eq 1 || exit 1

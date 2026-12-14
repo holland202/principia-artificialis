@@ -1042,3 +1042,105 @@ superseded (a duplicate remains; open door).
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) registered this at Chad Edward Holland's direction
 (2026-12-14) → human validation: not performed → human responsibility: Chad Edward Holland. Review level:
 direction only. Review to be requested from ChatGPT before merge.
+
+## Amendment 7 results (appended 2026-12-14)
+
+**8 of 9 as registered. P13-P8 REFUTED.** `--sabotage` (1.8 behaviour) gives 5 of 9: P13-P1, P2, P4 and P5
+REFUTED, exit 1 (`results/note082/a7/sabotage.txt`).
+
+### What could have gone wrong, first
+
+- **P13-P8 REFUTED: changing the librarian broke the Amendment 4 replay.** `library/catalog.json` stores the
+  librarian's version string, and the catalogue check compares a digest that includes it. Under 1.9 the fold of
+  the unchanged ledger says `librarian 1.9` while the committed catalogue says `librarian 1.8`, so A4-P4 ("the
+  catalogue is the fold of the ledger") fails and `note082_a4.py` exits 1. The CI step "the committed catalogue
+  is the fold of the committed ledger" would fail the same way. Not foreseen at registration.
+  **Deviation (fix):** `catalog.json` was refolded with `librarian.py` at its own `built_at`
+  (`2026-12-13T18:59:55Z`), never hand-edited. Exactly one top-level field changed (`librarian`); counts are
+  unchanged (FRESH 312, FAILED 1, REJECTED 28, UNREACHABLE 2). After it, A4 replays to its recorded digest
+  `03cc484b…` and the CI catalogue check passes. The post-fix run is kept separately
+  (`results/note082/a7/run_after_refold.txt`, 9 of 9). The registered verdict stays 8 of 9. Lesson: any
+  librarian version change must refold the catalogue in the same change.
+- **Four arXiv entries now fail, under 1.8 and 1.9 alike.** Not predicted. Their authors revised the titles
+  (for example "…Romance Scam" became "…Romance Scams"; another paper's title was replaced outright). They are
+  FAILED under both rules (P13-P6 holds), and this amendment does not touch `api_field` checks. It is early
+  evidence for P9's rot rate: a source revised is not the same as a claim that was wrong.
+- **The DRIFT path did not fire on real data.** The run appended 0 DRIFT outcomes, because admission
+  superseded the three old note058 entries before the re-check reached them (the workflow order is crawl,
+  admit, re-check). DRIFT is shown only on constructed cases (P13-P1). It matters when a script drifts and no
+  new entry is admitted.
+- **The observation record is one live run in a container** (283 observations, 815 KB; note058 cloned 13
+  repos and printed `594 files`). The two UNREACHABLE observations are the library's two planted entries.
+  Self-tested only (Claude). NOT VALIDATED on the S25. ChatGPT review requested, not yet done.
+
+### Raw output (`results/note082/a7/run.txt`, pasted)
+
+```
+note082 A7 | librarian 1.9 | rules 1.9
+  P13-P1 drift -> DRIFTED (last_pass_at 2026-12-14T00:00:01Z); then exact again -> FRESH; changed verdict -> FAILED
+  P13-P2 admitted 4 of 4 pending; SUPERSEDE events [('abb01664cd1b', 'b42051d1c049')]
+  P13-P3 librarian drift_class vs A6 on 10 cases: 0 differ []
+  real run (1.9): appended 336 events: {"QUARANTINE": 7, "ADMIT": 7, "REJECT": 0, "CHECK": 319, "SUPERSEDE": 3}
+  outcomes appended: {"PASS": 313, "DRIFT": 0, "FAIL": 4, "UNREACHABLE": 2}
+  note058 P2 27be1da4cb66 SUPERSEDED  (13 repos, 559 files)
+  note058 P2 00e0b940056a SUPERSEDED  (13 repos, 567 files)
+  note058 P2 1cb18ee7feb6 SUPERSEDED  (13 repos, 583 files)
+  note058 P2 bf1a90bfcd7a FRESH       (13 repos, 594 files)
+  P13-P6 ids (not note058 P2) whose state differs 1.9 vs 1.8: 0 []
+  P13-P9 rival: note058 P2 live entries 3, FRESH 0 (DRIFTED, DRIFTED, DRIFTED)
+  P13-P8 note082_reference.py                       exit 0 (want 0)
+  P13-P8 note082_reference.py --set a1              exit 0 (want 0)
+  P13-P8 note082_a4.py                              exit 1 (want 0)
+  P13-P8 note082_a5.py                              exit 0 (want 0)
+  P13-P8 note082_a6.py --selftest                   exit 0 (want 0)
+  P13-P8 note082_reference.py --sabotage            exit 1 (want 1)
+  P13-P8 note082_reference.py --set a1 --sabotage   exit 1 (want 1)
+  P13-P8 note082_a4.py --sabotage                   exit 1 (want 1)
+  P13-P8 note082_a5.py --sabotage                   exit 1 (want 1)
+  P13-P8 note082_a6.py --selftest --sabotage        exit 1 (want 1)
+  P13-P1  HELD
+  P13-P2  HELD
+  P13-P3  HELD
+  P13-P4  HELD
+  P13-P5  HELD
+  P13-P6  HELD
+  P13-P7  HELD
+  P13-P8  REFUTED
+  P13-P9  HELD
+VERDICT 8 of 9 as registered
+DIGEST c377dbe9f2c5bab3c7beddbf27225aa25d37e20fdd21081aa5987d0c94c67a86
+```
+
+### Predictions
+
+| ID | Result | Sabotage (1.8 behaviour) |
+|---|---|---|
+| P13-P1 DRIFT folds to DRIFTED, PASS back to FRESH, FAIL to FAILED | HELD | REFUTED (FAILED) |
+| P13-P2 one SUPERSEDE, same key only | HELD | REFUTED (none) |
+| P13-P3 librarian `drift_class` = A6's on 10 cases | HELD | HELD |
+| P13-P4 note058 P2: 1 live entry, FRESH; 3 SUPERSEDED; no new FAIL on them | HELD | REFUTED |
+| P13-P5 exactly 3 SUPERSEDE, all note058 P2 | HELD | REFUTED |
+| P13-P6 no other entry's state differs 1.9 vs 1.8 | HELD (0) | HELD |
+| P13-P7 ledger's 1491 events kept as the prefix | HELD | HELD |
+| P13-P8 old replays still hold under 1.9 | **REFUTED** (A4 exit 1; fixed by refold) | HELD after the refold |
+| P13-P9 rival leaves 3 live entries, 0 FRESH | HELD (DRIFTED ×3) | HELD |
+
+### What this shows, and what it does not
+
+**Shows (self-tested, one recorded run):** on the real ledger, librarian 1.9 turns note058 P2's three stale
+entries into one current FRESH entry and three SUPERSEDED ones, with every event kept and no other entry
+changed. The simplest rival (do not admit a duplicate) keeps the claim alive but leaves its numbers out of
+date. **Does not show:** that 1.9 has run in the library's own workflow (it has not; the next weekly run will be
+the first), or anything about `api_field` sources being revised.
+
+### Still open (M15)
+
+- **Title revisions (UNRUN, new).** Should an arXiv entry whose title changed in a new version be SUPERSEDED by
+  a re-crawl rather than FAILED? Four cases exist now.
+- **c8 (UNRUN)** — UNRUN lines; prediction renames are not superseded.
+- **P9 (UNRUN)** — the rot rate at 30 days, due on or after 2027-01-04.
+- The first weekly `library-grow` run under 1.9, observed rather than simulated.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) registered (`3f5c253`), built, ran and wrote these
+results at Chad Edward Holland's direction on 2026-12-14 → human validation: not performed → human
+responsibility: Chad Edward Holland. Review level: direction only.
