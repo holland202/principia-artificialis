@@ -71,7 +71,7 @@ Oleksandr Shuliak (business-process/systems analyst, Responsible AI) requested a
 
 ## Additive provenance and classification clarification — 2026-10-12
 
-**Change type:** W9 documentary correction under the adopted [WORKFLOW.md](../../WORKFLOW.md), **not** an experiment, preregistration, result, test, or claim promotion. This section is appended after Claude's scoped critique of the handoff; the original content, links, timestamps, caveats, and historical commit are retained.
+**Change type:** W9 documentary correction under the adopted [WORKFLOW.md](../WORKFLOW.md), **not** an experiment, preregistration, result, test, or claim promotion. This section is appended after Claude's scoped critique of the handoff; the original content, links, timestamps, caveats, and historical commit are retained.
 
 **M13 AI/human provenance (record the review that happened):**
 - **AI participation:** ChatGPT, OpenAI GPT-6, compiled the original handoff using conversation records and selected GitHub connector reads and authored this provenance clarification. It is a synthesis, not independent review or evidence reproduction.
@@ -95,6 +95,18 @@ Oleksandr Shuliak (business-process/systems analyst, Responsible AI) requested a
 
 **Human editing/curation:** Chad directed topic selection and research priorities; ChatGPT selected and wrote this compilation. No human line-by-line edits of the compiled note are established. **Human responsibility:** Chad Holland as research director and repository owner; this is responsibility for project decisions, **not** a claim that he authenticated each factual assertion.
 
-**Method treatment:** [WORKFLOW.md](../../WORKFLOW.md) distinguishes research measurement/build claims (W1–W8) from **record edits (W9 only)**. This handoff introduces no newly run test, measured advantage, or registered predictions. Therefore predictions, anti-vacuity controls and reference code are not asserted for the handoff as if it were an experiment. Historical claims within it remain subject to verification against primary artifacts. The numbered placement is a classification concern; relocating/renumbering is reserved for an owner-approved follow-up, preserving original Git history and links.
+**Method treatment:** [WORKFLOW.md](../WORKFLOW.md) distinguishes research measurement/build claims (W1–W8) from **record edits (W9 only)**. This handoff introduces no newly run test, measured advantage, or registered predictions. Therefore predictions, anti-vacuity controls and reference code are not asserted for the handoff as if it were an experiment. Historical claims within it remain subject to verification against primary artifacts. The numbered placement is a classification concern; relocating/renumbering is reserved for an owner-approved follow-up, preserving original Git history and links.
 
 **Open verification door:** A subsequent reviewer should check the original Azure campaign completion, shutdown and evidence manifests; note source/commit and PR status claims; and determine whether the handoff belongs in a distinct `handoffs/` index. Do not promote any reported result solely because 071 summarizes it.
+
+## Link correction — 2026-12-14 (W9)
+
+The two links to WORKFLOW.md in the 2026-10-12 sections above (the provenance clarification and the addendum's
+"Method treatment") pointed outside the repository: `research_notes/` is one level below the root, so the target is
+`../WORKFLOW.md`. Found by `python scripts/doc_evidence_check.py` over every tracked `.md` file at `a67f810`, which
+reported exactly these two `BROKEN_LOCAL_LINK` lines. Only the link targets changed; no wording, claim or status
+changed. Superseded, verbatim (both places): `[WORKFLOW.md](../../WORKFLOW.md)`.
+
+Provenance: Claude (Anthropic, Opus 5.5), daily evolution run, at Chad Holland's direction → human validation: not
+performed → human responsibility: Chad Holland. Review level: direction only. The sections corrected were written by
+ChatGPT (OpenAI, GPT-6).
