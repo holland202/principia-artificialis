@@ -89,10 +89,10 @@ are M1, M2, M3, M8, M6, M15 and M8 there.
 
 | Path | Contents | Notes |
 |---|---|---|
-| `research_notes/` | 94 `.md` files: 91 notes matching the index patterns, plus `QFI_THERMO_AGENDA.md`, `README.md`, `TEMPLATE.md` | **Canonical home for all notes** |
+| `research_notes/` | 109 top-level `.md` files: 106 notes matching the index patterns, plus `QFI_THERMO_AGENDA.md`, `README.md`, `TEMPLATE.md`; `archive/` holds 1 moved original | **Canonical home for all notes** |
 | `notes/` | 2 stray `.md` files | Colliding duplicates — see Known defects |
-| `scripts/` | 52 files, 27 of them `noteNNN_reference.py`; also figure generators, `make_index.py`, checkers | Reference scripts do not yet cover every note |
-| `whitepapers/` | 9 files | |
+| `scripts/` | 88 files, 39 of them `noteNNN_reference.py`; also figure generators, `make_index.py`, checkers | Reference scripts do not yet cover every note |
+| `whitepapers/` | 24 files | |
 | `sovereign_core/` | Governance engine + `test_sovereign.py` | 33/33 deterministic on device |
 | `experiments/`, `simulations/` | Experiment code | |
 | `figures/` | 49 generated images | Regenerate via `scripts/generate_*.py` |
@@ -109,14 +109,16 @@ Governing documents at root: `NOTE_TEMPLATE.md`, `NOTES_INDEX.md`,
 
 Two conventions are in use and both are live:
 
-- `NNN_short_title.md` — 52 files in `research_notes/` (earlier series)
-- `noteNNN_short_title.md` — 39 files in `research_notes/` (later series)
+- `NNN_short_title.md` — 51 files in `research_notes/` (earlier series)
+- `noteNNN_short_title.md` — 55 files in `research_notes/` (later series)
 
-`scripts/make_index.py` matches both patterns in `research_notes/`, plus
-`notes/NNN_*.md`. The committed `NOTES_INDEX.md` lists **94**
-(regenerated 2026-10-31). A generated index goes stale until someone re-runs it. Files matching neither pattern are invisible to the
-index: `research_notes/QFI_THERMO_AGENDA.md`, `README.md`, `TEMPLATE.md` and
-`notes/note048_grok_contribution_manifesto.md`. Before adding a note, match one
+`scripts/make_index.py` matches both patterns in `research_notes/` (top level
+only), plus `notes/NNN_*.md`. The committed `NOTES_INDEX.md` lists **107**
+(regenerated 2026-12-08). A generated index goes stale until someone re-runs it. Files matching neither pattern are invisible to the
+index: `research_notes/QFI_THERMO_AGENDA.md`, `README.md`, `TEMPLATE.md`,
+`notes/note048_grok_contribution_manifesto.md`, and
+`research_notes/archive/chrono_geometric_reasoning_original.md` (the original 038,
+moved there by `98bb47a` when note 086 replaced it). Before adding a note, match one
 of the two patterns exactly or it will not appear in `NOTES_INDEX.md`.
 
 Reference code convention: `scripts/noteNNN_reference.py`, dependency-light
@@ -244,3 +246,15 @@ since 2026-10-16 + note072. The other counts in this file were not recounted. Su
 "`notes/NNN_*.md`: **92 files**. The committed `NOTES_INDEX.md` lists all **92** (regenerated 2026-10-16)."
 Provenance: Claude (Anthropic, Opus 5.5) → human validation: not performed → human editing/curation: direction by
 Chad Holland → human responsibility: Chad Holland. Review level: direction only.
+
+**2026-12-14.** Counts in the directory map and naming sections were recounted at commit
+`a67f810a825813aaae67005e596335c845d0b281` with `git ls-files` (top-level files per directory) and checked against the
+committed `NOTES_INDEX.md` (51 + 55 + `notes/028` = 107). Unchanged on recount: `notes/` 2 files, `figures/` 49 images,
+22 collided numbers. Not recounted: the `[[…]]` figures in Known defect 4 (they still describe the 2026-10-16 tree) and
+the `sovereign_core` 33/33 claim. No index was regenerated (regeneration changed only its date line). Superseded, verbatim:
+- Directory map: "`research_notes/` | 94 `.md` files: 91 notes matching the index patterns, plus `QFI_THERMO_AGENDA.md`, `README.md`, `TEMPLATE.md`"; "`scripts/` | 52 files, 27 of them `noteNNN_reference.py`"; "`whitepapers/` | 9 files".
+- Naming: "`NNN_short_title.md` — 52 files in `research_notes/`"; "`noteNNN_short_title.md` — 39 files in `research_notes/`"; "`scripts/make_index.py` matches both patterns in `research_notes/`, plus `notes/NNN_*.md`. The committed `NOTES_INDEX.md` lists **94** (regenerated 2026-10-31)."; "Files matching neither pattern are invisible to the index: `research_notes/QFI_THERMO_AGENDA.md`, `README.md`, `TEMPLATE.md` and `notes/note048_grok_contribution_manifesto.md`."
+
+Provenance: Claude (Anthropic, Opus 5.5), daily evolution run, at Chad Holland's direction → human validation: not
+performed → human editing/curation: direction by Chad Holland → human responsibility: Chad Holland. Review level:
+direction only.
