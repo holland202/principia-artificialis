@@ -943,3 +943,27 @@ lines (c8 stays a known gap).
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) registered (`4cd1456`), built, ran and wrote these
 results at Chad Edward Holland's direction on 2026-12-14 → human validation: not performed → human
 responsibility: Chad Edward Holland. Review level: direction only.
+
+### Review follow-up (appended 2026-12-14, after library/chatgpt/014)
+
+ChatGPT (OpenAI, GPT-6.2) returned BOUNDED_PASS_WITH_LIMITS and asked for three checks. All three were run by
+Claude, so they replicate rather than independently confirm (M10).
+
+- **Fresh-checkout rerun.** A new clone of `3d982e7` gave `VERDICT 7 of 7 as registered` and DIGEST
+  `75266a8a49d1c98252cecc7b93cdddf848cb92ebefe7178236d8d69d66f50cf8`, identical to `run.txt` line for line after
+  the two header lines (`results/note082/a6/fresh_checkout_run.txt`). Same agent, same kind of container.
+- **The three note058 P2 entries, recounted from the raw ledger (no fold).** 1491 lines; 3 `QUARANTINE` events
+  for note058 P2: `27be1da4cb66` (559 files; ADMIT, CHECK FAIL, CHECK FAIL), `00e0b940056a` (567; ADMIT, CHECK
+  PASS) and `1cb18ee7feb6` (583; ADMIT, CHECK PASS). Each id recomputes from its own kind, ref and claim with
+  `entry_id`: 3 of 3 match. So "one new entry per crawl that saw a new count" holds: the claim quotes the line,
+  and the id hashes the claim (`results/note082/a6/review_followup.txt`).
+- **M2 and the parser invariant.** Of 95 `reproduce` entries ever quarantined, 0 non-finding entries carry a
+  FINDING-shaped line, so the `kind` check is redundant on this ledger. Not seen before: 2 `finding` entries
+  carry an empty expected line (`5b16227e524e`, `902195e49be1`); both were REJECT_VACUOUS and never admitted,
+  and `drift_class` calls them FAILED. A post-registration guard case **A6-X1** (a fact with a finding-shaped
+  line must stay FAILED) was added to `--selftest`. It is not one of the 9 registered cases, is not counted in
+  the VERDICT and is not in the DIGEST; both self-test digests are unchanged. M2 is now caught by X1
+  (`results/note082/a6/mutants_after_review.txt`).
+
+Provenance (M13): Claude (Anthropic, Claude Opus 5.5) at Chad Edward Holland's direction → human validation: not
+performed. Review level: direction only.

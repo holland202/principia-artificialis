@@ -81,6 +81,12 @@ CASES = [  # (case, kind, expected, observation, registered expectation)
 ]
 
 
+# Added after registration (review note library/chatgpt/014): not one of the 9 registered cases, not counted in
+# the VERDICT and not in the DIGEST. A fact whose expected line is finding-shaped must not be DRIFTED. The crawler
+# never makes one (0 of 95 reproduce entries in the ledger), so this guards the invariant rather than a seen input.
+X1 = ("x1", "fact", C1, {"rc": 0, "lines": [D1]}, "FAILED")
+
+
 def constructed(classify):
     return [(c, classify(k, e, o), want) for c, k, e, o, want in CASES]
 
@@ -106,6 +112,10 @@ def main(argv):
     hidden = [c for c, g, w in constructed(drift_class) if w == "FAILED" and rival[c] == "DRIFTED"]
     print("  A6-P2 rival hides: %s" % (", ".join(hidden) or "none"))
     res["A6-P2"] = {"c5", "c7"} <= set(hidden)
+
+    xg = classify(X1[1], X1[2], X1[3])
+    x1_ok = xg == X1[4]
+    print("  A6-X1 (post-registration guard, not a prediction) fact with a finding-shaped line: %s (want %s)" % (xg, X1[4]))
 
     if not selftest:
         cat = L.fold(L.read_ledger(), L.parse_iso(CLOCK))
@@ -157,7 +167,7 @@ def main(argv):
     ran = sum(v is not None for v in res.values())
     print("VERDICT %d of %d as registered" % (n, 7))
     print("DIGEST", hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest())
-    return 0 if n == ran else 1
+    return 0 if n == ran and (x1_ok or sabotage) else 1
 
 
 if __name__ == "__main__":

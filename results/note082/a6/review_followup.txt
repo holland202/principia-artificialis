@@ -1,0 +1,11 @@
+note082 A6 review follow-up (library/chatgpt/014), read-only
+ledger lines: 1491
+raw QUARANTINE events for note058 P2: 3
+  27be1da4cb66  quarantined 2026-12-05T03:14:40Z  13 repos, 559 files  entry_id recomputed: match  events: [('ADMIT', ''), ('CHECK', 'FAIL'), ('CHECK', 'FAIL')]
+  00e0b940056a  quarantined 2026-12-05T23:02:03Z  13 repos, 567 files  entry_id recomputed: match  events: [('ADMIT', ''), ('CHECK', 'PASS')]
+  1cb18ee7feb6  quarantined 2026-12-07T22:56:02Z  13 repos, 583 files  entry_id recomputed: match  events: [('ADMIT', ''), ('CHECK', 'PASS')]
+reproduce entries ever quarantined: 95
+non-finding entries whose expected line matches FINDING: 0
+finding entries whose expected line does not match FINDING: 2
+  finding not matching FINDING: 5b16227e524e '' cmd=scripts/note081_reference.py events=[('REJECT', 'REJECT_VACUOUS')] parse_line(A2)=None
+  finding not matching FINDING: 902195e49be1 '' cmd=scripts/note067_reference.py events=[('REJECT', 'REJECT_VACUOUS')] parse_line(A2)=None
