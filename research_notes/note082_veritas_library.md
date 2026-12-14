@@ -753,3 +753,95 @@ librarian judged it (P12, below).
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) registered, built, ran and wrote these results at
 Chad Edward Holland's direction → human validation: not performed → human responsibility: Chad Edward
 Holland. Review level: direction only.
+
+## Amendment 6 — P12: stale versus wrong for drifting numbers (REGISTERED 2026-12-14, nothing built or run)
+
+**Base.** `main` at `a67f810a825813aaae67005e596335c845d0b281`, librarian 1.8. This section is the registration.
+It is committed alone. Nothing below is built or run at this commit.
+
+**The question (P12).** The librarian's `reproduce` check passes only if the script prints the admitted line
+exactly. Entry `27be1da4cb66` (note058 P2) is FAILED because its line embeds a count of the estate
+(`13 repos, 559 files`) and the estate grew; note058's script still prints `P2: CONFIRMED`. When only the
+numbers after the verdict word move, is the entry wrong, or only out of date? And how many admitted entries
+are exposed to this?
+
+**What was counted before this registration (feasibility, C-FEAS; ledger contents only, no script run).**
+Folded at `2026-12-14T00:00:00Z`: FRESH 312, FAILED 1, REJECTED 28, UNREACHABLE 2. Admitted `reproduce`
+entries: 58 findings (57 FRESH, 1 FAILED) and 19 facts (verdict and digest lines), from 19 scripts. Of the 58
+finding lines, 6 contain a digit after the verdict word; 52 do not. Amendment 5 recorded that note058 printed
+`592 files` where the admitted line says `559 files` (seen).
+
+**Why a new state, not STALE.** STALE already means "passed, but not re-checked recently" (freshness decay).
+Using it for "re-checked, verdict unchanged, numbers moved" would let a drift look like age. The new
+classification is called **DRIFTED**: the script still gives the same verdict for the same prediction, but a
+number in the line has changed. It means "re-prove before quoting the numbers", not "the claim is false".
+
+**The classifier, fixed now (`drift_class`, harness only).** Given an admitted entry, its expected line E and
+one observation (exit code, printed lines):
+1. If the observation is unreachable: UNREACHABLE. Else if `judge` (librarian 1.8) gives PASS: PASS.
+2. DRIFTED only if all of: the entry's kind is `finding`; the exit code is 0; E matches the `FINDING`
+   pattern; some printed line L matches it with the **same prediction id and the same verdict word**; and E
+   and L are equal after replacing every maximal run of digits **after the verdict word** with `#`
+   (decimal points and signs kept as text). The prediction id and the verdict word are never masked.
+3. Otherwise: FAILED. Facts (verdict and digest lines) are never DRIFTED: a changed `VERDICT n of m` or a
+   changed digest is a changed result.
+
+DRIFTED is not adopted into the librarian here. The ledger and catalogue are not written; the harness
+observes read-only.
+
+**Constructed cases (A6-P1).** Expected classifications under `drift_class`:
+
+| Case | Expected line | Observation | Expected |
+|---|---|---|---|
+| c1 | `P2: CONFIRMED -- x (13 repos, 559 files)` | rc 0, `P2: CONFIRMED -- x (14 repos, 602 files)` | DRIFTED |
+| c2 | same as c1 | rc 0, `P2: REFUTED -- x (13 repos, 559 files)` | FAILED |
+| c3 | same as c1 | rc 0, the line absent | FAILED |
+| c4 | same as c1 | rc 1, the c1 drifted line | FAILED |
+| c5 | fact `VERDICT 6 of 6 as registered` | rc 0, `VERDICT 5 of 6 as registered` | FAILED |
+| c6 | fact `DIGEST` + 64 hex | rc 0, a different 64-hex digest | FAILED |
+| c7 | `P3: HELD (0.0123)` | rc 0, `P4: HELD (0.0456)` | FAILED (id differs) |
+| c8 | same as c1 | rc 0, `P2 UNRUN (network unavailable)` | FAILED (known limit, below) |
+| c9 | same as c1 | rc 0, the identical line | PASS |
+
+**Predictions.**
+- **A6-P1 (the mechanism, anti-vacuity).** `drift_class` gives the table above on all 9 cases.
+- **A6-P2 (the simplest rival is worse, M14).** Rival: mask every digit everywhere and apply to every kind.
+  It classifies c5 and c7 as DRIFTED, so it hides at least 2 real changes that `drift_class` keeps FAILED.
+- **A6-P3 (the known case; seen, so it tests the code path).** A live run of `scripts/note058_reference.py`
+  on this branch classifies `27be1da4cb66` as DRIFTED, provided its P2 line prints. If the clone step fails
+  and P2 prints UNRUN, A6-P3 is NOT RUN (environment), not REFUTED.
+- **A6-P4 (fresh: wrong findings).** Re-observing all 58 admitted findings now, 0 are FAILED under
+  `drift_class`.
+- **A6-P5 (fresh: exposure is bounded by the digits).** Every finding that is DRIFTED is one of the 6 whose
+  line has a digit after the verdict word, and at least 1 is (`27be1da4cb66`, unless A6-P3 is NOT RUN).
+- **A6-P6 (consistency).** Among findings, (1.8 FAIL count) = (DRIFTED count) + (FAILED count) under
+  `drift_class`; no finding is UNREACHABLE.
+- **A6-P7 (fresh: facts).** All 19 admitted facts PASS.
+
+**Sabotage.** `--sabotage` swaps `drift_class` for the rival. A6-P1 must then be REFUTED (c5 and c7) and the
+harness must exit 1.
+
+**Pre-mortem.** Likely ways this goes wrong: note058's network clone fails in the container, leaving the one
+known case unobservable (handled as NOT RUN, not as a pass); another script now prints a different verdict
+word because the repo changed since 2026-12-07 (A6-P4 REFUTED, and that is a real finding); a fact's digest
+moved because a script reads files that changed (A6-P7 REFUTED; the digest would stay FAILED by design); the
+estate changed on 2026-12-13 (two repos folded into others and set to archived), so note058's repo count may
+fall rather than grow, which would still be DRIFTED if the verdict holds.
+
+**Harness and record.** `scripts/note082_a6.py`: standard library plus `library/librarian.py`. It runs each
+admitted `reproduce` script once (19 runs) with the librarian's own observer, writes nothing to `library/`,
+prints one HELD / REFUTED / NOT RUN line per prediction, `VERDICT n of 7 as registered` and a `DIGEST` over
+the classifications. Output goes to `results/note082/a6/`. Fresh predictions depend on the environment the
+scripts run in; the environment is printed and is not the library workflow's runner.
+
+**Limits.** c8 is a real gap left open on purpose: a script that prints UNRUN for a prediction is "not run",
+not "wrong", but this classifier calls it FAILED, as the librarian does. The 6-digit-line bound is a count of
+text, not of which numbers are live. Self-tested only (Claude). Container only, NOT VALIDATED on the S25.
+
+**Open doors (M15).** Adopting DRIFTED into the librarian (1.9: a new CHECK outcome written going forward,
+past events unchanged); classifying UNRUN lines as not-run (c8); P9, the rot rate, still due on or after
+2027-01-04.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) registered this at Chad Edward Holland's direction
+(2026-12-14) → human validation: not performed → human responsibility: Chad Edward Holland. Review level:
+direction only. Review to be requested from ChatGPT before merge.
