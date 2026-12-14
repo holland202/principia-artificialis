@@ -1,0 +1,4 @@
+M1 mask the prediction id too: caught by c7
+M2 drop the kind check: caught by nothing (survived)
+M3 drop the exit-code check: caught by c4
+M4 never DRIFTED (librarian 1.8): caught by c1

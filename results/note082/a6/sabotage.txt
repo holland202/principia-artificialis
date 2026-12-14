@@ -1,0 +1,22 @@
+note082 A6 | librarian 1.8 | classifier rival (all digits, all kinds) (SABOTAGE) | selftest
+  environment: Python 3.13.18, Linux x86_64
+  A6-P1 c1: DRIFTED (registered DRIFTED)
+  A6-P1 c2: FAILED (registered FAILED)
+  A6-P1 c3: FAILED (registered FAILED)
+  A6-P1 c4: FAILED (registered FAILED)
+  A6-P1 c5: DRIFTED (registered FAILED)
+  A6-P1 c6: FAILED (registered FAILED)
+  A6-P1 c7: DRIFTED (registered FAILED)
+  A6-P1 c8: FAILED (registered FAILED)
+  A6-P1 c9: PASS (registered PASS)
+  A6-P2 rival hides: c5, c7
+  A6-P1  REFUTED
+  A6-P2  HELD
+  A6-P3  NOT RUN
+  A6-P4  NOT RUN
+  A6-P5  NOT RUN
+  A6-P6  NOT RUN
+  A6-P7  NOT RUN
+VERDICT 1 of 7 as registered
+DIGEST 99b0405325670beade267bdc36f9e07449f5672e23fc587a8681a1a98c6b4d5a
+sabotage rc=1

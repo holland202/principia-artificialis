@@ -1,0 +1,28 @@
+note082 A6 | librarian 1.8 | classifier drift_class | live
+  environment: Python 3.13.18, Linux x86_64
+  A6-P1 c1: DRIFTED (registered DRIFTED)
+  A6-P1 c2: FAILED (registered FAILED)
+  A6-P1 c3: FAILED (registered FAILED)
+  A6-P1 c4: FAILED (registered FAILED)
+  A6-P1 c5: FAILED (registered FAILED)
+  A6-P1 c6: FAILED (registered FAILED)
+  A6-P1 c7: FAILED (registered FAILED)
+  A6-P1 c8: FAILED (registered FAILED)
+  A6-P1 c9: PASS (registered PASS)
+  A6-P2 rival hides: c5, c7
+  admitted reproduce: 58 findings, 19 facts, 19 scripts run
+  00e0b940056a finding 1.8 FAIL        A6 DRIFTED     expected: P2: CONFIRMED -- scan covered enough of the estate to be informative (13 repos, 567 files)
+  1cb18ee7feb6 finding 1.8 FAIL        A6 DRIFTED     expected: P2: CONFIRMED -- scan covered enough of the estate to be informative (13 repos, 583 files)
+  27be1da4cb66 finding 1.8 FAIL        A6 DRIFTED     expected: P2: CONFIRMED -- scan covered enough of the estate to be informative (13 repos, 559 files)
+      rc 0; observed: P2: CONFIRMED -- scan covered enough of the estate to be informative (13 repos, 594 files) | P2: as registered
+  findings: 1.8 FAIL 3; A6 DRIFTED 3, FAILED 0, UNREACHABLE 0; digit-after-verdict lines 6
+  facts: 19 PASS of 19
+  A6-P1  HELD
+  A6-P2  HELD
+  A6-P3  HELD
+  A6-P4  HELD
+  A6-P5  HELD
+  A6-P6  HELD
+  A6-P7  HELD
+VERDICT 7 of 7 as registered
+DIGEST 75266a8a49d1c98252cecc7b93cdddf848cb92ebefe7178236d8d69d66f50cf8
