@@ -845,3 +845,101 @@ past events unchanged); classifying UNRUN lines as not-run (c8); P9, the rot rat
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) registered this at Chad Edward Holland's direction
 (2026-12-14) → human validation: not performed → human responsibility: Chad Edward Holland. Review level:
 direction only. Review to be requested from ChatGPT before merge.
+
+## Amendment 6 results (appended 2026-12-14)
+
+**7 of 7 as registered.** `--sabotage --selftest` (the rival classifier) gives A6-P1 REFUTED (c5, c7), exit 1
+(`results/note082/a6/sabotage.txt`).
+
+### What could have gone wrong, first
+
+- **The problem is three entries, not one, and it grows with every crawl.** Not registered, seen in the run:
+  the library holds three admitted entries for the same prediction, note058 P2: `27be1da4cb66` (`559 files`,
+  admitted 2026-12-05 03:14), `00e0b940056a` (`567 files`, 2026-12-05 23:03) and `1cb18ee7feb6`
+  (`583 files`, 2026-12-07 22:59). The entry id is a hash of the claim, and the claim quotes the line, so each
+  growth run that saw a new file count admitted a new entry. Today all three fail under librarian 1.8 (the
+  script prints `594 files`). The catalogue still shows two of them FRESH only because no re-check has run
+  since. Under 1.8 the next re-check turns three true claims into three FAILED entries, and each later crawl
+  adds one more. Under `drift_class` all three are DRIFTED.
+- **One mutant survived.** Removing the `kind` check (M2) changes no case: a fact line can never match the
+  `FINDING` pattern, because `parse_line` tries `FINDING` first, so the check is redundant rather than
+  untested. M1 (mask the prediction id too), M3 (ignore the exit code) and M4 (never DRIFTED) are caught by
+  c7, c4 and c1 (`results/note082/a6/mutants.txt`).
+- **A6-P3 restates a seen case.** Amendment 5 had already recorded the drifted count for `27be1da4cb66`; A6-P3
+  tests the code path, not a forecast.
+- **The live run is not the library's runner.** It ran in a cloud container (Python 3.13.18, Linux x86_64),
+  with network for note058's clones. The library's own re-checks run on GitHub Actions. Only `--selftest`
+  (constructed cases and sabotage) is wired into CI; the live part is not replayed there.
+- Self-tested only (Claude). Container only, NOT VALIDATED on the S25. ChatGPT review requested, not yet done.
+
+### Raw output (`results/note082/a6/run.txt`, pasted)
+
+```
+note082 A6 | librarian 1.8 | classifier drift_class | live
+  environment: Python 3.13.18, Linux x86_64
+  A6-P1 c1: DRIFTED (registered DRIFTED)
+  A6-P1 c2: FAILED (registered FAILED)
+  A6-P1 c3: FAILED (registered FAILED)
+  A6-P1 c4: FAILED (registered FAILED)
+  A6-P1 c5: FAILED (registered FAILED)
+  A6-P1 c6: FAILED (registered FAILED)
+  A6-P1 c7: FAILED (registered FAILED)
+  A6-P1 c8: FAILED (registered FAILED)
+  A6-P1 c9: PASS (registered PASS)
+  A6-P2 rival hides: c5, c7
+  admitted reproduce: 58 findings, 19 facts, 19 scripts run
+  00e0b940056a finding 1.8 FAIL        A6 DRIFTED     expected: P2: CONFIRMED -- scan covered enough of the estate to be informative (13 repos, 567 files)
+  1cb18ee7feb6 finding 1.8 FAIL        A6 DRIFTED     expected: P2: CONFIRMED -- scan covered enough of the estate to be informative (13 repos, 583 files)
+  27be1da4cb66 finding 1.8 FAIL        A6 DRIFTED     expected: P2: CONFIRMED -- scan covered enough of the estate to be informative (13 repos, 559 files)
+      rc 0; observed: P2: CONFIRMED -- scan covered enough of the estate to be informative (13 repos, 594 files) | P2: as registered
+  findings: 1.8 FAIL 3; A6 DRIFTED 3, FAILED 0, UNREACHABLE 0; digit-after-verdict lines 6
+  facts: 19 PASS of 19
+  A6-P1  HELD
+  A6-P2  HELD
+  A6-P3  HELD
+  A6-P4  HELD
+  A6-P5  HELD
+  A6-P6  HELD
+  A6-P7  HELD
+VERDICT 7 of 7 as registered
+DIGEST 75266a8a49d1c98252cecc7b93cdddf848cb92ebefe7178236d8d69d66f50cf8
+```
+
+### Predictions
+
+| ID | Result | Sabotage (rival, constructed only) |
+|---|---|---|
+| A6-P1 constructed cases, 9 of 9 as registered | HELD | REFUTED (c5, c7 DRIFTED) |
+| A6-P2 rival hides c5 and c7 | HELD | HELD |
+| A6-P3 `27be1da4cb66` is DRIFTED (seen case) | HELD | not run |
+| A6-P4 0 of 58 findings FAILED | HELD | not run |
+| A6-P5 every DRIFTED finding is among the 6 digit lines; at least 1 | HELD (3 of 6) | not run |
+| A6-P6 1.8 FAIL 3 = DRIFTED 3 + FAILED 0; 0 UNREACHABLE | HELD | not run |
+| A6-P7 19 of 19 facts PASS | HELD | not run |
+
+### What this shows, and what it does not
+
+**Shows (self-tested, one container run):** on today's repository every admitted finding whose line no longer
+matches still gives the same verdict for the same prediction; the mismatch is entirely in numbers after the
+verdict word (3 of the 6 exposed lines, all note058 P2). None of the 58 admitted findings is wrong, and all 19
+facts re-prove. A narrow mask (after the verdict word, findings only) separates drift from change on the
+constructed cases; the obvious wider mask hides a changed `VERDICT n of m` and a changed prediction id.
+
+**Does not show:** that DRIFTED is the right state for a reader. It is not adopted: the ledger and catalogue
+are unchanged, `27be1da4cb66` stays FAILED, and the other two will fail at their next re-check under 1.8. It
+does not show which numbers are "live" (the bound of 6 is a count of text), and it says nothing about UNRUN
+lines (c8 stays a known gap).
+
+### Still open (M15)
+
+- **P13 (UNRUN, new) — adopt DRIFTED and stop the duplicates.** Librarian 1.9 would write a `CHECK` outcome
+  `DRIFT` going forward (past events unchanged), and key `reproduce` findings by (script, prediction id) so a
+  drifted line supersedes the older entry instead of adding a new one. Prediction to register: on the current
+  ledger, the three note058 P2 entries fold to one current entry and two SUPERSEDED, with no event dropped.
+- **c8 (UNRUN)** — a prediction printed as UNRUN is "not run", not "wrong".
+- **P9 (UNRUN)** — the rot rate at 30 days, due on or after 2027-01-04.
+- **P10, P11 (UNRUN)** — the S25, and agents with freshness.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) registered (`4cd1456`), built, ran and wrote these
+results at Chad Edward Holland's direction on 2026-12-14 → human validation: not performed → human
+responsibility: Chad Edward Holland. Review level: direction only.

@@ -103,3 +103,7 @@ jobs:
           set +e; python scripts/note082_a5.py --sabotage; test "$?" -eq 1 || exit 1
       - name: growth guard can fire (self-test)
         run: python library/growth_guard.py --selftest
+      - name: Amendment 6 constructed cases hold; --sabotage (rival classifier) must exit 1
+        run: |
+          python scripts/note082_a6.py --selftest
+          set +e; python scripts/note082_a6.py --selftest --sabotage; test "$?" -eq 1 || exit 1
