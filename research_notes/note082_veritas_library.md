@@ -967,3 +967,78 @@ Claude, so they replicate rather than independently confirm (M10).
 
 Provenance (M13): Claude (Anthropic, Claude Opus 5.5) at Chad Edward Holland's direction → human validation: not
 performed. Review level: direction only.
+
+## Amendment 7 — P13: drift is recorded, and a drifted finding is superseded, not duplicated (REGISTERED 2026-12-14, nothing built or run)
+
+**Base.** Branch `claude/evolve-20261214-p12-drift` at `70cfb85` (Amendment 6 and its review follow-up), librarian
+1.8. This section is the registration. It is committed alone. Nothing below is built or run at this commit.
+
+**The defect this registers (from Amendment 6).** An entry's id hashes its claim, and a `reproduce` finding's
+claim quotes the printed line. When a number after the verdict word moves, the next crawl admits a new entry
+and the old one fails its next re-check. On the ledger at `70cfb85`, note058 P2 has three admitted entries
+(559, 567, 583 files) and the script now prints 594 files (A6, seen). Under 1.8, each weekly run adds one entry
+and turns one true claim into a FAILED entry.
+
+**Fix (registered before the code), librarian 1.9.**
+1. **DRIFT outcome.** `drift_class` moves into the librarian with the rule registered in Amendment 6,
+   unchanged. `recheck_admitted` writes `CHECK` outcome `DRIFT` (not `FAIL`) when `judge` fails and
+   `drift_class` returns DRIFTED. In `fold`, `DRIFT` sets `last_outcome` and `last_checked_at` and leaves
+   `last_pass_at` unchanged. `state_of` maps `last_outcome == "DRIFT"` to the new state `DRIFTED`. `query`
+   ranks DRIFTED after STALE and before UNREACHABLE.
+2. **Supersession at admission.** The key of a `reproduce` finding is (its `cmd` as JSON, its prediction id
+   from `FINDING`). When `admit_pending` admits a finding, it appends one `SUPERSEDE` event
+   (`{"event": "SUPERSEDE", "id": OLD, "at": AT, "by": NEW}`) for every other admitted, not yet superseded
+   finding with the same key, including one admitted earlier in the same batch. `fold` already maps `SUPERSEDE`
+   to the state SUPERSEDED; `recheck_admitted` already skips superseded entries.
+3. Nothing else changes: no check type, no admission rule, no vacuity rule, no existing event. The ledger
+   stays append-only; old ledgers contain no `DRIFT` or `SUPERSEDE` events, so they fold exactly as before.
+
+**Harness.** `scripts/note082_a7.py`. Constructed cases run offline. The real case runs the weekly
+workflow's estate steps on an in-memory copy of the ledger: `crawl_estate`, `first_seen`/`quarantine_events`,
+`admit_pending`, `recheck_admitted`, `fold` at the fixed clock `2026-12-15T00:00:00Z`. The arXiv and Hugging
+Face crawls are left out (named stand-in: the change touches only `reproduce` findings). Observations are
+recorded once live to `results/note082/a7/observations.json`, then every arm replays the same record. It
+writes nothing under `library/`. `--sabotage` runs librarian 1.8 behaviour (no DRIFT, no SUPERSEDE).
+
+**Predictions.**
+- **P13-P1 (DRIFT folds, constructed).** One admitted finding with events ADMIT, CHECK DRIFT folds to
+  DRIFTED with `last_pass_at` equal to the ADMIT time; ADMIT, CHECK DRIFT, CHECK PASS folds to FRESH;
+  ADMIT, CHECK FAIL folds to FAILED.
+- **P13-P2 (supersession, constructed).** Admitting a finding whose key matches an admitted finding appends
+  exactly one SUPERSEDE for it; a finding with the same script and a different prediction id, or the same
+  prediction id and a different script, appends none; a fact never triggers one.
+- **P13-P3 (same rule as A6).** The librarian's `drift_class` agrees with Amendment 6's on all 9 registered
+  cases and on A6-X1.
+- **P13-P4 (the real case).** After the replayed run under 1.9, note058 P2 has exactly one entry that is not
+  superseded, and it is FRESH; the three older entries are SUPERSEDED, and no CHECK FAIL is appended to them in
+  this run.
+- **P13-P5 (exactly the drifted key).** The run appends exactly 3 SUPERSEDE events, all with note058 P2's key.
+- **P13-P6 (no collateral).** For every entry id other than note058 P2's, the folded state under 1.9 equals the
+  state under 1.8 on the same observations.
+- **P13-P7 (append-only).** The simulated ledger begins with the committed ledger's 1491 events unchanged.
+- **P13-P8 (old replays still hold).** With librarian 1.9, `note082_reference.py` (run 1 and `--set a1`),
+  `note082_a4.py`, `note082_a5.py` and `note082_a6.py --selftest` each exit 0, and each `--sabotage` still
+  exits 1.
+- **P13-P9 (the simplest rival is worse, M14).** Rival: skip admitting a finding whose key already has an
+  admitted entry, and keep DRIFT. On the same observations it leaves note058 P2 with 3 entries that are not
+  superseded and 0 FRESH (the numbers stay out of date).
+
+**Sabotage.** `--sabotage` (1.8 behaviour) must REFUTE P13-P1 and P13-P4 and exit 1.
+
+**Pre-mortem.** A crawl now runs 39 reference scripts, not the 19 behind admitted entries: a new script may
+print a line that collides with an old key in a way not foreseen (P13-P5 REFUTED, which is a finding). The
+weekly `library-grow` run due today (Monday 09:17 UTC) has not fired at registration time; if it lands before
+this merges, the committed ledger changes and the real case must be re-registered against it, not silently
+re-run. A script whose output depends on the network (note058) may print UNRUN in the container; P13-P4 would
+then be NOT RUN, not REFUTED.
+
+**Limits.** One recorded run in a container, not the workflow's runner. Self-tested only (Claude). NOT
+VALIDATED on the S25. Supersession is keyed by prediction id, so a script that renames a prediction will not be
+superseded (a duplicate remains; open door).
+
+**Open doors (M15).** UNRUN semantics (c8); prediction renames; P9, the rot rate, still due on or after
+2027-01-04.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) registered this at Chad Edward Holland's direction
+(2026-12-14) → human validation: not performed → human responsibility: Chad Edward Holland. Review level:
+direction only. Review to be requested from ChatGPT before merge.
