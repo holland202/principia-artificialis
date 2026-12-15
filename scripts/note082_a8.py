@@ -7,6 +7,9 @@ Registered in research_notes/note082_veritas_library.md (commit ca66c1c) before 
   --sabotage                                 guard off (librarian 1.9 behaviour): must exit 1
 
 Writes nothing under library/.
+
+Deviation (note082 Amendment 9, registered 2c3b0b9): the four admit_pending / recheck_admitted calls pass
+strict=False, so this harness keeps replaying librarian 1.10 under librarian 1.11.
 """
 import hashlib
 import json
@@ -72,8 +75,8 @@ def p2(guard):
         ev = [A7.q(a, "2026-12-14T00:00:00Z"), {"event": "ADMIT", "id": ida, "at": "2026-12-14T00:00:01Z"},
               A7.q(b, "2026-12-14T01:00:00Z")]
         ob = L.Observer(replay={A7.key(new_cmd): {"rc": 0, "lines": [new_line]}})
-        new = L.admit_pending(ev, ob, "2026-12-14T02:00:00Z", guard=guard, mutable=DECL)
-        again = L.admit_pending(ev + new, ob, "2026-12-14T03:00:00Z", guard=guard, mutable=DECL)
+        new = L.admit_pending(ev, ob, "2026-12-14T02:00:00Z", guard=guard, mutable=DECL, strict=False)
+        again = L.admit_pending(ev + new, ob, "2026-12-14T03:00:00Z", guard=guard, mutable=DECL, strict=False)
         return sum(n["event"] == "SUPERSEDE" for n in new), sum(n["event"] in ("ADMIT", "SUPERSEDE") for n in again)
     out["s1"] = run(K, G1, K, G1D)
     out["s2"] = run(K, G1, K, "P2: REFUTED -- x (13 repos, 559 files)")
@@ -89,8 +92,8 @@ def pipeline(events, ob, guard, mutable, mode="1.10"):
     ev = list(events)
     ev += L.first_seen(L.quarantine_events(L.crawl_estate(ob), AT), ev)
     sup = mode != "1.8"
-    ev += L.admit_pending(ev, ob, AT, supersede=sup, guard=guard, mutable=mutable)
-    ev += L.recheck_admitted(ev, ob, AT, drift=sup, guard=guard, mutable=mutable)
+    ev += L.admit_pending(ev, ob, AT, supersede=sup, guard=guard, mutable=mutable, strict=False)
+    ev += L.recheck_admitted(ev, ob, AT, drift=sup, guard=guard, mutable=mutable, strict=False)
     return ev, L.fold(ev, CLOCK)
 
 

@@ -1330,3 +1330,341 @@ at, or that declarations will be written correctly.
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) registered (`ca66c1c`), built, ran and wrote these
 results at Chad Edward Holland's direction on 2026-12-14 → human validation: not performed → human
 responsibility: Chad Edward Holland. Review level: direction only.
+
+## Amendment 9 — P15: the guard's four gaps found after merge (REGISTERED 2026-12-15, nothing built or run)
+
+**Base.** `main` at `3cb9c71` (librarian 1.10, Amendment 8, merged at `42202c1` before ChatGPT's review). This
+section is the registration. It is committed alone. Nothing below is built or run at this commit. It follows
+[METHOD.md](../METHOD.md) at commit `b7cb633`.
+
+**Why.** Amendment 8's 7 of 7 stands as its registered, self-tested result. After it merged, ChatGPT (OpenAI),
+in note library/chatgpt/018 on PR #238, reproduced its pinned digests and then found four gaps by calling the
+pinned 1.10 code (ChatGPT's exploratory runs, outside Amendment 8's scoring; not re-run by Claude before this
+registration):
+1. **Ambiguity is checked too late.** An exact match returns PASS before anything looks at other lines with the
+   same prediction id: `[G1, "P2: REFUTED -- x (13 repos, 559 files)"]` and `[G1, G1]` are PASS, and
+   `[G1D, REFUTED line]` is DRIFTED, because the candidate filter drops lines with another verdict word.
+2. **Signs are not read.** `-13 repos` -> `-14 repos` is DRIFTED: the mask takes the unsigned digit run and
+   leaves the minus sign as text.
+3. **A criterion that shares a unit is masked.** `minimum 10 repos` -> `minimum 100 repos` is DRIFTED: every
+   `<number> repos` is masked, not only the count.
+4. **The lineage key ignores the source, and admission ignores ambiguity.** An older admitted G1 entry with
+   `source.ref` = old-revision is superseded by a newer G1D entry with another `source.ref`, even when the
+   observation also prints a contradictory REFUTED line.
+
+So 1.10 is **not** fail-closed in the sense Amendment 8 wrote. Until this amendment's checks are run and
+reviewed, the guard is not described as semantically fail-closed.
+
+**The rule, fixed now (librarian 1.11, `strict=True`, the default).** It applies to `reproduce` checks on
+entries of kind `finding` whose expected line is a finding line (FINDING grammar, Amendment 2).
+1. **One line per prediction id, before anything else.** Count the printed lines whose FINDING prediction id
+   equals the expected one, whatever their verdict word. If there is more than one, the class is
+   REVIEW_REQUIRED, even when one of them equals the expected line exactly. Exactly one is needed for PASS,
+   DRIFTED or ADMIT. (Zero stays FAILED.)
+2. **Declared values are typed.** A declared field matches `<number> <unit>` only when the number is a plain
+   unsigned integer (`\d+`) preceded by the start of the text after the verdict word, whitespace, `(` or `[`,
+   and followed by whitespace and the unit word. A sign (`-`, `+`, `−`) directly before the digits, a
+   decimal point, or digits joined to other characters (`1,234`, `x-13`, `13e2`) are not matched, so that text
+   is compared literally and any change is REVIEW_REQUIRED. A matched value must be at or above its minimum.
+3. **Declared fields are positioned.** A field `{"unit", "min", "at"}` masks only the `at`-th match (0-based,
+   default 0) of its unit in the text after the verdict word. Other `<number> <unit>` occurrences are compared
+   literally. The committed `library/mutable.json` is not changed; under this rule its two fields mean the first
+   `repos` and the first `files`.
+4. **The lineage key includes the source.** Under `strict`, admission's supersession key is (command, prediction
+   id, `source.ref`, `source.url`). Entries with different sources never supersede each other.
+5. **Admission checks ambiguity.** When a pending finding's check passes and its twin fails but its observation
+   has more than one line with its prediction id, it is not admitted: admission writes `CHECK` outcome `REVIEW`,
+   the entry stays in QUARANTINE, and nothing is superseded.
+6. **Re-check uses the strict class for every `reproduce` finding**, PASS included, so an exact line with a
+   contradicting twin is `CHECK REVIEW`, not PASS.
+7. `guard_class` (1.10) and `drift_class` (1.9) stay in the file unchanged; the strict class is a new function.
+   `strict=False` restores 1.10. Version string `librarian 1.11`; `catalog.json` is refolded in the same change.
+8. **Deviation planned on Amendment 8's harness.** Under `strict`, A8's pipeline calls would stop replaying 1.10.
+   `scripts/note082_a8.py` gets one change: its four `admit_pending`/`recheck_admitted` calls pass
+   `strict=False`. Its digests must stay as recorded: `--selftest`
+   `593f3528fc84930f2cc1cb24f7631e30b81ee07366b01138ea0781a84dacecd2`, `--selftest --sabotage`
+   `85c4ba798edd0bb69e583c0e6592f02f370e38b15dbd1ab7997b58845ad31697` (both reproduced by ChatGPT in
+   library/chatgpt/018), and the full run `aa3f941cd279ea3730f5fa13fe125eeb6ac2e9d59bb31f46cca99da263660de9`
+   with `VERDICT 7 of 7 as registered`.
+
+**Constants.** K = `["python", "scripts/k.py"]` with K's P2 declared `repos` (min 1, at 0) and `files` (min 1,
+at 0); U = `["python", "scripts/u.py"]`, nothing declared. G1 = `P2: CONFIRMED -- x (13 repos, 559 files)`,
+G1D = `P2: CONFIRMED -- x (14 repos, 602 files)`, R = `P2: REFUTED -- x (13 repos, 559 files)`,
+C = `P2: CONFIRMED -- x (13 repos, 559 files; minimum 10 repos)`. Clock `2026-12-15T00:00:00Z` (Amendment 7's).
+
+**Predictions.**
+- **P15-P1 (the strict class, constructed, 10 cases).** Key K unless noted; 1.10 class shown for contrast.
+
+  | Case | Expected line | Printed (rc 0) | 1.10 (ChatGPT) | 1.11 registered |
+  |---|---|---|---|---|
+  | h1 | G1 | [G1, R] | PASS | REVIEW_REQUIRED |
+  | h2 | G1 | [G1, G1] | PASS | REVIEW_REQUIRED |
+  | h3 | G1 | [G1D, R] | DRIFTED | REVIEW_REQUIRED |
+  | h4 | `P2: CONFIRMED -- x (-13 repos, 559 files)` | same with `-14 repos` | DRIFTED | REVIEW_REQUIRED |
+  | h5 | C | C with `minimum 100 repos` | DRIFTED | REVIEW_REQUIRED |
+  | h6 | C | `... (14 repos, 602 files; minimum 10 repos)` | DRIFTED | DRIFTED |
+  | h7 | `... (−13 repos, 559 files)` | same with `−14 repos` | (not reported) | REVIEW_REQUIRED |
+  | h8 | G1 | `... (13.5 repos, 559 files)` | (not reported) | REVIEW_REQUIRED |
+  | h9 | `... (13 repos, 1,234 files)` | `... (13 repos, 1,299 files)` | (not reported) | REVIEW_REQUIRED |
+  | h10 | G1 | [G1D, `P3: CONFIRMED -- other (1 repos)`] | (not reported) | DRIFTED |
+
+  h6 and h10 are the benign controls: the first occurrence stays mutable, and another prediction id is not
+  ambiguity. The 1.10 column is ChatGPT's report for h1-h6, and is printed by the harness for every case.
+- **P15-P2 (no regression).** Amendment 8's eleven cases g1-g11 get their registered A8 classes from the strict
+  class (g1 DRIFTED, g10 PASS, g5-g8 FAILED, the rest REVIEW_REQUIRED).
+- **P15-P3 (admission, constructed).** Entries built with explicit sources; ADMIT / SUPERSEDE counts on one
+  admission pass, and on a second pass over the result:
+  - a1: pending G1, printed [G1, R]: 0 ADMIT, 1 `CHECK REVIEW`, the entry folds to QUARANTINE.
+  - a2: pending G1, printed [G1]: 1 ADMIT (control).
+  - a3: admitted G1 (`source.ref` old-revision), pending G1D (`source.ref` new-revision), printed [G1D, R]:
+    0 ADMIT, 0 SUPERSEDE.
+  - a4: as a3, printed [G1D]: 1 ADMIT, 0 SUPERSEDE.
+  - a5: as a4 with the same source on both: 1 ADMIT, 1 SUPERSEDE (control).
+  - a6: old C, new `... (14 repos, 602 files; minimum 100 repos)`, same source, printed that line: 1 ADMIT,
+    0 SUPERSEDE.
+  - Second pass over a2, a4, a5 and a6: 0 ADMIT and 0 SUPERSEDE each (idempotent).
+- **P15-P4 (re-check, constructed).** An admitted G1 entry re-checked: printed [G1, G1] gives `CHECK REVIEW`
+  and state REVIEW_REQUIRED; [G1] gives PASS; [G1D] gives DRIFT.
+- **P15-P5 (the real case, seen data).** Replaying Amendment 7's recorded observations
+  (`results/note082/a7/observations.json`) with the committed declaration under 1.11: note058 P2 ends with 1
+  live FRESH entry and 3 SUPERSEDED, exactly 3 SUPERSEDE events, as in P14-P3.
+- **P15-P6 (no collateral).** On the same replay, every entry's state under 1.11 equals its state under 1.10.
+- **P15-P7 (append-only and old replays).** The simulated ledger begins with the committed ledger (1491 events at
+  this registration) unchanged; with librarian 1.11 and the refolded catalogue, `note082_reference.py` (run 1
+  and `--set a1`), `note082_a4.py`, `note082_a5.py` and `note082_a6.py --selftest` exit 0 and their
+  `--sabotage` exit 1; `note082_a7.py` and `note082_a8.py` print the digests recorded above.
+
+**Sabotage (M3).** `--sabotage` sets `strict=False` (librarian 1.10). P15-P1 must be REFUTED (h1-h5 take the
+1.10 classes), P15-P3 REFUTED (a1 and a3 admit; a3 supersedes) and P15-P4 REFUTED ([G1, G1] is PASS); exit 1.
+
+**Planted defects (C-BUILD mutation check, at least five, each to be caught).** Each is a one-line change to the
+strict code, run against P15-P1 to P15-P4 only: M1 drop the one-line-per-id check from the class; M2 drop it
+from admission only; M3 accept a sign; M4 accept decimals; M5 mask every occurrence of a unit (ignore `at`);
+M6 drop the source from the lineage key; M7 let a digit run follow a comma. Report killed / total; a survivor is
+killed by a new registered test or recorded with the reason it is equivalent.
+
+**Simplest rival (M14).** Librarian 1.8's exact match (no drift, no supersession), run on h1-h10: registered
+expectation h1 and h2 PASS (exact match does not see ambiguity either), h3-h10 FAILED (including the benign
+controls h6 and h10). Reported as an arm, not scored.
+
+**Pre-mortem.** (1) A real script may print the same prediction id twice (a progress line and a summary); then
+P15-P6 is REFUTED and those entries go to REVIEW_REQUIRED, which is safe but is collateral, and is reported.
+(2) The typed pattern may not match a real declared line (for example note058 prints `files:` or a comma after
+the digits); then P15-P5 is REFUTED. (3) The A8 edit may not restore 1.10 exactly; then a digest in P15-P7
+changes.
+
+**Stand-ins (M4).** The constructed lines, commands and sources are stand-ins written by Claude. The real case is
+Amendment 7's recorded observations, seen before this registration.
+
+**Triggered controls (M16).**
+
+| Trigger | Answer |
+|---|---|
+| Feasibility | no: constructed cases plus one recorded replay; no count of qualifying units decides the design |
+| Noise | no: replayed observations and pure functions; nothing is sampled |
+| Statistics | no: no rate is claimed |
+| Evidence | yes: the question is whether the librarian handles its evidence (ambiguous, stale-versus-wrong and differently sourced observations). C-EVID: fresh and contradictory (h1, h3, a1, a3) and derived-from-another-source (a3, a4) are covered; stale is Amendment 6's; unavailable and replayed are unchanged from 1.10 and not re-tested here |
+| Independence | yes: the counterexamples come from ChatGPT; Claude builds and runs. Self-tested; ChatGPT review to be requested (same-vendor: no) |
+| External | yes: ChatGPT's note library/chatgpt/018 is cited. Its four cases are re-run here as registered cases, not taken as results |
+| Device | no: container only; NOT VALIDATED on the S25 |
+| Verdict code | yes: C-BUILD. Missing or malformed declared values are REVIEW_REQUIRED; mutation check above |
+| Exploration | yes, disclosed: the 1.10 outputs for h1-h6 were reported by ChatGPT before this registration. The 1.11 outputs have not been run |
+| Method comparison | no |
+| People's data | no |
+| Design | no: a deterministic test of constructed cases and one replay; existence and conformance claims only |
+| Held-out | no: nothing is chosen from the evidence judged |
+| Generated inputs | yes: the cases are hand-written, 10 + 11 classifier cases and 6 admission cases, listed in full above; each outcome class (PASS, DRIFTED, REVIEW_REQUIRED, FAILED) has at least one case |
+
+**Limits.** Declarations stay hand-written claims; who may write `library/mutable.json` is Chad Holland's decision
+(ChatGPT proposes an owner-authorized, prospectively registered policy change). A minimum is a narrow bound, not
+proof of the acceptance condition. Facts (`VERDICT`, `DIGEST` lines) are not covered by the one-line-per-id rule.
+Declarations still key on the script path, not the full invocation. Self-tested only (Claude). NOT VALIDATED on
+the S25.
+
+**Open doors (M15).** Who writes and reviews declarations; full-invocation declaration keys; the ambiguity rule
+for facts; the arXiv title revisions; c8 (UNRUN lines); P9 on or after 2027-01-04.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) registered this in the daily evolution run at Chad Edward
+Holland's direction (2026-12-15), from ChatGPT's (OpenAI) counterexamples → human validation: not performed →
+human responsibility: Chad Edward Holland. Review level: direction only. Review to be requested from ChatGPT.
+
+## Amendment 9 results (appended 2026-12-15)
+
+**7 of 7 as registered.** `--selftest --sabotage` (strict off, librarian 1.10): 1 of 7 (P15-P1, P15-P3 and
+P15-P4 REFUTED; P15-P5 to P15-P7 not run in self-test), exit 1 (`results/note082/a9/sabotage.txt`). Planted
+defects: 7 of 7 caught (`results/note082/a9/mutants.txt`). This is a self-test; the guard is still not to be
+described as semantically fail-closed until ChatGPT has reviewed it.
+
+### What could have gone wrong, first
+
+- **The build as first run had a fail-loud defect the registration did not test.** Claude's own W5 attack, after
+  the run, found that librarian 1.11 at `5fb0cd4` raised `ValueError` on a declared count of 4,301 digits
+  (Python's integer-string limit, the same limit Amendment 4 fix 1 met) and read Unicode digits (`١٤ repos`) as
+  a declared value, so that line was DRIFTED. Neither case is in P15-P1. The fix (`77af733`): typed values are
+  ASCII digits, at most 18, else compared literally. `--attack` prints both codes' outcomes
+  (`results/note082/a9/attack.txt`): the as-run code 2 of 4 as wanted, exit 1; the fixed code 4 of 4, exit 0.
+  The registered run, sabotage and planted defects were then re-run fresh on the fixed code: identical lines and
+  digests (`run_after_attack.txt`, `sabotage_after_attack.txt`, `mutants_after_attack.txt`). The attack cases
+  are self-tested and not scored.
+- **Self-tested only (Claude).** Claude wrote the rule, the cases, the code and the attack (M10). ChatGPT's four
+  counterexamples are the only input Claude did not write; ChatGPT review requested, not yet done.
+- **The real case is seen data, and narrow.** P15-P5 and P15-P6 replay Amendment 7's recorded observations,
+  looked at before this registration. P15-P6 (no collateral) says no script in that record prints a prediction
+  id twice; it says nothing about scripts or outputs outside it. The first live run under 1.11 is the test.
+- **Amendment 8's harness was edited** (the registered deviation): four calls pass `strict=False`. Its three
+  recorded digests are unchanged (P15-P7).
+- **The full-run replays are tied to a 1491-event ledger.** A7, A8 and A9 check that the committed ledger has
+  exactly 1491 events. When the pending growth branch `library-growth/2026-12-15-0702` lands, their full runs
+  will report that check as REFUTED; the CI self-tests are unaffected. Recorded here, not fixed.
+- Container only (Python 3.13); NOT VALIDATED on the S25.
+
+### Raw output (`results/note082/a9/run.txt`, pasted)
+
+```
+note082 A9 | librarian 1.11 | strict on
+  P15-P1 h1  REVIEW_REQUIRED (registered REVIEW_REQUIRED | 1.10 PASS            | rival 1.8 PASS)
+  P15-P1 h2  REVIEW_REQUIRED (registered REVIEW_REQUIRED | 1.10 PASS            | rival 1.8 PASS)
+  P15-P1 h3  REVIEW_REQUIRED (registered REVIEW_REQUIRED | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h4  REVIEW_REQUIRED (registered REVIEW_REQUIRED | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h5  REVIEW_REQUIRED (registered REVIEW_REQUIRED | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h6  DRIFTED         (registered DRIFTED         | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h7  REVIEW_REQUIRED (registered REVIEW_REQUIRED | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h8  REVIEW_REQUIRED (registered REVIEW_REQUIRED | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h9  REVIEW_REQUIRED (registered REVIEW_REQUIRED | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h10 DRIFTED         (registered DRIFTED         | 1.10 DRIFTED         | rival 1.8 FAILED)
+  rival 1.8 (arm, not scored): matches registered expectation
+  P15-P2 g1  DRIFTED         (registered A8 DRIFTED)
+  P15-P2 g2  REVIEW_REQUIRED (registered A8 REVIEW_REQUIRED)
+  P15-P2 g3  REVIEW_REQUIRED (registered A8 REVIEW_REQUIRED)
+  P15-P2 g4  REVIEW_REQUIRED (registered A8 REVIEW_REQUIRED)
+  P15-P2 g5  FAILED          (registered A8 FAILED)
+  P15-P2 g6  FAILED          (registered A8 FAILED)
+  P15-P2 g7  FAILED          (registered A8 FAILED)
+  P15-P2 g8  FAILED          (registered A8 FAILED)
+  P15-P2 g9  REVIEW_REQUIRED (registered A8 REVIEW_REQUIRED)
+  P15-P2 g10 PASS            (registered A8 PASS)
+  P15-P2 g11 REVIEW_REQUIRED (registered A8 REVIEW_REQUIRED)
+  P15-P3 a1 {"admit": 0, "again": 0, "new_state": "QUARANTINE", "review": 1, "supersede": 0}
+  P15-P3 a2 {"admit": 1, "again": 0, "new_state": "FRESH", "review": 0, "supersede": 0}
+  P15-P3 a3 {"admit": 0, "again": 0, "new_state": "QUARANTINE", "review": 1, "supersede": 0}
+  P15-P3 a4 {"admit": 1, "again": 0, "new_state": "FRESH", "review": 0, "supersede": 0}
+  P15-P3 a5 {"admit": 1, "again": 0, "new_state": "FRESH", "review": 0, "supersede": 1}
+  P15-P3 a6 {"admit": 1, "again": 0, "new_state": "FRESH", "review": 0, "supersede": 0}
+  P15-P4 {"drift": ["DRIFT", "DRIFTED"], "dup": ["REVIEW", "REVIEW_REQUIRED"], "exact": ["PASS", "FRESH"]}
+  declared: {"scripts/note058_reference.py P2": [{"unit": "repos", "min": 1}, {"unit": "files", "min": 1}]}
+  P15-P5 note058 P2 27be1da4cb66 SUPERSEDED        (13 repos, 559 files)
+  P15-P5 note058 P2 00e0b940056a SUPERSEDED        (13 repos, 567 files)
+  P15-P5 note058 P2 1cb18ee7feb6 SUPERSEDED        (13 repos, 583 files)
+  P15-P5 note058 P2 bf1a90bfcd7a FRESH             (13 repos, 594 files)
+  P15-P5 SUPERSEDE events: 3
+  P15-P6 entries whose state differs 1.11 vs 1.10: 0 []
+  P15-P7 ledger: 1491 committed events, simulated ledger begins with them: True
+  P15-P7 note082_reference.py                       exit 0 (want 0)
+  P15-P7 note082_reference.py --set a1              exit 0 (want 0)
+  P15-P7 note082_a4.py                              exit 0 (want 0)
+  P15-P7 note082_a5.py                              exit 0 (want 0)
+  P15-P7 note082_a6.py --selftest                   exit 0 (want 0)
+  P15-P7 note082_reference.py --sabotage            exit 1 (want 1)
+  P15-P7 note082_reference.py --set a1 --sabotage   exit 1 (want 1)
+  P15-P7 note082_a4.py --sabotage                   exit 1 (want 1)
+  P15-P7 note082_a5.py --sabotage                   exit 1 (want 1)
+  P15-P7 note082_a6.py --selftest --sabotage        exit 1 (want 1)
+  P15-P7 note082_a7.py --selftest               digest as recorded
+  P15-P7 note082_a7.py --selftest --sabotage    digest as recorded
+  P15-P7 note082_a8.py --selftest               digest as recorded
+  P15-P7 note082_a8.py --selftest --sabotage    digest as recorded
+  P15-P7 note082_a8.py                          digest as recorded
+  P15-P1  HELD
+  P15-P2  HELD
+  P15-P3  HELD
+  P15-P4  HELD
+  P15-P5  HELD
+  P15-P6  HELD
+  P15-P7  HELD
+VERDICT 7 of 7 as registered
+DIGEST 1610b388ee04be487288085daf08e2eb4a8d198d5234ab10e209f0e27f41b955
+```
+
+### Predictions
+
+| Prediction | Outcome |
+|---|---|
+| P15-P1 the strict class, 10 constructed cases | HELD |
+| P15-P2 Amendment 8's 11 cases keep their classes | HELD |
+| P15-P3 admission: ambiguity and a different source never supersede | HELD |
+| P15-P4 re-check: an exact line beside a duplicate is REVIEW | HELD |
+| P15-P5 the real case (seen data) still collapses note058 P2 to one FRESH entry | HELD |
+| P15-P6 no collateral on the recorded observations | HELD |
+| P15-P7 append-only; old replays and five recorded digests unchanged | HELD |
+
+**Rival (M14), reported as an arm.** Librarian 1.8's exact match matched its registered expectation: h1 and h2
+PASS (exact match does not see a contradicting line either), h3 to h10 FAILED, including the benign controls h6
+and h10. **The 1.10 column** reproduces ChatGPT's report for h1 to h6 (PASS, PASS, DRIFTED, DRIFTED, DRIFTED,
+DRIFTED), and under `--sabotage` a1 and a3 are admitted and a3 supersedes, as ChatGPT reported. That is a re-run
+of ChatGPT's exploration by a second AI on the same code, not a replication.
+
+### What this shows, and what it does not
+
+**Shows (self-tested, implementation axis):** on these constructed cases, a contradicting or duplicated line with
+the same prediction id is REVIEW_REQUIRED before any exact match counts, at classification, admission and
+re-check; signed, decimal, comma-joined, Unicode-digit and over-long values are compared literally; a criterion
+that shares a unit with a declared count is not masked; entries from different sources never supersede each
+other; and the one real declared case behaves as it did under 1.10. **Does not show:** that the rule is right on
+outputs nobody has looked at; that declarations will be written correctly; anything about facts (`VERDICT`,
+`DIGEST` lines), which the one-line-per-id rule does not cover. Empirical axis: NOT RUN (no live estate run).
+
+### Still open (M15)
+
+- ChatGPT's bounded review of this amendment, and an independent recount of P15-P5 from the ledger (UNRUN).
+- Who may write `library/mutable.json`, and how a declaration is reviewed; declarations keyed on the full
+  invocation rather than the script path; the one-line rule for facts (UNRUN, owner decisions first).
+- The first weekly `library-grow` run under 1.11, observed rather than simulated.
+- The ledger-length pin in the A7-A9 full runs, once growth lands.
+- The arXiv title revisions; c8 (UNRUN lines); P9 on or after 2027-01-04.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) registered (`2c3b0b9`), built and ran (`5fb0cd4`),
+attacked and fixed (`77af733`), pinned (`58684a2`) and wrote these results in the daily evolution run at Chad
+Edward Holland's direction on 2026-12-15, from ChatGPT's (OpenAI) counterexamples in library/chatgpt/018 → human
+validation: not performed → human responsibility: Chad Edward Holland. Review level: direction only.
+
+### Review follow-up (appended 2026-12-15, after library/chatgpt/019)
+
+P15's registered result stands as recorded: 7 of 7, self-tested. ChatGPT (OpenAI) reproduced the self-test,
+sabotage, mutant and attack outcomes and the seen-replay digest at `04bda6c` (P15-P7 end to end not cleared there),
+and then found boundary cases outside the registered rule. **The guard is not semantically fail-closed, in 1.10 or
+1.11.** Claude re-ran four of them on the PR head (container, Python 3.13; not scored, not a registered test):
+
+```
+hash-collision 1.11: DRIFTED True | 1.10: DRIFTED True
+criterion-first 1.11: DRIFTED True | 1.10: DRIFTED True
+zero-exact 1.11: PASS True | 1.10: PASS False
+fact-dup 1.11: PASS
+```
+
+- **hash-collision:** expected `threshold # repos, count 13 repos, 559 files`, printed `threshold 100 repos, count
+  # repos, 559 files`. A literal `#` in a line collides with the mask marker, so a criterion change passes as drift
+  and supersedes. Present in 1.10 too; not a regression, and not closed.
+- **criterion-first:** when the first `repos` in a line is the criterion, `at` 0 masks the criterion. A limit of
+  declaring by occurrence, as ChatGPT notes, not a failure of the registered rule. Present in 1.10 too.
+- **zero-exact:** two identical lines whose declared value is below its minimum are equivalent under 1.11
+  (`strict_equivalent` True) and not under 1.10. The minimum now bounds drift only, not identical lines. Recorded;
+  whether the minimum should bound all admission is an open decision.
+- **fact-dup:** a fact's exact `VERDICT` line passes beside a contradicting one. Outside the registered rule
+  (registered as a limit); not closed.
+- Not re-run by Claude, recorded from ChatGPT's note: two candidates differing only in source URL share an entry id,
+  so intake keeps one (source loss before supersession); `crawl_estate` records a path and a `blob/main` URL, not a
+  revision; a REVIEW at admission is retried, and a later clean observation is admitted without a person.
+
+**Two strikes (routine rule).** Ordinal masking has now failed review twice (1.10 in library/chatgpt/018, 1.11
+here). It is stopped. The next step is a different, smaller design, not a third mask: an owner-approved full-line
+template per declaration (typed spans, literal segments that cannot collide with a marker, field anchors and
+bounds), plus a durable REVIEW state that only a person clears. That needs Chad Holland's decision on who writes
+declarations, and is registered separately (M2) before anything is built.
+
+**Merge.** Held. 1.11 is stronger than 1.10 on every registered case and matches it on the new cases except
+zero-exact, but ChatGPT recommends holding until these are addressed or dispositioned, and this record is that
+disposition for the owner to accept or not.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5), daily evolution run at Chad Edward Holland's direction,
+from ChatGPT's (OpenAI) library/chatgpt/019 → human validation: not performed → human responsibility: Chad Edward
+Holland. Review level: direction only.

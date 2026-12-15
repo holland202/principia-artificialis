@@ -1,0 +1,39 @@
+note082 A9 | librarian 1.11 | strict off (1.10) (SABOTAGE)
+  P15-P1 h1  PASS            (registered REVIEW_REQUIRED | 1.10 PASS            | rival 1.8 PASS)
+  P15-P1 h2  PASS            (registered REVIEW_REQUIRED | 1.10 PASS            | rival 1.8 PASS)
+  P15-P1 h3  DRIFTED         (registered REVIEW_REQUIRED | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h4  DRIFTED         (registered REVIEW_REQUIRED | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h5  DRIFTED         (registered REVIEW_REQUIRED | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h6  DRIFTED         (registered DRIFTED         | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h7  DRIFTED         (registered REVIEW_REQUIRED | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h8  DRIFTED         (registered REVIEW_REQUIRED | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h9  DRIFTED         (registered REVIEW_REQUIRED | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h10 DRIFTED         (registered DRIFTED         | 1.10 DRIFTED         | rival 1.8 FAILED)
+  rival 1.8 (arm, not scored): matches registered expectation
+  P15-P2 g1  DRIFTED         (registered A8 DRIFTED)
+  P15-P2 g2  REVIEW_REQUIRED (registered A8 REVIEW_REQUIRED)
+  P15-P2 g3  REVIEW_REQUIRED (registered A8 REVIEW_REQUIRED)
+  P15-P2 g4  REVIEW_REQUIRED (registered A8 REVIEW_REQUIRED)
+  P15-P2 g5  FAILED          (registered A8 FAILED)
+  P15-P2 g6  FAILED          (registered A8 FAILED)
+  P15-P2 g7  FAILED          (registered A8 FAILED)
+  P15-P2 g8  FAILED          (registered A8 FAILED)
+  P15-P2 g9  REVIEW_REQUIRED (registered A8 REVIEW_REQUIRED)
+  P15-P2 g10 PASS            (registered A8 PASS)
+  P15-P2 g11 REVIEW_REQUIRED (registered A8 REVIEW_REQUIRED)
+  P15-P3 a1 {"admit": 1, "again": 0, "new_state": "FRESH", "review": 0, "supersede": 0}
+  P15-P3 a2 {"admit": 1, "again": 0, "new_state": "FRESH", "review": 0, "supersede": 0}
+  P15-P3 a3 {"admit": 1, "again": 0, "new_state": "FRESH", "review": 0, "supersede": 1}
+  P15-P3 a4 {"admit": 1, "again": 0, "new_state": "FRESH", "review": 0, "supersede": 1}
+  P15-P3 a5 {"admit": 1, "again": 0, "new_state": "FRESH", "review": 0, "supersede": 1}
+  P15-P3 a6 {"admit": 1, "again": 0, "new_state": "FRESH", "review": 0, "supersede": 1}
+  P15-P4 {"drift": ["DRIFT", "DRIFTED"], "dup": ["PASS", "FRESH"], "exact": ["PASS", "FRESH"]}
+  P15-P1  REFUTED
+  P15-P2  HELD
+  P15-P3  REFUTED
+  P15-P4  REFUTED
+  P15-P5  NOT RUN
+  P15-P6  NOT RUN
+  P15-P7  NOT RUN
+VERDICT 1 of 7 as registered
+DIGEST 4b61ee6101eb7e22e795ac9ce38df694d2fc0e41ce21c81069594c30e2024956

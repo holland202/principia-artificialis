@@ -115,3 +115,9 @@ jobs:
         run: |
           python scripts/note082_a8.py --selftest
           set +e; python scripts/note082_a8.py --selftest --sabotage; test "$?" -eq 1 || exit 1
+      - name: Amendment 9 (librarian 1.11 strict class) constructed cases hold; --sabotage (1.10) must exit 1; planted defects caught
+        run: |
+          python scripts/note082_a9.py --selftest
+          python scripts/note082_a9.py --mutants
+          python scripts/note082_a9.py --attack
+          set +e; python scripts/note082_a9.py --selftest --sabotage; test "$?" -eq 1 || exit 1

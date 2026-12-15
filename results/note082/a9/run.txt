@@ -1,0 +1,62 @@
+note082 A9 | librarian 1.11 | strict on
+  P15-P1 h1  REVIEW_REQUIRED (registered REVIEW_REQUIRED | 1.10 PASS            | rival 1.8 PASS)
+  P15-P1 h2  REVIEW_REQUIRED (registered REVIEW_REQUIRED | 1.10 PASS            | rival 1.8 PASS)
+  P15-P1 h3  REVIEW_REQUIRED (registered REVIEW_REQUIRED | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h4  REVIEW_REQUIRED (registered REVIEW_REQUIRED | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h5  REVIEW_REQUIRED (registered REVIEW_REQUIRED | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h6  DRIFTED         (registered DRIFTED         | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h7  REVIEW_REQUIRED (registered REVIEW_REQUIRED | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h8  REVIEW_REQUIRED (registered REVIEW_REQUIRED | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h9  REVIEW_REQUIRED (registered REVIEW_REQUIRED | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h10 DRIFTED         (registered DRIFTED         | 1.10 DRIFTED         | rival 1.8 FAILED)
+  rival 1.8 (arm, not scored): matches registered expectation
+  P15-P2 g1  DRIFTED         (registered A8 DRIFTED)
+  P15-P2 g2  REVIEW_REQUIRED (registered A8 REVIEW_REQUIRED)
+  P15-P2 g3  REVIEW_REQUIRED (registered A8 REVIEW_REQUIRED)
+  P15-P2 g4  REVIEW_REQUIRED (registered A8 REVIEW_REQUIRED)
+  P15-P2 g5  FAILED          (registered A8 FAILED)
+  P15-P2 g6  FAILED          (registered A8 FAILED)
+  P15-P2 g7  FAILED          (registered A8 FAILED)
+  P15-P2 g8  FAILED          (registered A8 FAILED)
+  P15-P2 g9  REVIEW_REQUIRED (registered A8 REVIEW_REQUIRED)
+  P15-P2 g10 PASS            (registered A8 PASS)
+  P15-P2 g11 REVIEW_REQUIRED (registered A8 REVIEW_REQUIRED)
+  P15-P3 a1 {"admit": 0, "again": 0, "new_state": "QUARANTINE", "review": 1, "supersede": 0}
+  P15-P3 a2 {"admit": 1, "again": 0, "new_state": "FRESH", "review": 0, "supersede": 0}
+  P15-P3 a3 {"admit": 0, "again": 0, "new_state": "QUARANTINE", "review": 1, "supersede": 0}
+  P15-P3 a4 {"admit": 1, "again": 0, "new_state": "FRESH", "review": 0, "supersede": 0}
+  P15-P3 a5 {"admit": 1, "again": 0, "new_state": "FRESH", "review": 0, "supersede": 1}
+  P15-P3 a6 {"admit": 1, "again": 0, "new_state": "FRESH", "review": 0, "supersede": 0}
+  P15-P4 {"drift": ["DRIFT", "DRIFTED"], "dup": ["REVIEW", "REVIEW_REQUIRED"], "exact": ["PASS", "FRESH"]}
+  declared: {"scripts/note058_reference.py P2": [{"unit": "repos", "min": 1}, {"unit": "files", "min": 1}]}
+  P15-P5 note058 P2 27be1da4cb66 SUPERSEDED        (13 repos, 559 files)
+  P15-P5 note058 P2 00e0b940056a SUPERSEDED        (13 repos, 567 files)
+  P15-P5 note058 P2 1cb18ee7feb6 SUPERSEDED        (13 repos, 583 files)
+  P15-P5 note058 P2 bf1a90bfcd7a FRESH             (13 repos, 594 files)
+  P15-P5 SUPERSEDE events: 3
+  P15-P6 entries whose state differs 1.11 vs 1.10: 0 []
+  P15-P7 ledger: 1491 committed events, simulated ledger begins with them: True
+  P15-P7 note082_reference.py                       exit 0 (want 0)
+  P15-P7 note082_reference.py --set a1              exit 0 (want 0)
+  P15-P7 note082_a4.py                              exit 0 (want 0)
+  P15-P7 note082_a5.py                              exit 0 (want 0)
+  P15-P7 note082_a6.py --selftest                   exit 0 (want 0)
+  P15-P7 note082_reference.py --sabotage            exit 1 (want 1)
+  P15-P7 note082_reference.py --set a1 --sabotage   exit 1 (want 1)
+  P15-P7 note082_a4.py --sabotage                   exit 1 (want 1)
+  P15-P7 note082_a5.py --sabotage                   exit 1 (want 1)
+  P15-P7 note082_a6.py --selftest --sabotage        exit 1 (want 1)
+  P15-P7 note082_a7.py --selftest               digest as recorded
+  P15-P7 note082_a7.py --selftest --sabotage    digest as recorded
+  P15-P7 note082_a8.py --selftest               digest as recorded
+  P15-P7 note082_a8.py --selftest --sabotage    digest as recorded
+  P15-P7 note082_a8.py                          digest as recorded
+  P15-P1  HELD
+  P15-P2  HELD
+  P15-P3  HELD
+  P15-P4  HELD
+  P15-P5  HELD
+  P15-P6  HELD
+  P15-P7  HELD
+VERDICT 7 of 7 as registered
+DIGEST 1610b388ee04be487288085daf08e2eb4a8d198d5234ab10e209f0e27f41b955

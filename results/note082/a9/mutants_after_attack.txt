@@ -1,0 +1,8 @@
+M1 drop the one-line-per-id check from the class: caught by P15-P1, P15-P2, P15-P4
+M2 drop it from admission only: caught by P15-P3
+M3 accept a sign: caught by P15-P1
+M4 accept decimals: caught by P15-P1
+M5 mask every occurrence of a unit: caught by P15-P1
+M6 drop the source from the lineage key: caught by P15-P3
+M7 let a digit run follow a comma: caught by P15-P1
+MUTANTS killed 7 of 7
