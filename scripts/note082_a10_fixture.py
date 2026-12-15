@@ -406,7 +406,8 @@ def main(argv):
         G.write(cdir, 2, bsha)
         # A control whose pinned code is byte-identical to the base's points at the base's code directory instead of
         # carrying its own copy (size only; N10, which changes the code, keeps its own).
-        if G.files.get("code/%s.py" % G.code_sha) == F.files["code/%s.py" % F.code_sha]:
+        codes = {k: v for k, v in G.files.items() if k.startswith("code/")}
+        if codes == {k: v for k, v in F.files.items() if k.startswith("code/")}:
             shutil.rmtree(os.path.join(cdir, "code"))
             c = json.load(open(os.path.join(cdir, "contract.json")))
             c["code_dir"] = "../../base/code"

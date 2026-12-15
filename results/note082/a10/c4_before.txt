@@ -1,0 +1,45 @@
+note082 A10 C4 | librarian 1.12 | examiner 1 against clarification C4's expectations
+  P16-P1 base: exit 0; {"RECONSTRUCTED": 10, "RECORD": 5, "UNPINNED": 2}; misses none
+  P16-P2 N1   exit 1  [[7, "TAMPERED"], [8, "TAMPERED"], [9, "TAMPERED"], [10, " MISSES [15]
+  P16-P2 N2a  exit 1  [[15, "TAMPERED"], [16, "TAMPERED"]]                       as registered
+  P16-P2 N2b  exit 1  [[15, "RETROACTIVE"], [16, "RETROACTIVE"]]                 as registered
+  P16-P2 N3   exit 1  [[9, "RETROACTIVE"]]                                       MISSES [13]
+  P16-P2 N4   exit 1  [[7, "MISSING"], [8, "MISSING"], [9, "MISSING"], [10, "MIS MISSES [15]
+  P16-P2 N5   exit 1  [[11, "INVALID_RESOLVE"]]                                  as registered
+  P16-P2 N6   exit 1  [[11, "INVALID_RESOLVE"]]                                  as registered
+  P16-P2 N7   exit 1  [[7, "TAMPERED"], [8, "TAMPERED"]]                         MISSES [9, 13]
+  P16-P2 N8   exit 1  [[17, "DIVERGENT"]]                                        as registered
+  P16-P2 N9   exit 1  [[21, "DIVERGENT"]]                                        as registered
+  P16-P2 N10  exit 1  [[7, "TAMPERED"], [8, "TAMPERED"], [9, "TAMPERED"], [10, " as registered
+  P16-P2 N11  exit 1  [[17, "DIVERGENT"]]                                        as registered
+  P16-P2 N12  exit 0  []                                                         as registered
+  P16-P2 N13  exit 1  [[12, "MISSING"]]                                          MISSES [13, 15]
+  P16-P2 N14  exit 1  [[7, "MISSING"], [8, "MISSING"], [9, "MISSING"], [10, "MIS as registered
+  P16-P2 N15  exit 1  [[0, "TAMPERED_LEGACY"], [1, "TAMPERED_LEGACY"]]           as registered
+  P16-P2 N16  exit 0  []                                                         as registered
+  P16-P2 N17  exit 0  []                                                         as registered
+  P16-P2 N18  exit 1  [[18, "INVALID_RESOLVE"]]                                  as registered
+  P16-P2 N19  exit 1  [[17, "DIVERGENT"]]                                        as registered
+  P16-P2 N20  exit 1  [[19, "DIVERGENT"]]                                        as registered
+  P16-P2 N21  exit 1  [[13, "TAMPERED"]]                                         MISSES [15]
+  P16-P2 N22  exit 1  [[8, "DIVERGENT"]]                                         MISSES [9, 13]
+  P16-P2 N23  exit 1  [[17, "MALFORMED"]]                                        as registered
+  P16-P2 N24  exit 1  [[15, "DIVERGENT"]]                                        as registered
+  P16-P2 N25  exit 1  [[2, "MALFORMED"]]                                         as registered
+  P16-P2 N26  exit 1  [[17, "DIVERGENT"]]                                        as registered
+  P16-P2 N27  exit 1  [[16, "RETROACTIVE"]]                                      as registered
+  P16-P2 N28  exit 0  []                                                         as registered
+  P16-P2 N29  exit 1  [[15, "MISSING"], [16, "MISSING"]]                         as registered
+  P16-P2 N30  exit 1  [[15, "RETROACTIVE"], [16, "RETROACTIVE"]]                 as registered
+  P16-P2 N31  exit 0  []                                                         MISSES [15, 16, 'exit']
+  P16-P2 N32  exit 3  []                                                         MISSES [0, 1, 'exit']
+  P16-P2 N33  exit 0  []                                                         MISSES [7, 8, 9, 13, 'exit']
+  P16-P2 N34  exit 1  [[8, "DIVERGENT"]]                                         MISSES [8, 9, 13]
+  P16-P2 N35  exit 0  []                                                         MISSES [15, 'exit']
+  P16-P2 N36  exit 1  [[11, "INVALID_RESOLVE"]]                                  MISSES [19]
+  P16-P2 N37  exit 1  [[11, "MISSING"]]                                          MISSES [17]
+  P16-P2 N38  exit 0  []                                                         MISSES [21, 'exit']
+  P16-P2 N39  exit 0  []                                                         MISSES [16, 'exit', 'untrusted code executed']
+  P16-P8 {"N38_recheck_e2": 1, "N38_supersede_e2": 0, "e4": {"N16": "QUARANTINE", "N17": "REJECTED", "base": "QUARANTINE"}}
+  C4: P16-P1 HELD; P16-P2 REFUTED (24 of 40 controls as registered); P16-P8 REFUTED
+  C4 misses: {"N1": [15], "N13": [13, 15], "N21": [15], "N22": [9, 13], "N3": [13], "N31": [15, 16, "exit"], "N32": [0, 1, "exit"], "N33": [7, 8, 9, 13, "exit"], "N34": [8, 9, 13], "N35": [15, "exit"], "N36": [19], "N37": [17], "N38": [21, "exit"], "N39": [16, "exit", "untrusted code executed"], "N4": [15], "N7": [9, 13]}

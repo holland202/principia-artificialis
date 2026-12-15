@@ -27,6 +27,7 @@ import librarian as L  # noqa: E402
 
 FIX = os.path.join(ROOT, "results", "note082", "a10", "fixture")
 EXP = os.path.join(ROOT, "results", "note082", "a10", "expected.json")
+EXP_C4 = os.path.join(ROOT, "results", "note082", "a10", "expected_c4.json")  # clarification C4 (f94fef5)
 EXAMINER = os.path.join(ROOT, "library", "examiner.py")
 OBS7 = os.path.join(ROOT, "results", "note082", "a7", "observations.json")
 # W4 pin (appended after the C3 run, 6ee3744): exit 0 only on the recorded outcome. P16-P6 adds one HELD.
@@ -101,8 +102,8 @@ def n12(X, base_digest):
         shutil.rmtree(d)
 
 
-def p1_p2(X, mode="normal", quiet=False):
-    exp = json.load(open(EXP))["controls"]
+def p1_p2(X, mode="normal", quiet=False, exp_path=None):
+    exp = json.load(open(exp_path or EXP))["controls"]
     rows, code, base_digest = examine(X, os.path.join(FIX, "base", "contract.json"), mode)
     bm = misses(exp["base"], rows, code)
     counts = {}
@@ -112,13 +113,24 @@ def p1_p2(X, mode="normal", quiet=False):
         print("  P16-P1 base: exit %d; %s; misses %s" % (code, json.dumps(counts, sort_keys=True), bm or "none"))
     p1 = not bm
     results = {}
-    for name in json.load(open(os.path.join(FIX, "index.json")))["controls"]:
+    for name in sorted((k for k in exp if k != "base"), key=lambda k: (int(k[1:].rstrip("ab")), k)):
+        marker = None
+        if exp[name].get("no_marker"):
+            marker = os.path.join(tempfile.mkdtemp(), "executed")
+            os.environ["P16_MARKER"] = marker
         if name == "N12" and mode == "normal":
             rws, c, same = n12(X, base_digest)
             m = misses(exp[name], rws, c) + ([] if same else ["digest"])
         else:
-            rws, c, _ = examine(X, os.path.join(FIX, "controls", name, "contract.json"), mode)
-            m = misses(exp[name], rws, c)
+            try:
+                rws, c, _ = examine(X, os.path.join(FIX, "controls", name, "contract.json"), mode)
+                m = misses(exp[name], rws, c)
+            except Exception as ex:  # a traceback is a miss, recorded as such
+                rws, c, m = [], -1, ["crash: %s" % type(ex).__name__]
+        if marker is not None:
+            os.environ.pop("P16_MARKER", None)
+            if os.path.exists(marker):
+                m = list(m) + ["untrusted code executed"]
         results[name] = m
         if not quiet:
             got = [(r[0], r[3]) for r in rws if r[3] not in ("RECONSTRUCTED", "RECORD", "UNPINNED")]
@@ -161,6 +173,27 @@ def p4(Lm, quiet=False):
     ok = rec["review"] == ["REVIEW"] and rec["clean_1.12"] == [] and rec["clean_1.11"] == ["ADMIT"] and \
         not rec["unlisted"] and good is not None and after["state"] == "FRESH"
     return ok, rec
+
+
+def p8(Lm):
+    """C4 P16-P8: the writer's state agrees with the examiner's eligibility rule."""
+    def ev(name):
+        path = os.path.join(FIX, "base" if name == "base" else os.path.join("controls", name), "ledger.jsonl")
+        return [json.loads(x) for x in open(path, encoding="utf-8") if x.strip()]
+    at = "2026-12-17T00:00:00Z"
+    import note082_a10_fixture as FX
+    e4, e2 = FX.eid(FX.entry(FX.P4)), FX.eid(FX.entry(FX.P3))
+    st = {}
+    for n in ("base", "N16", "N17"):
+        st[n] = {e["id"]: e["state"] for e in Lm.fold(ev(n), Lm.parse_iso(at))["entries"]}[e4]
+    led = ev("N38")
+    clean = Lm.Observer(replay={"reproduce:" + json.dumps(FX.K): {"rc": 0, "lines": [FX.P3]}})
+    rc = [x for x in Lm.recheck_admitted(led, clean, at, mutable={}) if x["id"] == e2]
+    ap = [x for x in Lm.admit_pending(led, clean, at, mutable={})
+          if x["event"] == "SUPERSEDE" and e2 in (x["id"], x.get("by"))]
+    rec = {"e4": st, "N38_recheck_e2": len(rc), "N38_supersede_e2": len(ap)}
+    print("  P16-P8 %s" % json.dumps(rec, sort_keys=True))
+    return st == {"base": "REVIEW_REQUIRED", "N16": "REVIEW_REQUIRED", "N17": "REJECTED"} and not rc and not ap
 
 
 def p5():
@@ -271,6 +304,17 @@ def main(argv):
     if "--sabotage" in argv:
         print("note082 A10 | %s | examiner --sabotage" % L.VERSION)
         return arm("sabotage")
+    if "--c4" in argv:
+        print("note082 A10 C4 | %s | examiner 1 against clarification C4's expectations" % L.VERSION)
+        X = load_module(EXAMINER, "ex")
+        p1, p2, rows, code, dig, results = p1_p2(X, exp_path=EXP_C4)
+        r8 = p8(L)
+        bad = {k: v for k, v in results.items() if v}
+        print("  C4: P16-P1 %s; P16-P2 %s (%d of %d controls as registered); P16-P8 %s" % (
+            "HELD" if p1 else "REFUTED", "HELD" if p2 else "REFUTED", len(results) - len(bad), len(results),
+            "HELD" if r8 else "REFUTED"))
+        print("  C4 misses: %s" % json.dumps(bad, sort_keys=True))
+        return 0 if p1 and p2 and r8 else 1
     if "--rival" in argv:
         print("note082 A10 | %s | examiner --rival (arm, not scored)" % L.VERSION)
         return arm("rival")
