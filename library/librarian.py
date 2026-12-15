@@ -42,7 +42,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 LEDGER = os.path.join(HERE, "ledger.jsonl")
 CATALOG = os.path.join(HERE, "catalog.json")
-VERSION = "librarian 1.10"
+VERSION = "librarian 1.11"
 MUTABLE = os.path.join(HERE, "mutable.json")
 
 HALF_LIFE_DAYS = {"reproduce": 30.0, "file_contains": 30.0, "api_field": 90.0}
@@ -240,13 +240,20 @@ def drift_class(kind, expected, obs):
     return "DRIFTED" if any(_masked_finding(ln) == want for ln in obs.get("lines", [])) else "FAILED"
 
 
-def finding_key(e):
-    """Librarian 1.9: (cmd, prediction id) for an admitted `reproduce` finding, else None."""
+def finding_key(e, source=False):
+    """Librarian 1.9: (cmd, prediction id) for an admitted `reproduce` finding, else None.
+    Librarian 1.11 (note082 Amendment 9): source=True adds (source.ref, source.url), so entries from different
+    sources never share a lineage."""
     chk = e.get("check", {})
     if e.get("kind") != "finding" or chk.get("type") != "reproduce":
         return None
     m = FINDING.match(str(chk.get("expect_line", "")))
-    return (json.dumps(chk.get("cmd")), m.group(1)) if m else None
+    if not m:
+        return None
+    if source:
+        src = e.get("source") or {}
+        return (json.dumps(chk.get("cmd")), m.group(1), json.dumps([src.get("ref"), src.get("url")]))
+    return (json.dumps(chk.get("cmd")), m.group(1))
 
 
 _DECLARED = re.compile(r"(\d+(?:\.\d+)?)(\s+)([A-Za-z]+)")
@@ -325,6 +332,106 @@ def equivalent(cmd, old_line, new_line, mutable):
     return bool(a and b) and a[:3] == b[:3] and _within(b[3], fields)
 
 
+# Librarian 1.11 (note082 Amendment 9): typed, positioned declared fields. An unsigned integer preceded by the
+# start of the text, whitespace, "(" or "[", then whitespace and a unit word. Anything else is compared literally.
+_TYPED = re.compile(r"(?<![^\s(\[])(\d+)(\s+)([A-Za-z]+)\b")
+
+
+def same_id_lines(obs, pid):
+    """Printed lines whose FINDING prediction id is pid, whatever their verdict word."""
+    out = []
+    for ln in obs.get("lines", []) or []:
+        mm = FINDING.match(str(ln))
+        if mm and mm.group(1) == pid:
+            out.append(str(ln))
+    return out
+
+
+def declared_spec(cmd, pid, mutable):
+    """{(unit, at): min} for this script and prediction id (librarian 1.11; `at` defaults to 0)."""
+    spec = {}
+    for f in mutable.get("%s %s" % (_script_of(cmd), pid), []):
+        spec[(f["unit"], int(f.get("at", 0)))] = f.get("min")
+    return spec
+
+
+def _typed_mask(line, spec):
+    """(prediction id, verdict word, rest with only the declared occurrences masked, [(unit, at, int value)])."""
+    m = FINDING.match(line)
+    if not m:
+        return None
+    rest = line[m.end():].strip()
+    seen, vals = {}, []
+
+    def sub(mm):
+        unit = mm.group(3)
+        at = seen.get(unit, 0)
+        seen[unit] = at + 1
+        if (unit, at) in spec:
+            vals.append((unit, at, int(mm.group(1))))
+            return "#" + mm.group(2) + unit
+        return mm.group(0)
+    return (m.group(1), m.group(2), _TYPED.sub(sub, rest), vals)
+
+
+def _typed_within(vals, spec):
+    seen = {(u, a) for u, a, _ in vals}
+    if seen != set(spec):  # every declared field must be present exactly where it was declared
+        return False
+    return all(spec[(u, a)] is None or v >= spec[(u, a)] for u, a, v in vals)
+
+
+def strict_class(kind, cmd, expected, obs, mutable):
+    """Librarian 1.11 (note082 Amendment 9): PASS / DRIFTED / REVIEW_REQUIRED / FAILED / UNREACHABLE.
+    For a finding: more than one printed line with the expected prediction id is REVIEW_REQUIRED before any
+    exact match is looked at; DRIFTED needs exactly one such line, with the same verdict word, equal to the
+    expected line after masking only the declared, positioned, unsigned-integer fields, each at or above its
+    minimum. Anything else that is not an exact single match is REVIEW_REQUIRED or FAILED. Fail closed."""
+    if "unreachable" in obs:
+        return "UNREACHABLE"
+    exp = str(expected).strip()
+    m = FINDING.match(exp)
+    if kind != "finding" or not m:
+        if judge({"type": "reproduce"}, obs, expected) == "PASS":
+            return "PASS"
+        return "FAILED"
+    if obs.get("rc") != 0:
+        return "FAILED"
+    same = same_id_lines(obs, m.group(1))
+    if len(same) > 1:
+        return "REVIEW_REQUIRED"
+    if not same:
+        return "FAILED"
+    if judge({"type": "reproduce"}, obs, expected) == "PASS":
+        return "PASS"
+    line = same[0].strip()
+    if FINDING.match(line).group(2) != m.group(2):
+        return "FAILED"
+    spec = declared_spec(cmd, m.group(1), mutable)
+    if not spec:
+        return "REVIEW_REQUIRED"
+    want, got = _typed_mask(exp, spec), _typed_mask(line, spec)
+    if want[:3] == got[:3] and _typed_within(want[3], spec) and _typed_within(got[3], spec):
+        return "DRIFTED"
+    return "REVIEW_REQUIRED"
+
+
+def strict_equivalent(cmd, old_line, new_line, mutable):
+    """Librarian 1.11: may the new line supersede the old one? Same id and verdict word, equal after masking the
+    declared, positioned, unsigned-integer fields only, every declared field present, new values at or above
+    their minimums."""
+    m = FINDING.match(str(old_line))
+    if not m:
+        return False
+    spec = declared_spec(cmd, m.group(1), mutable)
+    a, b = _typed_mask(str(old_line).strip(), spec), _typed_mask(str(new_line).strip(), spec)
+    if not (a and b) or a[:3] != b[:3]:
+        return False
+    if str(old_line).strip() == str(new_line).strip():
+        return True
+    return bool(spec) and _typed_within(a[3], spec) and _typed_within(b[3], spec)
+
+
 def vacuity_reason(check):
     t = check.get("type")
     if t not in CHECK_TYPES:
@@ -337,8 +444,10 @@ def vacuity_reason(check):
     return None
 
 
-def admission(check, observer, sabotage=False):
-    """Run one check with its negative twin. Returns (decision, outcome, twin_outcome, note)."""
+def admission(check, observer, sabotage=False, kind=None, strict=False):
+    """Run one check with its negative twin. Returns (decision, outcome, twin_outcome, note).
+    Librarian 1.11: with strict=True, a passing finding whose observation prints its prediction id more than
+    once is not admitted: the decision is REVIEW (needs a person)."""
     if sabotage:  # the gate switched off: no vacuity rule, no twin, every check passes
         return "ADMIT", "PASS", None, "sabotage: gate disabled"
     why = vacuity_reason(check)
@@ -354,6 +463,10 @@ def admission(check, observer, sabotage=False):
         return "REJECT_CHECK_FAILED", outcome, twin, ""
     if twin != "FAIL":
         return "REJECT_VACUOUS", outcome, twin, "the negative twin also passed"
+    if strict and kind == "finding" and check.get("type") == "reproduce":
+        m = FINDING.match(exp.strip())
+        if m and len(same_id_lines(obs, m.group(1))) != 1:
+            return "REVIEW", outcome, twin, "more than one printed line has prediction id %s" % m.group(1)
     return "ADMIT", outcome, twin, ""
 
 
@@ -734,32 +847,40 @@ def first_seen(qevents, events):
     return out
 
 
-def admit_pending(events, observer, at, sabotage=False, supersede=True, guard=True, mutable=None):
+def admit_pending(events, observer, at, sabotage=False, supersede=True, guard=True, mutable=None, strict=True):
     """Decide every entry still in quarantine (or unreachable). Returns new events.
 
     Librarian 1.9 (note082 Amendment 7): admitting a finding supersedes every other admitted, not yet
     superseded finding with the same (cmd, prediction id), earlier ones in this batch included.
     supersede=False restores the 1.8 behaviour. Librarian 1.10 (Amendment 8): with guard=True, only an older
-    entry whose line is equivalent under the declared mutable fields is superseded; guard=False is 1.9."""
+    entry whose line is equivalent under the declared mutable fields is superseded; guard=False is 1.9.
+    Librarian 1.11 (Amendment 9): with guard and strict (the default), the lineage key includes the source,
+    supersession uses strict_equivalent, and an ambiguous observation is CHECK REVIEW, not ADMIT.
+    strict=False is 1.10."""
     mutable = load_mutable() if mutable is None else mutable
+    strict = bool(strict and guard)
     cat = fold(events, parse_iso(at))
     live = {}
     for e in cat["entries"]:
-        k = finding_key(e)
+        k = finding_key(e, source=strict)
         if k and e.get("admitted_at") and not e.get("superseded_by"):
             live.setdefault(k, []).append((e["id"], e["check"]["expect_line"]))
     new = []
     for e in cat["entries"]:
         if e["decision"] not in ("QUARANTINE", "UNREACHABLE"):
             continue
-        dec, outcome, twin, note = admission(e["check"], observer, sabotage)
+        dec, outcome, twin, note = admission(e["check"], observer, sabotage, kind=e.get("kind"), strict=strict)
+        if dec == "REVIEW":
+            new.append({"event": "CHECK", "id": e["id"], "at": at, "outcome": "REVIEW", "note": note})
+            continue
         if dec == "ADMIT":
             new.append({"event": "ADMIT", "id": e["id"], "at": at, "twin": twin, "note": note})
-            k = finding_key(e)
+            k = finding_key(e, source=strict)
             if supersede and k:
                 keep = []
+                same = strict_equivalent if strict else equivalent
                 for old, old_line in live.get(k, []):
-                    if not guard or equivalent(e["check"]["cmd"], old_line, e["check"]["expect_line"], mutable):
+                    if not guard or same(e["check"]["cmd"], old_line, e["check"]["expect_line"], mutable):
                         new.append({"event": "SUPERSEDE", "id": old, "at": at, "by": e["id"]})
                     else:
                         keep.append((old, old_line))
@@ -772,10 +893,12 @@ def admit_pending(events, observer, at, sabotage=False, supersede=True, guard=Tr
     return new
 
 
-def recheck_admitted(events, observer, at, drift=True, guard=True, mutable=None):
+def recheck_admitted(events, observer, at, drift=True, guard=True, mutable=None, strict=True):
     """Librarian 1.9: a failed `reproduce` finding whose line only drifted is recorded as DRIFT, not FAIL.
     drift=False restores the 1.8 behaviour. Librarian 1.10 (Amendment 8): with guard=True the class comes from
-    guard_class (DRIFT or REVIEW); guard=False is 1.9."""
+    guard_class (DRIFT or REVIEW); guard=False is 1.9. Librarian 1.11 (Amendment 9): with drift, guard and
+    strict (the default), every `reproduce` check, PASS included, takes its outcome from strict_class, so an
+    exact line printed beside a contradicting one is REVIEW. strict=False is 1.10."""
     mutable = load_mutable() if mutable is None else mutable
     cat = fold(events, parse_iso(at))
     new = []
@@ -785,7 +908,11 @@ def recheck_admitted(events, observer, at, drift=True, guard=True, mutable=None)
         obs = observer.observe(e["check"])
         exp = str(e["check"][expected_of(e["check"])])
         outcome = judge(e["check"], obs, exp)
-        if drift and outcome == "FAIL" and e["check"]["type"] == "reproduce":
+        if drift and guard and strict and e["check"]["type"] == "reproduce":
+            cls = strict_class(e["kind"], e["check"].get("cmd"), exp, obs, mutable)
+            outcome = {"PASS": "PASS", "DRIFTED": "DRIFT", "REVIEW_REQUIRED": "REVIEW", "FAILED": "FAIL",
+                       "UNREACHABLE": "UNREACHABLE"}[cls]
+        elif drift and outcome == "FAIL" and e["check"]["type"] == "reproduce":
             cls = guard_class(e["kind"], e["check"].get("cmd"), exp, obs, mutable) if guard \
                 else drift_class(e["kind"], exp, obs)
             outcome = {"DRIFTED": "DRIFT", "REVIEW_REQUIRED": "REVIEW"}.get(cls, outcome)
