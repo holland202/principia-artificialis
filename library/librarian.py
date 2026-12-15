@@ -334,7 +334,9 @@ def equivalent(cmd, old_line, new_line, mutable):
 
 # Librarian 1.11 (note082 Amendment 9): typed, positioned declared fields. An unsigned integer preceded by the
 # start of the text, whitespace, "(" or "[", then whitespace and a unit word. Anything else is compared literally.
-_TYPED = re.compile(r"(?<![^\s(\[])(\d+)(\s+)([A-Za-z]+)\b")
+# Amendment 9 W5 attack (self-tested): ASCII digits only, at most 18 of them, so a Unicode digit is compared
+# literally and a 4,301-digit run cannot make int() raise (the build as first run used \d+ and crashed on it).
+_TYPED = re.compile(r"(?<![^\s(\[])([0-9]{1,18})(?![0-9])(\s+)([A-Za-z]+)\b")
 
 
 def same_id_lines(obs, pid):

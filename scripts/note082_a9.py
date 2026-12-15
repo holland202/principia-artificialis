@@ -7,6 +7,8 @@ file existed.
   python scripts/note082_a9.py --selftest   constructed cases only (P15-P1..P4; deterministic, for CI)
   --sabotage                                 strict=False (librarian 1.10): must exit 1
   python scripts/note082_a9.py --mutants    the registered planted defects M1-M7 against P15-P1..P4
+  python scripts/note082_a9.py --attack [librarian.py]   W5 attack cases found after the run (self-tested,
+                                            not scored); optionally against another librarian source
 
 Writes nothing under library/.
 """
@@ -162,7 +164,7 @@ MUTANTS = [  # registered in Amendment 9: (name, old text, new text)
     ("M1 drop the one-line-per-id check from the class", "    if len(same) > 1:\n", "    if len(same) > 99:\n"),
     ("M2 drop it from admission only", "len(same_id_lines(obs, m.group(1))) != 1", "len(same_id_lines(obs, m.group(1))) < 1"),
     ("M3 accept a sign", r'_TYPED = re.compile(r"(?<![^\s(\[])', r'_TYPED = re.compile(r"(?<![^\s(\[+\-' + "−" + "])"),
-    ("M4 accept decimals", r'(\d+)(\s+)([A-Za-z]+)\b")', r'(\d+)(?:\.\d+)?(\s+)([A-Za-z]+)\b")'),
+    ("M4 accept decimals", r'([0-9]{1,18})(?![0-9])(\s+)', r'([0-9]{1,18})(?:\.[0-9]+)?(\s+)'),
     ("M5 mask every occurrence of a unit", "        if (unit, at) in spec:\n", "        if any(u == unit for u, _ in spec):\n"),
     ("M6 drop the source from the lineage key", "    if source:\n        src =", "    if False:\n        src ="),
     ("M7 let a digit run follow a comma", r'_TYPED = re.compile(r"(?<![^\s(\[])', r'_TYPED = re.compile(r"(?<![^\s(\[,])'),
@@ -194,6 +196,34 @@ def mutants():
     return 0 if killed == len(MUTANTS) else 1
 
 
+ATTACK = [  # W5, after the run (self-tested, not scored): case, printed line for expected G1, wanted class
+    ("x1 a 4,301-digit count", "P2: CONFIRMED -- x (%s repos, 559 files)" % ("1" * 4301), "REVIEW_REQUIRED"),
+    ("x2 Unicode digits", "P2: CONFIRMED -- x (\u0661\u0664 repos, 559 files)", "REVIEW_REQUIRED"),
+    ("x3 a tab before the unit", "P2: CONFIRMED -- x (14\trepos, 559 files)", "REVIEW_REQUIRED"),
+    ("x4 zero-padded count", "P2: CONFIRMED -- x (013 repos, 559 files)", "DRIFTED"),
+]
+
+
+def attack(path=None):
+    """path: another librarian.py source to attack (e.g. the build as first run, from git show 5fb0cd4)."""
+    L = L0
+    if path:
+        L = types.ModuleType("librarian_other")
+        L.__file__ = path
+        exec(compile(open(path, encoding="utf-8").read(), path, "exec"), L.__dict__)
+    print("attack | %s | %s" % (L.VERSION, path or "library/librarian.py"))
+    bad = 0
+    for name, line, want in ATTACK:
+        try:
+            got = L.strict_class("finding", K, G1, {"rc": 0, "lines": [line]}, DECL)
+        except Exception as ex:
+            got = "EXCEPTION %s" % type(ex).__name__
+        bad += got != want
+        print("  ATTACK %-24s %-15s (wanted %s)" % (name, got, want))
+    print("ATTACK %d of %d as wanted" % (len(ATTACK) - bad, len(ATTACK)))
+    return 0 if not bad else 1
+
+
 def pipeline(L, events, ob, mutable, strict):
     ev = list(events)
     ev += L.first_seen(L.quarantine_events(L.crawl_estate(ob), AT), ev)
@@ -205,6 +235,9 @@ def pipeline(L, events, ob, mutable, strict):
 def main(argv):
     if "--mutants" in argv:
         return mutants()
+    if "--attack" in argv:
+        rest = [a for a in argv if a != "--attack"]
+        return attack(rest[0] if rest else None)
     L = L0
     sabotage = "--sabotage" in argv
     strict = not sabotage

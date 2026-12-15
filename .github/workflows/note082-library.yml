@@ -119,4 +119,5 @@ jobs:
         run: |
           python scripts/note082_a9.py --selftest
           python scripts/note082_a9.py --mutants
+          python scripts/note082_a9.py --attack
           set +e; python scripts/note082_a9.py --selftest --sabotage; test "$?" -eq 1 || exit 1

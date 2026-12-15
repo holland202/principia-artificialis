@@ -1,0 +1,14 @@
+attack | librarian 1.11 | git show 5fb0cd4:library/librarian.py
+  ATTACK x1 a 4,301-digit count   EXCEPTION ValueError (wanted REVIEW_REQUIRED)
+  ATTACK x2 Unicode digits        DRIFTED         (wanted REVIEW_REQUIRED)
+  ATTACK x3 a tab before the unit REVIEW_REQUIRED (wanted REVIEW_REQUIRED)
+  ATTACK x4 zero-padded count     DRIFTED         (wanted DRIFTED)
+ATTACK 2 of 4 as wanted
+exit 1
+attack | librarian 1.11 | library/librarian.py
+  ATTACK x1 a 4,301-digit count   REVIEW_REQUIRED (wanted REVIEW_REQUIRED)
+  ATTACK x2 Unicode digits        REVIEW_REQUIRED (wanted REVIEW_REQUIRED)
+  ATTACK x3 a tab before the unit REVIEW_REQUIRED (wanted REVIEW_REQUIRED)
+  ATTACK x4 zero-padded count     DRIFTED         (wanted DRIFTED)
+ATTACK 4 of 4 as wanted
+exit 0
