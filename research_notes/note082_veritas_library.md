@@ -1236,3 +1236,97 @@ revisions; c8 (UNRUN lines); P9 on or after 2027-01-04.
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) registered this at Chad Edward Holland's direction
 (2026-12-14) → human validation: not performed → human responsibility: Chad Edward Holland. Review level:
 direction only. Review to be requested from ChatGPT before merge.
+
+## Amendment 8 results (appended 2026-12-14)
+
+**7 of 7 as registered.** `--selftest --sabotage` (guard off, librarian 1.9 behaviour): 0 of 7, P14-P1 and
+P14-P2 REFUTED, exit 1 (`results/note082/a8/sabotage.txt`).
+
+### What could have gone wrong, first
+
+- **The sabotage arm did not do exactly what was written.** The registration said g2, g3, g4, g9 and g11
+  become DRIFTED with the guard off. Four did; **g11 (changed words) came out FAILED**, because 1.9's mask keeps
+  words. And with the guard off, **s2 (a changed verdict) is also superseded**, not only s3. P14-P1 and P14-P2
+  are REFUTED under sabotage as required, so the verdict is unaffected; the misstatement is recorded here.
+- **The real case is seen data.** P14-P3 to P14-P5 replay Amendment 7's recorded observations, which were
+  looked at before this registration. They test that the guard keeps P13's result and closes nothing else; they
+  are not a fresh test of the guard on new outputs. The only fresh evidence is the constructed cases.
+- **The declaration is a hand-written claim.** `library/mutable.json` says note058 P2's repo and file counts
+  may change (each at least 1). A wrong declaration would let a real change through as drift. Who may write and
+  review declarations is an open door.
+- **Amendment 7's harness was edited** (the registered deviation): five calls now pass `guard=False`. Its two
+  self-test digests are unchanged (P14-P7).
+- Self-tested only (Claude). Container only, NOT VALIDATED on the S25. ChatGPT review requested, not yet done.
+
+### Raw output (`results/note082/a8/run.txt`, pasted)
+
+```
+note082 A8 | librarian 1.10 | guard on
+  P14-P1 g1  DRIFTED         (registered DRIFTED)
+  P14-P1 g2  REVIEW_REQUIRED (registered REVIEW_REQUIRED)
+  P14-P1 g3  REVIEW_REQUIRED (registered REVIEW_REQUIRED)
+  P14-P1 g4  REVIEW_REQUIRED (registered REVIEW_REQUIRED)
+  P14-P1 g5  FAILED          (registered FAILED)
+  P14-P1 g6  FAILED          (registered FAILED)
+  P14-P1 g7  FAILED          (registered FAILED)
+  P14-P1 g8  FAILED          (registered FAILED)
+  P14-P1 g9  REVIEW_REQUIRED (registered REVIEW_REQUIRED)
+  P14-P1 g10 PASS            (registered PASS)
+  P14-P1 g11 REVIEW_REQUIRED (registered REVIEW_REQUIRED)
+  P14-P2 (SUPERSEDE, admit/supersede on a second pass): {"s1": [1, 0], "s2": [0, 0], "s3": [0, 0], "s4": [0, 0]}
+  declared: {"scripts/note058_reference.py P2": [{"unit": "repos", "min": 1}, {"unit": "files", "min": 1}]}
+  P14-P3 note058 P2 27be1da4cb66 SUPERSEDED        (13 repos, 559 files)
+  P14-P3 note058 P2 00e0b940056a SUPERSEDED        (13 repos, 567 files)
+  P14-P3 note058 P2 1cb18ee7feb6 SUPERSEDED        (13 repos, 583 files)
+  P14-P3 note058 P2 bf1a90bfcd7a FRESH             (13 repos, 594 files)
+  P14-P4 no declaration: SUPERSEDE 0; live 4; states ['FRESH', 'REVIEW_REQUIRED', 'REVIEW_REQUIRED', 'REVIEW_REQUIRED']
+  P14-P5 ids (not note058 P2) whose state differs 1.10 vs 1.8: 0 []
+  P14-P7 note082_reference.py                       exit 0 (want 0)
+  P14-P7 note082_reference.py --set a1              exit 0 (want 0)
+  P14-P7 note082_a4.py                              exit 0 (want 0)
+  P14-P7 note082_a5.py                              exit 0 (want 0)
+  P14-P7 note082_a6.py --selftest                   exit 0 (want 0)
+  P14-P7 note082_reference.py --sabotage            exit 1 (want 1)
+  P14-P7 note082_reference.py --set a1 --sabotage   exit 1 (want 1)
+  P14-P7 note082_a4.py --sabotage                   exit 1 (want 1)
+  P14-P7 note082_a5.py --sabotage                   exit 1 (want 1)
+  P14-P7 note082_a6.py --selftest --sabotage        exit 1 (want 1)
+  P14-P7 note082_a7.py --selftest               digest as recorded
+  P14-P7 note082_a7.py --selftest --sabotage    digest as recorded
+  P14-P1  HELD
+  P14-P2  HELD
+  P14-P3  HELD
+  P14-P4  HELD
+  P14-P5  HELD
+  P14-P6  HELD
+  P14-P7  HELD
+VERDICT 7 of 7 as registered
+DIGEST aa3f941cd279ea3730f5fa13fe125eeb6ac2e9d59bb31f46cca99da263660de9
+```
+
+### Planted defects (`results/note082/a8/mutants.txt`)
+
+```
+M1 ignore the minimums: caught by g2
+M2 mask undeclared digits too: caught by g2, g3, g4
+M3 take the first of several candidates: caught by g9
+M4 supersede across a changed verdict: caught by P14-P2 {'s1': (1, 0), 's2': (1, 0), 's3': (0, 0), 's4': (0, 0)}
+```
+
+### What this shows, and what it does not
+
+**Shows (self-tested):** ChatGPT's two counterexamples, a value crossing its own limit and a count falling to
+zero, are now REVIEW_REQUIRED, not DRIFTED; a changed verdict, a changed command, an undeclared number or
+changed words never supersede an older entry; and with the one declaration, the real note058 P2 case still
+collapses to one current FRESH entry. **Does not show:** that the guard is right on outputs no one has looked
+at, or that declarations will be written correctly.
+
+### Still open (M15)
+
+- Who may write `library/mutable.json`, and how a declaration is reviewed (UNRUN).
+- The arXiv title revisions; c8 (UNRUN lines); P9 on or after 2027-01-04.
+- The first weekly `library-grow` run under 1.10, observed rather than simulated.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) registered (`ca66c1c`), built, ran and wrote these
+results at Chad Edward Holland's direction on 2026-12-14 → human validation: not performed → human
+responsibility: Chad Edward Holland. Review level: direction only.
