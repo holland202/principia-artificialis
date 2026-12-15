@@ -2530,3 +2530,40 @@ change; ChatGPT is asked to review them before the build. #240 stays unmerged; n
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) wrote the table and this clarification at Chad Edward
 Holland's direction, from his decision and ChatGPT's (OpenAI) library/chatgpt/028 → human validation: not performed →
 human responsibility: Chad Edward Holland. Review level: direction only (the decision on input rules is his).
+
+### Amendment 10, clarification C7.1 — the table realigned to C1-C6 (appended 2026-12-15, after library/chatgpt/029; nothing built)
+
+ChatGPT (OpenAI) checked the table's candidate section against the unchanged writer in 2,217 single-field comparisons
+with zero disagreements, and found that my **non-candidate** rows in `note082-fields/1` did not match what C1-C6
+registered: I had made semantic rules look like shape rules (enumerated `outcome`/`decision` values; `by` ≠ `id`),
+named only the three pins as MISSING, narrowed C5's strings to non-blank text, and given approval references the
+writer's literal-prefix URL type instead of C6's parsed scheme and hostname. Those were my errors in writing the table,
+not owner criteria, and they are corrected here without changing any owner rule. ChatGPT's note is kept verbatim in
+`results/note082/a10/chatgpt_029/note.md`.
+
+**`library/schema/note082_fields_2.json`** (`note082-fields/2`, SHA-256
+`8298b3e4dc272c4c88d55f371cd11317d5bbe2bcc150eebcbcae489997d97c50`) supersedes `/1` (kept unchanged) for non-candidate
+artifacts:
+- **Candidate section unchanged** (the owner's rules); the candidate URL type is renamed `prefix_url` with the same
+  meaning as `/1`'s `url`.
+- **Every rule is labelled shape or semantic.** A required decision field that is absent or null is MISSING (C1.1: the
+  pins, and SUPERSEDE `by`, RESOLVE `review`, `decision`, `by`, `approval_ref`); a wrong type is MALFORMED; a well-typed
+  but wrong value is judged later: wrong `outcome` or `reason` DIVERGENT, `by` = `id` DIVERGENT (C5), wrong `review`,
+  unknown `decision`, unlisted resolver or a non-approval URL INVALID_RESOLVE (N43, N50).
+- **Strings stay strings where C4/C5 registered strings** (ids, `reason`, snapshot `rule`, `approved_by`, resolvers,
+  declaration units); no hex64 tightening of ledger ids beyond the stores' file-name rule.
+- **Approval references** use `approval_url` (C6: parsed scheme http or https, case-insensitive, and a non-empty
+  hostname); `HTTPS://example.invalid` is valid, `https://:443` is not.
+- **`old_line` / `new_line` are optional**; absent is allowed, a present copy that differs from the bound entry is
+  TAMPERED (C1.4).
+- **Raw JSON** (within the owner's "strict" decision): any number that parses to a non-finite value (NaN, Infinity,
+  `1e309`) and duplicate keys at any depth are MALFORMED. No depth or size limit is claimed; a limit would be a new
+  criterion for the owner.
+- A malformed or backdated policy-log row is skipped as a provably invalid activation, never a decision verdict (C6).
+
+No C1-C6 expectation changes. The manifest, the three-column matrix and the planted defects follow, committed alone and
+reviewed before any build, and will include ChatGPT's distinguishing cases from library/chatgpt/029.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5), at Chad Edward Holland's direction, from ChatGPT's (OpenAI)
+library/chatgpt/029 → human validation: not performed → human responsibility: Chad Edward Holland. Review level:
+direction only.
