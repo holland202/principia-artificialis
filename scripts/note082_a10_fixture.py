@@ -20,6 +20,7 @@ sys.path.insert(0, os.path.join(ROOT, "library"))
 import librarian as L  # noqa: E402
 
 OUT = os.path.join(ROOT, "results", "note082", "a10", "fixture")
+ALLOW = []  # C4: the base fixture's librarian source hash, set by base()
 CHAD = "Chad Holland"
 REF = "https://github.com/holland202/principia-artificialis/pull/240"
 K = ["python", "scripts/k.py"]
@@ -104,11 +105,17 @@ class Fixture:
             os.makedirs(os.path.dirname(p), exist_ok=True)
             open(p, "wb").write(b)
         led = b"".join((canon(r) + "\n").encode() if isinstance(r, dict) else r for r in self.ledger)
+        if getattr(self, "cut_ledger_lf", False):  # C4 N32
+            led = led[:-1]
         open(os.path.join(out, "ledger.jsonl"), "wb").write(led)
-        open(os.path.join(out, "policy_log.jsonl"), "wb").write(self.log_bytes())
+        log = self.log_bytes()
+        if getattr(self, "cut_log_lf", False):  # C4 N31
+            log = log[:-1]
+        open(os.path.join(out, "policy_log.jsonl"), "wb").write(log)
         legacy = b"".join((canon(r) + "\n").encode() if isinstance(r, dict) else r for r in self.ledger[:boundary])
         contract = {"ledger": "ledger.jsonl", "policy_log": "policy_log.jsonl", "policy_dir": "policy",
                     "code_dir": "code", "obs_dir": "observations", "approvers": [CHAD],
+                    "code_allowlist": [ALLOW[0]] if ALLOW else [],  # C4 point 5: the base librarian only
                     "boundary": {"lines": boundary, "sha256": boundary_sha or sha(legacy)}}
         open(os.path.join(out, "contract.json"), "w").write(canon(contract))
 
@@ -125,6 +132,7 @@ def base():
     F.ledger += [{"event": "QUARANTINE", "id": eid(e0), "at": "2026-12-14T10:00:00Z", "entry": e0},
                  {"event": "ADMIT", "id": eid(e0), "at": "2026-12-14T10:05:00Z"}]
     A = F.policy(DECL_A, "2026-12-14T12:00:00Z")
+    ALLOW[:] = [F.code_sha]
     F.activate(A, "2026-12-15T00:00:00Z", "2026-12-14T12:30:00Z")
     e1, e2, e3, e4, e5 = entry(G1), entry(P3), entry(G1D), entry(P4), entry(P5)
     for i, e in enumerate((e1, e2, e3, e4, e5)):
@@ -320,6 +328,70 @@ def controls(F):
         for k in ("d9", "d10"):
             G.ledger[d[k]]["plog"] = [2, sha(G.log_bytes(2))]
     mk("N30", n30)
+
+    # Clarification C4 (f94fef5): controls from ChatGPT's build audit (library/chatgpt/023).
+    def n31(G):
+        G.cut_log_lf = True
+    mk("N31", n31)
+
+    def n32(G):
+        G.ledger = G.ledger[:2]
+        G.cut_ledger_lf = True
+    mk("N32", n32)
+    mk("N33", lambda G: G.ledger[d["d1"]].update(plog=[True, G.ledger[d["d1"]]["plog"][1]]))
+    mk("N34", lambda G: G.ledger[d["d2"]].update(outcome=42))
+    mk("N35", lambda G: G.ledger[d["d9"]].update(at="not-a-date"))
+
+    def e9_supersede_by_e2(G, t0):
+        e9 = dict(entry(P3))
+        e9["claim"] = e9["claim"] + " (alternate phrasing)"
+        oid, _ = G.obs(K, [P3])
+        G.ledger.append({"event": "QUARANTINE", "id": eid(e9), "at": t0 % 5, "entry": e9})
+        G.ledger.append({"event": "ADMIT", "id": eid(e9), "at": t0 % 6, "policy": G.B,
+                         "plog": [2, sha(G.log_bytes(2))], "obs": oid})
+        G.ledger.append({"event": "SUPERSEDE", "id": eid(e9), "at": t0 % 7, "by": eid(G.e["e2"]),
+                         "old_line": P3, "new_line": P3, "policy": G.B, "plog": [2, sha(G.log_bytes(2))], "obs": oid})
+
+    def n36(G):
+        G.ledger[d["d5"]]["by"] = "Claude (Anthropic)"
+        e9_supersede_by_e2(G, "2026-12-16T0%d:00:00Z")
+    mk("N36", n36)
+
+    def n37(G):
+        G.ledger[d["d5"]].pop("policy")
+        oid, _ = G.obs(K, [P3])
+        G.ledger.append({"event": "CHECK", "id": eid(G.e["e2"]), "at": "2026-12-16T03:00:00Z", "outcome": "PASS",
+                         "policy": G.B, "plog": [2, sha(G.log_bytes(2))], "obs": oid})
+    mk("N37", n37)
+
+    def n38(G):
+        oid, _ = G.obs(K, [P3, P3])
+        G.ledger.append({"event": "CHECK", "id": eid(G.e["e2"]), "at": "2026-12-16T03:00:00Z", "outcome": "REVIEW",
+                         "policy": G.B, "plog": [2, sha(G.log_bytes(2))], "obs": oid})
+        G.ledger.append({"event": "RESOLVE", "id": eid(G.e["e2"]), "at": "2026-12-16T04:00:00Z",
+                         "review": len(G.ledger) - 1, "decision": "REJECT", "by": CHAD, "approval_ref": REF,
+                         "policy": G.B, "plog": [2, sha(G.log_bytes(2))]})
+        e9_supersede_by_e2(G, "2026-12-16T0%d:30:00Z")
+    mk("N38", n38)
+
+    def n39(G):
+        src = G.files["code/%s.py" % G.code_sha].decode("utf-8")
+        planted = ("import os as _p16_os\n"
+                   "if _p16_os.environ.get('P16_MARKER'):\n"
+                   "    open(_p16_os.environ['P16_MARKER'], 'w').write('executed')\n")
+        code = (planted + src).encode("utf-8")
+        csha = sha(code)
+        G.put("code/%s.py" % csha, code)
+        snap = {"schema": "note082-policy/1", "librarian_sha256": csha, "rule": "strict-1.12-untrusted",
+                "mutable": DECL_B, "resolvers": [CHAD], "approved_by": CHAD, "approval_ref": REF,
+                "approved_at": "2026-12-15T13:00:00Z"}
+        b = canon(snap).encode()
+        D = sha(b)
+        G.put("policy/%s.json" % D, b)
+        G.log.insert(2, {"event": "POLICY", "id": D, "effective_from": "2026-12-16T01:30:00Z",
+                         "at": "2026-12-15T13:30:00Z"})
+        G.ledger[d["d10"]].update(policy=D, plog=[3, sha(G.log_bytes(3))])
+    mk("N39", n39)
     return out
 
 
