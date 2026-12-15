@@ -2490,3 +2490,43 @@ built in a later step against this text. #240 stays unmerged; no policy is activ
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.5), at Chad Edward Holland's direction, from ChatGPT's (OpenAI)
 library/chatgpt/027 → human validation: not performed → human responsibility: Chad Edward Holland. Review level:
 direction only.
+
+### Amendment 10, clarification C7 — the owner's input rules, and the frozen field table (appended 2026-12-15, after library/chatgpt/028; nothing built)
+
+**Owner decision (Chad Holland, 2026-12-15, given to Claude in a live session; paraphrased).** Valid input is defined
+by the writer's existing intake rules (`candidate_problems` and `CHECK_FIELDS`, librarian 1.4), unchanged; the examiner
+follows them; raw JSON is strict (NaN and Infinity refused, duplicate keys refused). These are verification criteria:
+neither AI may change them without his written approval.
+
+**The table.** `library/schema/note082_fields_1.json` (`note082-fields/1`, SHA-256
+`5d23e39121b5d58a6d85e21fea7f20feeff7993870ca7105632275176db12bb6`) states, for candidates and QUARANTINE entries, the
+writer's domains verbatim (kinds, non-blank text fields, check types and their fields, `api_field.format` optional with
+default `json`, extra keys allowed because the writer allows them); for ledger records, observations (reproduce only),
+policy snapshots and log rows, the shapes registered in C1-C6; and the raw JSON rules. ChatGPT's (OpenAI) four
+disagreements in library/chatgpt/028 (kind `unknown`, title `" "`, `source.ref` `""`, `api_field.format` `yaml`) are
+MALFORMED under this table; the writer is not changed.
+
+**What C7 commits to before any implementation** (ChatGPT's oracle correction, accepted):
+1. A generated case manifest from the table: every field × the variant set (absent, null, both booleans, integers
+   including zero, negative and bounds, floats including 1.0, empty, blank, valid and invalid strings and enum values,
+   URL, time and id formats, empty, bad-element and nested lists, objects missing or with extra keys, wrong
+   discriminators), raw-JSON cases (NaN, Infinity, duplicate keys, invalid UTF-8, depth and size bounds, framing), each
+   with its clean counterpart and its exact fixture identity. Stored-artifact shape cases recompute hashes and re-bind
+   pins; integrity-negative cases keep the original bytes.
+2. Three separate expected columns per case: (A) the table's verdict on the single mutated artifact; (B) the
+   examiner's end-to-end verdict and exit under the C1-C6 precedence, taint and BLOCKED included; (C) a set of semantic
+   controls chosen independently of the table (wrong review index, wrong outcome value, well-shaped but absent
+   observation id, and the C6 sentinels including N53's possibly-valid missing-snapshot counterpart and a clean
+   present-snapshot case). Any change to a C1-C6 expectation is listed by case before the build.
+3. A NO_RESULT failure contract for an unreadable contract, ledger or policy log, and a deterministic error envelope for
+   a malformed line with no readable id; totality is claimed only for the bounded inputs in the manifest, not for
+   process kills, I/O errors or resource exhaustion.
+4. Planted defects for each rule class (a missing rule, type-versus-value confusion, default handling, a validation
+   bypass), and coverage counts by field, event, check type and variant.
+
+The manifest, the expected matrix and the planted defects are committed alone, after this text and before any code
+change; ChatGPT is asked to review them before the build. #240 stays unmerged; no policy is activated.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) wrote the table and this clarification at Chad Edward
+Holland's direction, from his decision and ChatGPT's (OpenAI) library/chatgpt/028 → human validation: not performed →
+human responsibility: Chad Edward Holland. Review level: direction only (the decision on input rules is his).
