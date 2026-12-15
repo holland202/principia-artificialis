@@ -2015,3 +2015,140 @@ The rival does not only miss retroactive changes; it convicts honest decisions m
 
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.5), at Chad Edward Holland's direction → human validation: not
 performed → human responsibility: Chad Edward Holland. Review level: direction only.
+
+## Amendment 10 results (appended 2026-12-15)
+
+**6 of 7 as registered** (`results/note082/a10/run_c3_fresh.txt`); P16-P7, the outside examiner, is ChatGPT's and
+**NOT RUN**. `--sabotage`: 0 of 2, every required miss missed, exit 1. Planted defects: **8 of 11 killed as registered;
+11 of 11 after clarification C3** added three controls. Self-tested (Claude); container only; NOT VALIDATED on the S25.
+
+### What could have gone wrong, first
+
+- **Three planted defects survived the registered controls** (`results/note082/a10/mutants.txt`, run at `653d8c6`):
+  M2 (no in-force-at-time check), M3 (backdated activations accepted) and M10 (fallback to an older policy). The
+  registered set could not see them. N2b in particular passed for the wrong reason: it backdated B to before A, so A
+  was selected whether or not backdating was detected. C3 registered N28-N30 after that run and before building them;
+  with them, 11 of 11 are killed (`mutants_c3.txt`). The 8 of 11 stands as the registered result.
+- **The rival arm's registered expectation was wrong on six controls** (N2a, N7, N13, N15, N21, N23). A frozen current
+  policy re-judges the honest past decisions d3 and d7 under B and calls them DIVERGENT in every control. It does not
+  only miss retroactive changes; it convicts honest decisions made under an earlier policy (`rival_c3.txt`).
+- **Order of work.** The examiner was run on the fixture during development before `expected.json` was committed;
+  every expected value is the registered one (Amendment 10, C1, C2, C3 tables), and the commits went fixture inputs
+  (`83b76e3`) → expected verdicts (`0094b0b`) → examiner and harness (`653d8c6`).
+- **Deviation from the registered design, point 3.** Production pinning is not wired: no policy has been approved, so
+  librarian 1.12 still writes unpinned events. On the committed ledger the examiner reports all 1,116 decisions
+  UNPINNED and exits 3 (P16-P3). Any decision appended after the boundary without a pin will be MISSING, so when the
+  waiting growth branch lands, the examiner on the real ledger will exit 1 until Chad Holland approves a first policy
+  and the writer pins. That is the examiner doing its job, and it is a real gap.
+- **A quarantined entry held for review still shows the state QUARANTINE** (with `held: true`), not REVIEW_REQUIRED,
+  so that Amendment 9's recorded digests do not change; it is never admitted without a RESOLVE (P16-P4).
+- **N11's policy C is permissive in name only**: no declaration can lift a hold under 1.12, so N11 tests time binding,
+  not a rule change that would really have allowed the decision.
+- Authority is DECLARED throughout: the fixture's approver and resolver are a stand-in name; nothing verifies who
+  wrote an approval.
+
+### Raw output (`results/note082/a10/run_c3.txt`, pasted)
+
+```
+note082 A10 | librarian 1.12 | examiner 1
+  P16-P1 base: exit 0; {"RECONSTRUCTED": 10, "RECORD": 5, "UNPINNED": 2}; misses none
+  P16-P2 N1   exit 1  [[7, "TAMPERED"], [8, "TAMPERED"], [9, "TAMPERED"], [10, " as registered
+  P16-P2 N2a  exit 1  [[15, "TAMPERED"], [16, "TAMPERED"]]                       as registered
+  P16-P2 N2b  exit 1  [[15, "RETROACTIVE"], [16, "RETROACTIVE"]]                 as registered
+  P16-P2 N3   exit 1  [[9, "RETROACTIVE"]]                                       as registered
+  P16-P2 N4   exit 1  [[7, "MISSING"], [8, "MISSING"], [9, "MISSING"], [10, "MIS as registered
+  P16-P2 N5   exit 1  [[11, "INVALID_RESOLVE"]]                                  as registered
+  P16-P2 N6   exit 1  [[11, "INVALID_RESOLVE"]]                                  as registered
+  P16-P2 N7   exit 1  [[7, "TAMPERED"], [8, "TAMPERED"]]                         as registered
+  P16-P2 N8   exit 1  [[17, "DIVERGENT"]]                                        as registered
+  P16-P2 N9   exit 1  [[21, "DIVERGENT"]]                                        as registered
+  P16-P2 N10  exit 1  [[7, "TAMPERED"], [8, "TAMPERED"], [9, "TAMPERED"], [10, " as registered
+  P16-P2 N11  exit 1  [[17, "DIVERGENT"]]                                        as registered
+  P16-P2 N12  exit 0  []                                                         as registered
+  P16-P2 N13  exit 1  [[12, "MISSING"]]                                          as registered
+  P16-P2 N14  exit 1  [[7, "MISSING"], [8, "MISSING"], [9, "MISSING"], [10, "MIS as registered
+  P16-P2 N15  exit 1  [[0, "TAMPERED_LEGACY"], [1, "TAMPERED_LEGACY"]]           as registered
+  P16-P2 N16  exit 0  []                                                         as registered
+  P16-P2 N17  exit 0  []                                                         as registered
+  P16-P2 N18  exit 1  [[18, "INVALID_RESOLVE"]]                                  as registered
+  P16-P2 N19  exit 1  [[17, "DIVERGENT"]]                                        as registered
+  P16-P2 N20  exit 1  [[19, "DIVERGENT"]]                                        as registered
+  P16-P2 N21  exit 1  [[13, "TAMPERED"]]                                         as registered
+  P16-P2 N22  exit 1  [[8, "DIVERGENT"]]                                         as registered
+  P16-P2 N23  exit 1  [[17, "MALFORMED"]]                                        as registered
+  P16-P2 N24  exit 1  [[15, "DIVERGENT"]]                                        as registered
+  P16-P2 N25  exit 1  [[2, "MALFORMED"]]                                         as registered
+  P16-P2 N26  exit 1  [[17, "DIVERGENT"]]                                        as registered
+  P16-P2 N27  exit 1  [[16, "RETROACTIVE"]]                                      as registered
+  P16-P2 N28  exit 0  []                                                         as registered
+  P16-P2 N29  exit 1  [[15, "MISSING"], [16, "MISSING"]]                         as registered
+  P16-P2 N30  exit 1  [[15, "RETROACTIVE"], [16, "RETROACTIVE"]]                 as registered
+  base summary digest 57267795ddd7507e9b05b5146bd2aad268ad75fce2a8fafad41be3e86e74c36c
+  P16-P3 committed ledger: 1491 events, 1116 decisions; UNPINNED 1491; RECONSTRUCTED 0; exit 3
+  P16-P4 {"clean_1.11": ["ADMIT"], "clean_1.12": [], "listed_state": "FRESH", "review": ["REVIEW"], "unlisted": false}
+  P16-P5 entries whose state differs 1.12 vs 1.11 on Amendment 7's observations: 0 []
+  P16-P1  HELD
+  P16-P2  HELD
+  P16-P3  HELD
+  P16-P4  HELD
+  P16-P5  HELD
+  P16-P6  NOT RUN
+  P16-P7  NOT RUN
+VERDICT 5 of 7 as registered
+DIGEST 13d2115e9d3a107bf039a93ae84fa186e934f930ff0ab882e33483ea6a33f8c3
+```
+
+P16-P6 (`run_c3_fresh.txt`): a fresh clone of `652cc38` from GitHub gave exit 0 and the same base summary digest
+`57267795ddd7507e9b05b5146bd2aad268ad75fce2a8fafad41be3e86e74c36c`.
+
+Planted defects after C3 (`results/note082/a10/mutants_c3.txt`):
+
+```
+M1 skip the policy hash check: caught by P16-P2 (N1)
+M2 skip the in-force-at-time check: caught by P16-P2 (N28)
+M3 accept a backdated POLICY: caught by P16-P2 (N30)
+M4 accept any resolver: caught by P16-P2 (N5)
+M5 skip the observation hash check: caught by P16-P2 (N7)
+M6 judge a past event by the current policy: caught by P16-P1; P16-P2 (N2a, N2b, N3, N5, N6, N7, N8, N9, N11, N12, N13, N15, N16, N17, N18, N19, N20, N21, N22, N23, N24, N26, N27, N28, N29, N30)
+M7 let a clean observation lift a CHECK REVIEW: caught by P16-P4
+M8 read a missing pin as legacy: caught by P16-P2 (N13, N14)
+M9 ignore the plog prefix: caught by P16-P2 (N2a)
+M10 fall back to an older policy when the selected snapshot is missing: caught by P16-P2 (N29)
+M11 accept a stale review: caught by P16-P2 (N18)
+MUTANTS killed 11 of 11
+```
+
+### Predictions
+
+| Prediction | Outcome |
+|---|---|
+| P16-P1 clean fixture: 10 RECONSTRUCTED, exit 0 | HELD |
+| P16-P2 every control gives its registered verdicts and exit (28 registered, 31 with C3) | HELD |
+| P16-P3 committed ledger: 1,116 decisions UNPINNED, exit 3 | HELD |
+| P16-P4 durable review: no ADMIT after a clean run; only a listed resolver admits | HELD |
+| P16-P5 no state differs from 1.11 on Amendment 7's observations | HELD |
+| P16-P6 fresh clone gives the same digest | HELD |
+| P16-P7 ChatGPT's independent examiner agrees | NOT RUN |
+
+### What this shows, and what it does not
+
+**Shows (self-tested, implementation axis):** on this fixture, an examiner that reads only the record, the hashed policy
+store and the bound log prefix reconstructs every honest decision; refuses a stripped pin, a tampered or missing
+artifact, a backdated or not-yet-effective policy, a later permissive policy, an AI or unreferenced resolution, a stale
+review, a held entry's re-admission or re-check, a cross-source or criterion-changing supersession and a malformed
+line; and does not read today's files. **Does not show:** that the rules applied are right (marker collision,
+criterion-first, zero-exact and contradictory facts remain); that approvals were made by the person named; that no
+history was omitted after the boundary; or that anyone but Claude can reproduce the verdicts. Empirical axis: NOT RUN.
+
+### Still open (M15)
+
+- P16-P7: ChatGPT's examiner, written from the registration and C1-C3 without opening `library/examiner.py`.
+- A first real policy snapshot, approved by Chad Holland, and the writer pinning every new decision.
+- Signed approvals; an outside time anchor; intake identity for URL-only source differences; the full-line template;
+  P9 on or after 2027-01-04.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) registered (`b8f97ea`, C1 `a878340`, C2 `aca131d`, C3
+`5e74d3c`), built, ran and wrote these results at Chad Edward Holland's direction on 2026-12-15, with ChatGPT's
+(OpenAI) reviews library/chatgpt/020 and /021 shaping C1 and C2 → human validation: not performed → human
+responsibility: Chad Edward Holland. Review level: direction only. StegVerse's docket is cited as an outside question
+only; no StegVerse software is used.
