@@ -1,5 +1,5 @@
 {
- "about": "note082 Amendment 10 (P16): expected examiner verdicts, from the registered tables (b8f97ea, C1 a878340, C2 aca131d) and the fixture index (results/note082/a10/fixture/index.json). Rows not listed: legacy rows 0-1 UNPINNED, QUARANTINE rows RECORD, every other decision RECONSTRUCTED. Written by Claude (Anthropic, Claude Opus 5.5) after a development run of its own examiner on the fixture; every value is the registered value.",
+ "about": "note082 Amendment 10 (P16): expected examiner verdicts, from the registered tables (b8f97ea, C1 a878340, C2 aca131d) and the fixture index (results/note082/a10/fixture/index.json). Rows not listed: legacy rows 0-1 UNPINNED, QUARANTINE rows RECORD, every other decision RECONSTRUCTED. Written by Claude (Anthropic, Claude Opus 5.5) after a development run of its own examiner on the fixture; every value is the registered value. N28-N30 added from clarification C3 (5e74d3c), before those controls were built or run.",
  "controls": {
   "N1": {
    "exit": 1,
@@ -144,6 +144,19 @@
     "16": "RETROACTIVE"
    }
   },
+  "N28": {
+   "exit": 0,
+   "rows": {
+    "15": "RECONSTRUCTED"
+   }
+  },
+  "N29": {
+   "exit": 1,
+   "rows": {
+    "15": "MISSING",
+    "16": "MISSING"
+   }
+  },
   "N2a": {
    "exit": 1,
    "rows": {
@@ -162,6 +175,13 @@
    "exit": 1,
    "rows": {
     "9": "RETROACTIVE"
+   }
+  },
+  "N30": {
+   "exit": 1,
+   "rows": {
+    "15": "RETROACTIVE",
+    "16": "RETROACTIVE"
    }
   },
   "N4": {

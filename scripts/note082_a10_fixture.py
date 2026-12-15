@@ -302,6 +302,24 @@ def controls(F):
     def n27(G):
         G.ledger[d["d10"]].update(policy=G.A, plog=[1, sha(G.log_bytes(1))])
     mk("N27", n27)
+    # Clarification C3 (5e74d3c): controls for the three planted defects the registered set could not see.
+    def n28(G):
+        oid, _ = G.obs(K, [G1D])
+        rec = {"event": "CHECK", "id": eid(G.e["e3"]), "at": "2026-12-15T13:00:00Z", "outcome": "PASS",
+               "policy": G.A, "plog": [2, sha(G.log_bytes(2))], "obs": oid}
+        G.ledger.insert(d["d9"], rec)
+    mk("N28", n28)
+
+    def n29(G):
+        G.files.pop("policy/%s.json" % G.B)
+        G.ledger[d["d10"]]["policy"] = G.A
+    mk("N29", n29)
+
+    def n30(G):
+        G.log[1]["effective_from"] = "2026-12-15T06:00:00Z"
+        for k in ("d9", "d10"):
+            G.ledger[d[k]]["plog"] = [2, sha(G.log_bytes(2))]
+    mk("N30", n30)
     return out
 
 
