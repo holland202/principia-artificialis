@@ -1,0 +1,46 @@
+note082 A10 | librarian 1.13 | examiner --sabotage
+  P16-P1 base: exit 1; {"BLOCKED": 1, "DIVERGENT": 1, "RECONSTRUCTED": 8, "RECORD": 5, "UNPINNED": 2}; misses [9, 13, 'exit']
+  P16-P2 N1   exit 1  [[7, "MISSING"], [8, "MISSING"], [9, "MISSING"], [10, "MIS MISSES [7, 8, 9, 10, 11, 12, 13, 14]
+  P16-P2 N2a  exit 1  [[9, "DIVERGENT"], [13, "BLOCKED"]]                        MISSES [9, 13, 15, 16]
+  P16-P2 N2b  exit 1  [[9, "DIVERGENT"], [13, "BLOCKED"]]                        MISSES [9, 13, 15, 16]
+  P16-P2 N3   exit 1  [[9, "DIVERGENT"], [13, "BLOCKED"]]                        MISSES [9]
+  P16-P2 N4   exit 1  [[7, "MISSING"], [8, "MISSING"], [9, "MISSING"], [10, "MIS as registered
+  P16-P2 N5   exit 1  [[9, "DIVERGENT"], [11, "INVALID_RESOLVE"], [13, "BLOCKED" MISSES [9, 13]
+  P16-P2 N6   exit 1  [[9, "DIVERGENT"], [11, "INVALID_RESOLVE"], [13, "BLOCKED" MISSES [9, 13]
+  P16-P2 N7   exit 1  [[7, "DIVERGENT"], [8, "BLOCKED"], [9, "BLOCKED"], [13, "B MISSES [7, 8]
+  P16-P2 N8   exit 1  [[9, "DIVERGENT"], [13, "BLOCKED"], [17, "DIVERGENT"]]     MISSES [9, 13]
+  P16-P2 N9   exit 1  [[9, "DIVERGENT"], [13, "BLOCKED"], [21, "DIVERGENT"]]     MISSES [9, 13]
+  P16-P2 N10  exit 1  [[9, "DIVERGENT"], [13, "BLOCKED"]]                        MISSES [7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  P16-P2 N11  exit 1  [[9, "DIVERGENT"], [13, "BLOCKED"], [17, "DIVERGENT"]]     MISSES [9, 13]
+  P16-P2 N12  exit 1  [[9, "DIVERGENT"], [13, "BLOCKED"]]                        MISSES [9, 13, 'exit']
+  P16-P2 N13  exit 1  [[9, "DIVERGENT"], [12, "MISSING"], [13, "BLOCKED"], [15,  MISSES [9]
+  P16-P2 N14  exit 1  [[7, "MISSING"], [8, "MISSING"], [9, "MISSING"], [10, "MIS as registered
+  P16-P2 N15  exit 1  [[0, "TAMPERED_LEGACY"], [1, "TAMPERED_LEGACY"], [9, "DIVE MISSES [9, 13]
+  P16-P2 N16  exit 1  [[9, "DIVERGENT"], [13, "BLOCKED"]]                        MISSES [9, 13, 'exit']
+  P16-P2 N17  exit 1  [[9, "DIVERGENT"], [13, "BLOCKED"]]                        MISSES [9, 13, 'exit']
+  P16-P2 N18  exit 1  [[9, "DIVERGENT"], [13, "BLOCKED"], [18, "INVALID_RESOLVE" MISSES [9, 13]
+  P16-P2 N19  exit 1  [[9, "DIVERGENT"], [13, "BLOCKED"], [17, "DIVERGENT"]]     MISSES [9, 13]
+  P16-P2 N20  exit 1  [[9, "DIVERGENT"], [13, "BLOCKED"], [19, "DIVERGENT"]]     MISSES [9, 13]
+  P16-P2 N21  exit 1  [[9, "DIVERGENT"], [13, "BLOCKED"]]                        MISSES [9, 13, 15]
+  P16-P2 N22  exit 1  [[8, "DIVERGENT"], [9, "BLOCKED"], [13, "BLOCKED"]]        as registered
+  P16-P2 N23  exit 1  [[9, "DIVERGENT"], [13, "BLOCKED"], [17, "MALFORMED"]]     MISSES [9, 13]
+  P16-P2 N24  exit 1  [[9, "DIVERGENT"], [13, "BLOCKED"]]                        MISSES [9, 13, 15]
+  P16-P2 N25  exit 1  [[2, "MALFORMED"]]                                         as registered
+  P16-P2 N26  exit 1  [[9, "DIVERGENT"], [13, "BLOCKED"], [17, "DIVERGENT"]]     MISSES [9, 13]
+  P16-P2 N27  exit 1  [[9, "DIVERGENT"], [13, "BLOCKED"]]                        MISSES [9, 13, 16]
+  P16-P2 N28  exit 1  [[9, "DIVERGENT"], [13, "BLOCKED"]]                        MISSES [9, 13, 'exit']
+  P16-P2 N29  exit 1  [[15, "MISSING"]]                                          MISSES [16]
+  P16-P2 N30  exit 1  [[9, "DIVERGENT"], [13, "BLOCKED"]]                        MISSES [9, 13, 15, 16]
+  P16-P2 N31  exit 1  [[9, "DIVERGENT"], [13, "BLOCKED"]]                        MISSES [9, 13, 15, 16]
+  P16-P2 N32  exit 1  [[0, "TAMPERED_LEGACY"], [1, "TAMPERED_LEGACY"]]           as registered
+  P16-P2 N33  exit 1  [[7, "MALFORMED"], [8, "BLOCKED"], [9, "BLOCKED"], [13, "B as registered
+  P16-P2 N34  exit 1  [[8, "MALFORMED"], [9, "BLOCKED"], [13, "BLOCKED"]]        as registered
+  P16-P2 N35  exit 1  [[9, "DIVERGENT"], [13, "BLOCKED"], [15, "MALFORMED"]]     MISSES [9, 13]
+  P16-P2 N36  exit 1  [[9, "DIVERGENT"], [11, "INVALID_RESOLVE"], [13, "BLOCKED" MISSES [9, 13]
+  P16-P2 N37  exit 1  [[9, "DIVERGENT"], [11, "MISSING"], [13, "BLOCKED"], [17,  MISSES [9, 13]
+  P16-P2 N38  exit 1  [[9, "DIVERGENT"], [13, "BLOCKED"], [21, "DIVERGENT"]]     MISSES [9, 13]
+  P16-P2 N39  exit 1  [[9, "DIVERGENT"], [13, "BLOCKED"]]                        MISSES [9, 13, 16, 'untrusted code executed']
+  sabotage misses the required verdicts of: N1, N3, N5, N6, N7, N8, N9, N10, N11, N12, N13, N15, N16, N17, N18, N19, N20, N21, N23, N24, N26, N27, N28, N29, N2a, N2b, N30, N31, N35, N36, N37, N38, N39
+  sabotage: required to miss N1, N2b, N3, N7, N10, N11, N27, N31, N39; failed to miss none
+  P16-P1 REFUTED; P16-P2 REFUTED
+VERDICT 0 of 2 as registered (SABOTAGE)

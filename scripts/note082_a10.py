@@ -32,8 +32,8 @@ EXAMINER = os.path.join(ROOT, "library", "examiner.py")
 OBS7 = os.path.join(ROOT, "results", "note082", "a7", "observations.json")
 # W4 pin (appended after the C3 run, 6ee3744): exit 0 only on the recorded outcome. P16-P6 adds one HELD.
 RECORDED = {"base_digest": "57267795ddd7507e9b05b5146bd2aad268ad75fce2a8fafad41be3e86e74c36c",
-            "record_digest": "13d2115e9d3a107bf039a93ae84fa186e934f930ff0ab882e33483ea6a33f8c3"}
-SABOTAGE_MUST_MISS = ["N1", "N2b", "N3", "N7", "N10", "N11", "N27"]
+            "record_digest": "062bbf9e884aa883f082cc0984ee5405ba791f4b6bce94d973214a2b7e22635e"}  # C4 (13d2115e under C3)
+SABOTAGE_MUST_MISS = ["N1", "N2b", "N3", "N7", "N10", "N11", "N27", "N31", "N39"]  # C4 adds N31, N39
 RIVAL_GIVES = ["N1", "N2a", "N4", "N7", "N10", "N13", "N14", "N15", "N21", "N23", "N25"]
 RIVAL_MISSES = ["N2b", "N3", "N11", "N27"]
 
@@ -103,7 +103,7 @@ def n12(X, base_digest):
 
 
 def p1_p2(X, mode="normal", quiet=False, exp_path=None):
-    exp = json.load(open(exp_path or EXP))["controls"]
+    exp = json.load(open(exp_path or EXP_C4))["controls"]  # C4 supersedes expected.json (kept as recorded)
     rows, code, base_digest = examine(X, os.path.join(FIX, "base", "contract.json"), mode)
     bm = misses(exp["base"], rows, code)
     counts = {}
@@ -175,7 +175,7 @@ def p4(Lm, quiet=False):
     return ok, rec
 
 
-def p8(Lm):
+def p8(Lm, quiet=False):
     """C4 P16-P8: the writer's state agrees with the examiner's eligibility rule."""
     def ev(name):
         path = os.path.join(FIX, "base" if name == "base" else os.path.join("controls", name), "ledger.jsonl")
@@ -192,7 +192,8 @@ def p8(Lm):
     ap = [x for x in Lm.admit_pending(led, clean, at, mutable={})
           if x["event"] == "SUPERSEDE" and e2 in (x["id"], x.get("by"))]
     rec = {"e4": st, "N38_recheck_e2": len(rc), "N38_supersede_e2": len(ap)}
-    print("  P16-P8 %s" % json.dumps(rec, sort_keys=True))
+    if not quiet:
+        print("  P16-P8 %s" % json.dumps(rec, sort_keys=True))
     return st == {"base": "REVIEW_REQUIRED", "N16": "REVIEW_REQUIRED", "N17": "REJECTED"} and not rc and not ap
 
 
@@ -214,41 +215,60 @@ def p5():
     return not diff
 
 
-MUTANTS = [  # registered in Amendment 10 (M1-M7) and C1 (M8-M11): (name, file, old, new)
+MUTANTS = [  # registered in Amendment 10 (M1-M7), C1 (M8-M11) and C4 (M12-M16); targets in examiner 2 / 1.13
     ("M1 skip the policy hash check", "examiner",
-     '        err, b = self.read("policy_dir", pid, ".json")\n',
-     '        p = self._path("policy_dir", pid + ".json")\n'
-     '        err, b = (None, open(p, "rb").read()) if os.path.exists(p) else ("MISSING", None)\n'),
+     '        err, snap = self._json("policy_dir", pid)\n',
+     '        v, self.verify = self.verify, False\n        err, snap = self._json("policy_dir", pid)\n'
+     '        self.verify = v\n'),
     ("M2 skip the in-force-at-time check", "examiner", "if eff <= at and (best", "if True and (best"),
     ("M3 accept a backdated POLICY", "examiner",
-     '    if eff < (r.get("at") or "") or eff < (snap.get("approved_at") or ""):', "    if False:"),
+     '    if r["effective_from"] < r["at"] or r["effective_from"] < snap["approved_at"]:', "    if False:"),
     ("M4 accept any resolver", "examiner", 'rec["by"] not in snap.get("resolvers", [])', "False"),
     ("M5 skip the observation hash check", "examiner",
-     '        err, b = self.read("obs_dir", oid, ".json")\n',
-     '        p = self._path("obs_dir", oid + ".json")\n'
-     '        err, b = (None, open(p, "rb").read()) if os.path.exists(p) else ("MISSING", None)\n'),
+     '        err, o = self._json("obs_dir", oid)\n',
+     '        v, self.verify = self.verify, False\n        err, o = self._json("obs_dir", oid)\n'
+     '        self.verify = v\n'),
     ("M6 judge a past event by the current policy", "examiner",
-     '            sel, serr = select(log[:n], rec.get("at", ""), self.store, self.approvers)',
-     '            sel, serr = self._current(log)'),
+     '            sel, serr = select(rows[:n], rec["at"], self.store, self.approvers)',
+     '            sel, serr = self._current(rows)'),
     ("M7 let a clean observation lift a CHECK REVIEW", "librarian",
      '        if e.get("held") and durable:  # librarian 1.12: only a RESOLVE lifts a review\n            continue\n', ''),
     ("M8 read a missing pin as legacy", "examiner",
      '            if rec.get(f) is None:\n                return "MISSING"',
      '            if rec.get(f) is None:\n                return "UNPINNED"'),
     ("M9 ignore the plog prefix", "examiner",
-     '            if n > len(log) or n < 0 or sha(b"".join(log[:n])) != pdig:', '            if False:'),
+     '        if self.mode != "sabotage" and not prefix_ok(self.lraw, self.llines, n, pdig):',
+     '        if False:'),
     ("M10 fall back to an older policy when the selected snapshot is missing", "examiner",
      '        if st == "invalid" or r is None:', '        if st != "valid" or r is None:'),
     ("M11 accept a stale review", "examiner", 'rec["review"] != s["review"]', "False"),
+    # M12 and M15 as first written each removed one of two redundant guards and SURVIVED as equivalent
+    # mutants; each is now the full defect C4 names (examiner 1's behaviour), both guards removed (recorded).
+    ("M12 hash the reconstructed lines instead of the original bytes", "examiner",
+     [('    if n and not lines[n - 1][2]:\n        return False\n', ''),
+      ('    return sha(raw[:lines[n - 1][1]] if n else b"") == digest',
+       '    return sha(b"".join(ln + b"\\n" for ln, _e, _t in lines[:n])) == digest')], None),
+    ("M13 accept a boolean as an integer", "examiner", "    return type(x) is int", "    return isinstance(x, int)"),
+    ("M14 apply a failed RESOLVE", "examiner",
+     '            if v == OK:\n                self._apply(rec, idx)',
+     '            if v == OK or rec["event"] == "RESOLVE":\n                self._apply(rec, idx)'),
+    ("M15 let a rejected entry be a successor", "examiner",
+     [('        return s["admitted"] and not (s["superseded"] or s["held"] or s["rejected"])',
+       '        return s["admitted"] and not (s["superseded"] or s["held"])'),
+      ('s.update(held=False, review=None, admitted=False, rejected=True)',
+       's.update(held=False, review=None, rejected=True)')], None),
+    ("M16 execute code off the allowlist", "examiner",
+     '        if self.mode != "sabotage" and csha not in self.allow:', '        if False:'),
 ]
 
 
 def mutants():
     killed = 0
     for name, which, old, new in MUTANTS:
-        X = load_module(EXAMINER, "ex_mut", [(old, new)] if which == "examiner" else [])
+        edits = old if isinstance(old, list) else [(old, new)]
+        X = load_module(EXAMINER, "ex_mut", edits if which == "examiner" else [])
         Lm = load_module(os.path.join(ROOT, "library", "librarian.py"), "lib_mut",
-                         [(old, new)] if which == "librarian" else [])
+                         edits if which == "librarian" else [])
         caught = []
         try:
             p1, p2, *_rest, results = p1_p2(X, quiet=True)
@@ -258,6 +278,8 @@ def mutants():
                 caught.append("P16-P2 (%s)" % ", ".join(k for k, v in results.items() if v))
             if not p4(Lm, quiet=True)[0]:
                 caught.append("P16-P4")
+            if not p8(Lm, quiet=True):
+                caught.append("P16-P8")
         except Exception as ex:
             caught.append("crash: %s" % type(ex).__name__)
         killed += bool(caught)
@@ -305,8 +327,8 @@ def main(argv):
         print("note082 A10 | %s | examiner --sabotage" % L.VERSION)
         return arm("sabotage")
     if "--c4" in argv:
-        print("note082 A10 C4 | %s | examiner 1 against clarification C4's expectations" % L.VERSION)
         X = load_module(EXAMINER, "ex")
+        print("note082 A10 C4 | %s | %s against clarification C4's expectations" % (L.VERSION, X.VERSION))
         p1, p2, rows, code, dig, results = p1_p2(X, exp_path=EXP_C4)
         r8 = p8(L)
         bad = {k: v for k, v in results.items() if v}
@@ -318,20 +340,21 @@ def main(argv):
     if "--rival" in argv:
         print("note082 A10 | %s | examiner --rival (arm, not scored)" % L.VERSION)
         return arm("rival")
-    print("note082 A10 | %s | examiner 1" % L.VERSION)
     X = load_module(EXAMINER, "ex")
+    print("note082 A10 | %s | %s" % (L.VERSION, X.VERSION))
     res = {}
     res["P16-P1"], res["P16-P2"], rows, code, base_digest, results = p1_p2(X)
     print("  base summary digest %s" % base_digest)
     res["P16-P3"] = p3(X)
     res["P16-P4"], _ = p4(L)
     res["P16-P5"] = p5()
+    res["P16-P8"] = p8(L)
     if "--fresh" in argv:
         head, dig, rc = fresh(argv[argv.index("--fresh") + 1])
         print("  P16-P6 fresh clone at %s: exit %d, digest %s (%s)" % (head[:7], rc, dig,
                                                                        "same" if dig == base_digest else "DIFFERENT"))
         res["P16-P6"] = rc == 0 and dig == base_digest
-    order = ["P16-P%d" % i for i in range(1, 8)]
+    order = ["P16-P%d" % i for i in range(1, 9)]
     n = 0
     for p in order:
         v = res.get(p)

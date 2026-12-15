@@ -1,0 +1,17 @@
+M1 skip the policy hash check: caught by P16-P2 (N1)
+M2 skip the in-force-at-time check: caught by P16-P2 (N28)
+M3 accept a backdated POLICY: caught by P16-P2 (N30)
+M4 accept any resolver: caught by P16-P2 (N5, N36)
+M5 skip the observation hash check: caught by P16-P2 (N7)
+M6 judge a past event by the current policy: caught by P16-P1; P16-P2 (N2a, N2b, N3, N5, N6, N7, N8, N9, N11, N12, N13, N15, N16, N17, N18, N19, N20, N21, N22, N23, N24, N26, N27, N28, N29, N30, N31, N33, N34, N35, N36, N37, N38, N39)
+M7 let a clean observation lift a CHECK REVIEW: caught by P16-P4
+M8 read a missing pin as legacy: caught by P16-P2 (N13, N14, N37)
+M9 ignore the plog prefix: caught by P16-P2 (N2a, N31)
+M10 fall back to an older policy when the selected snapshot is missing: caught by P16-P2 (N29)
+M11 accept a stale review: caught by P16-P2 (N18)
+M12 hash the reconstructed lines instead of the original bytes: caught by P16-P2 (N31, N32)
+M13 accept a boolean as an integer: caught by P16-P2 (N33)
+M14 apply a failed RESOLVE: caught by P16-P2 (N36, N37)
+M15 let a rejected entry be a successor: caught by P16-P2 (N38)
+M16 execute code off the allowlist: caught by P16-P2 (N39)
+MUTANTS killed 16 of 16

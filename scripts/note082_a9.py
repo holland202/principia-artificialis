@@ -114,7 +114,7 @@ def p3(L, strict, quiet=False):
         ob = L.Observer(replay={A7.key(new["check"]["cmd"]): {"rc": 0, "lines": printed}})
         n1 = L.admit_pending(ev, ob, "2026-12-15T02:00:00Z", mutable=DECL, strict=strict)
         n2 = L.admit_pending(ev + n1, ob, "2026-12-15T03:00:00Z", mutable=DECL, strict=strict)
-        st = {e["id"]: e["state"] for e in L.fold(ev + n1, L.parse_iso(AT))["entries"]}
+        st = {e["id"]: e["state"] for e in L.fold(ev + n1, L.parse_iso(AT), durable=False)["entries"]}
         cnt = lambda ns, k, o=None: sum(n["event"] == k and (o is None or n.get("outcome") == o) for n in ns)
         return {"admit": cnt(n1, "ADMIT"), "supersede": cnt(n1, "SUPERSEDE"), "review": cnt(n1, "CHECK", "REVIEW"),
                 "new_state": st[qv(new, "")["id"]], "again": cnt(n2, "ADMIT") + cnt(n2, "SUPERSEDE")}

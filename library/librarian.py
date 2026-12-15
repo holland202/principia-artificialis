@@ -42,7 +42,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 LEDGER = os.path.join(HERE, "ledger.jsonl")
 CATALOG = os.path.join(HERE, "catalog.json")
-VERSION = "librarian 1.12"
+VERSION = "librarian 1.13"
 MUTABLE = os.path.join(HERE, "mutable.json")
 POLICY_DIR = os.path.join(HERE, "policy")          # librarian 1.12 (note082 Amendment 10): content-addressed
 POLICY_LOG = os.path.join(HERE, "policy_log.jsonl")  # append-only activations
@@ -499,12 +499,12 @@ def freshness(last_pass, half_life, now):
     return 0.5 ** (max(days, 0.0) / half_life)
 
 
-def state_of(e, now):
+def state_of(e, now, durable=True):
     if e.get("superseded_by"):
         return "SUPERSEDED"
     if e["decision"] in ("REJECT_VACUOUS", "REJECT_CHECK_FAILED", "REJECT_RESOLVED"):
         return "REJECTED"
-    if e.get("held") and e.get("admitted_at"):  # librarian 1.12: stays held until a RESOLVE
+    if e.get("held") and (durable or e.get("admitted_at")):  # 1.12: held until a RESOLVE; 1.13 (C4): quarantined too
         return "REVIEW_REQUIRED"
     if e["decision"] in ("QUARANTINE", "UNREACHABLE") and not e.get("admitted_at"):
         return "UNREACHABLE" if e["decision"] == "UNREACHABLE" else "QUARANTINE"
@@ -525,7 +525,7 @@ def state_of(e, now):
     return "STALE"
 
 
-def fold(events, now, repeat_admit_resets=False):
+def fold(events, now, repeat_admit_resets=False, durable=True):
     """The catalogue is a pure function of the ledger and a clock.
 
     Librarian 1.8 (note082 Amendment 5): an ADMIT on an entry that is already admitted is kept in its
@@ -575,10 +575,11 @@ def fold(events, now, repeat_admit_resets=False):
                 e.pop("held", None)
                 e.pop("open_review", None)
                 e.update(decision="REJECT_RESOLVED", rejected_at=ev["at"])
+                e.pop("admitted_at", None)  # librarian 1.13 (C4 point 4): a rejected entry is no longer admitted
         e["history"].append({"at": ev["at"], "event": k, "outcome": ev.get("outcome") or ev.get("reason")})
     out = []
     for e in entries.values():
-        e["state"] = state_of(e, now)
+        e["state"] = state_of(e, now, durable)
         e["freshness"] = round(freshness(e.get("last_pass_at"), e["half_life_days"], now), 4) \
             if e.get("last_pass_at") else None
         out.append(e)
