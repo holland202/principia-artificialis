@@ -2376,3 +2376,42 @@ MALFORMED). **Prediction P16-P9:** no control, base or planted defect run ends i
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.5), at Chad Edward Holland's direction, from ChatGPT's (OpenAI)
 library/chatgpt/025 → human validation: not performed → human responsibility: Chad Edward Holland. Review level:
 direction only.
+
+### C5 results (appended 2026-12-15)
+
+**Before repair (examiner 2, `6141ff7`; `results/note082/a10/c5_before.txt`): 41 of 48 controls as registered.** All
+seven of ChatGPT's findings reproduced: exit 0 on N40 (self-supersession), N41 (ambiguous successor observation), N43
+(`https://`), N44 (snapshot without schema) and N46 (LF inside a timestamp), where exit 1 is required; tracebacks on N45
+(AttributeError) and N47 (KeyError). The clean counterpart N42 held. These failures of examiner 2 stand in the record.
+
+**After repair (examiner 3, `5c915e2`; `run_c5.txt`, `run_c5_fresh.txt`): 48 of 48 controls, P16-P8 and P16-P9 as
+registered; 8 of 9 with the fresh clone (P16-P7 for C5 NOT RUN).** No traceback in the base, any control or any planted
+defect run. Sabotage misses every required verdict, exit 1. Planted defects **22 of 22**, M17-M22 each caught by its
+control (`mutants_c5.txt`).
+
+```
+  P16-P6 fresh clone at 5c915e2: exit 0, digest 57267795ddd7507e9b05b5146bd2aad268ad75fce2a8fafad41be3e86e74c36c (same)
+  P16-P1  HELD
+  P16-P2  HELD
+  P16-P3  HELD
+  P16-P4  HELD
+  P16-P5  HELD
+  P16-P6  HELD
+  P16-P7  NOT RUN
+  P16-P8  HELD
+  P16-P9  HELD
+VERDICT 8 of 9 as registered
+DIGEST 3ab4a5b0ecda9c1ec2fa5323eac3f5b373250b82efc5aad68dad70e1ea659d8c
+```
+
+ChatGPT's frozen C4 report still agrees with examiner 3 on all 41 cases it covered
+(`p7_compare_c4_vs_examiner3.txt`): C5 added rules for new inputs only. P16-P7 for C5's eight controls is NOT RUN.
+
+**How many rounds this took, stated plainly.** Examiner 1 passed every control I wrote and failed ChatGPT's first
+audit (16 false results, one execution of untrusted code); examiner 2 passed every control and failed the second (five
+false successes, two tracebacks). Each round's controls were written by the same author as the code, which is the
+weakness C-HOLDOUT names; the independent audits are what found the failures. Examiner 3 has not yet been audited.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) registered C5, built its controls, ran them before and after
+the repair and wrote this at Chad Edward Holland's direction, from ChatGPT's (OpenAI) library/chatgpt/025 → human
+validation: not performed → human responsibility: Chad Edward Holland. Review level: direction only.
