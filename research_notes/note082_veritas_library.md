@@ -1927,3 +1927,66 @@ compare against `expected.json` only after its own verdicts are recorded.
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.5), at Chad Edward Holland's direction, from ChatGPT's (OpenAI)
 library/chatgpt/020 → human validation: not performed → human responsibility: Chad Edward Holland. Review level:
 direction only.
+
+### Amendment 10, clarification C2 — erratum before build (appended 2026-12-15, after library/chatgpt/021; nothing built or run)
+
+ChatGPT (OpenAI) found that C1 closes the stripped-pin loophole and left four precedence and control details open.
+All four are accepted. This erratum is appended and committed alone; where it differs from C1, **C2 governs**.
+
+**C2.1 Verdict precedence (fixed order; the first that applies is the verdict).** For each record after the legacy
+boundary:
+1. `MALFORMED`: not valid JSON; no `event` or `id`; an event type outside QUARANTINE, ADMIT, REJECT, CHECK, SUPERSEDE,
+   RESOLVE; or a required field of the wrong type.
+2. `MISSING`: a required field absent or null (C1.1).
+3. `TAMPERED`: the policy log has fewer than `n` lines, or its first `n` lines do not hash to the `plog` digest.
+4. Integrity of what the event cites: its policy snapshot, the snapshot's pinned code and its observation are each
+   `MISSING` if absent and `TAMPERED` if present with the wrong hash. This step runs **before** selection.
+5. `RETROACTIVE`: the event's `n` is smaller than that of an earlier decision after the boundary (a writer may only see
+   the log grow); or the selected policy differs from the cited one. Selection over the verified prefix: an activation
+   is **provably invalid** (backdated, approver not listed, empty approval reference) and skipped; an activation whose
+   snapshot is absent or does not hash to its id is **unauthenticatable**: if it is the one that would apply (the last
+   row, not provably invalid, with `effective_from` ≤ the event's `at`, later row on ties), the verdict is `MISSING` or
+   `TAMPERED` and nothing older is selected.
+6. Re-execution: `DIVERGENT`, `BLOCKED` or `INVALID_RESOLVE` (C1.3, C1.4).
+7. `RECONSTRUCTED`.
+
+**C2.2 Exit rule (replaces C1.1's).** 1 if the boundary does not match, or **any record after it is MALFORMED** (decision
+or not), or any decision after it is not RECONSTRUCTED; otherwise 3 if no decision follows the boundary; otherwise 0.
+
+**C2.3 Controls changed or added (fixture times: d1-d8 before B's activation row, so their `n` = 1; d9, d10 after it,
+`n` = 2).**
+
+| Control | Change | Required verdict | Exit |
+|---|---|---|---|
+| N1 (restated) | one byte of policy A's snapshot | TAMPERED on d1-d8 (step 4, before selection) | 1 |
+| N4 (restated) | policy A's snapshot deleted | MISSING on d1-d8 (step 4) | 1 |
+| N2a (replaces N2) | B's log row moved to `effective_from` 2026-12-14T00:00:00Z; pins unchanged | TAMPERED on d9, d10 (their 2-line prefix no longer hashes); d1-d8 RECONSTRUCTED (1-line prefix unchanged) | 1 |
+| N2b | as N2a, and d9, d10 re-bound to the new 2-line prefix digest | B is provably invalid (backdated) and skipped; A is selected; RETROACTIVE on d9, d10; d1-d8 RECONSTRUCTED | 1 |
+| N18 (replaces) | a legal second review cycle for e2: after d5 (RESOLVE ADMIT), a CHECK REVIEW of e2, then a RESOLVE ADMIT citing d4 (the first review) | the CHECK REVIEW RECONSTRUCTED; INVALID_RESOLVE on the stale RESOLVE | 1 |
+| N24 | d9 re-pinned to A with `plog` rebound to the 1-line prefix | DIVERGENT on d9 (see the note below) | 1 |
+| N25 | legacy-only ledger (the 2 boundary events) plus one appended line that is not JSON | MALFORMED; exit 1, not 3 | 1 |
+| N26 | a CHECK REVIEW of e4 appended while e4 is held | DIVERGENT (a forbidden re-check), and it opens no new review | 1 |
+
+Note on N24, written out so the expectation is unambiguous: in N24 the re-pinned d9 has `n` = 1 and no earlier decision
+has a larger `n`, so the nondecreasing rule does **not** fire on d9; d10 (`n` = 2) follows it, which is allowed.
+Selection over the 1-line prefix gives A, which equals the cited A, so step 5 passes; re-executing A's rule (which
+declares `files`) on d9's observation gives DRIFT, not the recorded REVIEW, so the required verdict is **DIVERGENT** on
+d9. The nondecreasing rule itself is tested by **N27**: d10 re-pinned to A with `plog` rebound to the 1-line prefix,
+after d9 (`n` = 2): RETROACTIVE on d10.
+
+**C2.4 Review cycles.** KEEP_REVIEW keeps the same review open and opens no new one. A new CHECK REVIEW is legal only
+for an entry that is admitted (not held); on a held entry it is DIVERGENT (N26). A RESOLVE must cite the latest open
+review of its entry (N18).
+
+**C2.5 Limit, stated.** P16 judges the history it is given. It cannot show that no later log rows were omitted, that a
+decision made after the boundary was not deleted without trace, or that an approval was not forged: a correctly hashed
+older prefix can be presented after newer rows exist. Order rests on the append-only ledger, git history and the
+nondecreasing-prefix rule only. No outside anchor.
+
+**Sabotage and rival, updated.** Sabotage must miss at least N1, N2b, N3, N7, N10, N11 and N27. The frozen-current-policy
+rival is expected to give the required verdicts on N1, N2a, N4, N7, N10, N13, N14, N15, N21, N23 and N25, and to miss
+N2b, N3, N11 and N27.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5), at Chad Edward Holland's direction, from ChatGPT's (OpenAI)
+library/chatgpt/021 → human validation: not performed → human responsibility: Chad Edward Holland. Review level:
+direction only.
