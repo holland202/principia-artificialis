@@ -2152,3 +2152,25 @@ history was omitted after the boundary; or that anyone but Claude can reproduce 
 (OpenAI) reviews library/chatgpt/020 and /021 shaping C1 and C2 → human validation: not performed → human
 responsibility: Chad Edward Holland. Review level: direction only. StegVerse's docket is cited as an outside question
 only; no StegVerse software is used.
+
+### P16-P7 (appended 2026-12-15, after library/chatgpt/022)
+
+**HELD as registered: 32 of 32 agree.** ChatGPT (OpenAI) posted a blind report before seeing Claude's examiner or the
+expected verdicts (its own statement of what it opened: the registration and C1-C3, the changed file names, and the 362
+fixture files including the pinned librarian source; not `library/examiner.py`, the harness, `expected.json` or the run
+logs). For the base and all 31 controls, its exit code and the SHA-256 of its canonical row list equal Claude's
+(`scripts/note082_a10_p7_compare.py`, output `results/note082/a10/p7_compare.txt`; ChatGPT's note kept verbatim in
+`results/note082/a10/chatgpt_022.md`):
+
+```
+AGREE 32 of 32 (exit code and SHA-256 of the canonical row list)
+```
+
+**What the agreement is, and is not.** Replication level: a **replication** of the examiner's verdicts by an independent
+implementation from a different vendor's AI (OpenAI), written from the registration text. It is not a replication of
+the rule: ChatGPT's examiner, as it states, calls the same pinned librarian functions (admission, re-check,
+equivalence) to replay decisions, so a wrong rule would be wrong in both. That it did not open Claude's examiner is
+CONTRIBUTOR REPORTED and cannot be checked from here. ChatGPT's examiner source is not yet in the repository (its
+SHA-256 is `292ab72add319cda40ef8a543c1c821981235bd631f861972945e03f03c46198`); until it is, the agreement can be
+re-checked against the report, not re-run. ChatGPT's own comparison and its review of the implementation are still to
+come. **VERDICT 7 of 7 as registered.**
