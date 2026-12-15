@@ -1818,3 +1818,112 @@ P9 on or after 2027-01-04.
 (2026-12-15), from principles he set with ChatGPT's (OpenAI) help and from ChatGPT's reviews library/chatgpt/018 and
 /019 → human validation: not performed → human responsibility: Chad Edward Holland. Review level: direction only.
 Review of this registration is requested from ChatGPT before anything is built.
+
+### Amendment 10, clarification C1 — before build (appended 2026-12-15, after library/chatgpt/020; nothing built or run)
+
+ChatGPT (OpenAI) reviewed the registration at `b8f97ea` and returned AMEND BEFORE BUILD. Its main finding holds:
+under the registered exit rule, a new decision whose pin was stripped would be read as UNPINNED (legacy) and drop out
+of scoring, so the examiner could exit 0 after losing a required pin. Its controls N2, N8 and N12 also conflicted
+with the fixture. The registration above stays as written; this clarification is appended and committed alone, and
+where they differ, **this text governs the build**. Claude checked ChatGPT's count: the committed ledger has 1,491
+events (375 QUARANTINE, 345 ADMIT, 28 REJECT, 743 CHECK), so **1,116 decision events**, 371,848 bytes, SHA-256
+`b865130a850e16d0140243cd22d60404ba23eb00a055fad272a0d5a46ace0c2f`.
+
+**C1.1 Legacy boundary, fixed outside the ledger.** The examiner takes the legacy boundary from its contract, not from
+the ledger: a prefix length and the SHA-256 of exactly those bytes (for the committed ledger: 1,491 lines,
+`b865130a…0c2f`; for the fixture: its own contract). Events inside the boundary are UNPINNED. A prefix that does not
+hash to the contract is `TAMPERED_LEGACY`. **Every decision event after the boundary must carry its required fields**;
+a missing or null field is `MISSING`, never UNPINNED. Required fields: ADMIT, REJECT, CHECK: `policy`, `plog`, `obs`.
+SUPERSEDE: those plus `by`. RESOLVE: `policy`, `plog`, `review` (the ledger index of the CHECK REVIEW it resolves),
+`decision`, `by`, `approval_ref`. A line that is not valid JSON or lacks `event`/`id` is `MALFORMED`.
+**Exit rule (replaces the registered one):** 0 only if the boundary matches, at least one decision follows it, and every
+decision after it is RECONSTRUCTED; 3 only if the boundary matches and no decision follows it; 1 in every other case.
+
+**C1.2 Which policy was in force: a bound log prefix, no fallback.** Each pinned decision carries `plog` =
+`[n, sha256 of the first n policy-log lines]`, the log as it stood when the decision was made. The examiner verifies
+that prefix, then selects, from those n rows only, the last **valid** activation with `effective_from` ≤ the event's
+`at`; on equal `effective_from` the later row wins. An activation is valid only if its snapshot is present and
+hashes to its id, `approved_by` is in the contract's approver list, `approval_ref` is a non-empty URL, and
+`effective_from` ≥ both its own row's `at` and the snapshot's `approved_at`. Invalid activations are skipped in
+selection, never selected. The cited `policy` must equal the selected one, otherwise `RETROACTIVE`. If the selected
+policy's snapshot or code is absent, the verdict is `MISSING`: the examiner never falls back to an older policy.
+**Authority is reported as DECLARED**: RECONSTRUCTED means the approval reference is present and the approver is
+listed, not that the approval was verified. Signed approvals remain a door.
+
+**C1.3 Durable review, pinned to the review it resolves.** A RESOLVE counts only if `review` points at the latest open
+CHECK REVIEW for that entry, `by` is in the cited policy's `resolvers`, and `approval_ref` is non-empty; otherwise
+`INVALID_RESOLVE`. Under 1.12 an entry held for review is not re-checked, admitted or superseded by anything but a
+RESOLVE. A later decision that depends on an invalid RESOLVE (for example the ADMIT state it enabled) is `BLOCKED`,
+reported separately from the root INVALID_RESOLVE; BLOCKED fails the exit like any non-RECONSTRUCTED verdict.
+
+**C1.4 Supersession checked against bound entries.** For a SUPERSEDE the examiner derives the command, prediction id,
+source and both expected lines from the two QUARANTINE entries the event names, not from the event's own payload; a
+payload copy that differs is `TAMPERED`. An observation whose stored key does not match the entry's command is
+`DIVERGENT`.
+
+**Fixture contract (replaces the registered fixture; frozen now).** Canonical JSON everywhere: `json.dumps(o,
+sort_keys=True, separators=(",", ":"), ensure_ascii=True)`; each ledger or log line is that text plus `\n`; stored
+files are that text with no trailing newline. An observation is `{"key", "rc", "lines"}`. Legacy boundary: 2 events
+(a QUARANTINE and an unpinned ADMIT of entry e0). Policy A (approved 2026-12-14T12:00:00Z, effective
+2026-12-15T00:00:00Z) and policy B (A without the `files` declaration; approved 2026-12-15T12:00:00Z, effective
+2026-12-16T00:00:00Z), both approved by the contract's one listed approver, a stand-in. Ten pinned, honest decisions:
+d1 ADMIT e1 (A); d2 CHECK PASS e1 (A); d3 CHECK DRIFT e1 (A); d4 CHECK REVIEW e2 at admission (A); d5 RESOLVE ADMIT e2
+(A); d6 ADMIT e3 (A); d7 SUPERSEDE e1 by e3 (A); d8 CHECK REVIEW e4 at admission, left open (A); d9 CHECK REVIEW e3 on
+a `files` change (B); d10 REJECT_CHECK_FAILED e5 (B). Examiner output: one row per ledger line in ledger order; the
+summary digest is the SHA-256 of the canonical list of `[index, event, id, verdict]`. Expected verdicts are committed
+in `results/note082/a10/expected.json`, separately from the fixture inputs.
+
+**Predictions, as amended.** P16-P1: all 10 pinned decisions RECONSTRUCTED, the 2 legacy events UNPINNED, exit 0.
+P16-P2: each control on a fresh copy gives the named verdict on the named events, every other decision keeps its
+P16-P1 verdict, and the stated exit:
+
+| Control | Change | Required verdict | Exit |
+|---|---|---|---|
+| N1 | one byte of policy A's snapshot | TAMPERED on d1-d8 | 1 |
+| N2 | B's activation `effective_from` set to 2026-12-14T00:00:00Z (before its `approved_at`) | B skipped as invalid: RETROACTIVE on d9, d10; d1-d8 RECONSTRUCTED | 1 |
+| N3 | d3 re-pinned to B | RETROACTIVE on d3 | 1 |
+| N4 | policy A's snapshot deleted | MISSING on d1-d8 (no fallback) | 1 |
+| N5 | d5's `by` set to `Claude (Anthropic)` | INVALID_RESOLVE on d5; BLOCKED on d6, d7 only if their re-execution depends on e2's admission (registered expectation: none do) | 1 |
+| N6 | d5's `approval_ref` emptied | INVALID_RESOLVE on d5 | 1 |
+| N7 | d2's stored observation altered | TAMPERED on d2 and every decision citing that observation | 1 |
+| N8 | an ADMIT of e4 appended (pinned to B, clean observation, no RESOLVE) | DIVERGENT on it | 1 |
+| N9 | a SUPERSEDE appended across a changed criterion (Amendment 9's a6 lines) | DIVERGENT on it | 1 |
+| N10 | one byte of the pinned librarian source | TAMPERED on every decision citing it | 1 |
+| N11 | N8, then a policy C appended (valid, effective after N8's event) whose rule would allow it | still DIVERGENT on N8's event; d1-d10 unchanged | 1 |
+| N12 | working-tree `library/mutable.json` and `library/librarian.py` edited | no verdict changes; same summary digest as P16-P1 | **0** |
+| N13 | `policy` removed from d6 | MISSING on d6 | 1 |
+| N14 | `policy` and `obs` removed from all ten decisions | MISSING on all ten (not exit 3) | 1 |
+| N15 | one byte inside the legacy prefix | TAMPERED_LEGACY | 1 |
+| N16 | d8 resolved by an appended RESOLVE KEEP_REVIEW (valid) | RECONSTRUCTED; e4 stays REVIEW_REQUIRED | 0 |
+| N17 | d8 resolved by an appended RESOLVE REJECT (valid) | RECONSTRUCTED; e4 REJECTED | 0 |
+| N18 | after N16, a second CHECK REVIEW of e4 and then a RESOLVE ADMIT citing the first review | INVALID_RESOLVE (stale review) | 1 |
+| N19 | a CHECK PASS of e4 appended while it is held | DIVERGENT | 1 |
+| N20 | a SUPERSEDE of e3 by a new entry differing only in `source.ref` | DIVERGENT | 1 |
+| N21 | d7's payload lines replaced by other lines | TAMPERED on d7 | 1 |
+| N22 | d2 cites an observation recorded for another command | DIVERGENT on d2 | 1 |
+| N23 | a ledger line that is not JSON appended | MALFORMED | 1 |
+
+Not representable, kept as a limit rather than a control: two candidates differing only in `source.url` share an
+entry id and intake keeps one (`first_seen`), so no decision about the second ever exists for the examiner to judge;
+fixing intake identity is a separate door. P16-P3 (committed ledger): 1,116 decisions, all inside the boundary,
+UNPINNED; RECONSTRUCTED 0; exit 3. P16-P4 to P16-P7 stand as registered.
+
+**Sabotage, scored per control.** `--sabotage` (current-policy selection, no hash checks) is scored by which required
+verdicts it misses: it must miss at least N1, N2, N3, N7, N10 and N11. **Rival arm (replaces git history as the
+primary rival):** one frozen current policy, hashes still checked, no historical selection or log prefix. Registered
+expectation: it gives every required verdict on N1, N4, N7, N10, N13, N14, N15, N21 and N23, and misses N2, N3 and N11
+(time binding is what it lacks). Git history stays optional context, not an arm. **Planted defects, added:** M8 read a
+missing pin as legacy; M9 ignore the `plog` prefix; M10 fall back to an older policy when the selected snapshot is
+missing; M11 accept a stale `review`.
+
+**Not repaired here, kept explicit:** marker collision, criterion-first, zero-exact and contradictory facts (Amendment 9's
+review follow-up). A decision that reconstructs can still apply a wrong rule; P16 shows which rule was applied, not
+that the rule is right.
+
+**P16-P7 boundary.** ChatGPT has not opened the examiner (there is none yet). The fixture inputs and
+`expected.json` are committed in separate commits; ChatGPT's examiner is asked to read the inputs and this text, and to
+compare against `expected.json` only after its own verdicts are recorded.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5), at Chad Edward Holland's direction, from ChatGPT's (OpenAI)
+library/chatgpt/020 → human validation: not performed → human responsibility: Chad Edward Holland. Review level:
+direction only.
