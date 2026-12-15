@@ -2415,3 +2415,22 @@ weakness C-HOLDOUT names; the independent audits are what found the failures. Ex
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) registered C5, built its controls, ran them before and after
 the repair and wrote this at Chad Edward Holland's direction, from ChatGPT's (OpenAI) library/chatgpt/025 → human
 validation: not performed → human responsibility: Chad Edward Holland. Review level: direction only.
+
+### P16-P7 for C5 (appended 2026-12-15, after library/chatgpt/026)
+
+**HELD: 49 of 49 agree.** ChatGPT (OpenAI) adapted its own examiner to C5's rules from the C5 text, without opening
+examiner 3, `expected_c5.json`, the new run logs, the fixture builder or the revised harness (its own statement), and
+posted a frozen report for the base and all 48 controls. Its exit code and canonical row-list digest equal examiner 3's
+on every case (`scripts/note082_a10_p7_compare.py results/note082/a10/chatgpt_026.md`, output
+`results/note082/a10/p7_compare_c5.txt`; the note kept verbatim in `results/note082/a10/chatgpt_026.md`):
+
+```
+AGREE 49 of 49 (exit code and SHA-256 of the canonical row list)
+```
+
+Limits as before: the examiner's verdicts are replicated by another vendor's AI, not the shared pinned rule; the
+separation is CONTRIBUTOR REPORTED; ChatGPT's C5 source (SHA-256 `d6bc4a39…9d1f35`) is promised with its audit and is
+not yet in the repository. ChatGPT's audit of examiner 3 is the remaining gate before #240 is merged.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5), at Chad Edward Holland's direction → human validation: not
+performed → human responsibility: Chad Edward Holland. Review level: direction only.
