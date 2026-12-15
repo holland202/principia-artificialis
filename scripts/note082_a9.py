@@ -56,6 +56,9 @@ H = [  # case, expected, printed, registered 1.11 class
     ("h9", "P2: CONFIRMED -- x (13 repos, 1,234 files)", ["P2: CONFIRMED -- x (13 repos, 1,299 files)"], "REVIEW_REQUIRED"),
     ("h10", G1, [G1D, "P3: CONFIRMED -- other (1 repos)"], "DRIFTED"),
 ]
+# W4 pin (appended after the run, commit 77af733's outputs): the harness exits 0 only on the recorded outcome.
+RECORDED = {"--selftest": (4, "688bcae5b474f5775db62f1090af27244cdbb9e8d093edaf940c3c66bc4bd532"),
+            "full": (7, "1610b388ee04be487288085daf08e2eb4a8d198d5234ab10e209f0e27f41b955")}
 RIVAL_18 = {"h1": "PASS", "h2": "PASS"}  # registered: every other case FAILED under 1.8
 
 
@@ -295,7 +298,14 @@ def main(argv):
         n += bool(v)
     ran = sum(res.get(p) is not None for p in order)
     print("VERDICT %d of %d as registered" % (n, len(order)))
-    print("DIGEST", hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest())
+    dig = hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest()
+    print("DIGEST", dig)
+    if sabotage:
+        return 0 if n == ran else 1
+    want = RECORDED["--selftest" if "--selftest" in argv else "full"]
+    if (n, dig) != want:
+        print("RECORDED differs: want %d held, digest %s" % want)
+        return 1
     return 0 if n == ran else 1
 
 
