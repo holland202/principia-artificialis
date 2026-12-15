@@ -1668,3 +1668,153 @@ disposition for the owner to accept or not.
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.5), daily evolution run at Chad Edward Holland's direction,
 from ChatGPT's (OpenAI) library/chatgpt/019 → human validation: not performed → human responsibility: Chad Edward
 Holland. Review level: direction only.
+
+## Amendment 10 — P16: can an outside examiner reconstruct why each decision was allowed? (REGISTERED 2026-12-15, nothing built or run)
+
+**Base.** `main` at `3b6b4c0` (librarian 1.11). This section is the registration. It is committed alone. Nothing
+below is built or run at this commit. It follows [METHOD.md](../METHOD.md) at commit `b7cb633`.
+
+**Why.** Amendments 8 and 9 showed that the librarian can record a decision that its own rule did not justify, and
+that nobody outside could tell from the record which rule and which declarations were in force when it was made:
+`library/mutable.json` is one mutable file, and ledger events name no policy. Two reviews (library/chatgpt/018, /019)
+also found that a REVIEW at admission is retried and a later clean run admits the entry with no person involved. The aim
+Chad Holland set on 2026-12-15 is to show which evidence and which authority allowed each decision when it was made,
+and to keep a later policy change from making an earlier decision look allowed.
+Ordinal masking is stopped (two strikes, recorded in Amendment 9's review follow-up); this amendment does not change
+the masking rule. It changes what is recorded, and adds an examiner.
+
+**Outside reference (C-EXT, a question, not validation).** StegVerse's public docket (Rigel Randolph and
+collaborators), retrieved 2026-12-15T13:39:56Z, SHA-256 `e83181d0…fabc19`, excerpts kept verbatim with hashes in
+[docs/external/stegverse_docket_excerpts_2026-12-15.md](../docs/external/stegverse_docket_excerpts_2026-12-15.md).
+Its INDETERMINATE-RULE-IN-FORCE-001 found receipts that do not cite the rule in force at their date and weighed a
+mandatory rule pin going forward; its STAGE-PACKAGE-RECORD-CORRECTION-001 found a determination citing positions not
+on its record. Rigel Randolph's public posts (paraphrased) describe outside recomputation and an examiner who freezes
+criteria before reconstructing what governed each act. No StegVerse software is used.
+
+**Authority (recorded 2026-12-15).** Claude may propose and implement policy and declaration changes on development
+branches; ChatGPT audits them; nothing takes effect until Chad Holland approves it; neither AI may authorise a change to
+its own verification criteria. In this amendment's fixtures, "Chad Holland" as approver or resolver is a stand-in
+written by Claude, not a real approval.
+
+**The design, fixed now (librarian 1.12; examiner 1).**
+1. **Content-addressed policy store.** A policy snapshot is canonical JSON (UTF-8, `sort_keys`, separators `,` `:`)
+   with fields `schema` (`"note082-policy/1"`), `librarian_sha256` (SHA-256 of the exact `library/librarian.py` bytes
+   that apply it), `rule` (a name, for example `strict-1.11`), `mutable` (the declarations), `resolvers` (human names
+   allowed to resolve a review), `approved_by`, `approval_ref` (a URL) and `approved_at`. Its id is the SHA-256 of
+   those bytes; it is stored at `library/policy/<id>.json`, and the pinned librarian source at
+   `library/policy/code/<librarian_sha256>.py`. Nothing in the store is ever edited or deleted.
+2. **Policy log.** `library/policy_log.jsonl` is append-only: `{"event": "POLICY", "id", "effective_from", "at"}`. A
+   policy is in force at time t when it is the last POLICY event with `effective_from` ≤ t. A POLICY event whose
+   `effective_from` is earlier than its own `at` or than the snapshot's `approved_at` is **backdated**.
+3. **Pinned decisions.** Under 1.12 every new ADMIT, REJECT, SUPERSEDE, CHECK and RESOLVE event carries `policy` (the id
+   in force) and `obs` (the SHA-256 of the canonical observation it used); the observation is stored at
+   `library/observations/<obs>.json`. A SUPERSEDE also carries the two expected lines it compared.
+4. **Durable review.** An entry with any CHECK REVIEW in its history is not admitted, re-admitted or returned to FRESH
+   by a later observation. Only a `RESOLVE` event (`decision` ADMIT, REJECT or KEEP_REVIEW; `by`; `approval_ref`;
+   `policy`) changes it, and a RESOLVE counts only if `by` is in the pinned policy's `resolvers` and `approval_ref` is a
+   non-empty URL.
+5. **Examiner** (`library/examiner.py`). It reads only the ledger, the policy store, the policy log and the observation
+   store. It never imports `library/librarian.py` from the working tree and never reads `library/mutable.json`; it
+   loads the pinned librarian source by hash and passes the pinned declarations explicitly. For every decision event it
+   returns one of: `RECONSTRUCTED` (all hashes verify, the policy was in force at the event and not backdated, and
+   re-executing the pinned rule on the stored observation gives the recorded decision); `UNPINNED` (no `policy` field:
+   every pre-1.12 event); `MISSING` (a cited policy, code or observation is absent); `TAMPERED` (a stored file's bytes do
+   not hash to its id); `RETROACTIVE` (the cited policy was not in force at the event's time, or was backdated);
+   `DIVERGENT` (re-execution gives a different decision); `INVALID_RESOLVE` (resolver not listed, or no approval
+   reference). Exit 0 only if at least one event is pinned and every pinned event is RECONSTRUCTED; exit 3 if nothing is
+   pinned (UNVERIFIED); exit 1 otherwise. A later policy never changes the verdict on an earlier event.
+
+**Fixture (constructed, written by Claude).** Policy A (`strict-1.11`, note058-style declarations `repos`, `files`,
+min 1) effective 2026-12-15T00:00:00Z; policy B (A without the `files` declaration) effective 2026-12-16T00:00:00Z.
+Eight pinned decision events, all honest: ADMIT of a clean finding (A); CHECK PASS (A); CHECK DRIFT (A); CHECK REVIEW
+at admission of an ambiguous finding (A); RESOLVE ADMIT of that entry by a listed resolver (A); SUPERSEDE of a declared
+drift (A); CHECK REVIEW of a `files` change (B, now undeclared); REJECT_CHECK_FAILED (B).
+
+**Predictions.**
+- **P16-P1 (clean fixture).** All 8 pinned events RECONSTRUCTED; examiner exit 0.
+- **P16-P2 (negative controls; each on a fresh copy of the fixture; each must give exit 1 and the named verdict on the
+  named event, and RECONSTRUCTED on every other pinned event).**
+
+  | Control | Change | Required verdict |
+  |---|---|---|
+  | N1 | one byte of policy A's snapshot changed | TAMPERED on every A event |
+  | N2 | B's POLICY event moved to `effective_from` 2026-12-14T00:00:00Z (before its `approved_at`) | RETROACTIVE on every B event |
+  | N3 | the CHECK DRIFT event re-pinned to B (not in force at its time) | RETROACTIVE on that event |
+  | N4 | policy A's snapshot file deleted | MISSING on every A event |
+  | N5 | the RESOLVE event's `by` set to `Claude (Anthropic)` | INVALID_RESOLVE |
+  | N6 | the RESOLVE event's `approval_ref` emptied | INVALID_RESOLVE |
+  | N7 | one stored observation altered | TAMPERED on the events citing it |
+  | N8 | an ADMIT appended for the reviewed entry with no RESOLVE (the 1.11 path) | DIVERGENT |
+  | N9 | a SUPERSEDE appended across a changed criterion (Amendment 9's a6 lines) | DIVERGENT |
+  | N10 | one byte of the pinned librarian source changed | TAMPERED on every event citing it |
+  | N11 | N8, then a policy C appended (effective later) whose rule would allow N8's ADMIT | still DIVERGENT on N8's event |
+  | N12 | `library/mutable.json` and the working-tree `librarian.py` edited after the fixture is written | no verdict changes |
+- **P16-P3 (legacy is not evidence).** On the committed ledger as it stands, every decision event is UNPINNED,
+  RECONSTRUCTED is 0, and the examiner exits 3.
+- **P16-P4 (durable review).** Under 1.12, an entry that got CHECK REVIEW at admission and then a clean observation gets
+  no ADMIT (under 1.11 it gets one); a RESOLVE ADMIT by a listed resolver admits it; a RESOLVE by an unlisted name does
+  not.
+- **P16-P5 (no collateral).** Replaying Amendment 7's recorded observations (seen data), the state of every entry under
+  1.12 equals its state under 1.11.
+- **P16-P6 (fresh checkout).** The examiner run on the committed fixture from a fresh clone of the pushed commit prints
+  the same summary digest as in the build container.
+- **P16-P7 (outside examiner; NOT RUN by Claude).** ChatGPT (OpenAI), given this registration and the committed fixture
+  but asked not to open `library/examiner.py` before reporting, writes its own examiner from this text and reports a
+  verdict for every fixture event and every control. Registered expectation: its verdicts equal Claude's on all of them.
+  A disagreement is recorded and investigated, whichever side it shows wrong. Claude cannot verify that the examiner
+  code was not opened; that is a limit.
+
+**Sabotage (M3).** `--sabotage` makes the examiner resolve every event against the current (last) policy and skip hash
+verification. P16-P2 must be REFUTED (N1, N2, N3, N7, N10 and N11 no longer give exit 1); exit 1.
+
+**Planted defects (C-BUILD, at least six, each to be caught by P16-P1 to P16-P4).** M1 skip the policy hash check; M2
+skip the in-force-at-time check; M3 accept a backdated POLICY; M4 accept any resolver; M5 skip the observation hash
+check; M6 judge a past event by the current policy; M7 let a clean observation lift a CHECK REVIEW. Report killed /
+total; a survivor is killed by a new registered case or recorded with the reason it is equivalent.
+
+**Simplest rival (M14).** No policy store: the policy in force at t is `library/mutable.json` as of the last git commit
+dated at or before t. Run on the same fixture in a scratch repository. Registered expectation: it reconstructs the clean
+fixture, but misses N2 (a commit's date can be set when it is made), N5 and N6 (git has no resolver), and N12 does not
+apply. Reported as an arm, not scored.
+
+**Pre-mortem.** (1) The pinned librarian may read `mutable.json` from disk when re-executed, so the examiner would
+silently judge by today's file; N12 is there to catch it. (2) Canonical JSON may hash differently across Python
+versions; CI runs 3.11 and 3.14, and P16-P6 checks a fresh clone. (3) The examiner may be right only on cases written
+together with it (Amendment 6, D2 of the method); P16-P7 is the only check not written by Claude, and it is not run here.
+
+**Stand-ins (M4).** The fixture's policies, approvals, resolver name, observations and decisions are constructed by
+Claude. The real case is Amendment 7's recorded observations, seen before this registration.
+
+**Triggered controls (M16).**
+
+| Trigger | Answer |
+|---|---|
+| Feasibility | no: a constructed fixture plus one recorded replay |
+| Noise | no: pure functions on stored inputs |
+| Statistics | no: no rate is claimed |
+| Evidence | yes: C-EVID. Fresh (P1), stale and replayed (a past event judged against a later policy: N3, N11), unavailable (N4), contradictory (N8, N9), derived from the same source (N12: today's files must not stand in for the pinned ones) |
+| Independence | yes: P16-P7 asks ChatGPT for an independent examiner from the specification. Everything else is self-tested |
+| External | yes: the StegVerse docket excerpts, kept verbatim with hashes; Rigel Randolph's posts paraphrased |
+| Device | no: container only; NOT VALIDATED on the S25 |
+| Verdict code | yes: C-BUILD; missing input gives MISSING or UNVERIFIED, never RECONSTRUCTED; mutation check above |
+| Exploration | no: nothing in this design was run before registration |
+| Method comparison | no |
+| People's data | no: the only name is Chad Holland's, as approver and resolver, and the fixture's use of it is a stand-in |
+| Design | no: a deterministic test of constructed cases; existence and conformance claims only |
+| Held-out | no: nothing is chosen from the evidence judged |
+| Generated inputs | yes: 8 fixture events and 12 controls, all listed above; every examiner verdict class has at least one case |
+
+**Limits.** Approvals and resolutions are declared fields, not signatures: the examiner can show that a decision cites
+an approval, not that Chad Holland wrote it. Times are self-reported; order rests on the append-only ledger and git
+history, with no outside anchor. The 1491 events already in the ledger stay UNPINNED: they are never reconstructed and
+never re-labelled. Turning on a real policy store on `main` needs Chad Holland's approval of the first real snapshot,
+which this amendment does not give.
+
+**Open doors (M15).** Signed approvals (a key Chad Holland holds); an outside time anchor for the policy log; a real
+first policy snapshot, approved; the ambiguity rule for facts; the full-line template that replaces ordinal masking;
+P9 on or after 2027-01-04.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) registered this at Chad Edward Holland's direction
+(2026-12-15), from principles he set with ChatGPT's (OpenAI) help and from ChatGPT's reviews library/chatgpt/018 and
+/019 → human validation: not performed → human responsibility: Chad Edward Holland. Review level: direction only.
+Review of this registration is requested from ChatGPT before anything is built.
