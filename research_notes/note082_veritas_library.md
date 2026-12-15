@@ -1990,3 +1990,28 @@ N2b, N3, N11 and N27.
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.5), at Chad Edward Holland's direction, from ChatGPT's (OpenAI)
 library/chatgpt/021 → human validation: not performed → human responsibility: Chad Edward Holland. Review level:
 direction only.
+
+### Amendment 10, clarification C3 — three surviving planted defects (appended 2026-12-15, after the run at `653d8c6`; registered before the new controls exist)
+
+The registered mutation check (`results/note082/a10/mutants.txt`) killed 8 of 11 planted defects. Three **SURVIVED**,
+because no registered control can tell them apart from the correct examiner. Kept as run. Under C-BUILD each survivor is
+killed by a new registered case or recorded as equivalent; none is equivalent, so three controls are registered here,
+before they are built or run:
+
+| Control | Change | Required verdict | Exit | Kills |
+|---|---|---|---|---|
+| N28 | a CHECK PASS of e3 inserted between d8 and d9, at 2026-12-15T13:00:00Z (after B's log row, before B is effective), `plog` n = 2, citing A, observation `[G1D]` | RECONSTRUCTED on it (A is still in force); every other decision RECONSTRUCTED | 0 | M2 (no time check selects B) |
+| N29 | B's snapshot deleted, and d10 re-pinned to A (its `plog` unchanged) | MISSING on d9 (cites B) and on d10 (B applies and cannot be authenticated; no fallback to A) | 1 | M10 (fallback selects A) |
+| N30 | B's log row moved to `effective_from` 2026-12-15T06:00:00Z (after A's, before B's `approved_at`), and d9, d10 re-bound to the new 2-line prefix | RETROACTIVE on d9, d10 (B is backdated, so A applies); d1-d8 RECONSTRUCTED | 1 | M3 (accepting backdating selects B) |
+
+Why N2b missed M3, written out: N2b backdates B to before A's `effective_from`, so even an examiner that accepts the
+backdated B still selects A (the later `effective_from`) and reports RETROACTIVE for the wrong reason. N30 backdates B
+only to a time after A's, where accepting it changes the selection.
+
+**Rival arm, observed (reported, not scored).** Its registered expectation was wrong on six controls: it does not give
+the required verdicts on N2a, N7, N13, N15, N21 and N23, because a frozen current policy re-judges the honest past
+decisions d3 (a declared `files` drift under A) and d7 (a supersession under A) as DIVERGENT under B in every control.
+The rival does not only miss retroactive changes; it convicts honest decisions made under an earlier policy.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5), at Chad Edward Holland's direction → human validation: not
+performed → human responsibility: Chad Edward Holland. Review level: direction only.
