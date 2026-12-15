@@ -2174,3 +2174,76 @@ CONTRIBUTOR REPORTED and cannot be checked from here. ChatGPT's examiner source 
 SHA-256 is `292ab72add319cda40ef8a543c1c821981235bd631f861972945e03f03c46198`); until it is, the agreement can be
 re-checked against the report, not re-run. ChatGPT's own comparison and its review of the implementation are still to
 come. **VERDICT 7 of 7 as registered.**
+
+### Amendment 10, clarification C4 — false successes found by ChatGPT's build audit (appended 2026-12-15, after library/chatgpt/023; registered against the build at `25486ed` before any repair)
+
+**What broke.** P16-P7 stands: the two examiners agree on all 32 fixture cases (ChatGPT's own comparison: 548 of 548
+rows). But ChatGPT's (OpenAI) audit of the build found inputs outside the registered controls where examiner 1 returns
+**exit 0 or RECONSTRUCTED when it must fail**, and where librarian 1.12's catalogue disagrees with the examiner. Claude
+re-ran the first one before writing this (deleting the final LF of the base policy log: exit 0, d9 and d10
+RECONSTRUCTED). The 7 of 7 above, the 8 of 11 and the 11 of 11 stay as recorded; these are new controls against the
+same build, and the examiner is **not** described as fail-closed until they hold. ChatGPT's note and the three programs it
+supplied (its blind examiner `independent_p16.py`, SHA-256 `292ab72a…c46198`, and its probe and comparison scripts) are
+kept verbatim, each hash checked, in `results/note082/a10/chatgpt_023/`, as evidence, not production code.
+
+**Rule changes (C4 governs where it differs from C1-C3).**
+1. **Exact bytes.** The legacy digest and every `plog` digest are taken over the original byte range of the file; each
+   covered line must end with its own LF, or the verdict is TAMPERED_LEGACY (ledger prefix) or TAMPERED (log prefix).
+   A ledger line after the boundary without a final LF is MALFORMED.
+2. **Exact schema.** Integers are JSON integers, not booleans; `outcome`, `reason` and `decision` are strings; every
+   `at`, `effective_from` and `approved_at` matches `YYYY-MM-DDTHH:MM:SSZ`; a QUARANTINE `entry` has a `check` object.
+   Anything else is MALFORMED. A log row with a bad time or shape is a provably invalid activation. A stored artifact
+   whose bytes hash correctly but do not parse to the expected shape is MALFORMED, never a traceback.
+3. **Failed decisions change nothing, and their dependents are BLOCKED.** A decision that is not RECONSTRUCTED (any
+   verdict, MALFORMED with a readable id included) is not applied to the examiner's state and taints every entry it
+   names (`id`, and `by` for a SUPERSEDE). A later decision naming a tainted entry is BLOCKED (after steps 1-5). A
+   BLOCKED decision taints nothing further. So a failed RESOLVE leaves the review open, and a failed ADMIT leaves the
+   entry unadmitted. **This changes registered expectations**, listed below; the originals stay above, superseded.
+4. **One eligibility rule, writer and examiner.** An entry may be re-checked, superseded or used as a successor only if
+   it is admitted, not superseded, not held and not rejected (RESOLVE REJECT included). The librarian's fold reports any
+   held entry, quarantined or admitted, as REVIEW_REQUIRED, and a RESOLVE REJECT clears admission. `recheck_admitted` and
+   `admit_pending`'s supersession use the same rule.
+5. **Code trust.** The contract carries `code_allowlist`, the SHA-256 values of librarian sources the owner accepts. The
+   examiner verifies selection and approval first and executes pinned code only if its hash is on the allowlist;
+   otherwise the verdict is UNTRUSTED_CODE and the code is not executed. Running accepted code in an isolated process is
+   a door, not done here.
+6. **Planned deviation on Amendment 9's harness.** The fold change (point 4) would change A9's recorded P15-P3 state
+   `QUARANTINE` for an entry held at admission. `scripts/note082_a9.py`'s fold calls pass `durable=False` (1.11
+   reporting); its digests must stay as recorded (selftest `688bcae5…bd532`, full `1610b388…41b955`).
+
+**Changed expectations on registered controls (point 3):** N1 and N4: d9 BLOCKED (e3's admission d6 failed). N3: d7
+BLOCKED. N7: d3 and d7 BLOCKED. N13: d7 and d9 BLOCKED. N21: d9 BLOCKED. N22: d3 and d7 BLOCKED. Everything else in
+C1-C3 stands.
+
+**New controls (from ChatGPT's probes; each from the base unless stated).**
+
+| Control | Change | Required verdict | Exit |
+|---|---|---|---|
+| N31 | the policy log's final LF deleted | TAMPERED on d9, d10 | 1 |
+| N32 | legacy-only ledger (2 records) with its final LF deleted | TAMPERED_LEGACY | 1 |
+| N33 | d1's `plog` count written as `true` | MALFORMED on d1; BLOCKED on d2, d3, d7 | 1 |
+| N34 | d2's `outcome` written as the integer 42 | MALFORMED on d2; BLOCKED on d3, d7 | 1 |
+| N35 | d9's `at` written as `not-a-date` | MALFORMED on d9 | 1 |
+| N36 | N5, then a separately admitted P3 entry e9 (same source, command and line, other claim) superseded by e2 | INVALID_RESOLVE on d5; e9's ADMIT RECONSTRUCTED; BLOCKED on the SUPERSEDE | 1 |
+| N37 | `policy` removed from d5, then a CHECK PASS of e2 appended | MISSING on d5; BLOCKED on the CHECK | 1 |
+| N38 | a legal CHECK REVIEW of e2, a listed RESOLVE REJECT of it, then e9 admitted and superseded by e2 | the CHECK, the RESOLVE and e9's ADMIT RECONSTRUCTED; DIVERGENT on the SUPERSEDE (e2 is rejected) | 1 |
+| N39 | a policy D, validly approved and activated, whose pinned librarian source is off the allowlist and would write a marker file if executed; d10 re-pinned to D with its `plog` rebound | UNTRUSTED_CODE on d10, and no marker file | 1 |
+
+**New prediction P16-P8 (the writer's state, librarian fold and eligibility).** Base: e4 REVIEW_REQUIRED. N16: e4
+REVIEW_REQUIRED. N17: e4 REJECTED. N38's ledger with a clean observation of e2: `recheck_admitted` writes no CHECK for
+e2, and `admit_pending` supersedes nothing by or of it.
+
+**Claims narrowed and records corrected.** N11's policy C does not differ in code from B; holds are enforced by the
+examiner itself, so no policy can legalise re-admitting a held entry, and N11 tests time binding only. N20's registered
+text says e3; the fixture supersedes e2 (the live entry a reference-only change can be tested on); the text was wrong.
+N16 and N17 share a verdict digest by design; P16-P8 adds their state checks.
+
+**Planted defects, added (C-BUILD):** M12 hash the reconstructed lines instead of the original bytes; M13 accept a
+boolean as an integer; M14 apply a failed RESOLVE; M15 let a rejected entry be a successor; M16 execute code off the
+allowlist.
+
+**Sabotage.** As registered; it must also miss N31 and N39.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5), at Chad Edward Holland's direction, from ChatGPT's (OpenAI)
+library/chatgpt/023 → human validation: not performed → human responsibility: Chad Edward Holland. Review level:
+direction only.
