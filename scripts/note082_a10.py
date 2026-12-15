@@ -34,7 +34,7 @@ EXAMINER = os.path.join(ROOT, "library", "examiner.py")
 OBS7 = os.path.join(ROOT, "results", "note082", "a7", "observations.json")
 # W4 pin (appended after the C3 run, 6ee3744): exit 0 only on the recorded outcome. P16-P6 adds one HELD.
 RECORDED = {"base_digest": "57267795ddd7507e9b05b5146bd2aad268ad75fce2a8fafad41be3e86e74c36c",
-            "record_digest": "062bbf9e884aa883f082cc0984ee5405ba791f4b6bce94d973214a2b7e22635e"}  # C4 (13d2115e under C3)
+            "record_digest": "3ab4a5b0ecda9c1ec2fa5323eac3f5b373250b82efc5aad68dad70e1ea659d8c"}  # C5 (062bbf9e under C4, 13d2115e under C3)
 SABOTAGE_MUST_MISS = ["N1", "N2b", "N3", "N7", "N10", "N11", "N27", "N31", "N39"]  # C4 adds N31, N39
 RIVAL_GIVES = ["N1", "N2a", "N4", "N7", "N10", "N13", "N14", "N15", "N21", "N23", "N25"]
 RIVAL_MISSES = ["N2b", "N3", "N11", "N27"]
@@ -262,6 +262,23 @@ MUTANTS = [  # registered in Amendment 10 (M1-M7), C1 (M8-M11) and C4 (M12-M16);
        's.update(held=False, review=None, rejected=True)')], None),
     ("M16 execute code off the allowlist", "examiner",
      '        if self.mode != "sabotage" and csha not in self.allow:', '        if False:'),
+    # C5 (1878567): targets in examiner 3
+    ("M17 allow id = by", "examiner",
+     '            if rec["by"] == eid:  # C5 point 3: two distinct entries\n                return "DIVERGENT"\n', ''),
+    ("M18 judge the successor with plain judge instead of strict admission", "examiner",
+     '            if M.admission(new["check"], Replay(ob), kind=new.get("kind"), strict=True)[0] != "ADMIT":',
+     '            if M.judge(new["check"], {k2: v for k2, v in ob.items() if k2 != "key"}, new_line) != "PASS":'),
+    ("M19 accept any URL that starts with https://", "examiner",
+     '    return u.scheme in ("http", "https") and bool(u.netloc)', '    return x.startswith(("http://", "https://"))'),
+    ("M20 accept a snapshot without its schema fields", "examiner",
+     '        if not valid_snapshot(snap):\n            return "MALFORMED", None',
+     '        if not isinstance(snap, dict):\n            return "MALFORMED", None'),
+    ("M21 match timestamps with re.match and $", "examiner",
+     [('    if not (isinstance(x, str) and TS.fullmatch(x)):', '    if not (isinstance(x, str) and TS.match(x)):'),
+      ('    try:\n        datetime.strptime(x, "%Y-%m-%dT%H:%M:%SZ")\n    except ValueError:\n        return False\n'
+       '    return True\n\n\ndef url_ok', '    return True\n\n\ndef url_ok')], None),
+    ("M22 skip nested declaration validation", "examiner",
+     '    for k, fields in snap["mutable"].items():', '    for k, fields in []:'),
 ]
 
 
@@ -288,6 +305,7 @@ def mutants():
         killed += bool(caught)
         print("%s: %s" % (name, ("caught by " + "; ".join(caught)) if caught else "SURVIVED"))
     print("MUTANTS killed %d of %d" % (killed, len(MUTANTS)))
+    print("P16-P9 tracebacks during planted-defect runs: %s" % (CRASHES or "none"))
     return 0 if killed == len(MUTANTS) else 1
 
 

@@ -7,7 +7,8 @@ by the cited policy, by hash, and executes it only when the contract's owner-set
 
 Registered in research_notes/note082_veritas_library.md: Amendment 10 (b8f97ea), clarifications C1 (a878340),
 C2 (aca131d), C3 (5e74d3c) and C4 (f94fef5), before the code each governs. Where they differ, the later governs.
-Examiner 1 (653d8c6) is kept in history; examiner 2 is its repair under C4.
+Examiner 1 (653d8c6) and examiner 2 (84f7a70) are kept in history; examiner 3 is the repair under C5: declared
+schemas checked first, and any exception while judging becomes the verdict ERROR, never a traceback.
 
   python library/examiner.py CONTRACT.json [--sabotage | --rival] [--json]
 
@@ -22,8 +23,10 @@ import os
 import re
 import sys
 import types
+from datetime import datetime
+from urllib.parse import urlsplit
 
-VERSION = "examiner 2"
+VERSION = "examiner 3"
 DECISIONS = ("ADMIT", "REJECT", "CHECK", "SUPERSEDE", "RESOLVE")
 EVENTS = ("QUARANTINE",) + DECISIONS
 REQUIRED = {"ADMIT": ("policy", "plog", "obs"), "REJECT": ("policy", "plog", "obs"), "CHECK": ("policy", "plog", "obs"),
@@ -47,7 +50,73 @@ def is_int(x):
 
 
 def is_ts(x):
-    return isinstance(x, str) and bool(TS.match(x))
+    """C5 point 1: the whole string, and a real UTC date and time."""
+    if not (isinstance(x, str) and TS.fullmatch(x)):
+        return False
+    try:
+        datetime.strptime(x, "%Y-%m-%dT%H:%M:%SZ")
+    except ValueError:
+        return False
+    return True
+
+
+def url_ok(x):
+    """C5 point 2: scheme http or https and a non-empty host (declared, not authenticated)."""
+    if not isinstance(x, str):
+        return False
+    try:
+        u = urlsplit(x)
+    except ValueError:
+        return False
+    return u.scheme in ("http", "https") and bool(u.netloc)
+
+
+CHECK_FIELDS = {"reproduce": (("cmd", list), ("expect_line", str)), "file_contains": (("path", str), ("text", str)),
+                "api_field": (("url", str), ("field", str), ("equals", str)), "exists": ()}
+
+
+def valid_entry(e):
+    """C5 point 1: a QUARANTINE entry's declared shape."""
+    if not isinstance(e, dict) or not all(isinstance(e.get(k), str) for k in ("kind", "claim", "title")):
+        return False
+    src, chk = e.get("source"), e.get("check")
+    if not (isinstance(src, dict) and isinstance(src.get("ref"), str) and isinstance(src.get("url"), str)):
+        return False
+    if not (isinstance(chk, dict) and chk.get("type") in CHECK_FIELDS):
+        return False
+    for f, t in CHECK_FIELDS[chk["type"]]:
+        if not isinstance(chk.get(f), t):
+            return False
+    if chk["type"] == "reproduce" and not (chk["cmd"] and all(isinstance(x, str) for x in chk["cmd"])):
+        return False
+    return True
+
+
+SNAPSHOT_KEYS = {"schema", "rule", "librarian_sha256", "mutable", "resolvers", "approved_by", "approval_ref",
+                 "approved_at"}
+
+
+def valid_snapshot(snap):
+    """C5 point 1: exactly the registered policy snapshot fields, typed, declarations included."""
+    if not isinstance(snap, dict) or set(snap) != SNAPSHOT_KEYS or snap["schema"] != "note082-policy/1":
+        return False
+    if not (isinstance(snap["rule"], str) and isinstance(snap["librarian_sha256"], str)
+            and re.fullmatch(r"[0-9a-f]{64}", snap["librarian_sha256"])):
+        return False
+    if not (isinstance(snap["resolvers"], list) and all(isinstance(x, str) for x in snap["resolvers"])):
+        return False
+    if not (isinstance(snap["approved_by"], str) and url_ok(snap["approval_ref"]) and is_ts(snap["approved_at"])):
+        return False
+    if not isinstance(snap["mutable"], dict):
+        return False
+    for k, fields in snap["mutable"].items():
+        if not (isinstance(k, str) and isinstance(fields, list)):
+            return False
+        for f in fields:
+            if not (isinstance(f, dict) and set(f) <= {"unit", "min", "at"} and isinstance(f.get("unit"), str)
+                    and (f.get("min") is None or is_int(f.get("min"))) and is_int(f.get("at", 0))):
+                return False
+    return True
 
 
 def frame(raw):
@@ -106,8 +175,7 @@ class Store:
         err, snap = self._json("policy_dir", pid)
         if err:
             return err, None
-        if not (isinstance(snap, dict) and isinstance(snap.get("librarian_sha256"), str)
-                and isinstance(snap.get("mutable", {}), dict) and isinstance(snap.get("resolvers", []), list)):
+        if not valid_snapshot(snap):
             return "MALFORMED", None
         return None, snap
 
@@ -147,10 +215,7 @@ def activation_status(row_bytes, store, approvers):
     err, snap = store.policy(r["id"])
     if err:
         return err, r
-    ref = snap.get("approval_ref")
-    if snap.get("approved_by") not in approvers or not (isinstance(ref, str) and ref.startswith(("http://", "https://"))):
-        return "invalid", r
-    if not is_ts(snap.get("approved_at")):
+    if snap.get("approved_by") not in approvers or not url_ok(snap.get("approval_ref")):
         return "invalid", r
     if r["effective_from"] < r["at"] or r["effective_from"] < snap["approved_at"]:
         return "invalid", r
@@ -182,8 +247,7 @@ def malformed(rec):
     if not is_ts(rec.get("at")):
         return True
     if rec["event"] == "QUARANTINE":
-        e = rec.get("entry")
-        return not (isinstance(e, dict) and isinstance(e.get("check"), dict))
+        return not valid_entry(rec.get("entry"))
     for f in STRINGS:
         if f in rec and rec[f] is not None and not isinstance(rec[f], str):
             return True
@@ -268,7 +332,7 @@ class Examiner:
                              "UNPINNED" if boundary_ok else "TAMPERED_LEGACY"])
                 continue
             if rec is None or not term or malformed(rec):
-                if isinstance(rec, dict) and rec.get("event") in DECISIONS:
+                if isinstance(rec, dict) and rec.get("event") in EVENTS:  # C5: a malformed QUARANTINE taints too
                     for x in names(rec):
                         self._state(x)["tainted"] = True
                 ev = rec.get("event") if isinstance(rec, dict) and isinstance(rec.get("event"), str) else None
@@ -280,7 +344,10 @@ class Examiner:
                 rows.append([idx, "QUARANTINE", rec["id"], "RECORD"])
                 continue
             decisions += 1
-            v = self.judge(rec, idx, max_n)
+            try:
+                v = self.judge(rec, idx, max_n)
+            except Exception:  # C5 point 4: fail closed, never a traceback
+                v = "ERROR"
             if is_int((rec.get("plog") or [None])[0]):
                 max_n = max(max_n, rec["plog"][0])
             if v == OK:
@@ -380,8 +447,7 @@ class Examiner:
         if k == "RESOLVE":
             if not s["held"] or rec["review"] != s["review"]:
                 return "INVALID_RESOLVE"
-            ref = rec["approval_ref"]
-            if rec["by"] not in snap.get("resolvers", []) or not ref.startswith(("http://", "https://")):
+            if rec["by"] not in snap.get("resolvers", []) or not url_ok(rec["approval_ref"]):
                 return "INVALID_RESOLVE"
             if rec["decision"] not in ("ADMIT", "REJECT", "KEEP_REVIEW"):
                 return "INVALID_RESOLVE"
@@ -389,6 +455,8 @@ class Examiner:
         if s["held"] or s["superseded"] or s["rejected"]:
             return "DIVERGENT"
         if k == "SUPERSEDE":
+            if rec["by"] == eid:  # C5 point 3: two distinct entries
+                return "DIVERGENT"
             new = self.entries.get(rec["by"])
             ns = self._state(rec["by"])
             if new is None or not self._live(s) or not self._live(ns):
@@ -400,7 +468,8 @@ class Examiner:
                 return "DIVERGENT"
             if M.finding_key(e, source=True) is None or M.finding_key(e, source=True) != M.finding_key(new, source=True):
                 return "DIVERGENT"
-            if M.judge(new["check"], {k2: v for k2, v in ob.items() if k2 != "key"}, new_line) != "PASS":
+            # C5 point 3: the successor must be admissible, strictly, on the cited observation
+            if M.admission(new["check"], Replay(ob), kind=new.get("kind"), strict=True)[0] != "ADMIT":
                 return "DIVERGENT"
             return OK if M.strict_equivalent(chk.get("cmd"), old_line, new_line, decl) else "DIVERGENT"
         replay = Replay(ob)

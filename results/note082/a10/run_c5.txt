@@ -1,0 +1,67 @@
+note082 A10 | librarian 1.13 | examiner 3
+  P16-P1 base: exit 0; {"RECONSTRUCTED": 10, "RECORD": 5, "UNPINNED": 2}; misses none
+  P16-P2 N1   exit 1  [[7, "TAMPERED"], [8, "TAMPERED"], [9, "TAMPERED"], [10, " as registered
+  P16-P2 N2a  exit 1  [[15, "TAMPERED"], [16, "TAMPERED"]]                       as registered
+  P16-P2 N2b  exit 1  [[15, "RETROACTIVE"], [16, "RETROACTIVE"]]                 as registered
+  P16-P2 N3   exit 1  [[9, "RETROACTIVE"], [13, "BLOCKED"]]                      as registered
+  P16-P2 N4   exit 1  [[7, "MISSING"], [8, "MISSING"], [9, "MISSING"], [10, "MIS as registered
+  P16-P2 N5   exit 1  [[11, "INVALID_RESOLVE"]]                                  as registered
+  P16-P2 N6   exit 1  [[11, "INVALID_RESOLVE"]]                                  as registered
+  P16-P2 N7   exit 1  [[7, "TAMPERED"], [8, "TAMPERED"], [9, "BLOCKED"], [13, "B as registered
+  P16-P2 N8   exit 1  [[17, "DIVERGENT"]]                                        as registered
+  P16-P2 N9   exit 1  [[21, "DIVERGENT"]]                                        as registered
+  P16-P2 N10  exit 1  [[7, "TAMPERED"], [8, "TAMPERED"], [9, "TAMPERED"], [10, " as registered
+  P16-P2 N11  exit 1  [[17, "DIVERGENT"]]                                        as registered
+  P16-P2 N12  exit 0  []                                                         as registered
+  P16-P2 N13  exit 1  [[12, "MISSING"], [13, "BLOCKED"], [15, "BLOCKED"]]        as registered
+  P16-P2 N14  exit 1  [[7, "MISSING"], [8, "MISSING"], [9, "MISSING"], [10, "MIS as registered
+  P16-P2 N15  exit 1  [[0, "TAMPERED_LEGACY"], [1, "TAMPERED_LEGACY"]]           as registered
+  P16-P2 N16  exit 0  []                                                         as registered
+  P16-P2 N17  exit 0  []                                                         as registered
+  P16-P2 N18  exit 1  [[18, "INVALID_RESOLVE"]]                                  as registered
+  P16-P2 N19  exit 1  [[17, "DIVERGENT"]]                                        as registered
+  P16-P2 N20  exit 1  [[19, "DIVERGENT"]]                                        as registered
+  P16-P2 N21  exit 1  [[13, "TAMPERED"], [15, "BLOCKED"]]                        as registered
+  P16-P2 N22  exit 1  [[8, "DIVERGENT"], [9, "BLOCKED"], [13, "BLOCKED"]]        as registered
+  P16-P2 N23  exit 1  [[17, "MALFORMED"]]                                        as registered
+  P16-P2 N24  exit 1  [[15, "DIVERGENT"]]                                        as registered
+  P16-P2 N25  exit 1  [[2, "MALFORMED"]]                                         as registered
+  P16-P2 N26  exit 1  [[17, "DIVERGENT"]]                                        as registered
+  P16-P2 N27  exit 1  [[16, "RETROACTIVE"]]                                      as registered
+  P16-P2 N28  exit 0  []                                                         as registered
+  P16-P2 N29  exit 1  [[15, "MISSING"], [16, "MISSING"]]                         as registered
+  P16-P2 N30  exit 1  [[15, "RETROACTIVE"], [16, "RETROACTIVE"]]                 as registered
+  P16-P2 N31  exit 1  [[15, "TAMPERED"], [16, "TAMPERED"]]                       as registered
+  P16-P2 N32  exit 1  [[0, "TAMPERED_LEGACY"], [1, "TAMPERED_LEGACY"]]           as registered
+  P16-P2 N33  exit 1  [[7, "MALFORMED"], [8, "BLOCKED"], [9, "BLOCKED"], [13, "B as registered
+  P16-P2 N34  exit 1  [[8, "MALFORMED"], [9, "BLOCKED"], [13, "BLOCKED"]]        as registered
+  P16-P2 N35  exit 1  [[15, "MALFORMED"]]                                        as registered
+  P16-P2 N36  exit 1  [[11, "INVALID_RESOLVE"], [19, "BLOCKED"]]                 as registered
+  P16-P2 N37  exit 1  [[11, "MISSING"], [17, "BLOCKED"]]                         as registered
+  P16-P2 N38  exit 1  [[21, "DIVERGENT"]]                                        as registered
+  P16-P2 N39  exit 1  [[16, "UNTRUSTED_CODE"]]                                   as registered
+  P16-P2 N40  exit 1  [[17, "DIVERGENT"]]                                        as registered
+  P16-P2 N41  exit 1  [[19, "DIVERGENT"]]                                        as registered
+  P16-P2 N42  exit 0  []                                                         as registered
+  P16-P2 N43  exit 1  [[11, "INVALID_RESOLVE"]]                                  as registered
+  P16-P2 N44  exit 1  [[15, "MALFORMED"], [16, "MALFORMED"]]                     as registered
+  P16-P2 N45  exit 1  [[15, "MALFORMED"], [16, "MALFORMED"]]                     as registered
+  P16-P2 N46  exit 1  [[15, "MALFORMED"]]                                        as registered
+  P16-P2 N47  exit 1  [[2, "MALFORMED"], [7, "BLOCKED"], [8, "BLOCKED"], [9, "BL as registered
+  base summary digest 57267795ddd7507e9b05b5146bd2aad268ad75fce2a8fafad41be3e86e74c36c
+  P16-P3 committed ledger: 1491 events, 1116 decisions; UNPINNED 1491; RECONSTRUCTED 0; exit 3
+  P16-P4 {"clean_1.11": ["ADMIT"], "clean_1.12": [], "listed_state": "FRESH", "review": ["REVIEW"], "unlisted": false}
+  P16-P5 entries whose state differs 1.12 vs 1.11 on Amendment 7's observations: 0 []
+  P16-P8 {"N38_recheck_e2": 0, "N38_supersede_e2": 0, "e4": {"N16": "REVIEW_REQUIRED", "N17": "REJECTED", "base": "REVIEW_REQUIRED"}}
+  P16-P9 tracebacks in this run: none
+  P16-P1  HELD
+  P16-P2  HELD
+  P16-P3  HELD
+  P16-P4  HELD
+  P16-P5  HELD
+  P16-P6  NOT RUN
+  P16-P7  NOT RUN
+  P16-P8  HELD
+  P16-P9  HELD
+VERDICT 7 of 9 as registered
+DIGEST 3ab4a5b0ecda9c1ec2fa5323eac3f5b373250b82efc5aad68dad70e1ea659d8c
