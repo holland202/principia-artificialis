@@ -1144,3 +1144,95 @@ the first), or anything about `api_field` sources being revised.
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) registered (`3f5c253`), built, ran and wrote these
 results at Chad Edward Holland's direction on 2026-12-14 → human validation: not performed → human
 responsibility: Chad Edward Holland. Review level: direction only.
+
+## Amendment 8 — P14: a fail-closed guard on which numbers may drift (REGISTERED 2026-12-14, nothing built or run)
+
+**Base.** Branch `claude/evolve-20261214-p13-supersede` at `cba081f` (Amendment 7, librarian 1.9, PR #237, held
+from main). This section is the registration. It is committed alone. Nothing below is built or run at this commit.
+
+**Why.** ChatGPT (OpenAI) showed in note library/chatgpt/016, and Claude reproduced (library/claude/018), that
+librarian 1.9's DRIFTED is syntactic: `0.01 (limit 0.05)` -> `0.99 (limit 0.05)` and
+`(13 repos, 559 files)` -> `(0 repos, 0 files)` both count as harmless drift. Librarian 1.8's exact match would
+have failed both. 1.9 removed a tripwire. PR #237 stays held until this guard holds.
+
+**The rule, fixed now (librarian 1.10).**
+1. **Declared mutable fields.** A new file `library/mutable.json` maps a finding key (script path and prediction
+   id, as `"scripts/<name>.py P<n>"`) to a list of fields, each `{"unit": <word>, "min": <number>}`. A digit run
+   is *declared* if the next word after it is one of that key's units. Nothing is declared by default. This
+   amendment declares exactly one key: `scripts/note058_reference.py P2` with `repos` (min 1) and `files`
+   (min 1), because note058 P2 counts a growing estate.
+2. **`guard_class(kind, cmd, expected, obs)`** returns PASS, DRIFTED, REVIEW_REQUIRED, FAILED or UNREACHABLE:
+   UNREACHABLE and PASS as before; FAILED for a fact, a non-zero exit, an expected line that is not a finding,
+   or when no printed line has the same prediction id and the same verdict word. Otherwise, with those
+   candidate lines: DRIFTED only if exactly one candidate equals the expected line after masking the declared
+   fields only, and every declared value in it is at or above its minimum. Any other case (an undeclared number
+   changed, a declared value below its minimum, more than one candidate, or the words changed) is
+   REVIEW_REQUIRED: not FRESH, not FAILED, needs a person.
+3. **Re-check** writes `CHECK` outcome `DRIFT` or `REVIEW` from `guard_class` when `judge` fails. `REVIEW` folds
+   to the state REVIEW_REQUIRED, ranked after DRIFTED and before UNREACHABLE.
+4. **Supersession is narrowed.** Admitting a finding supersedes an older live finding with the same key only if
+   their two expected lines are equivalent under the same declared-field rule (same id, same verdict word,
+   equal after masking declared fields, new values at or above the minimums). A changed verdict, an undeclared
+   number or different words never supersede: the old entry stays live, and its re-check shows the change.
+5. Version string `librarian 1.10`; `catalog.json` is refolded in the same change (Amendment 7's lesson).
+6. **Deviation planned on Amendment 7's harness.** Under 1.10, A7's constructed P13-P1 case (an undeclared
+   `5 of 7` -> `6 of 7`) is REVIEW_REQUIRED by design, so `note082_a7.py --selftest` would exit 1 and A7 would
+   stop being a replay of 1.9. One change keeps it a replay: A7 passes `guard=False` (1.9 behaviour) to
+   `recheck_admitted` and `admit_pending`. Its two self-test digests must stay
+   `3b9d79fa0e6283df278810187e890720353d9b44b6e7314f88b170e04ea14732` (selftest) and
+   `3e1c378e9a8fbd5b5b5e405736385d505a326ad5057bbc4b21950e2709c4c620` (selftest --sabotage), measured at `cba081f`
+   before this registration.
+
+**Predictions.**
+- **P14-P1 (the guard, constructed, 11 cases).** With note058-style units declared (`repos`, `files`, min 1)
+  for key K and nothing declared for key U:
+
+  | Case | Key | Expected line | Printed | Expected class |
+  |---|---|---|---|---|
+  | g1 | K | `P2: CONFIRMED -- x (13 repos, 559 files)` | `... (14 repos, 602 files)` | DRIFTED |
+  | g2 | K | same | `... (0 repos, 0 files)` | REVIEW_REQUIRED |
+  | g3 | U | `P5: HELD -- error rate 0.01 (limit 0.05)` | `... 0.99 (limit 0.05)` | REVIEW_REQUIRED |
+  | g4 | K | `P2: CONFIRMED -- x (13 repos, 559 files, limit 5)` | `... limit 6)` | REVIEW_REQUIRED |
+  | g5 | K | g1's line | `P2: REFUTED -- x (13 repos, 559 files)` | FAILED |
+  | g6 | K | g1's line | the line absent | FAILED |
+  | g7 | K | g1's line | g1's drifted line, exit 1 | FAILED |
+  | g8 | K (fact) | `VERDICT 6 of 6 as registered` | `VERDICT 5 of 6 as registered` | FAILED |
+  | g9 | K | g1's line | two lines, both g1-style drift | REVIEW_REQUIRED |
+  | g10 | K | g1's line | the identical line | PASS |
+  | g11 | K | g1's line | `P2: CONFIRMED -- y (13 repos, 559 files)` | REVIEW_REQUIRED |
+- **P14-P2 (supersession, constructed).** Admitting a new finding with key K supersedes an admitted K entry
+  when its line is a declared drift (s1: 1 SUPERSEDE), but not when the verdict changed (s2), an undeclared
+  number differs (s3, key U), or the script differs (s4): 0 SUPERSEDE each. Running admission again on the
+  resulting ledger appends no ADMIT and no SUPERSEDE (s5, idempotent).
+- **P14-P3 (the real case, seen data).** Replaying Amendment 7's recorded observations
+  (`results/note082/a7/observations.json`, seen) with the declaration: note058 P2 ends with 1 live FRESH entry
+  and 3 SUPERSEDED, exactly 3 SUPERSEDE events appended.
+- **P14-P4 (without the declaration).** Same replay with an empty `mutable.json`: 0 SUPERSEDE; the 3 old
+  note058 P2 entries get CHECK REVIEW and fold to REVIEW_REQUIRED; 4 live entries.
+- **P14-P5 (no collateral).** Every other entry's state under 1.10 equals its state under 1.8 on the same
+  observations.
+- **P14-P6 (append-only).** The simulated ledger begins with the committed 1491 events unchanged.
+- **P14-P7 (old replays).** With librarian 1.10 and the refolded catalogue: `note082_reference.py` (run 1 and
+  `--set a1`), `note082_a4.py`, `note082_a5.py` and `note082_a6.py --selftest` exit 0 and their `--sabotage`
+  exit 1; `note082_a7.py --selftest` and `--selftest --sabotage` print the two digests above.
+
+**Sabotage.** `--sabotage` turns the guard off (1.9 behaviour). P14-P1 must be REFUTED (g2, g3, g4, g9 and g11
+become DRIFTED) and P14-P2 REFUTED (s3 supersedes); exit 1.
+
+**Simplest rival (M14).** No drift at all (1.8 exact match) is safe on g2-g4 but leaves note058 P2 with 3
+FAILED entries and 4 live. This is the 1.8 arm of P14-P5 and of Amendment 7.
+
+**Pre-mortem.** The unit rule may misread a line where the unit is not the next word (for example
+`files: 559`); such a change would be REVIEW_REQUIRED, which is safe but noisy. A real script might print two
+lines with the same prediction id (g9 makes that REVIEW_REQUIRED; if note058 does, P14-P3 is REFUTED). The A7
+edit may change a digest if `guard=False` is not exactly 1.9 behaviour; that is P14-P7 and would be reported.
+
+**Limits.** Declarations are written by hand and are themselves claims; a wrong declaration lets a real change
+through as drift. Self-tested only (Claude); the real case is seen data. NOT VALIDATED on the S25.
+
+**Open doors (M15).** Who may write `mutable.json`, and how a declaration is reviewed; the arXiv title
+revisions; c8 (UNRUN lines); P9 on or after 2027-01-04.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) registered this at Chad Edward Holland's direction
+(2026-12-14) → human validation: not performed → human responsibility: Chad Edward Holland. Review level:
+direction only. Review to be requested from ChatGPT before merge.
