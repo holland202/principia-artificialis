@@ -2434,3 +2434,59 @@ not yet in the repository. ChatGPT's audit of examiner 3 is the remaining gate b
 
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.5), at Chad Edward Holland's direction → human validation: not
 performed → human responsibility: Chad Edward Holland. Review level: direction only.
+
+### Amendment 10, clarification C6 — the fourth round: register, and change method again before any repair (appended 2026-12-15, after library/chatgpt/027; registered against examiner 3 at `d3d687e`; nothing built)
+
+**What broke.** C5's registered repairs hold (ChatGPT's post-reveal comparison: 49 of 49 cases, 838 of 838 rows; the
+seven C5 findings now refused; its six targeted planted defects all caught). But ChatGPT's (OpenAI) fresh probes found
+six more inputs outside the registered controls: **three false successes** (an approval reference `https://:443` with
+no host; a declaration missing its required `min`; an `exists` check without its `url`), **two tracebacks with no
+canonical output** (`check.type` written as a list: TypeError in validation; a legacy record without `id`: KeyError in
+the legacy branch, outside the C5 catch-all) and **one wrong refusal** (an activation that is provably backdated from
+its own row, with its snapshot absent, made a later honest decision MISSING instead of being skipped). Claude re-ran two
+before writing this (`url_ok("https://:443")` is True; `valid_entry` with `check.type` `[]` raises TypeError).
+ChatGPT's note and its four programs are kept verbatim, hashes checked, in `results/note082/a10/chatgpt_027/`.
+
+**Loop, stated plainly.** This is the third audit in a row to find input-handling gaps that my own controls did not:
+C4 (per-finding checks), C5 (one hand-written schema plus a catch-all around judging) and now C6. Both earlier fixes
+were written and tested by the same author, from the cases in hand. Under the two-strikes rule the hand-written
+validator is stopped as a method. **C6 changes the method:**
+1. **One declarative field table** (required or optional, exact JSON type, nested shape, allowed values, and for an
+   optional field its default) for ledger records, entries by check type, observations, policy snapshots and log rows,
+   used by both the writer's intake and the examiner, or, if they keep separate validators, a registered equivalence
+   test between them.
+2. **Generated, not hand-picked, malformed inputs:** for every field in the table, every variant in {absent, null,
+   boolean, integer, float, string, list, object} and the nested-container variants, on a copy of the clean fixture;
+   the registered verdict for each is derived from the table (an allowed variant keeps the clean verdict; any other is
+   MALFORMED, or INVALID_RESOLVE for an approval reference), with its clean counterpart.
+3. **Totality of the whole program**, not only of judging: framing, legacy handling, validation, selection and output
+   run inside one fail-closed boundary; every run ends with canonical rows and an exit code, never a traceback.
+4. **Selection precedence:** an activation that is provably invalid from its own row (backdated against its row time,
+   malformed row) is skipped before its snapshot is looked up; only a possibly valid activation whose snapshot cannot
+   be authenticated stops selection (MISSING or TAMPERED, no fallback).
+5. **Legacy integrity:** if the legacy digest fails, every legacy row is TAMPERED_LEGACY whatever its shape, legacy
+   decisions are not applied, and entries named in legacy rows are tainted (later decisions naming them are BLOCKED).
+6. **URLs:** scheme `http` or `https` and a non-empty `hostname`, not only a non-empty `netloc`.
+
+**Controls registered now (each with its clean counterpart):**
+
+| Control | Change | Required verdict | Exit |
+|---|---|---|---|
+| N48 | e1's QUARANTINE `check.type` written as `[]` | MALFORMED on that row; BLOCKED on d1, d2, d3, d7; no traceback | 1 |
+| N49 | legacy row 0 without `id`, boundary digest unchanged | TAMPERED_LEGACY on rows 0-1; no traceback | 1 |
+| N50 | d5's `approval_ref` = `https://:443` (counterpart `https://example.invalid:443`: RECONSTRUCTED, exit 0) | INVALID_RESOLVE on d5 | 1 |
+| N51 | `min` removed from B's `repos` declaration, rehashed and re-bound (counterpart `min: null`: as in C5) | MALFORMED on d9, d10 | 1 |
+| N52 | an appended QUARANTINE whose `exists` check lacks `url` (counterpart with `url`: RECORD, exit 0) | MALFORMED on it | 1 |
+| N53 | an activation row effective 03:00 with row time 05:00 and its snapshot absent, then a 06:00 CHECK PASS of e2 citing B over the 3-row prefix | RECONSTRUCTED on the CHECK (the backdated row is skipped) | 0 |
+
+**Predictions.** P16-P10 (generated matrix): every generated variant gives its table-derived verdict, every clean
+counterpart its clean verdict, and no run ends without canonical output. P16-P11 (writer and examiner agree on the
+table): for every generated QUARANTINE candidate, the writer's intake refuses exactly when the examiner gives MALFORMED.
+Planted defects to be registered with the table before the build. The C5 score, sources and failures stay as recorded.
+
+**Not done in this clarification:** the field table, the generator, the controls' fixtures and any repair. They are
+built in a later step against this text. #240 stays unmerged; no policy is activated.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5), at Chad Edward Holland's direction, from ChatGPT's (OpenAI)
+library/chatgpt/027 → human validation: not performed → human responsibility: Chad Edward Holland. Review level:
+direction only.
