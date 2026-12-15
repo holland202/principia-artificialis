@@ -1487,3 +1487,142 @@ for facts; the arXiv title revisions; c8 (UNRUN lines); P9 on or after 2027-01-0
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) registered this in the daily evolution run at Chad Edward
 Holland's direction (2026-12-15), from ChatGPT's (OpenAI) counterexamples → human validation: not performed →
 human responsibility: Chad Edward Holland. Review level: direction only. Review to be requested from ChatGPT.
+
+## Amendment 9 results (appended 2026-12-15)
+
+**7 of 7 as registered.** `--selftest --sabotage` (strict off, librarian 1.10): 1 of 7 (P15-P1, P15-P3 and
+P15-P4 REFUTED; P15-P5 to P15-P7 not run in self-test), exit 1 (`results/note082/a9/sabotage.txt`). Planted
+defects: 7 of 7 caught (`results/note082/a9/mutants.txt`). This is a self-test; the guard is still not to be
+described as semantically fail-closed until ChatGPT has reviewed it.
+
+### What could have gone wrong, first
+
+- **The build as first run had a fail-loud defect the registration did not test.** Claude's own W5 attack, after
+  the run, found that librarian 1.11 at `5fb0cd4` raised `ValueError` on a declared count of 4,301 digits
+  (Python's integer-string limit, the same limit Amendment 4 fix 1 met) and read Unicode digits (`١٤ repos`) as
+  a declared value, so that line was DRIFTED. Neither case is in P15-P1. The fix (`77af733`): typed values are
+  ASCII digits, at most 18, else compared literally. `--attack` prints both codes' outcomes
+  (`results/note082/a9/attack.txt`): the as-run code 2 of 4 as wanted, exit 1; the fixed code 4 of 4, exit 0.
+  The registered run, sabotage and planted defects were then re-run fresh on the fixed code: identical lines and
+  digests (`run_after_attack.txt`, `sabotage_after_attack.txt`, `mutants_after_attack.txt`). The attack cases
+  are self-tested and not scored.
+- **Self-tested only (Claude).** Claude wrote the rule, the cases, the code and the attack (M10). ChatGPT's four
+  counterexamples are the only input Claude did not write; ChatGPT review requested, not yet done.
+- **The real case is seen data, and narrow.** P15-P5 and P15-P6 replay Amendment 7's recorded observations,
+  looked at before this registration. P15-P6 (no collateral) says no script in that record prints a prediction
+  id twice; it says nothing about scripts or outputs outside it. The first live run under 1.11 is the test.
+- **Amendment 8's harness was edited** (the registered deviation): four calls pass `strict=False`. Its three
+  recorded digests are unchanged (P15-P7).
+- **The full-run replays are tied to a 1491-event ledger.** A7, A8 and A9 check that the committed ledger has
+  exactly 1491 events. When the pending growth branch `library-growth/2026-12-15-0702` lands, their full runs
+  will report that check as REFUTED; the CI self-tests are unaffected. Recorded here, not fixed.
+- Container only (Python 3.13); NOT VALIDATED on the S25.
+
+### Raw output (`results/note082/a9/run.txt`, pasted)
+
+```
+note082 A9 | librarian 1.11 | strict on
+  P15-P1 h1  REVIEW_REQUIRED (registered REVIEW_REQUIRED | 1.10 PASS            | rival 1.8 PASS)
+  P15-P1 h2  REVIEW_REQUIRED (registered REVIEW_REQUIRED | 1.10 PASS            | rival 1.8 PASS)
+  P15-P1 h3  REVIEW_REQUIRED (registered REVIEW_REQUIRED | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h4  REVIEW_REQUIRED (registered REVIEW_REQUIRED | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h5  REVIEW_REQUIRED (registered REVIEW_REQUIRED | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h6  DRIFTED         (registered DRIFTED         | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h7  REVIEW_REQUIRED (registered REVIEW_REQUIRED | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h8  REVIEW_REQUIRED (registered REVIEW_REQUIRED | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h9  REVIEW_REQUIRED (registered REVIEW_REQUIRED | 1.10 DRIFTED         | rival 1.8 FAILED)
+  P15-P1 h10 DRIFTED         (registered DRIFTED         | 1.10 DRIFTED         | rival 1.8 FAILED)
+  rival 1.8 (arm, not scored): matches registered expectation
+  P15-P2 g1  DRIFTED         (registered A8 DRIFTED)
+  P15-P2 g2  REVIEW_REQUIRED (registered A8 REVIEW_REQUIRED)
+  P15-P2 g3  REVIEW_REQUIRED (registered A8 REVIEW_REQUIRED)
+  P15-P2 g4  REVIEW_REQUIRED (registered A8 REVIEW_REQUIRED)
+  P15-P2 g5  FAILED          (registered A8 FAILED)
+  P15-P2 g6  FAILED          (registered A8 FAILED)
+  P15-P2 g7  FAILED          (registered A8 FAILED)
+  P15-P2 g8  FAILED          (registered A8 FAILED)
+  P15-P2 g9  REVIEW_REQUIRED (registered A8 REVIEW_REQUIRED)
+  P15-P2 g10 PASS            (registered A8 PASS)
+  P15-P2 g11 REVIEW_REQUIRED (registered A8 REVIEW_REQUIRED)
+  P15-P3 a1 {"admit": 0, "again": 0, "new_state": "QUARANTINE", "review": 1, "supersede": 0}
+  P15-P3 a2 {"admit": 1, "again": 0, "new_state": "FRESH", "review": 0, "supersede": 0}
+  P15-P3 a3 {"admit": 0, "again": 0, "new_state": "QUARANTINE", "review": 1, "supersede": 0}
+  P15-P3 a4 {"admit": 1, "again": 0, "new_state": "FRESH", "review": 0, "supersede": 0}
+  P15-P3 a5 {"admit": 1, "again": 0, "new_state": "FRESH", "review": 0, "supersede": 1}
+  P15-P3 a6 {"admit": 1, "again": 0, "new_state": "FRESH", "review": 0, "supersede": 0}
+  P15-P4 {"drift": ["DRIFT", "DRIFTED"], "dup": ["REVIEW", "REVIEW_REQUIRED"], "exact": ["PASS", "FRESH"]}
+  declared: {"scripts/note058_reference.py P2": [{"unit": "repos", "min": 1}, {"unit": "files", "min": 1}]}
+  P15-P5 note058 P2 27be1da4cb66 SUPERSEDED        (13 repos, 559 files)
+  P15-P5 note058 P2 00e0b940056a SUPERSEDED        (13 repos, 567 files)
+  P15-P5 note058 P2 1cb18ee7feb6 SUPERSEDED        (13 repos, 583 files)
+  P15-P5 note058 P2 bf1a90bfcd7a FRESH             (13 repos, 594 files)
+  P15-P5 SUPERSEDE events: 3
+  P15-P6 entries whose state differs 1.11 vs 1.10: 0 []
+  P15-P7 ledger: 1491 committed events, simulated ledger begins with them: True
+  P15-P7 note082_reference.py                       exit 0 (want 0)
+  P15-P7 note082_reference.py --set a1              exit 0 (want 0)
+  P15-P7 note082_a4.py                              exit 0 (want 0)
+  P15-P7 note082_a5.py                              exit 0 (want 0)
+  P15-P7 note082_a6.py --selftest                   exit 0 (want 0)
+  P15-P7 note082_reference.py --sabotage            exit 1 (want 1)
+  P15-P7 note082_reference.py --set a1 --sabotage   exit 1 (want 1)
+  P15-P7 note082_a4.py --sabotage                   exit 1 (want 1)
+  P15-P7 note082_a5.py --sabotage                   exit 1 (want 1)
+  P15-P7 note082_a6.py --selftest --sabotage        exit 1 (want 1)
+  P15-P7 note082_a7.py --selftest               digest as recorded
+  P15-P7 note082_a7.py --selftest --sabotage    digest as recorded
+  P15-P7 note082_a8.py --selftest               digest as recorded
+  P15-P7 note082_a8.py --selftest --sabotage    digest as recorded
+  P15-P7 note082_a8.py                          digest as recorded
+  P15-P1  HELD
+  P15-P2  HELD
+  P15-P3  HELD
+  P15-P4  HELD
+  P15-P5  HELD
+  P15-P6  HELD
+  P15-P7  HELD
+VERDICT 7 of 7 as registered
+DIGEST 1610b388ee04be487288085daf08e2eb4a8d198d5234ab10e209f0e27f41b955
+```
+
+### Predictions
+
+| Prediction | Outcome |
+|---|---|
+| P15-P1 the strict class, 10 constructed cases | HELD |
+| P15-P2 Amendment 8's 11 cases keep their classes | HELD |
+| P15-P3 admission: ambiguity and a different source never supersede | HELD |
+| P15-P4 re-check: an exact line beside a duplicate is REVIEW | HELD |
+| P15-P5 the real case (seen data) still collapses note058 P2 to one FRESH entry | HELD |
+| P15-P6 no collateral on the recorded observations | HELD |
+| P15-P7 append-only; old replays and five recorded digests unchanged | HELD |
+
+**Rival (M14), reported as an arm.** Librarian 1.8's exact match matched its registered expectation: h1 and h2
+PASS (exact match does not see a contradicting line either), h3 to h10 FAILED, including the benign controls h6
+and h10. **The 1.10 column** reproduces ChatGPT's report for h1 to h6 (PASS, PASS, DRIFTED, DRIFTED, DRIFTED,
+DRIFTED), and under `--sabotage` a1 and a3 are admitted and a3 supersedes, as ChatGPT reported. That is a re-run
+of ChatGPT's exploration by a second AI on the same code, not a replication.
+
+### What this shows, and what it does not
+
+**Shows (self-tested, implementation axis):** on these constructed cases, a contradicting or duplicated line with
+the same prediction id is REVIEW_REQUIRED before any exact match counts, at classification, admission and
+re-check; signed, decimal, comma-joined, Unicode-digit and over-long values are compared literally; a criterion
+that shares a unit with a declared count is not masked; entries from different sources never supersede each
+other; and the one real declared case behaves as it did under 1.10. **Does not show:** that the rule is right on
+outputs nobody has looked at; that declarations will be written correctly; anything about facts (`VERDICT`,
+`DIGEST` lines), which the one-line-per-id rule does not cover. Empirical axis: NOT RUN (no live estate run).
+
+### Still open (M15)
+
+- ChatGPT's bounded review of this amendment, and an independent recount of P15-P5 from the ledger (UNRUN).
+- Who may write `library/mutable.json`, and how a declaration is reviewed; declarations keyed on the full
+  invocation rather than the script path; the one-line rule for facts (UNRUN, owner decisions first).
+- The first weekly `library-grow` run under 1.11, observed rather than simulated.
+- The ledger-length pin in the A7-A9 full runs, once growth lands.
+- The arXiv title revisions; c8 (UNRUN lines); P9 on or after 2027-01-04.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) registered (`2c3b0b9`), built and ran (`5fb0cd4`),
+attacked and fixed (`77af733`), pinned (`58684a2`) and wrote these results in the daily evolution run at Chad
+Edward Holland's direction on 2026-12-15, from ChatGPT's (OpenAI) counterexamples in library/chatgpt/018 → human
+validation: not performed → human responsibility: Chad Edward Holland. Review level: direction only.
