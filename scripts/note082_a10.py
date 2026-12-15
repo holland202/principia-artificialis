@@ -29,6 +29,9 @@ FIX = os.path.join(ROOT, "results", "note082", "a10", "fixture")
 EXP = os.path.join(ROOT, "results", "note082", "a10", "expected.json")
 EXAMINER = os.path.join(ROOT, "library", "examiner.py")
 OBS7 = os.path.join(ROOT, "results", "note082", "a7", "observations.json")
+# W4 pin (appended after the C3 run, 6ee3744): exit 0 only on the recorded outcome. P16-P6 adds one HELD.
+RECORDED = {"base_digest": "57267795ddd7507e9b05b5146bd2aad268ad75fce2a8fafad41be3e86e74c36c",
+            "record_digest": "13d2115e9d3a107bf039a93ae84fa186e934f930ff0ab882e33483ea6a33f8c3"}
 SABOTAGE_MUST_MISS = ["N1", "N2b", "N3", "N7", "N10", "N11", "N27"]
 RIVAL_GIVES = ["N1", "N2a", "N4", "N7", "N10", "N13", "N14", "N15", "N21", "N23", "N25"]
 RIVAL_MISSES = ["N2b", "N3", "N11", "N27"]
@@ -293,7 +296,11 @@ def main(argv):
     ran = sum(res.get(p) is not None for p in order)
     print("VERDICT %d of %d as registered" % (n, len(order)))
     record = {"base": rows, "controls": results}
-    print("DIGEST", hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest())
+    dig = hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest()
+    print("DIGEST", dig)
+    if (base_digest, dig) != (RECORDED["base_digest"], RECORDED["record_digest"]):
+        print("RECORDED differs: base %s, record %s" % (RECORDED["base_digest"], RECORDED["record_digest"]))
+        return 1
     return 0 if n == ran else 1
 
 
