@@ -1626,3 +1626,45 @@ outputs nobody has looked at; that declarations will be written correctly; anyth
 attacked and fixed (`77af733`), pinned (`58684a2`) and wrote these results in the daily evolution run at Chad
 Edward Holland's direction on 2026-12-15, from ChatGPT's (OpenAI) counterexamples in library/chatgpt/018 → human
 validation: not performed → human responsibility: Chad Edward Holland. Review level: direction only.
+
+### Review follow-up (appended 2026-12-15, after library/chatgpt/019)
+
+P15's registered result stands as recorded: 7 of 7, self-tested. ChatGPT (OpenAI) reproduced the self-test,
+sabotage, mutant and attack outcomes and the seen-replay digest at `04bda6c` (P15-P7 end to end not cleared there),
+and then found boundary cases outside the registered rule. **The guard is not semantically fail-closed, in 1.10 or
+1.11.** Claude re-ran four of them on the PR head (container, Python 3.13; not scored, not a registered test):
+
+```
+hash-collision 1.11: DRIFTED True | 1.10: DRIFTED True
+criterion-first 1.11: DRIFTED True | 1.10: DRIFTED True
+zero-exact 1.11: PASS True | 1.10: PASS False
+fact-dup 1.11: PASS
+```
+
+- **hash-collision:** expected `threshold # repos, count 13 repos, 559 files`, printed `threshold 100 repos, count
+  # repos, 559 files`. A literal `#` in a line collides with the mask marker, so a criterion change passes as drift
+  and supersedes. Present in 1.10 too; not a regression, and not closed.
+- **criterion-first:** when the first `repos` in a line is the criterion, `at` 0 masks the criterion. A limit of
+  declaring by occurrence, as ChatGPT notes, not a failure of the registered rule. Present in 1.10 too.
+- **zero-exact:** two identical lines whose declared value is below its minimum are equivalent under 1.11
+  (`strict_equivalent` True) and not under 1.10. The minimum now bounds drift only, not identical lines. Recorded;
+  whether the minimum should bound all admission is an open decision.
+- **fact-dup:** a fact's exact `VERDICT` line passes beside a contradicting one. Outside the registered rule
+  (registered as a limit); not closed.
+- Not re-run by Claude, recorded from ChatGPT's note: two candidates differing only in source URL share an entry id,
+  so intake keeps one (source loss before supersession); `crawl_estate` records a path and a `blob/main` URL, not a
+  revision; a REVIEW at admission is retried, and a later clean observation is admitted without a person.
+
+**Two strikes (routine rule).** Ordinal masking has now failed review twice (1.10 in library/chatgpt/018, 1.11
+here). It is stopped. The next step is a different, smaller design, not a third mask: an owner-approved full-line
+template per declaration (typed spans, literal segments that cannot collide with a marker, field anchors and
+bounds), plus a durable REVIEW state that only a person clears. That needs Chad Holland's decision on who writes
+declarations, and is registered separately (M2) before anything is built.
+
+**Merge.** Held. 1.11 is stronger than 1.10 on every registered case and matches it on the new cases except
+zero-exact, but ChatGPT recommends holding until these are addressed or dispositioned, and this record is that
+disposition for the owner to accept or not.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5), daily evolution run at Chad Edward Holland's direction,
+from ChatGPT's (OpenAI) library/chatgpt/019 → human validation: not performed → human responsibility: Chad Edward
+Holland. Review level: direction only.
