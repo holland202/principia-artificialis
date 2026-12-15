@@ -1,0 +1,220 @@
+{
+ "about": "note082 Amendment 10 (P16): expected examiner verdicts, from the registered tables (b8f97ea, C1 a878340, C2 aca131d) and the fixture index (results/note082/a10/fixture/index.json). Rows not listed: legacy rows 0-1 UNPINNED, QUARANTINE rows RECORD, every other decision RECONSTRUCTED. Written by Claude (Anthropic, Claude Opus 5.5) after a development run of its own examiner on the fixture; every value is the registered value.",
+ "controls": {
+  "N1": {
+   "exit": 1,
+   "rows": {
+    "10": "TAMPERED",
+    "11": "TAMPERED",
+    "12": "TAMPERED",
+    "13": "TAMPERED",
+    "14": "TAMPERED",
+    "7": "TAMPERED",
+    "8": "TAMPERED",
+    "9": "TAMPERED"
+   }
+  },
+  "N10": {
+   "exit": 1,
+   "rows": {
+    "10": "TAMPERED",
+    "11": "TAMPERED",
+    "12": "TAMPERED",
+    "13": "TAMPERED",
+    "14": "TAMPERED",
+    "15": "TAMPERED",
+    "16": "TAMPERED",
+    "7": "TAMPERED",
+    "8": "TAMPERED",
+    "9": "TAMPERED"
+   }
+  },
+  "N11": {
+   "exit": 1,
+   "rows": {
+    "17": "DIVERGENT"
+   }
+  },
+  "N12": {
+   "exit": 0,
+   "rows": {},
+   "same_digest_as": "base"
+  },
+  "N13": {
+   "exit": 1,
+   "rows": {
+    "12": "MISSING"
+   }
+  },
+  "N14": {
+   "exit": 1,
+   "rows": {
+    "10": "MISSING",
+    "11": "MISSING",
+    "12": "MISSING",
+    "13": "MISSING",
+    "14": "MISSING",
+    "15": "MISSING",
+    "16": "MISSING",
+    "7": "MISSING",
+    "8": "MISSING",
+    "9": "MISSING"
+   }
+  },
+  "N15": {
+   "exit": 1,
+   "rows": {
+    "0": "TAMPERED_LEGACY",
+    "1": "TAMPERED_LEGACY"
+   }
+  },
+  "N16": {
+   "exit": 0,
+   "rows": {
+    "17": "RECONSTRUCTED"
+   }
+  },
+  "N17": {
+   "exit": 0,
+   "rows": {
+    "17": "RECONSTRUCTED"
+   }
+  },
+  "N18": {
+   "exit": 1,
+   "rows": {
+    "17": "RECONSTRUCTED",
+    "18": "INVALID_RESOLVE"
+   }
+  },
+  "N19": {
+   "exit": 1,
+   "rows": {
+    "17": "DIVERGENT"
+   }
+  },
+  "N20": {
+   "exit": 1,
+   "rows": {
+    "17": "RECORD",
+    "18": "RECONSTRUCTED",
+    "19": "DIVERGENT"
+   }
+  },
+  "N21": {
+   "exit": 1,
+   "rows": {
+    "13": "TAMPERED"
+   }
+  },
+  "N22": {
+   "exit": 1,
+   "rows": {
+    "8": "DIVERGENT"
+   }
+  },
+  "N23": {
+   "exit": 1,
+   "rows": {
+    "17": "MALFORMED"
+   }
+  },
+  "N24": {
+   "exit": 1,
+   "rows": {
+    "15": "DIVERGENT"
+   }
+  },
+  "N25": {
+   "exit": 1,
+   "rows": {
+    "2": "MALFORMED"
+   },
+   "rows_total": 3
+  },
+  "N26": {
+   "exit": 1,
+   "rows": {
+    "17": "DIVERGENT"
+   }
+  },
+  "N27": {
+   "exit": 1,
+   "rows": {
+    "16": "RETROACTIVE"
+   }
+  },
+  "N2a": {
+   "exit": 1,
+   "rows": {
+    "15": "TAMPERED",
+    "16": "TAMPERED"
+   }
+  },
+  "N2b": {
+   "exit": 1,
+   "rows": {
+    "15": "RETROACTIVE",
+    "16": "RETROACTIVE"
+   }
+  },
+  "N3": {
+   "exit": 1,
+   "rows": {
+    "9": "RETROACTIVE"
+   }
+  },
+  "N4": {
+   "exit": 1,
+   "rows": {
+    "10": "MISSING",
+    "11": "MISSING",
+    "12": "MISSING",
+    "13": "MISSING",
+    "14": "MISSING",
+    "7": "MISSING",
+    "8": "MISSING",
+    "9": "MISSING"
+   }
+  },
+  "N5": {
+   "exit": 1,
+   "rows": {
+    "11": "INVALID_RESOLVE"
+   }
+  },
+  "N6": {
+   "exit": 1,
+   "rows": {
+    "11": "INVALID_RESOLVE"
+   }
+  },
+  "N7": {
+   "exit": 1,
+   "rows": {
+    "7": "TAMPERED",
+    "8": "TAMPERED"
+   }
+  },
+  "N8": {
+   "exit": 1,
+   "rows": {
+    "17": "DIVERGENT"
+   }
+  },
+  "N9": {
+   "exit": 1,
+   "rows": {
+    "17": "RECORD",
+    "18": "RECORD",
+    "19": "RECONSTRUCTED",
+    "20": "RECONSTRUCTED",
+    "21": "DIVERGENT"
+   }
+  },
+  "base": {
+   "exit": 0,
+   "rows": {}
+  }
+ }
+}
