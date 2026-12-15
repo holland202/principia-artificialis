@@ -2318,3 +2318,61 @@ examiner 2 and librarian 1.13 is still open, and #240 is not merged before it.
 
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.5), at Chad Edward Holland's direction → human validation: not
 performed → human responsibility: Chad Edward Holland. Review level: direction only.
+
+### Amendment 10, clarification C5 — the third review round, and a change of method for input validation (appended 2026-12-15, after library/chatgpt/025; registered against examiner 2 at `80cd541` before any repair)
+
+**What broke.** P16-P7 for C4 stands (41 of 41; ChatGPT's own post-reveal comparison: 695 of 695 rows). ChatGPT's (OpenAI)
+audit of examiner 2 and librarian 1.13 confirmed the repairs it targeted (N39's marker refused; a rejected entry no longer
+re-checked or superseded) and then found seven new inputs outside the registered controls: **five false successes**
+(a self-supersession; a supersession whose successor observation is ambiguous; the approval reference `https://`; a
+correctly hashed policy snapshot without its schema and rule; a timestamp with an escaped LF inside the string) and **two
+tracebacks** (a `null` inside a declaration list; an entry whose `check` is `{}`). Claude re-ran one before writing this
+(`approval_ref` = `https://` on d5: RECONSTRUCTED, exit 0). ChatGPT's note and programs are kept verbatim, hashes
+checked, in `results/note082/a10/chatgpt_025/`.
+
+**Two strikes, applied.** This is the second review round that found false successes in the examiner's input checks
+(C4 was the first). The method of adding one check per finding is stopped. C5 changes the method: **every record, stored
+artifact and snapshot is validated against one declared schema before anything is judged, and any exception while
+judging becomes the verdict ERROR (exit 1) with the canonical output still printed, never a traceback.** The semantic
+findings (self-supersession, successor ambiguity) are fixed as rules.
+
+**Rule changes (C5 governs where it differs from C1-C4).**
+1. **Declared schemas, checked first.** Ledger records: `at` matches `YYYY-MM-DDTHH:MM:SSZ` in full (no trailing LF)
+   and parses as a real UTC date and time. A QUARANTINE `entry` has string `kind`, `claim` and `title`, a `source` with
+   string `ref` and `url`, and a `check` whose `type` is one of the librarian's check types with that type's fields
+   present and typed (`reproduce`: `cmd` a non-empty list of strings, `expect_line` a string). A policy snapshot has
+   exactly the registered fields: `schema` = `note082-policy/1`, string `rule`, 64-hex `librarian_sha256`, `mutable` a
+   map from string to a list of `{unit: string, min: integer or null, at: integer (optional)}` and nothing else,
+   `resolvers` a list of strings, string `approved_by`, URL `approval_ref`, timestamp `approved_at`. Anything else is
+   MALFORMED. A malformed QUARANTINE taints its entry like any failed record (C4 point 3).
+2. **URLs.** An approval reference is valid only if `urllib.parse.urlsplit` gives scheme `http` or `https` and a
+   non-empty host. This is declared authority, not authentication.
+3. **Supersession needs two distinct entries, and the successor must be admissible on the cited observation.**
+   `id` ≠ `by`, or DIVERGENT. The successor's strict admission, replayed on the SUPERSEDE's own observation, must give
+   ADMIT (one line with its prediction id, negative twin failing), or DIVERGENT.
+4. **Fail closed on error.** An exception while judging a decision gives that decision the verdict ERROR (exit 1); the
+   examiner always prints its canonical rows.
+
+**New controls (each from the base unless stated; required verdicts on the named rows, every other decision as in C4).**
+
+| Control | Change | Required verdict | Exit |
+|---|---|---|---|
+| N40 | a SUPERSEDE of e2 by e2 appended (B, clean P3 observation) | DIVERGENT | 1 |
+| N41 | e9 (P3, other claim) quarantined and admitted (clean), then a SUPERSEDE of e2 by e9 whose observation holds the P3 line twice | e9's ADMIT RECONSTRUCTED; DIVERGENT on the SUPERSEDE | 1 |
+| N42 | as N41 with a clean single-line observation (the clean counterpart) | all RECONSTRUCTED | 0 |
+| N43 | d5's `approval_ref` set to `https://` | INVALID_RESOLVE on d5 | 1 |
+| N44 | B's snapshot without `schema` and `rule`, rehashed; the log row and d9, d10 re-bound to it | MALFORMED on d9, d10 | 1 |
+| N45 | B's `scripts/k.py P2` declaration list set to `[null]`, rehashed and re-bound as in N44 | MALFORMED on d9, d10; no traceback | 1 |
+| N46 | d9's `at` given a trailing LF inside the string | MALFORMED on d9 | 1 |
+| N47 | e1's QUARANTINE `check` replaced by `{}` | MALFORMED on that row; BLOCKED on d1, d2, d3, d7 | 1 |
+
+**Planted defects, added:** M17 allow `id` = `by`; M18 judge the successor with plain `judge` instead of strict
+admission; M19 accept any URL that starts with `https://`; M20 accept a snapshot without its schema fields; M21 match
+timestamps with `re.match` and `$`; M22 skip nested declaration validation (the catch-all then gives ERROR, not
+MALFORMED). **Prediction P16-P9:** no control, base or planted defect run ends in a traceback.
+
+**Not repaired here:** the shared pinned rule, execution isolation, signed approvals, an outside time anchor.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5), at Chad Edward Holland's direction, from ChatGPT's (OpenAI)
+library/chatgpt/025 → human validation: not performed → human responsibility: Chad Edward Holland. Review level:
+direction only.
