@@ -1,0 +1,301 @@
+"""note082 Amendment 10 (P16): can an outside examiner reconstruct which evidence and authority allowed each decision?
+Registered in research_notes/note082_veritas_library.md (b8f97ea; clarifications C1 a878340, C2 aca131d) before this
+file, library/examiner.py, the fixture builder or the fixture existed.
+
+  python scripts/note082_a10.py              P16-P1..P5 (P6 with --fresh URL, P7 NOT RUN: ChatGPT's)
+  python scripts/note082_a10.py --sabotage   examiner judges by the current policy and skips hashes: must exit 1
+  python scripts/note082_a10.py --rival      the frozen-current-policy arm (hashes on), reported, not scored
+  python scripts/note082_a10.py --mutants    the registered planted defects M1-M11 against P16-P1..P4
+  python scripts/note082_a10.py --fresh URL  P16-P6: clone URL at this commit and re-run the base fixture
+
+Reads results/note082/a10/fixture (built by scripts/note082_a10_fixture.py) and results/note082/a10/expected.json.
+Writes nothing under library/ or results/ (temporary copies only).
+"""
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import types
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "library"))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import librarian as L  # noqa: E402
+
+FIX = os.path.join(ROOT, "results", "note082", "a10", "fixture")
+EXP = os.path.join(ROOT, "results", "note082", "a10", "expected.json")
+EXAMINER = os.path.join(ROOT, "library", "examiner.py")
+OBS7 = os.path.join(ROOT, "results", "note082", "a7", "observations.json")
+SABOTAGE_MUST_MISS = ["N1", "N2b", "N3", "N7", "N10", "N11", "N27"]
+RIVAL_GIVES = ["N1", "N2a", "N4", "N7", "N10", "N13", "N14", "N15", "N21", "N23", "N25"]
+RIVAL_MISSES = ["N2b", "N3", "N11", "N27"]
+
+
+def load_module(path, name, edits=()):
+    src = open(path, encoding="utf-8").read()
+    for old, new in edits:
+        if src.count(old) != 1:
+            raise SystemExit("edit not found exactly once in %s: %r" % (path, old))
+        src = src.replace(old, new)
+    mod = types.ModuleType(name)
+    mod.__file__ = path
+    exec(compile(src, path, "exec"), mod.__dict__)
+    return mod
+
+
+def examine(X, contract, mode="normal"):
+    rows, code, digest = X.Examiner(contract, mode).run()
+    return rows, code, digest
+
+
+def expected_rows(spec, rows):
+    want = {}
+    for r in rows:
+        idx = r[0]
+        if str(idx) in spec["rows"]:
+            want[idx] = spec["rows"][str(idx)]
+        elif idx < 2:
+            want[idx] = "UNPINNED"
+        elif r[1] == "QUARANTINE":
+            want[idx] = "RECORD"
+        else:
+            want[idx] = "RECONSTRUCTED"
+    return want
+
+
+def misses(spec, rows, code):
+    """Indices whose verdict differs from the registered one (and 'exit' if the exit differs)."""
+    want = expected_rows(spec, rows)
+    bad = [i for i, v in want.items() if dict((r[0], r[3]) for r in rows).get(i) != v]
+    for i in spec["rows"]:
+        if int(i) not in dict((r[0], r[3]) for r in rows):
+            bad.append(int(i))
+    if "rows_total" in spec and len(rows) != spec["rows_total"]:
+        bad.append("rows")
+    if code != spec["exit"]:
+        bad.append("exit")
+    return bad
+
+
+def n12(X, base_digest):
+    """Run the examiner from a scratch tree whose library/mutable.json and library/librarian.py are edited."""
+    d = tempfile.mkdtemp()
+    try:
+        os.makedirs(os.path.join(d, "library"))
+        shutil.copy(EXAMINER, os.path.join(d, "library", "examiner.py"))
+        open(os.path.join(d, "library", "mutable.json"), "w").write('{"scripts/k.py P2": [{"unit": "x", "min": 99}]}')
+        open(os.path.join(d, "library", "librarian.py"), "w").write("raise SystemExit('working-tree librarian read')\n")
+        shutil.copytree(os.path.join(FIX, "base"), os.path.join(d, "fixture", "base"))
+        r = subprocess.run([sys.executable, "-I", os.path.join(d, "library", "examiner.py"),
+                            os.path.join(d, "fixture", "base", "contract.json"), "--json"], cwd=d,
+                           capture_output=True, text=True)
+        out = json.loads(r.stdout)
+        return out["rows"], r.returncode, out["digest"] == base_digest
+    finally:
+        shutil.rmtree(d)
+
+
+def p1_p2(X, mode="normal", quiet=False):
+    exp = json.load(open(EXP))["controls"]
+    rows, code, base_digest = examine(X, os.path.join(FIX, "base", "contract.json"), mode)
+    bm = misses(exp["base"], rows, code)
+    counts = {}
+    for r in rows:
+        counts[r[3]] = counts.get(r[3], 0) + 1
+    if not quiet:
+        print("  P16-P1 base: exit %d; %s; misses %s" % (code, json.dumps(counts, sort_keys=True), bm or "none"))
+    p1 = not bm
+    results = {}
+    for name in json.load(open(os.path.join(FIX, "index.json")))["controls"]:
+        if name == "N12" and mode == "normal":
+            rws, c, same = n12(X, base_digest)
+            m = misses(exp[name], rws, c) + ([] if same else ["digest"])
+        else:
+            rws, c, _ = examine(X, os.path.join(FIX, "controls", name, "contract.json"), mode)
+            m = misses(exp[name], rws, c)
+        results[name] = m
+        if not quiet:
+            got = [(r[0], r[3]) for r in rws if r[3] not in ("RECONSTRUCTED", "RECORD", "UNPINNED")]
+            print("  P16-P2 %-4s exit %d  %-58s %s" % (name, c, json.dumps(got)[:58], "as registered" if not m
+                                                         else "MISSES %s" % m))
+    p2 = all(not m for m in results.values())
+    return p1, p2, rows, code, base_digest, results
+
+
+def p3(X):
+    rows, code, _ = examine(X, os.path.join(ROOT, "library", "examiner_contract.json"))
+    led = L.read_ledger()
+    dec = sum(e["event"] in ("ADMIT", "REJECT", "CHECK", "SUPERSEDE", "RESOLVE") for e in led)
+    unp = sum(r[3] == "UNPINNED" for r in rows)
+    rec = sum(r[3] == "RECONSTRUCTED" for r in rows)
+    print("  P16-P3 committed ledger: %d events, %d decisions; UNPINNED %d; RECONSTRUCTED %d; exit %d" % (
+        len(led), dec, unp, rec, code))
+    return dec == 1116 and unp == len(led) and rec == 0 and code == 3
+
+
+def p4(Lm, quiet=False):
+    import note082_a10_fixture as FX
+    e = FX.entry(FX.P3)
+    i = FX.eid(e)
+    key = "reproduce:" + json.dumps(FX.K)
+    ev = [{"event": "QUARANTINE", "id": i, "at": "2026-12-15T00:00:00Z", "entry": e}]
+    n1 = Lm.admit_pending(ev, Lm.Observer(replay={key: {"rc": 0, "lines": [FX.P3, FX.P3R]}}), "2026-12-15T01:00:00Z")
+    clean = Lm.Observer(replay={key: {"rc": 0, "lines": [FX.P3]}})
+    n2 = Lm.admit_pending(ev + n1, clean, "2026-12-15T02:00:00Z")
+    n2_111 = Lm.admit_pending(ev + n1, clean, "2026-12-15T02:00:00Z", durable=False)
+    bad = Lm.resolve(ev + n1, i, "ADMIT", "Claude (Anthropic)", "https://x.invalid/r", "2026-12-15T03:00:00Z",
+                     ["Chad Holland"])
+    good = Lm.resolve(ev + n1, i, "ADMIT", "Chad Holland", "https://x.invalid/r", "2026-12-15T03:00:00Z",
+                      ["Chad Holland"])
+    after = Lm.fold(ev + n1 + ([good] if good else []), Lm.parse_iso("2026-12-15T04:00:00Z"))["entries"][0]
+    rec = {"review": [x.get("outcome") for x in n1], "clean_1.12": [x["event"] for x in n2],
+           "clean_1.11": [x["event"] for x in n2_111], "unlisted": bad is not None, "listed_state": after["state"]}
+    if not quiet:
+        print("  P16-P4 %s" % json.dumps(rec, sort_keys=True))
+    ok = rec["review"] == ["REVIEW"] and rec["clean_1.12"] == [] and rec["clean_1.11"] == ["ADMIT"] and \
+        not rec["unlisted"] and good is not None and after["state"] == "FRESH"
+    return ok, rec
+
+
+def p5():
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import note082_a7 as A7
+    events = L.read_ledger()
+    replay = json.load(open(OBS7))
+    out = {}
+    for name, durable in (("1.12", True), ("1.11", False)):
+        ob = L.Observer(replay=replay)
+        ev = list(events)
+        ev += L.first_seen(L.quarantine_events(L.crawl_estate(ob), A7.AT), ev)
+        ev += L.admit_pending(ev, ob, A7.AT, durable=durable)
+        ev += L.recheck_admitted(ev, ob, A7.AT, durable=durable)
+        out[name] = {e["id"]: e["state"] for e in L.fold(ev, L.parse_iso(A7.AT))["entries"]}
+    diff = sorted(i for i in set(out["1.12"]) | set(out["1.11"]) if out["1.12"].get(i) != out["1.11"].get(i))
+    print("  P16-P5 entries whose state differs 1.12 vs 1.11 on Amendment 7's observations: %d %s" % (len(diff), diff[:5]))
+    return not diff
+
+
+MUTANTS = [  # registered in Amendment 10 (M1-M7) and C1 (M8-M11): (name, file, old, new)
+    ("M1 skip the policy hash check", "examiner",
+     '        err, b = self.read("policy_dir", pid, ".json")\n',
+     '        p = self._path("policy_dir", pid + ".json")\n'
+     '        err, b = (None, open(p, "rb").read()) if os.path.exists(p) else ("MISSING", None)\n'),
+    ("M2 skip the in-force-at-time check", "examiner", "if eff <= at and (best", "if True and (best"),
+    ("M3 accept a backdated POLICY", "examiner",
+     '    if eff < (r.get("at") or "") or eff < (snap.get("approved_at") or ""):', "    if False:"),
+    ("M4 accept any resolver", "examiner", 'rec["by"] not in snap.get("resolvers", [])', "False"),
+    ("M5 skip the observation hash check", "examiner",
+     '        err, b = self.read("obs_dir", oid, ".json")\n',
+     '        p = self._path("obs_dir", oid + ".json")\n'
+     '        err, b = (None, open(p, "rb").read()) if os.path.exists(p) else ("MISSING", None)\n'),
+    ("M6 judge a past event by the current policy", "examiner",
+     '            sel, serr = select(log[:n], rec.get("at", ""), self.store, self.approvers)',
+     '            sel, serr = self._current(log)'),
+    ("M7 let a clean observation lift a CHECK REVIEW", "librarian",
+     '        if e.get("held") and durable:  # librarian 1.12: only a RESOLVE lifts a review\n            continue\n', ''),
+    ("M8 read a missing pin as legacy", "examiner",
+     '            if rec.get(f) is None:\n                return "MISSING"',
+     '            if rec.get(f) is None:\n                return "UNPINNED"'),
+    ("M9 ignore the plog prefix", "examiner",
+     '            if n > len(log) or n < 0 or sha(b"".join(log[:n])) != pdig:', '            if False:'),
+    ("M10 fall back to an older policy when the selected snapshot is missing", "examiner",
+     '        if st == "invalid" or r is None:', '        if st != "valid" or r is None:'),
+    ("M11 accept a stale review", "examiner", 'rec["review"] != s["review"]', "False"),
+]
+
+
+def mutants():
+    killed = 0
+    for name, which, old, new in MUTANTS:
+        X = load_module(EXAMINER, "ex_mut", [(old, new)] if which == "examiner" else [])
+        Lm = load_module(os.path.join(ROOT, "library", "librarian.py"), "lib_mut",
+                         [(old, new)] if which == "librarian" else [])
+        caught = []
+        try:
+            p1, p2, *_rest, results = p1_p2(X, quiet=True)
+            if not p1:
+                caught.append("P16-P1")
+            if not p2:
+                caught.append("P16-P2 (%s)" % ", ".join(k for k, v in results.items() if v))
+            if not p4(Lm, quiet=True)[0]:
+                caught.append("P16-P4")
+        except Exception as ex:
+            caught.append("crash: %s" % type(ex).__name__)
+        killed += bool(caught)
+        print("%s: %s" % (name, ("caught by " + "; ".join(caught)) if caught else "SURVIVED"))
+    print("MUTANTS killed %d of %d" % (killed, len(MUTANTS)))
+    return 0 if killed == len(MUTANTS) else 1
+
+
+def arm(mode):
+    X = load_module(EXAMINER, "ex")
+    p1, p2, rows, code, dig, results = p1_p2(X, mode=mode)
+    missed = sorted((k for k, v in results.items() if v), key=lambda s: (len(s), s))
+    print("  %s misses the required verdicts of: %s" % (mode, ", ".join(missed)))
+    if mode == "sabotage":
+        must = [n for n in SABOTAGE_MUST_MISS if n not in missed]
+        print("  sabotage: required to miss %s; failed to miss %s" % (", ".join(SABOTAGE_MUST_MISS), must or "none"))
+        print("  P16-P1 %s; P16-P2 %s" % ("HELD" if p1 else "REFUTED", "HELD" if p2 else "REFUTED"))
+        print("VERDICT %d of 2 as registered (SABOTAGE)" % (p1 + p2))
+        return 1 if not p2 and not must else 0  # sabotage passes its own test only by failing P16-P2 as required
+    gives = [n for n in RIVAL_GIVES if n in missed]
+    unexpected = [n for n in RIVAL_MISSES if n not in missed]
+    print("  rival: expected to give %s (missed among them: %s); expected to miss %s (not missed: %s)" % (
+        ", ".join(RIVAL_GIVES), gives or "none", ", ".join(RIVAL_MISSES), unexpected or "none"))
+    return 0
+
+
+def fresh(url):
+    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    d = tempfile.mkdtemp()
+    try:
+        subprocess.run(["git", "clone", "-q", url, d], check=True)
+        subprocess.run(["git", "-C", d, "checkout", "-q", head], check=True)
+        r = subprocess.run([sys.executable, "-I", os.path.join(d, "library", "examiner.py"),
+                            os.path.join(d, "results", "note082", "a10", "fixture", "base", "contract.json"), "--json"],
+                           capture_output=True, text=True)
+        return head, json.loads(r.stdout)["digest"], r.returncode
+    finally:
+        shutil.rmtree(d)
+
+
+def main(argv):
+    if "--mutants" in argv:
+        return mutants()
+    if "--sabotage" in argv:
+        print("note082 A10 | %s | examiner --sabotage" % L.VERSION)
+        return arm("sabotage")
+    if "--rival" in argv:
+        print("note082 A10 | %s | examiner --rival (arm, not scored)" % L.VERSION)
+        return arm("rival")
+    print("note082 A10 | %s | examiner 1" % L.VERSION)
+    X = load_module(EXAMINER, "ex")
+    res = {}
+    res["P16-P1"], res["P16-P2"], rows, code, base_digest, results = p1_p2(X)
+    print("  base summary digest %s" % base_digest)
+    res["P16-P3"] = p3(X)
+    res["P16-P4"], _ = p4(L)
+    res["P16-P5"] = p5()
+    if "--fresh" in argv:
+        head, dig, rc = fresh(argv[argv.index("--fresh") + 1])
+        print("  P16-P6 fresh clone at %s: exit %d, digest %s (%s)" % (head[:7], rc, dig,
+                                                                       "same" if dig == base_digest else "DIFFERENT"))
+        res["P16-P6"] = rc == 0 and dig == base_digest
+    order = ["P16-P%d" % i for i in range(1, 8)]
+    n = 0
+    for p in order:
+        v = res.get(p)
+        print("  %s  %s" % (p, "NOT RUN" if v is None else ("HELD" if v else "REFUTED")))
+        n += bool(v)
+    ran = sum(res.get(p) is not None for p in order)
+    print("VERDICT %d of %d as registered" % (n, len(order)))
+    record = {"base": rows, "controls": results}
+    print("DIGEST", hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest())
+    return 0 if n == ran else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -1,0 +1,14 @@
+{
+ "approvers": [
+  "Chad Holland"
+ ],
+ "boundary": {
+  "lines": 1491,
+  "sha256": "b865130a850e16d0140243cd22d60404ba23eb00a055fad272a0d5a46ace0c2f"
+ },
+ "code_dir": "policy/code",
+ "ledger": "ledger.jsonl",
+ "obs_dir": "observations",
+ "policy_dir": "policy",
+ "policy_log": "policy_log.jsonl"
+}
