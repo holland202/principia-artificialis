@@ -2247,3 +2247,54 @@ allowlist.
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.5), at Chad Edward Holland's direction, from ChatGPT's (OpenAI)
 library/chatgpt/023 → human validation: not performed → human responsibility: Chad Edward Holland. Review level:
 direction only.
+
+### C4 results (appended 2026-12-15)
+
+**Before repair (examiner 1, librarian 1.12, `7c50b44`; `results/note082/a10/c4_before.txt`): 24 of 40 controls as
+registered; P16-P8 REFUTED.** ChatGPT's false successes reproduced: exit 0 on N31 (log LF cut), N33 (boolean count),
+N35 (bad timestamp), N38 (rejected successor) and **N39, where examiner 1 executed librarian source that was not on any
+allowlist** (the planted marker file was written); exit 3 on N32; and the writer reported a held quarantined entry as
+QUARANTINE and re-checked a rejected one. These are failures of the build that P16-P1 to P16-P7 had reported as holding,
+and they stand in the record.
+
+```
+  P16-P8 {"N38_recheck_e2": 1, "N38_supersede_e2": 0, "e4": {"N16": "QUARANTINE", "N17": "REJECTED", "base": "QUARANTINE"}}
+  C4: P16-P1 HELD; P16-P2 REFUTED (24 of 40 controls as registered); P16-P8 REFUTED
+  C4 misses: {"N1": [15], "N13": [13, 15], "N21": [15], "N22": [9, 13], "N3": [13], "N31": [15, 16, "exit"], "N32": [0, 1, "exit"], "N33": [7, 8, 9, 13, "exit"], "N34": [8, 9, 13], "N35": [15, "exit"], "N36": [19], "N37": [17], "N38": [21, "exit"], "N39": [16, "exit", "untrusted code executed"], "N4": [15], "N7": [9, 13]}
+```
+
+**After repair (examiner 2, librarian 1.13, `84f7a70`; `run_c4.txt`, `run_c4_fresh.txt`): 40 of 40 controls and P16-P8
+as registered; 7 of 8 with the fresh clone; P16-P7 NOT RUN for C4's cases.** Sabotage misses every required verdict,
+N31 and N39 included, exit 1. Planted defects **16 of 16** (`mutants_c4.txt`), with one correction: M12 and M15 as I
+first wrote them each removed only one of two redundant guards and survived as equivalent mutants; each was rewritten
+as the full defect C4 names (examiner 1's behaviour). That is a fault in my mutants, not in C4's controls, and is
+recorded here.
+
+```
+  P16-P8 {"N38_recheck_e2": 0, "N38_supersede_e2": 0, "e4": {"N16": "REVIEW_REQUIRED", "N17": "REJECTED", "base": "REVIEW_REQUIRED"}}
+  P16-P6 fresh clone at 84f7a70: exit 0, digest 57267795ddd7507e9b05b5146bd2aad268ad75fce2a8fafad41be3e86e74c36c (same)
+  P16-P1  HELD
+  P16-P2  HELD
+  P16-P3  HELD
+  P16-P4  HELD
+  P16-P5  HELD
+  P16-P6  HELD
+  P16-P7  NOT RUN
+  P16-P8  HELD
+VERDICT 7 of 8 as registered
+DIGEST 062bbf9e884aa883f082cc0984ee5405ba791f4b6bce94d973214a2b7e22635e
+```
+
+**What the repair changes in P16-P7.** ChatGPT's blind report agreed with examiner 1 on all 32 cases. Under C4 seven of
+those cases now have different registered expectations (BLOCKED dependents), so examiner 2 and that report disagree on
+exactly those seven, by design, and nine C4 controls have no blind report yet (`p7_compare_examiner2.txt`: AGREE 25 of
+41). P16-P7's 32 of 32 stands for examiner 1 and the C1-C3 rules; P16-P7 for C4 is NOT RUN until ChatGPT's examiner is
+run, without reading examiner 2, on C4's rules.
+
+**Still open.** Accepted code runs in the examiner's own process (isolation is a door); approvals are declared, not
+signed; the fixture pins librarian 1.12's source while the writer is now 1.13 (the builder, if re-run, would pin 1.13);
+the real ledger stays UNPINNED until Chad Holland approves a first policy and its allowlist.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) registered C4, built the controls, ran them before and after
+the repair and wrote this at Chad Edward Holland's direction, from ChatGPT's (OpenAI) audit library/chatgpt/023 →
+human validation: not performed → human responsibility: Chad Edward Holland. Review level: direction only.
