@@ -42,8 +42,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 LEDGER = os.path.join(HERE, "ledger.jsonl")
 CATALOG = os.path.join(HERE, "catalog.json")
-VERSION = "librarian 1.11"
+VERSION = "librarian 1.12"
 MUTABLE = os.path.join(HERE, "mutable.json")
+POLICY_DIR = os.path.join(HERE, "policy")          # librarian 1.12 (note082 Amendment 10): content-addressed
+POLICY_LOG = os.path.join(HERE, "policy_log.jsonl")  # append-only activations
+OBS_DIR = os.path.join(HERE, "observations")       # content-addressed observations
 
 HALF_LIFE_DAYS = {"reproduce": 30.0, "file_contains": 30.0, "api_field": 90.0}
 CHECK_TYPES = ("reproduce", "file_contains", "api_field", "exists")
@@ -499,8 +502,10 @@ def freshness(last_pass, half_life, now):
 def state_of(e, now):
     if e.get("superseded_by"):
         return "SUPERSEDED"
-    if e["decision"] in ("REJECT_VACUOUS", "REJECT_CHECK_FAILED"):
+    if e["decision"] in ("REJECT_VACUOUS", "REJECT_CHECK_FAILED", "REJECT_RESOLVED"):
         return "REJECTED"
+    if e.get("held") and e.get("admitted_at"):  # librarian 1.12: stays held until a RESOLVE
+        return "REVIEW_REQUIRED"
     if e["decision"] in ("QUARANTINE", "UNREACHABLE") and not e.get("admitted_at"):
         return "UNREACHABLE" if e["decision"] == "UNREACHABLE" else "QUARANTINE"
     last = e.get("last_outcome")
@@ -528,7 +533,7 @@ def fold(events, now, repeat_admit_resets=False):
     between two admissions. repeat_admit_resets=True restores the 1.7 rule, for the A5 sabotage arm only.
     """
     entries = {}
-    for ev in events:
+    for idx, ev in enumerate(events):
         k, eid = ev["event"], ev["id"]
         if k == "QUARANTINE":
             if eid not in entries:
@@ -548,6 +553,9 @@ def fold(events, now, repeat_admit_resets=False):
         elif k == "REJECT":
             e.update(decision=ev["reason"], rejected_at=ev["at"], reject_note=ev.get("note", ""))
         elif k == "CHECK":
+            if ev["outcome"] == "REVIEW":  # librarian 1.12: held until a RESOLVE
+                e["held"] = True
+                e["open_review"] = idx
             if ev["outcome"] == "UNREACHABLE" and not e.get("admitted_at"):
                 e["decision"] = "UNREACHABLE"
             e["last_outcome"] = ev["outcome"]
@@ -556,6 +564,17 @@ def fold(events, now, repeat_admit_resets=False):
                 e["last_pass_at"] = ev["at"]
         elif k == "SUPERSEDE":
             e["superseded_by"] = ev["by"]
+        elif k == "RESOLVE":  # librarian 1.12: a person's resolution of a held entry (validity: the examiner)
+            if ev.get("decision") == "ADMIT":
+                e.pop("held", None)
+                e.pop("open_review", None)
+                if not e.get("admitted_at"):
+                    e.update(admitted_at=ev["at"])
+                e.update(decision="ADMIT", last_outcome="PASS", last_pass_at=ev["at"])
+            elif ev.get("decision") == "REJECT":
+                e.pop("held", None)
+                e.pop("open_review", None)
+                e.update(decision="REJECT_RESOLVED", rejected_at=ev["at"])
         e["history"].append({"at": ev["at"], "event": k, "outcome": ev.get("outcome") or ev.get("reason")})
     out = []
     for e in entries.values():
@@ -849,7 +868,8 @@ def first_seen(qevents, events):
     return out
 
 
-def admit_pending(events, observer, at, sabotage=False, supersede=True, guard=True, mutable=None, strict=True):
+def admit_pending(events, observer, at, sabotage=False, supersede=True, guard=True, mutable=None, strict=True,
+                  durable=True):
     """Decide every entry still in quarantine (or unreachable). Returns new events.
 
     Librarian 1.9 (note082 Amendment 7): admitting a finding supersedes every other admitted, not yet
@@ -865,11 +885,13 @@ def admit_pending(events, observer, at, sabotage=False, supersede=True, guard=Tr
     live = {}
     for e in cat["entries"]:
         k = finding_key(e, source=strict)
-        if k and e.get("admitted_at") and not e.get("superseded_by"):
+        if k and e.get("admitted_at") and not e.get("superseded_by") and not (durable and e.get("held")):
             live.setdefault(k, []).append((e["id"], e["check"]["expect_line"]))
     new = []
     for e in cat["entries"]:
         if e["decision"] not in ("QUARANTINE", "UNREACHABLE"):
+            continue
+        if e.get("held") and durable:  # librarian 1.12: only a RESOLVE lifts a review
             continue
         dec, outcome, twin, note = admission(e["check"], observer, sabotage, kind=e.get("kind"), strict=strict)
         if dec == "REVIEW":
@@ -895,7 +917,7 @@ def admit_pending(events, observer, at, sabotage=False, supersede=True, guard=Tr
     return new
 
 
-def recheck_admitted(events, observer, at, drift=True, guard=True, mutable=None, strict=True):
+def recheck_admitted(events, observer, at, drift=True, guard=True, mutable=None, strict=True, durable=True):
     """Librarian 1.9: a failed `reproduce` finding whose line only drifted is recorded as DRIFT, not FAIL.
     drift=False restores the 1.8 behaviour. Librarian 1.10 (Amendment 8): with guard=True the class comes from
     guard_class (DRIFT or REVIEW); guard=False is 1.9. Librarian 1.11 (Amendment 9): with drift, guard and
@@ -906,6 +928,8 @@ def recheck_admitted(events, observer, at, drift=True, guard=True, mutable=None,
     new = []
     for e in cat["entries"]:
         if not e.get("admitted_at") or e.get("superseded_by"):
+            continue
+        if durable and e.get("held"):  # librarian 1.12: a held entry is not re-checked
             continue
         obs = observer.observe(e["check"])
         exp = str(e["check"][expected_of(e["check"])])
@@ -920,6 +944,29 @@ def recheck_admitted(events, observer, at, drift=True, guard=True, mutable=None,
             outcome = {"DRIFTED": "DRIFT", "REVIEW_REQUIRED": "REVIEW"}.get(cls, outcome)
         new.append({"event": "CHECK", "id": e["id"], "at": at, "outcome": outcome})
     return new
+
+
+def resolve(events, entry_id, decision, by, approval_ref, at, resolvers):
+    """Librarian 1.12 (note082 Amendment 10): a RESOLVE event for the latest open review of a held entry, or None
+    when it may not be written: unknown or unheld entry, unknown decision, resolver not listed, no approval URL."""
+    if decision not in ("ADMIT", "REJECT", "KEEP_REVIEW") or by not in (resolvers or []):
+        return None
+    if not (isinstance(approval_ref, str) and approval_ref.startswith(("http://", "https://"))):
+        return None
+    e = {x["id"]: x for x in fold(events, parse_iso(at))["entries"]}.get(entry_id)
+    if not e or not e.get("held"):
+        return None
+    return {"event": "RESOLVE", "id": entry_id, "at": at, "review": e["open_review"], "decision": decision,
+            "by": by, "approval_ref": approval_ref}
+
+
+def canonical(o):
+    """Librarian 1.12: the canonical JSON text of the P16 contract (no trailing newline)."""
+    return json.dumps(o, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+
+
+def sha256_hex(b):
+    return hashlib.sha256(b if isinstance(b, bytes) else b.encode("utf-8")).hexdigest()
 
 
 def query(cat, words, limit=20):
