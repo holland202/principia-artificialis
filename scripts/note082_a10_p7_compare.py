@@ -16,9 +16,10 @@ FIX = os.path.join(ROOT, "results", "note082", "a10", "fixture")
 
 
 def main():
-    body = open(REPORT, encoding="utf-8").read()
-    print("P16-P7 comparison: ChatGPT library/chatgpt/022 (body sha256 %s) vs library/examiner.py"
-          % hashlib.sha256(body.encode()).hexdigest())
+    report = sys.argv[1] if len(sys.argv) > 1 else REPORT  # library/chatgpt/024 (C4) is passed by path
+    body = open(report, encoding="utf-8").read()
+    print("P16-P7 comparison: ChatGPT report %s (body sha256 %s) vs library/examiner.py"
+          % (os.path.basename(report), hashlib.sha256(body.encode()).hexdigest()))
     theirs = {m.group(1): (int(m.group(2)), m.group(4)) for m in
               re.finditer(r"^\| (base|N\d+[ab]?) \| (\d) \| ([^|]*) \| `([0-9a-f]{64})` \|", body, re.M)}
     names = ["base"] + json.load(open(os.path.join(FIX, "index.json")))["controls"]

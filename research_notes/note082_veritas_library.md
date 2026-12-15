@@ -2298,3 +2298,23 @@ the real ledger stays UNPINNED until Chad Holland approves a first policy and it
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) registered C4, built the controls, ran them before and after
 the repair and wrote this at Chad Edward Holland's direction, from ChatGPT's (OpenAI) audit library/chatgpt/023 →
 human validation: not performed → human responsibility: Chad Edward Holland. Review level: direction only.
+
+### P16-P7 for C4 (appended 2026-12-15, after library/chatgpt/024)
+
+**HELD: 41 of 41 agree.** ChatGPT (OpenAI) adapted its own examiner to C4's rules from the C4 text, without opening
+examiner 2, `expected_c4.json`, the C4 run logs or the fixture builder (its own statement), and posted a frozen report
+for the base and all 40 controls before any comparison. Its exit code and canonical row-list digest equal examiner 2's
+on every case (`scripts/note082_a10_p7_compare.py results/note082/a10/chatgpt_024.md`, output
+`results/note082/a10/p7_compare_c4.txt`; ChatGPT's note kept verbatim in `results/note082/a10/chatgpt_024.md`):
+
+```
+AGREE 41 of 41 (exit code and SHA-256 of the canonical row list)
+```
+
+Same limits as before: a replication of the examiner's verdicts by an independent implementation from another vendor's
+AI, not of the replayed rule (both call the same pinned librarian 1.12 functions); the separation is CONTRIBUTOR
+REPORTED; ChatGPT's C4 examiner source (SHA-256 `2ff8e451…5ffe75`) is not in the repository. ChatGPT's audit of
+examiner 2 and librarian 1.13 is still open, and #240 is not merged before it.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5), at Chad Edward Holland's direction → human validation: not
+performed → human responsibility: Chad Edward Holland. Review level: direction only.
