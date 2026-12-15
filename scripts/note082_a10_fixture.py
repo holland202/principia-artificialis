@@ -41,6 +41,22 @@ C0 = "P2: CONFIRMED -- x (13 repos, 559 files; minimum 10 repos)"
 C1 = "P2: CONFIRMED -- x (14 repos, 559 files; minimum 100 repos)"
 
 
+PINNED_LIBRARIAN = ("83b76e3", "d397ce96aa1c47e22bf845c4f224341f46d61274bc30d0838d036c269693d969")
+_PINNED = []
+
+
+def pinned_source():
+    """The fixture pins librarian 1.12 exactly as committed at 83b76e3 (C4/C5: later librarian versions do not
+    re-key the fixture). Read from git history and checked by hash."""
+    if not _PINNED:
+        import subprocess
+        b = subprocess.run(["git", "show", "%s:library/librarian.py" % PINNED_LIBRARIAN[0]], cwd=ROOT,
+                           capture_output=True, check=True).stdout
+        assert hashlib.sha256(b).hexdigest() == PINNED_LIBRARIAN[1], "pinned librarian source changed"
+        _PINNED.append(b)
+    return _PINNED[0]
+
+
 def canon(o):
     return L.canonical(o)
 
@@ -70,7 +86,7 @@ class Fixture:
         self.files[rel] = b
 
     def policy(self, decl, approved_at, rule="strict-1.12"):
-        src = open(os.path.join(ROOT, "library", "librarian.py"), "rb").read()
+        src = pinned_source()
         self.code_sha = sha(src)
         self.put("code/%s.py" % self.code_sha, src)
         snap = {"schema": "note082-policy/1", "librarian_sha256": self.code_sha, "rule": rule, "mutable": decl,
@@ -392,6 +408,44 @@ def controls(F):
                          "at": "2026-12-15T13:30:00Z"})
         G.ledger[d["d10"]].update(policy=D, plog=[3, sha(G.log_bytes(3))])
     mk("N39", n39)
+
+    # Clarification C5 (1878567): the third review round (library/chatgpt/025).
+    def sup_e2(G, by, lines):
+        oid, _ = G.obs(K, lines)
+        G.ledger.append({"event": "SUPERSEDE", "id": eid(G.e["e2"]), "at": "2026-12-16T04:00:00Z", "by": by,
+                         "old_line": P3, "new_line": P3, "policy": G.B, "plog": [2, sha(G.log_bytes(2))], "obs": oid})
+    mk("N40", lambda G: sup_e2(G, eid(G.e["e2"]), [P3]))
+
+    def with_e9(G, lines):
+        e9 = dict(entry(P3))
+        e9["claim"] = e9["claim"] + " (alternate phrasing)"
+        oid, _ = G.obs(K, [P3])
+        G.ledger.append({"event": "QUARANTINE", "id": eid(e9), "at": "2026-12-16T02:30:00Z", "entry": e9})
+        G.ledger.append({"event": "ADMIT", "id": eid(e9), "at": "2026-12-16T03:00:00Z", "policy": G.B,
+                         "plog": [2, sha(G.log_bytes(2))], "obs": oid})
+        sup_e2(G, eid(e9), lines)
+    mk("N41", lambda G: with_e9(G, [P3, P3]))
+    mk("N42", lambda G: with_e9(G, [P3]))
+    mk("N43", lambda G: G.ledger[d["d5"]].update(approval_ref="https://"))
+
+    def rebind_b(G, change):
+        snap = json.loads(G.files.pop("policy/%s.json" % G.B).decode())
+        change(snap)
+        b = canon(snap).encode()
+        B2 = sha(b)
+        G.put("policy/%s.json" % B2, b)
+        G.log[1]["id"] = B2
+        for k in ("d9", "d10"):
+            G.ledger[d[k]].update(policy=B2, plog=[2, sha(G.log_bytes(2))])
+    mk("N44", lambda G: rebind_b(G, lambda sn: (sn.pop("schema"), sn.pop("rule"))))
+    mk("N45", lambda G: rebind_b(G, lambda sn: sn["mutable"].update({"scripts/k.py P2": [None]})))
+    mk("N46", lambda G: G.ledger[d["d9"]].update(at="2026-12-16T01:00:00Z\n"))
+
+    def n47(G):
+        e1 = dict(G.ledger[2]["entry"])
+        e1["check"] = {}
+        G.ledger[2] = dict(G.ledger[2], entry=e1)
+    mk("N47", n47)
     return out
 
 

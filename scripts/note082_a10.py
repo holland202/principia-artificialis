@@ -28,6 +28,8 @@ import librarian as L  # noqa: E402
 FIX = os.path.join(ROOT, "results", "note082", "a10", "fixture")
 EXP = os.path.join(ROOT, "results", "note082", "a10", "expected.json")
 EXP_C4 = os.path.join(ROOT, "results", "note082", "a10", "expected_c4.json")  # clarification C4 (f94fef5)
+EXP_C5 = os.path.join(ROOT, "results", "note082", "a10", "expected_c5.json")  # clarification C5 (1878567)
+CRASHES = []  # C5 P16-P9: any traceback anywhere is recorded here
 EXAMINER = os.path.join(ROOT, "library", "examiner.py")
 OBS7 = os.path.join(ROOT, "results", "note082", "a7", "observations.json")
 # W4 pin (appended after the C3 run, 6ee3744): exit 0 only on the recorded outcome. P16-P6 adds one HELD.
@@ -103,7 +105,7 @@ def n12(X, base_digest):
 
 
 def p1_p2(X, mode="normal", quiet=False, exp_path=None):
-    exp = json.load(open(exp_path or EXP_C4))["controls"]  # C4 supersedes expected.json (kept as recorded)
+    exp = json.load(open(exp_path or EXP_C5))["controls"]  # C5 supersedes C4 and expected.json (kept as recorded)
     rows, code, base_digest = examine(X, os.path.join(FIX, "base", "contract.json"), mode)
     bm = misses(exp["base"], rows, code)
     counts = {}
@@ -127,6 +129,7 @@ def p1_p2(X, mode="normal", quiet=False, exp_path=None):
                 m = misses(exp[name], rws, c)
             except Exception as ex:  # a traceback is a miss, recorded as such
                 rws, c, m = [], -1, ["crash: %s" % type(ex).__name__]
+                CRASHES.append((name, type(ex).__name__))
         if marker is not None:
             os.environ.pop("P16_MARKER", None)
             if os.path.exists(marker):
@@ -326,10 +329,10 @@ def main(argv):
     if "--sabotage" in argv:
         print("note082 A10 | %s | examiner --sabotage" % L.VERSION)
         return arm("sabotage")
-    if "--c4" in argv:
+    if "--c4" in argv or "--c5" in argv:
         X = load_module(EXAMINER, "ex")
         print("note082 A10 C4 | %s | %s against clarification C4's expectations" % (L.VERSION, X.VERSION))
-        p1, p2, rows, code, dig, results = p1_p2(X, exp_path=EXP_C4)
+        p1, p2, rows, code, dig, results = p1_p2(X, exp_path=EXP_C5 if "--c5" in argv else EXP_C4)
         r8 = p8(L)
         bad = {k: v for k, v in results.items() if v}
         print("  C4: P16-P1 %s; P16-P2 %s (%d of %d controls as registered); P16-P8 %s" % (
@@ -349,12 +352,14 @@ def main(argv):
     res["P16-P4"], _ = p4(L)
     res["P16-P5"] = p5()
     res["P16-P8"] = p8(L)
+    print("  P16-P9 tracebacks in this run: %s" % (CRASHES or "none"))
+    res["P16-P9"] = not CRASHES
     if "--fresh" in argv:
         head, dig, rc = fresh(argv[argv.index("--fresh") + 1])
         print("  P16-P6 fresh clone at %s: exit %d, digest %s (%s)" % (head[:7], rc, dig,
                                                                        "same" if dig == base_digest else "DIFFERENT"))
         res["P16-P6"] = rc == 0 and dig == base_digest
-    order = ["P16-P%d" % i for i in range(1, 9)]
+    order = ["P16-P%d" % i for i in range(1, 10)]
     n = 0
     for p in order:
         v = res.get(p)
