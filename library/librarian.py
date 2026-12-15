@@ -42,7 +42,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 LEDGER = os.path.join(HERE, "ledger.jsonl")
 CATALOG = os.path.join(HERE, "catalog.json")
-VERSION = "librarian 1.9"
+VERSION = "librarian 1.10"
+MUTABLE = os.path.join(HERE, "mutable.json")
 
 HALF_LIFE_DAYS = {"reproduce": 30.0, "file_contains": 30.0, "api_field": 90.0}
 CHECK_TYPES = ("reproduce", "file_contains", "api_field", "exists")
@@ -248,6 +249,82 @@ def finding_key(e):
     return (json.dumps(chk.get("cmd")), m.group(1)) if m else None
 
 
+_DECLARED = re.compile(r"(\d+(?:\.\d+)?)(\s+)([A-Za-z]+)")
+
+
+def load_mutable(path=None):
+    """Librarian 1.10 (note082 Amendment 8): declared mutable fields, {"scripts/x.py P2": [{"unit", "min"}]}."""
+    path = path or MUTABLE
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def _script_of(cmd):
+    for part in cmd or []:
+        if str(part).endswith(".py"):
+            return str(part)
+    return json.dumps(cmd)
+
+
+def declared_fields(cmd, pid, mutable):
+    return {f["unit"]: f.get("min") for f in mutable.get("%s %s" % (_script_of(cmd), pid), [])}
+
+
+def _declared_mask(line, fields):
+    """(prediction id, verdict word, rest with declared digit runs masked, [(unit, value)]) or None."""
+    m = FINDING.match(line)
+    if not m:
+        return None
+    vals = []
+
+    def sub(mm):
+        if mm.group(3) in fields:
+            vals.append((mm.group(3), float(mm.group(1))))
+            return "#" + mm.group(2) + mm.group(3)
+        return mm.group(0)
+    return (m.group(1), m.group(2), _DECLARED.sub(sub, line[m.end():].strip()), vals)
+
+
+def _within(vals, fields):
+    return all(fields.get(u) is None or v >= fields[u] for u, v in vals)
+
+
+def guard_class(kind, cmd, expected, obs, mutable):
+    """Librarian 1.10 (note082 Amendment 8): PASS / DRIFTED / REVIEW_REQUIRED / FAILED / UNREACHABLE.
+    DRIFTED only when exactly one printed line keeps the prediction id and verdict word and differs from the
+    expected line only in declared mutable fields, each at or above its minimum. Fail closed otherwise."""
+    if "unreachable" in obs:
+        return "UNREACHABLE"
+    if judge({"type": "reproduce"}, obs, expected) == "PASS":
+        return "PASS"
+    if kind != "finding" or obs.get("rc") != 0:
+        return "FAILED"
+    m = FINDING.match(str(expected).strip())
+    if not m:
+        return "FAILED"
+    fields = declared_fields(cmd, m.group(1), mutable)
+    want = _declared_mask(str(expected).strip(), fields)
+    cands = [ln for ln in obs.get("lines", [])
+             if FINDING.match(ln) and FINDING.match(ln).group(1) == m.group(1) and FINDING.match(ln).group(2) == m.group(2)]
+    if not cands:
+        return "FAILED"
+    ok = [ln for ln in cands if _declared_mask(ln, fields)[:3] == want[:3] and _within(_declared_mask(ln, fields)[3], fields)]
+    return "DRIFTED" if len(cands) == 1 and len(ok) == 1 else "REVIEW_REQUIRED"
+
+
+def equivalent(cmd, old_line, new_line, mutable):
+    """Librarian 1.10: may the new finding line supersede the old one? Same id and verdict word, equal after
+    masking declared fields only, new declared values at or above their minimums."""
+    m = FINDING.match(str(old_line))
+    if not m:
+        return False
+    fields = declared_fields(cmd, m.group(1), mutable)
+    a, b = _declared_mask(str(old_line), fields), _declared_mask(str(new_line), fields)
+    return bool(a and b) and a[:3] == b[:3] and _within(b[3], fields)
+
+
 def vacuity_reason(check):
     t = check.get("type")
     if t not in CHECK_TYPES:
@@ -316,6 +393,8 @@ def state_of(e, now):
         return "FAILED"
     if last == "DRIFT":  # librarian 1.9: re-checked, same verdict, numbers moved
         return "DRIFTED"
+    if last == "REVIEW":  # librarian 1.10: same verdict, but a change the guard cannot clear
+        return "REVIEW_REQUIRED"
     if last == "UNREACHABLE":
         return "UNREACHABLE"
     f = freshness(e.get("last_pass_at"), e["half_life_days"], now)
@@ -655,18 +734,20 @@ def first_seen(qevents, events):
     return out
 
 
-def admit_pending(events, observer, at, sabotage=False, supersede=True):
+def admit_pending(events, observer, at, sabotage=False, supersede=True, guard=True, mutable=None):
     """Decide every entry still in quarantine (or unreachable). Returns new events.
 
     Librarian 1.9 (note082 Amendment 7): admitting a finding supersedes every other admitted, not yet
     superseded finding with the same (cmd, prediction id), earlier ones in this batch included.
-    supersede=False restores the 1.8 behaviour."""
+    supersede=False restores the 1.8 behaviour. Librarian 1.10 (Amendment 8): with guard=True, only an older
+    entry whose line is equivalent under the declared mutable fields is superseded; guard=False is 1.9."""
+    mutable = load_mutable() if mutable is None else mutable
     cat = fold(events, parse_iso(at))
     live = {}
     for e in cat["entries"]:
         k = finding_key(e)
         if k and e.get("admitted_at") and not e.get("superseded_by"):
-            live.setdefault(k, []).append(e["id"])
+            live.setdefault(k, []).append((e["id"], e["check"]["expect_line"]))
     new = []
     for e in cat["entries"]:
         if e["decision"] not in ("QUARANTINE", "UNREACHABLE"):
@@ -676,9 +757,13 @@ def admit_pending(events, observer, at, sabotage=False, supersede=True):
             new.append({"event": "ADMIT", "id": e["id"], "at": at, "twin": twin, "note": note})
             k = finding_key(e)
             if supersede and k:
-                for old in live.get(k, []):
-                    new.append({"event": "SUPERSEDE", "id": old, "at": at, "by": e["id"]})
-                live[k] = [e["id"]]
+                keep = []
+                for old, old_line in live.get(k, []):
+                    if not guard or equivalent(e["check"]["cmd"], old_line, e["check"]["expect_line"], mutable):
+                        new.append({"event": "SUPERSEDE", "id": old, "at": at, "by": e["id"]})
+                    else:
+                        keep.append((old, old_line))
+                live[k] = keep + [(e["id"], e["check"]["expect_line"])]
         elif dec == "UNREACHABLE":
             new.append({"event": "CHECK", "id": e["id"], "at": at, "outcome": "UNREACHABLE", "note": note})
         else:
@@ -687,9 +772,11 @@ def admit_pending(events, observer, at, sabotage=False, supersede=True):
     return new
 
 
-def recheck_admitted(events, observer, at, drift=True):
+def recheck_admitted(events, observer, at, drift=True, guard=True, mutable=None):
     """Librarian 1.9: a failed `reproduce` finding whose line only drifted is recorded as DRIFT, not FAIL.
-    drift=False restores the 1.8 behaviour."""
+    drift=False restores the 1.8 behaviour. Librarian 1.10 (Amendment 8): with guard=True the class comes from
+    guard_class (DRIFT or REVIEW); guard=False is 1.9."""
+    mutable = load_mutable() if mutable is None else mutable
     cat = fold(events, parse_iso(at))
     new = []
     for e in cat["entries"]:
@@ -698,9 +785,10 @@ def recheck_admitted(events, observer, at, drift=True):
         obs = observer.observe(e["check"])
         exp = str(e["check"][expected_of(e["check"])])
         outcome = judge(e["check"], obs, exp)
-        if drift and outcome == "FAIL" and e["check"]["type"] == "reproduce" \
-                and drift_class(e["kind"], exp, obs) == "DRIFTED":
-            outcome = "DRIFT"
+        if drift and outcome == "FAIL" and e["check"]["type"] == "reproduce":
+            cls = guard_class(e["kind"], e["check"].get("cmd"), exp, obs, mutable) if guard \
+                else drift_class(e["kind"], exp, obs)
+            outcome = {"DRIFTED": "DRIFT", "REVIEW_REQUIRED": "REVIEW"}.get(cls, outcome)
         new.append({"event": "CHECK", "id": e["id"], "at": at, "outcome": outcome})
     return new
 
@@ -714,7 +802,8 @@ def query(cat, words, limit=20):
         text = (e.get("title", "") + " " + e["claim"]).lower()
         if all(w in text for w in ws):
             hits.append(e)
-    rank = {"FRESH": 0, "AGING": 1, "STALE": 2, "DRIFTED": 3, "UNREACHABLE": 4, "FAILED": 5, "SUPERSEDED": 6}
+    rank = {"FRESH": 0, "AGING": 1, "STALE": 2, "DRIFTED": 3, "REVIEW_REQUIRED": 4, "UNREACHABLE": 5, "FAILED": 6,
+            "SUPERSEDED": 7}
     hits.sort(key=lambda e: (rank.get(e["state"], 9), e["id"]))
     return hits[:limit]
 

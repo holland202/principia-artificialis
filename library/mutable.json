@@ -1,0 +1,6 @@
+{
+  "scripts/note058_reference.py P2": [
+    {"unit": "repos", "min": 1},
+    {"unit": "files", "min": 1}
+  ]
+}

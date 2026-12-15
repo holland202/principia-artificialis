@@ -1,0 +1,5 @@
+  P14-P2 (SUPERSEDE, admit/supersede on a second pass): {"s1": [1, 0], "s2": [1, 0], "s3": [0, 0], "s4": [0, 0]}
+M1 ignore the minimums: caught by g2
+M2 mask undeclared digits too: caught by g2, g3, g4
+M3 take the first of several candidates: caught by g9
+M4 supersede across a changed verdict: caught by P14-P2 {'s1': (1, 0), 's2': (1, 0), 's3': (0, 0), 's4': (0, 0)}

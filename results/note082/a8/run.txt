@@ -1,0 +1,41 @@
+note082 A8 | librarian 1.10 | guard on
+  P14-P1 g1  DRIFTED         (registered DRIFTED)
+  P14-P1 g2  REVIEW_REQUIRED (registered REVIEW_REQUIRED)
+  P14-P1 g3  REVIEW_REQUIRED (registered REVIEW_REQUIRED)
+  P14-P1 g4  REVIEW_REQUIRED (registered REVIEW_REQUIRED)
+  P14-P1 g5  FAILED          (registered FAILED)
+  P14-P1 g6  FAILED          (registered FAILED)
+  P14-P1 g7  FAILED          (registered FAILED)
+  P14-P1 g8  FAILED          (registered FAILED)
+  P14-P1 g9  REVIEW_REQUIRED (registered REVIEW_REQUIRED)
+  P14-P1 g10 PASS            (registered PASS)
+  P14-P1 g11 REVIEW_REQUIRED (registered REVIEW_REQUIRED)
+  P14-P2 (SUPERSEDE, admit/supersede on a second pass): {"s1": [1, 0], "s2": [0, 0], "s3": [0, 0], "s4": [0, 0]}
+  declared: {"scripts/note058_reference.py P2": [{"unit": "repos", "min": 1}, {"unit": "files", "min": 1}]}
+  P14-P3 note058 P2 27be1da4cb66 SUPERSEDED        (13 repos, 559 files)
+  P14-P3 note058 P2 00e0b940056a SUPERSEDED        (13 repos, 567 files)
+  P14-P3 note058 P2 1cb18ee7feb6 SUPERSEDED        (13 repos, 583 files)
+  P14-P3 note058 P2 bf1a90bfcd7a FRESH             (13 repos, 594 files)
+  P14-P4 no declaration: SUPERSEDE 0; live 4; states ['FRESH', 'REVIEW_REQUIRED', 'REVIEW_REQUIRED', 'REVIEW_REQUIRED']
+  P14-P5 ids (not note058 P2) whose state differs 1.10 vs 1.8: 0 []
+  P14-P7 note082_reference.py                       exit 0 (want 0)
+  P14-P7 note082_reference.py --set a1              exit 0 (want 0)
+  P14-P7 note082_a4.py                              exit 0 (want 0)
+  P14-P7 note082_a5.py                              exit 0 (want 0)
+  P14-P7 note082_a6.py --selftest                   exit 0 (want 0)
+  P14-P7 note082_reference.py --sabotage            exit 1 (want 1)
+  P14-P7 note082_reference.py --set a1 --sabotage   exit 1 (want 1)
+  P14-P7 note082_a4.py --sabotage                   exit 1 (want 1)
+  P14-P7 note082_a5.py --sabotage                   exit 1 (want 1)
+  P14-P7 note082_a6.py --selftest --sabotage        exit 1 (want 1)
+  P14-P7 note082_a7.py --selftest               digest as recorded
+  P14-P7 note082_a7.py --selftest --sabotage    digest as recorded
+  P14-P1  HELD
+  P14-P2  HELD
+  P14-P3  HELD
+  P14-P4  HELD
+  P14-P5  HELD
+  P14-P6  HELD
+  P14-P7  HELD
+VERDICT 7 of 7 as registered
+DIGEST aa3f941cd279ea3730f5fa13fe125eeb6ac2e9d59bb31f46cca99da263660de9

@@ -1,0 +1,23 @@
+note082 A8 | librarian 1.10 | guard off (1.9) (SABOTAGE)
+  P14-P1 g1  DRIFTED         (registered DRIFTED)
+  P14-P1 g2  DRIFTED         (registered REVIEW_REQUIRED)
+  P14-P1 g3  DRIFTED         (registered REVIEW_REQUIRED)
+  P14-P1 g4  DRIFTED         (registered REVIEW_REQUIRED)
+  P14-P1 g5  FAILED          (registered FAILED)
+  P14-P1 g6  FAILED          (registered FAILED)
+  P14-P1 g7  FAILED          (registered FAILED)
+  P14-P1 g8  FAILED          (registered FAILED)
+  P14-P1 g9  DRIFTED         (registered REVIEW_REQUIRED)
+  P14-P1 g10 PASS            (registered PASS)
+  P14-P1 g11 FAILED          (registered REVIEW_REQUIRED)
+  P14-P2 (SUPERSEDE, admit/supersede on a second pass): {"s1": [1, 0], "s2": [1, 0], "s3": [1, 0], "s4": [0, 0]}
+  P14-P1  REFUTED
+  P14-P2  REFUTED
+  P14-P3  NOT RUN
+  P14-P4  NOT RUN
+  P14-P5  NOT RUN
+  P14-P6  NOT RUN
+  P14-P7  NOT RUN
+VERDICT 0 of 7 as registered
+DIGEST 85c4ba798edd0bb69e583c0e6592f02f370e38b15dbd1ab7997b58845ad31697
+sabotage rc=1

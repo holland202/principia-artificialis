@@ -6,7 +6,10 @@ duplicating it. Registered in research_notes/note082_veritas_library.md (commit 
   python scripts/note082_a7.py --selftest   constructed cases only (P13-P1..P3; deterministic, for CI)
   --sabotage                                 librarian 1.8 behaviour (no DRIFT, no SUPERSEDE): must exit 1
 
-Writes nothing under library/. Without the recorded observations the real case prints BLOCKED and exits 2.
+Writes nothing under library/.
+
+Deviation (2026-12-14, registered in Amendment 8 before it was made): every call passes guard=False so this
+harness keeps replaying librarian 1.9 under librarian 1.10. Its self-test digests must not change. Without the recorded observations the real case prints BLOCKED and exits 2.
 """
 import hashlib
 import json
@@ -50,11 +53,11 @@ def p1(drift):
     out = {}
     for name, lines in (("drift", ["P1: HELD (6 of 7)"]), ("fail", ["P1: REFUTED (5 of 7)"])):
         ob = L.Observer(replay={key(X): {"rc": 0, "lines": lines}})
-        ev = base + L.recheck_admitted(base, ob, "2026-12-14T12:00:00Z", drift=drift)
+        ev = base + L.recheck_admitted(base, ob, "2026-12-14T12:00:00Z", drift=drift, guard=False)
         out[name] = (L.fold(ev, CLOCK)["entries"][0], ev)
     d, ev = out["drift"]
     ob = L.Observer(replay={key(X): {"rc": 0, "lines": ["P1: HELD (5 of 7)"]}})
-    back = L.fold(ev + L.recheck_admitted(ev, ob, "2026-12-14T18:00:00Z", drift=drift), CLOCK)["entries"][0]
+    back = L.fold(ev + L.recheck_admitted(ev, ob, "2026-12-14T18:00:00Z", drift=drift, guard=False), CLOCK)["entries"][0]
     f = out["fail"][0]
     print("  P13-P1 drift -> %s (last_pass_at %s); then exact again -> %s; changed verdict -> %s"
           % (d["state"], d.get("last_pass_at"), back["state"], f["state"]))
@@ -76,7 +79,7 @@ def p2(supersede):
     ob = L.Observer(replay={key(X): {"rc": 0, "lines": [b["check"]["expect_line"], c["check"]["expect_line"],
                                                          f["check"]["expect_line"]]},
                             key(Y): {"rc": 0, "lines": [d["check"]["expect_line"]]}})
-    new = L.admit_pending(ev, ob, "2026-12-14T02:00:00Z", supersede=supersede)
+    new = L.admit_pending(ev, ob, "2026-12-14T02:00:00Z", supersede=supersede, guard=False)
     sup = [(n["id"], n["by"]) for n in new if n["event"] == "SUPERSEDE"]
     admitted = sum(n["event"] == "ADMIT" for n in new)
     print("  P13-P2 admitted %d of 4 pending; SUPERSEDE events %s" % (admitted, sup))
@@ -99,8 +102,8 @@ def pipeline(events, ob, mode):
                 if L.finding_key(e) and e.get("admitted_at") and not e.get("superseded_by")}
         qs = [x for x in qs if L.finding_key(x["entry"]) not in live]
     ev += qs
-    ev += L.admit_pending(ev, ob, AT, supersede=(mode == "1.9"))
-    ev += L.recheck_admitted(ev, ob, AT, drift=(mode != "1.8"))
+    ev += L.admit_pending(ev, ob, AT, supersede=(mode == "1.9"), guard=False)
+    ev += L.recheck_admitted(ev, ob, AT, drift=(mode != "1.8"), guard=False)
     return ev, L.fold(ev, CLOCK)
 
 
