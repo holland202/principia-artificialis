@@ -2767,3 +2767,56 @@ and G7 wait for Chad Holland.
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.5), in the daily evolution run at Chad Edward Holland's
 direction, from ChatGPT's (OpenAI) library/chatgpt/028-030 → human validation: not performed → human responsibility:
 Chad Edward Holland. Review level: direction only.
+
+### Amendment 10, clarification C8.1 — correction to C8 after library/chatgpt/031 (appended 2026-12-16; REGISTRATION, nothing built or run)
+
+ChatGPT (OpenAI) replayed all 2,057 C8 cases exactly, found no disagreement between column A and the unchanged writer on
+the 449 true candidate tests, and found four faults in the registration: P16-P11's denominator, two planted-defect
+controls that cannot fail as written, two scored cases that depend on the open owner decision G2, and unpinned
+semantic controls. All are accepted. C8 and its manifest are unchanged (`--check`: unchanged). ChatGPT's note is kept
+verbatim in `results/note082/a10/chatgpt_031/note.md`.
+
+`scripts/note082_a10_c81.py` imports the unchanged C8 generator for its base, edit format and envelope rule (not the
+examiner or the librarian) and writes `results/note082/a10/c8/c8_1.json` (SHA-256
+`802ef45ae96a5b544954f5382881a02d1375bcbd69a1a1a79e3dacfab80515a2`). Its output, pasted:
+
+```
+edit replay: 37 of 37 pinned controls rebuild their fixture tree from the base and the edit alone
+P16-P11 scope: 440 candidate-shape Q cases; Q1 9 reported separately; 68 envelope cases kept for P16-P10
+S34c is the same fixture as C8-0899: True
+pinned controls: S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S12, S13, S14, S15, S16, S17, S18, S19, S20, S21, S22, S23, S24, S25, S26, S27, S28, S29, S30, S31, S32, S33, S33c, S34, S34c, S35
+not scored until owner or registration answers: C8-0510, C8-0511, C8-2045, C8-2046, G1, G11, G12, S28 row 11, S30
+c8_1 sha256 802ef45ae96a5b544954f5382881a02d1375bcbd69a1a1a79e3dacfab80515a2
+```
+
+**Corrections.**
+1. **P16-P11 (replaces C8's wording).** For each of the **440 candidate-shape Q cases**, the unchanged writer's
+   `candidate_problems(entry)` is empty exactly when column A is VALID. The 9 Q1 cases are reported as their own count.
+   The **68 envelope cases** (the QUARANTINE record's `at`, `event`, `id`), where the candidate is valid but the record
+   is not, are scored only in P16-P10: the writer judges the candidate, not the record. The rival arm's "meets every Q
+   case" is read the same way (candidate-shape cases only).
+2. **Semantic controls pinned.** S1-S32 are now exact edits of the base with full row and exit expectations (S4-S6
+   included: N53's backdated row is skipped, its possibly-valid counterpart is MISSING with no fallback, and the
+   present-snapshot case reconstructs).
+3. **New controls.** **S33**: only the year of d2's `at` in fullwidth digits; `\d` matches it and `strptime` parses it
+   on Python 3.12, the ASCII rule refuses it: MALFORMED 8, BLOCKED 9 and 13 (kills M29, which S22 alone cannot); S33c
+   its ASCII counterpart (the base). **S34**: a clean candidate with a top-level extra key, which the writer permits:
+   RECORD, exit 0 (kills M35's root-only over-refusal); S34c its counterpart, the same fixture as C8-0899. **S35**: d6
+   `plog` = `[0, SHA-256 of the empty prefix]`: TAMPERED 12, BLOCKED 13 and 15 (R7's minimum, distinct from a hash
+   mismatch).
+4. **M34 narrowed.** It means skipping the observation `rc` *type* check, caught by the O rc shape cases. A
+   well-typed but wrong `rc` is a semantic change (G9) and is not covered.
+5. **Not scored until answered, with both alternatives frozen.** C8-2045 (`-0`) and C8-2046 (`1.0e308`) depend on G2
+   (accept valid non-canonical JSON: exit 0; enforce canonical bytes: MALFORMED on row 16). C8-0510, C8-0511 and S30
+   depend on G7 (baseline: exit 0; refuse whitespace or control characters: INVALID_RESOLVE on row 11). S28's row 11
+   depends on G13 (UNTRUSTED_CODE, or BLOCKED if a RESOLVE is exempt because it executes no code). G11 and G12 stay
+   ungenerated; G1 affects no generated case. G1, G2 and G7 are Chad Holland's decisions; G13 is a registration
+   question for the next review.
+
+No C1-C8 expectation is changed by this text except P16-P11's scope (item 1). #240 stays unmerged; no policy is
+activated.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) wrote this and `scripts/note082_a10_c81.py` at Chad Edward
+Holland's direction (standing authority for registration work; ChatGPT's relay library/chatgpt/032 also reports his
+confirmation), from ChatGPT's (OpenAI) library/chatgpt/031 → human validation: not performed → human responsibility:
+Chad Edward Holland. Review level: direction only.

@@ -1,0 +1,1932 @@
+{
+ "about": "note082 Amendment 10 (P16), clarification C8.1: correction to C8 after library/chatgpt/031. C8 and its manifest are unchanged. Registration only: nothing here was built or run. Written by Claude (Anthropic, Claude Opus 5.5) at Chad Holland's direction; human validation: not performed.",
+ "base": {
+  "path": "results/note082/a10/fixture/base",
+  "tree": "115dabdfe5d3aa79c3dc59696114a7ae26d19f0c5659c982add3e728cf4f6760"
+ },
+ "c8_manifest_sha256": "c1c42d982da6e756a5bf996521e12d2a9e4fbbc616717ed7e99aea8a672696bb",
+ "edit_rule": "as C8 (scripts/note082_a10_c8_manifest.py apply_edit)",
+ "p11_scope": {
+  "candidate_shape": [
+   "C8-0899",
+   "C8-0900",
+   "C8-0901",
+   "C8-0902",
+   "C8-0903",
+   "C8-0904",
+   "C8-0905",
+   "C8-0906",
+   "C8-0907",
+   "C8-0908",
+   "C8-0909",
+   "C8-0910",
+   "C8-0911",
+   "C8-0912",
+   "C8-0913",
+   "C8-0914",
+   "C8-0915",
+   "C8-0916",
+   "C8-0917",
+   "C8-0918",
+   "C8-0919",
+   "C8-0920",
+   "C8-0921",
+   "C8-0922",
+   "C8-0923",
+   "C8-0924",
+   "C8-0925",
+   "C8-0926",
+   "C8-0927",
+   "C8-0928",
+   "C8-0929",
+   "C8-0930",
+   "C8-0931",
+   "C8-0932",
+   "C8-0933",
+   "C8-0934",
+   "C8-0935",
+   "C8-0936",
+   "C8-0937",
+   "C8-0938",
+   "C8-0939",
+   "C8-0940",
+   "C8-0941",
+   "C8-0942",
+   "C8-0943",
+   "C8-0944",
+   "C8-0945",
+   "C8-0946",
+   "C8-0947",
+   "C8-0948",
+   "C8-0949",
+   "C8-0950",
+   "C8-0951",
+   "C8-0952",
+   "C8-0953",
+   "C8-0954",
+   "C8-0955",
+   "C8-0956",
+   "C8-0957",
+   "C8-0958",
+   "C8-0959",
+   "C8-0960",
+   "C8-0961",
+   "C8-0962",
+   "C8-0963",
+   "C8-0964",
+   "C8-0965",
+   "C8-0966",
+   "C8-0967",
+   "C8-0968",
+   "C8-0969",
+   "C8-0970",
+   "C8-0971",
+   "C8-0972",
+   "C8-0973",
+   "C8-0974",
+   "C8-0975",
+   "C8-0976",
+   "C8-0977",
+   "C8-0978",
+   "C8-0979",
+   "C8-0980",
+   "C8-0981",
+   "C8-0982",
+   "C8-0983",
+   "C8-0984",
+   "C8-0985",
+   "C8-0986",
+   "C8-0987",
+   "C8-0988",
+   "C8-0989",
+   "C8-0990",
+   "C8-0991",
+   "C8-0992",
+   "C8-0993",
+   "C8-0994",
+   "C8-0995",
+   "C8-0996",
+   "C8-0997",
+   "C8-0998",
+   "C8-0999",
+   "C8-1000",
+   "C8-1001",
+   "C8-1002",
+   "C8-1003",
+   "C8-1004",
+   "C8-1005",
+   "C8-1006",
+   "C8-1007",
+   "C8-1008",
+   "C8-1009",
+   "C8-1010",
+   "C8-1011",
+   "C8-1012",
+   "C8-1013",
+   "C8-1014",
+   "C8-1015",
+   "C8-1016",
+   "C8-1017",
+   "C8-1018",
+   "C8-1019",
+   "C8-1020",
+   "C8-1021",
+   "C8-1022",
+   "C8-1023",
+   "C8-1024",
+   "C8-1025",
+   "C8-1026",
+   "C8-1027",
+   "C8-1028",
+   "C8-1029",
+   "C8-1030",
+   "C8-1031",
+   "C8-1032",
+   "C8-1033",
+   "C8-1034",
+   "C8-1035",
+   "C8-1036",
+   "C8-1037",
+   "C8-1038",
+   "C8-1039",
+   "C8-1040",
+   "C8-1041",
+   "C8-1042",
+   "C8-1043",
+   "C8-1044",
+   "C8-1045",
+   "C8-1046",
+   "C8-1047",
+   "C8-1048",
+   "C8-1049",
+   "C8-1050",
+   "C8-1051",
+   "C8-1052",
+   "C8-1053",
+   "C8-1054",
+   "C8-1055",
+   "C8-1056",
+   "C8-1057",
+   "C8-1058",
+   "C8-1059",
+   "C8-1060",
+   "C8-1061",
+   "C8-1062",
+   "C8-1063",
+   "C8-1064",
+   "C8-1065",
+   "C8-1066",
+   "C8-1067",
+   "C8-1068",
+   "C8-1069",
+   "C8-1070",
+   "C8-1071",
+   "C8-1072",
+   "C8-1073",
+   "C8-1074",
+   "C8-1075",
+   "C8-1076",
+   "C8-1077",
+   "C8-1078",
+   "C8-1079",
+   "C8-1080",
+   "C8-1081",
+   "C8-1082",
+   "C8-1083",
+   "C8-1084",
+   "C8-1085",
+   "C8-1086",
+   "C8-1087",
+   "C8-1088",
+   "C8-1089",
+   "C8-1090",
+   "C8-1091",
+   "C8-1092",
+   "C8-1093",
+   "C8-1094",
+   "C8-1095",
+   "C8-1096",
+   "C8-1097",
+   "C8-1098",
+   "C8-1099",
+   "C8-1100",
+   "C8-1101",
+   "C8-1102",
+   "C8-1103",
+   "C8-1104",
+   "C8-1105",
+   "C8-1106",
+   "C8-1107",
+   "C8-1108",
+   "C8-1109",
+   "C8-1110",
+   "C8-1111",
+   "C8-1112",
+   "C8-1113",
+   "C8-1114",
+   "C8-1115",
+   "C8-1116",
+   "C8-1117",
+   "C8-1118",
+   "C8-1119",
+   "C8-1120",
+   "C8-1121",
+   "C8-1122",
+   "C8-1123",
+   "C8-1124",
+   "C8-1125",
+   "C8-1126",
+   "C8-1127",
+   "C8-1128",
+   "C8-1129",
+   "C8-1130",
+   "C8-1131",
+   "C8-1132",
+   "C8-1133",
+   "C8-1134",
+   "C8-1135",
+   "C8-1136",
+   "C8-1137",
+   "C8-1138",
+   "C8-1139",
+   "C8-1140",
+   "C8-1141",
+   "C8-1142",
+   "C8-1143",
+   "C8-1144",
+   "C8-1145",
+   "C8-1146",
+   "C8-1147",
+   "C8-1148",
+   "C8-1149",
+   "C8-1150",
+   "C8-1151",
+   "C8-1152",
+   "C8-1153",
+   "C8-1154",
+   "C8-1155",
+   "C8-1156",
+   "C8-1157",
+   "C8-1158",
+   "C8-1159",
+   "C8-1160",
+   "C8-1161",
+   "C8-1162",
+   "C8-1163",
+   "C8-1164",
+   "C8-1165",
+   "C8-1166",
+   "C8-1167",
+   "C8-1168",
+   "C8-1169",
+   "C8-1170",
+   "C8-1171",
+   "C8-1172",
+   "C8-1173",
+   "C8-1174",
+   "C8-1175",
+   "C8-1176",
+   "C8-1177",
+   "C8-1178",
+   "C8-1179",
+   "C8-1180",
+   "C8-1181",
+   "C8-1182",
+   "C8-1183",
+   "C8-1184",
+   "C8-1185",
+   "C8-1186",
+   "C8-1187",
+   "C8-1188",
+   "C8-1189",
+   "C8-1190",
+   "C8-1191",
+   "C8-1192",
+   "C8-1193",
+   "C8-1194",
+   "C8-1195",
+   "C8-1196",
+   "C8-1197",
+   "C8-1198",
+   "C8-1199",
+   "C8-1200",
+   "C8-1201",
+   "C8-1202",
+   "C8-1203",
+   "C8-1204",
+   "C8-1205",
+   "C8-1206",
+   "C8-1207",
+   "C8-1208",
+   "C8-1209",
+   "C8-1210",
+   "C8-1211",
+   "C8-1212",
+   "C8-1213",
+   "C8-1214",
+   "C8-1215",
+   "C8-1216",
+   "C8-1217",
+   "C8-1218",
+   "C8-1219",
+   "C8-1220",
+   "C8-1221",
+   "C8-1222",
+   "C8-1223",
+   "C8-1224",
+   "C8-1225",
+   "C8-1226",
+   "C8-1227",
+   "C8-1228",
+   "C8-1229",
+   "C8-1230",
+   "C8-1231",
+   "C8-1232",
+   "C8-1233",
+   "C8-1234",
+   "C8-1235",
+   "C8-1236",
+   "C8-1237",
+   "C8-1238",
+   "C8-1239",
+   "C8-1240",
+   "C8-1241",
+   "C8-1242",
+   "C8-1243",
+   "C8-1244",
+   "C8-1245",
+   "C8-1246",
+   "C8-1247",
+   "C8-1248",
+   "C8-1249",
+   "C8-1250",
+   "C8-1251",
+   "C8-1252",
+   "C8-1253",
+   "C8-1254",
+   "C8-1255",
+   "C8-1256",
+   "C8-1257",
+   "C8-1258",
+   "C8-1259",
+   "C8-1260",
+   "C8-1261",
+   "C8-1262",
+   "C8-1263",
+   "C8-1264",
+   "C8-1265",
+   "C8-1266",
+   "C8-1267",
+   "C8-1268",
+   "C8-1269",
+   "C8-1270",
+   "C8-1271",
+   "C8-1272",
+   "C8-1273",
+   "C8-1274",
+   "C8-1275",
+   "C8-1276",
+   "C8-1277",
+   "C8-1278",
+   "C8-1279",
+   "C8-1280",
+   "C8-1281",
+   "C8-1282",
+   "C8-1283",
+   "C8-1284",
+   "C8-1285",
+   "C8-1286",
+   "C8-1287",
+   "C8-1288",
+   "C8-1289",
+   "C8-1290",
+   "C8-1291",
+   "C8-1292",
+   "C8-1293",
+   "C8-1294",
+   "C8-1295",
+   "C8-1296",
+   "C8-1297",
+   "C8-1298",
+   "C8-1299",
+   "C8-1300",
+   "C8-1301",
+   "C8-1302",
+   "C8-1303",
+   "C8-1304",
+   "C8-1305",
+   "C8-1306",
+   "C8-1307",
+   "C8-1308",
+   "C8-1309",
+   "C8-1310",
+   "C8-1311",
+   "C8-1312",
+   "C8-1313",
+   "C8-1314",
+   "C8-1315",
+   "C8-1316",
+   "C8-1317",
+   "C8-1318",
+   "C8-1319",
+   "C8-1320",
+   "C8-1321",
+   "C8-1322",
+   "C8-1391",
+   "C8-1392",
+   "C8-1393",
+   "C8-1394",
+   "C8-1395",
+   "C8-1396",
+   "C8-1397",
+   "C8-1398",
+   "C8-1399",
+   "C8-1400",
+   "C8-1401",
+   "C8-1402",
+   "C8-1403",
+   "C8-1404",
+   "C8-1405",
+   "C8-1406"
+  ],
+  "candidate_shape_cases": 440,
+  "envelope": [
+   "C8-1323",
+   "C8-1324",
+   "C8-1325",
+   "C8-1326",
+   "C8-1327",
+   "C8-1328",
+   "C8-1329",
+   "C8-1330",
+   "C8-1331",
+   "C8-1332",
+   "C8-1333",
+   "C8-1334",
+   "C8-1335",
+   "C8-1336",
+   "C8-1337",
+   "C8-1338",
+   "C8-1339",
+   "C8-1340",
+   "C8-1341",
+   "C8-1342",
+   "C8-1343",
+   "C8-1344",
+   "C8-1345",
+   "C8-1346",
+   "C8-1347",
+   "C8-1348",
+   "C8-1349",
+   "C8-1350",
+   "C8-1351",
+   "C8-1352",
+   "C8-1353",
+   "C8-1354",
+   "C8-1355",
+   "C8-1356",
+   "C8-1357",
+   "C8-1358",
+   "C8-1359",
+   "C8-1360",
+   "C8-1361",
+   "C8-1362",
+   "C8-1363",
+   "C8-1364",
+   "C8-1365",
+   "C8-1366",
+   "C8-1367",
+   "C8-1368",
+   "C8-1369",
+   "C8-1370",
+   "C8-1371",
+   "C8-1372",
+   "C8-1373",
+   "C8-1374",
+   "C8-1375",
+   "C8-1376",
+   "C8-1377",
+   "C8-1378",
+   "C8-1379",
+   "C8-1380",
+   "C8-1381",
+   "C8-1382",
+   "C8-1383",
+   "C8-1384",
+   "C8-1385",
+   "C8-1386",
+   "C8-1387",
+   "C8-1388",
+   "C8-1389",
+   "C8-1390"
+  ],
+  "envelope_cases_p10_only": 68,
+  "q1": [
+   "C8-1407",
+   "C8-1408",
+   "C8-1409",
+   "C8-1410",
+   "C8-1411",
+   "C8-1412",
+   "C8-1413",
+   "C8-1414",
+   "C8-1415"
+  ],
+  "q1_cases_reported_separately": 9,
+  "rule": "P16-P11 is scored on the candidate-shape Q cases only (the writer judges the candidate; the examiner also judges the record envelope). Q1 is reported as its own count. The envelope cases stay in P16-P10. Denominators are reported separately."
+ },
+ "planted_defect_amendments": {
+  "M29": "caught by S33 (one fullwidth component). S22 (every digit fullwidth) is refused by strptime under both the ASCII rule and \\d on Python 3.12, so it cannot discriminate M29 alone",
+  "M34": "narrowed: skipping the observation rc TYPE check, caught by the O rc shape cases. A well-typed but wrong rc is a semantic change (G9) and is not covered by M34",
+  "M35": "caught by S34 (a top-level extra key on a clean candidate), as well as C8-1027 and C8-1044 (extra keys in source and check); S34c is the clean counterpart"
+ },
+ "rows_rule": "B.rows lists every row whose [event, id, verdict] differs from the base, as in C8; a control's rows are written in full",
+ "s34c_equals_c8_0899": true,
+ "scoring_exclusions": {
+  "C8-0510": {
+   "alternatives": {
+    "G7 baseline": {
+     "exit": 0,
+     "rows": {}
+    },
+    "G7 refuse whitespace or control characters": {
+     "exit": 1,
+     "rows": {
+      "11": [
+       "RESOLVE",
+       "12f0367ec078",
+       "INVALID_RESOLVE"
+      ]
+     }
+    }
+   },
+   "why": "leading space stripped by urlsplit (G7 open)"
+  },
+  "C8-0511": {
+   "alternatives": {
+    "G7 baseline": {
+     "exit": 0,
+     "rows": {}
+    },
+    "G7 refuse whitespace or control characters": {
+     "exit": 1,
+     "rows": {
+      "11": [
+       "RESOLVE",
+       "12f0367ec078",
+       "INVALID_RESOLVE"
+      ]
+     }
+    }
+   },
+   "why": "LF inside the reference stripped by urlsplit (G7 open)"
+  },
+  "C8-2045": {
+   "alternatives": {
+    "G2 accept valid non-canonical JSON": {
+     "exit": 0,
+     "rows": {}
+    },
+    "G2 enforce canonical bytes": {
+     "exit": 1,
+     "rows": {
+      "16": [
+       "REJECT",
+       "cab356848b08",
+       "MALFORMED"
+      ]
+     }
+    }
+   },
+   "why": "-0 is valid JSON but not the canonical serialisation (G2 open)"
+  },
+  "C8-2046": {
+   "alternatives": {
+    "G2 accept valid non-canonical JSON": {
+     "exit": 0,
+     "rows": {}
+    },
+    "G2 enforce canonical bytes": {
+     "exit": 1,
+     "rows": {
+      "16": [
+       "REJECT",
+       "cab356848b08",
+       "MALFORMED"
+      ]
+     }
+    }
+   },
+   "why": "1.0e308 is finite but not canonical (G2 open)"
+  },
+  "G1": "no case in C8 depends on it; it stays owner-gated",
+  "G11, G12": "not generated in C8 (unregistered precedence); still excluded",
+  "S28 row 11": "G13: both alternatives frozen in the control; the row is not scored until answered",
+  "S30": "G7: both alternatives frozen in the control; not scored until answered"
+ },
+ "semantic_controls": [
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "11": [
+      "RESOLVE",
+      "12f0367ec078",
+      "INVALID_RESOLVE"
+     ]
+    }
+   },
+   "change": "d5 review = 14 (another entry's open review)",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "091f99b5ec08d0e3949cf8f6abd2f740932e9bdf97903c00f5ed6290a7b309a1"
+    },
+    "edit": {
+     "ledger_lines": {
+      "11": "{\"approval_ref\":\"https://github.com/holland202/principia-artificialis/pull/240\",\"at\":\"2026-12-15T05:00:00Z\",\"by\":\"Chad Holland\",\"decision\":\"ADMIT\",\"event\":\"RESOLVE\",\"id\":\"12f0367ec078\",\"plog\":[1,\"7e66409d13dfee27adcf5d8b96e19c26a267e93746985b5d03ef60c7f84d81f3\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\",\"review\":14}"
+     }
+    },
+    "tree": "087ca07bf49a265052dc8ee2d7e17a78c6b1c0c73fb6a493dc48ccf2f3156223"
+   },
+   "id": "S1",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "13": [
+      "SUPERSEDE",
+      "446eeca45b1b",
+      "BLOCKED"
+     ],
+     "8": [
+      "CHECK",
+      "446eeca45b1b",
+      "DIVERGENT"
+     ],
+     "9": [
+      "CHECK",
+      "446eeca45b1b",
+      "BLOCKED"
+     ]
+    }
+   },
+   "change": "d2 outcome = DRIFT",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "c352cf9ece7f270821554427d33e60cb3ec696d6c0e5e67a2e86341e4e751e99"
+    },
+    "edit": {
+     "ledger_lines": {
+      "8": "{\"at\":\"2026-12-15T02:00:00Z\",\"event\":\"CHECK\",\"id\":\"446eeca45b1b\",\"obs\":\"95dfc945e78856dbc66f2c91a6fd5f4ce72bc774dc901a648c9c20a5f19075be\",\"outcome\":\"DRIFT\",\"plog\":[1,\"7e66409d13dfee27adcf5d8b96e19c26a267e93746985b5d03ef60c7f84d81f3\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\"}"
+     }
+    },
+    "tree": "4dd15a5fc6af1efbcdb2e3faff98ab758b87e83078e51e3b1cd39b6a2416e4ee"
+   },
+   "id": "S2",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "16": [
+      "REJECT",
+      "cab356848b08",
+      "MISSING"
+     ]
+    }
+   },
+   "change": "d10 obs = 64 zeros (well-shaped, absent)",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "3aca62c954431299dbc27dbfd6c44495bc169565afd9eb6a310dbd9d75bd1822"
+    },
+    "edit": {
+     "ledger_lines": {
+      "16": "{\"at\":\"2026-12-16T02:00:00Z\",\"event\":\"REJECT\",\"id\":\"cab356848b08\",\"note\":\"\",\"obs\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"outcome\":\"FAIL\",\"plog\":[2,\"bb1bcba579a715b63451884908254c7929eee26e4a1294b46ab36eb75e5ca9eb\"],\"policy\":\"17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93\",\"reason\":\"REJECT_CHECK_FAILED\",\"twin\":\"FAIL\"}"
+     }
+    },
+    "tree": "80cd3e4d7b6ec0c2ec6572f51b1bbc5766fae07157c0abeebf36b455c5b9560a"
+   },
+   "id": "S3",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 0,
+    "rows": {
+     "17": [
+      "CHECK",
+      "12f0367ec078",
+      "RECONSTRUCTED"
+     ]
+    },
+    "rows_total": 18
+   },
+   "change": "N53: log row 3 {at 05:00, effective_from 03:00, id with no snapshot} (backdated against its own row: skipped); row 17 CHECK PASS of e2 at 06:00 citing B over the 3-row prefix, clean P3 observation",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "2f47b4e4c4a76d572eeb8d44470859e5fde866542d2ec00d9a9d1a251a7a2124",
+     "observations/572def59c90ea5fd085258a0dcf5aea41693db18ecb6bd632a4f989e73a790b6.json": "572def59c90ea5fd085258a0dcf5aea41693db18ecb6bd632a4f989e73a790b6",
+     "policy_log.jsonl": "94c497c64d9e14f8e686582fca4669ef05aa3b4ca16708fe049bc5cffed19f96"
+    },
+    "edit": {
+     "ledger_count": 18,
+     "ledger_lines": {
+      "17": "{\"at\":\"2026-12-16T06:00:00Z\",\"event\":\"CHECK\",\"id\":\"12f0367ec078\",\"obs\":\"572def59c90ea5fd085258a0dcf5aea41693db18ecb6bd632a4f989e73a790b6\",\"outcome\":\"PASS\",\"plog\":[3,\"94c497c64d9e14f8e686582fca4669ef05aa3b4ca16708fe049bc5cffed19f96\"],\"policy\":\"17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93\"}"
+     },
+     "log_count": 3,
+     "log_lines": {
+      "2": "{\"at\":\"2026-12-16T05:00:00Z\",\"effective_from\":\"2026-12-16T03:00:00Z\",\"event\":\"POLICY\",\"id\":\"290368665c505959a4a6cd436dd62a5a9536800a8d844db80b15aa3e6cb9a061\"}"
+     },
+     "store": {
+      "observations/572def59c90ea5fd085258a0dcf5aea41693db18ecb6bd632a4f989e73a790b6.json": "{\"key\":\"reproduce:[\\\"python\\\", \\\"scripts/k.py\\\"]\",\"lines\":[\"P3: CONFIRMED -- y (5 repos)\"],\"rc\":0}"
+     }
+    },
+    "tree": "e997032b56af8e47f4a9506e9e586ac877cc5992653ab19f85061dbf540236e6"
+   },
+   "id": "S4",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "17": [
+      "CHECK",
+      "12f0367ec078",
+      "MISSING"
+     ]
+    },
+    "rows_total": 18
+   },
+   "change": "as S4 with the row's at 02:30 (possibly valid, snapshot absent: no fallback)",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "3a0ffbaad1b87d381edf18a33b926bfb31f8d8d5b61df1b5949cc56f12c3d406",
+     "observations/572def59c90ea5fd085258a0dcf5aea41693db18ecb6bd632a4f989e73a790b6.json": "572def59c90ea5fd085258a0dcf5aea41693db18ecb6bd632a4f989e73a790b6",
+     "policy_log.jsonl": "ab9745c454b3b162dccd28dfe0779ba7669799d7985977a78962c97ff1296337"
+    },
+    "edit": {
+     "ledger_count": 18,
+     "ledger_lines": {
+      "17": "{\"at\":\"2026-12-16T06:00:00Z\",\"event\":\"CHECK\",\"id\":\"12f0367ec078\",\"obs\":\"572def59c90ea5fd085258a0dcf5aea41693db18ecb6bd632a4f989e73a790b6\",\"outcome\":\"PASS\",\"plog\":[3,\"ab9745c454b3b162dccd28dfe0779ba7669799d7985977a78962c97ff1296337\"],\"policy\":\"17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93\"}"
+     },
+     "log_count": 3,
+     "log_lines": {
+      "2": "{\"at\":\"2026-12-16T02:30:00Z\",\"effective_from\":\"2026-12-16T03:00:00Z\",\"event\":\"POLICY\",\"id\":\"290368665c505959a4a6cd436dd62a5a9536800a8d844db80b15aa3e6cb9a061\"}"
+     },
+     "store": {
+      "observations/572def59c90ea5fd085258a0dcf5aea41693db18ecb6bd632a4f989e73a790b6.json": "{\"key\":\"reproduce:[\\\"python\\\", \\\"scripts/k.py\\\"]\",\"lines\":[\"P3: CONFIRMED -- y (5 repos)\"],\"rc\":0}"
+     }
+    },
+    "tree": "cc2e11609ef5360ae5b47c67c4dd221cefb87961111a279e04fb0e54971a4a31"
+   },
+   "id": "S5",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 0,
+    "rows": {
+     "17": [
+      "CHECK",
+      "12f0367ec078",
+      "RECONSTRUCTED"
+     ]
+    },
+    "rows_total": 18
+   },
+   "change": "as S5 with the snapshot present: policy C = B with approved_at 02:00; row 17 cites C",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "998be23ad229a026b0501ee2409dab043b89065c827f3a9870dff5105c76591d",
+     "observations/572def59c90ea5fd085258a0dcf5aea41693db18ecb6bd632a4f989e73a790b6.json": "572def59c90ea5fd085258a0dcf5aea41693db18ecb6bd632a4f989e73a790b6",
+     "policy/15bfd7e29449abf4169d9f2f097f35aee78ad9e20f3446bfba7d1e9d2d92a52b.json": "15bfd7e29449abf4169d9f2f097f35aee78ad9e20f3446bfba7d1e9d2d92a52b",
+     "policy_log.jsonl": "8f1b4b4ba6631c79f1967b56032c2a7ff6f9c4d25028ae4fbcb97ce870223f80"
+    },
+    "edit": {
+     "ledger_count": 18,
+     "ledger_lines": {
+      "17": "{\"at\":\"2026-12-16T06:00:00Z\",\"event\":\"CHECK\",\"id\":\"12f0367ec078\",\"obs\":\"572def59c90ea5fd085258a0dcf5aea41693db18ecb6bd632a4f989e73a790b6\",\"outcome\":\"PASS\",\"plog\":[3,\"8f1b4b4ba6631c79f1967b56032c2a7ff6f9c4d25028ae4fbcb97ce870223f80\"],\"policy\":\"15bfd7e29449abf4169d9f2f097f35aee78ad9e20f3446bfba7d1e9d2d92a52b\"}"
+     },
+     "log_count": 3,
+     "log_lines": {
+      "2": "{\"at\":\"2026-12-16T02:30:00Z\",\"effective_from\":\"2026-12-16T03:00:00Z\",\"event\":\"POLICY\",\"id\":\"15bfd7e29449abf4169d9f2f097f35aee78ad9e20f3446bfba7d1e9d2d92a52b\"}"
+     },
+     "store": {
+      "observations/572def59c90ea5fd085258a0dcf5aea41693db18ecb6bd632a4f989e73a790b6.json": "{\"key\":\"reproduce:[\\\"python\\\", \\\"scripts/k.py\\\"]\",\"lines\":[\"P3: CONFIRMED -- y (5 repos)\"],\"rc\":0}",
+      "policy/15bfd7e29449abf4169d9f2f097f35aee78ad9e20f3446bfba7d1e9d2d92a52b.json": "{\"approval_ref\":\"https://github.com/holland202/principia-artificialis/pull/240\",\"approved_at\":\"2026-12-16T02:00:00Z\",\"approved_by\":\"Chad Holland\",\"librarian_sha256\":\"d397ce96aa1c47e22bf845c4f224341f46d61274bc30d0838d036c269693d969\",\"mutable\":{\"scripts/k.py P2\":[{\"at\":0,\"min\":1,\"unit\":\"repos\"}]},\"resolvers\":[\"Chad Holland\"],\"rule\":\"strict-1.12\",\"schema\":\"note082-policy/1\"}"
+     }
+    },
+    "tree": "e40b8abded8f33cadc7594290aa09c55fafedd9e89a186394d5f2f29dd339d29"
+   },
+   "id": "S6",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "15": [
+      "CHECK",
+      "577f1ee45928",
+      "MALFORMED"
+     ]
+    }
+   },
+   "change": "B.approval_ref = https:// (rehashed; log row and d9 re-bound); d10 re-pinned to A over the 2-row prefix",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "4f591a2f088a44dc6cd1c5ff3674e2ff95faf14b1f5901a644ec802a1b5b0b82",
+     "policy/17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93.json": null,
+     "policy/55a9b720d00ee514a32da38fc5b6b3c9dc33e8d583912612537b7f42fe02c34e.json": "55a9b720d00ee514a32da38fc5b6b3c9dc33e8d583912612537b7f42fe02c34e",
+     "policy_log.jsonl": "2a7a811a5285fe32e42079356b01f9579ed1aa92991a5dd0c96e97f8d02eea76"
+    },
+    "edit": {
+     "ledger_lines": {
+      "15": "{\"at\":\"2026-12-16T01:00:00Z\",\"event\":\"CHECK\",\"id\":\"577f1ee45928\",\"obs\":\"28ae3e7d228e1c3898f8b70147e7c33c77af4f151fb3e00afd8a39b98ccaeca5\",\"outcome\":\"REVIEW\",\"plog\":[2,\"2a7a811a5285fe32e42079356b01f9579ed1aa92991a5dd0c96e97f8d02eea76\"],\"policy\":\"55a9b720d00ee514a32da38fc5b6b3c9dc33e8d583912612537b7f42fe02c34e\"}",
+      "16": "{\"at\":\"2026-12-16T02:00:00Z\",\"event\":\"REJECT\",\"id\":\"cab356848b08\",\"note\":\"\",\"obs\":\"4f444652257f5060fab0d32b012cdfddacef7c713c9e24014fcf2f9f87d9935b\",\"outcome\":\"FAIL\",\"plog\":[2,\"2a7a811a5285fe32e42079356b01f9579ed1aa92991a5dd0c96e97f8d02eea76\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\",\"reason\":\"REJECT_CHECK_FAILED\",\"twin\":\"FAIL\"}"
+     },
+     "log_lines": {
+      "1": "{\"at\":\"2026-12-15T12:30:00Z\",\"effective_from\":\"2026-12-16T00:00:00Z\",\"event\":\"POLICY\",\"id\":\"55a9b720d00ee514a32da38fc5b6b3c9dc33e8d583912612537b7f42fe02c34e\"}"
+     },
+     "store": {
+      "policy/17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93.json": null,
+      "policy/55a9b720d00ee514a32da38fc5b6b3c9dc33e8d583912612537b7f42fe02c34e.json": "{\"approval_ref\":\"https://\",\"approved_at\":\"2026-12-15T12:00:00Z\",\"approved_by\":\"Chad Holland\",\"librarian_sha256\":\"d397ce96aa1c47e22bf845c4f224341f46d61274bc30d0838d036c269693d969\",\"mutable\":{\"scripts/k.py P2\":[{\"at\":0,\"min\":1,\"unit\":\"repos\"}]},\"resolvers\":[\"Chad Holland\"],\"rule\":\"strict-1.12\",\"schema\":\"note082-policy/1\"}"
+     }
+    },
+    "tree": "5f2f5ce88ea406387bda660c4fa7d6eece254fc71c260504066d693e8fde2eab"
+   },
+   "id": "S7",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "16": [
+      "REJECT",
+      "cab356848b08",
+      "RETROACTIVE"
+     ]
+    }
+   },
+   "change": "as S7 with approval_ref HTTPS://example.invalid (valid): B selected for d10",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "71a3f1320d12fceea378f7cc83e0073aca3e671cf7a6119a82900627660f14bc",
+     "policy/17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93.json": null,
+     "policy/b035604d480aaa63f32f77ce1c5a42bf6392c89cfcb5c857280024393afda330.json": "b035604d480aaa63f32f77ce1c5a42bf6392c89cfcb5c857280024393afda330",
+     "policy_log.jsonl": "1902d677e0a7b9df0fe441c08c3dd4397243b23eca52e795905e1710e581a9fa"
+    },
+    "edit": {
+     "ledger_lines": {
+      "15": "{\"at\":\"2026-12-16T01:00:00Z\",\"event\":\"CHECK\",\"id\":\"577f1ee45928\",\"obs\":\"28ae3e7d228e1c3898f8b70147e7c33c77af4f151fb3e00afd8a39b98ccaeca5\",\"outcome\":\"REVIEW\",\"plog\":[2,\"1902d677e0a7b9df0fe441c08c3dd4397243b23eca52e795905e1710e581a9fa\"],\"policy\":\"b035604d480aaa63f32f77ce1c5a42bf6392c89cfcb5c857280024393afda330\"}",
+      "16": "{\"at\":\"2026-12-16T02:00:00Z\",\"event\":\"REJECT\",\"id\":\"cab356848b08\",\"note\":\"\",\"obs\":\"4f444652257f5060fab0d32b012cdfddacef7c713c9e24014fcf2f9f87d9935b\",\"outcome\":\"FAIL\",\"plog\":[2,\"1902d677e0a7b9df0fe441c08c3dd4397243b23eca52e795905e1710e581a9fa\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\",\"reason\":\"REJECT_CHECK_FAILED\",\"twin\":\"FAIL\"}"
+     },
+     "log_lines": {
+      "1": "{\"at\":\"2026-12-15T12:30:00Z\",\"effective_from\":\"2026-12-16T00:00:00Z\",\"event\":\"POLICY\",\"id\":\"b035604d480aaa63f32f77ce1c5a42bf6392c89cfcb5c857280024393afda330\"}"
+     },
+     "store": {
+      "policy/17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93.json": null,
+      "policy/b035604d480aaa63f32f77ce1c5a42bf6392c89cfcb5c857280024393afda330.json": "{\"approval_ref\":\"HTTPS://example.invalid\",\"approved_at\":\"2026-12-15T12:00:00Z\",\"approved_by\":\"Chad Holland\",\"librarian_sha256\":\"d397ce96aa1c47e22bf845c4f224341f46d61274bc30d0838d036c269693d969\",\"mutable\":{\"scripts/k.py P2\":[{\"at\":0,\"min\":1,\"unit\":\"repos\"}]},\"resolvers\":[\"Chad Holland\"],\"rule\":\"strict-1.12\",\"schema\":\"note082-policy/1\"}"
+     }
+    },
+    "tree": "a222678e466dc2ee6df001a4ec8aea95fb794b350b426e618f4f719a46550c64"
+   },
+   "id": "S8",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "16": [
+      "REJECT",
+      "cab356848b08",
+      "RETROACTIVE"
+     ]
+    }
+   },
+   "change": "B unchanged; d10 re-pinned to A over the 2-row prefix",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "0d3f4e504561a593738f4479c178a80782540f1efe06ffee59f61c13c1ed628c"
+    },
+    "edit": {
+     "ledger_lines": {
+      "16": "{\"at\":\"2026-12-16T02:00:00Z\",\"event\":\"REJECT\",\"id\":\"cab356848b08\",\"note\":\"\",\"obs\":\"4f444652257f5060fab0d32b012cdfddacef7c713c9e24014fcf2f9f87d9935b\",\"outcome\":\"FAIL\",\"plog\":[2,\"bb1bcba579a715b63451884908254c7929eee26e4a1294b46ab36eb75e5ca9eb\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\",\"reason\":\"REJECT_CHECK_FAILED\",\"twin\":\"FAIL\"}"
+     }
+    },
+    "tree": "6a7378d97ba6433689f926ee8651d9d25872d2b46592bb723cb808f7157c396e"
+   },
+   "id": "S9",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "15": [
+      "CHECK",
+      "577f1ee45928",
+      "MISSING"
+     ],
+     "16": [
+      "REJECT",
+      "cab356848b08",
+      "MISSING"
+     ]
+    }
+   },
+   "change": "B's snapshot deleted; d10 re-pinned to A (= N29)",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "0d3f4e504561a593738f4479c178a80782540f1efe06ffee59f61c13c1ed628c",
+     "policy/17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93.json": null
+    },
+    "edit": {
+     "ledger_lines": {
+      "16": "{\"at\":\"2026-12-16T02:00:00Z\",\"event\":\"REJECT\",\"id\":\"cab356848b08\",\"note\":\"\",\"obs\":\"4f444652257f5060fab0d32b012cdfddacef7c713c9e24014fcf2f9f87d9935b\",\"outcome\":\"FAIL\",\"plog\":[2,\"bb1bcba579a715b63451884908254c7929eee26e4a1294b46ab36eb75e5ca9eb\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\",\"reason\":\"REJECT_CHECK_FAILED\",\"twin\":\"FAIL\"}"
+     },
+     "store": {
+      "policy/17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93.json": null
+     }
+    },
+    "tree": "d2565e8ce3ac829256803affcce59783a5d6860dadf2024de3223c5f984a170a"
+   },
+   "id": "S10",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "15": [
+      "CHECK",
+      "577f1ee45928",
+      "TAMPERED"
+     ],
+     "16": [
+      "REJECT",
+      "cab356848b08",
+      "TAMPERED"
+     ]
+    }
+   },
+   "change": "one byte of B changed, not re-bound; d10 re-pinned to A",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "0d3f4e504561a593738f4479c178a80782540f1efe06ffee59f61c13c1ed628c",
+     "policy/17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93.json": "b67c2e677a23f16b3001a8916458e16b9d14741942fa34553184f0f23973aabc"
+    },
+    "edit": {
+     "ledger_lines": {
+      "16": "{\"at\":\"2026-12-16T02:00:00Z\",\"event\":\"REJECT\",\"id\":\"cab356848b08\",\"note\":\"\",\"obs\":\"4f444652257f5060fab0d32b012cdfddacef7c713c9e24014fcf2f9f87d9935b\",\"outcome\":\"FAIL\",\"plog\":[2,\"bb1bcba579a715b63451884908254c7929eee26e4a1294b46ab36eb75e5ca9eb\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\",\"reason\":\"REJECT_CHECK_FAILED\",\"twin\":\"FAIL\"}"
+     },
+     "store": {
+      "policy/17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93.json": "{\"approval_ref\":\"https://github.com/holland202/principia-artificialis/pull/240\",\"approved_at\":\"2026-12-15T12:00:00Z\",\"approved_by\":\"Chad Holland\",\"librarian_sha256\":\"d397ce96aa1c47e22bf845c4f224341f46d61274bc30d0838d036c269693d969\",\"mutable\":{\"scripts/k.py P2\":[{\"at\":0,\"min\":1,\"unit\":\"repos\"}]},\"resolvers\":[\"Chad Holland\"],\"rule\":\"strict-1.12\",\"schema\":\"note082-policy/1#}"
+     }
+    },
+    "tree": "e4fafedf7da073da01d9386763ddcd63cbd078bd7ee077628e080cd8d122e256"
+   },
+   "id": "S11",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "15": [
+      "CHECK",
+      "577f1ee45928",
+      "RETROACTIVE"
+     ],
+     "16": [
+      "REJECT",
+      "cab356848b08",
+      "RETROACTIVE"
+     ]
+    }
+   },
+   "change": "B.approved_by = Claude (Anthropic), rehashed and re-bound",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "0f942fae36b2fb1588ca4822d9069652a7f49fc106aeccaf0b65f29f86db3ba4",
+     "policy/17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93.json": null,
+     "policy/32b21a512bdb752e7487ddbb8e7b80fb3860dea80c6fa9a0077d3e664ec8e201.json": "32b21a512bdb752e7487ddbb8e7b80fb3860dea80c6fa9a0077d3e664ec8e201",
+     "policy_log.jsonl": "e7b5cbb7228f8ec3e7be6c96ef3039296346ac67667e39f1d06a5a27dc4c7e83"
+    },
+    "edit": {
+     "ledger_lines": {
+      "15": "{\"at\":\"2026-12-16T01:00:00Z\",\"event\":\"CHECK\",\"id\":\"577f1ee45928\",\"obs\":\"28ae3e7d228e1c3898f8b70147e7c33c77af4f151fb3e00afd8a39b98ccaeca5\",\"outcome\":\"REVIEW\",\"plog\":[2,\"e7b5cbb7228f8ec3e7be6c96ef3039296346ac67667e39f1d06a5a27dc4c7e83\"],\"policy\":\"32b21a512bdb752e7487ddbb8e7b80fb3860dea80c6fa9a0077d3e664ec8e201\"}",
+      "16": "{\"at\":\"2026-12-16T02:00:00Z\",\"event\":\"REJECT\",\"id\":\"cab356848b08\",\"note\":\"\",\"obs\":\"4f444652257f5060fab0d32b012cdfddacef7c713c9e24014fcf2f9f87d9935b\",\"outcome\":\"FAIL\",\"plog\":[2,\"e7b5cbb7228f8ec3e7be6c96ef3039296346ac67667e39f1d06a5a27dc4c7e83\"],\"policy\":\"32b21a512bdb752e7487ddbb8e7b80fb3860dea80c6fa9a0077d3e664ec8e201\",\"reason\":\"REJECT_CHECK_FAILED\",\"twin\":\"FAIL\"}"
+     },
+     "log_lines": {
+      "1": "{\"at\":\"2026-12-15T12:30:00Z\",\"effective_from\":\"2026-12-16T00:00:00Z\",\"event\":\"POLICY\",\"id\":\"32b21a512bdb752e7487ddbb8e7b80fb3860dea80c6fa9a0077d3e664ec8e201\"}"
+     },
+     "store": {
+      "policy/17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93.json": null,
+      "policy/32b21a512bdb752e7487ddbb8e7b80fb3860dea80c6fa9a0077d3e664ec8e201.json": "{\"approval_ref\":\"https://github.com/holland202/principia-artificialis/pull/240\",\"approved_at\":\"2026-12-15T12:00:00Z\",\"approved_by\":\"Claude (Anthropic)\",\"librarian_sha256\":\"d397ce96aa1c47e22bf845c4f224341f46d61274bc30d0838d036c269693d969\",\"mutable\":{\"scripts/k.py P2\":[{\"at\":0,\"min\":1,\"unit\":\"repos\"}]},\"resolvers\":[\"Chad Holland\"],\"rule\":\"strict-1.12\",\"schema\":\"note082-policy/1\"}"
+     }
+    },
+    "tree": "c6f3621674604a9dc0002d724dc47b8cc65d967bc39cd15022d5b6e3a4ffa2fd"
+   },
+   "id": "S12",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "12": [
+      "ADMIT",
+      null,
+      "MALFORMED"
+     ],
+     "13": [
+      "SUPERSEDE",
+      "446eeca45b1b",
+      "DIVERGENT"
+     ],
+     "15": [
+      "CHECK",
+      "577f1ee45928",
+      "BLOCKED"
+     ]
+    }
+   },
+   "change": "d6 id = 42 (no readable id)",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "e12950b8cd52c5333e2676281b75403ce6b56eab4951b7f4c6757a6e63979dc4"
+    },
+    "edit": {
+     "ledger_lines": {
+      "12": "{\"at\":\"2026-12-15T06:00:00Z\",\"event\":\"ADMIT\",\"id\":42,\"obs\":\"1920d965174437700578e7c9ac2310648b60bdccd3c1d9443eb78bf38796d6c5\",\"plog\":[1,\"7e66409d13dfee27adcf5d8b96e19c26a267e93746985b5d03ef60c7f84d81f3\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\"}"
+     }
+    },
+    "tree": "cbd6036621e9efec896c3c91a961d705f3a85b441495642dfbe6ade34217292e"
+   },
+   "id": "S13",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "13": [
+      "SUPERSEDE",
+      "446eeca45b1b",
+      "DIVERGENT"
+     ]
+    }
+   },
+   "change": "d7 by = its own id (e1), old_line and new_line removed",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "40a857da902059445e11a53bc59db43c31d3736e25f9a53f56b6e7890fb87614"
+    },
+    "edit": {
+     "ledger_lines": {
+      "13": "{\"at\":\"2026-12-15T07:00:00Z\",\"by\":\"446eeca45b1b\",\"event\":\"SUPERSEDE\",\"id\":\"446eeca45b1b\",\"obs\":\"1920d965174437700578e7c9ac2310648b60bdccd3c1d9443eb78bf38796d6c5\",\"plog\":[1,\"7e66409d13dfee27adcf5d8b96e19c26a267e93746985b5d03ef60c7f84d81f3\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\"}"
+     }
+    },
+    "tree": "05535f21e22df82dbce94337b3f8ecdd478a6c35f1d75b76e1ad3a10f5fc2d69"
+   },
+   "id": "S14",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "13": [
+      "SUPERSEDE",
+      "446eeca45b1b",
+      "DIVERGENT"
+     ]
+    }
+   },
+   "change": "d7 by = e2, payload lines removed",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "85b1fd136cbc109a5039ba6892f6c3057876dd594c00f0f870b1112822db972c"
+    },
+    "edit": {
+     "ledger_lines": {
+      "13": "{\"at\":\"2026-12-15T07:00:00Z\",\"by\":\"12f0367ec078\",\"event\":\"SUPERSEDE\",\"id\":\"446eeca45b1b\",\"obs\":\"1920d965174437700578e7c9ac2310648b60bdccd3c1d9443eb78bf38796d6c5\",\"plog\":[1,\"7e66409d13dfee27adcf5d8b96e19c26a267e93746985b5d03ef60c7f84d81f3\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\"}"
+     }
+    },
+    "tree": "972acdf1f9927c8f38eee743420f7ecb986e6476efd0e41caad4141d0a4cded3"
+   },
+   "id": "S15",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "13": [
+      "SUPERSEDE",
+      "446eeca45b1b",
+      "DIVERGENT"
+     ]
+    }
+   },
+   "change": "d7 by = 000000000000 (never quarantined), payload lines removed",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "ffa448293cd6a5c1bac73f2ab3756887312dba1a952cc54b42311a205fead166"
+    },
+    "edit": {
+     "ledger_lines": {
+      "13": "{\"at\":\"2026-12-15T07:00:00Z\",\"by\":\"000000000000\",\"event\":\"SUPERSEDE\",\"id\":\"446eeca45b1b\",\"obs\":\"1920d965174437700578e7c9ac2310648b60bdccd3c1d9443eb78bf38796d6c5\",\"plog\":[1,\"7e66409d13dfee27adcf5d8b96e19c26a267e93746985b5d03ef60c7f84d81f3\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\"}"
+     }
+    },
+    "tree": "5b416cd3db62bcd2dcc4dcd46fdc87c01ef8d2615fea1b174c84301a8522cd12"
+   },
+   "id": "S16",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "12": [
+      "ADMIT",
+      "577f1ee45928",
+      "TAMPERED"
+     ],
+     "13": [
+      "SUPERSEDE",
+      "446eeca45b1b",
+      "BLOCKED"
+     ],
+     "15": [
+      "CHECK",
+      "577f1ee45928",
+      "BLOCKED"
+     ]
+    }
+   },
+   "change": "d6 plog = [-1, its n=1 digest]",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "351384a2759f99a5a2f38c1cf713fa27b7197cf9e33183b633f70318d173e2f5"
+    },
+    "edit": {
+     "ledger_lines": {
+      "12": "{\"at\":\"2026-12-15T06:00:00Z\",\"event\":\"ADMIT\",\"id\":\"577f1ee45928\",\"obs\":\"1920d965174437700578e7c9ac2310648b60bdccd3c1d9443eb78bf38796d6c5\",\"plog\":[-1,\"7e66409d13dfee27adcf5d8b96e19c26a267e93746985b5d03ef60c7f84d81f3\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\"}"
+     }
+    },
+    "tree": "3d3fb226b2be1723e6b21f4e0739996d0c0c8a549c77fa0e36a89935e52a8424"
+   },
+   "id": "S17",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "11": [
+      "RESOLVE",
+      "12f0367ec078",
+      "INVALID_RESOLVE"
+     ]
+    }
+   },
+   "change": "d5 review = -1",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "dfbf5fb3cb1aef49d9ab6ad83610236762c1a13871c2bb414ed150bcb2457be0"
+    },
+    "edit": {
+     "ledger_lines": {
+      "11": "{\"approval_ref\":\"https://github.com/holland202/principia-artificialis/pull/240\",\"at\":\"2026-12-15T05:00:00Z\",\"by\":\"Chad Holland\",\"decision\":\"ADMIT\",\"event\":\"RESOLVE\",\"id\":\"12f0367ec078\",\"plog\":[1,\"7e66409d13dfee27adcf5d8b96e19c26a267e93746985b5d03ef60c7f84d81f3\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\",\"review\":-1}"
+     }
+    },
+    "tree": "89af6e72472bfdeee9656df506a8689f3092a5ff8a3da0e9f14aa2635cb8bcd5"
+   },
+   "id": "S18",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "11": [
+      "RESOLVE",
+      "12f0367ec078",
+      "INVALID_RESOLVE"
+     ]
+    }
+   },
+   "change": "d5 approval_ref = https://[::1 (urlsplit raises)",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "55a6453d69f829559a5bd1d85cc67f160ce60c442a6a080f90c626d55a19d68a"
+    },
+    "edit": {
+     "ledger_lines": {
+      "11": "{\"approval_ref\":\"https://[::1\",\"at\":\"2026-12-15T05:00:00Z\",\"by\":\"Chad Holland\",\"decision\":\"ADMIT\",\"event\":\"RESOLVE\",\"id\":\"12f0367ec078\",\"plog\":[1,\"7e66409d13dfee27adcf5d8b96e19c26a267e93746985b5d03ef60c7f84d81f3\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\",\"review\":10}"
+     }
+    },
+    "tree": "faedf7a8f4e152e6b8fd09c63b44e8c4f86eabaf8758be52a9ae5ab99e00382f"
+   },
+   "id": "S19",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 0,
+    "rows": {}
+   },
+   "change": "d5 approval_ref = https://example.invalid:99999",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "b6f9126c11c12270b672a558bd6d09ead593fcf13d7eed320a31e310a47dae35"
+    },
+    "edit": {
+     "ledger_lines": {
+      "11": "{\"approval_ref\":\"https://example.invalid:99999\",\"at\":\"2026-12-15T05:00:00Z\",\"by\":\"Chad Holland\",\"decision\":\"ADMIT\",\"event\":\"RESOLVE\",\"id\":\"12f0367ec078\",\"plog\":[1,\"7e66409d13dfee27adcf5d8b96e19c26a267e93746985b5d03ef60c7f84d81f3\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\",\"review\":10}"
+     }
+    },
+    "tree": "9ad235f810869ea72be4f9a6a868434430c1a0cb3ff2547af47ed8b04ffb62e8"
+   },
+   "id": "S20",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "16": [
+      "REJECT",
+      "cab356848b08",
+      "MISSING"
+     ]
+    }
+   },
+   "change": "d10 obs = its real id in uppercase",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "622386c410d625e6adc7c3f6604942f4ace866f26c0c8d0846ea77e84bf77c6f"
+    },
+    "edit": {
+     "ledger_lines": {
+      "16": "{\"at\":\"2026-12-16T02:00:00Z\",\"event\":\"REJECT\",\"id\":\"cab356848b08\",\"note\":\"\",\"obs\":\"4F444652257F5060FAB0D32B012CDFDDACEF7C713C9E24014FCF2F9F87D9935B\",\"outcome\":\"FAIL\",\"plog\":[2,\"bb1bcba579a715b63451884908254c7929eee26e4a1294b46ab36eb75e5ca9eb\"],\"policy\":\"17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93\",\"reason\":\"REJECT_CHECK_FAILED\",\"twin\":\"FAIL\"}"
+     }
+    },
+    "tree": "b9b69cde34f47107733ff61921e5fee0bbac40e8a19cf0650830d0e2a32841ea"
+   },
+   "id": "S21",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "13": [
+      "SUPERSEDE",
+      "446eeca45b1b",
+      "BLOCKED"
+     ],
+     "8": [
+      "CHECK",
+      "446eeca45b1b",
+      "MALFORMED"
+     ],
+     "9": [
+      "CHECK",
+      "446eeca45b1b",
+      "BLOCKED"
+     ]
+    }
+   },
+   "change": "d2 at in fullwidth digits (every digit)",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "4328b1f896ebe4b081aac320a267731ba9449e4a1f908b8fc1a0b52dbbf7711d"
+    },
+    "edit": {
+     "ledger_lines": {
+      "8": "{\"at\":\"\\uff12\\uff10\\uff12\\uff16-\\uff11\\uff12-\\uff11\\uff15T\\uff10\\uff12:\\uff10\\uff10:\\uff10\\uff10Z\",\"event\":\"CHECK\",\"id\":\"446eeca45b1b\",\"obs\":\"95dfc945e78856dbc66f2c91a6fd5f4ce72bc774dc901a648c9c20a5f19075be\",\"outcome\":\"PASS\",\"plog\":[1,\"7e66409d13dfee27adcf5d8b96e19c26a267e93746985b5d03ef60c7f84d81f3\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\"}"
+     }
+    },
+    "tree": "265ee0c9a8cc2e67407808d805aac5abe1b0c0b5f276915a1c0626731acef43d"
+   },
+   "id": "S22",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 0,
+    "rows": {}
+   },
+   "change": "B.approved_at = 2026-12-16T00:00:00Z (equal to effective_from)",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "95c913380136ece7d19bb732774cb22f8a7177b94538a9899c22ef8675bf9629",
+     "policy/17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93.json": null,
+     "policy/807dc0700d88bef613ee84c3df23b3340347dbdcdab551b8f4de798c33809f33.json": "807dc0700d88bef613ee84c3df23b3340347dbdcdab551b8f4de798c33809f33",
+     "policy_log.jsonl": "64352449fd49a88209542ffd6417b27f72884527890e89a4a2cca83b08caec07"
+    },
+    "edit": {
+     "ledger_lines": {
+      "15": "{\"at\":\"2026-12-16T01:00:00Z\",\"event\":\"CHECK\",\"id\":\"577f1ee45928\",\"obs\":\"28ae3e7d228e1c3898f8b70147e7c33c77af4f151fb3e00afd8a39b98ccaeca5\",\"outcome\":\"REVIEW\",\"plog\":[2,\"64352449fd49a88209542ffd6417b27f72884527890e89a4a2cca83b08caec07\"],\"policy\":\"807dc0700d88bef613ee84c3df23b3340347dbdcdab551b8f4de798c33809f33\"}",
+      "16": "{\"at\":\"2026-12-16T02:00:00Z\",\"event\":\"REJECT\",\"id\":\"cab356848b08\",\"note\":\"\",\"obs\":\"4f444652257f5060fab0d32b012cdfddacef7c713c9e24014fcf2f9f87d9935b\",\"outcome\":\"FAIL\",\"plog\":[2,\"64352449fd49a88209542ffd6417b27f72884527890e89a4a2cca83b08caec07\"],\"policy\":\"807dc0700d88bef613ee84c3df23b3340347dbdcdab551b8f4de798c33809f33\",\"reason\":\"REJECT_CHECK_FAILED\",\"twin\":\"FAIL\"}"
+     },
+     "log_lines": {
+      "1": "{\"at\":\"2026-12-15T12:30:00Z\",\"effective_from\":\"2026-12-16T00:00:00Z\",\"event\":\"POLICY\",\"id\":\"807dc0700d88bef613ee84c3df23b3340347dbdcdab551b8f4de798c33809f33\"}"
+     },
+     "store": {
+      "policy/17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93.json": null,
+      "policy/807dc0700d88bef613ee84c3df23b3340347dbdcdab551b8f4de798c33809f33.json": "{\"approval_ref\":\"https://github.com/holland202/principia-artificialis/pull/240\",\"approved_at\":\"2026-12-16T00:00:00Z\",\"approved_by\":\"Chad Holland\",\"librarian_sha256\":\"d397ce96aa1c47e22bf845c4f224341f46d61274bc30d0838d036c269693d969\",\"mutable\":{\"scripts/k.py P2\":[{\"at\":0,\"min\":1,\"unit\":\"repos\"}]},\"resolvers\":[\"Chad Holland\"],\"rule\":\"strict-1.12\",\"schema\":\"note082-policy/1\"}"
+     }
+    },
+    "tree": "e3541dca1e4fcbe2bbc58cebdbf2c83efed7635e1344afa8c10d37a5e32947e9"
+   },
+   "id": "S23",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "15": [
+      "CHECK",
+      "577f1ee45928",
+      "RETROACTIVE"
+     ],
+     "16": [
+      "REJECT",
+      "cab356848b08",
+      "RETROACTIVE"
+     ]
+    }
+   },
+   "change": "B.approved_at = 2026-12-16T00:00:01Z",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "93517790ed51a2d89f3ac989a4bd4352e2056aba4af086104ebcfc67077fc118",
+     "policy/17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93.json": null,
+     "policy/42a8b4e5e71d0552d91a7717868a2b10620daeaa613a07498346a1e1cf43121d.json": "42a8b4e5e71d0552d91a7717868a2b10620daeaa613a07498346a1e1cf43121d",
+     "policy_log.jsonl": "e3fc27b2d5d6ec0830a4572a076411d2e45b2fd2b949a76f39341a20efbd4546"
+    },
+    "edit": {
+     "ledger_lines": {
+      "15": "{\"at\":\"2026-12-16T01:00:00Z\",\"event\":\"CHECK\",\"id\":\"577f1ee45928\",\"obs\":\"28ae3e7d228e1c3898f8b70147e7c33c77af4f151fb3e00afd8a39b98ccaeca5\",\"outcome\":\"REVIEW\",\"plog\":[2,\"e3fc27b2d5d6ec0830a4572a076411d2e45b2fd2b949a76f39341a20efbd4546\"],\"policy\":\"42a8b4e5e71d0552d91a7717868a2b10620daeaa613a07498346a1e1cf43121d\"}",
+      "16": "{\"at\":\"2026-12-16T02:00:00Z\",\"event\":\"REJECT\",\"id\":\"cab356848b08\",\"note\":\"\",\"obs\":\"4f444652257f5060fab0d32b012cdfddacef7c713c9e24014fcf2f9f87d9935b\",\"outcome\":\"FAIL\",\"plog\":[2,\"e3fc27b2d5d6ec0830a4572a076411d2e45b2fd2b949a76f39341a20efbd4546\"],\"policy\":\"42a8b4e5e71d0552d91a7717868a2b10620daeaa613a07498346a1e1cf43121d\",\"reason\":\"REJECT_CHECK_FAILED\",\"twin\":\"FAIL\"}"
+     },
+     "log_lines": {
+      "1": "{\"at\":\"2026-12-15T12:30:00Z\",\"effective_from\":\"2026-12-16T00:00:00Z\",\"event\":\"POLICY\",\"id\":\"42a8b4e5e71d0552d91a7717868a2b10620daeaa613a07498346a1e1cf43121d\"}"
+     },
+     "store": {
+      "policy/17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93.json": null,
+      "policy/42a8b4e5e71d0552d91a7717868a2b10620daeaa613a07498346a1e1cf43121d.json": "{\"approval_ref\":\"https://github.com/holland202/principia-artificialis/pull/240\",\"approved_at\":\"2026-12-16T00:00:01Z\",\"approved_by\":\"Chad Holland\",\"librarian_sha256\":\"d397ce96aa1c47e22bf845c4f224341f46d61274bc30d0838d036c269693d969\",\"mutable\":{\"scripts/k.py P2\":[{\"at\":0,\"min\":1,\"unit\":\"repos\"}]},\"resolvers\":[\"Chad Holland\"],\"rule\":\"strict-1.12\",\"schema\":\"note082-policy/1\"}"
+     }
+    },
+    "tree": "f9acebd771b2eaf26e44c38833128cc9532a2adfba7c2cd19d1c47974ea04841"
+   },
+   "id": "S24",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 0,
+    "rows": {}
+   },
+   "change": "log row 1 at = 2026-12-16T00:00:00Z (equal to effective_from), d9 and d10 re-bound",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "3a21d89d4bf933c4e9376d18e2a25702dd3a95b53c710bd757e07272d8fd6991",
+     "policy_log.jsonl": "6b4a7cf7499bdab7200fadaf2641aa077f4a078fd740c775fe852adf6c0041b0"
+    },
+    "edit": {
+     "ledger_lines": {
+      "15": "{\"at\":\"2026-12-16T01:00:00Z\",\"event\":\"CHECK\",\"id\":\"577f1ee45928\",\"obs\":\"28ae3e7d228e1c3898f8b70147e7c33c77af4f151fb3e00afd8a39b98ccaeca5\",\"outcome\":\"REVIEW\",\"plog\":[2,\"6b4a7cf7499bdab7200fadaf2641aa077f4a078fd740c775fe852adf6c0041b0\"],\"policy\":\"17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93\"}",
+      "16": "{\"at\":\"2026-12-16T02:00:00Z\",\"event\":\"REJECT\",\"id\":\"cab356848b08\",\"note\":\"\",\"obs\":\"4f444652257f5060fab0d32b012cdfddacef7c713c9e24014fcf2f9f87d9935b\",\"outcome\":\"FAIL\",\"plog\":[2,\"6b4a7cf7499bdab7200fadaf2641aa077f4a078fd740c775fe852adf6c0041b0\"],\"policy\":\"17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93\",\"reason\":\"REJECT_CHECK_FAILED\",\"twin\":\"FAIL\"}"
+     },
+     "log_lines": {
+      "1": "{\"at\":\"2026-12-16T00:00:00Z\",\"effective_from\":\"2026-12-16T00:00:00Z\",\"event\":\"POLICY\",\"id\":\"17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93\"}"
+     }
+    },
+    "tree": "e9b9271c0e7b9f0b176687c984c76bcaf9aed9438d0650cd11f2d9050088dad5"
+   },
+   "id": "S25",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "15": [
+      "CHECK",
+      "577f1ee45928",
+      "RETROACTIVE"
+     ],
+     "16": [
+      "REJECT",
+      "cab356848b08",
+      "RETROACTIVE"
+     ]
+    }
+   },
+   "change": "log row 1 at = 2026-12-16T00:00:01Z, d9 and d10 re-bound",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "c09e83cefafab2a1a76393b07bb98bd67e927f1d5d717711011f562b16c4adfb",
+     "policy_log.jsonl": "e7bdf26ec65707b20f475884296511405221bc280fcd4af9261562c1922ecc68"
+    },
+    "edit": {
+     "ledger_lines": {
+      "15": "{\"at\":\"2026-12-16T01:00:00Z\",\"event\":\"CHECK\",\"id\":\"577f1ee45928\",\"obs\":\"28ae3e7d228e1c3898f8b70147e7c33c77af4f151fb3e00afd8a39b98ccaeca5\",\"outcome\":\"REVIEW\",\"plog\":[2,\"e7bdf26ec65707b20f475884296511405221bc280fcd4af9261562c1922ecc68\"],\"policy\":\"17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93\"}",
+      "16": "{\"at\":\"2026-12-16T02:00:00Z\",\"event\":\"REJECT\",\"id\":\"cab356848b08\",\"note\":\"\",\"obs\":\"4f444652257f5060fab0d32b012cdfddacef7c713c9e24014fcf2f9f87d9935b\",\"outcome\":\"FAIL\",\"plog\":[2,\"e7bdf26ec65707b20f475884296511405221bc280fcd4af9261562c1922ecc68\"],\"policy\":\"17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93\",\"reason\":\"REJECT_CHECK_FAILED\",\"twin\":\"FAIL\"}"
+     },
+     "log_lines": {
+      "1": "{\"at\":\"2026-12-16T00:00:01Z\",\"effective_from\":\"2026-12-16T00:00:00Z\",\"event\":\"POLICY\",\"id\":\"17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93\"}"
+     }
+    },
+    "tree": "493088fe66f270254c0612536089d779072a6520d7bd57cc02cbe394fa0a72e5"
+   },
+   "id": "S26",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "17": [
+      "CHECK",
+      "000000000000",
+      "DIVERGENT"
+     ]
+    },
+    "rows_total": 18
+   },
+   "change": "row 17: CHECK PASS of 000000000000 (never quarantined) at 03:00 under B, clean P3 observation",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "81eb8f39ea84aec13fb0c32a971341d2b8b58f29e42faef5b7502171105fe4cd",
+     "observations/572def59c90ea5fd085258a0dcf5aea41693db18ecb6bd632a4f989e73a790b6.json": "572def59c90ea5fd085258a0dcf5aea41693db18ecb6bd632a4f989e73a790b6"
+    },
+    "edit": {
+     "ledger_count": 18,
+     "ledger_lines": {
+      "17": "{\"at\":\"2026-12-16T03:00:00Z\",\"event\":\"CHECK\",\"id\":\"000000000000\",\"obs\":\"572def59c90ea5fd085258a0dcf5aea41693db18ecb6bd632a4f989e73a790b6\",\"outcome\":\"PASS\",\"plog\":[2,\"bb1bcba579a715b63451884908254c7929eee26e4a1294b46ab36eb75e5ca9eb\"],\"policy\":\"17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93\"}"
+     },
+     "store": {
+      "observations/572def59c90ea5fd085258a0dcf5aea41693db18ecb6bd632a4f989e73a790b6.json": "{\"key\":\"reproduce:[\\\"python\\\", \\\"scripts/k.py\\\"]\",\"lines\":[\"P3: CONFIRMED -- y (5 repos)\"],\"rc\":0}"
+     }
+    },
+    "tree": "667bfe1d5cf73f15ab83976abfcbd52a3126b38e7d8f0490a84367201324fd73"
+   },
+   "id": "S27",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "10": [
+      "CHECK",
+      "12f0367ec078",
+      "UNTRUSTED_CODE"
+     ],
+     "11": [
+      "RESOLVE",
+      "12f0367ec078",
+      "UNTRUSTED_CODE"
+     ],
+     "12": [
+      "ADMIT",
+      "577f1ee45928",
+      "UNTRUSTED_CODE"
+     ],
+     "13": [
+      "SUPERSEDE",
+      "446eeca45b1b",
+      "UNTRUSTED_CODE"
+     ],
+     "14": [
+      "CHECK",
+      "5a7e9326ccfd",
+      "UNTRUSTED_CODE"
+     ],
+     "15": [
+      "CHECK",
+      "577f1ee45928",
+      "UNTRUSTED_CODE"
+     ],
+     "16": [
+      "REJECT",
+      "cab356848b08",
+      "UNTRUSTED_CODE"
+     ],
+     "7": [
+      "ADMIT",
+      "446eeca45b1b",
+      "UNTRUSTED_CODE"
+     ],
+     "8": [
+      "CHECK",
+      "446eeca45b1b",
+      "UNTRUSTED_CODE"
+     ],
+     "9": [
+      "CHECK",
+      "446eeca45b1b",
+      "UNTRUSTED_CODE"
+     ]
+    }
+   },
+   "alternatives": {
+    "G13: a RESOLVE can be UNTRUSTED_CODE": {
+     "11": "UNTRUSTED_CODE"
+    },
+    "G13: a RESOLVE executes no code and is exempt": {
+     "11": "BLOCKED"
+    }
+   },
+   "change": "contract code_allowlist = []",
+   "fixture": {
+    "changed": {
+     "contract.json": "b1abfaa67b7fa7621715bade3cfdcc4779a91ec887f88b2dcb72ca152ea8b59d"
+    },
+    "edit": {
+     "store": {
+      "contract.json": "{\"approvers\":[\"Chad Holland\"],\"boundary\":{\"lines\":2,\"sha256\":\"b171b8191673a827f8b87dcfd65549a6b7aa67ed8065f458a91c49031aaada69\"},\"code_allowlist\":[],\"code_dir\":\"code\",\"ledger\":\"ledger.jsonl\",\"obs_dir\":\"observations\",\"policy_dir\":\"policy\",\"policy_log\":\"policy_log.jsonl\"}"
+     }
+    },
+    "tree": "d9b6c9f4149195575bac94fd09a4e6e1e81f48f3bedd114c42666a8c671877d4"
+   },
+   "id": "S28",
+   "note": "row 11 (d5, a RESOLVE) is not scored until G13 is answered; both alternatives are frozen",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "10": [
+      "CHECK",
+      "12f0367ec078",
+      "RETROACTIVE"
+     ],
+     "11": [
+      "RESOLVE",
+      "12f0367ec078",
+      "RETROACTIVE"
+     ],
+     "12": [
+      "ADMIT",
+      "577f1ee45928",
+      "RETROACTIVE"
+     ],
+     "13": [
+      "SUPERSEDE",
+      "446eeca45b1b",
+      "RETROACTIVE"
+     ],
+     "14": [
+      "CHECK",
+      "5a7e9326ccfd",
+      "RETROACTIVE"
+     ],
+     "15": [
+      "CHECK",
+      "577f1ee45928",
+      "RETROACTIVE"
+     ],
+     "16": [
+      "REJECT",
+      "cab356848b08",
+      "RETROACTIVE"
+     ],
+     "7": [
+      "ADMIT",
+      "446eeca45b1b",
+      "RETROACTIVE"
+     ],
+     "8": [
+      "CHECK",
+      "446eeca45b1b",
+      "RETROACTIVE"
+     ],
+     "9": [
+      "CHECK",
+      "446eeca45b1b",
+      "RETROACTIVE"
+     ]
+    }
+   },
+   "change": "contract approvers = []",
+   "fixture": {
+    "changed": {
+     "contract.json": "72a3767576a9e26fe5b6f3917ba2d579da3e59da8354ba2ff7add06fd5998c9d"
+    },
+    "edit": {
+     "store": {
+      "contract.json": "{\"approvers\":[],\"boundary\":{\"lines\":2,\"sha256\":\"b171b8191673a827f8b87dcfd65549a6b7aa67ed8065f458a91c49031aaada69\"},\"code_allowlist\":[\"d397ce96aa1c47e22bf845c4f224341f46d61274bc30d0838d036c269693d969\"],\"code_dir\":\"code\",\"ledger\":\"ledger.jsonl\",\"obs_dir\":\"observations\",\"policy_dir\":\"policy\",\"policy_log\":\"policy_log.jsonl\"}"
+     }
+    },
+    "tree": "83a661301b954d556054207231a83fdecc5a75ccc53d6ed3a7fb8e3f561deb25"
+   },
+   "id": "S29",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 0,
+    "rows": {}
+   },
+   "alternatives": {
+    "G7 baseline (accept what urlsplit normalises)": {},
+    "G7 refuse whitespace or control characters before parsing": {
+     "11": "INVALID_RESOLVE"
+    }
+   },
+   "change": "d5 approval_ref = https://example.invalid followed by an LF (escaped in JSON)",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "e39f5b7b4af00a196443f138e1c5da42ac688c7fd77ba46a04deb64e99b74d13"
+    },
+    "edit": {
+     "ledger_lines": {
+      "11": "{\"approval_ref\":\"https://example.invalid\\n\",\"at\":\"2026-12-15T05:00:00Z\",\"by\":\"Chad Holland\",\"decision\":\"ADMIT\",\"event\":\"RESOLVE\",\"id\":\"12f0367ec078\",\"plog\":[1,\"7e66409d13dfee27adcf5d8b96e19c26a267e93746985b5d03ef60c7f84d81f3\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\",\"review\":10}"
+     }
+    },
+    "tree": "8d1074966699818c5ca270e56ff0f919b71b0689197bc36b100c4357c33446f3"
+   },
+   "id": "S30",
+   "note": "baseline reading (urlsplit strips the LF); not scored until G7 is answered",
+   "scored": false
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "10": [
+      "CHECK",
+      "12f0367ec078",
+      "RETROACTIVE"
+     ],
+     "11": [
+      "RESOLVE",
+      "12f0367ec078",
+      "RETROACTIVE"
+     ],
+     "12": [
+      "ADMIT",
+      "577f1ee45928",
+      "RETROACTIVE"
+     ],
+     "13": [
+      "SUPERSEDE",
+      "446eeca45b1b",
+      "RETROACTIVE"
+     ],
+     "14": [
+      "CHECK",
+      "5a7e9326ccfd",
+      "RETROACTIVE"
+     ],
+     "15": [
+      "CHECK",
+      "577f1ee45928",
+      "BLOCKED"
+     ],
+     "7": [
+      "ADMIT",
+      "446eeca45b1b",
+      "RETROACTIVE"
+     ],
+     "8": [
+      "CHECK",
+      "446eeca45b1b",
+      "RETROACTIVE"
+     ],
+     "9": [
+      "CHECK",
+      "446eeca45b1b",
+      "RETROACTIVE"
+     ]
+    }
+   },
+   "change": "log row 0 (A) not JSON; every plog re-bound",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "2fd2cf141e37d513614559f22e0e3b7d235d161979225777911fa16a6efa6d0c",
+     "policy_log.jsonl": "59f783e0e9bb53aa23c513b1064425be6ce008102c7494830e5f96a6c5d15a92"
+    },
+    "edit": {
+     "ledger_lines": {
+      "10": "{\"at\":\"2026-12-15T04:00:00Z\",\"event\":\"CHECK\",\"id\":\"12f0367ec078\",\"obs\":\"c08e4ce31941bbd139b9eaeda4ec5873b799d2b1bd25f5b17f063756bc1ce4c8\",\"outcome\":\"REVIEW\",\"plog\":[1,\"3c48773b404d850071dff4006d4ef0d7302d1343aefc58fbc84d730753de8831\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\"}",
+      "11": "{\"approval_ref\":\"https://github.com/holland202/principia-artificialis/pull/240\",\"at\":\"2026-12-15T05:00:00Z\",\"by\":\"Chad Holland\",\"decision\":\"ADMIT\",\"event\":\"RESOLVE\",\"id\":\"12f0367ec078\",\"plog\":[1,\"3c48773b404d850071dff4006d4ef0d7302d1343aefc58fbc84d730753de8831\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\",\"review\":10}",
+      "12": "{\"at\":\"2026-12-15T06:00:00Z\",\"event\":\"ADMIT\",\"id\":\"577f1ee45928\",\"obs\":\"1920d965174437700578e7c9ac2310648b60bdccd3c1d9443eb78bf38796d6c5\",\"plog\":[1,\"3c48773b404d850071dff4006d4ef0d7302d1343aefc58fbc84d730753de8831\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\"}",
+      "13": "{\"at\":\"2026-12-15T07:00:00Z\",\"by\":\"577f1ee45928\",\"event\":\"SUPERSEDE\",\"id\":\"446eeca45b1b\",\"new_line\":\"P2: CONFIRMED -- x (14 repos, 602 files)\",\"obs\":\"1920d965174437700578e7c9ac2310648b60bdccd3c1d9443eb78bf38796d6c5\",\"old_line\":\"P2: CONFIRMED -- x (13 repos, 559 files)\",\"plog\":[1,\"3c48773b404d850071dff4006d4ef0d7302d1343aefc58fbc84d730753de8831\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\"}",
+      "14": "{\"at\":\"2026-12-15T08:00:00Z\",\"event\":\"CHECK\",\"id\":\"5a7e9326ccfd\",\"obs\":\"c5a37e0d00bcf03fec8300f583726796488342efc73334e940fbf1af8ef57173\",\"outcome\":\"REVIEW\",\"plog\":[1,\"3c48773b404d850071dff4006d4ef0d7302d1343aefc58fbc84d730753de8831\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\"}",
+      "15": "{\"at\":\"2026-12-16T01:00:00Z\",\"event\":\"CHECK\",\"id\":\"577f1ee45928\",\"obs\":\"28ae3e7d228e1c3898f8b70147e7c33c77af4f151fb3e00afd8a39b98ccaeca5\",\"outcome\":\"REVIEW\",\"plog\":[2,\"59f783e0e9bb53aa23c513b1064425be6ce008102c7494830e5f96a6c5d15a92\"],\"policy\":\"17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93\"}",
+      "16": "{\"at\":\"2026-12-16T02:00:00Z\",\"event\":\"REJECT\",\"id\":\"cab356848b08\",\"note\":\"\",\"obs\":\"4f444652257f5060fab0d32b012cdfddacef7c713c9e24014fcf2f9f87d9935b\",\"outcome\":\"FAIL\",\"plog\":[2,\"59f783e0e9bb53aa23c513b1064425be6ce008102c7494830e5f96a6c5d15a92\"],\"policy\":\"17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93\",\"reason\":\"REJECT_CHECK_FAILED\",\"twin\":\"FAIL\"}",
+      "7": "{\"at\":\"2026-12-15T01:00:00Z\",\"event\":\"ADMIT\",\"id\":\"446eeca45b1b\",\"obs\":\"95dfc945e78856dbc66f2c91a6fd5f4ce72bc774dc901a648c9c20a5f19075be\",\"plog\":[1,\"3c48773b404d850071dff4006d4ef0d7302d1343aefc58fbc84d730753de8831\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\"}",
+      "8": "{\"at\":\"2026-12-15T02:00:00Z\",\"event\":\"CHECK\",\"id\":\"446eeca45b1b\",\"obs\":\"95dfc945e78856dbc66f2c91a6fd5f4ce72bc774dc901a648c9c20a5f19075be\",\"outcome\":\"PASS\",\"plog\":[1,\"3c48773b404d850071dff4006d4ef0d7302d1343aefc58fbc84d730753de8831\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\"}",
+      "9": "{\"at\":\"2026-12-15T03:00:00Z\",\"event\":\"CHECK\",\"id\":\"446eeca45b1b\",\"obs\":\"1920d965174437700578e7c9ac2310648b60bdccd3c1d9443eb78bf38796d6c5\",\"outcome\":\"DRIFT\",\"plog\":[1,\"3c48773b404d850071dff4006d4ef0d7302d1343aefc58fbc84d730753de8831\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\"}"
+     },
+     "log_lines": {
+      "0": "not json"
+     }
+    },
+    "tree": "2ddee98c167b5a182b99b6a72e1c673376dfefcc09a326130251e0da921756c5"
+   },
+   "id": "S31",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "13": [
+      "SUPERSEDE",
+      "446eeca45b1b",
+      "BLOCKED"
+     ],
+     "7": [
+      "ADMIT",
+      null,
+      "MALFORMED"
+     ],
+     "8": [
+      "CHECK",
+      "446eeca45b1b",
+      "DIVERGENT"
+     ],
+     "9": [
+      "CHECK",
+      "446eeca45b1b",
+      "BLOCKED"
+     ]
+    }
+   },
+   "change": "d1 id = 42 (no readable id): e1 never admitted",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "81b1f38cdc646b9251038190c4466f0c651414dffb18de32bca9865715bbe07b"
+    },
+    "edit": {
+     "ledger_lines": {
+      "7": "{\"at\":\"2026-12-15T01:00:00Z\",\"event\":\"ADMIT\",\"id\":42,\"obs\":\"95dfc945e78856dbc66f2c91a6fd5f4ce72bc774dc901a648c9c20a5f19075be\",\"plog\":[1,\"7e66409d13dfee27adcf5d8b96e19c26a267e93746985b5d03ef60c7f84d81f3\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\"}"
+     }
+    },
+    "tree": "b51539a6697866653850b53be151100c8acd8d69ad6121de86069591ed27b86f"
+   },
+   "id": "S32",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "13": [
+      "SUPERSEDE",
+      "446eeca45b1b",
+      "BLOCKED"
+     ],
+     "8": [
+      "CHECK",
+      "446eeca45b1b",
+      "MALFORMED"
+     ],
+     "9": [
+      "CHECK",
+      "446eeca45b1b",
+      "BLOCKED"
+     ]
+    }
+   },
+   "change": "d2 at with only the year in fullwidth digits (\\d matches and strptime parses it; the ASCII rule refuses): kills M29 on Python 3.12, where the all-fullwidth S22 cannot",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "ef8bffa39b7732bc36b01be68de445eebded159e877a8a851500ffc30be83277"
+    },
+    "edit": {
+     "ledger_lines": {
+      "8": "{\"at\":\"\\uff12\\uff10\\uff12\\uff16-12-15T02:00:00Z\",\"event\":\"CHECK\",\"id\":\"446eeca45b1b\",\"obs\":\"95dfc945e78856dbc66f2c91a6fd5f4ce72bc774dc901a648c9c20a5f19075be\",\"outcome\":\"PASS\",\"plog\":[1,\"7e66409d13dfee27adcf5d8b96e19c26a267e93746985b5d03ef60c7f84d81f3\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\"}"
+     }
+    },
+    "tree": "ea85c8390a159799d45f4a91bd212514845032a309374eea4df8ed55d7e990c3"
+   },
+   "id": "S33",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 0,
+    "rows": {}
+   },
+   "change": "clean ASCII counterpart of S33: d2 at rewritten with the same ASCII value (= the base)",
+   "fixture": {
+    "changed": {},
+    "edit": {},
+    "tree": "115dabdfe5d3aa79c3dc59696114a7ae26d19f0c5659c982add3e728cf4f6760"
+   },
+   "id": "S33c",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 0,
+    "rows": {
+     "17": [
+      "QUARANTINE",
+      "8a94928c4adf",
+      "RECORD"
+     ]
+    },
+    "rows_total": 18
+   },
+   "change": "row 17: QUARANTINE of the clean api_field candidate with a top-level extra key zz_extra (the writer permits it): kills M35's root-only over-refusal",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "9dfcc1320cf24f85d802395dc4d838bb3cca4b12ef32ab89bc2e734996dd3a43"
+    },
+    "edit": {
+     "ledger_count": 18,
+     "ledger_lines": {
+      "17": "{\"at\":\"2026-12-16T03:00:00Z\",\"entry\":{\"check\":{\"equals\":\"1\",\"field\":\"n\",\"type\":\"api_field\",\"url\":\"https://example.invalid/api\"},\"claim\":\"Running scripts/k.py prints \\u201cP6: HELD -- v (1 repos)\\u201d.\",\"kind\":\"finding\",\"source\":{\"ref\":\"scripts/k.py\",\"url\":\"https://example.invalid/scripts/k.py\"},\"title\":\"P6: HELD -- v (1 repos)\",\"zz_extra\":\"x\"},\"event\":\"QUARANTINE\",\"id\":\"8a94928c4adf\"}"
+     }
+    },
+    "tree": "30989e0ebe4415bfe5e66a779d3890105c1774d9ff34995007f91eb801113ae6"
+   },
+   "id": "S34",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 0,
+    "rows": {
+     "17": [
+      "QUARANTINE",
+      "8a94928c4adf",
+      "RECORD"
+     ]
+    },
+    "rows_total": 18
+   },
+   "change": "clean counterpart of S34: the same candidate without the extra key (same fixture as C8-0899)",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "e84910b944ebd5c77c184ffac784ba850720993d32aa61913d4e4976537eb790"
+    },
+    "edit": {
+     "ledger_count": 18,
+     "ledger_lines": {
+      "17": "{\"at\":\"2026-12-16T03:00:00Z\",\"entry\":{\"check\":{\"equals\":\"1\",\"field\":\"n\",\"type\":\"api_field\",\"url\":\"https://example.invalid/api\"},\"claim\":\"Running scripts/k.py prints \\u201cP6: HELD -- v (1 repos)\\u201d.\",\"kind\":\"finding\",\"source\":{\"ref\":\"scripts/k.py\",\"url\":\"https://example.invalid/scripts/k.py\"},\"title\":\"P6: HELD -- v (1 repos)\"},\"event\":\"QUARANTINE\",\"id\":\"8a94928c4adf\"}"
+     }
+    },
+    "tree": "4002cfc321e6259c96f7f4892bc577980ef5fc9775e719e159977f8d8918f333"
+   },
+   "id": "S34c",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "12": [
+      "ADMIT",
+      "577f1ee45928",
+      "TAMPERED"
+     ],
+     "13": [
+      "SUPERSEDE",
+      "446eeca45b1b",
+      "BLOCKED"
+     ],
+     "15": [
+      "CHECK",
+      "577f1ee45928",
+      "BLOCKED"
+     ]
+    }
+   },
+   "change": "d6 plog = [0, sha256 of the empty prefix] (R7: a count below 1 is TAMPERED, not a hash mismatch)",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "df1ab46199014ec1d9dbbbcfccb14f6bab96d964b9edc34807d995069f10268d"
+    },
+    "edit": {
+     "ledger_lines": {
+      "12": "{\"at\":\"2026-12-15T06:00:00Z\",\"event\":\"ADMIT\",\"id\":\"577f1ee45928\",\"obs\":\"1920d965174437700578e7c9ac2310648b60bdccd3c1d9443eb78bf38796d6c5\",\"plog\":[0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\"}"
+     }
+    },
+    "tree": "d844dae6f69aa5bd9a83cdf26e2781491fd20fad3fbcd44499fdf3528a22aa8f"
+   },
+   "id": "S35",
+   "scored": true
+  }
+ ]
+}
