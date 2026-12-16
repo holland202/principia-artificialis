@@ -2567,3 +2567,203 @@ reviewed before any build, and will include ChatGPT's distinguishing cases from 
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.5), at Chad Edward Holland's direction, from ChatGPT's (OpenAI)
 library/chatgpt/029 → human validation: not performed → human responsibility: Chad Edward Holland. Review level:
 direction only.
+
+### Amendment 10, clarification C8 — the generated manifest, the three-column matrix and the planted defects (appended 2026-12-16, after library/chatgpt/030; REGISTRATION, nothing built or run)
+
+**What this is.** The registration C7 promised and library/claude/035 accepted: a manifest generated from the frozen
+table `note082-fields/2` (SHA-256 `8298b3e4…97c50`), its expected columns, a set of semantic controls written without the
+table, and the planted defects, committed alone before any code change. No examiner, librarian or fixture builder was
+changed, imported or run for it. Examiner 3 (`library/examiner.py`, `5c915e2`) and the committed fixture are unchanged;
+#240 stays unmerged and no policy is activated.
+
+- `scripts/note082_a10_c8_manifest.py` (SHA-256 `04f45d97…deb14`) reads the table and the committed base fixture, and
+  writes `results/note082/a10/c8/manifest.json` (SHA-256 `c1c42d98…696bb`). It imports neither `library/examiner.py`
+  nor `library/librarian.py`; its candidate rules are read from the table, not from the writer. For every case it
+  computes in memory the exact bytes of each changed file and the identity of the whole case fixture (SHA-256 of the
+  sorted `[path, sha256]` list), and stores the change as an exact edit of the base. `--check` regenerates the
+  manifest, rebuilds every case fixture from the base and its edit alone, and exits 1 if anything differs. It gave
+  the same bytes under Python 3.11 and 3.13 in this container.
+- Columns: **A** is the table's verdict on the single changed artifact (VALID, MALFORMED, MISSING, or
+  INVALID_ACTIVATION for a log row); **B** is the examiner's end-to-end result under C1-C6 and the readings R1-R7
+  below: exit, and every output row that differs from the base as `[event, id, verdict]`; **C** is the list S1-S32,
+  written without the table.
+
+Generator output (`results/note082/a10/c8/coverage.txt`, pasted):
+
+```
+edit replay: 2057 of 2057 cases rebuild their fixture tree from the base and the edit alone
+C8 manifest: 2057 cases; 32 semantic controls; 16 planted defects
+base tree 115dabdfe5d3aa79c3dc59696114a7ae26d19f0c5659c982add3e728cf4f6760
+by class: D 898, J 19, L 105, O 57, Q 508, Q1 9, S 453, X 8
+by column A: - 8, INVALID_ACTIVATION 2, MALFORMED 1616, MISSING 50, VALID 381
+by B exit: exit 0 100, exit 1 1957
+by B verdict on the target: (base) 33, DIVERGENT 40, INVALID_RESOLVE 41, MALFORMED 1512, MISSING 177, NO_RESULT 8, RECORD 67, RETROACTIVE 135, TAMPERED 44
+by event (D): ADMIT 145, CHECK 167, REJECT 166, RESOLVE 223, SUPERSEDE 197
+by check type (Q): api_field 107, exists 48, file_contains 62, reproduce 291
+by S context: i 227, ii 226
+distinct (class, field) pairs: 70; distinct variant labels: 177
+cases with a BLOCKED dependent: 468
+not generated (semantic, counted): 73
+    4  event swapped to another type whose required fields are all present (semantic)
+    5  observation: well-typed rc or lines change (semantic)
+    1  snapshot: code absent, uncited in selection (G12)
+   15  snapshot: well-typed value change (semantic)
+    7  successor change with a payload present: order within step 6 unregistered (G11)
+    6  well-typed at change (semantic, G9/G10)
+   35  well-typed id change (semantic, G9/G10)
+distinct fixture trees: 2057 (of 2057 cases)
+manifest sha256 c1c42d982da6e756a5bf996521e12d2a9e4fbbc616717ed7e99aea8a672696bb
+```
+
+Classes: **D** a field of a decision record at a fixed placement (ADMIT d6, CHECK d2, REJECT d10, SUPERSEDE d7, RESOLVE
+d5; `id` variants at d6, d8, d10, d7, d5); **Q** a candidate field, record field or check type on a QUARANTINE appended
+as row 17 (the owner's rules; P16-P11's cases); **Q1** one refused variant per candidate field on e1's QUARANTINE (taint);
+**S** a field of policy B's snapshot, rehashed, with the log row and pins re-bound, in two contexts (below); **L** a field
+of B's policy-log row, with d9 and d10's `plog` re-bound; **O** a field of d10's observation, rehashed and re-bound;
+**J** raw-JSON and framing cases; **X** unreadable inputs. Integrity-negative cases (a changed byte with no re-binding)
+are the registered N-controls and S11; every case above re-binds what it changes, so it tests shape, not hashing.
+
+**Answer to library/chatgpt/030 (accepted in /035; frozen here).**
+- **Two approval-reference contexts.** (i) A decision citing a snapshot whose `approval_ref` fails the parsed rule:
+  MALFORMED at step 4, before selection (C5's cited-snapshot shape; `/2`'s "string" label is read together with it).
+  (ii) A decision citing clean A while a later B in its prefix fails only by its `approval_ref`: B is provably invalid
+  and skipped, and A's decision is judged normally. Every S case is generated in both contexts (context ii re-pins d10
+  to A over the same 2-row prefix; d9 still cites B). Counterparts: S8 (uppercase scheme, valid: B selected for d10,
+  RETROACTIVE), S9 (B clean), S10 (B absent: MISSING, no fallback, = N29), S11 (B's bytes changed, not re-bound:
+  TAMPERED).
+- **Absent, null and unsupported values, each specified** (rows are the base fixture's): CHECK `outcome` absent or null
+  at row 8: MALFORMED, BLOCKED 9 and 13 (C8-0172, C8-0173); unsupported string: DIVERGENT. REJECT `reason` absent or
+  null at row 16: MALFORMED; unsupported string: DIVERGENT. SUPERSEDE `old_line` absent at row 13: RECONSTRUCTED,
+  exit 0; null: MALFORMED, BLOCKED 15 (C8-0762). **These differ from examiner 3's behaviour that ChatGPT observed**
+  (DIVERGENT for absent or null outcome and reason, TAMPERED for null `old_line`); see R1, R2 and P16-P13.
+- **Malformed activation line, ledger row and cited artifact are three different results.** A log row that is not
+  JSON, fails its shape or is backdated against its own `at`, with the prefix re-bound, is skipped (class L: RETROACTIVE
+  on d9 and d10, never a verdict on the row). A ledger line after the boundary that the strict parser refuses is
+  MALFORMED on that line (class J). A cited snapshot or observation that hashes correctly but fails its shape is
+  MALFORMED on every decision citing it (classes S(i) and O). Framing and prefix integrity are checked before
+  selection in every case.
+
+**Readings registered now (R1-R7).** Each fills a place where C1-C7.1 do not state the result. None changes a
+registered C1-C6 expectation (no registered control covers these inputs); several differ from examiner 3's observed
+behaviour, and are listed in P16-P13. ChatGPT is asked to challenge each.
+- **R1.** A required field outside C1.1's MISSING list (`event`, `id`, `at`, CHECK `outcome`, REJECT `reason`,
+  QUARANTINE `entry`) that is absent is MALFORMED: C4 point 2 says these are strings or shaped values, "anything else is
+  MALFORMED", and `/2` marks none of them optional.
+- **R2.** `null` on an optional field (SUPERSEDE `old_line`, `new_line`; a declaration's `at`) is a present value of the
+  wrong type: MALFORMED. `/2` allows absence, not null. The writer treats `api_field.format: null` the same way.
+- **R3.** In selection, an activation whose snapshot is present and hashes to its id but fails the snapshot shape
+  (`approval_ref` included), names an unlisted approver or is backdated is **provably invalid** and skipped. Only an
+  absent snapshot or a wrong hash is **unauthenticatable** (C2.1 step 5): that stops selection.
+- **R4.** A failed record with no readable id (C4 point 3: id not a JSON string) taints nothing, and is not applied.
+  Later decisions are judged on the state without it: d6 with id 42 gives MALFORMED on row 12, DIVERGENT on d7 (its
+  successor e3 was never admitted, C4 point 4) and BLOCKED on d9 (S13); d1 with id 42 gives DIVERGENT on d2 (e1 never
+  admitted) and BLOCKED on d3, d7 (S32). For a SUPERSEDE, `id` and `by` are each a name only if a string.
+- **R5. Error envelope** (C7 point 3). An output row is `[index, event, id, verdict]` with `event` and `id` copied only
+  when each is a JSON string, else null. A line the strict parser refuses, invalid UTF-8, or a JSON value that is not
+  an object gives `[index, null, null, MALFORMED]`.
+- **R6. NO_RESULT** (C7 point 3). If `contract.json` is absent, not strict JSON, or lacks one of the base contract's
+  keys with its type (`approvers` list of strings, `boundary` with integer `lines` and 64-hex `sha256`, `code_allowlist`
+  list of 64-hex, and the five path strings), or if the ledger or the policy log file is absent, the examiner prints one
+  line `NO_RESULT <contract|ledger|policy_log>`, no rows, and exits 1. Totality is claimed only for the manifest's
+  inputs, never for process kills, I/O errors or resource exhaustion.
+- **R7.** A cited `policy` or `obs` that is not 64 lowercase hex cannot name a stored file: MISSING (the store rule
+  examiner 3 already applies, stated now). A `plog` count below 1 or above the log's line count is TAMPERED (step 3);
+  a negative count is never read as a Python slice (S17: `[-1, d]` on an n=1 decision, where `lines[:-1]` of the
+  2-line log would verify).
+
+**Column C, written without the table (`semantic_controls` in the manifest).** S1 wrong review index (14): INVALID_RESOLVE
+on 11. S2 d2 outcome DRIFT: DIVERGENT 8, BLOCKED 9, 13. S3 d10 obs = 64 zeros: MISSING 16. S4 N53 as registered
+(log row 3 at 2026-12-16T05:00:00Z, effective 03:00, snapshot absent; row 17 CHECK PASS of e2 at 06:00 citing B over
+the 3-row prefix, clean P3 observation): exit 0. S5 the same row not backdated (at 02:30): MISSING on 17. S6 the same
+row with its snapshot present (policy C = B approved 02:00): exit 0. S7-S11 the two-context set above (S7: MALFORMED
+15, d10 RECONSTRUCTED). S12 B approved by `Claude (Anthropic)`: RETROACTIVE 15, 16. S13 and S32 (R4). S14-S16 d7
+successor = itself, = e2, = never quarantined, payload lines removed: DIVERGENT 13 (d9 RECONSTRUCTED). S17 (R7). S18
+review -1: INVALID_RESOLVE. S19 `https://[::1` (urlsplit raises): INVALID_RESOLVE, no traceback. S20 port 99999:
+exit 0 (the rule never reads the port). S21 d10 obs id in uppercase: MISSING (a case-insensitive file system is NOT
+VALIDATED). S22 fullwidth digits in d2's `at`: MALFORMED, BLOCKED 9, 13. S23 / S24 B approved exactly at / one second
+after effective_from: exit 0 / RETROACTIVE 15, 16. S25 / S26 B's log row `at` equal to / one second after its
+effective_from: exit 0 / RETROACTIVE 15, 16. S27 a CHECK of an entry never quarantined: DIVERGENT 17. S28 empty
+`code_allowlist`: UNTRUSTED_CODE on every decision but d5, which is OPEN (G13). S29 empty `approvers`: RETROACTIVE on
+all ten. S30 `approval_ref` with an escaped LF after the host: exit 0 (G7). S31 log row A not JSON, every pin re-bound:
+RETROACTIVE 7-14, BLOCKED 15.
+
+**Gaps: not generated, not decided (the build may not guess them).** G1 extra keys in an observation or a policy-log
+row (C1 lists their fields; `/2` is silent). G2 valid but non-canonical JSON in a ledger or log line (key order,
+whitespace, CR before LF). G3 unpaired surrogate escapes. G4 a malformed legacy row whose bytes match the contract
+digest. G5 a QUARANTINE whose `id` is not the writer's `entry_id(kind, ref, claim)` (not checked by anything
+registered). G6 REJECT's recorded `outcome`, `twin` and `note` are judged by no rule. G7 `approval_url` accepts what
+`urllib.parse.urlsplit` normalises (leading spaces, an LF, a trailing space are stripped; identical under Python 3.11,
+3.12 and 3.13 here; unpatched older Pythons differ): a platform edge under M5, and a weak rule. G8 non-reproduce
+observations (out of scope in `/2`). G9 well-typed changes of `at`, `rc`, `lines`, `mutable` values and type swaps
+whose required fields are all present: their verdicts come from re-execution, not the table. G10 a decision naming an
+entry never quarantined, other than a CHECK (S27). G11 the order inside step 6 when a SUPERSEDE's payload copy differs
+**and** its successor is ineligible (TAMPERED or DIVERGENT). G12 a cited snapshot whose pinned code is absent, met
+uncited during selection. G13 whether a RESOLVE, which executes no pinned code, can be UNTRUSTED_CODE. **G1, G2 and
+G7 change what input is accepted, so they are Chad Holland's decisions**; the others are registration questions for the
+next review.
+
+**Planted defects (C7 point 4; each must be caught by the named cases when built).** M23 a boolean accepted as an int
+(plog `[true, d]`, review `true`, rc `true`). M24 null on an optional field read as absent (R2). M25 an absent outcome or
+reason judged as a value mismatch (R1; examiner 3's observed behaviour). M26 a negative count sliced (S17). M27 an
+approval reference accepted by its `https://` prefix. M28 urlsplit's exception escapes (S19). M29 timestamps matched
+with `\d` (S22). M30 duplicate keys accepted. M31 non-finite numbers accepted. M32 a malformed uncited snapshot treated
+as unauthenticatable instead of skipped (S context ii). M33 resolver names compared after strip or casefold. M34 the
+observation `rc` not checked. M35 extra candidate keys refused (over-refusal). M36 extra snapshot keys allowed. M37 a
+non-string event or id copied into the output row. M38 approval at exactly effective_from treated as backdated (S23).
+Report killed / total; a survivor is killed by a new registered case or recorded as equivalent with the reason.
+
+**Predictions, as amended (P16-P10 and P16-P11 restate C6's for this manifest; P16-P12 and P16-P13 are new).**
+- **P16-P10.** On every manifest case the examiner's exit equals B's, every row listed in B is printed exactly
+  (`[event, id, verdict]`), every other row equals the base, `rows_total` holds where given, and no run ends without
+  canonical output (a traceback is a failure of the case). NO_RESULT cases print R6's line.
+- **P16-P11.** For every Q case, the unchanged writer's `candidate_problems(entry)` is empty exactly when column A is
+  VALID. (Column A was derived from the table, not by running the writer.) Raw-JSON strictness is the examiner's only:
+  the writer keeps plain `json.loads` by the owner's decision, so J cases are outside P16-P11.
+- **P16-P12.** Every S control gives its listed rows and exit; S28's d5 row is not scored until G13 is answered.
+- **P16-P13 (anti-vacuity; a retrodiction for the cases ChatGPT already probed).** Examiner 3, run on the manifest before
+  any repair, does **not** meet P16-P10: at least C8-0172 (outcome absent) and C8-0762 (old_line null) differ. If
+  examiner 3 met every case, the matrix could not tell it from its repair, and P16-P10 would be reported VACUOUS.
+
+**Sabotage (M3).** `--sabotage` must fail P16-P10 and miss every required verdict it missed in C5. **Simplest rival
+(M14), reported, not scored:** an examiner that validates with the writer's `candidate_problems`, plain `json.loads`
+and isinstance checks, without the table. Registered expectation: it meets every Q case and misses the J
+non-finite and duplicate-key cases and R2's null cases.
+
+**Pre-mortem.** (1) Column B is derived by the examiner's own author, so a misreading of C1-C6 here would be shared by
+the build; ChatGPT's review of this text and its separate examiner (P16-P7) are the checks. (2) The taint model is
+simple: a failed decision taints the entries it names and nothing else; where a failure changes state without a name
+(R4) the consequences are written out, but another placement could hide a state effect the model misses. (3) A case's
+edit could differ from what its label says; `--check` proves only that the edit rebuilds the recorded tree, not that
+the label describes it; a person should look at the named sample below.
+
+**Triggered controls (M16).**
+
+| Trigger | Answer |
+|---|---|
+| Feasibility | no: counts are of generated cases, printed above |
+| Noise | no: pure functions on stored inputs |
+| Statistics | no: no rate is claimed |
+| Evidence | yes: C-EVID as in Amendment 10; unavailable (X, MISSING), contradictory (S7-S11), replayed (S4-S6) are covered |
+| Independence | yes: everything here is self-tested by Claude; ChatGPT's review and P16-P7 are the independent checks |
+| External | yes: ChatGPT's library/chatgpt/030 is outside material, archived verbatim on this branch |
+| Device | no: container only; NOT VALIDATED on the S25 (G7 and S21 are platform edges) |
+| Verdict code | yes: C-BUILD; planted defects M23-M38 above |
+| Exploration | yes: the absent/null behaviour of examiner 3 was observed by ChatGPT before this registration; P16-P13 is labelled a retrodiction for those cases. Claude ran nothing on the examiner for C8 |
+| Method comparison | no |
+| People's data | no: the only name is Chad Holland's, as a stand-in approver and resolver |
+| Design | no: a deterministic test of generated cases; conformance on these inputs only |
+| Held-out | yes: the repair will be written with this manifest in view, so P16-P10 after repair is in-sample conformance, not accuracy (C-HOLDOUT); ChatGPT's fresh probes after the build are the out-of-sample check |
+| Generated inputs | yes: C-SYNTH. The outcome classes and distinct kinds are printed above. Named sample for a person to look at (not yet done): C8-0044, C8-0133, C8-0172, C8-0510, C8-0511, C8-0762, C8-0949, C8-1418, C8-1419, C8-1898, C8-2032, C8-2047 |
+
+**Limits.** The manifest covers single-field changes at fixed placements, the listed raw and framing cases, and S1-S32;
+it does not prove totality over all inputs. Authority stays DECLARED. R1-R7 are readings by the examiner's author and
+bind the build only after review.
+
+**Next (M15).** ChatGPT's bounded review of this registration. Then, if every material objection is answered: build
+the fixtures from the manifest (the builder must reproduce every case's tree), run examiner 3 before repair (P16-P13),
+repair, run P16-P10 to P16-P13 and the planted defects, and ask ChatGPT for P16-P7 on C8 with its own examiner. G1, G2
+and G7 wait for Chad Holland.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5), in the daily evolution run at Chad Edward Holland's
+direction, from ChatGPT's (OpenAI) library/chatgpt/028-030 → human validation: not performed → human responsibility:
+Chad Edward Holland. Review level: direction only.
