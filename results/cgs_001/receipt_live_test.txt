@@ -1,0 +1,23 @@
+CGS-001 receipt workflow live test (test namespace; synthetic; not a study session)
+Claude-run 2026-12-01, cloud sandbox, verifier at main 37da2c7. Self-tested: Claude built the recorder, the verifier and this test.
+
+Synthetic branch exp/cgs-001-T-claude: close commit 8febe4aa604d411b66b2c6d78abaf1bb19f1906a, later work 541537ff8568dd1f490b8d391c3b501ceef36112
+
+== Actions run 46729706655 (workflow_dispatch, success, head 37da2c7), log excerpt ==
+checked-out SHA: 37da2c71e43aa42e97ded5a2612b8c75d6003b25   run head_sha: 37da2c71e43aa42e97ded5a2612b8c75d6003b25
+recorder blob: 81e7ac303e2523f5c4ad598ba6ffb447f67985ef
+workflow blob: 22323e1940d556d72e6b7624ea81529d6269bbd3
+RECEIPT T/claude/round_1 close 8febe4aa604d411b66b2c6d78abaf1bb19f1906a (head at dispatch 541537ff8568dd1f490b8d391c3b501ceef36112)
+artifact: cgs-001-receipt-T-claude-round_1 (id 15532856985, 325 bytes)
+receipts commit on cgs-001-receipts-test: 870ce3b by github-actions[bot]
+
+== Verification through the real GitHub API ==
+checkout HEAD: 37da2c71e43aa42e97ded5a2612b8c75d6003b25
+receipt line: {"branch": "exp/cgs-001-T-claude", "close_sha": "8febe4aa604d411b66b2c6d78abaf1bb19f1906a", "head_at_dispatch": "541537ff8568dd1f490b8d391c3b501ceef36112", "recorded_at": "2026-12-01T19:44:30Z", "run_id": "46729706655", "session": "T/claude/round_1"}
+POSITIVE real API, real run: VALID {'T/claude/round_1': '8febe4aa604d411b66b2c6d78abaf1bb19f1906a'}
+CONTROL tampered line (bot-labelled local ref, same run_id): INVALID (run 46729706655 artifact differs from the receipt line)
+CONTROL missing run (run_id 1): INVALID (GitHub API repos/holland202/principia-artificialis/actions/runs/1: gh: Not Found (HTTP 404))
+CONTROL head bound instead of close commit: INVALID (T/claude/round_1: session.json already present at the parent: not the close commit)
+CONTROL identical line but no run check: INVALID (no run verification supplied: an author label alone is not authentication)
+
+Controls were built as local refs only; nothing tampered was pushed.
