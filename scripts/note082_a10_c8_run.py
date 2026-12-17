@@ -40,7 +40,7 @@ EXCLUDED = ("C8-0510", "C8-0511", "C8-2045", "C8-2046")  # C8.1 item 5 (G2, G7):
 UNSCORED_CONTROLS = ("S30",)                              # G7
 MASK = {"S28": (11,)}                                     # G13: masked before rows are compared
 P13_NAMED = ("C8-0172", "C8-0762")
-RECORDED = None  # W4 pin, appended in a separate commit after the run
+RECORDED = "a4a59ac02307750893f7d34fa94f7f20cf69e97d29dc5181eb0bcdfe264f9252"  # W4 pin of the C8 run at 25bcd0a
 
 
 def sha(b):
