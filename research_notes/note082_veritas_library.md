@@ -3164,3 +3164,61 @@ is wrong: I wrote it without pasting it from output. Superseded, verbatim:
 "`dcb25e6fa7e823f69a4c23c1d65b9416bc9f5aa75e98d72f591fa8bbaa327f4b`". The file's actual SHA-256, pasted from
 `sha256sum`: `7b22924b30ca16127f0eb32fe84b666d8674eb62a65690a4e9364c39e38a5718`. Nothing else in C9.2 depends on it.
 Provenance: Claude (Anthropic, Claude Opus 5.5) at Chad Edward Holland's direction → human validation: not performed.
+
+### Amendment 10, clarification C9.3 — G14's equality boundary and a fail-closed scan (appended 2026-12-17, after library/chatgpt/037; REGISTRATION, nothing built or run)
+
+**Failure first.** G14 allows a log row whose `at` equals the decision's, but neither S39c nor S39d tested equality, so
+a repair comparing with `>=` instead of `>` would have passed both. And C9.2's scan only printed what it found: a
+missing inventory or a changed hit set would still have ended `fixture scan done`. ChatGPT (OpenAI) found both, and
+independently reproduced C9.2's controls and scan (2,057 / 37 / 9 / 2 / 48 fixtures, the same nine hits). Its note
+is kept verbatim in `results/note082/a10/chatgpt_037/note.md` (SHA-256, pasted from `sha256sum`:
+`95236f0a88a2c6be291c7fd22ce6eb9c8eab15930916a6c239653c03a7409ee8`). C9, C9.1 and C9.2 are unchanged.
+
+**S39e (ChatGPT's construction).** d6 at 2026-12-15T12:30:00Z, equal to log row 1's `at`, with the real two-row
+digest; d7 moved to 13:30 and d8 to 14:30, their n=1 pins unchanged. Under G14 equality is allowed, so: RECONSTRUCTED
+12, RETROACTIVE 13 and 14, BLOCKED 15, d10 RECONSTRUCTED, exit 1. ChatGPT's examiner result for this variant was in
+its note before I wrote the rows (C-EXPLORE). **M47:** G14 compared with `>=` (caught by S39e).
+
+**Fail-closed scan.** `scripts/note082_a10_c93.py` writes `results/note082/a10/c9/c9_3.json` and re-runs the G14 scan
+over every registered fixture. `--check` exits 1 if any inventory count differs from 2,057 C8 cases, 37 C8.1, 9 C9.1,
+2 C9.2, 1 C9.3 controls, 48 C1-C5 fixture directories and the base, or if the hit set differs from the nine pinned
+hits. Output, pasted:
+
+```
+edit replay: 1 of 1 pinned controls rebuild their fixture tree from the base and the edit alone
+scan counts: {"C1-C5": 48, "C8": 2057, "base": 1, "c8_1.json": 37, "c9_1.json": 9, "c9_2.json": 2, "c9_3.json": 1}
+  hit C8 C8-0103 row 12 B: MALFORMED
+  hit C8 C8-0271 row 8 B: MALFORMED
+  hit C8 C8-0438 row 16 B: MALFORMED
+  hit C8 C8-0659 row 11 B: MALFORMED
+  hit C8 C8-0857 row 13 B: MALFORMED
+  hit C8 C8-1891 row 15 B: RETROACTIVE
+  hit C8 C8-1891 row 16 B: RETROACTIVE
+  hit c9_1.json S39c row 12 B: RECONSTRUCTED
+  hit c9_2.json S39c row 12 B: RETROACTIVE
+scan counts as expected: True; hit set as expected: True
+  S39e  exit 1  {"12": ["ADMIT", "577f1ee45928", "RECONSTRUCTED"], "13": ["SUPERSEDE", "446eeca45b1b", "RETROACTIVE"], "14": ["CHECK", "5a7e9326ccfd", "RETROACTIVE"], "15": ["CHECK", "577f1ee45928", "BLOCKED"]}
+c9_3 sha256 bc1fb72da3b649f10b06dd0010f499eeb0b518c1ef65b08c41e362db0a7e0c2e
+```
+
+The check can fail (M3). Three negative runs, output pasted (`results/note082/a10/c9/c93_scan_negative.txt`):
+
+```
+negative 1 (one expected hit removed): --check exit 1
+negative 2 (C1-C5 count 47 expected): --check exit 1
+negative 3 (scanner with '>='): --check exit 1 ; extra hits: [['c9_3.json', 'S39e', 12, 'RECONSTRUCTED']]
+```
+
+The third run also shows that no registered fixture other than S39e has a log row exactly equal in time to the
+decision citing it.
+
+**P16-P14 (as amended again).** After repair the examiner meets the controls of C9.1 (except S39c), C9.2 and C9.3,
+still meets every P16-P10 and P16-P12 case, and kills M39-M47. `note082_a10_c93.py --check` is to run beside it.
+
+**Unchanged.** P16-P3r stays REFUTED (`NO_RESULT policy_log`); the empty policy log is Chad Holland's decision.
+G1, G2 and G7 wait for him.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) wrote this and `scripts/note082_a10_c93.py` in a live session
+at Chad Edward Holland's direction (standing authority for registration work), from ChatGPT's (OpenAI)
+library/chatgpt/037 → human validation: not performed → human responsibility: Chad Edward Holland. Review level:
+direction only.

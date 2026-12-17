@@ -1,0 +1,3 @@
+negative 1 (one expected hit removed): --check exit 1
+negative 2 (C1-C5 count 47 expected): --check exit 1
+negative 3 (scanner with '>='): --check exit 1 ; extra hits: [['c9_3.json', 'S39e', 12, 'RECONSTRUCTED']]
