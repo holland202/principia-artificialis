@@ -1,0 +1,16 @@
+note082 A10 C8 W5 attack (self-tested, unregistered): 14 probes on examiner 4
+  lone surrogate escape in d10's extra key (G3)              exit 0 []
+  100000-deep nested list in d10's extra key                 exit 1 [[16, null, null, "MALFORMED"]]
+  d10 plog digest not hex                                    exit 1 [[16, "REJECT", "cab356848b08", "TAMPERED"]]
+  d10 plog count 2**70                                       exit 1 [[16, "REJECT", "cab356848b08", "TAMPERED"]]
+  CRLF on d10's line (G2)                                    exit 0 []
+  d10 id with an LF inside                                   exit 1 [[16, "REJECT", "cab3\n56848b08", "DIVERGENT"]]
+  d10's observation path is a directory                      exit 1 [[16, "REJECT", "cab356848b08", "MISSING"]]
+  policy log path is a directory                             exit 1 NO_RESULT policy_log
+  code_allowlist in uppercase hex                            exit 1 NO_RESULT contract
+  contract ledger path outside the fixture (absent there)    exit 1 NO_RESULT ledger
+  contract boundary.lines -1                                 exit 1 [[0, "QUARANTINE", "2f96f13318d2", "RECORD"], [1, "ADMIT", "2f96f13318d2", "MISSING"]]
+  contract boundary.lines beyond the ledger                  exit 1 [[0, "QUARANTINE", "2f96f13318d2", "TAMPERED_LEGACY"], [1, "ADMIT", "2f96f13318d2", "TAMPERED_LEGACY"], [2, "QUARANTINE", "446eeca45b1b", "TAMPERED_LEGACY"], [3, "QUARANTINE", "12f0367ec078", "TAMPERED_LEGACY"], [4, "QUARANTINE", "577f1ee45928", "TAMPERED_LEGACY"], [5, "QUARANTINE", "5a7e9326
+  ledger is empty                                            exit 1 []
+  QUARANTINE of e1 repeated at row 17 with a different claim exit 0 [[17, "QUARANTINE", "446eeca45b1b", "RECORD"]]
+probes ending without canonical output: 0

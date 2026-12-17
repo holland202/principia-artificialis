@@ -1,0 +1,22 @@
+edit replay: 2057 of 2057 cases rebuild their fixture tree from the base and the edit alone
+C8 manifest: 2057 cases; 32 semantic controls; 16 planted defects
+base tree 115dabdfe5d3aa79c3dc59696114a7ae26d19f0c5659c982add3e728cf4f6760
+by class: D 898, J 19, L 105, O 57, Q 508, Q1 9, S 453, X 8
+by column A: - 8, INVALID_ACTIVATION 2, MALFORMED 1616, MISSING 50, VALID 381
+by B exit: exit 0 100, exit 1 1957
+by B verdict on the target: (base) 33, DIVERGENT 40, INVALID_RESOLVE 41, MALFORMED 1512, MISSING 177, NO_RESULT 8, RECORD 67, RETROACTIVE 135, TAMPERED 44
+by event (D): ADMIT 145, CHECK 167, REJECT 166, RESOLVE 223, SUPERSEDE 197
+by check type (Q): api_field 107, exists 48, file_contains 62, reproduce 291
+by S context: i 227, ii 226
+distinct (class, field) pairs: 70; distinct variant labels: 177
+cases with a BLOCKED dependent: 468
+not generated (semantic, counted): 73
+    4  event swapped to another type whose required fields are all present (semantic)
+    5  observation: well-typed rc or lines change (semantic)
+    1  snapshot: code absent, uncited in selection (G12)
+   15  snapshot: well-typed value change (semantic)
+    7  successor change with a payload present: order within step 6 unregistered (G11)
+    6  well-typed at change (semantic, G9/G10)
+   35  well-typed id change (semantic, G9/G10)
+distinct fixture trees: 2057 (of 2057 cases)
+manifest sha256 c1c42d982da6e756a5bf996521e12d2a9e4fbbc616717ed7e99aea8a672696bb

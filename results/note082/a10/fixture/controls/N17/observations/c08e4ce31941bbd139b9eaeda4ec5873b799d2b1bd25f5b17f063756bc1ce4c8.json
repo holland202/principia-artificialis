@@ -1,0 +1,1 @@
+{"key":"reproduce:[\"python\", \"scripts/k.py\"]","lines":["P2: CONFIRMED -- x (13 repos, 559 files)","P3: CONFIRMED -- y (5 repos)","P3: REFUTED -- y (5 repos)"],"rc":0}

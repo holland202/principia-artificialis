@@ -1,0 +1,125 @@
+{
+ "about": "note082 Amendment 10 (P16), clarification C9.3: G14's equality boundary (S39e) and the fail-closed scan, after library/chatgpt/037. C9, C9.1, C9.2 files unchanged. Registration only: nothing here was built or run. Written by Claude (Anthropic, Claude Opus 5.5) at Chad Holland's direction; human validation: not performed.",
+ "base": {
+  "path": "results/note082/a10/fixture/base",
+  "tree": "115dabdfe5d3aa79c3dc59696114a7ae26d19f0c5659c982add3e728cf4f6760"
+ },
+ "c9_2_sha256": "35507b910d903f22c15e2322edf066f4ca1380a54bf7ec23b4190288b35d2c6b",
+ "planted_defects": {
+  "M47": "G14 compared with '>=' instead of '>' (equal times refused): caught by S39e"
+ },
+ "rows_rule": "as C8.1",
+ "scan_expected": {
+  "counts": {
+   "C1-C5": 48,
+   "C8": 2057,
+   "base": 1,
+   "c8_1.json": 37,
+   "c9_1.json": 9,
+   "c9_2.json": 2,
+   "c9_3.json": 1
+  },
+  "hits": [
+   [
+    "C8",
+    "C8-0103",
+    12,
+    "MALFORMED"
+   ],
+   [
+    "C8",
+    "C8-0271",
+    8,
+    "MALFORMED"
+   ],
+   [
+    "C8",
+    "C8-0438",
+    16,
+    "MALFORMED"
+   ],
+   [
+    "C8",
+    "C8-0659",
+    11,
+    "MALFORMED"
+   ],
+   [
+    "C8",
+    "C8-0857",
+    13,
+    "MALFORMED"
+   ],
+   [
+    "C8",
+    "C8-1891",
+    15,
+    "RETROACTIVE"
+   ],
+   [
+    "C8",
+    "C8-1891",
+    16,
+    "RETROACTIVE"
+   ],
+   [
+    "c9_1.json",
+    "S39c",
+    12,
+    "RECONSTRUCTED"
+   ],
+   [
+    "c9_2.json",
+    "S39c",
+    12,
+    "RETROACTIVE"
+   ]
+  ]
+ },
+ "semantic_controls": [
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "12": [
+      "ADMIT",
+      "577f1ee45928",
+      "RECONSTRUCTED"
+     ],
+     "13": [
+      "SUPERSEDE",
+      "446eeca45b1b",
+      "RETROACTIVE"
+     ],
+     "14": [
+      "CHECK",
+      "5a7e9326ccfd",
+      "RETROACTIVE"
+     ],
+     "15": [
+      "CHECK",
+      "577f1ee45928",
+      "BLOCKED"
+     ]
+    }
+   },
+   "change": "d6 at 2026-12-15T12:30:00Z, equal to log row 1's at, with plog = [2, the real 2-row digest]; d7 moved to 13:30 and d8 to 14:30, their n=1 pins unchanged",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "18f8f14dc23fd7325d3109be0c2a7def8cf71ae2753f8bfdad19d98ecb649c57"
+    },
+    "edit": {
+     "ledger_lines": {
+      "12": "{\"at\":\"2026-12-15T12:30:00Z\",\"event\":\"ADMIT\",\"id\":\"577f1ee45928\",\"obs\":\"1920d965174437700578e7c9ac2310648b60bdccd3c1d9443eb78bf38796d6c5\",\"plog\":[2,\"bb1bcba579a715b63451884908254c7929eee26e4a1294b46ab36eb75e5ca9eb\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\"}",
+      "13": "{\"at\":\"2026-12-15T13:30:00Z\",\"by\":\"577f1ee45928\",\"event\":\"SUPERSEDE\",\"id\":\"446eeca45b1b\",\"new_line\":\"P2: CONFIRMED -- x (14 repos, 602 files)\",\"obs\":\"1920d965174437700578e7c9ac2310648b60bdccd3c1d9443eb78bf38796d6c5\",\"old_line\":\"P2: CONFIRMED -- x (13 repos, 559 files)\",\"plog\":[1,\"7e66409d13dfee27adcf5d8b96e19c26a267e93746985b5d03ef60c7f84d81f3\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\"}",
+      "14": "{\"at\":\"2026-12-15T14:30:00Z\",\"event\":\"CHECK\",\"id\":\"5a7e9326ccfd\",\"obs\":\"c5a37e0d00bcf03fec8300f583726796488342efc73334e940fbf1af8ef57173\",\"outcome\":\"REVIEW\",\"plog\":[1,\"7e66409d13dfee27adcf5d8b96e19c26a267e93746985b5d03ef60c7f84d81f3\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\"}"
+     }
+    },
+    "tree": "7de02280f2ea42090048b3eb5827aaea3c5fb6bb5bfea0573caa69ceced7ffa6"
+   },
+   "id": "S39e",
+   "note": "G14 equality boundary: equal times are allowed, so d6 verifies and advances the count; d7, d8 (n=1) RETROACTIVE; d9 BLOCKED; d10 RECONSTRUCTED. Separates '>' from the off-by-one '>='",
+   "scored": true
+  }
+ ]
+}

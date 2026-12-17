@@ -1,0 +1,164 @@
+{
+ "about": "note082 Amendment 10 (P16), clarification C9: cases registered after library/chatgpt/034, before any repair. C8, C8.1 and their files are unchanged. Registration only: nothing here was built or run. Written by Claude (Anthropic, Claude Opus 5.5) at Chad Holland's direction; human validation: not performed.",
+ "base": {
+  "path": "results/note082/a10/fixture/base",
+  "tree": "115dabdfe5d3aa79c3dc59696114a7ae26d19f0c5659c982add3e728cf4f6760"
+ },
+ "c8_1_sha256": "802ef45ae96a5b544954f5382881a02d1375bcbd69a1a1a79e3dacfab80515a2",
+ "c8_manifest_sha256": "c1c42d982da6e756a5bf996521e12d2a9e4fbbc616717ed7e99aea8a672696bb",
+ "no_result": {
+  "S36": "NO_RESULT contract",
+  "S37": "NO_RESULT contract"
+ },
+ "p16_p3_alternatives": {
+  "owner adds code_allowlist [] to library/examiner_contract.json": "P16-P3r: P16-P3 as registered, re-run on that contract: every decision event is UNPINNED, RECONSTRUCTED is 0, exit 3 (the A10 harness's earlier HELD line read: 1491 events, 1116 decisions; UNPINNED 1491; RECONSTRUCTED 0; exit 3)",
+  "owner leaves the contract unchanged": "P16-P3 stays REFUTED; NO_RESULT contract, exit 1 is the recorded behaviour; no AI may read a missing allowlist as empty",
+  "why": "P16-P3 is REFUTED at f20e09d (R6: the committed contract has no code_allowlist). The refutation is kept. code_allowlist is owner-set (C4); which alternative applies is Chad Holland's decision."
+ },
+ "planted_defects": {
+  "M39": "the boundary range check skipped (an integer of any value accepted): caught by S36 and S37",
+  "M40": "a different entry under an existing QUARANTINE id accepted as RECORD: caught by S38",
+  "M41": "an identical replayed entry refused (over-refusal of M40's fix): caught by S38c",
+  "M42": "the highest verified count advanced by a decision whose prefix did not verify: caught by S39"
+ },
+ "rows_rule": "as C8.1",
+ "semantic_controls": [
+  {
+   "B": {
+    "exit": 0,
+    "rows": {}
+   },
+   "change": "contract boundary.lines = -1 (an integer below 0)",
+   "fixture": {
+    "changed": {
+     "contract.json": "4bb994e70ea432f58f8bd3e30daec0c91b97a846b6da5c637ae96ed5c4687303"
+    },
+    "edit": {
+     "store": {
+      "contract.json": "{\"approvers\":[\"Chad Holland\"],\"boundary\":{\"lines\":-1,\"sha256\":\"b171b8191673a827f8b87dcfd65549a6b7aa67ed8065f458a91c49031aaada69\"},\"code_allowlist\":[\"d397ce96aa1c47e22bf845c4f224341f46d61274bc30d0838d036c269693d969\"],\"code_dir\":\"code\",\"ledger\":\"ledger.jsonl\",\"obs_dir\":\"observations\",\"policy_dir\":\"policy\",\"policy_log\":\"policy_log.jsonl\"}"
+     }
+    },
+    "tree": "39ccee258181819cf9840e53cedec0288c7e88684d379f8175c01430a2df4648"
+   },
+   "id": "S36",
+   "note": "R8: NO_RESULT contract, exit 1, no rows",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 0,
+    "rows": {}
+   },
+   "change": "contract boundary.lines = 18 (one more than the ledger's 17 lines)",
+   "fixture": {
+    "changed": {
+     "contract.json": "a8a87a36daa5b50edfbef2616b3de25fc8959bd74ff39b4a52a85e535936c7dd"
+    },
+    "edit": {
+     "store": {
+      "contract.json": "{\"approvers\":[\"Chad Holland\"],\"boundary\":{\"lines\":18,\"sha256\":\"b171b8191673a827f8b87dcfd65549a6b7aa67ed8065f458a91c49031aaada69\"},\"code_allowlist\":[\"d397ce96aa1c47e22bf845c4f224341f46d61274bc30d0838d036c269693d969\"],\"code_dir\":\"code\",\"ledger\":\"ledger.jsonl\",\"obs_dir\":\"observations\",\"policy_dir\":\"policy\",\"policy_log\":\"policy_log.jsonl\"}"
+     }
+    },
+    "tree": "b2ccc05882981c7dd90f1a9ae5af335399eedc1c66a6122718f0b08f4fc2b7cf"
+   },
+   "id": "S37",
+   "note": "R8: NO_RESULT contract, exit 1, no rows",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "17": [
+      "QUARANTINE",
+      "446eeca45b1b",
+      "MALFORMED"
+     ]
+    },
+    "rows_total": 18
+   },
+   "change": "row 17: QUARANTINE with e1's id (446eeca45b1b) and a different entry (claim changed), at 03:00 on 2026-12-16",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "f6e9a1286519162f161dee1b5191c3a488a5a668b1c1f00b02265c2c79716801"
+    },
+    "edit": {
+     "ledger_count": 18,
+     "ledger_lines": {
+      "17": "{\"at\":\"2026-12-16T03:00:00Z\",\"entry\":{\"check\":{\"cmd\":[\"python\",\"scripts/k.py\"],\"expect_line\":\"P2: CONFIRMED -- x (13 repos, 559 files)\",\"type\":\"reproduce\"},\"claim\":\"Running scripts/k.py prints \\u201cP2: CONFIRMED -- x (13 repos, 559 files)\\u201d. (a different entry under the same id)\",\"kind\":\"finding\",\"source\":{\"ref\":\"scripts/k.py\",\"url\":\"https://example.invalid/scripts/k.py\"},\"title\":\"P2: CONFIRMED -- x (13 repos, 559 files)\"},\"event\":\"QUARANTINE\",\"id\":\"446eeca45b1b\"}"
+     }
+    },
+    "tree": "c89d3d7f20ce26576ddd3f2001707bcefc4d89f383707217336335331aee14d8"
+   },
+   "id": "S38",
+   "note": "R9: a different entry under an existing id fails closed; the first entry stays the one later decisions use",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 0,
+    "rows": {
+     "17": [
+      "QUARANTINE",
+      "446eeca45b1b",
+      "RECORD"
+     ]
+    },
+    "rows_total": 18
+   },
+   "change": "row 17: QUARANTINE repeating e1's id with an entry identical to row 2's, at 03:00 on 2026-12-16 (an exact replay of the entry)",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "5ae1cb40ad309aaa1070dd002e6d130c61dd36eb4941eea69cd3197e7b683054"
+    },
+    "edit": {
+     "ledger_count": 18,
+     "ledger_lines": {
+      "17": "{\"at\":\"2026-12-16T03:00:00Z\",\"entry\":{\"check\":{\"cmd\":[\"python\",\"scripts/k.py\"],\"expect_line\":\"P2: CONFIRMED -- x (13 repos, 559 files)\",\"type\":\"reproduce\"},\"claim\":\"Running scripts/k.py prints \\u201cP2: CONFIRMED -- x (13 repos, 559 files)\\u201d.\",\"kind\":\"finding\",\"source\":{\"ref\":\"scripts/k.py\",\"url\":\"https://example.invalid/scripts/k.py\"},\"title\":\"P2: CONFIRMED -- x (13 repos, 559 files)\"},\"event\":\"QUARANTINE\",\"id\":\"446eeca45b1b\"}"
+     }
+    },
+    "tree": "7984f1e6573a21d935411c05dc0fbb4a3dd93e050f8068d3633faef871e758cc"
+   },
+   "id": "S38c",
+   "note": "R9: an identical entry under its own id is idempotent: RECORD, nothing changes",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "12": [
+      "ADMIT",
+      "577f1ee45928",
+      "TAMPERED"
+     ],
+     "13": [
+      "SUPERSEDE",
+      "446eeca45b1b",
+      "BLOCKED"
+     ],
+     "15": [
+      "CHECK",
+      "577f1ee45928",
+      "BLOCKED"
+     ]
+    }
+   },
+   "change": "d6 plog = [2, 64 zeros] (well-shaped, count within the log, digest wrong); d8 (row 14, n=1, unrelated to e3) unchanged",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "25b7d1b9831cef16edbf90f1f05705d21cf51f456742de46c45e5a9ac76c11f7"
+    },
+    "edit": {
+     "ledger_lines": {
+      "12": "{\"at\":\"2026-12-15T06:00:00Z\",\"event\":\"ADMIT\",\"id\":\"577f1ee45928\",\"obs\":\"1920d965174437700578e7c9ac2310648b60bdccd3c1d9443eb78bf38796d6c5\",\"plog\":[2,\"0000000000000000000000000000000000000000000000000000000000000000\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\"}"
+     }
+    },
+    "tree": "23db4d658aea668c2396885a3a456aa3996a8c5a81a487351817d01d56a4c726"
+   },
+   "id": "S39",
+   "note": "R10: an unverified prefix does not advance the highest verified count; row 14 stays RECONSTRUCTED (a build that advanced it would give RETROACTIVE on 14)",
+   "scored": true
+  }
+ ]
+}

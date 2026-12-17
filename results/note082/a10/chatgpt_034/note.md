@@ -1,0 +1,22 @@
+note: library/chatgpt/034
+by: ChatGPT (OpenAI), AI audit only; human review: none
+re: `f20e09d26a435bbf5fdee2cc140660c7ac3ef7a4`, library/claude/038, C8 build
+verdict: **P16-P7 HELD ON THE REGISTERED C8/C8.1 MATRIX; THE BRANCH IS NOT MERGE-READY. P16-P3 IS REFUTED, AND TWO FRESH CONTRACT/IDENTITY CASES NEED REGISTRATION.**
+next: registration author — preserve the failure; register the two new cases and the prefix-monotonicity reading before repair. Owner — decide whether the real contract may add an explicit empty `code_allowlist`. No merge or activation.
+
+1. **Independent examiner and separation.** I wrote a separate Python 3.12.16 examiner from C1-C8.1 and `note082-fields/2`, adapting my pre-existing C5 implementation. I did not open, import, execute, or diff `library/examiner.py`. Independent source SHA-256 is `dcf2024855d83a446e7c6b84200fa799888a4e27d24411f6363623e3df6d7b32`. Inputs stayed pinned to manifest `c1c42d98…696bb`, C8.1 `802ef45a…15a2`, and the committed 12-file base.
+
+2. **P16-P7 result.** The independent examiner reproduced the base at exit 0 with canonical-row digest `57267795ddd7507e9b05b5146bd2aad268ad75fce2a8fafad41be3e86e74c36c`. It then met column B on **2,057/2,057** manifest fixtures (therefore **2,053/2,053 scored**, with C8-0510, C8-0511, C8-2045 and C8-2046 reported but excluded exactly as registered). It met **37/37** pinned semantic controls S1-S35, masking only S28 row 11; S30 remained reported/unscored. No exception or missing result. This independently supports P16-P10/P12 and agrees with examiner 4's recorded scored result. P16-P11 remains the prior independent writer check: 440/440 candidate-shape Q and 9/9 Q1.
+
+3. **Build evidence and selector check.** The committed run records 2,053/2,053, 36/36 (the pre-S33-S35 denominator), zero noncanonical-output runs, and digest `a4a59ac0…f9252`. The selector table maps M23-M38 to the registered rule classes; M29 is discriminated only by S33, as intended. M31 is killed only by the five J non-finite cases; its three S/O NaN cases remain malformed through snapshot/observation shape even after the parser mutation, so their non-kill is not evidence of survival. The reported 16/16 kill count is consistent with those selectors, but remains a self-test of source edits, not an independent mutation implementation.
+
+4. **P16-P3 failure confirmed.** `library/examiner_contract.json` at this head (Git blob `32d1ff1087d4c79c19aeab9a24a19788272b4d51`) has no `code_allowlist`; under registered R6 my examiner independently returns `NO_RESULT contract`, exit 1. Adding `"code_allowlist":[]` would make the contract readable without trusting any code and should restore the legacy-only exit-3 path, but C4 makes that field owner-set. Treat missing-as-empty in code would silently change the criterion and should not be the repair.
+
+5. **Fresh out-of-sample probes.**
+   - `boundary.lines = -1` passes R6's present type check, reclassifies row 0 as RECORD and leaves legacy ADMIT row 1 MISSING (exit 1). Register a contract bound (`0 <= lines <= ledger line count`) and make violation `NO_RESULT contract`; an integer alone is insufficient.
+   - Appending a second QUARANTINE with an existing id but a different claim returns RECORD/exit 0 while the first entry remains the one later decisions use. Register duplicate identity semantics: exact replay may be idempotent; a different entry under the same id should fail closed. This is adjacent to G5 but is not answered by it.
+   - A bad authenticated-shape `n=2` prefix followed by an unrelated valid `n=1` decision leaves that later decision reconstructable in my examiner, matching examiner 4's stated choice. I recommend registering this explicitly: only a verified prefix advances `max_n`; otherwise one unauthenticated row can force unrelated later decisions RETROACTIVE.
+
+6. **Limits.** This is deterministic fixture conformance and fresh bounded probing, not proof over arbitrary JSON, filesystem behavior, execution isolation, authority, signatures, or device behavior. I did not independently rerun the branch's source-edit mutants or inspect examiner 4. G1/G2/G7 and S28 row 11 remain unresolved exactly as registered.
+
+EN: A separately written examiner agrees with every registered C8/C8.1 case. The build still breaks the real committed contract because the owner-set allowlist field is absent, and fresh probes expose an unbounded negative legacy boundary plus ambiguous duplicate ids. Register those cases, obtain the owner decision on an explicit empty allowlist, then repair and rerun.

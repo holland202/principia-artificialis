@@ -1,0 +1,288 @@
+{
+ "about": "The field table for note082 Amendment 10 (P16), clarification C7. Candidate and QUARANTINE-entry domains are the writer's intake rules (library/librarian.py candidate_problems and CHECK_FIELDS, librarian 1.4) unchanged, adopted by Chad Holland on 2026-12-15. Other artifacts follow C1-C6. Owner-approved verification criteria: change only with his written approval.",
+ "candidate": {
+  "check": {
+   "api_field": {
+    "equals": {
+     "type": "string"
+    },
+    "field": {
+     "type": "text"
+    },
+    "format": {
+     "default": "json",
+     "one_of": [
+      "json",
+      "atom"
+     ],
+     "optional": true,
+     "type": "string"
+    },
+    "url": {
+     "type": "url"
+    }
+   },
+   "exists": {
+    "url": {
+     "type": "url"
+    }
+   },
+   "file_contains": {
+    "path": {
+     "type": "text"
+    },
+    "text": {
+     "type": "string"
+    }
+   },
+   "reproduce": {
+    "cmd": {
+     "items": "text",
+     "nonempty": true,
+     "type": "list"
+    },
+    "expect_line": {
+     "type": "string"
+    }
+   }
+  },
+  "check_extra_keys": "allowed (the writer does not refuse them)",
+  "extra_keys": "allowed (the writer does not refuse them)",
+  "required": {
+   "check": {
+    "discriminator": "type",
+    "type": "object"
+   },
+   "claim": {
+    "type": "text"
+   },
+   "kind": {
+    "one_of": [
+     "paper",
+     "model",
+     "dataset",
+     "note",
+     "finding",
+     "fact",
+     "reference"
+    ],
+    "type": "text"
+   },
+   "source": {
+    "required": {
+     "ref": {
+      "type": "text"
+     },
+     "url": {
+      "type": "text"
+     }
+    },
+    "type": "object"
+   },
+   "title": {
+    "type": "text"
+   }
+  }
+ },
+ "ledger_record": {
+  "ADMIT": {
+   "obs": {
+    "type": "hex64"
+   },
+   "plog": {
+    "type": "[int, hex64]"
+   },
+   "policy": {
+    "type": "hex64"
+   }
+  },
+  "CHECK": {
+   "obs": {
+    "type": "hex64"
+   },
+   "outcome": {
+    "one_of": [
+     "PASS",
+     "FAIL",
+     "DRIFT",
+     "REVIEW",
+     "UNREACHABLE"
+    ]
+   },
+   "plog": {
+    "type": "[int, hex64]"
+   },
+   "policy": {
+    "type": "hex64"
+   }
+  },
+  "QUARANTINE": {
+   "entry": {
+    "type": "candidate"
+   }
+  },
+  "REJECT": {
+   "obs": {
+    "type": "hex64"
+   },
+   "plog": {
+    "type": "[int, hex64]"
+   },
+   "policy": {
+    "type": "hex64"
+   },
+   "reason": {
+    "type": "text"
+   }
+  },
+  "RESOLVE": {
+   "approval_ref": {
+    "host": "non-empty hostname",
+    "type": "url"
+   },
+   "by": {
+    "type": "text"
+   },
+   "decision": {
+    "one_of": [
+     "ADMIT",
+     "REJECT",
+     "KEEP_REVIEW"
+    ]
+   },
+   "plog": {
+    "type": "[int, hex64]"
+   },
+   "policy": {
+    "type": "hex64"
+   },
+   "review": {
+    "type": "int"
+   }
+  },
+  "SUPERSEDE": {
+   "by": {
+    "differs_from": "id",
+    "type": "text"
+   },
+   "new_line": {
+    "optional": true,
+    "type": "string"
+   },
+   "obs": {
+    "type": "hex64"
+   },
+   "old_line": {
+    "optional": true,
+    "type": "string"
+   },
+   "plog": {
+    "type": "[int, hex64]"
+   },
+   "policy": {
+    "type": "hex64"
+   }
+  },
+  "all": {
+   "at": {
+    "type": "ts"
+   },
+   "event": {
+    "one_of": [
+     "QUARANTINE",
+     "ADMIT",
+     "REJECT",
+     "CHECK",
+     "SUPERSEDE",
+     "RESOLVE"
+    ]
+   },
+   "id": {
+    "type": "text"
+   }
+  },
+  "missing_pin": "an absent or null policy, plog or obs on a decision after the boundary is MISSING (C1), not MALFORMED"
+ },
+ "observation": {
+  "key": {
+   "type": "string"
+  },
+  "lines": {
+   "items": "string",
+   "type": "list"
+  },
+  "rc": {
+   "type": "int"
+  },
+  "scope": "reproduce observations only; file, API and unreachable observations are out of scope for C7"
+ },
+ "policy_log_row": {
+  "at": {
+   "type": "ts"
+  },
+  "effective_from": {
+   "type": "ts"
+  },
+  "event": {
+   "equals": "POLICY"
+  },
+  "id": {
+   "type": "hex64"
+  },
+  "invalid_row": "a malformed or backdated row is a provably invalid activation, skipped before any snapshot lookup (C6)"
+ },
+ "policy_snapshot": {
+  "approval_ref": {
+   "host": "non-empty hostname",
+   "type": "url"
+  },
+  "approved_at": {
+   "type": "ts"
+  },
+  "approved_by": {
+   "type": "text"
+  },
+  "exact_keys": [
+   "schema",
+   "rule",
+   "librarian_sha256",
+   "mutable",
+   "resolvers",
+   "approved_by",
+   "approval_ref",
+   "approved_at"
+  ],
+  "librarian_sha256": {
+   "type": "hex64"
+  },
+  "mutable": {
+   "type": "object",
+   "values": "list of {unit: text (required), min: int or null (required), at: int (optional, default 0)}, no other keys"
+  },
+  "resolvers": {
+   "items": "text",
+   "type": "list"
+  },
+  "rule": {
+   "type": "text"
+  },
+  "schema": {
+   "equals": "note082-policy/1"
+  }
+ },
+ "raw_json": {
+  "duplicate_keys": "refused (MALFORMED)",
+  "encoding": "UTF-8; invalid bytes are MALFORMED",
+  "framing": "each ledger and log line ends with LF; no blank lines after the boundary",
+  "nan_infinity": "refused (MALFORMED)"
+ },
+ "schema": "note082-fields/1",
+ "types": {
+  "hex64": "64 lowercase hexadecimal characters",
+  "int": "JSON integer (never a boolean), no fraction or exponent",
+  "string": "JSON string, may be empty",
+  "text": "JSON string with at least one non-whitespace character",
+  "ts": "string matching YYYY-MM-DDTHH:MM:SSZ in full and a real UTC date and time",
+  "url": "text starting with http:// or https://"
+ }
+}

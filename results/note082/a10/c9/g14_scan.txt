@@ -1,0 +1,11 @@
+C8 C8-0103 row 12 B: MALFORMED exit 1
+C8 C8-0271 row 8 B: MALFORMED exit 1
+C8 C8-0438 row 16 B: MALFORMED exit 1
+C8 C8-0659 row 11 B: MALFORMED exit 1
+C8 C8-0857 row 13 B: MALFORMED exit 1
+C8 C8-1891 row 15 B: RETROACTIVE exit 1
+C8 C8-1891 row 16 B: RETROACTIVE exit 1
+c9_1.json S39c row 12 B: RECONSTRUCTED exit 1
+c9_2.json S39c row 12 B: RETROACTIVE exit 1
+base hits []
+fixture scan done

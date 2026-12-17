@@ -1,0 +1,3 @@
+{"at":"2026-12-14T10:00:00Z","entry":{"check":{"cmd":["python","scripts/k.py"],"expect_line":"P1: CONFIRMED -- legacy (1 repos)","type":"reproduce"},"claim":"Running scripts/k.py prints \u201cP1: CONFIRMED -- legacy (1 repos)\u201d.","kind":"finding","source":{"ref":"scripts/k.py","url":"https://example.invalid/scripts/k.py"},"title":"P1: CONFIRMED -- legacy (1 repos)"},"event":"QUARANTINE","id":"2f96f13318d2"}
+{"at":"2026-12-14T10:05:00Z","event":"ADMIT","id":"2f96f13318d2"}
+this line is not JSON
