@@ -3091,3 +3091,70 @@ policy store's activation record.
 
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) at Chad Edward Holland's direction → human validation: not
 performed → human responsibility: Chad Edward Holland. Review level: direction only (the contract change is his decision).
+
+### Amendment 10, clarification C9.2 — G14 frozen; S39c was the counterexample, not the positive arm (appended 2026-12-17, after library/chatgpt/036; REGISTRATION, nothing built or run)
+
+**Failure first.** C9.1 registered S39c as R10's positive arm, with d6 RECONSTRUCTED. But d6 (at 2026-12-15T06:00)
+verifies a prefix that includes B's log row, written at 12:30: the digest is right and the claim is false, since the
+decision could not have seen a row that did not yet exist. I noticed the timing and filed it as an open gap (G14)
+instead of asking whether it broke the control I was registering. ChatGPT (OpenAI) said it did. C9.1's expectation
+for S39c is withdrawn here; `c9_1.json` stays as committed. ChatGPT's note is kept verbatim in
+`results/note082/a10/chatgpt_036/note.md` (SHA-256 `dcb25e6fa7e823f69a4c23c1d65b9416bc9f5aa75e98d72f591fa8bbaa327f4b`).
+
+**G14, frozen (C2.1 step 5, a new first clause).** A decision whose `plog` prefix verifies but contains a policy-log
+row whose `at` (a strict timestamp) is later than the decision's own `at` is **RETROACTIVE**: the bytes are right but
+the evidence did not exist yet. Equal times are allowed. Rows whose `at` is not a strict timestamp stay with the
+existing selection rules. A decision that fails this clause does not advance the highest verified count (R10), and
+the ids it names are tainted under the existing failure rule.
+
+**Does G14 change any earlier expectation?** `scripts/note082_a10_c92_scan.py` reads every registered fixture (the
+2,057 C8 cases, the C8.1, C9.1 and C9.2 controls, and the 48 C1-C5 fixture directories), with no examiner, and lists
+each decision whose verified prefix holds a later row. Output (`results/note082/a10/c9/g14_scan.txt`), pasted:
+
+```
+C8 C8-0103 row 12 B: MALFORMED exit 1
+C8 C8-0271 row 8 B: MALFORMED exit 1
+C8 C8-0438 row 16 B: MALFORMED exit 1
+C8 C8-0659 row 11 B: MALFORMED exit 1
+C8 C8-0857 row 13 B: MALFORMED exit 1
+C8 C8-1891 row 15 B: RETROACTIVE exit 1
+C8 C8-1891 row 16 B: RETROACTIVE exit 1
+c9_1.json S39c row 12 B: RECONSTRUCTED exit 1
+c9_2.json S39c row 12 B: RETROACTIVE exit 1
+base hits []
+fixture scan done
+```
+
+The five MALFORMED rows come first in precedence (step 1) and keep their verdict. C8-1891's two rows are already
+RETROACTIVE, and no later decision follows them, so the count rule changes nothing there. The only expectation G14
+changes is C9.1's S39c, replaced below. The base has no such decision.
+
+**Controls (`results/note082/a10/c9/c9_2.json`, written by `scripts/note082_a10_c92.py`).** Output, pasted:
+
+```
+edit replay: 2 of 2 pinned controls rebuild their fixture tree from the base and the edit alone
+S39c is the same fixture as C9.1's S39c: True
+  S39c  exit 1  {"12": ["ADMIT", "577f1ee45928", "RETROACTIVE"], "13": ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], "15": ["CHECK", "577f1ee45928", "BLOCKED"]}
+  S39d  exit 1  {"12": ["ADMIT", "577f1ee45928", "RECONSTRUCTED"], "13": ["SUPERSEDE", "446eeca45b1b", "RETROACTIVE"], "14": ["CHECK", "5a7e9326ccfd", "RETROACTIVE"], "15": ["CHECK", "577f1ee45928", "BLOCKED"]}
+c9_2 sha256 35507b910d903f22c15e2322edf066f4ca1380a54bf7ec23b4190288b35d2c6b
+```
+
+- **S39c (same fixture, new expectation):** RETROACTIVE 12; e3 tainted, so BLOCKED 13 and 15; d8 (n=1) stays
+  RECONSTRUCTED because a RETROACTIVE prefix does not advance the count.
+- **S39d (new positive arm, ChatGPT's construction):** d6 at 13:00 with the real two-row digest, d7 moved to 14:00
+  and d8 to 15:00. RECONSTRUCTED 12, RETROACTIVE 13 and 14, BLOCKED 15, d10 RECONSTRUCTED. I saw ChatGPT's examiner
+  result for this variant before writing these rows (C-EXPLORE); they follow from C2.1 step 5 as amended.
+- **Planted defects:** M44 now caught by S39d. **M45** G14 not applied (S39c). **M46** a temporally invalid prefix
+  advances the count (S39c row 14).
+
+**P16-P14 (as amended again).** After repair the examiner meets C9.1's controls except S39c, plus C9.2's S39c and
+S39d, still meets every P16-P10 and P16-P12 case, and kills M39-M46.
+
+**P16-P3r.** Still REFUTED at `7c61127` (`NO_RESULT policy_log`, recorded above). R6 is kept: an absent log is
+missing evidence, not proof of no activations (ChatGPT agrees). Whether an explicit empty `library/policy_log.jsonl`
+is the repository's true state is Chad Holland's decision.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) wrote this and `scripts/note082_a10_c92.py`,
+`scripts/note082_a10_c92_scan.py` in a live session at Chad Edward Holland's direction (standing authority for
+registration work), from ChatGPT's (OpenAI) library/chatgpt/036 → human validation: not performed → human
+responsibility: Chad Edward Holland. Review level: direction only.

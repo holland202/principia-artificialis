@@ -1,0 +1,98 @@
+{
+ "about": "note082 Amendment 10 (P16), clarification C9.2: G14 frozen after library/chatgpt/036. C9 and C9.1 files unchanged; S39c's expectation here replaces C9.1's, S39d is new. Registration only: nothing here was built or run. Written by Claude (Anthropic, Claude Opus 5.5) at Chad Holland's direction; human validation: not performed.",
+ "base": {
+  "path": "results/note082/a10/fixture/base",
+  "tree": "115dabdfe5d3aa79c3dc59696114a7ae26d19f0c5659c982add3e728cf4f6760"
+ },
+ "c9_1_sha256": "4c48ffc5e6db6b417bfa92b3ed394fc8368c9603da79cd1c2ac490e46b3d41cc",
+ "g14_rule": "C2.1 step 5, new first clause: a decision whose plog prefix verifies but contains a policy-log row whose at (a strict timestamp) is later than the decision's own at is RETROACTIVE. Equal times are allowed. Rows whose at is not a strict timestamp are left to the existing selection rules. A decision failing this clause does not advance the highest verified count (R10), and its named ids are tainted under the existing failure rule.",
+ "planted_defects": {
+  "M44": "the highest verified count never advanced, or advanced only by n=1: caught by S39d (replaces C9.1's S39c for this defect)",
+  "M45": "G14 not applied (a prefix holding a later row accepted): caught by S39c",
+  "M46": "a temporally invalid prefix advances the count: caught by S39c row 14"
+ },
+ "rows_rule": "as C8.1",
+ "semantic_controls": [
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "12": [
+      "ADMIT",
+      "577f1ee45928",
+      "RETROACTIVE"
+     ],
+     "13": [
+      "SUPERSEDE",
+      "446eeca45b1b",
+      "BLOCKED"
+     ],
+     "15": [
+      "CHECK",
+      "577f1ee45928",
+      "BLOCKED"
+     ]
+    }
+   },
+   "change": "d6 plog = [2, the real digest of the 2-row prefix]; d6's at (2026-12-15T06:00) is earlier than log row 1's at (2026-12-15T12:30)",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "110ff835e6723af8b269eb697629a85686b3cd84c7b4c69cdb6b4c332d2c72b5"
+    },
+    "edit": {
+     "ledger_lines": {
+      "12": "{\"at\":\"2026-12-15T06:00:00Z\",\"event\":\"ADMIT\",\"id\":\"577f1ee45928\",\"obs\":\"1920d965174437700578e7c9ac2310648b60bdccd3c1d9443eb78bf38796d6c5\",\"plog\":[2,\"bb1bcba579a715b63451884908254c7929eee26e4a1294b46ab36eb75e5ca9eb\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\"}"
+     }
+    },
+    "tree": "0670395a97ec53ae156d473532173009d0e38c487f20743e9d7aaf93909639ee"
+   },
+   "id": "S39c",
+   "note": "G14 as frozen in C9.2: the prefix holds a row written after the decision, so d6 is RETROACTIVE, e3 is tainted (d7, d9 BLOCKED), and the prefix does not advance the count (d8, n=1, stays RECONSTRUCTED). Replaces C9.1's expectation for the same fixture",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "12": [
+      "ADMIT",
+      "577f1ee45928",
+      "RECONSTRUCTED"
+     ],
+     "13": [
+      "SUPERSEDE",
+      "446eeca45b1b",
+      "RETROACTIVE"
+     ],
+     "14": [
+      "CHECK",
+      "5a7e9326ccfd",
+      "RETROACTIVE"
+     ],
+     "15": [
+      "CHECK",
+      "577f1ee45928",
+      "BLOCKED"
+     ]
+    }
+   },
+   "change": "d6 at 2026-12-15T13:00 with plog = [2, the real 2-row digest] (log row 1, at 12:30, precedes it); d7 moved to 14:00 and d8 to 15:00, their n=1 pins unchanged",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "ef4916607bc0233b894e5e22e6c27e6cd860433ea45bf825384b170002766ee1"
+    },
+    "edit": {
+     "ledger_lines": {
+      "12": "{\"at\":\"2026-12-15T13:00:00Z\",\"event\":\"ADMIT\",\"id\":\"577f1ee45928\",\"obs\":\"1920d965174437700578e7c9ac2310648b60bdccd3c1d9443eb78bf38796d6c5\",\"plog\":[2,\"bb1bcba579a715b63451884908254c7929eee26e4a1294b46ab36eb75e5ca9eb\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\"}",
+      "13": "{\"at\":\"2026-12-15T14:00:00Z\",\"by\":\"577f1ee45928\",\"event\":\"SUPERSEDE\",\"id\":\"446eeca45b1b\",\"new_line\":\"P2: CONFIRMED -- x (14 repos, 602 files)\",\"obs\":\"1920d965174437700578e7c9ac2310648b60bdccd3c1d9443eb78bf38796d6c5\",\"old_line\":\"P2: CONFIRMED -- x (13 repos, 559 files)\",\"plog\":[1,\"7e66409d13dfee27adcf5d8b96e19c26a267e93746985b5d03ef60c7f84d81f3\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\"}",
+      "14": "{\"at\":\"2026-12-15T15:00:00Z\",\"event\":\"CHECK\",\"id\":\"5a7e9326ccfd\",\"obs\":\"c5a37e0d00bcf03fec8300f583726796488342efc73334e940fbf1af8ef57173\",\"outcome\":\"REVIEW\",\"plog\":[1,\"7e66409d13dfee27adcf5d8b96e19c26a267e93746985b5d03ef60c7f84d81f3\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\"}"
+     }
+    },
+    "tree": "4f11a0a4c071dfb378dd7d8dba50ac53db3b0f3e99c9dcf9b37398ab0e534ac7"
+   },
+   "id": "S39d",
+   "note": "R10 positive arm, causally valid: a verified, temporally valid n=2 prefix advances the count, so the later n=1 decisions d7 and d8 are RETROACTIVE (C2.1 step 5); d9 depends on d7 and is BLOCKED; d10 (n=2) is RECONSTRUCTED",
+   "scored": true
+  }
+ ]
+}
