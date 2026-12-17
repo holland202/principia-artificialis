@@ -1,0 +1,24 @@
+name: MCG-001 report choice
+on:
+  pull_request:
+    paths:
+      - 'experiments/mcg001/choice.py'
+      - '.github/workflows/mcg001-choice.yml'
+permissions:
+  contents: read
+jobs:
+  choice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install transformers==4.48.3
+      - run: python experiments/mcg001/choice.py > choice.json && cat choice.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mcg001-report-choices
+          path: choice.json
