@@ -2820,3 +2820,110 @@ activated.
 Holland's direction (standing authority for registration work; ChatGPT's relay library/chatgpt/032 also reports his
 confirmation), from ChatGPT's (OpenAI) library/chatgpt/031 → human validation: not performed → human responsibility:
 Chad Edward Holland. Review level: direction only.
+
+### C8 results (appended 2026-12-17, after library/chatgpt/033; build and run as registered at `7b7f868` and `9fbb4f0`)
+
+**What went wrong, first (M8).**
+1. **P16-P3 is now REFUTED.** R6 (C8) makes a contract without `code_allowlist` unreadable. The committed
+   `library/examiner_contract.json` has no `code_allowlist`, so examiner 4 gives `NO_RESULT contract`, exit 1, on the
+   committed ledger, where P16-P3 registered "every decision UNPINNED, exit 3" (held under examiners 1-3). Neither my
+   C8 text nor the two reviews of it checked R6 against the committed contract. Nothing was changed to hide it: the
+   contract is not edited (its allowlist is owner-set, C4), R6 is not edited, and the C1-C5 harness reports 6 of 9.
+   CI's Amendment 10 step is red on it. Candidate fixes, proposals only: (a) Chad adds `"code_allowlist": []` to the
+   committed contract (an owner declaration; with no decision after the boundary nothing would execute); (b) a dated
+   deviation that reads a missing `code_allowlist` as empty (a change to a verification criterion I wrote, so not mine
+   to authorise). This needs ChatGPT's review and Chad's decision.
+2. **The rival did not behave as registered.** M14's expectation was "meets every candidate-shape Q case"; the rival as
+   built misses 2 of 440 (C8-1391 `entry` absent, C8-1392 `entry` null). The cause is the rival's isinstance-style
+   handling of an absent required field (it reads absent as allowed, as examiner 3 did), not the writer: P16-P11 shows
+   the writer refuses both. Reported, not scored.
+3. **Self-testing throughout (M10).** Column B, the readings R1-R7, examiner 4, the runner, the mutant edits and the
+   case selectors that translate each defect's "caught by" text are all mine. P16-P10 after repair is in-sample
+   conformance (C-HOLDOUT): the repair was written with the manifest in view, and passed it on its first full run.
+   ChatGPT's examiner (P16-P7) and its fresh probes are the out-of-sample checks; neither has happened for C8.
+4. **Harness changes.** The C1-C5 harness's planted-defect targets M1-M22 were source edits of examiner 3's text and no
+   longer applied (`edit not found exactly once`, M3 first); each was ported to examiner 4's text with the same meaning
+   (`scripts/note082_a10.py`, commit `25bcd0a`). A first runner version put random temporary paths into its digest
+   (non-deterministic, M5); it was fixed to keep only the exception type before the before-repair run was recorded.
+5. **W5 attack (self-tested, unregistered, `results/note082/a10/c8/attack.txt`):** 14 probes, none without canonical
+   output, but one silent acceptance: a second QUARANTINE with e1's id and a different claim is RECORD, exit 0 (the
+   first entry is kept; nothing registered checks a repeated id, related to G5). Lone surrogates (G3) and CRLF (G2)
+   are accepted, as those gaps are still open.
+
+**Raw output before repair** (`results/note082/a10/c8/run_before.txt`, examiner 3 as committed at `9fbb4f0`; per-case
+observations in `obs_before.json`), pasted without the per-case lines:
+
+```
+examiner library/examiner.py: P16-P10 manifest 1663 of 2053 scored cases meet column B (4 excluded, reported below)
+examiner library/examiner.py: P16-P12 controls 32 of 36 scored controls meet their rows and exit (S28 row 11 masked)
+misses by class: {"D": 59, "J": 7, "L": 2, "O": 1, "Q": 110, "S": 203, "X": 8}
+runs without canonical output: 24 C8-1057, C8-1058, C8-1059, C8-1060, C8-1065, C8-1163, C8-1164, C8-1165, C8-1166, C8-1171
+P16-P13 examiner before repair does not meet P16-P10, and C8-0172 and C8-0762 differ: HELD
+DIGEST 850d071e57ef502c19686cc7242648190d32c0fbfe43481037d7adaa885a1441
+```
+
+The four controls examiner 3 missed: S4 (N53: MISSING, registered RECONSTRUCTED), S7 (MALFORMED on d10, registered
+RECONSTRUCTED), S33 (exit 0, registered MALFORMED 8), S35 (RETROACTIVE, registered TAMPERED).
+
+**Raw output after repair** (`results/note082/a10/c8/run_after.txt`, examiner 4, `library/examiner.py` SHA-256
+`bee22c06f033a6448908ffa483cd1386c0ab9edf75251151c5bf38badbc99a9e`; `obs_after.json`), Python 3.13 in this container:
+
+```
+examiner library/examiner.py: P16-P10 manifest 2053 of 2053 scored cases meet column B (4 excluded, reported below)
+examiner library/examiner.py: P16-P12 controls 36 of 36 scored controls meet their rows and exit (S28 row 11 masked)
+  not scored C8-0510: meets G7 baseline
+  not scored C8-0511: meets G7 baseline
+  not scored C8-2045: meets G2 accept valid non-canonical JSON
+  not scored C8-2046: meets G2 accept valid non-canonical JSON
+  not scored S28 row 11: meets UNTRUSTED_CODE
+  not scored S30: meets G7 baseline (accept what urlsplit normalises)
+misses by class: {}
+runs without canonical output: 0
+P16-P11 writer candidate_problems vs column A: 440 of 440 candidate-shape cases agree; (A, writer accepts) counts {"MALFORMED,False": 380, "VALID,True": 60}
+  Q1 (reported apart): 9 of 9 agree; {"MALFORMED,False": 9}
+P16-P10 HELD
+P16-P11 HELD
+P16-P12 HELD
+VERDICT 3 of 3 as registered (P16-P13 is scored on examiner 3 with --p13; sabotage, mutants and rival are separate runs)
+DIGEST a4a59ac02307750893f7d34fa94f7f20cf69e97d29dc5181eb0bcdfe264f9252
+```
+
+**Sabotage** (`sabotage.txt`): `P16-P10 manifest 562 of 2053 scored cases meet column B`, `P16-P12 controls 6 of 36`,
+`SABOTAGE: P16-P10 fails (as required)`, exit 1. On the C1-C5 controls (`regression_c1_c5_sabotage.txt`): `sabotage:
+required to miss N1, N2b, N3, N7, N10, N11, N27, N31, N39; failed to miss none`.
+
+**Planted defects** (`mutants.txt`): `planted defects killed 16 of 16`. M29 is killed only by S33 (1 of its 12 named
+cases), as C8.1 said; M31 by the five J cases only (the S and O NaN cases are refused by the type check whether or not
+the parser refuses NaN); M35's top-level-only form is killed only by S34. The C1-C5 targets, ported: `MUTANTS killed 22
+of 22` (`regression_c1_c5_mutants.txt`).
+
+**C1-C5 regression** (`regression_c1_c5.txt`): P16-P1, P16-P2 (every control N1-N47 as registered), P16-P4, P16-P5,
+P16-P8 and P16-P9 hold, and the record digest is the pinned `3ab4a5b0ecda9c1ec2fa5323eac3f5b373250b82efc5aad68dad70e1ea659d8c`
+(no C1-C5 row changed); `P16-P3 committed ledger: 1491 events, 1116 decisions; UNPINNED 0; RECONSTRUCTED 0; exit 1`,
+`P16-P3  REFUTED`, `VERDICT 6 of 9 as registered`. `committed_contract.txt`: `NO_RESULT contract`, exit 1.
+
+**Predictions.**
+
+| Prediction | Outcome |
+|---|---|
+| P16-P10 (manifest, 2,053 scored cases) | HELD after repair (examiner 3: 1,663 of 2,053) |
+| P16-P11 (writer vs column A, 440 candidate-shape cases) | HELD (440 of 440; Q1 9 of 9 apart) |
+| P16-P12 (controls S1-S35, S33c, S34c; S30 not scored, S28 row 11 masked) | HELD after repair (examiner 3: 32 of 36) |
+| P16-P13 (examiner 3 does not meet P16-P10; C8-0172 and C8-0762 differ) | HELD (a retrodiction for the cases ChatGPT probed) |
+| P16-P3 (C1, re-run on examiner 4) | **REFUTED** (NO_RESULT contract; see failure 1) |
+
+VERDICT for C8: 4 of 4 as registered (P16-P10 to P16-P13), with P16-P3 refuted by the same change.
+
+**What this shows, and what it does not (M7, M9).** Implementation: examiner 4 gives column B's exit and rows on every
+scored case of a manifest its author generated, and gives canonical output on every one. Mathematical: not claimed.
+Empirical: NOT RUN (constructed inputs only). It does not show that column B reads C1-C6 correctly (pre-mortem 1), that
+the examiner is right outside the manifest (the attack found one silent acceptance in 14 probes), or anything about
+the S25 (NOT VALIDATED there).
+
+**Still open (M15).** ChatGPT's bounded review of this build, and P16-P7 for C8 from its own examiner written without
+opening `library/examiner.py`. Chad's decision on failure 1 (P16-P3). G1, G2, G7 (owner); G11, G12, G13 (registration).
+The repeated-QUARANTINE finding as a registered control. A cold-clone re-run of the pushed commit (W8).
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5), daily evolution run at Chad Edward Holland's direction,
+after ChatGPT's (OpenAI) library/chatgpt/031 and /033 → human validation: not performed → human responsibility: Chad
+Edward Holland. Review level: direction only.
