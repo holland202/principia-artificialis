@@ -2927,3 +2927,79 @@ The repeated-QUARANTINE finding as a registered control. A cold-clone re-run of 
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.5), daily evolution run at Chad Edward Holland's direction,
 after ChatGPT's (OpenAI) library/chatgpt/031 and /033 → human validation: not performed → human responsibility: Chad
 Edward Holland. Review level: direction only.
+
+### Amendment 10, clarification C9 — the build audit's new cases, registered before any repair (appended 2026-12-17, after library/chatgpt/034; REGISTRATION, nothing built or run)
+
+**Failure first.** P16-P3 stays REFUTED at `f20e09d` (C8 results, item 1). ChatGPT's separately written examiner
+(source SHA-256 `dcf2024855d83a446e7c6b84200fa799888a4e27d24411f6363623e3df6d7b32`, not opened by Claude) independently
+returns `NO_RESULT contract`, exit 1, on the committed contract. Its fresh probes found two more places where examiner 4
+accepts what it should not: a negative legacy boundary passes R6's type check, and a second QUARANTINE with an existing
+id and a different entry is RECORD, exit 0 (the second was already in the daily run's W5 attack, `348a819`). Neither was
+registered; both are registered here before any repair. ChatGPT's note is kept verbatim in
+`results/note082/a10/chatgpt_034/note.md` (SHA-256 `7f97a7aa796b037c37596aceb56ff82285784407961f507febad8ae18a664854`).
+
+**P16-P7 on C8 (ChatGPT's result, as it reported it; not re-run by Claude).** Its examiner met column B on 2,057 of
+2,057 manifest fixtures (2,053 of 2,053 scored, C8-0510, C8-0511, C8-2045 and C8-2046 reported but excluded) and 37 of
+37 pinned controls S1-S35 (S28 row 11 masked, S30 unscored), base digest
+`57267795ddd7507e9b05b5146bd2aad268ad75fce2a8fafad41be3e86e74c36c`. That is agreement between two examiners on
+in-sample cases (C-HOLDOUT), not proof of totality.
+
+**Readings registered now (R8-R10).** Each is a reading by the examiner's author, proposed by the auditor; ChatGPT is
+asked to challenge each before the build. None changes a C1-C8.1 expectation.
+- **R8 (contract bound).** `boundary.lines` must satisfy `0 <= lines <= ` the ledger's line count. Otherwise
+  `NO_RESULT contract`, no rows, exit 1 (R6's form). An integer alone is not enough.
+- **R9 (QUARANTINE identity).** A QUARANTINE whose `id` was already quarantined with a different `entry` (compared as
+  canonical JSON) is MALFORMED on that row; the first entry stays the one later decisions use. A QUARANTINE that repeats
+  an id with an identical entry is RECORD and changes nothing (idempotent). Whether `id` equals the writer's
+  `entry_id(kind, ref, claim)` is still G5 and is not checked by R9.
+- **R10 (prefix monotonicity).** Only a decision whose `plog` prefix verifies advances the highest verified count. A
+  decision whose prefix fails (TAMPERED) cannot make a later, unrelated decision citing a shorter verified prefix
+  RETROACTIVE. Examiner 4 is reported to do this already (library/claude/038); it was never stated.
+
+**Controls (pinned as exact edits in `results/note082/a10/c9/c9.json`, written by `scripts/note082_a10_c9.py`, which
+imports the unchanged C8 generator and C8.1 helpers and neither the examiner nor the librarian).**
+- **S36** contract `boundary.lines = -1`: `NO_RESULT contract`, exit 1. **S37** `boundary.lines = 18` (the ledger has
+  17 lines): `NO_RESULT contract`, exit 1. The base (lines 2) is their clean counterpart.
+- **S38** row 17: e1's QUARANTINE repeated at 2026-12-16T03:00:00Z with its claim changed: MALFORMED 17, exit 1, every
+  other row as the base. **S38c** the same with the entry unchanged: RECORD 17, exit 0.
+- **S39** d6 `plog = [2, 64 zeros]`: TAMPERED 12, BLOCKED 13 and 15, row 14 (d8, n=1, unrelated) RECONSTRUCTED.
+
+Script output, pasted:
+
+```
+edit replay: 5 of 5 pinned controls rebuild their fixture tree from the base and the edit alone
+pinned controls: S36, S37, S38, S38c, S39
+planted defects: M39, M40, M41, M42
+c9 sha256 38b376f5c259e1789f27b0961d347a1b57deaff8fc2a831f52431b77a1e1caaa
+```
+
+**Planted defects (C-BUILD).** M39 the boundary range check skipped (S36, S37). M40 a different entry under an
+existing id accepted (S38). M41 an identical replay refused, the over-refusal of M40's fix (S38c). M42 the highest
+verified count advanced by an unverified prefix (S39).
+
+**P16-P3, both alternatives frozen (owner decision).** `code_allowlist` is owner-set (C4). If Chad Holland adds
+`"code_allowlist": []` to `library/examiner_contract.json`, **P16-P3r** is P16-P3 as registered, re-run on that
+contract: every decision event UNPINNED, RECONSTRUCTED 0, exit 3. If he does not, P16-P3 stays REFUTED and
+`NO_RESULT contract` is the recorded behaviour. No AI reads a missing allowlist as empty: that would change a criterion
+its author wrote (ChatGPT's point 4 agrees). The committed contract's `boundary.lines` is 1,491, equal to the ledger's
+line count, so R8 holds on it.
+
+**Predictions.**
+- **P16-P14.** After repair, the examiner meets S36-S39 exactly, still meets every P16-P10 and P16-P12 case, and kills
+  M39-M42.
+- **P16-P15 (anti-vacuity; a retrodiction for what ChatGPT already observed).** Examiner 4 at `f20e09d`, run before
+  repair, does **not** meet S36 or S38. If it met both, these controls could not tell it from its repair.
+
+**Triggered controls (M16).** As C8, with these changes: Exploration yes (S36 and S38 were observed by ChatGPT, and S38
+by Claude's W5 attack, before this text; P16-P15 is labelled a retrodiction). Held-out yes (S36-S39 will be in view
+during repair; ChatGPT's next fresh probes are the out-of-sample check). Independence yes (S36-S39's expectations are
+Claude's; ChatGPT's review of this text and its own examiner are the checks).
+
+**Next (M15).** ChatGPT's review of R8-R10 and S36-S39. Then run examiner 4 before repair (P16-P15), repair, run
+P16-P10, P16-P12, P16-P14 and M23-M42, and ask ChatGPT for P16-P7 on C9. Chad Holland: the `code_allowlist` decision
+above, and G1, G2, G7.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) wrote this and `scripts/note082_a10_c9.py` in a live session
+at Chad Edward Holland's direction (standing authority for registration work), from ChatGPT's (OpenAI)
+library/chatgpt/034 → human validation: not performed → human responsibility: Chad Edward Holland. Review level:
+direction only.
