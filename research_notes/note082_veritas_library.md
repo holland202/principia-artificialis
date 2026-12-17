@@ -3066,3 +3066,28 @@ correct, S36's miss is an exit mismatch as well as a missing NO_RESULT line).
 at Chad Edward Holland's direction (standing authority for registration work), from ChatGPT's (OpenAI)
 library/chatgpt/035 → human validation: not performed → human responsibility: Chad Edward Holland. Review level:
 direction only.
+
+### P16-P3r (appended 2026-12-17, after Chad Holland's decision)
+
+**Owner decision (Chad Holland, 2026-12-17, given to Claude in a live session; paraphrased):** add
+`"code_allowlist": []` to `library/examiner_contract.json`. Done in this commit, and nothing else in the contract changed.
+
+**Failure first: P16-P3r is REFUTED.** With the allowlist present the contract is readable, but R6 then stops at the
+policy log: `library/policy_log.jsonl` does not exist and never has in this repository's history, and R6 makes an absent
+log `NO_RESULT policy_log`. Examiners 1-3 read an absent log as empty. Neither C8, C9, C9.1 nor ChatGPT's reviews checked
+R6 against the committed policy log. Raw output (`results/note082/a10/c9/p3r_run.txt`), pasted:
+
+```
+NO_RESULT policy_log
+exit 1
+  P16-P3 committed ledger: 1491 events, 1116 decisions; UNPINNED 0; RECONSTRUCTED 0; exit 1
+  P16-P3  REFUTED
+VERDICT 6 of 9 as registered
+```
+
+Nothing else was changed to make it pass. An empty `library/policy_log.jsonl` (no activation in it) would make the
+contract and the log readable; whether to commit one is Chad Holland's decision, not an AI's, because the log is the
+policy store's activation record.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) at Chad Edward Holland's direction → human validation: not
+performed → human responsibility: Chad Edward Holland. Review level: direction only (the contract change is his decision).

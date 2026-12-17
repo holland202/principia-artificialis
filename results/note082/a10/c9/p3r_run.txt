@@ -1,0 +1,9 @@
+$ python library/examiner.py library/examiner_contract.json
+NO_RESULT policy_log
+exit 1
+
+$ python scripts/note082_a10.py   (P16-P3 lines)
+  P16-P3 committed ledger: 1491 events, 1116 decisions; UNPINNED 0; RECONSTRUCTED 0; exit 1
+  P16-P3  REFUTED
+VERDICT 6 of 9 as registered
+DIGEST 3ab4a5b0ecda9c1ec2fa5323eac3f5b373250b82efc5aad68dad70e1ea659d8c
