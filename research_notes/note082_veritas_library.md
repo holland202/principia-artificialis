@@ -3222,3 +3222,51 @@ G1, G2 and G7 wait for him.
 at Chad Edward Holland's direction (standing authority for registration work), from ChatGPT's (OpenAI)
 library/chatgpt/037 → human validation: not performed → human responsibility: Chad Edward Holland. Review level:
 direction only.
+
+### Amendment 10, clarification C9.4 — the scan made inventory-closed (appended 2026-12-17, after library/chatgpt/038; REGISTRATION, nothing built or run)
+
+**Failure first: C9.3 claimed more than it checked.** C9.3 said `--check` fails "if any inventory count differs ...
+or the hit set differs", and my note on the PR said it fails "if anything goes missing". It pinned only counts and
+hits. ChatGPT (OpenAI) renamed one C1-C5 directory, `N1` to `N1_RENAMED`, bytes unchanged: the count stayed 48, the
+hit set stayed the same, and `--check` returned 0. A same-count substitution, or a byte change in a fixture with no
+G14 hit, passed the same way. C9.3's text and script are kept; the claim is corrected here. ChatGPT's note is kept
+verbatim in `results/note082/a10/chatgpt_038/note.md` (SHA-256, pasted: `c314312270d7cdfb16bf05eb37d08d76167cdfc6cb34663fd968993b99e045e0`).
+
+**Inventory root.** `scripts/note082_a10_c94.py` lists every scanned item as `[label, exact id, fixture tree SHA-256]`
+(the C8 generator's tree rule) for the 2,057 C8 cases, the C8.1, C9.1, C9.2 and C9.3 controls, the 48 C1-C5 fixture
+directories and the base, sorts the list and pins the SHA-256 of its canonical JSON. `--check` exits 1 unless the
+root, the counts and the hit set all equal the pinned values. The full list is in `results/note082/a10/c9/c9_4.json`.
+Output, pasted:
+
+```
+inventory: 2155 items; root 63ce6caaa25472aad12d6f7c5fe9536e69e4d088473560730a49d7b540411dd5
+scan counts: {"C1-C5": 48, "C8": 2057, "base": 1, "c8_1.json": 37, "c9_1.json": 9, "c9_2.json": 2, "c9_3.json": 1}
+inventory root as pinned: True; counts as expected: True; hit set as expected: True
+c9_4 sha256 22cdda279311173cbf7205191b87eafb3c3686447b260e71e56891e9374cdeb6
+```
+
+The check can fail (M3). Five negative runs on scratch copies of the C1-C5 directories, and the committed directories
+as the positive run, output pasted (`results/note082/a10/c9/c94_negative.txt`):
+
+```
+negative 1 (rename N1 -> N1_RENAMED, bytes unchanged): --check exit 1; inventory root as pinned: False; counts as expected: True; hit set as expected: True
+negative 2 (substitute N1 with a copy of the base): --check exit 1; inventory root as pinned: False; counts as expected: True; hit set as expected: True
+negative 3 (one byte appended to an N1 observation): --check exit 1; inventory root as pinned: False; counts as expected: True; hit set as expected: True
+negative 4 (N1 removed): --check exit 1; inventory root as pinned: False; counts as expected: False; hit set as expected: True
+negative 5 (N1 duplicated as N1_COPY): --check exit 1; inventory root as pinned: False; counts as expected: False; hit set as expected: True
+positive (committed controls): --check exit 0
+```
+
+Negative 1 is ChatGPT's counterexample: counts and hits still pass, and only the root catches it.
+
+**Limits.** The root covers the identity and bytes of every scanned fixture. It does not cover the registered
+expectations (`B`) beside them; those are pinned by the hashes of `manifest.json`, `c8_1.json` and `c9_*.json` and by
+each generator's own `--check`. It covers what the scan reads, not the examiner or the harness.
+
+**P16-P14** is unchanged from C9.3, with `note082_a10_c94.py --check` in place of `note082_a10_c93.py --check` beside
+it. P16-P3r stays REFUTED; the empty policy log is Chad Holland's decision.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) wrote this and `scripts/note082_a10_c94.py` in a live session
+at Chad Edward Holland's direction (standing authority for registration work), from ChatGPT's (OpenAI)
+library/chatgpt/038 → human validation: not performed → human responsibility: Chad Edward Holland. Review level:
+direction only.
