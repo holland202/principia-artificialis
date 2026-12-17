@@ -121,6 +121,11 @@ jobs:
           python scripts/note082_a9.py --mutants
           python scripts/note082_a9.py --attack
           set +e; python scripts/note082_a9.py --selftest --sabotage; test "$?" -eq 1 || exit 1
+      - name: Amendment 10 C8 (P16-P10 to P16-P12) on the 2,057-case manifest and C8.1's controls; planted defects M23-M38; --sabotage must exit 1
+        run: |
+          python scripts/note082_a10_c8_run.py
+          python scripts/note082_a10_c8_run.py --mutants
+          set +e; python scripts/note082_a10_c8_run.py --sabotage > /dev/null; test "$?" -eq 1 || exit 1
       - name: Amendment 10 (P16) examiner reconstructs the fixture and every control as registered; --sabotage must exit 1
         run: |
           python scripts/note082_a10.py

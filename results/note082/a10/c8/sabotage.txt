@@ -1,0 +1,57 @@
+note082 A10 C8 run | examiner library/examiner.py --sabotage | manifest c1c42d982da6 | c8_1 802ef45ae96a
+examiner library/examiner.py --sabotage: P16-P10 manifest 562 of 2053 scored cases meet column B (4 excluded, reported below)
+  MISS C8-0001: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]
+  MISS C8-0002: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]
+  MISS C8-0003: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]
+  MISS C8-0004: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]
+  MISS C8-0005: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]
+  MISS C8-0006: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]
+  MISS C8-0007: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]
+  MISS C8-0008: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]
+  MISS C8-0009: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]
+  MISS C8-0010: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]
+  MISS C8-0011: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]
+  MISS C8-0012: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]
+  ... 1479 more
+examiner library/examiner.py --sabotage: P16-P12 controls 6 of 36 scored controls meet their rows and exit (S28 row 11 masked)
+  MISS S1: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "RECONSTRUCTED"]
+  MISS S3: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "RECONSTRUCTED"]
+  MISS S5: exit 0, registered 1; row 17 ["CHECK", "12f0367ec078", "RECONSTRUCTED"], registered ["CHECK", "12f0367ec078", "MISSING"]
+  MISS S6: exit 1, registered 0; row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "RECONSTRUCTED"]
+  MISS S8: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "RECONSTRUCTED"]; row 16 ["REJECT", "cab356848b08
+  MISS S9: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "RECONSTRUCTED"]; row 16 ["REJECT", "cab356848b08
+  MISS S10: row 16 ["REJECT", "cab356848b08", "RECONSTRUCTED"], registered ["REJECT", "cab356848b08", "MISSING"]
+  MISS S11: row 15 ["CHECK", "577f1ee45928", "MALFORMED"], registered ["CHECK", "577f1ee45928", "TAMPERED"]; row 16 ["REJECT", "cab356848b08", "RECONSTRUCTED"], registered ["REJECT", "cab356848b08", "TAMPERED"]
+  MISS S12: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "RECONSTRUCTED"]; row 15 ["CHECK", "577f1ee45928"
+  MISS S13: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "DIVERGENT"]; row 15 ["CHECK", "577f1ee45928", "D
+  MISS S14: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "DIVERGENT"]
+  MISS S15: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "DIVERGENT"]
+  MISS S16: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "DIVERGENT"]
+  MISS S17: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 12 ["ADMIT", "577f1ee45928", "RECONSTRUCTED"], registered ["ADMIT", "577f1ee45928", "TAMPERED"]; row 15 ["CHECK", "577f1ee45928", "RECO
+  MISS S18: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "RECONSTRUCTED"]
+  MISS S19: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "RECONSTRUCTED"]
+  MISS S20: exit 1, registered 0; row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "RECONSTRUCTED"]
+  MISS S21: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "RECONSTRUCTED"]
+  MISS S23: exit 1, registered 0; row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "RECONSTRUCTED"]
+  MISS S24: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "RECONSTRUCTED"]; row 15 ["CHECK", "577f1ee45928"
+  MISS S25: exit 1, registered 0; row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "RECONSTRUCTED"]
+  MISS S26: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "RECONSTRUCTED"]; row 15 ["CHECK", "577f1ee45928"
+  MISS S27: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "RECONSTRUCTED"]
+  MISS S28: row 7 ["ADMIT", "446eeca45b1b", "RECONSTRUCTED"], registered ["ADMIT", "446eeca45b1b", "UNTRUSTED_CODE"]; row 8 ["CHECK", "446eeca45b1b", "RECONSTRUCTED"], registered ["CHECK", "446eeca45b1b", "UNTRUSTED_CODE"]; row 9 ["CHECK", "446eeca45b1
+  MISS S29: row 7 ["ADMIT", "446eeca45b1b", "RECONSTRUCTED"], registered ["ADMIT", "446eeca45b1b", "RETROACTIVE"]; row 8 ["CHECK", "446eeca45b1b", "RECONSTRUCTED"], registered ["CHECK", "446eeca45b1b", "RETROACTIVE"]; row 9 ["CHECK", "446eeca45b1b", "D
+  MISS S31: row 7 ["ADMIT", "446eeca45b1b", "RECONSTRUCTED"], registered ["ADMIT", "446eeca45b1b", "RETROACTIVE"]; row 8 ["CHECK", "446eeca45b1b", "RECONSTRUCTED"], registered ["CHECK", "446eeca45b1b", "RETROACTIVE"]; row 9 ["CHECK", "446eeca45b1b", "D
+  MISS S33c: exit 1, registered 0; row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "RECONSTRUCTED"]
+  MISS S34: exit 1, registered 0; row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "RECONSTRUCTED"]
+  MISS S34c: exit 1, registered 0; row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "RECONSTRUCTED"]
+  MISS S35: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 12 ["ADMIT", "577f1ee45928", "RECONSTRUCTED"], registered ["ADMIT", "577f1ee45928", "TAMPERED"]; row 15 ["CHECK", "577f1ee45928", "RECO
+  not scored C8-0510: meets neither
+  not scored C8-0511: meets neither
+  not scored C8-2045: meets neither
+  not scored C8-2046: meets neither
+  not scored S28 row 11: meets RECONSTRUCTED
+  not scored S30: meets neither
+misses by class: {"D": 749, "J": 17, "L": 105, "O": 57, "Q": 508, "S": 55}
+runs without canonical output: 0
+SABOTAGE: P16-P10 fails (as required)
+DIGEST 930f1d7c9cb87df65b17ba802904da1f02c44c084d2824fd9d939d1a627e0bb2
+exit 1

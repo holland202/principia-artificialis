@@ -1,0 +1,19 @@
+note082 A10 C8 run | examiner library/examiner.py | manifest c1c42d982da6 | c8_1 802ef45ae96a
+examiner library/examiner.py: P16-P10 manifest 2053 of 2053 scored cases meet column B (4 excluded, reported below)
+examiner library/examiner.py: P16-P12 controls 36 of 36 scored controls meet their rows and exit (S28 row 11 masked)
+  not scored C8-0510: meets G7 baseline
+  not scored C8-0511: meets G7 baseline
+  not scored C8-2045: meets G2 accept valid non-canonical JSON
+  not scored C8-2046: meets G2 accept valid non-canonical JSON
+  not scored S28 row 11: meets UNTRUSTED_CODE
+  not scored S30: meets G7 baseline (accept what urlsplit normalises)
+misses by class: {}
+runs without canonical output: 0
+P16-P11 writer candidate_problems vs column A: 440 of 440 candidate-shape cases agree; (A, writer accepts) counts {"MALFORMED,False": 380, "VALID,True": 60}
+  Q1 (reported apart): 9 of 9 agree; {"MALFORMED,False": 9}
+P16-P10 HELD
+P16-P11 HELD
+P16-P12 HELD
+VERDICT 3 of 3 as registered (P16-P13 is scored on examiner 3 with --p13; sabotage, mutants and rival are separate runs)
+DIGEST a4a59ac02307750893f7d34fa94f7f20cf69e97d29dc5181eb0bcdfe264f9252
+exit 0

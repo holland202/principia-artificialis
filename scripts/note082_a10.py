@@ -219,13 +219,18 @@ def p5():
 
 
 MUTANTS = [  # registered in Amendment 10 (M1-M7), C1 (M8-M11) and C4 (M12-M16); targets in examiner 2 / 1.13
+    # C8 build (2026-12-17): every examiner target below was ported to examiner 4's text; each defect means what it
+    # was registered to mean. The examiner 3 targets are in this file's history at 9fbb4f0.
     ("M1 skip the policy hash check", "examiner",
      '        err, snap = self._json("policy_dir", pid)\n',
      '        v, self.verify = self.verify, False\n        err, snap = self._json("policy_dir", pid)\n'
      '        self.verify = v\n'),
     ("M2 skip the in-force-at-time check", "examiner", "if eff <= at and (best", "if True and (best"),
     ("M3 accept a backdated POLICY", "examiner",
-     '    if r["effective_from"] < r["at"] or r["effective_from"] < snap["approved_at"]:', "    if False:"),
+     [('    if r["effective_from"] < r["at"]:  # backdated from its own row, before any lookup\n'
+       '        return "invalid", r\n', ''),
+      ('if snap["approved_by"] not in approvers or r["effective_from"] < snap["approved_at"]:',
+       'if snap["approved_by"] not in approvers:')], None),
     ("M4 accept any resolver", "examiner", 'rec["by"] not in snap.get("resolvers", [])', "False"),
     ("M5 skip the observation hash check", "examiner",
      '        err, o = self._json("obs_dir", oid)\n',
@@ -237,19 +242,19 @@ MUTANTS = [  # registered in Amendment 10 (M1-M7), C1 (M8-M11) and C4 (M12-M16);
     ("M7 let a clean observation lift a CHECK REVIEW", "librarian",
      '        if e.get("held") and durable:  # librarian 1.12: only a RESOLVE lifts a review\n            continue\n', ''),
     ("M8 read a missing pin as legacy", "examiner",
-     '            if rec.get(f) is None:\n                return "MISSING"',
-     '            if rec.get(f) is None:\n                return "UNPINNED"'),
+     '    return "MISSING" if missing else None', '    return "UNPINNED" if missing else None'),
     ("M9 ignore the plog prefix", "examiner",
      '        if self.mode != "sabotage" and not prefix_ok(self.lraw, self.llines, n, pdig):',
      '        if False:'),
     ("M10 fall back to an older policy when the selected snapshot is missing", "examiner",
-     '        if st == "invalid" or r is None:', '        if st != "valid" or r is None:'),
+     '        if st == "invalid":\n            continue', '        if st != "valid":\n            continue'),
     ("M11 accept a stale review", "examiner", 'rec["review"] != s["review"]', "False"),
     # M12 and M15 as first written each removed one of two redundant guards and SURVIVED as equivalent
     # mutants; each is now the full defect C4 names (examiner 1's behaviour), both guards removed (recorded).
     ("M12 hash the reconstructed lines instead of the original bytes", "examiner",
-     [('    if n and not lines[n - 1][2]:\n        return False\n', ''),
-      ('    return sha(raw[:lines[n - 1][1]] if n else b"") == digest',
+     [('    if not is_int(n) or n < 1 or n > len(lines) or not lines[n - 1][2]:\n        return False\n'
+       '    return sha(raw[:lines[n - 1][1]]) == digest',
+       '    if not is_int(n) or n < 1 or n > len(lines):\n        return False\n'
        '    return sha(b"".join(ln + b"\\n" for ln, _e, _t in lines[:n])) == digest')], None),
     ("M13 accept a boolean as an integer", "examiner", "    return type(x) is int", "    return isinstance(x, int)"),
     ("M14 apply a failed RESOLVE", "examiner",
@@ -262,23 +267,25 @@ MUTANTS = [  # registered in Amendment 10 (M1-M7), C1 (M8-M11) and C4 (M12-M16);
        's.update(held=False, review=None, rejected=True)')], None),
     ("M16 execute code off the allowlist", "examiner",
      '        if self.mode != "sabotage" and csha not in self.allow:', '        if False:'),
-    # C5 (1878567): targets in examiner 3
+    # C5 (1878567): targets in examiner 3, ported to examiner 4 as above
     ("M17 allow id = by", "examiner",
      '            if rec["by"] == eid:  # C5 point 3: two distinct entries\n                return "DIVERGENT"\n', ''),
     ("M18 judge the successor with plain judge instead of strict admission", "examiner",
      '            if M.admission(new["check"], Replay(ob), kind=new.get("kind"), strict=True)[0] != "ADMIT":',
      '            if M.judge(new["check"], {k2: v for k2, v in ob.items() if k2 != "key"}, new_line) != "PASS":'),
     ("M19 accept any URL that starts with https://", "examiner",
-     '    return u.scheme in ("http", "https") and bool(u.netloc)', '    return x.startswith(("http://", "https://"))'),
+     '        return u.scheme.lower() in ("http", "https") and bool(u.hostname)',
+     '        return x.startswith(("http://", "https://"))'),
     ("M20 accept a snapshot without its schema fields", "examiner",
-     '        if not valid_snapshot(snap):\n            return "MALFORMED", None',
-     '        if not isinstance(snap, dict):\n            return "MALFORMED", None'),
+     '    if not (isinstance(s, dict) and set(s) == SNAPSHOT_KEYS and s["schema"] == "note082-policy/1"):',
+     '    if isinstance(s, dict):\n        return True\n'
+     '    if not (isinstance(s, dict) and set(s) == SNAPSHOT_KEYS and s["schema"] == "note082-policy/1"):'),
     ("M21 match timestamps with re.match and $", "examiner",
      [('    if not (isinstance(x, str) and TS.fullmatch(x)):', '    if not (isinstance(x, str) and TS.match(x)):'),
       ('    try:\n        datetime.strptime(x, "%Y-%m-%dT%H:%M:%SZ")\n    except ValueError:\n        return False\n'
-       '    return True\n\n\ndef url_ok', '    return True\n\n\ndef url_ok')], None),
+       '    return True\n\n\ndef is_prefix_url', '    return True\n\n\ndef is_prefix_url')], None),
     ("M22 skip nested declaration validation", "examiner",
-     '    for k, fields in snap["mutable"].items():', '    for k, fields in []:'),
+     '    for fields in s["mutable"].values():', '    for fields in []:'),
 ]
 
 

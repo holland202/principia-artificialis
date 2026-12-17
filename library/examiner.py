@@ -1,4 +1,4 @@
-"""The Veritas Library examiner (note082 Amendment 10, P16; examiner 2).
+"""The Veritas Library examiner (note082 Amendment 10, P16; examiner 4).
 
 Reconstructs, for every decision in a library ledger, which policy, declarations, code and observation allowed it,
 from the ledger, the content-addressed policy store, the policy log and the observation store only. It never imports
@@ -6,19 +6,25 @@ library/librarian.py from the working tree and never reads library/mutable.json:
 by the cited policy, by hash, and executes it only when the contract's owner-set allowlist names that hash.
 
 Registered in research_notes/note082_veritas_library.md: Amendment 10 (b8f97ea), clarifications C1 (a878340),
-C2 (aca131d), C3 (5e74d3c) and C4 (f94fef5), before the code each governs. Where they differ, the later governs.
-Examiner 1 (653d8c6) and examiner 2 (84f7a70) are kept in history; examiner 3 is the repair under C5: declared
-schemas checked first, and any exception while judging becomes the verdict ERROR, never a traceback.
+C2 (aca131d), C3 (5e74d3c), C4 (f94fef5), C5 (1878567), C6 (ecb37f2), C7 (e2bc4e8), C7.1 (52fa014), C8 (7b7f868)
+and C8.1 (9fbb4f0), before the code each governs. Where they differ, the later governs. Examiners 1 (653d8c6),
+2 (84f7a70) and 3 (5c915e2) are kept in history. Examiner 4 is the repair under C6-C8.1: input shapes follow the
+frozen field table library/schema/note082_fields_2.json (SHA-256 8298b3e4...97c50; the owner's intake rules for
+candidates, C1-C6 for the rest), raw JSON is strict (duplicate keys and non-finite numbers refused, C7), selection
+skips provably invalid activations before any snapshot lookup (C6 point 4, C8 R3), and the readings R1-R7 of C8
+are applied as registered. Every run ends with canonical rows and an exit code, or with one NO_RESULT line (R6).
 
   python library/examiner.py CONTRACT.json [--sabotage | --rival] [--json]
 
 Exit 0: the legacy boundary matches, at least one decision follows it, every decision after it is RECONSTRUCTED.
 Exit 3: the boundary matches and nothing after it is a decision or malformed.
-Exit 1: anything else. Authority is reported as DECLARED: an approval reference is present and its approver is listed;
-nothing here verifies who wrote it. Accepted code runs in this process; isolating it is an open door.
+Exit 1: anything else, NO_RESULT included. Authority is reported as DECLARED: an approval reference is present and
+its approver is listed; nothing here verifies who wrote it. Accepted code runs in this process; isolating it is an
+open door.
 """
 import hashlib
 import json
+import math
 import os
 import re
 import sys
@@ -26,14 +32,33 @@ import types
 from datetime import datetime
 from urllib.parse import urlsplit
 
-VERSION = "examiner 3"
+VERSION = "examiner 4"
+TABLE_SHA256 = "8298b3e4dc272c4c88d55f371cd11317d5bbe2bcc150eebcbcae489997d97c50"  # note082-fields/2, transcribed below
 DECISIONS = ("ADMIT", "REJECT", "CHECK", "SUPERSEDE", "RESOLVE")
 EVENTS = ("QUARANTINE",) + DECISIONS
-REQUIRED = {"ADMIT": ("policy", "plog", "obs"), "REJECT": ("policy", "plog", "obs"), "CHECK": ("policy", "plog", "obs"),
-            "SUPERSEDE": ("policy", "plog", "obs", "by"),
-            "RESOLVE": ("policy", "plog", "review", "decision", "by", "approval_ref")}
-STRINGS = ("policy", "obs", "by", "decision", "approval_ref", "outcome", "reason", "old_line", "new_line")
-TS = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+PINS = {"ADMIT": ("policy", "plog", "obs"), "REJECT": ("policy", "plog", "obs"), "CHECK": ("policy", "plog", "obs"),
+        "SUPERSEDE": ("policy", "plog", "obs", "by"),
+        "RESOLVE": ("policy", "plog", "review", "decision", "by", "approval_ref")}  # absent or null: MISSING (C1.1)
+# Field types per event, from the table's ledger_record section. "pin": absent or null is MISSING; "req": absent or
+# null is MALFORMED (C8 R1); "opt": absent is allowed, null or a wrong type is MALFORMED (C8 R2).
+FIELDS = {
+    "ADMIT": {"policy": ("pin", "string"), "plog": ("pin", "plog"), "obs": ("pin", "string")},
+    "REJECT": {"policy": ("pin", "string"), "plog": ("pin", "plog"), "obs": ("pin", "string"),
+               "reason": ("req", "string")},
+    "CHECK": {"policy": ("pin", "string"), "plog": ("pin", "plog"), "obs": ("pin", "string"),
+              "outcome": ("req", "string")},
+    "SUPERSEDE": {"policy": ("pin", "string"), "plog": ("pin", "plog"), "obs": ("pin", "string"),
+                  "by": ("pin", "string"), "old_line": ("opt", "string"), "new_line": ("opt", "string")},
+    "RESOLVE": {"policy": ("pin", "string"), "plog": ("pin", "plog"), "review": ("pin", "int"),
+                "decision": ("pin", "string"), "by": ("pin", "string"), "approval_ref": ("pin", "string")},
+    "QUARANTINE": {"entry": ("req", "candidate")},
+}
+KINDS = ("paper", "model", "dataset", "note", "finding", "fact", "reference")
+SNAPSHOT_KEYS = {"schema", "rule", "librarian_sha256", "mutable", "resolvers", "approved_by", "approval_ref",
+                 "approved_at"}
+CONTRACT_PATHS = ("code_dir", "ledger", "obs_dir", "policy_dir", "policy_log")
+TS = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z")  # ASCII digits only (C8 S33)
+HEX64 = re.compile(r"[0-9a-f]{64}")
 OK = "RECONSTRUCTED"
 
 
@@ -45,12 +70,68 @@ def canonical(o):
     return json.dumps(o, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
 
 
+# ---------------------------------------------------------------------------------------------- strict raw JSON (C7)
+
+class Refused(ValueError):
+    pass
+
+
+def _pairs(pairs):
+    out = {}
+    for k, v in pairs:
+        if k in out:
+            raise Refused("duplicate key")
+        out[k] = v
+    return out
+
+
+def _const(name):
+    raise Refused("non-finite constant %s" % name)
+
+
+def _float(s):
+    v = float(s)
+    if not math.isfinite(v):
+        raise Refused("non-finite number")
+    return v
+
+
+def strict_loads(b):
+    """UTF-8 bytes to a JSON value; invalid UTF-8, a BOM, duplicate keys at any depth, NaN, Infinity and any number
+    that parses to a non-finite float are refused (raise ValueError)."""
+    if not isinstance(b, (bytes, bytearray)):
+        raise Refused("not bytes")
+    text = bytes(b).decode("utf-8")  # UnicodeDecodeError is a ValueError
+    return json.loads(text, object_pairs_hook=_pairs, parse_constant=_const, parse_float=_float)
+
+
+def try_loads(b):
+    try:
+        return True, strict_loads(b)
+    except (ValueError, RecursionError):
+        return False, None
+
+
+# ------------------------------------------------------------------------------------------------------ table types
+
 def is_int(x):
     return type(x) is int  # a JSON boolean is not an integer (C4 point 2)
 
 
+def is_str(x):
+    return isinstance(x, str)
+
+
+def is_text(x):
+    return isinstance(x, str) and bool(x.strip())  # the writer's _text
+
+
+def is_hex64(x):
+    return isinstance(x, str) and HEX64.fullmatch(x) is not None
+
+
 def is_ts(x):
-    """C5 point 1: the whole string, and a real UTC date and time."""
+    """The whole string in ASCII digits, and a real UTC date and time (C5 point 1; C8 S22, S33)."""
     if not (isinstance(x, str) and TS.fullmatch(x)):
         return False
     try:
@@ -60,64 +141,129 @@ def is_ts(x):
     return True
 
 
-def url_ok(x):
-    """C5 point 2: scheme http or https and a non-empty host (declared, not authenticated)."""
+def is_prefix_url(x):
+    return is_text(x) and x.startswith(("https://", "http://"))  # candidates only (the writer's rule)
+
+
+def approval_url(x):
+    """C6 point 6: urlsplit parses it with scheme http or https (case-insensitive) and a non-empty hostname. The port
+    is never read (C8 S20); a parse exception is a failure, never a traceback (C8 S19)."""
     if not isinstance(x, str):
         return False
     try:
         u = urlsplit(x)
+        return u.scheme.lower() in ("http", "https") and bool(u.hostname)
     except ValueError:
         return False
-    return u.scheme in ("http", "https") and bool(u.netloc)
 
 
-CHECK_FIELDS = {"reproduce": (("cmd", list), ("expect_line", str)), "file_contains": (("path", str), ("text", str)),
-                "api_field": (("url", str), ("field", str), ("equals", str)), "exists": ()}
+def is_plog(x):
+    return isinstance(x, list) and len(x) == 2 and is_int(x[0]) and isinstance(x[1], str)
 
 
-def valid_entry(e):
-    """C5 point 1: a QUARANTINE entry's declared shape."""
-    if not isinstance(e, dict) or not all(isinstance(e.get(k), str) for k in ("kind", "claim", "title")):
+TYPES = {"string": is_str, "int": is_int, "plog": is_plog}
+
+CHECK_FIELDS = {  # the table's candidate.check section: (field, rule, optional)
+    "reproduce": (("cmd", lambda v: isinstance(v, list) and bool(v) and all(is_text(x) for x in v), False),
+                  ("expect_line", is_str, False)),
+    "file_contains": (("path", is_text, False), ("text", is_str, False)),
+    "api_field": (("url", is_prefix_url, False), ("field", is_text, False), ("equals", is_str, False),
+                  ("format", lambda v: isinstance(v, str) and v in ("json", "atom"), True)),
+    "exists": (("url", is_prefix_url, False),),
+}
+
+
+def valid_candidate(e):
+    """The owner's candidate rules (C7): the writer's intake, unchanged; extra keys allowed."""
+    if not isinstance(e, dict):
         return False
-    src, chk = e.get("source"), e.get("check")
-    if not (isinstance(src, dict) and isinstance(src.get("ref"), str) and isinstance(src.get("url"), str)):
+    if not all(is_text(e.get(k)) for k in ("kind", "claim", "title")) or e.get("kind") not in KINDS:
         return False
-    if not (isinstance(chk, dict) and chk.get("type") in CHECK_FIELDS):
+    src = e.get("source")
+    if not (isinstance(src, dict) and is_text(src.get("url")) and is_text(src.get("ref"))):
         return False
-    for f, t in CHECK_FIELDS[chk["type"]]:
-        if not isinstance(chk.get(f), t):
+    chk = e.get("check")
+    if not (isinstance(chk, dict) and isinstance(chk.get("type"), str) and chk["type"] in CHECK_FIELDS):
+        return False
+    for f, rule, optional in CHECK_FIELDS[chk["type"]]:
+        if optional and f not in chk:
+            continue
+        if not rule(chk.get(f)):
             return False
-    if chk["type"] == "reproduce" and not (chk["cmd"] and all(isinstance(x, str) for x in chk["cmd"])):
-        return False
     return True
 
 
-SNAPSHOT_KEYS = {"schema", "rule", "librarian_sha256", "mutable", "resolvers", "approved_by", "approval_ref",
-                 "approved_at"}
+def record_shape(rec):
+    """MALFORMED (shape), MISSING (a C1.1 pin absent or null) or None, for a parsed ledger record after the boundary.
+    Shape is checked before MISSING (precedence in the table)."""
+    if not isinstance(rec, dict):
+        return "MALFORMED"
+    ev = rec.get("event")
+    if not (isinstance(ev, str) and ev in EVENTS):
+        return "MALFORMED"
+    if not isinstance(rec.get("id"), str) or not is_ts(rec.get("at")):
+        return "MALFORMED"
+    missing = False
+    for f, (force, typ) in FIELDS[rec["event"]].items():
+        if f not in rec or rec[f] is None:
+            if force == "pin":
+                missing = True
+            elif force == "req" or (force == "opt" and f in rec):
+                return "MALFORMED"
+            continue
+        ok = valid_candidate(rec[f]) if typ == "candidate" else TYPES[typ](rec[f])
+        if not ok:
+            return "MALFORMED"
+    return "MISSING" if missing else None
 
 
-def valid_snapshot(snap):
-    """C5 point 1: exactly the registered policy snapshot fields, typed, declarations included."""
-    if not isinstance(snap, dict) or set(snap) != SNAPSHOT_KEYS or snap["schema"] != "note082-policy/1":
+def snapshot_shape(s):
+    """The table's policy_snapshot section, the approval reference's parsed rule included (C5 cited shape)."""
+    if not (isinstance(s, dict) and set(s) == SNAPSHOT_KEYS and s["schema"] == "note082-policy/1"):
         return False
-    if not (isinstance(snap["rule"], str) and isinstance(snap["librarian_sha256"], str)
-            and re.fullmatch(r"[0-9a-f]{64}", snap["librarian_sha256"])):
+    if not (is_str(s["rule"]) and is_hex64(s["librarian_sha256"]) and is_str(s["approved_by"])
+            and approval_url(s["approval_ref"]) and is_ts(s["approved_at"])):
         return False
-    if not (isinstance(snap["resolvers"], list) and all(isinstance(x, str) for x in snap["resolvers"])):
+    if not (isinstance(s["resolvers"], list) and all(is_str(x) for x in s["resolvers"])):
         return False
-    if not (isinstance(snap["approved_by"], str) and url_ok(snap["approval_ref"]) and is_ts(snap["approved_at"])):
+    if not isinstance(s["mutable"], dict):
         return False
-    if not isinstance(snap["mutable"], dict):
-        return False
-    for k, fields in snap["mutable"].items():
-        if not (isinstance(k, str) and isinstance(fields, list)):
+    for fields in s["mutable"].values():
+        if not isinstance(fields, list):
             return False
         for f in fields:
-            if not (isinstance(f, dict) and set(f) <= {"unit", "min", "at"} and isinstance(f.get("unit"), str)
-                    and (f.get("min") is None or is_int(f.get("min"))) and is_int(f.get("at", 0))):
+            if not (isinstance(f, dict) and set(f) <= {"unit", "min", "at"} and "unit" in f and "min" in f):
+                return False
+            if not (is_str(f["unit"]) and (f["min"] is None or is_int(f["min"])) and ("at" not in f or is_int(f["at"]))):
                 return False
     return True
 
+
+def obs_shape(o):
+    return (isinstance(o, dict) and is_str(o.get("key")) and is_int(o.get("rc")) and isinstance(o.get("lines"), list)
+            and all(is_str(x) for x in o["lines"]))
+
+
+def row_shape(r):
+    return (isinstance(r, dict) and r.get("event") == "POLICY" and is_str(r.get("id")) and is_ts(r.get("at"))
+            and is_ts(r.get("effective_from")))
+
+
+def contract_shape(c):
+    """C8 R6: the base contract's keys, each with its type."""
+    if not isinstance(c, dict):
+        return False
+    if not (isinstance(c.get("approvers"), list) and all(is_str(x) for x in c["approvers"])):
+        return False
+    b = c.get("boundary")
+    if not (isinstance(b, dict) and is_int(b.get("lines")) and is_hex64(b.get("sha256"))):
+        return False
+    if not (isinstance(c.get("code_allowlist"), list) and all(is_hex64(x) for x in c["code_allowlist"])):
+        return False
+    return all(is_str(c.get(k)) for k in CONTRACT_PATHS)
+
+
+# -------------------------------------------------------------------------------------------------------- framing
 
 def frame(raw):
     """Split bytes into lines, keeping where each ends and whether it ends with its own LF (C4 point 1)."""
@@ -133,12 +279,26 @@ def frame(raw):
 
 
 def prefix_ok(raw, lines, n, digest):
-    """The first n lines, as the original bytes, each ending with its LF, hash to digest."""
+    """The first n lines (1 <= n <= the line count, C8 R7), as the original bytes, each ending with its LF, hash to
+    digest. A count below 1 is never read as a slice."""
+    if not is_int(n) or n < 1 or n > len(lines) or not lines[n - 1][2]:
+        return False
+    return sha(raw[:lines[n - 1][1]]) == digest
+
+
+def boundary_ok(raw, lines, n, digest):
     if not is_int(n) or n < 0 or n > len(lines):
         return False
     if n and not lines[n - 1][2]:
         return False
     return sha(raw[:lines[n - 1][1]] if n else b"") == digest
+
+
+def envelope(idx, rec, verdict):
+    """C8 R5: event and id are copied only when each is a JSON string."""
+    ev = rec.get("event") if isinstance(rec, dict) else None
+    rid = rec.get("id") if isinstance(rec, dict) else None
+    return [idx, ev if isinstance(ev, str) else None, rid if isinstance(rid, str) else None, verdict]
 
 
 class Store:
@@ -152,12 +312,13 @@ class Store:
         return os.path.join(self.root, self.c[key], name)
 
     def read(self, key, ident, suffix):
-        if not isinstance(ident, str) or not re.match(r"^[0-9a-f]{64}$", ident):
+        if not is_hex64(ident):  # C8 R7: an id that cannot name a stored file
             return "MISSING", None
         p = self._path(key, ident + suffix)
-        if not os.path.exists(p):
+        if not os.path.isfile(p):
             return "MISSING", None
-        b = open(p, "rb").read()
+        with open(p, "rb") as fh:
+            b = fh.read()
         if self.verify and sha(b) != ident:
             return "TAMPERED", None
         return None, b
@@ -166,27 +327,20 @@ class Store:
         err, b = self.read(key, ident, ".json")
         if err:
             return err, None
-        try:
-            return None, json.loads(b.decode("utf-8"))
-        except (ValueError, UnicodeDecodeError):
-            return "MALFORMED", None
+        ok, v = try_loads(b)
+        return (None, v) if ok else ("MALFORMED", None)
 
     def policy(self, pid):
         err, snap = self._json("policy_dir", pid)
         if err:
             return err, None
-        if not valid_snapshot(snap):
-            return "MALFORMED", None
-        return None, snap
+        return (None, snap) if snapshot_shape(snap) else ("MALFORMED", None)
 
     def obs(self, oid):
         err, o = self._json("obs_dir", oid)
         if err:
             return err, None
-        if not (isinstance(o, dict) and isinstance(o.get("key"), str) and is_int(o.get("rc"))
-                and isinstance(o.get("lines"), list) and all(isinstance(x, str) for x in o["lines"])):
-            return "MALFORMED", None
-        return None, o
+        return (None, o) if obs_shape(o) else ("MALFORMED", None)
 
     def code_bytes(self, csha):
         """Integrity only: the bytes are read and hashed, never executed here."""
@@ -203,33 +357,34 @@ class Store:
 
 
 def activation_status(row_bytes, store, approvers):
-    """'valid', 'invalid' (provably: malformed, backdated, approver not listed, empty reference) or MISSING /
-    TAMPERED / MALFORMED (the snapshot cannot be authenticated or read)."""
-    try:
-        r = json.loads(row_bytes.decode("utf-8"))
-    except (ValueError, UnicodeDecodeError):
+    """C6 point 4 and C8 R3. 'invalid' (provably: a row that is not strict JSON or fails its shape, a row backdated
+    against its own time, then a snapshot that is present and hashes to its id but fails its shape, names an
+    unlisted approver or was approved after it took effect), 'valid', or MISSING / TAMPERED when a possibly valid
+    activation's snapshot is absent or does not hash to its id (unauthenticatable: selection stops there)."""
+    ok, r = try_loads(row_bytes)
+    if not ok or not row_shape(r):
         return "invalid", None
-    if not (isinstance(r, dict) and r.get("event") == "POLICY" and isinstance(r.get("id"), str)
-            and is_ts(r.get("effective_from")) and is_ts(r.get("at"))):
-        return "invalid", None
-    err, snap = store.policy(r["id"])
+    if r["effective_from"] < r["at"]:  # backdated from its own row, before any lookup
+        return "invalid", r
+    err, b = store.read("policy_dir", r["id"], ".json")
     if err:
         return err, r
-    if snap.get("approved_by") not in approvers or not url_ok(snap.get("approval_ref")):
+    ok, snap = try_loads(b)
+    if not ok or not snapshot_shape(snap):
         return "invalid", r
-    if r["effective_from"] < r["at"] or r["effective_from"] < snap["approved_at"]:
+    if snap["approved_by"] not in approvers or r["effective_from"] < snap["approved_at"]:
         return "invalid", r
     return "valid", r
 
 
 def select(rows, at, store, approvers):
     """The last activation in the given rows that is not provably invalid with effective_from <= at (later row on
-    ties). Returns (policy id, None), (None, MISSING/TAMPERED/MALFORMED) when that activation cannot be
-    authenticated, or (None, None) when nothing applies. Never falls back to an older policy."""
+    ties). Returns (policy id, None), (None, MISSING/TAMPERED) when that activation cannot be authenticated, or
+    (None, None) when nothing applies. Never falls back to an older policy."""
     best = None
     for i, row in enumerate(rows):
         st, r = activation_status(row, store, approvers)
-        if st == "invalid" or r is None:
+        if st == "invalid":
             continue
         eff = r["effective_from"]
         if eff <= at and (best is None or (eff, i) >= (best[0], best[1])):
@@ -241,25 +396,10 @@ def select(rows, at, store, approvers):
     return best[3], None
 
 
-def malformed(rec):
-    if not isinstance(rec, dict) or rec.get("event") not in EVENTS or not isinstance(rec.get("id"), str):
-        return True
-    if not is_ts(rec.get("at")):
-        return True
-    if rec["event"] == "QUARANTINE":
-        return not valid_entry(rec.get("entry"))
-    for f in STRINGS:
-        if f in rec and rec[f] is not None and not isinstance(rec[f], str):
-            return True
-    if "review" in rec and rec["review"] is not None and not is_int(rec["review"]):
-        return True
-    pl = rec.get("plog")
-    if pl is not None and not (isinstance(pl, list) and len(pl) == 2 and is_int(pl[0]) and isinstance(pl[1], str)):
-        return True
-    return False
-
-
 def names(rec):
+    """Entries a record names (C4 point 3; C8 R4): its id, and by for a SUPERSEDE, each only if a JSON string."""
+    if not isinstance(rec, dict):
+        return []
     out = [rec.get("id")]
     if rec.get("event") == "SUPERSEDE":
         out.append(rec.get("by"))
@@ -274,22 +414,50 @@ class Replay:
         return {k: v for k, v in self.o.items() if k != "key"}
 
 
+class NoResult(Exception):
+    pass
+
+
 class Examiner:
     def __init__(self, contract_path, mode="normal"):
         self.root = os.path.dirname(os.path.abspath(contract_path))
-        with open(contract_path, encoding="utf-8") as fh:
-            self.c = json.load(fh)
-        self.mode = mode
-        self.store = Store(self.root, self.c, verify=(mode != "sabotage"))
-        self.approvers = self.c.get("approvers", [])
-        self.allow = set(self.c.get("code_allowlist", []))
+        self.contract_path, self.mode = contract_path, mode
+
+    def _load(self):
+        """C8 R6: an unreadable contract, ledger or policy log gives NO_RESULT."""
+        try:
+            with open(self.contract_path, "rb") as fh:
+                ok, c = try_loads(fh.read())
+        except OSError:
+            raise NoResult("contract")
+        if not ok or not contract_shape(c):
+            raise NoResult("contract")
+        self.c = c
+        out = []
+        for key, label in (("ledger", "ledger"), ("policy_log", "policy_log")):
+            p = os.path.join(self.root, c[key])
+            if not os.path.isfile(p):
+                raise NoResult(label)
+            try:
+                with open(p, "rb") as fh:
+                    out.append(fh.read())
+            except OSError:
+                raise NoResult(label)
+        self.store = Store(self.root, c, verify=(self.mode != "sabotage"))
+        self.approvers = list(c["approvers"])
+        self.allow = set(c["code_allowlist"])
+        return out
 
     def _state(self, eid):
         return self.st.setdefault(eid, {"admitted": False, "held": False, "review": None, "superseded": False,
                                         "tainted": False, "rejected": False})
 
+    def _taint(self, rec):
+        for x in names(rec):
+            self._state(x)["tainted"] = True
+
     def _apply(self, rec, idx):
-        """Only RECONSTRUCTED decisions (and legacy ones) change the examiner's state (C4 point 3)."""
+        """Only RECONSTRUCTED decisions (and legacy ones under a matching boundary) change the state (C4 point 3)."""
         k, s = rec["event"], self._state(rec["id"])
         if k == "ADMIT":
             s["admitted"] = True
@@ -307,57 +475,51 @@ class Examiner:
                 s.update(held=False, review=None, admitted=False, rejected=True)
 
     def run(self):
+        """(rows, exit, digest); on NO_RESULT (C8 R6) ([], 1, None) with self.no_result set, never an exception."""
+        self.no_result = None
+        try:
+            raw, self.lraw = self._load()
+        except NoResult as e:
+            self.no_result = e.args[0]
+            return [], 1, None
         c = self.c
-        raw = open(os.path.join(self.root, c["ledger"]), "rb").read()
         lines = frame(raw)
         nb = c["boundary"]["lines"]
-        boundary_ok = prefix_ok(raw, lines, nb, c["boundary"]["sha256"])
-        lp = os.path.join(self.root, c["policy_log"])
-        self.lraw = open(lp, "rb").read() if os.path.exists(lp) else b""
+        legacy_ok = boundary_ok(raw, lines, nb, c["boundary"]["sha256"])
         self.llines = frame(self.lraw)
         self.st, self.entries = {}, {}
         rows, max_n, decisions = [], 0, 0
         for idx, (ln, _end, term) in enumerate(lines):
-            try:
-                rec = json.loads(ln.decode("utf-8"))
-            except (ValueError, UnicodeDecodeError):
+            ok, rec = try_loads(ln)
+            if not ok:
                 rec = None
             if idx < nb:
-                if isinstance(rec, dict) and rec.get("event") == "QUARANTINE" and isinstance(rec.get("entry"), dict):
-                    self.entries[rec["id"]] = rec["entry"]
-                if isinstance(rec, dict) and rec.get("event") in DECISIONS and isinstance(rec.get("id"), str):
-                    self._apply(rec, idx)
-                rows.append([idx, (rec or {}).get("event") if isinstance(rec, dict) else None,
-                             (rec or {}).get("id") if isinstance(rec, dict) else None,
-                             "UNPINNED" if boundary_ok else "TAMPERED_LEGACY"])
+                self._legacy(rec, idx, legacy_ok)
+                rows.append(envelope(idx, rec, "UNPINNED" if legacy_ok else "TAMPERED_LEGACY"))
                 continue
-            if rec is None or not term or malformed(rec):
-                if isinstance(rec, dict) and rec.get("event") in EVENTS:  # C5: a malformed QUARANTINE taints too
-                    for x in names(rec):
-                        self._state(x)["tainted"] = True
-                ev = rec.get("event") if isinstance(rec, dict) and isinstance(rec.get("event"), str) else None
-                rid = rec.get("id") if isinstance(rec, dict) and isinstance(rec.get("id"), str) else None
-                rows.append([idx, ev, rid, "MALFORMED"])
+            if not isinstance(rec, dict):  # C8 R5: nothing is read from a line the strict parser refuses
+                rows.append([idx, None, None, "MALFORMED"])
+                continue
+            shape = "MALFORMED" if not term else record_shape(rec)
+            if shape == "MALFORMED":
+                self._taint(rec)  # C5: a malformed record taints the entries it names (C8 R4: string names only)
+                rows.append(envelope(idx, rec, "MALFORMED"))
                 continue
             if rec["event"] == "QUARANTINE":
                 self.entries.setdefault(rec["id"], rec["entry"])
                 rows.append([idx, "QUARANTINE", rec["id"], "RECORD"])
                 continue
             decisions += 1
-            try:
-                v = self.judge(rec, idx, max_n)
-            except Exception:  # C5 point 4: fail closed, never a traceback
-                v = "ERROR"
-            if is_int((rec.get("plog") or [None])[0]):
-                max_n = max(max_n, rec["plog"][0])
+            v, verified_n = (shape, None) if shape else self.judge(rec, idx, max_n)
+            if verified_n is not None:  # only a count whose prefix verified moves the high-water mark (C8)
+                max_n = max(max_n, verified_n)
             if v == OK:
                 self._apply(rec, idx)
             elif v != "BLOCKED":
-                for x in names(rec):
-                    self._state(x)["tainted"] = True
+                self._taint(rec)
             rows.append([idx, rec["event"], rec["id"], v])
-        bad = [r for r in rows[nb:] if r[3] not in (OK, "RECORD")]
-        if not boundary_ok or bad:
+        bad = [r for r in rows[nb:] if r[3] not in (OK, "RECORD")] if nb >= 0 else rows
+        if not legacy_ok or bad:
             code = 1
         elif decisions == 0:
             code = 3
@@ -365,14 +527,34 @@ class Examiner:
             code = 0
         return rows, code, sha(canonical(rows).encode())
 
-    # ---- C2.1 precedence, with C4's changes, for one decision ----
+    def _legacy(self, rec, idx, legacy_ok):
+        """C6 point 5: under a matching boundary, legacy entries are recorded and legacy decisions applied; if the
+        digest fails, nothing is applied and every entry a legacy row names is tainted."""
+        if not isinstance(rec, dict):
+            return
+        if not legacy_ok:
+            self._taint(rec)
+            return
+        if rec.get("event") == "QUARANTINE" and isinstance(rec.get("id"), str) and isinstance(rec.get("entry"), dict):
+            self.entries.setdefault(rec["id"], rec["entry"])
+        elif rec.get("event") in DECISIONS and isinstance(rec.get("id"), str):
+            self._apply(rec, idx)
+
+    # ---- C2.1 precedence, with C4-C8.1's changes, for one well-shaped decision ----
     def judge(self, rec, idx, max_n):
-        for f in REQUIRED[rec["event"]]:
-            if rec.get(f) is None:
-                return "MISSING"
-        n, pdig = rec["plog"]
-        if self.mode != "sabotage" and not prefix_ok(self.lraw, self.llines, n, pdig):
-            return "TAMPERED"
+        """Returns (verdict, the plog count if its prefix verified, else None). Any exception while judging is
+        ERROR (C5 point 4), never a traceback."""
+        verified = None
+        try:
+            n, pdig = rec["plog"]
+            if self.mode != "sabotage" and not prefix_ok(self.lraw, self.llines, n, pdig):
+                return "TAMPERED", None
+            verified = n
+            return self._judge(rec, idx, max_n, n), verified
+        except Exception:
+            return "ERROR", verified
+
+    def _judge(self, rec, idx, max_n, n):
         err, snap = self.store.policy(rec["policy"])
         if err:
             return err
@@ -381,7 +563,7 @@ class Examiner:
         if err:
             return err
         ob = None
-        if "obs" in REQUIRED[rec["event"]]:
+        if "obs" in PINS[rec["event"]]:
             err, ob = self.store.obs(rec["obs"])
             if err:
                 return err
@@ -419,11 +601,8 @@ class Examiner:
     def _current(self, rows):
         """Sabotage and rival: the last activation in the whole log, ignoring time and the bound prefix."""
         for row in reversed(rows):
-            try:
-                r = json.loads(row.decode("utf-8"))
-            except (ValueError, UnicodeDecodeError):
-                continue
-            if isinstance(r, dict) and r.get("event") == "POLICY" and isinstance(r.get("id"), str):
+            ok, r = try_loads(row)
+            if ok and isinstance(r, dict) and r.get("event") == "POLICY" and isinstance(r.get("id"), str):
                 return r["id"], None
         return None, "MISSING"
 
@@ -447,7 +626,7 @@ class Examiner:
         if k == "RESOLVE":
             if not s["held"] or rec["review"] != s["review"]:
                 return "INVALID_RESOLVE"
-            if rec["by"] not in snap.get("resolvers", []) or not url_ok(rec["approval_ref"]):
+            if rec["by"] not in snap.get("resolvers", []) or not approval_url(rec["approval_ref"]):
                 return "INVALID_RESOLVE"
             if rec["decision"] not in ("ADMIT", "REJECT", "KEEP_REVIEW"):
                 return "INVALID_RESOLVE"
@@ -498,6 +677,9 @@ def main(argv):
     mode = "sabotage" if "--sabotage" in argv else "rival" if "--rival" in argv else "normal"
     ex = Examiner(argv[0], mode)
     rows, code, digest = ex.run()
+    if ex.no_result:  # C8 R6: one line, no rows, exit 1
+        print("NO_RESULT %s" % ex.no_result)
+        return 1
     if "--json" in argv:
         print(json.dumps({"rows": rows, "exit": code, "digest": digest}))
     else:
