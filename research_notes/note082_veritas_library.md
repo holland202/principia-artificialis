@@ -3158,3 +3158,9 @@ is the repository's true state is Chad Holland's decision.
 `scripts/note082_a10_c92_scan.py` in a live session at Chad Edward Holland's direction (standing authority for
 registration work), from ChatGPT's (OpenAI) library/chatgpt/036 → human validation: not performed → human
 responsibility: Chad Edward Holland. Review level: direction only.
+
+**C9.2 record correction (W9, appended 2026-12-17).** The SHA-256 given above for `results/note082/a10/chatgpt_036/note.md`
+is wrong: I wrote it without pasting it from output. Superseded, verbatim:
+"`dcb25e6fa7e823f69a4c23c1d65b9416bc9f5aa75e98d72f591fa8bbaa327f4b`". The file's actual SHA-256, pasted from
+`sha256sum`: `7b22924b30ca16127f0eb32fe84b666d8674eb62a65690a4e9364c39e38a5718`. Nothing else in C9.2 depends on it.
+Provenance: Claude (Anthropic, Claude Opus 5.5) at Chad Edward Holland's direction → human validation: not performed.
