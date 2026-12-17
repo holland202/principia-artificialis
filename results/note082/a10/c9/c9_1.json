@@ -1,0 +1,304 @@
+{
+ "about": "note082 Amendment 10 (P16), clarification C9.1: correction to C9 after library/chatgpt/035. C9's file is unchanged; these controls replace its semantic_controls for scoring. Registration only: nothing here was built or run. Written by Claude (Anthropic, Claude Opus 5.5) at Chad Holland's direction; human validation: not performed.",
+ "base": {
+  "path": "results/note082/a10/fixture/base",
+  "tree": "115dabdfe5d3aa79c3dc59696114a7ae26d19f0c5659c982add3e728cf4f6760"
+ },
+ "c9_sha256": "38b376f5c259e1789f27b0961d347a1b57deaff8fc2a831f52431b77a1e1caaa",
+ "gaps_added": {
+  "G14": "a decision whose verified plog prefix contains a policy-log row whose at is later than the decision's own at (S39c's row 12). No registered rule judges it; not decided"
+ },
+ "identity_conflict": "IDENTITY_CONFLICT: a QUARANTINE, valid in shape, whose id was already quarantined with a different entry (canonical JSON). Exit 1. The first entry stays; the id is tainted under the existing failure rule (later decisions naming it are BLOCKED). Checked after steps 1-2 of C2.1; a QUARANTINE has no plog, policy or observation.",
+ "planted_defects": {
+  "M39": "the boundary range check skipped: caught by S36 and S37",
+  "M40": "a different entry under an existing id accepted as RECORD: caught by S38 and S38b (S38b does not depend on G5)",
+  "M41": "an identical replayed entry refused (over-refusal): caught by S38c",
+  "M42": "the highest verified count advanced by an unverified prefix: caught by S39",
+  "M43": "an identity conflict reported but the id not tainted: caught by S38t (S38tc its counterpart)",
+  "M44": "the highest verified count never advanced, or advanced only by n=1: caught by S39c"
+ },
+ "rows_rule": "as C8.1; a NO_RESULT control has B {exit 1, rows {}, no_result <what>}",
+ "semantic_controls": [
+  {
+   "B": {
+    "exit": 1,
+    "no_result": "contract",
+    "rows": {}
+   },
+   "change": "contract boundary.lines = -1 (an integer below 0)",
+   "fixture": {
+    "changed": {
+     "contract.json": "4bb994e70ea432f58f8bd3e30daec0c91b97a846b6da5c637ae96ed5c4687303"
+    },
+    "edit": {
+     "store": {
+      "contract.json": "{\"approvers\":[\"Chad Holland\"],\"boundary\":{\"lines\":-1,\"sha256\":\"b171b8191673a827f8b87dcfd65549a6b7aa67ed8065f458a91c49031aaada69\"},\"code_allowlist\":[\"d397ce96aa1c47e22bf845c4f224341f46d61274bc30d0838d036c269693d969\"],\"code_dir\":\"code\",\"ledger\":\"ledger.jsonl\",\"obs_dir\":\"observations\",\"policy_dir\":\"policy\",\"policy_log\":\"policy_log.jsonl\"}"
+     }
+    },
+    "tree": "39ccee258181819cf9840e53cedec0288c7e88684d379f8175c01430a2df4648"
+   },
+   "id": "S36",
+   "note": "R8: NO_RESULT contract, exit 1, no rows",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "no_result": "contract",
+    "rows": {}
+   },
+   "change": "contract boundary.lines = 18 (one more than the ledger's 17 lines)",
+   "fixture": {
+    "changed": {
+     "contract.json": "a8a87a36daa5b50edfbef2616b3de25fc8959bd74ff39b4a52a85e535936c7dd"
+    },
+    "edit": {
+     "store": {
+      "contract.json": "{\"approvers\":[\"Chad Holland\"],\"boundary\":{\"lines\":18,\"sha256\":\"b171b8191673a827f8b87dcfd65549a6b7aa67ed8065f458a91c49031aaada69\"},\"code_allowlist\":[\"d397ce96aa1c47e22bf845c4f224341f46d61274bc30d0838d036c269693d969\"],\"code_dir\":\"code\",\"ledger\":\"ledger.jsonl\",\"obs_dir\":\"observations\",\"policy_dir\":\"policy\",\"policy_log\":\"policy_log.jsonl\"}"
+     }
+    },
+    "tree": "b2ccc05882981c7dd90f1a9ae5af335399eedc1c66a6122718f0b08f4fc2b7cf"
+   },
+   "id": "S37",
+   "note": "R8: NO_RESULT contract, exit 1, no rows",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "17": [
+      "QUARANTINE",
+      "446eeca45b1b",
+      "IDENTITY_CONFLICT"
+     ]
+    },
+    "rows_total": 18
+   },
+   "change": "row 17: QUARANTINE with e1's id (446eeca45b1b) and its claim changed, at 03:00 on 2026-12-16",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "f6e9a1286519162f161dee1b5191c3a488a5a668b1c1f00b02265c2c79716801"
+    },
+    "edit": {
+     "ledger_count": 18,
+     "ledger_lines": {
+      "17": "{\"at\":\"2026-12-16T03:00:00Z\",\"entry\":{\"check\":{\"cmd\":[\"python\",\"scripts/k.py\"],\"expect_line\":\"P2: CONFIRMED -- x (13 repos, 559 files)\",\"type\":\"reproduce\"},\"claim\":\"Running scripts/k.py prints \\u201cP2: CONFIRMED -- x (13 repos, 559 files)\\u201d. (a different entry under the same id)\",\"kind\":\"finding\",\"source\":{\"ref\":\"scripts/k.py\",\"url\":\"https://example.invalid/scripts/k.py\"},\"title\":\"P2: CONFIRMED -- x (13 repos, 559 files)\"},\"event\":\"QUARANTINE\",\"id\":\"446eeca45b1b\"}"
+     }
+    },
+    "tree": "c89d3d7f20ce26576ddd3f2001707bcefc4d89f383707217336335331aee14d8"
+   },
+   "id": "S38",
+   "note": "R9': adjacent to G5 (a changed claim would also fail a future id-vs-entry_id rule)",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "17": [
+      "QUARANTINE",
+      "446eeca45b1b",
+      "IDENTITY_CONFLICT"
+     ]
+    },
+    "rows_total": 18
+   },
+   "change": "row 17: QUARANTINE with e1's id and only its title changed (kind, source.ref and claim, the inputs of the writer's entry_id, unchanged), at 03:00 on 2026-12-16",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "664402b9f43aa472f03bca2376ae18739b5aaa507f97e5c9df32c567bcb381b0"
+    },
+    "edit": {
+     "ledger_count": 18,
+     "ledger_lines": {
+      "17": "{\"at\":\"2026-12-16T03:00:00Z\",\"entry\":{\"check\":{\"cmd\":[\"python\",\"scripts/k.py\"],\"expect_line\":\"P2: CONFIRMED -- x (13 repos, 559 files)\",\"type\":\"reproduce\"},\"claim\":\"Running scripts/k.py prints \\u201cP2: CONFIRMED -- x (13 repos, 559 files)\\u201d.\",\"kind\":\"finding\",\"source\":{\"ref\":\"scripts/k.py\",\"url\":\"https://example.invalid/scripts/k.py\"},\"title\":\"P2: CONFIRMED -- x (13 repos, 559 files) (retitled)\"},\"event\":\"QUARANTINE\",\"id\":\"446eeca45b1b\"}"
+     }
+    },
+    "tree": "8b0a02a0e7a50f898ceb0857550c5507c86a7a34762990a5f3b2c9a8a6738843"
+   },
+   "id": "S38b",
+   "note": "R9': the discriminator for M40 that does not depend on G5",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 0,
+    "rows": {
+     "17": [
+      "QUARANTINE",
+      "446eeca45b1b",
+      "RECORD"
+     ]
+    },
+    "rows_total": 18
+   },
+   "change": "row 17: QUARANTINE repeating e1's id with an entry identical to row 2's, at 03:00 on 2026-12-16",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "5ae1cb40ad309aaa1070dd002e6d130c61dd36eb4941eea69cd3197e7b683054"
+    },
+    "edit": {
+     "ledger_count": 18,
+     "ledger_lines": {
+      "17": "{\"at\":\"2026-12-16T03:00:00Z\",\"entry\":{\"check\":{\"cmd\":[\"python\",\"scripts/k.py\"],\"expect_line\":\"P2: CONFIRMED -- x (13 repos, 559 files)\",\"type\":\"reproduce\"},\"claim\":\"Running scripts/k.py prints \\u201cP2: CONFIRMED -- x (13 repos, 559 files)\\u201d.\",\"kind\":\"finding\",\"source\":{\"ref\":\"scripts/k.py\",\"url\":\"https://example.invalid/scripts/k.py\"},\"title\":\"P2: CONFIRMED -- x (13 repos, 559 files)\"},\"event\":\"QUARANTINE\",\"id\":\"446eeca45b1b\"}"
+     }
+    },
+    "tree": "7984f1e6573a21d935411c05dc0fbb4a3dd93e050f8068d3633faef871e758cc"
+   },
+   "id": "S38c",
+   "note": "R9': an identical entry under its own id is idempotent: RECORD, nothing changes",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "17": [
+      "QUARANTINE",
+      "12f0367ec078",
+      "IDENTITY_CONFLICT"
+     ],
+     "18": [
+      "CHECK",
+      "12f0367ec078",
+      "BLOCKED"
+     ]
+    },
+    "rows_total": 19
+   },
+   "change": "row 17: QUARANTINE with e2's id (12f0367ec078) and its claim changed, at 03:00 on 2026-12-16; row 18: CHECK PASS of e2 at 06:00 citing B over the 2-row prefix, clean P3 observation",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "04a0247deda5b2cdc8df603295aa6e9f13265fb698c45abb34c0fd6a7faa95bc",
+     "observations/572def59c90ea5fd085258a0dcf5aea41693db18ecb6bd632a4f989e73a790b6.json": "572def59c90ea5fd085258a0dcf5aea41693db18ecb6bd632a4f989e73a790b6"
+    },
+    "edit": {
+     "ledger_count": 19,
+     "ledger_lines": {
+      "17": "{\"at\":\"2026-12-16T03:00:00Z\",\"entry\":{\"check\":{\"cmd\":[\"python\",\"scripts/k.py\"],\"expect_line\":\"P3: CONFIRMED -- y (5 repos)\",\"type\":\"reproduce\"},\"claim\":\"Running scripts/k.py prints \\u201cP3: CONFIRMED -- y (5 repos)\\u201d. (a different entry under the same id)\",\"kind\":\"finding\",\"source\":{\"ref\":\"scripts/k.py\",\"url\":\"https://example.invalid/scripts/k.py\"},\"title\":\"P3: CONFIRMED -- y (5 repos)\"},\"event\":\"QUARANTINE\",\"id\":\"12f0367ec078\"}",
+      "18": "{\"at\":\"2026-12-16T06:00:00Z\",\"event\":\"CHECK\",\"id\":\"12f0367ec078\",\"obs\":\"572def59c90ea5fd085258a0dcf5aea41693db18ecb6bd632a4f989e73a790b6\",\"outcome\":\"PASS\",\"plog\":[2,\"bb1bcba579a715b63451884908254c7929eee26e4a1294b46ab36eb75e5ca9eb\"],\"policy\":\"17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93\"}"
+     },
+     "store": {
+      "observations/572def59c90ea5fd085258a0dcf5aea41693db18ecb6bd632a4f989e73a790b6.json": "{\"key\":\"reproduce:[\\\"python\\\", \\\"scripts/k.py\\\"]\",\"lines\":[\"P3: CONFIRMED -- y (5 repos)\"],\"rc\":0}"
+     }
+    },
+    "tree": "cce226dad2ce9dfdf08752e216583e625ac91ea4796c18db37ac2f8844868c64"
+   },
+   "id": "S38t",
+   "note": "R9': the conflicting id is tainted under the existing failure rule; a later decision naming it is BLOCKED",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 0,
+    "rows": {
+     "17": [
+      "CHECK",
+      "12f0367ec078",
+      "RECONSTRUCTED"
+     ]
+    },
+    "rows_total": 18
+   },
+   "change": "clean counterpart of S38t: row 17 is the CHECK PASS of e2 alone",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "5d3becba9e0ef8904c88e0a3329163f5b5c55446bb262f00ca24d1b811fc5a26",
+     "observations/572def59c90ea5fd085258a0dcf5aea41693db18ecb6bd632a4f989e73a790b6.json": "572def59c90ea5fd085258a0dcf5aea41693db18ecb6bd632a4f989e73a790b6"
+    },
+    "edit": {
+     "ledger_count": 18,
+     "ledger_lines": {
+      "17": "{\"at\":\"2026-12-16T06:00:00Z\",\"event\":\"CHECK\",\"id\":\"12f0367ec078\",\"obs\":\"572def59c90ea5fd085258a0dcf5aea41693db18ecb6bd632a4f989e73a790b6\",\"outcome\":\"PASS\",\"plog\":[2,\"bb1bcba579a715b63451884908254c7929eee26e4a1294b46ab36eb75e5ca9eb\"],\"policy\":\"17dddc22d6a1792db3e369eaaa9e3ae39c181d9f04d58e49e95b2a2d7bc01b93\"}"
+     },
+     "store": {
+      "observations/572def59c90ea5fd085258a0dcf5aea41693db18ecb6bd632a4f989e73a790b6.json": "{\"key\":\"reproduce:[\\\"python\\\", \\\"scripts/k.py\\\"]\",\"lines\":[\"P3: CONFIRMED -- y (5 repos)\"],\"rc\":0}"
+     }
+    },
+    "tree": "ae5bd9797f9110578bf4f5cc0206738a5d78d6405a987dddc016bf8b9645f0c8"
+   },
+   "id": "S38tc",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "12": [
+      "ADMIT",
+      "577f1ee45928",
+      "TAMPERED"
+     ],
+     "13": [
+      "SUPERSEDE",
+      "446eeca45b1b",
+      "BLOCKED"
+     ],
+     "15": [
+      "CHECK",
+      "577f1ee45928",
+      "BLOCKED"
+     ]
+    }
+   },
+   "change": "d6 plog = [2, 64 zeros] (well-shaped, count within the log, digest wrong)",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "25b7d1b9831cef16edbf90f1f05705d21cf51f456742de46c45e5a9ac76c11f7"
+    },
+    "edit": {
+     "ledger_lines": {
+      "12": "{\"at\":\"2026-12-15T06:00:00Z\",\"event\":\"ADMIT\",\"id\":\"577f1ee45928\",\"obs\":\"1920d965174437700578e7c9ac2310648b60bdccd3c1d9443eb78bf38796d6c5\",\"plog\":[2,\"0000000000000000000000000000000000000000000000000000000000000000\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\"}"
+     }
+    },
+    "tree": "23db4d658aea668c2396885a3a456aa3996a8c5a81a487351817d01d56a4c726"
+   },
+   "id": "S39",
+   "note": "R10: an unverified prefix does not advance the highest verified count; row 14 stays RECONSTRUCTED",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "12": [
+      "ADMIT",
+      "577f1ee45928",
+      "RECONSTRUCTED"
+     ],
+     "13": [
+      "SUPERSEDE",
+      "446eeca45b1b",
+      "RETROACTIVE"
+     ],
+     "14": [
+      "CHECK",
+      "5a7e9326ccfd",
+      "RETROACTIVE"
+     ],
+     "15": [
+      "CHECK",
+      "577f1ee45928",
+      "BLOCKED"
+     ]
+    }
+   },
+   "change": "d6 plog = [2, the real digest of the 2-row prefix] (verifies)",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "110ff835e6723af8b269eb697629a85686b3cd84c7b4c69cdb6b4c332d2c72b5"
+    },
+    "edit": {
+     "ledger_lines": {
+      "12": "{\"at\":\"2026-12-15T06:00:00Z\",\"event\":\"ADMIT\",\"id\":\"577f1ee45928\",\"obs\":\"1920d965174437700578e7c9ac2310648b60bdccd3c1d9443eb78bf38796d6c5\",\"plog\":[2,\"bb1bcba579a715b63451884908254c7929eee26e4a1294b46ab36eb75e5ca9eb\"],\"policy\":\"3f61edce87e3e8ed94081d11eda2bdaf966212b98265b093eb10762e16da46b8\"}"
+     }
+    },
+    "tree": "0670395a97ec53ae156d473532173009d0e38c487f20743e9d7aaf93909639ee"
+   },
+   "id": "S39c",
+   "note": "R10 positive arm: a verified higher prefix advances the count, so d7 and d8 (n=1) are RETROACTIVE (C2.1 step 5); d9 depends on d7's supersession and is BLOCKED; d10 (n=2) is RECONSTRUCTED. Row 1's own at (2026-12-15T12:30) is later than d6's at (06:00): see G14",
+   "scored": true
+  }
+ ]
+}

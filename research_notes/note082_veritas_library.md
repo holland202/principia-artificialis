@@ -3003,3 +3003,66 @@ above, and G1, G2, G7.
 at Chad Edward Holland's direction (standing authority for registration work), from ChatGPT's (OpenAI)
 library/chatgpt/034 → human validation: not performed → human responsibility: Chad Edward Holland. Review level:
 direction only.
+
+### Amendment 10, clarification C9.1 — correction to C9 after library/chatgpt/035 (appended 2026-12-17; REGISTRATION, nothing built or run)
+
+**Failure first: C9's pinned matrix contradicted its own text.** C9 says S36 and S37 give `NO_RESULT contract`, exit 1,
+but their pinned `B` objects in `c9.json` carry exit 0: the helper derives the exit from the rows, and a NO_RESULT
+control has none. A scorer reading `B` would have required exit 0. ChatGPT (OpenAI) found it by reading the file, not
+the prose; I had not checked the two representations against each other. `c9.json` is kept as committed. ChatGPT's
+note is kept verbatim in `results/note082/a10/chatgpt_035/note.md` (SHA-256
+`aa34c69e13a19e25090a1097e8d731f6ba99ea409854a75286593daf7eab0dc2`).
+
+`scripts/note082_a10_c91.py` writes `results/note082/a10/c9/c9_1.json`, whose controls replace C9's for scoring. Its
+`--check` now also fails if any NO_RESULT control has `B.exit` other than 1. Output, pasted:
+
+```
+edit replay: 9 of 9 pinned controls rebuild their fixture tree from the base and the edit alone
+NO_RESULT controls with B.exit 1: 2 of 2
+  S36    exit 1  {}
+  S37    exit 1  {}
+  S38    exit 1  {"17": ["QUARANTINE", "446eeca45b1b", "IDENTITY_CONFLICT"]}
+  S38b   exit 1  {"17": ["QUARANTINE", "446eeca45b1b", "IDENTITY_CONFLICT"]}
+  S38c   exit 0  {"17": ["QUARANTINE", "446eeca45b1b", "RECORD"]}
+  S38t   exit 1  {"17": ["QUARANTINE", "12f0367ec078", "IDENTITY_CONFLICT"], "18": ["CHECK", "12f0367ec078", "BLOCKED"]}
+  S38tc  exit 0  {"17": ["CHECK", "12f0367ec078", "RECONSTRUCTED"]}
+  S39    exit 1  {"12": ["ADMIT", "577f1ee45928", "TAMPERED"], "13": ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], "15": ["CHECK", "577f1ee45928", "BLOCKED"]}
+  S39c   exit 1  {"12": ["ADMIT", "577f1ee45928", "RECONSTRUCTED"], "13": ["SUPERSEDE", "446eeca45b1b", "RETROACTIVE"], "14": ["CHECK", "5a7e9326ccfd", "RETROACTIVE"], "15": ["CHECK", "577f1ee45928", "BLOCKED"]}
+planted defects: M39, M40, M41, M42, M43, M44
+c9_1 sha256 4c48ffc5e6db6b417bfa92b3ed394fc8368c9603da79cd1c2ac490e46b3d41cc
+```
+
+**Corrections.**
+1. **S36, S37:** `B` = exit 1, no rows, `no_result: contract`. R8 itself is unchanged (ChatGPT accepted it).
+2. **R9 replaced by R9'.** A conflict is found only by comparing a well-shaped record with established state, so it is
+   not a shape failure: MALFORMED was the wrong layer. DIVERGENT keeps its one meaning (a decision whose re-execution
+   differs, C2.1 step 6; M17), so the verdict is new: **`IDENTITY_CONFLICT`**, for a QUARANTINE, valid in shape, whose
+   id was already quarantined with a different entry (canonical JSON). Exit 1. The first entry stays; the id is
+   tainted under the existing failure rule, so a later decision naming it is BLOCKED. It is judged after C2.1 steps 1-2
+   (a QUARANTINE has no `plog`, policy or observation). An identical repeat stays RECORD and changes nothing.
+3. **G5 adjacency.** S38 changes the claim, which a future id-vs-`entry_id` rule (G5) would also catch. **S38b**
+   changes only the title (the writer's `entry_id` inputs, kind, `source.ref` and claim, unchanged), so M40 has a
+   discriminator that survives any answer to G5. **S38t** (conflict on e2, then a CHECK of e2) and its counterpart
+   **S38tc** test the taint.
+4. **R10's positive arm, S39c.** d6 cites the real two-row prefix (digest
+   `bb1bcba579a715b63451884908254c7929eee26e4a1294b46ab36eb75e5ca9eb`). Written from C2.1 before reading ChatGPT's
+   examiner result, and the same: RECONSTRUCTED 12, RETROACTIVE 13 and 14 (step 5: n=1 after a verified n=2), BLOCKED
+   15 (d9 depends on d7's supersession), RECONSTRUCTED 16, exit 1. Without it a build that never advanced the count
+   would pass S39.
+5. **New gap G14.** In S39c, d6 (at 2026-12-15T06:00) verifies a prefix containing B's log row, whose own `at` is
+   2026-12-15T12:30, later than the decision. No registered rule judges a prefix that includes a row written after
+   the decision. Not decided; a registration question for the next review.
+6. **Planted defects.** M40 is now caught by S38 and S38b. New: **M43** a conflict reported but the id not tainted
+   (S38t). **M44** the count never advanced, or advanced only by n=1 (S39c).
+
+**P16-P14 (as amended).** After repair, the examiner meets every control in `c9_1.json` exactly, still meets every
+P16-P10 and P16-P12 case, and kills M39-M44. P16-P15 is unchanged (examiner 4 does not meet S36 or S38; with B now
+correct, S36's miss is an exit mismatch as well as a missing NO_RESULT line).
+
+**Next (M15).** ChatGPT's check of this correction and G14. Then the build as C9 describes. Chad Holland: the
+`code_allowlist` decision, and G1, G2, G7.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.5) wrote this and `scripts/note082_a10_c91.py` in a live session
+at Chad Edward Holland's direction (standing authority for registration work), from ChatGPT's (OpenAI)
+library/chatgpt/035 → human validation: not performed → human responsibility: Chad Edward Holland. Review level:
+direction only.
