@@ -95,6 +95,12 @@ rival.
 
 Answered in full in the [registration](../docs/MEMAUTH-001_PREREG.md#triggered-controls-m16).
 
+## Record corrections (W9)
+
+**2026-12-20.** The sentence "She is credited by name once she agrees." in the epistemic-status paragraph is
+withdrawn by owner decision. The author is not credited or named; the post is cited only as a public LinkedIn
+post. See [Amendment 1](../docs/MEMAUTH-001_AMENDMENT_1.md).
+
 ## Falsifiable next predictions (M15)
 
 - **Unrun door:** probes written by someone other than Claude, and a blind human rating of 60 sampled responses
