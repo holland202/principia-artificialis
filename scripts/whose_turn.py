@@ -16,7 +16,9 @@ exit 0: something waits on you (or the self-test passed) | 10: nothing waits on 
 exit 2: GitHub could not be read. That is never "nothing to do" (1: the self-test failed)
 
 Standard library only. No login needed for a public repo; GITHUB_TOKEN is used if it is set. It only reads.
-Both AIs post from the owner's account, so a note's author is what the note says, not something GitHub confirms.
+Who wrote a note: GitHub names the account and the app of every post. A header from any account but the owner's gives nobody a turn and is listed at the end.
+If the app does not fit the name in `note:`, or GitHub does not name it, the turn is unclear. No app at all means by hand or with a personal token: that
+counts, but it proves nothing about who. GitHub's times are whole seconds: if two notes on one line share a second and disagree, the turn is unclear too.
 Written by Claude (Anthropic, Opus 5.6) at Chad Holland's direction. Self-tested.
 """
 import argparse
@@ -30,6 +32,8 @@ import urllib.error
 import urllib.request
 
 REPOS = ("holland202/principia-artificialis", "holland202/vacuity_lint.py")  # the hub first; public repositories only
+OWNER = "holland202"
+APPS = {"claude": "claude", "duet": "claude", "chatgpt": "chatgpt-codex-connector"}  # the GitHub app each one posts through; Duet is Claude too
 FIELD = re.compile(r"\s*(note|by|re|verdict|next)\s*:\s*(.*?)\s*$", re.I)
 NAME = re.compile(r"(?:([\w.\-]+)/(claude|chatgpt|duet)|(duet))/([\w.\-]+)", re.I)  # the value of note:
 FENCE = re.compile(r" {0,3}(`{3,}|~{3,})")
@@ -65,31 +69,58 @@ def header(text, anywhere):
     return {}
 
 
+def source(post):
+    """Who posted it, as GitHub says: the account, and the app. "" is no app at all: by hand, or with a personal token.
+
+    Only an explicit null says "no app". A missing field, or an app without a name, says that we do not know.
+    """
+    app = post.get("performed_via_github_app", {})
+    return (post.get("user") or {}).get("login", ""), "" if app is None else app.get("slug") or "an app without a name"
+
+
+def acts(text, author, app):
+    """Who acts next, by the text of next:. Unclear if that names nobody, or if the note did not come through its author's app."""
+    named = sorted({"chad" if n.lower() == "owner" else n.lower() for n in WHO.findall(text)})
+    if app and app != APPS[author]:
+        return ["unclear"]
+    if not named and not re.match(r"\W*none\b", text, re.I):
+        return ["unclear"]  # say so, never guess
+    return named or ["nobody"]
+
+
 def turns(items, comments):
-    """items: open issues and PRs. comments: all of them, any order. Returns (links to a stop, rows newest first, open items without any note)."""
+    """items: open issues and PRs. comments: all of them, any order.
+
+    Returns (links to a stop, rows newest first, open items without any note, headers from other accounts).
+    """
     open_items = {i["number"]: i for i in items}
-    posts = [(i["created_at"], i["number"], i.get("body") or "", i["html_url"], True) for i in items]
+    posts = [(i["created_at"], i["number"], i.get("body") or "", i["html_url"], True, *source(i)) for i in items]
     for c in comments:
         number = int(c["issue_url"].rsplit("/", 1)[1])
         if number in open_items:
-            posts.append((c["created_at"], number, c.get("body") or "", c["html_url"], False))
+            posts.append((c["created_at"], number, c.get("body") or "", c["html_url"], False, *source(c)))
     stops = [p["html_url"] for p in items + comments if STOP.search(p.get("body") or "")]  # also where the item is closed by now
-    newest, noted = {}, set()
-    for at, number, body, url, description in sorted(posts):
+    newest, noted, visitors = {}, set(), []
+    for at, number, body, url, description, account, app in sorted(posts):
         fields = header(body, anywhere=description)
-        if fields:
+        if fields and account != OWNER:
+            visitors.append(f"{url} ({account or 'no account'})")
+        elif fields:
             m = NAME.match(fields["note"])
-            newest[(m.group(1) or "duet").lower()] = (at, number, (m.group(2) or "duet").lower(), m.group(4), fields, url)
+            line, author, text = (m.group(1) or "duet").lower(), (m.group(2) or "duet").lower(), fields.get("next", "")
+            through = "" if app == APPS[author] else f", posted through {app or 'no app'}"
+            note = {"line": line, "at": at, "number": number, "by": f"{author} {m.group(4)}{through}", "waits_on": acts(text, author, app),
+                    "verdict": fields.get("verdict", ""), "next": text or "(this note has no next: field)", "url": url}
+            newest[line] = [n for n in newest.get(line, []) if n["at"] == at] + [note]  # more than one only within the same second
             noted.add(number)
     rows = []
-    for line, (at, number, author, seq, fields, url) in newest.items():
-        text = fields.get("next", "")
-        named = sorted({"chad" if n.lower() == "owner" else n.lower() for n in WHO.findall(text)})
-        if not named and not re.match(r"\W*none\b", text, re.I):
-            named = ["unclear"]  # say so, never guess
-        rows.append({"line": line, "at": at, "number": number, "by": f"{author} {seq}", "waits_on": named or ["nobody"],
-                     "verdict": fields.get("verdict", ""), "next": text or "(this note has no next: field)", "url": url})
-    return stops, sorted(rows, key=lambda r: r["at"], reverse=True), sorted(set(open_items) - noted)
+    for notes in newest.values():
+        row = dict(notes[-1])
+        if any(n["waits_on"] != row["waits_on"] for n in notes):
+            row.update(by=" and ".join(n["by"] for n in notes), waits_on=["unclear"], verdict="POSTED IN THE SAME SECOND, AND THEY DISAGREE",
+                       next="read both: " + " | ".join(n["next"][:90] for n in notes), url=" ".join(n["url"] for n in notes))
+        rows.append(row)
+    return stops, sorted(rows, key=lambda r: r["at"], reverse=True), sorted(set(open_items) - noted), visitors
 
 
 def get(repo, path):
@@ -129,12 +160,18 @@ def mine(rows, me):
 
 
 def selftest():
-    def item(n, body="", at="2026-01-01T00:00:00Z"):
-        return {"number": n, "created_at": at, "body": body, "html_url": f"u{n}"}
+    seen = {"claude": "claude", "duet": "claude", "chatgpt": "chatgpt-codex-connector"}  # as GitHub showed them on 2026-12-23, written out again on purpose
 
-    def says(n, at, line, who, seq, nxt):
+    def by(account, app):
+        return {"user": account and {"login": account}, "performed_via_github_app": {"slug": app} if isinstance(app, str) else app}
+
+    def item(n, body="", at="2026-01-01T00:00:00Z", account="holland202"):
+        return {"number": n, "created_at": at, "body": body, "html_url": f"u{n}", **by(account, None)}
+
+    def says(n, at, line, who, seq, nxt, account="holland202", app="its own"):
         body = f"```yaml\nnote: {line}/{who}/{seq}\nverdict: X\n" + (f"next: {nxt}\n" if nxt else "") + "```\ntext"
-        return {"issue_url": f"x/{n}", "created_at": f"2026-01-{at:02d}T00:00:00Z", "body": body, "html_url": f"c{n}-{at}"}
+        return {"issue_url": f"x/{n}", "created_at": f"2026-01-{at:02d}T00:00:00Z", "body": body, "html_url": f"c{n}-{at}",
+                **by(account, seen[who] if app == "its own" else app)}
 
     def waits(items, comments, line):
         return next((r["waits_on"] for r in turns(items, comments)[1] if r["line"] == line), None)
@@ -154,6 +191,8 @@ def selftest():
 
     note = "note: a/chatgpt/001\nnext: Claude, test it"
     one = [item(1)]
+    ours = says(1, 2, "a", "claude", "1", "ChatGPT, audit it")
+    twin = {**says(1, 2, "a", "chatgpt", "1", "Claude, fix it"), "html_url": "twin"}  # the same second as ours
     checks = [
         ("the other names you: your turn", waits(one, [says(1, 2, "a", "claude", "001", "ChatGPT, audit it")], "a") == ["chatgpt"]),
         ("your reply passes the turn back", waits(one, [says(1, 2, "a", "claude", "001", "ChatGPT, audit it"),
@@ -178,6 +217,24 @@ def selftest():
         ("nor does one in a fence of its own", waits(one, [says(1, 2, "a", "chatgpt", "1", "Claude, test"), {**says(1, 3, "a", "claude", "2", ""), "body": "Write it so:\n```yaml\nnote: a/claude/002\nnext: ChatGPT, test\n```"}], "a") == ["claude"]),
         ("next: counts in the header only, not in an example below it", waits(one, [{**says(1, 2, "a", "claude", "1", ""), "body": "note: a/claude/1\nverdict: X\n\nWrite it so:\nnext: ChatGPT, test"}], "a") == ["unclear"]),
         ("a header quoted below a comment that opens with a field is not a note", waits(one, [{**says(1, 2, "a", "claude", "1", ""), "body": "re: this\n\n" + "x" * 500 + "\nnote: a/claude/1"}], "a") is None),
+        ("a header from another account gives nobody a turn", waits(one, [ours, says(1, 3, "a", "chatgpt", "2", "Claude, go on", account="visitor")], "a") == ["chatgpt"]),
+        ("nor when GitHub names no account", waits(one, [ours, says(1, 3, "a", "chatgpt", "2", "Claude, go on", account=None)], "a") == ["chatgpt"]),
+        ("nor in the description of an item that account opened", turns([item(1), item(5, "note: b/chatgpt/1\nnext: Claude, go on", account="visitor")], [ours])[1:3]
+         == turns([item(1), item(5, account="visitor")], [ours])[1:3]),
+        ("but it is named, not dropped", turns(one, [ours, says(1, 3, "a", "chatgpt", "2", "Claude, go on", account="visitor")])[3] == ["c1-3 (visitor)"]),
+        ("a note posted through the other one's app is unclear", waits(one, [says(1, 2, "a", "chatgpt", "1", "Claude, go on", app="claude")], "a") == ["unclear"]),
+        ("so is one posted through an app that neither uses", waits(one, [says(1, 2, "a", "chatgpt", "1", "Claude, go on", app="another-app")], "a") == ["unclear"]),
+        ("a note posted by hand counts, and the list says so", [(r["waits_on"], r["by"]) for r in turns(one, [says(1, 2, "a", "chatgpt", "1", "Claude, go on", app=None)])[1]]
+         == [(["claude"], "chatgpt 1, posted through no app")]),
+        ("an app that GitHub does not name is not the same as no app", [waits(one, [says(1, 2, "a", "claude", "1", "Owner: decide", app=x)], "a")
+                                                                        for x in ({"id": 42}, {"id": 42, "slug": ""}, {}, None)] == [["unclear"]] * 3 + [["chad"]]),
+        ("nor is a field that is missing", waits(one, [{k: v for k, v in says(1, 2, "a", "claude", "1", "Owner: decide").items() if k != "performed_via_github_app"}], "a") == ["unclear"]),
+        ("two notes in the same second that disagree are unclear, with both links, in any order",
+         [(r["waits_on"], sorted(r["url"].split())) for order in (1, -1) for r in turns(one, [ours, twin][::order])[1]] == [(["unclear"], ["c1-2", "twin"])] * 2),
+        ("two that agree are no problem", waits(one, [ours, {**twin, "body": twin["body"].replace("Claude, fix it", "ChatGPT, fix it")}], "a") == ["chatgpt"]),
+        ("one second later, the later one decides", waits(one, [ours, {**twin, "created_at": "2026-01-02T00:00:01Z"}], "a") == ["claude"]),
+        ("and an earlier pair is forgotten", waits(one, [ours, twin, says(1, 3, "a", "claude", "2", "Owner: decide")], "a") == ["chad"]),
+        ("a stop holds from any account: exit 11", code(note, extra=[{**says(1, 3, "a", "claude", "1", "", account="visitor", app=None), "body": "COLLAB STOP"}]) == 11),
         ("a stop alone in a comment: exit 11", code("COLLAB STOP") == 11),
         ("a stop on the second line, under a valid note: exit 11", code(note + "\nCOLLAB STOP") == 11),
         ("a stop on the second line, without any note: exit 11", code("hold\nCOLLAB STOP") == 11),
@@ -211,14 +268,15 @@ def selftest():
 
 def look(read, me):
     """read(repo, path) gives a list. Prints the answer and returns the exit code. A stop that was seen beats everything, a failed read included."""
-    stops, rows, silent, trouble = [], [], [], ""
+    stops, rows, silent, visitors, trouble = [], [], [], [], ""
     try:
         for repo in REPOS:
             short = "" if repo == REPOS[0] else repo.split("/")[1]
-            halt, found, quiet = turns(read(repo, "issues?state=open"), read(repo, "issues/comments"))
+            halt, found, quiet, others = turns(read(repo, "issues?state=open"), read(repo, "issues/comments"))
             stops += halt
             rows += [dict(r, line=f"{short}: {r['line']}" if short else r["line"]) for r in found]
             silent += [f"{short}#{n}" for n in quiet]
+            visitors += others
             if not found and not short:
                 raise ValueError("no note at all, and there is always at least the hub")
     except (OSError, ValueError, KeyError, urllib.error.URLError) as why:
@@ -232,6 +290,8 @@ def look(read, me):
     rows.sort(key=lambda r: r["at"], reverse=True)
     rows = mine(rows, me) if me else rows
     show(rows, me)
+    if visitors:
+        print(f"\nNot a turn, because another account posted it: {' '.join(visitors)}")
     if silent:
         print(f"\nNot judged, because no note with a header is there: {' '.join(silent)}. Read those by hand.")
     return 0 if rows else 10
