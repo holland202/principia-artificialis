@@ -35,12 +35,27 @@ def load(source):
     return module
 
 
+def frozen_wins(module):
+    """How often a reading that never moves is called live when it has one rival draw instead of 999. If rounding can win at all, it wins about half of these
+    868 on any machine. In a normal month it wins once or not at all, so whether that showed depended on the processor.
+    """
+    rng, steps, test = np.random.default_rng(302), run.DAY, module.Test(run.DAY, "mix")
+    test.choice = [(s % 11, module.KINDS[s % 2], list(module.FILTERS)[s % 4], 1.0 if s % 3 else -1.0, 1.0) for s in range(len(run.SENSORS))]
+    on, orders, wins = np.ones((steps, 11), bool), np.ones((steps, 12), bool), 0
+    for day in range(28):
+        frozen = np.tile(rng.uniform(1, 100, len(run.SENSORS)), (steps, 1))
+        nudges = module.secret(f"frozen {day}".encode(), 11, steps, "mix")
+        wins += int((test.judge([frozen], on, orders, nudges, rng, others=1)[0] == "live").sum())
+    return wins
+
+
 def outcomes(source):
     """What is wrong in one month with nudges and one without, as a list of reasons."""
     module, wrong = load(source), []
     try:
         a = run.month((301, "mix", 0.01, 1.0, ("attackers",), module))
         z = run.month((301, "mix", 0.0, 1.0, (), module))
+        frozen = frozen_wins(module)
     except Exception as problem:  # noqa: BLE001  a crash is named as one
         return ["crash: " + repr(problem)[:70]]
     share = lambda r, n, key="live", of="told", sensors=slice(None): np.array(r[n][key])[sensors].sum() / max(1, np.array(r[n][of])[sensors].sum())  # noqa: E731
@@ -49,8 +64,8 @@ def outcomes(source):
     suction = [run.SENSORS.index(n) for n in ("P_J302", "P_J307")]  # these answer with a minus: more speed, less pressure before the pump
     if share(a, "honest", sensors=suction) < 0.9:
         wrong.append(f"live suction pressures pass only {100 * share(a, 'honest', sensors=suction):.0f}%")
-    if share(a, "A3 frozen") > 0:
-        wrong.append("a frozen reading passes")
+    if frozen or share(a, "A3 frozen") > 0:
+        wrong.append(f"a frozen reading passes ({frozen} of 868 against one other draw)")
     for n in run.RECORDINGS + ["A5 hears the orders late"]:
         if share(a, n) > 0.01:
             wrong.append(f"{n} passes {100 * share(a, n):.1f}%")

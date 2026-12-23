@@ -153,3 +153,23 @@ own rules ("pump on while the tank is below 3 m") fire at every step and set the
 reached the pump. Now the rules switch a pump on at its nudged speed, and the driver stops with an error if any running pump does not have the speed it
 was given. A pump therefore carries its nudge from the moment it starts. Everything else is as registered.
 
+## Amendment 3 (2026-12-23, after the registered run; written before the run it is about)
+
+**Why.** GitHub's check of this pull request went red. A broken copy that was caught here survived there, and some percentages differed by a tenth. Tried
+here, one change at a time, on one month: five settings of numpy's matrix library give identical verdicts. EPANET built with other compiler flags does not:
+a pump switches at another moment, and the honest readings pass 413 times instead of 411. So a digest repeats only with the same build of EPANET.
+
+**P16, a second machine.** GitHub's runner builds EPANET with its own, newer compiler and repeats everything registered (`run.py --part guarantee` and
+`--part map`, the repaired judge). I predict:
+
+- (a) P1 holds again: at most 0.15% of recorded days pass;
+- (b) P2 to P13 get the same verdicts as in the registered run. The only one near its line is P3, 7 of the 8 pressures it needed;
+- (c) the digests differ from mine.
+
+`same_verdicts.py` compares the two outputs and fails the check if a verdict differs or is missing. This is another machine, not another person: the label
+stays SELF-TESTED.
+
+**The broken copy.** A frozen reading that wins by rounding does so about once in 1,600 days, so a month showed it only by luck. The check now also plays frozen
+readings against one other draw instead of 999: with the hole put back they win about half of 868, with the repair none.
+
+Provenance: Claude (Anthropic, Opus 5.6) at Chad Holland's direction. Human validation: not performed.
