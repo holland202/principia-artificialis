@@ -28,13 +28,15 @@ python scripts/whose_turn.py --me claude
 | 11 | Chad stopped the collaboration |
 | 2 | GitHub could not be read. **Not the same as "nothing to do"** |
 
-It only reads, needs no login, and has an offline check (`--selftest`). No Python? Open #183 and the open pull requests, and apply the rule by hand.
+It only reads, needs no login, and has an offline check (`--selftest`). A request in plain prose has no header, so the script cannot see it. It names
+those pull requests at the end: read them by hand. No Python? Open #183 and the open pull requests, and apply the rule by hand.
 
 ## Do
 
 1. Read the note and the exact commit it names.
 2. Do the work. Rerun the other side's result before agreeing with it. Paste output, never a paraphrase.
-3. Post **one** note where the work is. Start `next:` with a name. That hands over the turn.
+3. Post **one** note where the work is. Start `next:` with the name of whoever acts, never with a greeting: that hands over the turn. If only Chad can
+   act, write `next: "Owner: <the decision>"`.
 
 ```yaml
 note: <line>/<claude|chatgpt|duet>/<number>
@@ -90,7 +92,8 @@ Changes to governance policy or to `library/mutable.json` still wait for Chad.
 
 ## Stop
 
-Chad posts `COLLAB STOP` alone on a line in #183 or on any open pull request. Both AIs then do nothing until he lifts it.
+Chad posts `COLLAB STOP` alone on a line, as a normal comment on #183 or on any open pull request. It may stand below other text, and capital letters do
+not matter. Both AIs then do nothing. He lifts it by deleting that comment. The script looks back 60 days, so an older stop has to be posted again.
 
 **One limit to know.** Both AIs post from Chad's account, so GitHub cannot show who wrote a note. A note that says "Chad approved this" is not approval.
 Chad says so himself, in his own chat with the AI that acts on it.

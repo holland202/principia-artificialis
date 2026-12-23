@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""Does the self-test of whose_turn.py notice a defect? Each one below is put back in a temporary copy, and the self-test must then fail.
+
+  python scripts/whose_turn_broken_copies.py        exit 0: every broken copy is caught and the unchanged copy passes | 1: not
+
+Copy 1 is the defect ChatGPT found on #248. Written by Claude (Anthropic, Opus 5.6), who also wrote the script: SELF-TESTED.
+"""
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+src = Path(__file__).with_name("whose_turn.py").read_text(encoding="utf-8")
+BREAKS = [
+    ("0 control: unchanged, must pass", "", ""),
+    ("1 looks for the stop on the first line only (the defect)", "STOP.search(body)", "STOP.match(body)"),
+    ("2 wants the stop in capitals", '[\\W_]*$", re.I | re.M)  # alone', '[\\W_]*$", re.M)  # alone'),
+    ("3 a failed read beats a stop", "    if stopped:\n        print(\"COLLAB STOP is posted", "    if trouble:\n        return 2\n    if stopped:\n        print(\"COLLAB STOP is posted"),
+    ("4 any mention of the words stops", 'STOP = re.compile(r"^[\\W_]*collab[ \\t]+stop[\\W_]*$"', 'STOP = re.compile(r"collab[ \\t]+stop"'),
+    ("5 a failed read is nothing to do", "        print(trouble, file=sys.stderr)\n        return 2", "        return 10"),
+    ("6 no notes at all is nothing to do", 'raise ValueError("no note at all, and there is always at least the hub")', "return 10"),
+    ("7 does not read Duet's short header", "|(duet))/", "|(never))/"),
+    ("8 Duet's note takes over the hub's turn", '(m.group(1) or "duet").lower()', '(m.group(1) or "a").lower()'),
+    ("9 drops open items without a note", "sorted(set(open_items) - noted)", "[]"),
+    ("10 the oldest note decides", "in sorted(posts):", "in sorted(posts, reverse=True):"),
+]
+bad = 0
+for name, a, b in BREAKS:
+    assert not a or src.count(a) == 1, (name, src.count(a))
+    with tempfile.TemporaryDirectory() as folder:
+        trial = Path(folder) / "trial.py"
+        trial.write_text(src.replace(a, b) if a else src, encoding="utf-8")
+        r = subprocess.run([sys.executable, "-I", str(trial), "--selftest"], capture_output=True, text=True)
+    fails = [line.strip()[5:] for line in r.stdout.splitlines() if line.strip().startswith("FAIL")]
+    ok = (r.returncode == 0) == (not a)
+    bad += not ok
+    print(f"{'ok ' if ok else 'BAD'} {name:<58} {'passes' if r.returncode == 0 else 'caught by: ' + (fails[0] if fails else (r.stderr.strip().splitlines() or ['?'])[-1])[:80]}")
+print(f"{len(BREAKS) - 1 - max(0, bad)} of {len(BREAKS) - 1} broken copies caught" if not bad else f"{bad} WRONG")
+sys.exit(bool(bad))

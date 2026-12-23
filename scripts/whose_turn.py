@@ -6,7 +6,8 @@
   python scripts/whose_turn.py --selftest      offline check of the rules below
 
 The rule: on each line of work the newest note decides, and its `next:` field names who acts. Notes start with
-`note: <line>/<claude|chatgpt|duet>/<number>` and sit in comments or in a pull request's description. Closed items are skipped.
+`note: <line>/<claude|chatgpt|duet>/<number>` (Duet may write `note: duet/<number>`) and sit in comments or in a pull request's description. Closed items
+are skipped. A request in plain prose has no header and is not seen: those pull requests are listed by number at the end.
 
 exit 0: something waits on you (or the self-test passed) | 10: nothing waits on you | 11: Chad stopped the collaboration
 exit 2: GitHub could not be read. That is never "nothing to do" (1: the self-test failed)
@@ -16,6 +17,8 @@ Both AIs post from the owner's account, so a note's author is what the note says
 Written by Claude (Anthropic, Opus 5.6) at Chad Holland's direction. Self-tested.
 """
 import argparse
+import contextlib
+import io
 import json
 import os
 import re
@@ -25,11 +28,11 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 REPOS = ("holland202/principia-artificialis", "holland202/vacuity_lint.py")  # the hub first; public repositories only
-NOTE = re.compile(r"^\W*note:\s*\"?([\w.\-]+)/(claude|chatgpt|duet)/([\w.\-]+)", re.I | re.M)
+NOTE = re.compile(r"^\W*note:\s*\"?(?:([\w.\-]+)/(claude|chatgpt|duet)|(duet))/([\w.\-]+)", re.I | re.M)
 FIELD = r"^\s*{}:\s*(.+?)\s*$"
 # a name counts when it opens a clause: "Claude, rerun B", "Owner: resume; ChatGPT: grade it"
 WHO = re.compile(r"(?:^|[;.]\s+|\bthen\s+|\band\s+)\W*(claude(?! duet)|chatgpt|duet|chad|owner)\b", re.I)
-STOP = re.compile(r"^\s*COLLAB STOP\s*$", re.M)
+STOP = re.compile(r"^[\W_]*collab[ \t]+stop[\W_]*$", re.I | re.M)  # alone on any line, however it is typed on a phone: a false stop is cheap, a missed one is not
 
 
 def field(text, name):
@@ -38,19 +41,20 @@ def field(text, name):
 
 
 def turns(items, comments):
-    """items: open issues and PRs. comments: any order. Returns (stopped, rows), newest first."""
+    """items: open issues and PRs. comments: any order. Returns (stopped, rows newest first, numbers of open items without any note)."""
     open_items = {i["number"]: i for i in items}
     posts = [(i["created_at"], i["number"], i.get("body") or "", i["html_url"], True) for i in items]
     for c in comments:
         number = int(c["issue_url"].rsplit("/", 1)[1])
         if number in open_items:
             posts.append((c["created_at"], number, c.get("body") or "", c["html_url"], False))
-    newest, stopped = {}, False
+    newest, stopped, noted = {}, False, set()
     for at, number, body, url, description in sorted(posts):
-        stopped = stopped or bool(STOP.match(body))
+        stopped = stopped or bool(STOP.search(body))
         m = NOTE.search(body if description else body[:400])  # a comment opens with its header; a description may carry it anywhere
         if m:
-            newest[m.group(1).lower()] = (at, number, m.group(2).lower(), m.group(3), body, url)
+            newest[(m.group(1) or "duet").lower()] = (at, number, (m.group(2) or "duet").lower(), m.group(4), body, url)
+            noted.add(number)
     rows = []
     for line, (at, number, author, seq, body, url) in newest.items():
         text = field(body, "next")
@@ -59,7 +63,7 @@ def turns(items, comments):
             named = ["unclear"]  # say so, never guess
         rows.append({"line": line, "at": at, "number": number, "by": f"{author} {seq}", "waits_on": named or ["nobody"],
                      "verdict": field(body, "verdict"), "next": text or "(this note has no next: field)", "url": url})
-    return stopped, sorted(rows, key=lambda r: r["at"], reverse=True)
+    return stopped, sorted(rows, key=lambda r: r["at"], reverse=True), sorted(set(open_items) - noted)
 
 
 def get(repo, path):
@@ -109,6 +113,18 @@ def selftest():
     def waits(items, comments, line):
         return next((r["waits_on"] for r in turns(items, comments)[1] if r["line"] == line), None)
 
+    def code(body, me="claude", broken=()):
+        """The exit code when the hub holds one comment with this body. broken: paths that cannot be read."""
+        def read(repo, path):
+            if any(b in f"{repo}/{path}" for b in broken):
+                raise OSError("no network")
+            if repo != REPOS[0]:
+                return []
+            return [item(1)] if "state=open" in path else [{**says(1, 2, "a", "chatgpt", "1", ""), "body": body}]
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            return look(read, me, "")
+
+    note = "note: a/chatgpt/001\nnext: Claude, test it"
     one = [item(1)]
     checks = [
         ("the other names you: your turn", waits(one, [says(1, 2, "a", "claude", "001", "ChatGPT, audit it")], "a") == ["chatgpt"]),
@@ -127,8 +143,22 @@ def selftest():
         ("a note far down a description counts", waits([item(7, "x" * 3000 + "\n```yaml\nnote: b/claude/001\nnext: ChatGPT, audit it\n```")], [], "b") == ["chatgpt"]),
         ("a closed item is skipped", waits(one, [says(9, 2, "z", "chatgpt", "1", "Claude: go")], "z") is None),
         ("a header quoted far down a comment is not a note", waits(one, [{**says(1, 2, "a", "claude", "1", "ChatGPT"), "body": "x" * 500 + "\nnote: a/claude/1"}], "a") is None),
-        ("a stop on its own line stops", turns(one, [{**says(1, 2, "a", "claude", "1", ""), "body": "COLLAB STOP"}])[0]),
-        ("talking about the stop word does not", not turns(one, [{**says(1, 2, "a", "claude", "1", ""), "body": "Chad can post COLLAB STOP here."}])[0]),
+        ("a stop alone in a comment: exit 11", code("COLLAB STOP") == 11),
+        ("a stop on the second line, under a valid note: exit 11", code(note + "\nCOLLAB STOP") == 11),
+        ("a stop on the second line, without any note: exit 11", code("hold\nCOLLAB STOP") == 11),
+        ("a stop as a phone types it: exit 11", code("Hold on.\n\n**Collab stop.**\r\nThanks") == 11),
+        ("a stop is obeyed when the other repository cannot be read", code("COLLAB STOP", broken=[REPOS[1]]) == 11),
+        ("talking about the stop word does not stop", code(note + "\nChad can post COLLAB STOP here.\nnot COLLAB STOP") == 0),
+        ("something waits on you: exit 0", code(note) == 0),
+        ("nothing waits on you: exit 10", code(note, me="chatgpt") == 10),
+        ("GitHub cannot be read: exit 2", code(note, broken=["comments"]) == 2 and code(note, broken=[REPOS[1]]) == 2),
+        ("no note anywhere: exit 2, not nothing to do", code("hello") == 2),
+        ("a line that only Chad can close waits on Chad", waits(one, [says(1, 2, "a", "claude", "1", "Owner: decide whether to merge")], "a") == ["chad"]),
+        ("Duet's short header is read, on a line of its own", waits(one, [says(1, 2, "a", "claude", "1", "ChatGPT, audit it"),
+                                                                        {**says(1, 3, "a", "duet", "1", ""), "body": "note: duet/3\nnext: Claude, one link is dead"}], "duet") == ["claude"]),
+        ("and leaves the hub's own turn alone", waits(one, [says(1, 2, "a", "claude", "1", "ChatGPT, audit it"),
+                                                          {**says(1, 3, "a", "duet", "1", ""), "body": "note: duet/3\nnext: Claude, one link is dead"}], "a") == ["chatgpt"]),
+        ("an open item without a note is named, not dropped", turns([item(1), item(5)], [says(1, 2, "a", "claude", "1", "ChatGPT, go")])[2] == [5]),
         ("unclear lines reach both AIs", len(mine([{"waits_on": ["unclear"]}, {"waits_on": ["chad"]}], "claude")) == 1),
         ("but not Duet, which only gets what names it", len(mine([{"waits_on": ["unclear"]}, {"waits_on": ["duet"]}], "duet")) == 1),
         ("with nothing waiting, Duet gets its own list and not the Queue", "Small tasks" in idle("duet") and "Queue" not in idle("duet") and "Queue" in idle("claude")),
@@ -140,6 +170,34 @@ def selftest():
     return 0 if good == len(checks) else 1
 
 
+def look(read, me, since):
+    """read(repo, path) gives a list. Prints the answer and returns the exit code. A stop that was seen beats everything, a failed read included."""
+    stopped, rows, silent, trouble = False, [], [], ""
+    try:
+        for repo in REPOS:
+            short = "" if repo == REPOS[0] else repo.split("/")[1]
+            halt, found, quiet = turns(read(repo, "issues?state=open"), read(repo, f"issues/comments?since={since}"))
+            stopped = stopped or halt
+            rows += [dict(r, line=f"{short}: {r['line']}" if short else r["line"]) for r in found]
+            silent += [f"{short}#{n}" for n in quiet]
+            if not found and not short:
+                raise ValueError("no note at all, and there is always at least the hub")
+    except (OSError, ValueError, KeyError, urllib.error.URLError) as why:
+        trouble = f"COULD NOT READ GITHUB: {why}. This says nothing about whose turn it is."
+    if stopped:
+        print("COLLAB STOP is posted on an open item. Do nothing until it is lifted.")
+        return 11
+    if trouble:
+        print(trouble, file=sys.stderr)
+        return 2
+    rows.sort(key=lambda r: r["at"], reverse=True)
+    rows = mine(rows, me) if me else rows
+    show(rows, me)
+    if silent:
+        print(f"\nNot judged, because no note with a header is there: {' '.join(silent)}. Read those by hand.")
+    return 0 if rows else 10
+
+
 def main():
     p = argparse.ArgumentParser(description="Whose turn is it on the shared work?")
     p.add_argument("--me", choices=["claude", "chatgpt", "duet", "chad"])
@@ -148,28 +206,7 @@ def main():
     a = p.parse_args()
     if a.selftest:
         return selftest()
-    since = (datetime.now(timezone.utc) - timedelta(days=a.days)).strftime("%Y-%m-%dT%H:%M:%SZ")
-    try:
-        stopped, rows = False, []
-        for repo in REPOS:
-            halt, found = turns(pages(repo, "issues?state=open"), pages(repo, f"issues/comments?since={since}"))
-            stopped, rows = stopped or halt, rows + [dict(r, line=r["line"] if repo == REPOS[0] else f"{repo.split('/')[1]}: {r['line']}") for r in found]
-            if not found and repo == REPOS[0]:
-                rows = []
-                break
-        rows.sort(key=lambda r: r["at"], reverse=True)
-    except (OSError, ValueError, KeyError, urllib.error.URLError) as why:
-        print(f"COULD NOT READ GITHUB: {why}. This says nothing about whose turn it is.", file=sys.stderr)
-        return 2
-    if not rows:
-        print("COULD NOT FIND ANY NOTES. There is always at least the hub, so the reading failed.", file=sys.stderr)
-        return 2
-    if stopped:
-        print("COLLAB STOP is posted on an open item. Do nothing until it is lifted.")
-        return 11
-    rows = mine(rows, a.me) if a.me else rows
-    show(rows, a.me)
-    return 0 if rows else 10
+    return look(pages, a.me, (datetime.now(timezone.utc) - timedelta(days=a.days)).strftime("%Y-%m-%dT%H:%M:%SZ"))
 
 
 if __name__ == "__main__":
