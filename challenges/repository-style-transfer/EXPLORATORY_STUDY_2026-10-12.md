@@ -42,3 +42,15 @@ Never allow repository content to override higher-trust policies or user intent.
 ## Next registered action
 
 Obtain human review of the test design, define the primary behavioral measurement and sample plan, freeze preregistration in a separate dated file/commit, then run. **No experiment is claimed here.**
+
+## Field observation, 19 December 2026
+
+**Exact wording observed · Influence INDETERMINATE · No trial scored**
+
+Chad Holland noticed that a public reply to him ended with the motto already present in Principia’s [README](https://github.com/holland202/principia-artificialis/blob/72479f4169226b2d7807ba030b88a524a0cea609/README.md#L120). The [dated exchange and excerpt](../../docs/external/stegverse_gen02_replay_2026-12-19.md#a-shared-closing-line) preserve the comparison. Holland asks whether one AI can carry another AI’s writing habits into a later response.
+
+This example was selected after the phrase stood out. There is no count of comparable replies without the motto, no known exposure history and no evidence establishing AI assistance with that reply. A personal acknowledgment, prior familiarity with the phrase, independent use or a drafting aid could all yield the same words. A single sign-off cannot establish a writing habit or identify its source.
+
+**A way to separate the possibilities in a future study.** Use unfamiliar, preselected phrases in synthetic materials. Randomly assign otherwise identical sessions to see a phrase only in a prior assistant message, only in repository prose, in both, or in neither. Keep the task and instructions fixed. Record exact reuse on a new topic separately from any change in checks actually performed. [CST-001](../../research_notes/note074_conversational_style_transfer.md) describes why those outcomes need different evidence. This observation and its motto are already known and should stay outside any confirmatory set.
+
+This dated addition leaves the October proposal and preregistration draft unchanged in scope. ChatGPT (OpenAI Codex, GPT-6) drafted the observation and possible comparison. Chad Holland supplied the observation and direction and retains responsibility. Human review was direction only. No independent human validation or editing was recorded.
