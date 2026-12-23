@@ -3,7 +3,7 @@
 
   python scripts/whose_turn_broken_copies.py        exit 0: every broken copy is caught and the unchanged copy passes | 1: not
 
-Copies 1, 4b and 4d are defects ChatGPT found on #248, and 9d to 9f stand for the ones it found on #251. Written by Claude (Anthropic, Opus 5.6), who also wrote the script: SELF-TESTED.
+Copies 1, 4b and 4d are defects ChatGPT found on #248, 9d to 9f stand for the ones it found on #251, 12 and 13 for the ones on #254. Written by Claude (Anthropic, Opus 5.6), who also wrote the script: SELF-TESTED.
 """
 import subprocess
 import sys
@@ -40,6 +40,12 @@ BREAKS = [
     ("11g does not say that a note was posted by hand", '"" if app == APPS[author] else', '"" if app in ("", APPS[author]) else'),
     ("11h expects Duet to have an app of its own", '"duet": "claude", "chatgpt": "chatgpt-codex-connector"}  # the GitHub', '"duet": "duet", "chatgpt": "chatgpt-codex-connector"}  # the GitHub'),
     ("11i obeys a stop from the owner's account only", 'if STOP.search(p.get("body") or "")', 'if source(p)[0] == OWNER and STOP.search(p.get("body") or "")'),
+    ("12 takes an app without a name for no app", 'app.get("slug") or "an app without a name"', 'app.get("slug", "")'),
+    ("12b takes a missing field for no app", 'post.get("performed_via_github_app", {})', 'post.get("performed_via_github_app")'),
+    ("13 lets the wording decide between two notes in the same second", 'if any(n["waits_on"] != row["waits_on"] for n in notes):', "if False:"),
+    ("13b links to one of the two only", 'url=" ".join(n["url"] for n in notes)', 'url=notes[-1]["url"]'),
+    ("13c calls every such pair unclear", 'if any(n["waits_on"] != row["waits_on"] for n in notes):', "if len(notes) > 1:"),
+    ("13d keeps a pair after a later note", 'if n["at"] == at] + [note]', "] + [note]"),
 ]
 bad = 0
 for name, a, b in BREAKS:
