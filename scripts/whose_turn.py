@@ -89,7 +89,7 @@ def show(rows, me):
 
 
 def mine(rows, me):
-    return [r for r in rows if me in r["waits_on"] or "unclear" in r["waits_on"]]
+    return [r for r in rows if me in r["waits_on"] or ("unclear" in r["waits_on"] and me != "duet")]
 
 
 def selftest():
@@ -124,6 +124,7 @@ def selftest():
         ("a stop on its own line stops", turns(one, [{**says(1, 2, "a", "claude", "1", ""), "body": "COLLAB STOP"}])[0]),
         ("talking about the stop word does not", not turns(one, [{**says(1, 2, "a", "claude", "1", ""), "body": "Chad can post COLLAB STOP here."}])[0]),
         ("unclear lines reach both AIs", len(mine([{"waits_on": ["unclear"]}, {"waits_on": ["chad"]}], "claude")) == 1),
+        ("but not Duet, which only gets what names it", len(mine([{"waits_on": ["unclear"]}, {"waits_on": ["duet"]}], "duet")) == 1),
     ]
     for name, ok in checks:
         print(f"  {'ok  ' if ok else 'FAIL'} {name}")
