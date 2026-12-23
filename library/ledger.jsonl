@@ -1489,3 +1489,530 @@
 {"at": "2026-12-07T23:02:40Z", "event": "CHECK", "id": "bd0ca525d42c", "outcome": "PASS"}
 {"at": "2026-12-07T23:02:40Z", "event": "CHECK", "id": "c3ef77f7776c", "outcome": "PASS"}
 {"at": "2026-12-07T23:02:40Z", "event": "CHECK", "id": "fe43a3ed3cdd", "outcome": "PASS"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"path": "research_notes/note086_chrono_geometric_reasoning.md", "text": "Chrono-Geometric Reasoning: Can the Loop Close?", "type": "file_contains"}, "claim": "Principia note #086 is titled “Chrono-Geometric Reasoning: Can the Loop Close?”.", "kind": "note", "source": {"ref": "research_notes/note086_chrono_geometric_reasoning.md", "url": "https://github.com/holland202/principia-artificialis/blob/main/research_notes/note086_chrono_geometric_reasoning.md"}, "source_label": "Draft, verified reference code — original closure implication REFUTED ⚠ refutation kept", "title": "Chrono-Geometric Reasoning: Can the Loop Close?"}, "event": "QUARANTINE", "id": "239db168c5e4"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"cmd": ["python", "scripts/note058_reference.py"], "expect_line": "P2: CONFIRMED -- scan covered enough of the estate to be informative (13 repos, 597 files)", "type": "reproduce"}, "claim": "Running scripts/note058_reference.py prints “P2: CONFIRMED -- scan covered enough of the estate to be informative (13 repos, 597 files)”: note 058's prediction P2 CONFIRMED.", "kind": "finding", "source": {"ref": "scripts/note058_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note058_reference.py"}, "source_label": "Draft, verified reference code", "title": "note 058 P2 CONFIRMED"}, "event": "QUARANTINE", "id": "22829176490d"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"cmd": ["python", "scripts/note086_reference.py"], "expect_line": "P1 HELD", "type": "reproduce"}, "claim": "Running scripts/note086_reference.py prints “P1 HELD”: note 086's prediction P1 HELD.", "kind": "finding", "source": {"ref": "scripts/note086_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note086_reference.py"}, "source_label": "Draft, verified reference code — original closure implication REFUTED ⚠ refutation kept", "title": "note 086 P1 HELD"}, "event": "QUARANTINE", "id": "be6aef43a020"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"cmd": ["python", "scripts/note086_reference.py"], "expect_line": "P2 HELD", "type": "reproduce"}, "claim": "Running scripts/note086_reference.py prints “P2 HELD”: note 086's prediction P2 HELD.", "kind": "finding", "source": {"ref": "scripts/note086_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note086_reference.py"}, "source_label": "Draft, verified reference code — original closure implication REFUTED ⚠ refutation kept", "title": "note 086 P2 HELD"}, "event": "QUARANTINE", "id": "544298298a67"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"cmd": ["python", "scripts/note086_reference.py"], "expect_line": "P3 HELD", "type": "reproduce"}, "claim": "Running scripts/note086_reference.py prints “P3 HELD”: note 086's prediction P3 HELD.", "kind": "finding", "source": {"ref": "scripts/note086_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note086_reference.py"}, "source_label": "Draft, verified reference code — original closure implication REFUTED ⚠ refutation kept", "title": "note 086 P3 HELD"}, "event": "QUARANTINE", "id": "4cde8b5b2020"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"cmd": ["python", "scripts/note086_reference.py"], "expect_line": "VERDICT 3 of 3 as registered", "type": "reproduce"}, "claim": "Running scripts/note086_reference.py prints its overall registered verdict “VERDICT 3 of 3 as registered”.", "kind": "fact", "source": {"ref": "scripts/note086_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note086_reference.py"}, "source_label": "Draft, verified reference code — original closure implication REFUTED ⚠ refutation kept", "title": "note 086 verdict"}, "event": "QUARANTINE", "id": "f26e5bf39d19"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"cmd": ["python", "scripts/note086_reference.py"], "expect_line": "DIGEST 1420beb434d3b613f8657601093708f14ed9147b3b2f3f5ddab8fb039054f118", "type": "reproduce"}, "claim": "Running scripts/note086_reference.py prints the result fingerprint 1420beb434d3b613f8657601093708f14ed9147b3b2f3f5ddab8fb039054f118.", "kind": "fact", "source": {"ref": "scripts/note086_reference.py", "url": "https://github.com/holland202/principia-artificialis/blob/main/scripts/note086_reference.py"}, "source_label": "Draft, verified reference code — original closure implication REFUTED ⚠ refutation kept", "title": "note 086 digest 1420beb434d3…"}, "event": "QUARANTINE", "id": "6b5075daa746"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "Endless-Harness: Parallel Context Management and On-Demand Skill Routing for Long-Horizon Agents", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.22220"}, "claim": "arXiv:2612.22220 is titled “Endless-Harness: Parallel Context Management and On-Demand Skill Routing for Long-Horizon Agents”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Yan Wang", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.22220", "url": "https://arxiv.org/abs/2612.22220"}, "source_label": "PREPRINT (not peer reviewed)", "title": "Endless-Harness: Parallel Context Management and On-Demand Skill Routing for Long-Horizon Agents"}, "event": "QUARANTINE", "id": "ad3787c896ec"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "When Can Patient Models Support Virtual Control Arms? A World Model and a Clinical Language Model on 72 Oncology Trials", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.22219"}, "claim": "arXiv:2612.22219 is titled “When Can Patient Models Support Virtual Control Arms? A World Model and a Clinical Language Model on 72 Oncology Trials”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Yunlong Wang", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.22219", "url": "https://arxiv.org/abs/2612.22219"}, "source_label": "PREPRINT (not peer reviewed)", "title": "When Can Patient Models Support Virtual Control Arms? A World Model and a Clinical Language Model on 72 Oncology Trials"}, "event": "QUARANTINE", "id": "feee060ac550"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "The Round Complexity of Exact Sampling with Interval Weights", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.22215"}, "claim": "arXiv:2612.22215 is titled “The Round Complexity of Exact Sampling with Interval Weights”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Jinyuan Zhang", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.22215", "url": "https://arxiv.org/abs/2612.22215"}, "source_label": "PREPRINT (not peer reviewed)", "title": "The Round Complexity of Exact Sampling with Interval Weights"}, "event": "QUARANTINE", "id": "1e5d9e9c1e5f"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "STREAM: Sentiment-Enhanced Dynamic Policy Optimization for Multimodal Early Depression Detection in Social Media Streams", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.22203"}, "claim": "arXiv:2612.22203 is titled “STREAM: Sentiment-Enhanced Dynamic Policy Optimization for Multimodal Early Depression Detection in Social Media Streams”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Yixin Sun", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.22203", "url": "https://arxiv.org/abs/2612.22203"}, "source_label": "PREPRINT (not peer reviewed)", "title": "STREAM: Sentiment-Enhanced Dynamic Policy Optimization for Multimodal Early Depression Detection in Social Media Streams"}, "event": "QUARANTINE", "id": "df48342504e5"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "Who Guards the Guard? Measuring and Enforcing Execution Integrity of AI Coding-Agent Security Controls", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.22175"}, "claim": "arXiv:2612.22175 is titled “Who Guards the Guard? Measuring and Enforcing Execution Integrity of AI Coding-Agent Security Controls”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Xinhua Xiao", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.22175", "url": "https://arxiv.org/abs/2612.22175"}, "source_label": "PREPRINT (not peer reviewed)", "title": "Who Guards the Guard? Measuring and Enforcing Execution Integrity of AI Coding-Agent Security Controls"}, "event": "QUARANTINE", "id": "1118880b3b07"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "A Specification-Driven Framework for AI-Assisted Legacy Software Modernization: Understand, Modernize, Validate", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.22166"}, "claim": "arXiv:2612.22166 is titled “A Specification-Driven Framework for AI-Assisted Legacy Software Modernization: Understand, Modernize, Validate”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Enkhzol Dovdon", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.22166", "url": "https://arxiv.org/abs/2612.22166"}, "source_label": "PREPRINT (not peer reviewed)", "title": "A Specification-Driven Framework for AI-Assisted Legacy Software Modernization: Understand, Modernize, Validate"}, "event": "QUARANTINE", "id": "78f464f85936"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "COHPB: Blocking Hallucination Propagation via Counterfactual-Guided Attention Interventions in Multimodal Large Language Models", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.22157"}, "claim": "arXiv:2612.22157 is titled “COHPB: Blocking Hallucination Propagation via Counterfactual-Guided Attention Interventions in Multimodal Large Language Models”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Juncong Xiang", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.22157", "url": "https://arxiv.org/abs/2612.22157"}, "source_label": "PREPRINT (not peer reviewed)", "title": "COHPB: Blocking Hallucination Propagation via Counterfactual-Guided Attention Interventions in Multimodal Large Language Models"}, "event": "QUARANTINE", "id": "9593ce99a77d"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "GPU-Accelerated Differentiable Wake Modeling and Reinforcement Learning-Guided Multi-Objective Layout Optimization for Floating Offshore Wind Farms", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.22140"}, "claim": "arXiv:2612.22140 is titled “GPU-Accelerated Differentiable Wake Modeling and Reinforcement Learning-Guided Multi-Objective Layout Optimization for Floating Offshore Wind Farms”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Guodan Dong", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.22140", "url": "https://arxiv.org/abs/2612.22140"}, "source_label": "PREPRINT (not peer reviewed)", "title": "GPU-Accelerated Differentiable Wake Modeling and Reinforcement Learning-Guided Multi-Objective Layout Optimization for Floating Offshore Wind Farms"}, "event": "QUARANTINE", "id": "6af48e3ebdd0"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "FakeFlickr: A Paired Benchmark for AI-Generated Image Detection with Recursive Generative Inpainting", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.22133"}, "claim": "arXiv:2612.22133 is titled “FakeFlickr: A Paired Benchmark for AI-Generated Image Detection with Recursive Generative Inpainting”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Marek Lechowicz", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.22133", "url": "https://arxiv.org/abs/2612.22133"}, "source_label": "PREPRINT (not peer reviewed)", "title": "FakeFlickr: A Paired Benchmark for AI-Generated Image Detection with Recursive Generative Inpainting"}, "event": "QUARANTINE", "id": "8d676eba2040"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "Language Models Reject Claims Made in Their Own Explanations", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.22117"}, "claim": "arXiv:2612.22117 is titled “Language Models Reject Claims Made in Their Own Explanations”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Sahar Admoni", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.22117", "url": "https://arxiv.org/abs/2612.22117"}, "source_label": "PREPRINT (not peer reviewed)", "title": "Language Models Reject Claims Made in Their Own Explanations"}, "event": "QUARANTINE", "id": "0d3754d3ec1c"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "AgentMerge: Topology-Agnostic Role Merging for Token-Efficient LLM-based Multi-Agent Systems", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.22073"}, "claim": "arXiv:2612.22073 is titled “AgentMerge: Topology-Agnostic Role Merging for Token-Efficient LLM-based Multi-Agent Systems”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Donghwa Kang", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.22073", "url": "https://arxiv.org/abs/2612.22073"}, "source_label": "PREPRINT (not peer reviewed)", "title": "AgentMerge: Topology-Agnostic Role Merging for Token-Efficient LLM-based Multi-Agent Systems"}, "event": "QUARANTINE", "id": "53f4bfe98239"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "A Lifecycle Assurance Framework for Agentic Software with a Formally Analysed Decommissioning Phase", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.22059"}, "claim": "arXiv:2612.22059 is titled “A Lifecycle Assurance Framework for Agentic Software with a Formally Analysed Decommissioning Phase”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Ana Chachua", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.22059", "url": "https://arxiv.org/abs/2612.22059"}, "source_label": "PREPRINT (not peer reviewed)", "title": "A Lifecycle Assurance Framework for Agentic Software with a Formally Analysed Decommissioning Phase"}, "event": "QUARANTINE", "id": "cfb0971c812e"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "Encode to Decode: Scalable Knowledge Graph Foundation Models from Embedding Models", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.22051"}, "claim": "arXiv:2612.22051 is titled “Encode to Decode: Scalable Knowledge Graph Foundation Models from Embedding Models”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Jaejun Lee", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.22051", "url": "https://arxiv.org/abs/2612.22051"}, "source_label": "PREPRINT (not peer reviewed)", "title": "Encode to Decode: Scalable Knowledge Graph Foundation Models from Embedding Models"}, "event": "QUARANTINE", "id": "45c7b002f71b"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "When to Remember: Working-Set Scheduling for Agentic RL Rollouts", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.22039"}, "claim": "arXiv:2612.22039 is titled “When to Remember: Working-Set Scheduling for Agentic RL Rollouts”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Tianqi Xu", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.22039", "url": "https://arxiv.org/abs/2612.22039"}, "source_label": "PREPRINT (not peer reviewed)", "title": "When to Remember: Working-Set Scheduling for Agentic RL Rollouts"}, "event": "QUARANTINE", "id": "cbed9bfc2ac9"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "ExperienceCompiler: Grounding Agent Experience in Verified Instances", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.22033"}, "claim": "arXiv:2612.22033 is titled “ExperienceCompiler: Grounding Agent Experience in Verified Instances”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Hongjun Xu", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.22033", "url": "https://arxiv.org/abs/2612.22033"}, "source_label": "PREPRINT (not peer reviewed)", "title": "ExperienceCompiler: Grounding Agent Experience in Verified Instances"}, "event": "QUARANTINE", "id": "52bb5c01fd0a"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "Beyond Pooled AUC: Diagnosing Label Circularity, Background Dilution, and Low-FPR Calibration Collapse in LOTL Telemetry", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.22030"}, "claim": "arXiv:2612.22030 is titled “Beyond Pooled AUC: Diagnosing Label Circularity, Background Dilution, and Low-FPR Calibration Collapse in LOTL Telemetry”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Vignesh Kondeti", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.22030", "url": "https://arxiv.org/abs/2612.22030"}, "source_label": "PREPRINT (not peer reviewed)", "title": "Beyond Pooled AUC: Diagnosing Label Circularity, Background Dilution, and Low-FPR Calibration Collapse in LOTL Telemetry"}, "event": "QUARANTINE", "id": "863dc6c4d78e"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "The role of failure and tacit knowledge in scientific research", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.22026"}, "claim": "arXiv:2612.22026 is titled “The role of failure and tacit knowledge in scientific research”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Iulia Georgescu", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.22026", "url": "https://arxiv.org/abs/2612.22026"}, "source_label": "PREPRINT (not peer reviewed)", "title": "The role of failure and tacit knowledge in scientific research"}, "event": "QUARANTINE", "id": "884c4b264295"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "Nanbeige4.3-3B: Effective On-Policy Distillation for Strong Compact Agents", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.22025"}, "claim": "arXiv:2612.22025 is titled “Nanbeige4.3-3B: Effective On-Policy Distillation for Strong Compact Agents”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Nanbeige Lab", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.22025", "url": "https://arxiv.org/abs/2612.22025"}, "source_label": "PREPRINT (not peer reviewed)", "title": "Nanbeige4.3-3B: Effective On-Policy Distillation for Strong Compact Agents"}, "event": "QUARANTINE", "id": "bb5fe601f32f"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "Hierarchical Sim-GraphRAG for LLM-Assisted Conceptual Design of a Dual-Arm Space Robot Capturing Tumbling Targets", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.22023"}, "claim": "arXiv:2612.22023 is titled “Hierarchical Sim-GraphRAG for LLM-Assisted Conceptual Design of a Dual-Arm Space Robot Capturing Tumbling Targets”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Hyeon-Ho Yang", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.22023", "url": "https://arxiv.org/abs/2612.22023"}, "source_label": "PREPRINT (not peer reviewed)", "title": "Hierarchical Sim-GraphRAG for LLM-Assisted Conceptual Design of a Dual-Arm Space Robot Capturing Tumbling Targets"}, "event": "QUARANTINE", "id": "bd572808c5e6"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "Operational UAV Wildfire Monitoring System over Cellular Networks: Deployment, Evaluation, and Evolution", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.22019"}, "claim": "arXiv:2612.22019 is titled “Operational UAV Wildfire Monitoring System over Cellular Networks: Deployment, Evaluation, and Evolution”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Panagiotis Kontopoulos", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.22019", "url": "https://arxiv.org/abs/2612.22019"}, "source_label": "PREPRINT (not peer reviewed)", "title": "Operational UAV Wildfire Monitoring System over Cellular Networks: Deployment, Evaluation, and Evolution"}, "event": "QUARANTINE", "id": "50bcac25a6d8"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "Novelty and Correctness: Task-Aligned Uncertainty Estimation in Vision-Language Models", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.22008"}, "claim": "arXiv:2612.22008 is titled “Novelty and Correctness: Task-Aligned Uncertainty Estimation in Vision-Language Models”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Kyoungwan Woo", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.22008", "url": "https://arxiv.org/abs/2612.22008"}, "source_label": "PREPRINT (not peer reviewed)", "title": "Novelty and Correctness: Task-Aligned Uncertainty Estimation in Vision-Language Models"}, "event": "QUARANTINE", "id": "74c4503e7977"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "A World-modelling Account of Long-term Theory of Mind in Humans and Machines", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.22006"}, "claim": "arXiv:2612.22006 is titled “A World-modelling Account of Long-term Theory of Mind in Humans and Machines”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Zhengqi Wang", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.22006", "url": "https://arxiv.org/abs/2612.22006"}, "source_label": "PREPRINT (not peer reviewed)", "title": "A World-modelling Account of Long-term Theory of Mind in Humans and Machines"}, "event": "QUARANTINE", "id": "94af1df919f3"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "dMRI-Agent: An LLM-Driven Intelligent Agent for Automating Computational Diffusion MRI Workflows", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.22002"}, "claim": "arXiv:2612.22002 is titled “dMRI-Agent: An LLM-Driven Intelligent Agent for Automating Computational Diffusion MRI Workflows”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Wei Zhang", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.22002", "url": "https://arxiv.org/abs/2612.22002"}, "source_label": "PREPRINT (not peer reviewed)", "title": "dMRI-Agent: An LLM-Driven Intelligent Agent for Automating Computational Diffusion MRI Workflows"}, "event": "QUARANTINE", "id": "1b55696df297"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "Rescuing Zero-Gradient Groups in Agent Reinforcement Learning through Execution-Certified Hindsight Relabeling", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.22000"}, "claim": "arXiv:2612.22000 is titled “Rescuing Zero-Gradient Groups in Agent Reinforcement Learning through Execution-Certified Hindsight Relabeling”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Xiaotang Shang", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.22000", "url": "https://arxiv.org/abs/2612.22000"}, "source_label": "PREPRINT (not peer reviewed)", "title": "Rescuing Zero-Gradient Groups in Agent Reinforcement Learning through Execution-Certified Hindsight Relabeling"}, "event": "QUARANTINE", "id": "d54b0a7e1232"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "A Second Opinion for Memory: Label-Free Error Stratification and Selective Repair for Long-Term Conversational Agents", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21999"}, "claim": "arXiv:2612.21999 is titled “A Second Opinion for Memory: Label-Free Error Stratification and Selective Repair for Long-Term Conversational Agents”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Xiaotang Shang", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21999", "url": "https://arxiv.org/abs/2612.21999"}, "source_label": "PREPRINT (not peer reviewed)", "title": "A Second Opinion for Memory: Label-Free Error Stratification and Selective Repair for Long-Term Conversational Agents"}, "event": "QUARANTINE", "id": "1149531a35b9"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "From OWL to Wikibase: Remodelling, Migration and Rule-Based Validation of a Knowledge Graph for Mathematical Models", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21995"}, "claim": "arXiv:2612.21995 is titled “From OWL to Wikibase: Remodelling, Migration and Rule-Based Validation of a Knowledge Graph for Mathematical Models”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Aurela Shehu", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21995", "url": "https://arxiv.org/abs/2612.21995"}, "source_label": "PREPRINT (not peer reviewed)", "title": "From OWL to Wikibase: Remodelling, Migration and Rule-Based Validation of a Knowledge Graph for Mathematical Models"}, "event": "QUARANTINE", "id": "8765d94a6f60"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "Quantitative causal inference in terms of information flow through significance test", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21991"}, "claim": "arXiv:2612.21991 is titled “Quantitative causal inference in terms of information flow through significance test”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Kewei Huang", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21991", "url": "https://arxiv.org/abs/2612.21991"}, "source_label": "PREPRINT (not peer reviewed)", "title": "Quantitative causal inference in terms of information flow through significance test"}, "event": "QUARANTINE", "id": "28392f09ef37"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "Possibilities and Challenges for Artificial Intelligence in Military Applications", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21976"}, "claim": "arXiv:2612.21976 is titled “Possibilities and Challenges for Artificial Intelligence in Military Applications”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Peter Svenmarck", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21976", "url": "https://arxiv.org/abs/2612.21976"}, "source_label": "PREPRINT (not peer reviewed)", "title": "Possibilities and Challenges for Artificial Intelligence in Military Applications"}, "event": "QUARANTINE", "id": "97991191570e"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "A Hybrid Approach for Mining Causal Dependencies within the ATTICA Cohort Study", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21967"}, "claim": "arXiv:2612.21967 is titled “A Hybrid Approach for Mining Causal Dependencies within the ATTICA Cohort Study”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Faten Miqdat", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21967", "url": "https://arxiv.org/abs/2612.21967"}, "source_label": "PREPRINT (not peer reviewed)", "title": "A Hybrid Approach for Mining Causal Dependencies within the ATTICA Cohort Study"}, "event": "QUARANTINE", "id": "2d6cbc1d0e47"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "SWE-Quant: Benchmarking Coding Agents on Real-World Quantitative Finance Tasks", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21946"}, "claim": "arXiv:2612.21946 is titled “SWE-Quant: Benchmarking Coding Agents on Real-World Quantitative Finance Tasks”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Yifei Li", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21946", "url": "https://arxiv.org/abs/2612.21946"}, "source_label": "PREPRINT (not peer reviewed)", "title": "SWE-Quant: Benchmarking Coding Agents on Real-World Quantitative Finance Tasks"}, "event": "QUARANTINE", "id": "57ccf6d2d0a4"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "Explainability-Guided Diversity for Unsupervised Anomaly Detection Ensembles", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21927"}, "claim": "arXiv:2612.21927 is titled “Explainability-Guided Diversity for Unsupervised Anomaly Detection Ensembles”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Jordan Levy", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21927", "url": "https://arxiv.org/abs/2612.21927"}, "source_label": "PREPRINT (not peer reviewed)", "title": "Explainability-Guided Diversity for Unsupervised Anomaly Detection Ensembles"}, "event": "QUARANTINE", "id": "06f5f203d9fa"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "When Seeing Overrides Hearing: Mitigating Visual Dominance and Cross-Modal Hallucination in Audio-Visual LLMs", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21914"}, "claim": "arXiv:2612.21914 is titled “When Seeing Overrides Hearing: Mitigating Visual Dominance and Cross-Modal Hallucination in Audio-Visual LLMs”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Jung-Yeon Lee", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21914", "url": "https://arxiv.org/abs/2612.21914"}, "source_label": "PREPRINT (not peer reviewed)", "title": "When Seeing Overrides Hearing: Mitigating Visual Dominance and Cross-Modal Hallucination in Audio-Visual LLMs"}, "event": "QUARANTINE", "id": "fcb457f4ef9c"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "Language models use both proactive and retroactive mechanisms to make compositional inferences", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21907"}, "claim": "arXiv:2612.21907 is titled “Language models use both proactive and retroactive mechanisms to make compositional inferences”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Simon Jerome Han", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21907", "url": "https://arxiv.org/abs/2612.21907"}, "source_label": "PREPRINT (not peer reviewed)", "title": "Language models use both proactive and retroactive mechanisms to make compositional inferences"}, "event": "QUARANTINE", "id": "305c0b3df355"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "What Repeats Is Heritable: Finding Latent Phenotypes in Image Embeddings of Replicated Field Trials", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21888"}, "claim": "arXiv:2612.21888 is titled “What Repeats Is Heritable: Finding Latent Phenotypes in Image Embeddings of Replicated Field Trials”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Mike Boss", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21888", "url": "https://arxiv.org/abs/2612.21888"}, "source_label": "PREPRINT (not peer reviewed)", "title": "What Repeats Is Heritable: Finding Latent Phenotypes in Image Embeddings of Replicated Field Trials"}, "event": "QUARANTINE", "id": "008c0fd1e5d2"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "Importance is not influence: separating what matters from what is favourable in explainable AI", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21883"}, "claim": "arXiv:2612.21883 is titled “Importance is not influence: separating what matters from what is favourable in explainable AI”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Kary Främling", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21883", "url": "https://arxiv.org/abs/2612.21883"}, "source_label": "PREPRINT (not peer reviewed)", "title": "Importance is not influence: separating what matters from what is favourable in explainable AI"}, "event": "QUARANTINE", "id": "2d0ebd3d17c1"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "Beyond Concatenation: Cross-Modal Attention with Gated Fusion and Transformer Encoders for Urdu Multimodal Hate Speech Detection", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21877"}, "claim": "arXiv:2612.21877 is titled “Beyond Concatenation: Cross-Modal Attention with Gated Fusion and Transformer Encoders for Urdu Multimodal Hate Speech Detection”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Saqib Hussain Bangash", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21877", "url": "https://arxiv.org/abs/2612.21877"}, "source_label": "PREPRINT (not peer reviewed)", "title": "Beyond Concatenation: Cross-Modal Attention with Gated Fusion and Transformer Encoders for Urdu Multimodal Hate Speech Detection"}, "event": "QUARANTINE", "id": "896d588cfed3"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "WETAP: Width-Entropy-Aware Token Tree with Probability-Depth Pruning for LLM Speculative Decoding", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21876"}, "claim": "arXiv:2612.21876 is titled “WETAP: Width-Entropy-Aware Token Tree with Probability-Depth Pruning for LLM Speculative Decoding”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Leiquan Zheng", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21876", "url": "https://arxiv.org/abs/2612.21876"}, "source_label": "PREPRINT (not peer reviewed)", "title": "WETAP: Width-Entropy-Aware Token Tree with Probability-Depth Pruning for LLM Speculative Decoding"}, "event": "QUARANTINE", "id": "ef9dc5b6d075"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "IterSim: Rethinking Training Simulation in the Agent Era", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21875"}, "claim": "arXiv:2612.21875 is titled “IterSim: Rethinking Training Simulation in the Agent Era”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Yanru Li", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21875", "url": "https://arxiv.org/abs/2612.21875"}, "source_label": "PREPRINT (not peer reviewed)", "title": "IterSim: Rethinking Training Simulation in the Agent Era"}, "event": "QUARANTINE", "id": "ad3eeb5b69d1"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "Learning What to Remember: Generative Memory Alignment via Downstream Verifiable Rewards", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21862"}, "claim": "arXiv:2612.21862 is titled “Learning What to Remember: Generative Memory Alignment via Downstream Verifiable Rewards”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Mengyu Xiang", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21862", "url": "https://arxiv.org/abs/2612.21862"}, "source_label": "PREPRINT (not peer reviewed)", "title": "Learning What to Remember: Generative Memory Alignment via Downstream Verifiable Rewards"}, "event": "QUARANTINE", "id": "33b45f282d50"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "One, Two, Too Many: Evaluating Spatial Object Counts in Recent Text-to-Image Diffusion Models", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21854"}, "claim": "arXiv:2612.21854 is titled “One, Two, Too Many: Evaluating Spatial Object Counts in Recent Text-to-Image Diffusion Models”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "René Peinl", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21854", "url": "https://arxiv.org/abs/2612.21854"}, "source_label": "PREPRINT (not peer reviewed)", "title": "One, Two, Too Many: Evaluating Spatial Object Counts in Recent Text-to-Image Diffusion Models"}, "event": "QUARANTINE", "id": "10bee89751f1"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "Retrieve, Read, or Reason? Dynamic Action Trajectory Optimization for Multimodal Document Understanding", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21852"}, "claim": "arXiv:2612.21852 is titled “Retrieve, Read, or Reason? Dynamic Action Trajectory Optimization for Multimodal Document Understanding”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Jiajun Pan", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21852", "url": "https://arxiv.org/abs/2612.21852"}, "source_label": "PREPRINT (not peer reviewed)", "title": "Retrieve, Read, or Reason? Dynamic Action Trajectory Optimization for Multimodal Document Understanding"}, "event": "QUARANTINE", "id": "9ffa26fdf42f"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "TRACS: Combining LLM-Generated Plan Trajectories with Classical Search for Numeric Planning", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21833"}, "claim": "arXiv:2612.21833 is titled “TRACS: Combining LLM-Generated Plan Trajectories with Classical Search for Numeric Planning”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Chen Xu", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21833", "url": "https://arxiv.org/abs/2612.21833"}, "source_label": "PREPRINT (not peer reviewed)", "title": "TRACS: Combining LLM-Generated Plan Trajectories with Classical Search for Numeric Planning"}, "event": "QUARANTINE", "id": "cef5dd8b2ff8"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "From Retrieval to Prompt Construction: Diagnosing Information Loss in Single-Pass Bug Fixing", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21797"}, "claim": "arXiv:2612.21797 is titled “From Retrieval to Prompt Construction: Diagnosing Information Loss in Single-Pass Bug Fixing”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Asma Ben Ali", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21797", "url": "https://arxiv.org/abs/2612.21797"}, "source_label": "PREPRINT (not peer reviewed)", "title": "From Retrieval to Prompt Construction: Diagnosing Information Loss in Single-Pass Bug Fixing"}, "event": "QUARANTINE", "id": "ba6422352e6b"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "Optuna GPSampler: Fast yet High-Performing Gaussian Process-Based Bayesian Optimization", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21793"}, "claim": "arXiv:2612.21793 is titled “Optuna GPSampler: Fast yet High-Performing Gaussian Process-Based Bayesian Optimization”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Shuhei Watanabe", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21793", "url": "https://arxiv.org/abs/2612.21793"}, "source_label": "PREPRINT (not peer reviewed)", "title": "Optuna GPSampler: Fast yet High-Performing Gaussian Process-Based Bayesian Optimization"}, "event": "QUARANTINE", "id": "1a7dd178aaca"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "Personalized Visual Representation Alignment for Generative Multimodal Recommendation", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21787"}, "claim": "arXiv:2612.21787 is titled “Personalized Visual Representation Alignment for Generative Multimodal Recommendation”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Seonwoo Choi", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21787", "url": "https://arxiv.org/abs/2612.21787"}, "source_label": "PREPRINT (not peer reviewed)", "title": "Personalized Visual Representation Alignment for Generative Multimodal Recommendation"}, "event": "QUARANTINE", "id": "b159ef53ddce"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "What Should Agents Disclose? A Controlled Study of Cost-Aware Multi-Agent LLM Coordination", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21786"}, "claim": "arXiv:2612.21786 is titled “What Should Agents Disclose? A Controlled Study of Cost-Aware Multi-Agent LLM Coordination”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Yinghao Li", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21786", "url": "https://arxiv.org/abs/2612.21786"}, "source_label": "PREPRINT (not peer reviewed)", "title": "What Should Agents Disclose? A Controlled Study of Cost-Aware Multi-Agent LLM Coordination"}, "event": "QUARANTINE", "id": "85ef4a8c81e8"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "Mining Sparse Intent Prototypes from Desktop Activity for Proactive Agent Intervention", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21785"}, "claim": "arXiv:2612.21785 is titled “Mining Sparse Intent Prototypes from Desktop Activity for Proactive Agent Intervention”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Tingyu Cao", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21785", "url": "https://arxiv.org/abs/2612.21785"}, "source_label": "PREPRINT (not peer reviewed)", "title": "Mining Sparse Intent Prototypes from Desktop Activity for Proactive Agent Intervention"}, "event": "QUARANTINE", "id": "046d96c6d7df"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "Routine colonoscopy images reveal a mucosal ageing phenotype associated with subsequent colorectal risk", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21782"}, "claim": "arXiv:2612.21782 is titled “Routine colonoscopy images reveal a mucosal ageing phenotype associated with subsequent colorectal risk”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Siyuan Li", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21782", "url": "https://arxiv.org/abs/2612.21782"}, "source_label": "PREPRINT (not peer reviewed)", "title": "Routine colonoscopy images reveal a mucosal ageing phenotype associated with subsequent colorectal risk"}, "event": "QUARANTINE", "id": "f0dd240231c5"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "Slurmtainer: Safer Agentic Supercomputer Use in Userland", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21776"}, "claim": "arXiv:2612.21776 is titled “Slurmtainer: Safer Agentic Supercomputer Use in Userland”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Jeffrey Kelling", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21776", "url": "https://arxiv.org/abs/2612.21776"}, "source_label": "PREPRINT (not peer reviewed)", "title": "Slurmtainer: Safer Agentic Supercomputer Use in Userland"}, "event": "QUARANTINE", "id": "2f15bd7c7ebb"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "RSI-Drift: Do Recursively Self-Improving Agents Evolve in the Right Direction When the World Changes?", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21771"}, "claim": "arXiv:2612.21771 is titled “RSI-Drift: Do Recursively Self-Improving Agents Evolve in the Right Direction When the World Changes?”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Xianyang Liu", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21771", "url": "https://arxiv.org/abs/2612.21771"}, "source_label": "PREPRINT (not peer reviewed)", "title": "RSI-Drift: Do Recursively Self-Improving Agents Evolve in the Right Direction When the World Changes?"}, "event": "QUARANTINE", "id": "f801bc9018f9"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "Pull-Push Vector Quantization: Learning Every Code without Auxiliary Losses", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21769"}, "claim": "arXiv:2612.21769 is titled “Pull-Push Vector Quantization: Learning Every Code without Auxiliary Losses”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Joowon Kim", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21769", "url": "https://arxiv.org/abs/2612.21769"}, "source_label": "PREPRINT (not peer reviewed)", "title": "Pull-Push Vector Quantization: Learning Every Code without Auxiliary Losses"}, "event": "QUARANTINE", "id": "d95cd96fd68c"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "Bridging Generation and Ranking in Graph-Edit Retrosynthesis", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21760"}, "claim": "arXiv:2612.21760 is titled “Bridging Generation and Ranking in Graph-Edit Retrosynthesis”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Shuyang Jiao", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21760", "url": "https://arxiv.org/abs/2612.21760"}, "source_label": "PREPRINT (not peer reviewed)", "title": "Bridging Generation and Ranking in Graph-Edit Retrosynthesis"}, "event": "QUARANTINE", "id": "3eb3b2678641"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "TFM as Policy: Learning to Act in Context with Tabular Foundation Models", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21758"}, "claim": "arXiv:2612.21758 is titled “TFM as Policy: Learning to Act in Context with Tabular Foundation Models”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Xiao-Wen Yang", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21758", "url": "https://arxiv.org/abs/2612.21758"}, "source_label": "PREPRINT (not peer reviewed)", "title": "TFM as Policy: Learning to Act in Context with Tabular Foundation Models"}, "event": "QUARANTINE", "id": "cc47b26227ea"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "CLOVER: Verifying Recursive Self-Improvement in Open-Ended Question Answering", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21750"}, "claim": "arXiv:2612.21750 is titled “CLOVER: Verifying Recursive Self-Improvement in Open-Ended Question Answering”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Zhijian Wei", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21750", "url": "https://arxiv.org/abs/2612.21750"}, "source_label": "PREPRINT (not peer reviewed)", "title": "CLOVER: Verifying Recursive Self-Improvement in Open-Ended Question Answering"}, "event": "QUARANTINE", "id": "3d3e48c863d5"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "ConceptAttack: Concept-Wise Optimization for Black-Box Adversarial Attacks on Large Vision-Language Models", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21740"}, "claim": "arXiv:2612.21740 is titled “ConceptAttack: Concept-Wise Optimization for Black-Box Adversarial Attacks on Large Vision-Language Models”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Xulin Chen", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21740", "url": "https://arxiv.org/abs/2612.21740"}, "source_label": "PREPRINT (not peer reviewed)", "title": "ConceptAttack: Concept-Wise Optimization for Black-Box Adversarial Attacks on Large Vision-Language Models"}, "event": "QUARANTINE", "id": "04c4ff84cd50"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "CEDAR: CUDA-Enabled Decision-Tree Algorithm for Regression", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21706"}, "claim": "arXiv:2612.21706 is titled “CEDAR: CUDA-Enabled Decision-Tree Algorithm for Regression”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Cristobal Heredia Galleguillos", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21706", "url": "https://arxiv.org/abs/2612.21706"}, "source_label": "PREPRINT (not peer reviewed)", "title": "CEDAR: CUDA-Enabled Decision-Tree Algorithm for Regression"}, "event": "QUARANTINE", "id": "f22e65caa694"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "PhaseFormer+: A Unified Phase-Aligned View of Periodicity and Trend for Efficient Time-Series Forecasting", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21699"}, "claim": "arXiv:2612.21699 is titled “PhaseFormer+: A Unified Phase-Aligned View of Periodicity and Trend for Efficient Time-Series Forecasting”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Yiming Niu", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21699", "url": "https://arxiv.org/abs/2612.21699"}, "source_label": "PREPRINT (not peer reviewed)", "title": "PhaseFormer+: A Unified Phase-Aligned View of Periodicity and Trend for Efficient Time-Series Forecasting"}, "event": "QUARANTINE", "id": "41c1bfb422b6"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "Eidolon: Accelerating OS Agent Serving with Speculative Action Execution", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21689"}, "claim": "arXiv:2612.21689 is titled “Eidolon: Accelerating OS Agent Serving with Speculative Action Execution”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Zerui Wang", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21689", "url": "https://arxiv.org/abs/2612.21689"}, "source_label": "PREPRINT (not peer reviewed)", "title": "Eidolon: Accelerating OS Agent Serving with Speculative Action Execution"}, "event": "QUARANTINE", "id": "bf2e373e46c7"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "M$^2$-Merge: Modality-Compatible Expert Merging for Multimodal Mixture-of-Experts Models", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21671"}, "claim": "arXiv:2612.21671 is titled “M$^2$-Merge: Modality-Compatible Expert Merging for Multimodal Mixture-of-Experts Models”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Lin Li", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21671", "url": "https://arxiv.org/abs/2612.21671"}, "source_label": "PREPRINT (not peer reviewed)", "title": "M$^2$-Merge: Modality-Compatible Expert Merging for Multimodal Mixture-of-Experts Models"}, "event": "QUARANTINE", "id": "135e4201a19a"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "Feature Space Decoupling and Calibration Re-weighting for Cold-Start Exemplar-Free Class-Incremental Learning", "field": "entry/title", "format": "atom", "type": "api_field", "url": "https://export.arxiv.org/api/query?id_list=2612.21668"}, "claim": "arXiv:2612.21668 is titled “Feature Space Decoupling and Calibration Re-weighting for Cold-Start Exemplar-Free Class-Incremental Learning”.", "kind": "paper", "meta": {"category": "cs.AI", "first_author": "Jeevan Thapa", "published": "2026-12-14"}, "source": {"ref": "arXiv:2612.21668", "url": "https://arxiv.org/abs/2612.21668"}, "source_label": "PREPRINT (not peer reviewed)", "title": "Feature Space Decoupling and Calibration Re-weighting for Cold-Start Exemplar-Free Class-Incremental Learning"}, "event": "QUARANTINE", "id": "852f66f0cf82"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "license:apache-2.0", "field": "tags", "format": "json", "type": "api_field", "url": "https://huggingface.co/api/models/Alibaba-NLP/gte-multilingual-base"}, "claim": "Hugging Face model Alibaba-NLP/gte-multilingual-base declares the license tag “license:apache-2.0”.", "kind": "model", "meta": {"task": "sentence-similarity"}, "source": {"ref": "hf:model/Alibaba-NLP/gte-multilingual-base", "url": "https://huggingface.co/Alibaba-NLP/gte-multilingual-base"}, "source_label": "SELF-DECLARED by the uploader", "title": "Alibaba-NLP/gte-multilingual-base"}, "event": "QUARANTINE", "id": "30da0a15100d"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "license:apache-2.0", "field": "tags", "format": "json", "type": "api_field", "url": "https://huggingface.co/api/models/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF"}, "claim": "Hugging Face model AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF declares the license tag “license:apache-2.0”.", "kind": "model", "meta": {"task": "image-text-to-text"}, "source": {"ref": "hf:model/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF", "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF"}, "source_label": "SELF-DECLARED by the uploader", "title": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF"}, "event": "QUARANTINE", "id": "639cf89068f4"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "license:mit", "field": "tags", "format": "json", "type": "api_field", "url": "https://huggingface.co/api/datasets/hf-doc-build/doc-build"}, "claim": "Hugging Face dataset hf-doc-build/doc-build declares the license tag “license:mit”.", "kind": "dataset", "meta": {"task": null}, "source": {"ref": "hf:dataset/hf-doc-build/doc-build", "url": "https://huggingface.co/datasets/hf-doc-build/doc-build"}, "source_label": "SELF-DECLARED by the uploader", "title": "hf-doc-build/doc-build"}, "event": "QUARANTINE", "id": "4387493d9b34"}
+{"at": "2026-12-15T06:43:37Z", "entry": {"check": {"equals": "license:mit", "field": "tags", "format": "json", "type": "api_field", "url": "https://huggingface.co/api/datasets/KakologArchives/KakologArchives"}, "claim": "Hugging Face dataset KakologArchives/KakologArchives declares the license tag “license:mit”.", "kind": "dataset", "meta": {"task": null}, "source": {"ref": "hf:dataset/KakologArchives/KakologArchives", "url": "https://huggingface.co/datasets/KakologArchives/KakologArchives"}, "source_label": "SELF-DECLARED by the uploader", "title": "KakologArchives/KakologArchives"}, "event": "QUARANTINE", "id": "39d7ae469e6a"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "39d7ae469e6a", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "4387493d9b34", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "6b5075daa746", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "f26e5bf39d19", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "22829176490d", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "by": "22829176490d", "event": "SUPERSEDE", "id": "00e0b940056a"}
+{"at": "2026-12-15T06:46:02Z", "by": "22829176490d", "event": "SUPERSEDE", "id": "1cb18ee7feb6"}
+{"at": "2026-12-15T06:46:02Z", "by": "22829176490d", "event": "SUPERSEDE", "id": "27be1da4cb66"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "4cde8b5b2020", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "544298298a67", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "be6aef43a020", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "30da0a15100d", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "CHECK", "id": "4616a9ca251b", "note": "HTTP 401", "outcome": "UNREACHABLE"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "639cf89068f4", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "239db168c5e4", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "008c0fd1e5d2", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "046d96c6d7df", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "04c4ff84cd50", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "06f5f203d9fa", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "0d3754d3ec1c", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "10bee89751f1", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "1118880b3b07", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "1149531a35b9", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "135e4201a19a", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "1a7dd178aaca", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "1b55696df297", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "1e5d9e9c1e5f", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "28392f09ef37", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "2d0ebd3d17c1", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "2d6cbc1d0e47", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "2f15bd7c7ebb", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "305c0b3df355", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "33b45f282d50", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "3d3e48c863d5", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "3eb3b2678641", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "CHECK", "id": "3f7a2889dc13", "note": "URLError: <urlopen error [Errno -2] Name or service not known>", "outcome": "UNREACHABLE"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "41c1bfb422b6", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "45c7b002f71b", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "50bcac25a6d8", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "52bb5c01fd0a", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "53f4bfe98239", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "57ccf6d2d0a4", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "REJECT", "id": "6af48e3ebdd0", "note": "", "outcome": "FAIL", "reason": "REJECT_CHECK_FAILED", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "74c4503e7977", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "78f464f85936", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "852f66f0cf82", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "85ef4a8c81e8", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "863dc6c4d78e", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "8765d94a6f60", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "884c4b264295", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "896d588cfed3", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "8d676eba2040", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "94af1df919f3", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "9593ce99a77d", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "97991191570e", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "9ffa26fdf42f", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "ad3787c896ec", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "ad3eeb5b69d1", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "b159ef53ddce", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "ba6422352e6b", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "bb5fe601f32f", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "bd572808c5e6", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "bf2e373e46c7", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "cbed9bfc2ac9", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "cc47b26227ea", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "cef5dd8b2ff8", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "cfb0971c812e", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "d54b0a7e1232", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "d95cd96fd68c", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "df48342504e5", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "ef9dc5b6d075", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "f0dd240231c5", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "f22e65caa694", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "f801bc9018f9", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "fcb457f4ef9c", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:46:02Z", "event": "ADMIT", "id": "feee060ac550", "note": "", "twin": "FAIL"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "0cec43c0c1c3", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "14b1bce54c7d", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "1d388402081c", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "2ccd9103d875", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "3238c829ebda", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "39d7ae469e6a", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "4387493d9b34", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "43d675f27fb5", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "4ac8b3f7b314", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "521e62e428df", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "56a3a5a66d2e", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "57ce831af8a9", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "5f2c5334ab5d", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "6e9ef15bd7fc", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "8111dcc5eed8", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "87d9d924fd96", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "9024381103c9", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "94432dd7c01b", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "ba070557fdb2", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "c3817b67dd44", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "cebd9abcd785", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "d5c4f41b6b19", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "df6432fd4b5b", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "04a9ef07ecd9", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "0870dce0f026", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "29c8648ab410", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "333f71f2fccb", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "3ea83ff7e888", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "404d9b5c3384", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "45b84c2e5a4d", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "63ec72fe080c", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "6b5075daa746", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "7e6c1e4b6060", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "931bb84638e2", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "a12e981b4871", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "a214789e7be4", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "a3210b26ee23", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "c0478cb6a840", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "ca9e72ca0115", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "de8ae9e90ee5", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "df2e60fd69fe", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "e6ba552607c6", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "e7932abfd531", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "f26e5bf39d19", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "0b0401d0b2e3", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "0dfbc647cb1e", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "1388e153bb13", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "1605402e4b9d", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "16ed59b0ec78", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "18a4b186bf31", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "20907f0f78d9", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "21f48ae97bbc", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "22829176490d", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "25a57e477e9a", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "2fa5157ddc11", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "31388b10beba", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "387a33f92cc8", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "421c4627dd79", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "46a3e0152f60", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "4a89eb7ade18", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "4cde8b5b2020", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "544298298a67", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "5738859173ec", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "5a3ec214e186", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "5bab78cfef96", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "680542c706ee", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "69b13cb48165", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "6a8ded963b1e", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "6b6906bbabac", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "70cb2b39216c", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "75b83022e37c", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "7a1fb0660150", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "7b6051286e3e", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "7d055cff7fe3", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "80ee2c81aeba", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "89901bfef02e", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "8e6a00b58368", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "90354c797f62", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "95bb5c579580", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "a8ee18af3ee6", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "a92a68da89a5", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "aa7217f69cc1", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "ae5b79978622", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "b3a0fda25536", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "b41c2a05131c", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "b6338fae5369", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "b7c4fc61c6ec", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "b959a41f7e99", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "b95dc73881f4", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "bd038f4ddd75", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "be6aef43a020", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "c1801e461bbc", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "c470f4b33fe5", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "c6b4cd1daba6", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "ca0b7c62fde5", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "d272c505c7e2", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "d28fa3755191", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "d4b55a424db8", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "e56c7fd65447", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "e5f4389bc56a", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "ebadb23d12af", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "eecffa03c8f8", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "fe0a7ccbae4d", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "061dbc98e7e7", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "0624f938bb97", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "24dd9c457592", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "268c9da4dc33", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "30da0a15100d", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "3c68bce75ecd", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "3fcb5451f7f5", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "4224896cbf05", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "47c477143333", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "4dfc51b59b6b", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "639cf89068f4", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "64a49d98c1e4", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "7ae860e1f883", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "852238c4a917", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "8f677853f6c2", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "91a40629ad61", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "91bfbed8d73c", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "934509150d22", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "98f7f62bdb93", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "9db6b3522a5c", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "a63a80f9b976", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "ade95b9de605", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "bca4d8844de8", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "c362258627de", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "c5f4186040bd", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "ca9e8aa9ea83", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "da815a839352", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "e5f9969c0072", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "eb37bb3d2582", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "eca3850803d6", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "f1336f459376", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "fee00a8c1f4e", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "000b4e0db266", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "0aa7409697a0", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "0bb28e289c76", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "14d70fed5205", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "1c126aaa99e8", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "239db168c5e4", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "2c357b8684d3", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "2d45fa65a530", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "2f8a46bd1838", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "3567cc90b8e2", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "36bb1f40ef02", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "3cf5fe56feb9", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "3d34fa53b497", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "3de654eca135", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "3f715421ee2a", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "428324d8549e", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "43cf277aca2d", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "46a0529ad1e3", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "49b96f66c0ce", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "4a9a8dac07c7", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "4c0411cca62b", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "57bff145a0a6", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "5a41efcf9be4", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "5ca73480c5f5", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "5f0ab92b363c", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "63c95bf077d1", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "660a9860615a", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "674c2d2689cc", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "6c4c8704b21c", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "7437406a295f", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "779a03c0a051", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "80f3c5e40a16", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "81a0fb954397", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "84027942d24f", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "8418fc8a2681", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "8923f5963c85", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "8b465b1c8a91", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "9103a93ae3cc", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "923b930f84bd", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "92c5ca54dff2", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "9591f535759f", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "986f121a026d", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "9f0159ed5fb4", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "a25257671a68", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "a564dca6ab2d", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "aab14138238d", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "b2b3d7918df0", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "b464f95d1976", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "c46c1df761de", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "c7fea4744611", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "c9f409d1518e", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "cbf96db20190", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "cc47b132cb0e", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "cfe3d0ec1d7a", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "d29010d36ad6", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "d6aa7ddd5bd9", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "e34b3d13b60f", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "e5795225bac3", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "e6c273f6076b", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "ead30917f30e", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "effca71513fd", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "f30f7c458bb8", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "f6cf2aa8a5ee", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "008c0fd1e5d2", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "01ab9f5f4994", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "02f42c129e91", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "046d96c6d7df", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "04c4ff84cd50", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "06f5f203d9fa", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "07868f9c4f69", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "0a9b96c038b6", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "0d3754d3ec1c", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "0e10c7d4d7ec", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "10bee89751f1", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "1118880b3b07", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "1149531a35b9", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "11675c4865dd", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "11d8b00ad47a", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "135e4201a19a", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "17996ea56f67", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "1977dea29513", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "1a7dd178aaca", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "1b2f4c6c2373", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "1b55696df297", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "1cc512e72785", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "1dfc45fd94ab", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "1e5d9e9c1e5f", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "23dfdff21861", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "26b907591897", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "28392f09ef37", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "291259df2bb5", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "2a7ed67dbe9f", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "2a83ca688c74", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "2abe06c7104f", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "2c46ff59b01a", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "2d0ebd3d17c1", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "2d6cbc1d0e47", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "2e18a0f165f1", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "2e58479597e0", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "2f15bd7c7ebb", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "305c0b3df355", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "3352ba4ced39", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "33b45f282d50", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "346cb5b3abdd", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "361a1e68d188", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "387eee6d985c", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "3a3926310329", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "3bd0bcdd62a6", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "3cc9754b78bb", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "3d0a7eb2b731", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "3d3e48c863d5", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "3eb3b2678641", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "3eb6c5311585", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "404752d4587e", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "41675887da60", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "41c1bfb422b6", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "41f5d9cba617", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "435a389e72ca", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "44bac303bf20", "outcome": "FAIL"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "45c7b002f71b", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "45d43326a827", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "47b4b3af44fa", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "49d07f8df258", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "4e6120a552b9", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "4f899e00a64e", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "50bcac25a6d8", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "5170147022cf", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "51bba81b9204", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "52bb5c01fd0a", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "53f4bfe98239", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "57a3be962a11", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "57ccf6d2d0a4", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "5880d003598e", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "595ecc6f30dc", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "5ad67d6d5611", "outcome": "FAIL"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "5c26ddfa3dc0", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "5c8b4a35999a", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "5d336018ae88", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "5db6009d495b", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "5eb66da403a0", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "66898936ac7c", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "687096a3eaf7", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "689465d3ffc9", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "6922e38d2b4a", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "69254ca951cb", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "6a692ce86bed", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "6a6ff1238a60", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "6d4154499e88", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "7208cb74ac7c", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "722843caaa2b", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "74c4503e7977", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "752801131cbd", "outcome": "FAIL"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "78f464f85936", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "7a0be9124465", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "7b6f5c10ee16", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "7dd78a6ec58a", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "805759b94e75", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "80abd99ef6ca", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "831e869629de", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "84e5d726ebda", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "852f66f0cf82", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "8536d12672c5", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "85ef4a8c81e8", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "8634da64ea38", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "863dc6c4d78e", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "86a61bf0f7df", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "8765d94a6f60", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "884c4b264295", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "896d588cfed3", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "8a30848f6528", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "8ad50d5c6c6a", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "8b4dc6cc7856", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "8cac633aa13c", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "8d676eba2040", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "8dcdc4386111", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "91c63787e327", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "9207e3e2211e", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "92eed24191df", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "94af1df919f3", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "9593ce99a77d", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "97991191570e", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "97ba76b8b17c", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "99ae1f05e633", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "9df554181153", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "9e5464dfd72b", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "9ffa26fdf42f", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "a057c45976ac", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "a121a272a3a5", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "a2345e22189a", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "a38f694de22a", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "a5b537c3f17d", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "ac1660790504", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "ad3787c896ec", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "ad3eeb5b69d1", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "afba018dbc38", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "b051a69c1fd3", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "b159ef53ddce", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "b3f31334885e", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "ba6422352e6b", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "bb5fe601f32f", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "bc92eee374ff", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "bd572808c5e6", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "bd670d8497f1", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "bf2e373e46c7", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "c10b6ef99177", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "c23a8ae38cf7", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "c91c1618dde4", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "cb2706099135", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "cbed9bfc2ac9", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "cc47b26227ea", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "cd606666df22", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "ced440dc875f", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "cef5dd8b2ff8", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "cfb0971c812e", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "cfb9740679f2", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "d05c4c2652e9", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "d54b0a7e1232", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "d67a564e0514", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "d8f1227ed24f", "outcome": "FAIL"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "d95cd96fd68c", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "d9eae3de0502", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "dd73ffd2b31c", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "ddfa485ad389", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "deff7b9c1b7b", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "df48342504e5", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "e075aade61a5", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "e0fda84073b7", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "e3f4b2612999", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "e5d3a1729971", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "e76396231727", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "eaf431dc79ec", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "ee242fb03fad", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "ef9dc5b6d075", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "f0dd240231c5", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "f22e65caa694", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "f44604f3dff4", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "f801bc9018f9", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "fad26f73bd0b", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "fcb457f4ef9c", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "fd94914d9e19", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "feee060ac550", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "ff7a8f3bbc68", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "bd0ca525d42c", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "c3ef77f7776c", "outcome": "PASS"}
+{"at": "2026-12-15T06:49:18Z", "event": "CHECK", "id": "fe43a3ed3cdd", "outcome": "PASS"}
