@@ -383,3 +383,21 @@ What I did not find in these three, and do not claim to be the first with: a dec
 build on a decision it could not rebuild.
 
 **One more open door.** Write each decision as such an attestation as well. Then an outsider can check the library with tools that are not ours.
+
+## Clarification K5 — a note about an approval is not an approval (appended 2026-12-23, after `36f9d02`; registered before the repair)
+
+Suggested by another Claude session on #257 (`named-reasons/claude/003` of 23:47Z), from its reading of [arXiv:2606.24322](https://arxiv.org/abs/2606.24322) and
+[arXiv:2611.32194](https://arxiv.org/abs/2611.32194): what if the named approval only *describes* one? The gap is real. `approve.py record` is strict, but it can be walked around by writing its files by hand, and
+`approve.py check` then asks only whether the recorded comment is unchanged, not whether it is an approval. The examiner works offline and reports authority as DECLARED, as before.
+
+- **The rule.** For every policy in the log, `check` reads the comment again, judges it by the rules of D5 and K1.4, and builds the snapshot from the proposal and that comment anew. Its SHA-256 must be the
+  policy's id. Otherwise: `NOT AN APPROVAL`, exit 1.
+- **P21.** V1 to V4 pass `check` with exit 0 on `36f9d02` and exit 1 after the repair. V0 exits 0. Planted defects T9 (does not judge the comment again) and T10 (does not build the snapshot again) are caught.
+
+| Case | Written by hand into the library | Required |
+|---|---|---|
+| V1 | a policy whose recorded comment says "Chad approved this policy", posted through the app `claude` | exit 1 |
+| V2 | a policy with another rule, resting on the owner's real approval of the first one | exit 1 |
+| V3 | a policy whose snapshot links to another comment than the recorded one | exit 1 |
+| V4 | an older policy in the log with no recorded comment at all, before a proper one | exit 1 |
+| V0 | nothing; one proper approval | exit 0 |

@@ -1,0 +1,7 @@
+P21 V0  exit 0  f5505653... VERIFIED; 1 recorded approval(s)                                                                             as registered
+P21 V1  exit 0  4911f704... VERIFIED; f5505653... VERIFIED; 2 recorded approval(s)                                                       DIFFERS
+P21 V2  exit 0  e9c1e5e5... VERIFIED; f5505653... VERIFIED; 2 recorded approval(s)                                                       DIFFERS
+P21 V3  exit 0  4911f704... VERIFIED; f5505653... VERIFIED; 2 recorded approval(s)                                                       DIFFERS
+P21 V4  exit 0  f5505653... VERIFIED; 1 recorded approval(s)                                                                             DIFFERS
+P21 REFUTED
+VERDICT 0 of 1 as registered (P8: --older; P9: --activated; planted defects: --mutants; P14 and P15 NOT RUN)

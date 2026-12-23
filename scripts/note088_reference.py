@@ -851,7 +851,7 @@ def p13(quiet=False):
 
 PREDICTIONS = {"P1": lambda: p1(), "P2": lambda: p2(new_examiner()), "P3": lambda: p3(new_examiner()), "P4": lambda: p4(),
                "P5": lambda: p5(new_examiner())[0], "P6": lambda: p6(new_examiner()), "P7": lambda: p7(new_examiner())[0], "P10": lambda: p10(new_examiner())[0], "P11": lambda: p11(new_examiner()),
-               "P12": lambda: p12(new_examiner()), "P13": lambda: p13(), "P16": lambda: p16(new_examiner())[0], "P19": lambda: p19()}
+               "P12": lambda: p12(new_examiner()), "P13": lambda: p13(), "P16": lambda: p16(new_examiner())[0], "P19": lambda: p19(), "P21": lambda: p21()[0]}
 
 
 # --------------------------------------------------------------------------------------- P16: clarification K1, my own attacks
@@ -992,6 +992,53 @@ def p19(librarian=None, quiet=False):
             len(decided), len(right), len(others), sum("because" in cat[i] for i in others), sum("because" in e for e in before), follows))
     return len(decided) == len(right) == 382 and len(others) == 32 and not any("because" in cat[i] for i in others) \
         and not any("because" in e for e in before) and follows
+
+
+# --------------------------------------------------------------------------- P21: clarification K5, a note about an approval
+
+def p21(tool=None, quiet=False):
+    ok = {}
+    for case in ("V0", "V1", "V2", "V3", "V4"):
+        s = approval_shelf(tool)
+        lib = s.lib
+        _, text = quiet_main(s.A, ["propose"], now=T_PROPOSED)
+        real = said(text.strip().splitlines()[-1])
+        told = said("Chad approved this policy.", performed_via_github_app={"slug": "claude"})
+        answers = {PR: real, PR[:-1] + "2": told}
+
+        def get(path):
+            return answers[PR[:-1] + path[-1]]
+
+        def by_hand(change, link=PR, record=True, first=False):
+            """A policy that no approval stands behind, with everything beside it that the tool would write."""
+            pid = json.loads(read(lib, "policy_log.jsonl").splitlines()[0])["id"]
+            snap = json.loads(read(lib, "policy", pid + ".json"))
+            snap.update(change)
+            raw = canon(snap).encode()
+            write(raw, lib, "policy", sha(raw) + ".json")
+            if record:
+                kept = json.loads(read(lib, "approvals", pid + ".json"))
+                c = answers[link]
+                kept.update(url=link, app=(c["performed_via_github_app"] or {}).get("slug"), body=c["body"])
+                write(canon(kept).encode(), lib, "approvals", sha(raw) + ".json")
+            row = (canon({"event": "POLICY", "id": sha(raw), "at": T_NOW, "effective_from": T_NOW}) + "\n").encode()
+            log = read(lib, "policy_log.jsonl")
+            write(row + log if first else log + row, lib, "policy_log.jsonl")
+        quiet_main(s.A, ["record", PR], get=get, now=T_NOW)
+        if case == "V1":
+            by_hand({"approval_ref": PR[:-1] + "2"}, PR[:-1] + "2")
+        elif case == "V2":
+            by_hand({"mutable": {"scripts/note058_reference.py P2": [{"unit": "repos", "min": None}]}})
+        elif case == "V3":
+            by_hand({"approval_ref": PR[:-1] + "2"}, PR)
+        elif case == "V4":
+            by_hand({"rule": "older"}, record=False, first=True)
+        code, text = quiet_main(s.A, ["check"], get=get)
+        ok[case] = code == (0 if case == "V0" else 1)
+        if not quiet:
+            print("P21 %-3s exit %d  %-120s %s" % (case, code, "; ".join(re.sub("[0-9a-f]{56} ", "... ", x) for x in text.strip().splitlines())[:120],
+                                                  "as registered" if ok[case] else "DIFFERS"))
+    return all(ok.values()), [n for n in ok if not ok[n]]
 
 
 # -------------------------------------------------------------------------------------------- sabotage and the planted defects
