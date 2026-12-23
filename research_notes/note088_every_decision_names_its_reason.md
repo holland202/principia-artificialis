@@ -236,3 +236,28 @@ the field. T7 finds the sentence inside a longer comment. T8 does not look at th
 
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.6), attacking its own build at Chad Edward Holland's direction → human validation: not performed →
 human responsibility: Chad Edward Holland. Review level: direction only.
+
+## Clarification K2 — a rehearsal on live sources (appended 2026-12-23, after `a8a003e`; registered before it is run)
+
+Every run so far replays recorded answers. The real weekly run asks the web, and P15 only happens after an approval. So the whole weekly run is rehearsed
+once on a GitHub runner with live sources (`scripts/note088_rehearsal.py`), in a scratch clone, under a stand-in approval. Nothing is committed or
+pushed.
+
+- **P17.** Crawl, admit, re-check, then the examiner: every decision RECONSTRUCTED, exit 0. The same after a second re-check directly afterwards.
+- **P18.** That second re-check adds a new evidence file for at least half of the web pages on the shelf, although nothing on them that the library asks
+  for has changed: a page's hash covers counters and times too. If so, the cost of evidence grows every week, and storing the hash of the whole page is
+  worth another thought.
+
+Before this registration the script was tried in the container on the repository's own notes only, to see that it runs. The web cannot be reached from there.
+
+## Clarification K3 — the reason on the catalogue slip (appended 2026-12-23, before it is built and before the rehearsal)
+
+The names in the ledger help a program. A visitor of [library.html](../library.html) still sees a stamp and no reason. The catalogue is made by the librarian's own code, which an
+approval names by its hash, so this belongs in before the first approval.
+
+- **The rule.** The fold gives each entry whose latest decision names a policy the field `because`: that decision's `policy`, its `obs`, and for a RESOLVE its
+  `approval_ref`. An entry whose latest decision names none gets no such field, and the page says so in plain words.
+- **P19.** After one full run on the real shelf (stand-in approval, recorded answers): every one of the 382 decided entries has a `because` equal to the names in its last ledger
+  line, and the stored file exists. The other 32 have none. On the committed ledger no entry has one, and every older digest stays as recorded. Planted defect L16, the fold
+  keeps the first reason instead of the latest, is caught.
+- **To look at, not scored:** the page in a browser, with and without reasons.

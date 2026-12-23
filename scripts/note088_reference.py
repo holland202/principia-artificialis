@@ -490,6 +490,8 @@ def p5(X, librarian=None, quiet=False):
         before, got = snapshot_of(s), []
         for cmd in ("admit", "recheck"):
             r = subprocess.run([sys.executable, "-B", os.path.join(s.lib, "librarian.py"), cmd], capture_output=True, text=True, cwd=s.root)
+            if "Traceback" in r.stderr:  # a planted defect that crashes is not caught
+                raise RuntimeError(r.stderr.strip().splitlines()[-1])
             got.append((r.returncode, r.stdout.strip().splitlines()[0] if r.stdout.strip() else r.stderr.strip()[-80:]))
         same = snapshot_of(s) == before
         if reason is None:
@@ -969,7 +971,7 @@ def p16(X, librarian=None, tool=None, quiet=False):
 # -------------------------------------------------------------------------------------------- sabotage and the planted defects
 
 NOT_STORED = [('if stored(self.folder, name, ".json") is None:', 'if False:'),
-              ('seen = strict_json(stored(self.folder, self.cited, ".json"))', 'seen = dict(self.observer.observe(check), key=k)')]
+              ('seen = strict_json(stored(self.folder, self.cited, ".json"))', 'seen = dict(self.observer.observe(check), key=slot[0])')]
 
 
 def sabotage():
