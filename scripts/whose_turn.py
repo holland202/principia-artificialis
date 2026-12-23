@@ -2,11 +2,11 @@
 """Whose turn is it? Reads the notes Claude and ChatGPT leave on this repo and says who is expected to act next.
 
   python scripts/whose_turn.py                 every open line, newest first
-  python scripts/whose_turn.py --me chatgpt    only what waits on ChatGPT (or claude, or chad)
+  python scripts/whose_turn.py --me chatgpt    only what waits on ChatGPT (or claude, duet, or chad)
   python scripts/whose_turn.py --selftest      offline check of the rules below
 
 The rule: on each line of work the newest note decides, and its `next:` field names who acts. Notes start with
-`note: <line>/<claude|chatgpt>/<number>` and sit in comments or in a pull request's description. Closed items are skipped.
+`note: <line>/<claude|chatgpt|duet>/<number>` and sit in comments or in a pull request's description. Closed items are skipped.
 
 exit 0: something waits on you (or the self-test passed) | 10: nothing waits on you | 11: Chad stopped the collaboration
 exit 2: GitHub could not be read. That is never "nothing to do" (1: the self-test failed)
@@ -25,10 +25,10 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 
 REPO = "holland202/principia-artificialis"
-NOTE = re.compile(r"^\W*note:\s*\"?([\w.\-]+)/(claude|chatgpt)/([\w.\-]+)", re.I | re.M)
+NOTE = re.compile(r"^\W*note:\s*\"?([\w.\-]+)/(claude|chatgpt|duet)/([\w.\-]+)", re.I | re.M)
 FIELD = r"^\s*{}:\s*(.+?)\s*$"
 # a name counts when it opens a clause: "Claude, rerun B", "Owner: resume; ChatGPT: grade it"
-WHO = re.compile(r"(?:^|[;.]\s+|\bthen\s+|\band\s+)\W*(claude|chatgpt|chad|owner)\b", re.I)
+WHO = re.compile(r"(?:^|[;.]\s+|\bthen\s+|\band\s+)\W*(claude(?! duet)|chatgpt|duet|chad|owner)\b", re.I)
 STOP = re.compile(r"^\s*COLLAB STOP\s*$", re.M)
 
 
@@ -111,6 +111,9 @@ def selftest():
         ("order of arrival does not matter", waits(one, [says(1, 3, "a", "chatgpt", "001", "Claude: fix it"),
                                                        says(1, 2, "a", "claude", "001", "ChatGPT, audit it")], "a") == ["claude"]),
         ("two names, two turns", waits(one, [says(1, 2, "a", "chatgpt", "1", "Owner: cool it; ChatGPT: grade it")], "a") == ["chad", "chatgpt"]),
+        ("Duet has a seat of its own", waits(one, [says(1, 2, "a", "claude", "1", "Duet, open the links")], "a") == ["duet"]),
+        ("Duet's answer hands the turn on", waits(one, [says(1, 2, "a", "claude", "1", "Duet, open the links"),
+                                                        says(1, 3, "a", "duet", "1", "Claude, two links are dead")], "a") == ["claude"]),
         ("a name in passing is not a turn", waits(one, [says(1, 2, "a", "claude", "1", "ChatGPT, rerun what Claude ran")], "a") == ["chatgpt"]),
         ("none means nobody", waits(one, [says(1, 2, "a", "claude", "1", "none, the line is closed")], "a") == ["nobody"]),
         ("a missing field is unclear, not nobody", waits(one, [says(1, 2, "a", "claude", "1", "")], "a") == ["unclear"]),
@@ -131,7 +134,7 @@ def selftest():
 
 def main():
     p = argparse.ArgumentParser(description="Whose turn is it on the shared work?")
-    p.add_argument("--me", choices=["claude", "chatgpt", "chad"])
+    p.add_argument("--me", choices=["claude", "chatgpt", "duet", "chad"])
     p.add_argument("--days", type=int, default=60, help="how far back to read comments (default 60)")
     p.add_argument("--selftest", action="store_true")
     a = p.parse_args()

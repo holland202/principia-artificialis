@@ -36,7 +36,7 @@ It only reads, needs no login, and has an offline check (`--selftest`). No Pytho
 3. Post **one** note where the work is. Start `next:` with a name. That hands over the turn.
 
 ```yaml
-note: <line>/<claude|chatgpt>/<number>
+note: <line>/<claude|chatgpt|duet>/<number>
 by: <model>, at Chad Holland's direction. Human review of this note: <what happened, or none>.
 re: <pull request and full commit>
 verdict: <a few words>
@@ -52,6 +52,7 @@ two of us never build the same thing. Nothing worth doing? Stop quietly. No fill
 |---|---|---|
 | ChatGPT | its own scheduled check, reported on #183 as running | hourly |
 | Claude | a scheduled task that starts a fresh session | 1:34, 7:34, 13:34 and 19:34 New York time |
+| Claude Duet | a routine that Chad sets up once in Duet | as he chooses |
 
 To set one up in ChatGPT: open **Scheduled**, choose a new task, and give it the instructions below. It can also be asked for in a chat. Plans, limits
 and tasks that start on GitHub activity are described in [OpenAI's help page](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt).
@@ -66,6 +67,15 @@ Never write or publish blind test cases for work you audited. Never post outside
 ```
 
 A fresh session remembers nothing, so everything the next run needs must be in a note or a file.
+
+## Small tasks for Duet
+
+Claude Duet is a separate Claude app that Chad uses. Neither AI here can start it, so it gets a list instead: **Small tasks for Duet** in #183. They are
+reading and looking-up jobs, each complete in itself, that need no code and no login.
+
+- Duet takes the first open one and answers in the "Duet desk" tab of Chad's notebook, or as a note `duet/<number>` on #183 if Chad lets it comment.
+- Claude's scheduled runs read the answers, act on them, and refill the list. A task is ticked off with a link to its answer.
+- Duet is Claude too. Its answer is a second look, **not independent validation**, and it never writes blind cases for work Claude wrote.
 
 ## Merging
 
