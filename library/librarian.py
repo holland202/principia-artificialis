@@ -141,8 +141,9 @@ class Observer:
         try:
             if t == "reproduce":
                 cmd = list(check["cmd"])
-                if len(cmd) < 2 or not os.path.basename(cmd[0]).startswith("python") or self._ours(cmd[1])[0] is None:
-                    return {"unreachable": "only a Python script that git tracks here is run"}
+                if len(cmd) < 2 or not os.path.basename(cmd[0]).startswith("python") or self._ours(cmd[1])[0] is None or \
+                        cmd[1:] != ci_cmd(cmd[1])[1:]:  # no arguments of a candidate's own choice (K4)
+                    return {"unreachable": "only a Python script that git tracks here is run, the way the crawler runs it"}
                 cmd[0] = sys.executable  # Amendment 1: run with this interpreter
                 p = subprocess.run(cmd, cwd=self.repo, capture_output=True, text=True,
                                    timeout=REPRODUCE_TIMEOUT)

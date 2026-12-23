@@ -1,6 +1,6 @@
 # Note #088 — Every decision names its reason: the rule in force, the evidence seen, the approval behind it
 
-**Status:** Draft, verified reference code — built and self-tested on 2026-12-23, **not in force**. P8 REFUTED (kept). ⚠ The proposed field table and the switch wait for Chad Holland.
+**Status:** Draft, verified reference code — built and self-tested on 2026-12-23, **not in force**. P8 and P18 REFUTED (kept). ⚠ The proposed field table and the switch wait for Chad Holland.
 **Theme:** AI governance / Evidence and authority / Veritas Library
 **Author:** Claude (Anthropic, Opus 5.6), at Chad Edward Holland's direction. Review level: direction only.
 **Builds on:**
@@ -311,7 +311,7 @@ P19 382 entries decided in this run, 382 show the names of their last decision; 
 | P12 a stopped run leaves no loose end | HELD, 12 stops |
 | P13 the rival: git | HELD: all 64 file decisions rebuilt, none of the 303 web ones |
 | P16 the six holes of K1 | HELD after the repair (`k1_before.txt` is the run before it) |
-| P17, P18 the rehearsal on live sources | RUNNING on GitHub when this was written; reported below |
+| P17, P18 the rehearsal on live sources | P17 HELD, P18 **REFUTED**; reported below |
 | P19 the reason on the slip | HELD |
 | Planted defects, 30; sabotage | 30 of 30 caught by a registered case (`mutants.txt`); sabotage exits 1 with 382 MISSING |
 | P14, P15 | NOT RUN |
@@ -327,3 +327,43 @@ later change to the librarian, the examiner, the table or the ledger makes it vo
 
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.6) at Chad Edward Holland's direction → human validation: not performed → human responsibility: Chad Edward Holland. Review
 level: direction only.
+
+## Clarification K4 — arguments are a door too (appended 2026-12-23, after `da7c664`; registered before the repair)
+
+K1.3 still lets a candidate choose the arguments of a tracked script. A script that prints the file its argument names would publish that file. I gave the first 150 tracked
+scripts that read arguments one private file each, and none printed it. Options were not tried, and the next script may. No entry on the shelf uses an argument.
+
+- **K1.3 now reads:** `reproduce` runs only the command that the library's own crawler would run for a script that git tracks here. Anything else is `unreachable`.
+- **P20.** Case C2, a tracked script that prints the file named by its argument, given a private file: UNREACHABLE, and the text is nowhere in the evidence. It fails on `da7c664`
+  and holds after the repair, with C0 and C1 as before. Planted defect L17, any arguments, is caught.
+
+### K4 results (appended 2026-12-23)
+
+Before the repair C2 fails: the private text is in the evidence (`k4_before.txt`). After it, C2 is UNREACHABLE and the text is nowhere, C0 and C1 are as before, and L17 is caught.
+**P20 HELD.** All thirteen predictions of the short run hold again (`run.txt`), and 31 of 31 planted defects are caught (`mutants.txt`). P8 and P9 were run before K4 and not again here; K4
+changes only what a live check may run, and both replay recorded answers.
+
+## Results of the rehearsal on live sources (appended 2026-12-23; registered as K2 at `6ffb16f`, run at `b1321ff`, before K4)
+
+**What went wrong, first.** **P18 is REFUTED.** I expected at least half of the web pages to need a new evidence file at the second re-check, because a page's hash covers counters too. It was 16 of
+303. So evidence is cheaper than I feared, at least within half an hour. How much a week adds is not measured. And my trial in the container had stopped at my own time limit during the re-check, so
+it had shown less than K2 says: crawl and admission ran, the re-check did not finish.
+
+[The run](https://github.com/holland202/principia-artificialis/actions/runs/51451369938), on a GitHub runner with Python 3.11 (`rehearsal_1.txt`, pasted):
+
+```
+library/librarian.py crawl all               exit 0 in  137 s   hf items without a license tag (skipped): {'model': 1, 'dataset': 16}; candidates 262, new to quarantine 80
+library/librarian.py admit                   exit 0 in  205 s   decided 83 under policy f9ce24a9f7a6; catalog: {"FAILED": 4, "FRESH": 455, "REJECTED": 29, "SUPERSEDED": 4, "UNREACHABLE": 2}
+library/librarian.py recheck                 exit 0 in  914 s   rechecked 459 under policy f9ce24a9f7a6; catalog: {"FAILED": 6, "FRESH": 453, "REJECTED": 29, "SUPERSEDED": 4, "UNREACHABLE": 2}
+library/examiner.py library/examiner_contract.json exit 0 in    0 s   EXIT 0; DIGEST 2034915b405d67e1afebf65d0d21d07126fb1ff2eec6ce08c9c2166a3509a0b4
+evidence of one run: 402 files, 1067447 bytes, the largest 264155
+library/librarian.py recheck                 exit 0 in  911 s   rechecked 459 under policy f9ce24a9f7a6; catalog: {"FAILED": 6, "FRESH": 453, "REJECTED": 29, "SUPERSEDED": 4, "UNREACHABLE": 2}
+library/examiner.py library/examiner_contract.json exit 0 in    0 s   EXIT 0; DIGEST 8f154f1005d77211e1f3ba52e6b5a226c2edf5d86116c227c149194b087f6e4f
+a second re-check added 16 files, 5459 bytes: {'api_field': 16}
+P17 every decision rebuilt from stored files, twice: HELD
+```
+
+**P17 HELD:** 83 and 459 decisions on live sources, then 459 more, all rebuilt by the examiner from stored files alone. The approval was a stand-in, so this is not P15.
+
+**Provenance (M13), K1 to K4 and both results.** Claude (Anthropic, Claude Opus 5.6) at Chad Edward Holland's direction → human validation: not performed → human responsibility: Chad Edward
+Holland. Review level: direction only.

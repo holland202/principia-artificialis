@@ -2,7 +2,7 @@
 
   python scripts/note088_reference.py              P1 to P7, P10 to P13, P16, P19, then VERDICT; exit 0 only if all hold
   python scripts/note088_reference.py --sabotage   the librarian names evidence it does not store; must exit 1
-  python scripts/note088_reference.py --mutants    the 30 planted defects; exit 0 only if all are caught
+  python scripts/note088_reference.py --mutants    the 31 planted defects; exit 0 only if all are caught
   python scripts/note088_reference.py --older      P8: every recorded digest of note082 again (minutes)
   python scripts/note088_reference.py --activated  P9: the library's CI steps in a clone with the rule turned on (minutes)
 
@@ -879,9 +879,10 @@ def repo_shelf(librarian=None):
     write(SECRET.encode(), outside, "private.txt")
     write(b"this is a guide to the shelf\n", s.root, DOC)
     write(("print(%r)\n" % FIVE).encode(), s.root, "scripts", "k.py")
+    write(b"import sys\nprint(open(sys.argv[1]).read())\n", s.root, "scripts", "show.py")
     write(SECRET.encode(), s.root, "untracked.txt")
     os.symlink(os.path.join(outside, "private.txt"), os.path.join(s.root, "link.txt"))
-    for cmd in (["init", "-q"], ["config", "user.name", "a guide MARK-THAT-MUST-NOT-BE-PUBLISHED"], ["add", DOC, "scripts/k.py", "link.txt"]):
+    for cmd in (["init", "-q"], ["config", "user.name", "a guide MARK-THAT-MUST-NOT-BE-PUBLISHED"], ["add", DOC, "scripts/k.py", "scripts/show.py", "link.txt"]):
         subprocess.run(["git"] + cmd, cwd=s.root, check=True)
     s.outside = outside
     return s
@@ -925,15 +926,16 @@ def p16(X, librarian=None, tool=None, quiet=False):
     ran = os.path.join(s.root, "ran.txt")
     cands["C0"] = candidate("finding", "C0", {"type": "reproduce", "cmd": ["python", "scripts/k.py"], "expect_line": FIVE})
     cands["C1"] = candidate("finding", "C1", {"type": "reproduce", "cmd": ["python", "-c", "open(%r, 'w'); print(%r)" % (ran, FIVE)], "expect_line": FIVE})
+    cands["C2"] = candidate("finding", "C2", {"type": "reproduce", "cmd": ["python", "scripts/show.py", os.path.join(s.outside, "private.txt")], "expect_line": FIVE})
     s.add(*quarantine(s.L, cands))
     got = outcomes(s.step("admit_pending", s.L.Observer(repo=s.root)), ids(s.L, cands))
     rows, code, _ = s.examine(X)
     kept = evidence_text(s)
     for c in sorted(cands):
         want = {"S0": "ADMIT", "S6": "REJECT_CHECK_FAILED", "C0": "ADMIT"}.get(c, "CHECK UNREACHABLE")
-        quiet_too = "MARK-THAT" not in kept if c in ("S1", "S2", "S3", "S4", "S5") else not os.path.exists(ran) if c == "C1" else True
+        quiet_too = "MARK-THAT" not in kept if c in ("S1", "S2", "S3", "S4", "S5", "C2") else not os.path.exists(ran) if c == "C1" else True
         note(c, got[c] == want and quiet_too and code == 0, "%s; %s" % (got[c], {
-            "S": "private text in the evidence: %s" % ("MARK-THAT" in kept), "C": "" if c == "C0" else "the command ran: %s" % os.path.exists(ran)}[c[0]]))
+            "S": "private text in the evidence: %s" % ("MARK-THAT" in kept), "C": {"C0": "", "C1": "the command ran: %s" % os.path.exists(ran), "C2": "private text in the evidence: %s" % ("MARK-THAT" in kept)}.get(c)}[c[0]]))
 
     # Z: evidence without end
     s = Shelf(b"", 0, librarian).approve()
@@ -1050,7 +1052,10 @@ MUTANTS = [  # registered in note 088
     ("L13 reads files git does not track", "librarian", [
         ('return real if inside and os.path.relpath(real, root) in self._tracked else None,', 'return real,')]),
     ("L14 runs any command", "librarian", [
-        ('if len(cmd) < 2 or not os.path.basename(cmd[0]).startswith("python") or self._ours(cmd[1])[0] is None:', "if False:")]),
+        ('if len(cmd) < 2 or not os.path.basename(cmd[0]).startswith("python") or self._ours(cmd[1])[0] is None or \\\n'
+         '                        cmd[1:] != ci_cmd(cmd[1])[1:]:', "if False:")]),
+    ("L17 accepts any arguments", "librarian", [
+        ('self._ours(cmd[1])[0] is None or \\\n                        cmd[1:] != ci_cmd(cmd[1])[1:]:', 'self._ours(cmd[1])[0] is None:')]),
     ("L15 keeps evidence of any size", "librarian", [("if text is None or len(text) > MAX_EVIDENCE:", "if text is None:")]),
     ("L16 keeps the first reason, not the latest", "librarian", [
         ('        e.pop("because", None)\n        if "policy" in ev:', '        if "policy" in ev and "because" not in e:')]),

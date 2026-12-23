@@ -1,5 +1,5 @@
 L1 names the newest log line whatever its date       caught by P5 (F3); P11 (differs)
-L2 counts one log line too few                       caught by P2 (differs); P3 (differs); P7 (honest, unstorable, E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, ER); P5 (F0); P12 (differs); P16 (W, C0, C1, S0, S1, S2, S3, S4, S5, S6, Z1)
+L2 counts one log line too few                       caught by P2 (differs); P3 (differs); P7 (honest, unstorable, E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, ER); P5 (F0); P12 (differs); P16 (W, C0, C1, C2, S0, S1, S2, S3, S4, S5, S6, Z1)
 L3 judges what it saw, not what it stored            caught by P7 (unstorable); P16 (Z1)
 L4 leaves SUPERSEDE unpinned                         caught by P7 (honest, E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, ER)   [and P19: crash KeyError]
 L5 reads library/mutable.json                        caught by P7 (honest, E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, ER)
@@ -21,11 +21,12 @@ T4 accepts any account                               caught by P10 (A4)
 T5 skips the ledger's length                         caught by P10 (A0, A11)
 T6 reads a missing app field as by hand              caught by P10 (A3)
 L12 remembers one answer per page                    caught by P2 (differs); P3 (differs); P7 (honest, E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, ER); P12 (differs); P16 (W)
-L13 reads files git does not track                   caught by P16 (C1, S1, S2, S3, S4, S5)
-L14 runs any command                                 caught by P16 (C1)
+L13 reads files git does not track                   caught by P16 (C2, S1, S2, S3, S4, S5)
+L14 runs any command                                 caught by P16 (C1, C2, S1, S2, S3, S4, S5)
+L17 accepts any arguments                            caught by P16 (C2, S1, S2, S3, S4, S5)
 L15 keeps evidence of any size                       caught by P16 (Z1)
 L16 keeps the first reason, not the latest           caught by P19 (differs)
 X6 does not compare the field                        caught by P7 (E11)
 T7 finds the sentence inside a longer comment        caught by P10 (A7, A8, A9, A16); P16 (H1, H2)
 T8 does not look at the examiner again               caught by P16 (J1)
-planted defects caught 30 of 30
+planted defects caught 31 of 31

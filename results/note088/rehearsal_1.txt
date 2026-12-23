@@ -1,0 +1,23 @@
+stand-in approval at 2026-12-23T22:17:37Z: exit 0
+commit b1321ff, Python 3.11.18
+library/librarian.py crawl all               exit 0 in  137 s   hf items without a license tag (skipped): {'model': 1, 'dataset': 16}; candidates 262, new to quarantine 80
+library/librarian.py admit                   exit 0 in  205 s   decided 83 under policy f9ce24a9f7a6; catalog: {"FAILED": 4, "FRESH": 455, "REJECTED": 29, "SUPERSEDED": 4, "UNREACHABLE": 2}
+library/librarian.py recheck                 exit 0 in  914 s   rechecked 459 under policy f9ce24a9f7a6; catalog: {"FAILED": 6, "FRESH": 453, "REJECTED": 29, "SUPERSEDED": 4, "UNREACHABLE": 2}
+library/librarian.py fold                    exit 0 in    0 s   catalog: {"FAILED": 6, "FRESH": 453, "REJECTED": 29, "SUPERSEDED": 4, "UNREACHABLE": 2}
+library/examiner.py library/examiner_contract.json exit 0 in    0 s   EXIT 0; DIGEST 2034915b405d67e1afebf65d0d21d07126fb1ff2eec6ce08c9c2166a3509a0b4
+evidence of one run: 402 files, 1067447 bytes, the largest 264155
+   api_field      ADMIT                          63
+   api_field      CHECK FAIL                     6
+   api_field      CHECK PASS                     294
+   api_field      CHECK UNREACHABLE              2
+   file_contains  ADMIT                          2
+   file_contains  CHECK PASS                     65
+   reproduce      ADMIT                          15
+   reproduce      CHECK PASS                     94
+   reproduce      SUPERSEDE                      1
+new candidates: {'file_contains': 2, 'reproduce': 15, 'api_field': 63}
+library/librarian.py recheck                 exit 0 in  911 s   rechecked 459 under policy f9ce24a9f7a6; catalog: {"FAILED": 6, "FRESH": 453, "REJECTED": 29, "SUPERSEDED": 4, "UNREACHABLE": 2}
+library/examiner.py library/examiner_contract.json exit 0 in    0 s   EXIT 0; DIGEST 8f154f1005d77211e1f3ba52e6b5a226c2edf5d86116c227c149194b087f6e4f
+a second re-check added 16 files, 5459 bytes: {'api_field': 16}
+exit codes [0, 0, 0, 0, 0, 0, 0, 0]; web pages on the shelf 303
+P17 every decision rebuilt from stored files, twice: HELD
