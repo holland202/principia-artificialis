@@ -121,3 +121,8 @@ jobs:
           python scripts/note082_a9.py --mutants
           python scripts/note082_a9.py --attack
           set +e; python scripts/note082_a9.py --selftest --sabotage; test "$?" -eq 1 || exit 1
+      - name: Amendments 7-9 full replays hold on the ledger as registered, whatever has been landed since
+        run: |
+          python scripts/note082_a7.py
+          python scripts/note082_a8.py
+          python scripts/note082_a9.py
