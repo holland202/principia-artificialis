@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest]  # macOS was tried on 2026-12-23: GitHub had no Mac runner to give, so Mac is NOT RUN
         python: ['3.11', '3.14']
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
@@ -43,5 +43,9 @@ jobs:
           grep -q 'P5 REFUTED' "$RUNNER_TEMP/sabotage.txt"
       - name: Attack round, outcomes as recorded
         run: python experiments/pa_coverup_001/attacks.py --sv sv
-      - name: Blind-test scorer and gate, self-test only (no blind history is in this repository)
+      - name: Blind-test scorer and gate, self-test only
         run: python experiments/pa_coverup_001/blind.py --selftest
+      - name: The used set gives the recorded score (EXPLORATORY; it is not the blind test P12)
+        run: |
+          python experiments/pa_coverup_001/blind.py experiments/pa_coverup_001/used_set_2026-12-23.json \
+            --sha256 9cb66469a0532c4c0b64c90b7f4e6658f343cdc6993f2ce44fc73d4d4457bfde | diff - results/PA-COVERUP-001/used_set_score.txt

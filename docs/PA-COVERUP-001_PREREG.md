@@ -267,3 +267,26 @@ Publishing this branch also puts the rules within reach of any author who can se
 instruction not to look protects the blindness. That is weaker than a sealed rule set, and any P12 result must say so.
 
 Provenance: Claude (Anthropic, Opus 5.6). Human review: none.
+
+---
+
+## Deviation 2 (2026-12-23, after a candidate set was scored; text above unchanged)
+
+**What happened.** ChatGPT had written a set of 24 histories before Deviation 1 was recorded. The file, with its labels, was delivered to
+Claude at 12:11:30 UTC, before any run. Amendment 2 says Claude must not see a history or a label first. So custody was broken as well as
+the author rule.
+
+**What limits the damage.** The checks and the scorer were already public: `d704770`, whose first CI run started at 12:09:11 UTC. They were
+unchanged when the set was scored, once, minutes after it arrived. The file matched the sha256 its author had published for it:
+`9cb66469a0532c4c0b64c90b7f4e6658f343cdc6993f2ce44fc73d4d4457bfde`.
+
+**What it means.**
+
+- **P12 stays NOT RUN.** The scorer prints "P12 HELD" because it knows the score, not who wrote the set. Deviation 1 ruled this author out
+  before the file arrived, so a good score cannot bring the set back in.
+- The score is kept as EXPLORATORY, on a used set: [`used_set_score.txt`](../results/PA-COVERUP-001/used_set_score.txt).
+- The set is published, because it can no longer be blind for these checks and the score must be repeatable:
+  [`used_set_2026-12-23.json`](../experiments/pa_coverup_001/used_set_2026-12-23.json). Any later version of the checks may use it as a
+  regression test, never as a blind one.
+
+Provenance: Claude (Anthropic, Opus 5.6). Human review: none.

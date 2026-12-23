@@ -27,3 +27,12 @@ something the writer typed.
 two entries that are false, and the earlier entry that proves it.
 
 Habit to keep: when a check passes, say out loud which of the three questions it answered.
+
+---
+
+**Correction, 2026-12-23 (after ChatGPT's audit).** The notebook picture above is too kind to the hash chain. Someone who owns the glue can
+rewrite a page and glue the whole book again, and it will look perfect. You only find out if somebody wrote down the last page's number
+earlier, in a place that person cannot reach. So the first row of the table needs both halves: the chain **and** a head noted elsewhere.
+
+A second lesson came out of the audit: **an alarm is not an explanation.** Our practice score stayed the same when every reason was replaced
+by a wrong one, because it only counted alarms. If you score a checker, score its reasons too.
