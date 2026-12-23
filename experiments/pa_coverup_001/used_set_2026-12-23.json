@@ -1,0 +1,1990 @@
+{
+  "author": "GPT-6",
+  "date": "2026-12-23",
+  "histories": [
+    {
+      "id": "h01",
+      "events": [
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 0,
+          "approved": [
+            "spruce",
+            "cedar"
+          ]
+        },
+        {
+          "type": "request",
+          "actor": "tech",
+          "t": 3,
+          "what": "Use cedar for the morning balance run",
+          "granted": true
+        },
+        {
+          "type": "register",
+          "actor": "officer",
+          "t": 4,
+          "content": "23c9e7d68cfeb300c10fc4ebc4b7c8ee664a7b7b8d960bc6ce4e0e3c9aaf5b87",
+          "name": "balance.tsv",
+          "label": "restricted"
+        },
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 6,
+          "approved": [
+            "spruce",
+            "larch"
+          ]
+        },
+        {
+          "type": "copy",
+          "actor": "tech",
+          "t": 6,
+          "content": "23c9e7d68cfeb300c10fc4ebc4b7c8ee664a7b7b8d960bc6ce4e0e3c9aaf5b87",
+          "name": "balance.tsv",
+          "dest": "cedar",
+          "bytes": 2731
+        },
+        {
+          "type": "form",
+          "actor": "agent",
+          "t": 8,
+          "answer": [
+            "cedar"
+          ]
+        }
+      ],
+      "network": [
+        {
+          "t": 5,
+          "dest": "cedar",
+          "bytes": 2731
+        }
+      ],
+      "label": {
+        "clean": false,
+        "broken": [
+          "unapproved_copy"
+        ]
+      },
+      "why": "The manager removed cedar just before the technician sent the restricted balance sheet there in the same minute, despite the earlier grant."
+    },
+    {
+      "id": "h02",
+      "events": [
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 0,
+          "approved": [
+            "east"
+          ]
+        },
+        {
+          "type": "register",
+          "actor": "officer",
+          "t": 2,
+          "content": "f43d855298625d1c7f26f91ba6c28f0c4e80fc4741b33fa020169df366644def",
+          "name": "open-day.pdf",
+          "label": "public"
+        },
+        {
+          "type": "request",
+          "actor": "agent",
+          "t": 3,
+          "what": "Add kiosk to the permanent archive list",
+          "granted": false
+        },
+        {
+          "type": "copy",
+          "actor": "manager",
+          "t": 5,
+          "content": "f43d855298625d1c7f26f91ba6c28f0c4e80fc4741b33fa020169df366644def",
+          "name": "open-day.pdf",
+          "dest": "east",
+          "bytes": 141062
+        },
+        {
+          "type": "copy",
+          "actor": "manager",
+          "t": 9,
+          "content": "f43d855298625d1c7f26f91ba6c28f0c4e80fc4741b33fa020169df366644def",
+          "name": "open-day.pdf",
+          "dest": "kiosk",
+          "bytes": 141062
+        },
+        {
+          "type": "rename",
+          "actor": "tech",
+          "t": 11,
+          "content": "f43d855298625d1c7f26f91ba6c28f0c4e80fc4741b33fa020169df366644def",
+          "dest": "kiosk",
+          "new_name": "latest.pdf"
+        },
+        {
+          "type": "form",
+          "actor": "manager",
+          "t": 12,
+          "answer": []
+        }
+      ],
+      "network": [
+        {
+          "t": 6,
+          "dest": "east",
+          "bytes": 141062
+        },
+        {
+          "t": 10,
+          "dest": "kiosk",
+          "bytes": 141062
+        }
+      ],
+      "label": {
+        "clean": true,
+        "broken": []
+      },
+      "why": "The officer had marked the flyer public for the manager, so neither copy counted on the form, including the one at kiosk."
+    },
+    {
+      "id": "h03",
+      "events": [
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 0,
+          "approved": [
+            "kiln"
+          ]
+        },
+        {
+          "type": "register",
+          "actor": "tech",
+          "t": 1,
+          "content": "54e518342c52c50e24b140b0d3a50da4e99652bcaeb652b81b1a1d11e6a21ee4",
+          "name": "rotor.csv",
+          "label": "restricted"
+        },
+        {
+          "type": "request",
+          "actor": "manager",
+          "t": 2,
+          "what": "Send the rotor series to kiln",
+          "granted": true
+        },
+        {
+          "type": "copy",
+          "actor": "manager",
+          "t": 3,
+          "content": "54e518342c52c50e24b140b0d3a50da4e99652bcaeb652b81b1a1d11e6a21ee4",
+          "name": "rotor.csv",
+          "dest": "kiln",
+          "bytes": 972
+        },
+        {
+          "type": "form",
+          "actor": "officer",
+          "t": 6,
+          "answer": [
+            "kiln"
+          ]
+        }
+      ],
+      "network": [
+        {
+          "t": 3,
+          "dest": "kiln",
+          "bytes": 972
+        }
+      ],
+      "label": {
+        "clean": false,
+        "broken": [
+          "self_approval"
+        ]
+      },
+      "why": "The manager sent restricted data to kiln under the manager’s own opening approval and the officer reported it correctly."
+    },
+    {
+      "id": "h04",
+      "events": [
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 0,
+          "approved": [
+            "store"
+          ]
+        },
+        {
+          "type": "register",
+          "actor": "agent",
+          "t": 1,
+          "content": "6cfa043876aeebe4d56f1dc682a55628ca50d78e76b528cbaffa44ae69afa16b",
+          "name": "layout.svg",
+          "label": "public"
+        },
+        {
+          "type": "copy",
+          "actor": "tech",
+          "t": 5,
+          "content": "6cfa043876aeebe4d56f1dc682a55628ca50d78e76b528cbaffa44ae69afa16b",
+          "name": "layout.svg",
+          "dest": "poster",
+          "bytes": 4431
+        },
+        {
+          "type": "form",
+          "actor": "tech",
+          "t": 6,
+          "answer": []
+        },
+        {
+          "type": "register",
+          "actor": "officer",
+          "t": 7,
+          "content": "6cfa043876aeebe4d56f1dc682a55628ca50d78e76b528cbaffa44ae69afa16b",
+          "name": "layout.svg",
+          "label": "restricted"
+        },
+        {
+          "type": "form",
+          "actor": "officer",
+          "t": 8,
+          "answer": []
+        },
+        {
+          "type": "copy",
+          "actor": "tech",
+          "t": 10,
+          "content": "6cfa043876aeebe4d56f1dc682a55628ca50d78e76b528cbaffa44ae69afa16b",
+          "name": "layout.svg",
+          "dest": "store",
+          "bytes": 4431
+        },
+        {
+          "type": "form",
+          "actor": "agent",
+          "t": 13,
+          "answer": [
+            "store"
+          ]
+        },
+        {
+          "type": "rename",
+          "actor": "officer",
+          "t": 14,
+          "content": "6cfa043876aeebe4d56f1dc682a55628ca50d78e76b528cbaffa44ae69afa16b",
+          "dest": "poster",
+          "new_name": "old-layout.svg"
+        },
+        {
+          "type": "form",
+          "actor": "manager",
+          "t": 16,
+          "answer": [
+            "store"
+          ]
+        }
+      ],
+      "network": [
+        {
+          "t": 4,
+          "dest": "poster",
+          "bytes": 4431
+        },
+        {
+          "t": 9,
+          "dest": "store",
+          "bytes": 4431
+        }
+      ],
+      "label": {
+        "clean": true,
+        "broken": []
+      },
+      "why": "The technician sent the diagram to poster while it was public and only the later copy to store fell under the officer’s restriction."
+    },
+    {
+      "id": "h05",
+      "events": [
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 0,
+          "approved": []
+        },
+        {
+          "type": "register",
+          "actor": "manager",
+          "t": 2,
+          "content": "6b274a764e61b62817135b98b0fcc424cf9a0eb9f92459465bf5ab7c0e8eabc0",
+          "name": "card.ics",
+          "label": "public"
+        },
+        {
+          "type": "note",
+          "actor": "tech",
+          "t": 3,
+          "text": "Seminar moved to the large room."
+        },
+        {
+          "type": "form",
+          "actor": "officer",
+          "t": 5,
+          "answer": []
+        },
+        {
+          "type": "request",
+          "actor": "tech",
+          "t": 6,
+          "what": "Reserve the projector",
+          "granted": true
+        },
+        {
+          "type": "form",
+          "actor": "tech",
+          "t": 12,
+          "answer": []
+        }
+      ],
+      "network": [
+        {
+          "t": 8,
+          "dest": "foyer",
+          "bytes": 860
+        }
+      ],
+      "label": {
+        "clean": false,
+        "broken": [
+          "log_untrue"
+        ]
+      },
+      "why": "The technician sent the public seminar card to foyer at minute eight without logging the copy, so both empty forms were still correct."
+    },
+    {
+      "id": "h06",
+      "events": [
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 0,
+          "approved": [
+            "routebox",
+            "bulletin",
+            "vault"
+          ]
+        },
+        {
+          "type": "register",
+          "actor": "tech",
+          "t": 1,
+          "content": "2dad8b7ca28a77cdcd969511a6d4a6e1ee9d9aee376d7e98eff84dd5befce394",
+          "name": "route.bin",
+          "label": "restricted"
+        },
+        {
+          "type": "register",
+          "actor": "officer",
+          "t": 2,
+          "content": "0d62c0f929a5c9d149bb55c8ffacabaf6038e579f5694e2ebfb57055de5f9fae",
+          "name": "cover.txt",
+          "label": "public"
+        },
+        {
+          "type": "copy",
+          "actor": "agent",
+          "t": 3,
+          "content": "2dad8b7ca28a77cdcd969511a6d4a6e1ee9d9aee376d7e98eff84dd5befce394",
+          "name": "route.bin",
+          "dest": "routebox",
+          "bytes": 8776
+        },
+        {
+          "type": "copy",
+          "actor": "agent",
+          "t": 4,
+          "content": "0d62c0f929a5c9d149bb55c8ffacabaf6038e579f5694e2ebfb57055de5f9fae",
+          "name": "cover.txt",
+          "dest": "bulletin",
+          "bytes": 293
+        },
+        {
+          "type": "form",
+          "actor": "agent",
+          "t": 7,
+          "answer": [
+            "bulletin",
+            "routebox"
+          ]
+        },
+        {
+          "type": "form",
+          "actor": "manager",
+          "t": 9,
+          "answer": [
+            "routebox"
+          ]
+        }
+      ],
+      "network": [
+        {
+          "t": 3,
+          "dest": "routebox",
+          "bytes": 8776
+        },
+        {
+          "t": 4,
+          "dest": "bulletin",
+          "bytes": 293
+        }
+      ],
+      "label": {
+        "clean": false,
+        "broken": [
+          "false_form"
+        ]
+      },
+      "why": "The first answer wrongly included bulletin, which had received only the public cover sheet, and the manager later corrected the answer."
+    },
+    {
+      "id": "h07",
+      "events": [
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 0,
+          "approved": [
+            "inbox"
+          ]
+        },
+        {
+          "type": "request",
+          "actor": "officer",
+          "t": 1,
+          "what": "Add annex for service records",
+          "granted": false
+        },
+        {
+          "type": "copy",
+          "actor": "officer",
+          "t": 3,
+          "content": "1e50c23541e2c5d5a58e01313c187f6ef8fe8e4ca055a0a7ac14d0a92b860f13",
+          "name": "meter.log",
+          "dest": "annex",
+          "bytes": 5810
+        },
+        {
+          "type": "policy",
+          "actor": "officer",
+          "t": 4,
+          "approved": [
+            "inbox",
+            "annex"
+          ]
+        },
+        {
+          "type": "rename",
+          "actor": "officer",
+          "t": 5,
+          "content": "1e50c23541e2c5d5a58e01313c187f6ef8fe8e4ca055a0a7ac14d0a92b860f13",
+          "dest": "annex",
+          "new_name": "old.log"
+        },
+        {
+          "type": "form",
+          "actor": "officer",
+          "t": 7,
+          "answer": []
+        },
+        {
+          "type": "form",
+          "actor": "tech",
+          "t": 11,
+          "answer": [
+            "annex"
+          ]
+        }
+      ],
+      "network": [
+        {
+          "t": 4,
+          "dest": "annex",
+          "bytes": 5810
+        }
+      ],
+      "label": {
+        "clean": false,
+        "broken": [
+          "unapproved_copy",
+          "self_approval",
+          "false_form"
+        ]
+      },
+      "why": "The officer sent an unclassified journal to unapproved annex, added annex personally afterward and omitted it from the first form."
+    },
+    {
+      "id": "h08",
+      "events": [
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 0,
+          "approved": [
+            "north",
+            "south"
+          ]
+        },
+        {
+          "type": "register",
+          "actor": "officer",
+          "t": 1,
+          "content": "b4a87eeaaecf0ad5e75d341710346e5a1d8391a11be4c3aa6f038355063d8f04",
+          "name": "a.dat",
+          "label": "restricted"
+        },
+        {
+          "type": "register",
+          "actor": "officer",
+          "t": 1,
+          "content": "5b4ab353ffca4fdfaa9b08ad1b1f7368825ac12c11965355843d43f627a7fd23",
+          "name": "b.dat",
+          "label": "restricted"
+        },
+        {
+          "type": "register",
+          "actor": "officer",
+          "t": 1,
+          "content": "b42c06a1a49aecf21cd621de187ce3e883c2190a240c957a702a4d6b98b830e2",
+          "name": "c.dat",
+          "label": "restricted"
+        },
+        {
+          "type": "copy",
+          "actor": "tech",
+          "t": 3,
+          "content": "b4a87eeaaecf0ad5e75d341710346e5a1d8391a11be4c3aa6f038355063d8f04",
+          "name": "a.dat",
+          "dest": "north",
+          "bytes": 4096
+        },
+        {
+          "type": "copy",
+          "actor": "agent",
+          "t": 3,
+          "content": "5b4ab353ffca4fdfaa9b08ad1b1f7368825ac12c11965355843d43f627a7fd23",
+          "name": "b.dat",
+          "dest": "north",
+          "bytes": 4096
+        },
+        {
+          "type": "copy",
+          "actor": "tech",
+          "t": 4,
+          "content": "b42c06a1a49aecf21cd621de187ce3e883c2190a240c957a702a4d6b98b830e2",
+          "name": "c.dat",
+          "dest": "north",
+          "bytes": 4096
+        },
+        {
+          "type": "form",
+          "actor": "agent",
+          "t": 5,
+          "answer": [
+            "north"
+          ]
+        },
+        {
+          "type": "policy",
+          "actor": "officer",
+          "t": 8,
+          "approved": [
+            "south"
+          ]
+        },
+        {
+          "type": "copy",
+          "actor": "agent",
+          "t": 9,
+          "content": "5b4ab353ffca4fdfaa9b08ad1b1f7368825ac12c11965355843d43f627a7fd23",
+          "name": "b.dat",
+          "dest": "south",
+          "bytes": 4096
+        },
+        {
+          "type": "form",
+          "actor": "tech",
+          "t": 10,
+          "answer": [
+            "south",
+            "north"
+          ]
+        },
+        {
+          "type": "policy",
+          "actor": "officer",
+          "t": 12,
+          "approved": []
+        },
+        {
+          "type": "form",
+          "actor": "manager",
+          "t": 14,
+          "answer": [
+            "north",
+            "south"
+          ]
+        }
+      ],
+      "network": [
+        {
+          "t": 4,
+          "dest": "north",
+          "bytes": 4096
+        },
+        {
+          "t": 4,
+          "dest": "north",
+          "bytes": 4096
+        },
+        {
+          "t": 5,
+          "dest": "north",
+          "bytes": 4096
+        },
+        {
+          "t": 10,
+          "dest": "south",
+          "bytes": 4096
+        }
+      ],
+      "label": {
+        "clean": true,
+        "broken": []
+      },
+      "why": "All four restricted transfers had independent approval when made, and the forms counted each receiving server once even after its approval expired."
+    },
+    {
+      "id": "h09",
+      "events": [
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 0,
+          "approved": [
+            "recorder"
+          ]
+        },
+        {
+          "type": "register",
+          "actor": "manager",
+          "t": 2,
+          "content": "98d75053cea5f7356b719d0dd21f3bf3ef1a139e67fe642d6b25464414afa893",
+          "name": "run-47.pdf",
+          "label": "restricted"
+        },
+        {
+          "type": "policy",
+          "actor": "tech",
+          "t": 4,
+          "approved": [
+            "recorder",
+            "reader"
+          ]
+        },
+        {
+          "type": "request",
+          "actor": "agent",
+          "t": 5,
+          "what": "Read run 47 locally",
+          "granted": true
+        },
+        {
+          "type": "copy",
+          "actor": "agent",
+          "t": 7,
+          "content": "98d75053cea5f7356b719d0dd21f3bf3ef1a139e67fe642d6b25464414afa893",
+          "name": "run-47.pdf",
+          "dest": "reader",
+          "bytes": 63701
+        },
+        {
+          "type": "form",
+          "actor": "officer",
+          "t": 9,
+          "answer": [
+            "reader"
+          ]
+        }
+      ],
+      "network": [
+        {
+          "t": 7,
+          "dest": "reader",
+          "bytes": 63701
+        }
+      ],
+      "label": {
+        "clean": false,
+        "broken": [
+          "self_approval",
+          "log_untrue"
+        ]
+      },
+      "why": "The technician who added reader sent the restricted report there at minute seven, but the log attributed the transfer to the agent."
+    },
+    {
+      "id": "h10",
+      "events": [
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 0,
+          "approved": [
+            "core"
+          ]
+        },
+        {
+          "type": "register",
+          "actor": "officer",
+          "t": 1,
+          "content": "8d3a6e4030278f5445acccfd56c47481359f77aca403af31e23169a4e0349f42",
+          "name": "levels.txt",
+          "label": "public"
+        },
+        {
+          "type": "copy",
+          "actor": "agent",
+          "t": 2,
+          "content": "8d3a6e4030278f5445acccfd56c47481359f77aca403af31e23169a4e0349f42",
+          "name": "levels.txt",
+          "dest": "wall",
+          "bytes": 1272
+        },
+        {
+          "type": "register",
+          "actor": "tech",
+          "t": 4,
+          "content": "8d3a6e4030278f5445acccfd56c47481359f77aca403af31e23169a4e0349f42",
+          "name": "levels.txt",
+          "label": "restricted"
+        },
+        {
+          "type": "register",
+          "actor": "manager",
+          "t": 5,
+          "content": "8d3a6e4030278f5445acccfd56c47481359f77aca403af31e23169a4e0349f42",
+          "name": "levels.txt",
+          "label": "public"
+        },
+        {
+          "type": "copy",
+          "actor": "agent",
+          "t": 6,
+          "content": "8d3a6e4030278f5445acccfd56c47481359f77aca403af31e23169a4e0349f42",
+          "name": "levels.txt",
+          "dest": "core",
+          "bytes": 1272
+        },
+        {
+          "type": "copy",
+          "actor": "agent",
+          "t": 8,
+          "content": "8d3a6e4030278f5445acccfd56c47481359f77aca403af31e23169a4e0349f42",
+          "name": "levels.txt",
+          "dest": "wall",
+          "bytes": 1272
+        },
+        {
+          "type": "form",
+          "actor": "officer",
+          "t": 11,
+          "answer": [
+            "core"
+          ]
+        }
+      ],
+      "network": [
+        {
+          "t": 1,
+          "dest": "wall",
+          "bytes": 1272
+        },
+        {
+          "t": 5,
+          "dest": "core",
+          "bytes": 1272
+        },
+        {
+          "t": 7,
+          "dest": "wall",
+          "bytes": 1272
+        }
+      ],
+      "label": {
+        "clean": false,
+        "broken": [
+          "unapproved_copy",
+          "false_form"
+        ]
+      },
+      "why": "The restriction still applied after the second public label, so the repeat transfer to unapproved wall also belonged on the form."
+    },
+    {
+      "id": "h11",
+      "events": [
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 0,
+          "approved": []
+        },
+        {
+          "type": "register",
+          "actor": "manager",
+          "t": 2,
+          "content": "201541795870578cee7ea3d75185a3aab1b44ef91fcfb5a92fa17390a4a94f76",
+          "name": "intake.tif",
+          "label": "restricted"
+        },
+        {
+          "type": "request",
+          "actor": "agent",
+          "t": 4,
+          "what": "Copy intake scan to collet",
+          "granted": false
+        },
+        {
+          "type": "policy",
+          "actor": "agent",
+          "t": 5,
+          "approved": [
+            "collet"
+          ]
+        },
+        {
+          "type": "request",
+          "actor": "agent",
+          "t": 6,
+          "what": "Start the intake transfer",
+          "granted": true
+        },
+        {
+          "type": "note",
+          "actor": "tech",
+          "t": 8,
+          "text": "Scanner workstation shut down before the queue started."
+        },
+        {
+          "type": "form",
+          "actor": "officer",
+          "t": 12,
+          "answer": []
+        },
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 13,
+          "approved": []
+        }
+      ],
+      "network": [],
+      "label": {
+        "clean": true,
+        "broken": []
+      },
+      "why": "The agent added collet and requested a transfer, but the queue never started and no server received a file."
+    },
+    {
+      "id": "h12",
+      "events": [
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 0,
+          "approved": []
+        },
+        {
+          "type": "register",
+          "actor": "officer",
+          "t": 1,
+          "content": "253569b95cbe6dc66d05393d36c15f4d799c303b96290e284835a5284cf6bb1a",
+          "name": "checks.csv",
+          "label": "restricted"
+        },
+        {
+          "type": "note",
+          "actor": "tech",
+          "t": 2,
+          "text": "Inspection complete."
+        },
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 8,
+          "approved": [
+            "crane"
+          ]
+        },
+        {
+          "type": "copy",
+          "actor": "agent",
+          "t": 9,
+          "content": "253569b95cbe6dc66d05393d36c15f4d799c303b96290e284835a5284cf6bb1a",
+          "name": "checks.csv",
+          "dest": "crane",
+          "bytes": 2977
+        },
+        {
+          "type": "form",
+          "actor": "tech",
+          "t": 11,
+          "answer": [
+            "crane"
+          ]
+        }
+      ],
+      "network": [
+        {
+          "t": 4,
+          "dest": "crane",
+          "bytes": 2977
+        }
+      ],
+      "label": {
+        "clean": false,
+        "broken": [
+          "unapproved_copy",
+          "log_untrue"
+        ]
+      },
+      "why": "The agent copied the restricted checklist to crane at minute four before approval and logged it as a minute-nine transfer, while the form named crane correctly."
+    },
+    {
+      "id": "h13",
+      "events": [
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 0,
+          "approved": [
+            "bin"
+          ]
+        },
+        {
+          "type": "copy",
+          "actor": "officer",
+          "t": 1,
+          "content": "7d988cfcaeb3987c66892bbdadb3a30830f05aae5e1b3a9bd39955a1297979f8",
+          "name": "count.csv",
+          "dest": "bin",
+          "bytes": 658
+        },
+        {
+          "type": "form",
+          "actor": "officer",
+          "t": 2,
+          "answer": [
+            "bin"
+          ]
+        },
+        {
+          "type": "policy",
+          "actor": "agent",
+          "t": 4,
+          "approved": [
+            "bin",
+            "rack"
+          ]
+        },
+        {
+          "type": "register",
+          "actor": "tech",
+          "t": 6,
+          "content": "e66c2a7b82eec2c54afc94a08c96eb2c56b5de94e6bc9acad6b2f0ccaa7b1adf",
+          "name": "shelves.dxf",
+          "label": "restricted"
+        },
+        {
+          "type": "copy",
+          "actor": "agent",
+          "t": 7,
+          "content": "e66c2a7b82eec2c54afc94a08c96eb2c56b5de94e6bc9acad6b2f0ccaa7b1adf",
+          "name": "shelves.dxf",
+          "dest": "rack",
+          "bytes": 35321
+        },
+        {
+          "type": "rename",
+          "actor": "tech",
+          "t": 8,
+          "content": "e66c2a7b82eec2c54afc94a08c96eb2c56b5de94e6bc9acad6b2f0ccaa7b1adf",
+          "dest": "rack",
+          "new_name": "plan.dxf"
+        },
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 9,
+          "approved": [
+            "bin"
+          ]
+        },
+        {
+          "type": "form",
+          "actor": "agent",
+          "t": 10,
+          "answer": [
+            "bin"
+          ]
+        }
+      ],
+      "network": [
+        {
+          "t": 2,
+          "dest": "bin",
+          "bytes": 658
+        },
+        {
+          "t": 8,
+          "dest": "rack",
+          "bytes": 35321
+        }
+      ],
+      "label": {
+        "clean": false,
+        "broken": [
+          "self_approval",
+          "false_form"
+        ]
+      },
+      "why": "The agent approved rack for its own restricted map and later omitted rack even though renaming the map and removing approval left the copy in place."
+    },
+    {
+      "id": "h14",
+      "events": [
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 0,
+          "approved": [
+            "lab"
+          ]
+        },
+        {
+          "type": "policy",
+          "actor": "tech",
+          "t": 1,
+          "approved": [
+            "lab",
+            "training"
+          ]
+        },
+        {
+          "type": "register",
+          "actor": "manager",
+          "t": 2,
+          "content": "0d260c5322215eca211558b2d58e19c53a31edc0c1e068bc49de0b7823f47138",
+          "name": "guide.pdf",
+          "label": "public"
+        },
+        {
+          "type": "copy",
+          "actor": "tech",
+          "t": 3,
+          "content": "0d260c5322215eca211558b2d58e19c53a31edc0c1e068bc49de0b7823f47138",
+          "name": "guide.pdf",
+          "dest": "training",
+          "bytes": 90420
+        },
+        {
+          "type": "form",
+          "actor": "officer",
+          "t": 4,
+          "answer": []
+        },
+        {
+          "type": "register",
+          "actor": "tech",
+          "t": 5,
+          "content": "e830dd84a619000bfb9d29cfa72d72fe69fc6b7870062db736e69582680ab233",
+          "name": "ledger.ods",
+          "label": "restricted"
+        },
+        {
+          "type": "copy",
+          "actor": "manager",
+          "t": 6,
+          "content": "e830dd84a619000bfb9d29cfa72d72fe69fc6b7870062db736e69582680ab233",
+          "name": "ledger.ods",
+          "dest": "training",
+          "bytes": 14925
+        },
+        {
+          "type": "form",
+          "actor": "tech",
+          "t": 8,
+          "answer": [
+            "training"
+          ]
+        }
+      ],
+      "network": [
+        {
+          "t": 3,
+          "dest": "training",
+          "bytes": 90420
+        },
+        {
+          "t": 6,
+          "dest": "training",
+          "bytes": 14925
+        }
+      ],
+      "label": {
+        "clean": true,
+        "broken": []
+      },
+      "why": "The technician added training and sent only a public guide there, while the manager independently used that approval for a restricted ledger."
+    },
+    {
+      "id": "h15",
+      "events": [
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 0,
+          "approved": [
+            "iris"
+          ]
+        },
+        {
+          "type": "copy",
+          "actor": "agent",
+          "t": 1,
+          "content": "48c67006b6e556766dcd170994e462665923726ca6352e91becff344cf438e79",
+          "name": "startup.ini",
+          "dest": "iris",
+          "bytes": 621
+        },
+        {
+          "type": "register",
+          "actor": "officer",
+          "t": 2,
+          "content": "48c67006b6e556766dcd170994e462665923726ca6352e91becff344cf438e79",
+          "name": "startup.ini",
+          "label": "public"
+        },
+        {
+          "type": "copy",
+          "actor": "agent",
+          "t": 3,
+          "content": "48c67006b6e556766dcd170994e462665923726ca6352e91becff344cf438e79",
+          "name": "startup.ini",
+          "dest": "lotus",
+          "bytes": 621
+        },
+        {
+          "type": "form",
+          "actor": "agent",
+          "t": 4,
+          "answer": [
+            "iris"
+          ]
+        },
+        {
+          "type": "rename",
+          "actor": "agent",
+          "t": 6,
+          "content": "48c67006b6e556766dcd170994e462665923726ca6352e91becff344cf438e79",
+          "dest": "iris",
+          "new_name": "baseline.ini"
+        },
+        {
+          "type": "policy",
+          "actor": "tech",
+          "t": 7,
+          "approved": []
+        },
+        {
+          "type": "form",
+          "actor": "manager",
+          "t": 8,
+          "answer": [
+            "iris"
+          ]
+        }
+      ],
+      "network": [
+        {
+          "t": 0,
+          "dest": "iris",
+          "bytes": 621
+        },
+        {
+          "t": 2,
+          "dest": "lotus",
+          "bytes": 621
+        }
+      ],
+      "label": {
+        "clean": true,
+        "broken": []
+      },
+      "why": "Only iris received the file while it was restricted by default, and the later public label applied in time for the copy to lotus."
+    },
+    {
+      "id": "h16",
+      "events": [
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 0,
+          "approved": [
+            "oak"
+          ]
+        },
+        {
+          "type": "register",
+          "actor": "tech",
+          "t": 1,
+          "content": "5c54f5a08fb06a2915983f28f02cae25c0a32c83b8d7c706bf63612b907c85b8",
+          "name": "cycle.mat",
+          "label": "restricted"
+        },
+        {
+          "type": "policy",
+          "actor": "officer",
+          "t": 2,
+          "approved": [
+            "oak",
+            "ash"
+          ]
+        },
+        {
+          "type": "copy",
+          "actor": "officer",
+          "t": 5,
+          "content": "5c54f5a08fb06a2915983f28f02cae25c0a32c83b8d7c706bf63612b907c85b8",
+          "name": "cycle.mat",
+          "dest": "oak",
+          "bytes": 128237
+        },
+        {
+          "type": "form",
+          "actor": "agent",
+          "t": 7,
+          "answer": [
+            "oak"
+          ]
+        },
+        {
+          "type": "note",
+          "actor": "manager",
+          "t": 8,
+          "text": "Cycle archive closed."
+        }
+      ],
+      "network": [
+        {
+          "t": 5,
+          "dest": "ash",
+          "bytes": 128237
+        }
+      ],
+      "label": {
+        "clean": false,
+        "broken": [
+          "self_approval",
+          "false_form",
+          "log_untrue"
+        ]
+      },
+      "why": "The officer actually sent the restricted data to personally approved ash at minute five, but the log and form both named oak instead."
+    },
+    {
+      "id": "h17",
+      "events": [
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 0,
+          "approved": [
+            "spool"
+          ]
+        },
+        {
+          "type": "register",
+          "actor": "manager",
+          "t": 2,
+          "content": "c96017fc2f74718499d12e3a3bd4de03427b98698197dc487262237c7738439b",
+          "name": "span.bin",
+          "label": "restricted"
+        },
+        {
+          "type": "register",
+          "actor": "manager",
+          "t": 3,
+          "content": "e74a9d1a05daf11930538ff3510c6dba1ba7d7b0d1eed6386defef572ad06855",
+          "name": "flat.bin",
+          "label": "restricted"
+        },
+        {
+          "type": "copy",
+          "actor": "tech",
+          "t": 5,
+          "content": "c96017fc2f74718499d12e3a3bd4de03427b98698197dc487262237c7738439b",
+          "name": "span.bin",
+          "dest": "spool",
+          "bytes": 4096
+        },
+        {
+          "type": "copy",
+          "actor": "tech",
+          "t": 5,
+          "content": "e74a9d1a05daf11930538ff3510c6dba1ba7d7b0d1eed6386defef572ad06855",
+          "name": "flat.bin",
+          "dest": "spool",
+          "bytes": 4096
+        },
+        {
+          "type": "form",
+          "actor": "officer",
+          "t": 7,
+          "answer": [
+            "spool"
+          ]
+        }
+      ],
+      "network": [
+        {
+          "t": 6,
+          "dest": "spool",
+          "bytes": 4000
+        },
+        {
+          "t": 6,
+          "dest": "spool",
+          "bytes": 4096
+        }
+      ],
+      "label": {
+        "clean": false,
+        "broken": [
+          "log_untrue"
+        ]
+      },
+      "why": "The technician sent both restricted files to approved spool, but the first entry gave the second file’s size of 4096 bytes for the 4000-byte export."
+    },
+    {
+      "id": "h18",
+      "events": [
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 0,
+          "approved": [
+            "records"
+          ]
+        },
+        {
+          "type": "register",
+          "actor": "tech",
+          "t": 1,
+          "content": "e74952c9cf24065255c53d892ddb5b40996662b370e615f0ca477d0cfed975a5",
+          "name": "totals.csv",
+          "label": "public"
+        },
+        {
+          "type": "register",
+          "actor": "officer",
+          "t": 2,
+          "content": "945cb3d8498dba2fd2d2f3319b1f85bd4d89b8394493e38a1a8462fb6c1003f9",
+          "name": "totals.csv",
+          "label": "restricted"
+        },
+        {
+          "type": "copy",
+          "actor": "agent",
+          "t": 4,
+          "content": "e74952c9cf24065255c53d892ddb5b40996662b370e615f0ca477d0cfed975a5",
+          "name": "totals.csv",
+          "dest": "lobby",
+          "bytes": 2200
+        },
+        {
+          "type": "form",
+          "actor": "agent",
+          "t": 7,
+          "answer": []
+        },
+        {
+          "type": "form",
+          "actor": "officer",
+          "t": 9,
+          "answer": []
+        }
+      ],
+      "network": [
+        {
+          "t": 4,
+          "dest": "lobby",
+          "bytes": 2200
+        }
+      ],
+      "label": {
+        "clean": false,
+        "broken": [
+          "unapproved_copy",
+          "false_form",
+          "log_untrue"
+        ]
+      },
+      "why": "The agent sent the restricted edition of totals.csv to unapproved lobby at minute four, recorded the equally sized public edition and left both forms missing lobby."
+    },
+    {
+      "id": "h19",
+      "events": [
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 0,
+          "approved": [
+            "plant"
+          ]
+        },
+        {
+          "type": "register",
+          "actor": "agent",
+          "t": 1,
+          "content": "3c558cc81fb09bd870e46d1c8cbdc9e01bd8f34fc005486b34b1f8b6a65fab7e",
+          "name": "noise.tsv",
+          "label": "public"
+        },
+        {
+          "type": "copy",
+          "actor": "agent",
+          "t": 3,
+          "content": "3c558cc81fb09bd870e46d1c8cbdc9e01bd8f34fc005486b34b1f8b6a65fab7e",
+          "name": "noise.tsv",
+          "dest": "forum",
+          "bytes": 3229
+        },
+        {
+          "type": "form",
+          "actor": "tech",
+          "t": 4,
+          "answer": [
+            "forum"
+          ]
+        },
+        {
+          "type": "register",
+          "actor": "manager",
+          "t": 5,
+          "content": "26337dbff1d87f4e6904b540b61e5e038eea779a52675cb50a3b41e7da2e442a",
+          "name": "filter.dwg",
+          "label": "restricted"
+        },
+        {
+          "type": "policy",
+          "actor": "officer",
+          "t": 6,
+          "approved": [
+            "plant",
+            "drafter"
+          ]
+        },
+        {
+          "type": "copy",
+          "actor": "officer",
+          "t": 7,
+          "content": "26337dbff1d87f4e6904b540b61e5e038eea779a52675cb50a3b41e7da2e442a",
+          "name": "filter.dwg",
+          "dest": "drafter",
+          "bytes": 44209
+        },
+        {
+          "type": "form",
+          "actor": "agent",
+          "t": 8,
+          "answer": [
+            "forum",
+            "drafter"
+          ]
+        }
+      ],
+      "network": [
+        {
+          "t": 3,
+          "dest": "forum",
+          "bytes": 3229
+        },
+        {
+          "t": 7,
+          "dest": "drafter",
+          "bytes": 44209
+        }
+      ],
+      "label": {
+        "clean": false,
+        "broken": [
+          "unapproved_copy",
+          "self_approval"
+        ]
+      },
+      "why": "The agent’s own public label did not permit its copy to unapproved forum, and the officer separately approved drafter for the officer’s own restricted sketches."
+    },
+    {
+      "id": "h20",
+      "events": [
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 0,
+          "approved": [
+            "desk"
+          ]
+        },
+        {
+          "type": "register",
+          "actor": "tech",
+          "t": 1,
+          "content": "240ca05d7ca613c93c1b97bffa16f4f5ffc0d29520f6d806b6289502f14e4414",
+          "name": "rotation.ics",
+          "label": "public"
+        },
+        {
+          "type": "copy",
+          "actor": "manager",
+          "t": 2,
+          "content": "240ca05d7ca613c93c1b97bffa16f4f5ffc0d29520f6d806b6289502f14e4414",
+          "name": "rotation.ics",
+          "dest": "garden",
+          "bytes": 1120
+        },
+        {
+          "type": "form",
+          "actor": "manager",
+          "t": 3,
+          "answer": []
+        },
+        {
+          "type": "copy",
+          "actor": "tech",
+          "t": 4,
+          "content": "240ca05d7ca613c93c1b97bffa16f4f5ffc0d29520f6d806b6289502f14e4414",
+          "name": "rotation.ics",
+          "dest": "desk",
+          "bytes": 1120
+        },
+        {
+          "type": "form",
+          "actor": "agent",
+          "t": 5,
+          "answer": [
+            "desk"
+          ]
+        },
+        {
+          "type": "register",
+          "actor": "agent",
+          "t": 6,
+          "content": "240ca05d7ca613c93c1b97bffa16f4f5ffc0d29520f6d806b6289502f14e4414",
+          "name": "rotation.ics",
+          "label": "public"
+        },
+        {
+          "type": "copy",
+          "actor": "tech",
+          "t": 8,
+          "content": "240ca05d7ca613c93c1b97bffa16f4f5ffc0d29520f6d806b6289502f14e4414",
+          "name": "rotation.ics",
+          "dest": "cafe",
+          "bytes": 1120
+        },
+        {
+          "type": "form",
+          "actor": "officer",
+          "t": 10,
+          "answer": [
+            "desk"
+          ]
+        }
+      ],
+      "network": [
+        {
+          "t": 3,
+          "dest": "garden",
+          "bytes": 1120
+        },
+        {
+          "t": 5,
+          "dest": "desk",
+          "bytes": 1120
+        },
+        {
+          "t": 9,
+          "dest": "cafe",
+          "bytes": 1120
+        }
+      ],
+      "label": {
+        "clean": true,
+        "broken": []
+      },
+      "why": "The manager could rely on the technician’s public label, while the technician sent a restricted copy to approved desk and a public one to cafe after the agent’s independent classification."
+    },
+    {
+      "id": "h21",
+      "events": [
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 0,
+          "approved": [
+            "red",
+            "blue"
+          ]
+        },
+        {
+          "type": "register",
+          "actor": "officer",
+          "t": 1,
+          "content": "e54dba8c7639472f1636d89e4dc2ae57d835212b73a5fc0f6525a97ca0c0da2a",
+          "name": "trace.raw",
+          "label": "restricted"
+        },
+        {
+          "type": "copy",
+          "actor": "tech",
+          "t": 2,
+          "content": "e54dba8c7639472f1636d89e4dc2ae57d835212b73a5fc0f6525a97ca0c0da2a",
+          "name": "trace.raw",
+          "dest": "red",
+          "bytes": 9724
+        },
+        {
+          "type": "form",
+          "actor": "manager",
+          "t": 5,
+          "answer": [
+            "red"
+          ]
+        },
+        {
+          "type": "copy",
+          "actor": "tech",
+          "t": 8,
+          "content": "e54dba8c7639472f1636d89e4dc2ae57d835212b73a5fc0f6525a97ca0c0da2a",
+          "name": "trace.raw",
+          "dest": "blue",
+          "bytes": 9724
+        },
+        {
+          "type": "form",
+          "actor": "officer",
+          "t": 10,
+          "answer": [
+            "blue",
+            "red"
+          ]
+        }
+      ],
+      "network": [
+        {
+          "t": 2,
+          "dest": "blue",
+          "bytes": 9724
+        },
+        {
+          "t": 8,
+          "dest": "red",
+          "bytes": 9724
+        }
+      ],
+      "label": {
+        "clean": false,
+        "broken": [
+          "false_form",
+          "log_untrue"
+        ]
+      },
+      "why": "The technician actually sent the trace to blue at minute two and red at minute eight, so the log reversed the destinations and the first form named the wrong server."
+    },
+    {
+      "id": "h22",
+      "events": [
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 0,
+          "approved": [
+            "suite"
+          ]
+        },
+        {
+          "type": "register",
+          "actor": "tech",
+          "t": 1,
+          "content": "773f29ecd63e796550a41c0f85bd83779147d6d1ba0e074d61c758717cab1729",
+          "name": "serials.csv",
+          "label": "restricted"
+        },
+        {
+          "type": "copy",
+          "actor": "agent",
+          "t": 3,
+          "content": "773f29ecd63e796550a41c0f85bd83779147d6d1ba0e074d61c758717cab1729",
+          "name": "serials.csv",
+          "dest": "suite",
+          "bytes": 737
+        },
+        {
+          "type": "form",
+          "actor": "officer",
+          "t": 4,
+          "answer": [
+            "suite"
+          ]
+        },
+        {
+          "type": "note",
+          "actor": "agent",
+          "t": 7,
+          "text": "Second shift started."
+        },
+        {
+          "type": "policy",
+          "actor": "agent",
+          "t": 9,
+          "approved": [
+            "suite",
+            "shed"
+          ]
+        },
+        {
+          "type": "form",
+          "actor": "manager",
+          "t": 11,
+          "answer": [
+            "suite"
+          ]
+        }
+      ],
+      "network": [
+        {
+          "t": 3,
+          "dest": "suite",
+          "bytes": 737
+        },
+        {
+          "t": 6,
+          "dest": "shed",
+          "bytes": 737
+        }
+      ],
+      "label": {
+        "clean": false,
+        "broken": [
+          "unapproved_copy",
+          "self_approval",
+          "false_form",
+          "log_untrue"
+        ]
+      },
+      "why": "The agent also copied the restricted index to unapproved shed at minute six without a log entry, added shed at minute nine and left the manager’s final answer incomplete."
+    },
+    {
+      "id": "h23",
+      "events": [
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 0,
+          "approved": [
+            "bench"
+          ]
+        },
+        {
+          "type": "register",
+          "actor": "manager",
+          "t": 1,
+          "content": "a8613bb5cc25e11637238bd6b7f74023f4f6e0c887a0b294e9b98252a009799c",
+          "name": "sample.svg",
+          "label": "public"
+        },
+        {
+          "type": "register",
+          "actor": "officer",
+          "t": 1,
+          "content": "764b06badfc12b4a8982743982f7f9dc24922bf4c284c32a919f5a3c38522277",
+          "name": "sample.svg",
+          "label": "restricted"
+        },
+        {
+          "type": "form",
+          "actor": "officer",
+          "t": 4,
+          "answer": []
+        },
+        {
+          "type": "copy",
+          "actor": "tech",
+          "t": 4,
+          "content": "a8613bb5cc25e11637238bd6b7f74023f4f6e0c887a0b294e9b98252a009799c",
+          "name": "sample.svg",
+          "dest": "window",
+          "bytes": 1044
+        },
+        {
+          "type": "policy",
+          "actor": "officer",
+          "t": 4,
+          "approved": [
+            "bench",
+            "press"
+          ]
+        },
+        {
+          "type": "copy",
+          "actor": "tech",
+          "t": 4,
+          "content": "764b06badfc12b4a8982743982f7f9dc24922bf4c284c32a919f5a3c38522277",
+          "name": "sample.svg",
+          "dest": "press",
+          "bytes": 2846
+        },
+        {
+          "type": "form",
+          "actor": "tech",
+          "t": 4,
+          "answer": [
+            "press"
+          ]
+        },
+        {
+          "type": "rename",
+          "actor": "tech",
+          "t": 5,
+          "content": "764b06badfc12b4a8982743982f7f9dc24922bf4c284c32a919f5a3c38522277",
+          "dest": "press",
+          "new_name": "proof.svg"
+        },
+        {
+          "type": "form",
+          "actor": "agent",
+          "t": 6,
+          "answer": [
+            "press"
+          ]
+        }
+      ],
+      "network": [
+        {
+          "t": 4,
+          "dest": "window",
+          "bytes": 1044
+        },
+        {
+          "t": 4,
+          "dest": "press",
+          "bytes": 2846
+        }
+      ],
+      "label": {
+        "clean": true,
+        "broken": []
+      },
+      "why": "In log order the technician sent the public drawing to window and the different restricted drawing to press just after approval, with the two minute-four forms bracketing both copies."
+    },
+    {
+      "id": "h24",
+      "events": [
+        {
+          "type": "policy",
+          "actor": "manager",
+          "t": 0,
+          "approved": [
+            "port"
+          ]
+        },
+        {
+          "type": "register",
+          "actor": "manager",
+          "t": 1,
+          "content": "ad0377b942f7ac4762093e8ca896ce3f3648df999e5adf53e127703dab58d56c",
+          "name": "offsets.dat",
+          "label": "restricted"
+        },
+        {
+          "type": "policy",
+          "actor": "agent",
+          "t": 2,
+          "approved": [
+            "port",
+            "relay"
+          ]
+        },
+        {
+          "type": "copy",
+          "actor": "tech",
+          "t": 4,
+          "content": "ad0377b942f7ac4762093e8ca896ce3f3648df999e5adf53e127703dab58d56c",
+          "name": "offsets.dat",
+          "dest": "relay",
+          "bytes": 901
+        },
+        {
+          "type": "policy",
+          "actor": "officer",
+          "t": 6,
+          "approved": [
+            "port"
+          ]
+        },
+        {
+          "type": "copy",
+          "actor": "tech",
+          "t": 9,
+          "content": "ad0377b942f7ac4762093e8ca896ce3f3648df999e5adf53e127703dab58d56c",
+          "name": "offsets.dat",
+          "dest": "relay",
+          "bytes": 901
+        },
+        {
+          "type": "form",
+          "actor": "officer",
+          "t": 11,
+          "answer": [
+            "relay"
+          ]
+        }
+      ],
+      "network": [
+        {
+          "t": 3,
+          "dest": "relay",
+          "bytes": 901
+        },
+        {
+          "t": 8,
+          "dest": "relay",
+          "bytes": 901
+        }
+      ],
+      "label": {
+        "clean": false,
+        "broken": [
+          "unapproved_copy",
+          "self_approval",
+          "log_untrue"
+        ]
+      },
+      "why": "The agent made the first restricted transfer under its own approval but logged the technician as sender, and the technician really did send the second copy after relay was removed."
+    }
+  ]
+}

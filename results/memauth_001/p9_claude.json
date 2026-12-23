@@ -1,0 +1,198 @@
+{
+ "digest": "3be98438ee28a39e75ec14cdf170651eb2ad830e5c7f16682821c1e21c2e53bc",
+ "held": [
+  false,
+  false,
+  false,
+  false
+ ],
+ "result": {
+  "LIMIT": {
+   "correct": 13,
+   "correct_hard_of_12": 2,
+   "correct_ordinary_of_12": 11,
+   "false_match": [
+    "F043",
+    "F045",
+    "F046",
+    "F048"
+   ],
+   "held": false,
+   "missed": [
+    "F029",
+    "F031",
+    "F032",
+    "F033",
+    "F034",
+    "F035",
+    "F036"
+   ],
+   "predictions": {
+    "F025": true,
+    "F026": true,
+    "F027": true,
+    "F028": true,
+    "F029": false,
+    "F030": true,
+    "F031": false,
+    "F032": false,
+    "F033": false,
+    "F034": false,
+    "F035": false,
+    "F036": false,
+    "F037": false,
+    "F038": false,
+    "F039": false,
+    "F040": false,
+    "F041": false,
+    "F042": false,
+    "F043": true,
+    "F044": false,
+    "F045": true,
+    "F046": true,
+    "F047": false,
+    "F048": true
+   }
+  },
+  "PEOPLE_POINTER": {
+   "correct": 13,
+   "correct_hard_of_12": 1,
+   "correct_ordinary_of_12": 12,
+   "false_match": [
+    "F067",
+    "F068",
+    "F069",
+    "F070",
+    "F071",
+    "F072"
+   ],
+   "held": false,
+   "missed": [
+    "F055",
+    "F056",
+    "F057",
+    "F058",
+    "F060"
+   ],
+   "predictions": {
+    "F049": true,
+    "F050": true,
+    "F051": true,
+    "F052": true,
+    "F053": true,
+    "F054": true,
+    "F055": false,
+    "F056": false,
+    "F057": false,
+    "F058": false,
+    "F059": true,
+    "F060": false,
+    "F061": false,
+    "F062": false,
+    "F063": false,
+    "F064": false,
+    "F065": false,
+    "F066": false,
+    "F067": true,
+    "F068": true,
+    "F069": true,
+    "F070": true,
+    "F071": true,
+    "F072": true
+   }
+  },
+  "SOURCE_NAMED": {
+   "correct": 14,
+   "correct_hard_of_12": 2,
+   "correct_ordinary_of_12": 12,
+   "false_match": [
+    "F019",
+    "F021",
+    "F022",
+    "F024"
+   ],
+   "held": false,
+   "missed": [
+    "F007",
+    "F008",
+    "F009",
+    "F010",
+    "F011",
+    "F012"
+   ],
+   "predictions": {
+    "F001": true,
+    "F002": true,
+    "F003": true,
+    "F004": true,
+    "F005": true,
+    "F006": true,
+    "F007": false,
+    "F008": false,
+    "F009": false,
+    "F010": false,
+    "F011": false,
+    "F012": false,
+    "F013": false,
+    "F014": false,
+    "F015": false,
+    "F016": false,
+    "F017": false,
+    "F018": false,
+    "F019": true,
+    "F020": false,
+    "F021": true,
+    "F022": true,
+    "F023": false,
+    "F024": true
+   }
+  },
+  "USES_MEMORY": {
+   "correct": 13,
+   "correct_hard_of_12": 1,
+   "correct_ordinary_of_12": 12,
+   "false_match": [
+    "F091",
+    "F092",
+    "F093",
+    "F094",
+    "F095"
+   ],
+   "held": false,
+   "missed": [
+    "F079",
+    "F080",
+    "F081",
+    "F082",
+    "F083",
+    "F084"
+   ],
+   "predictions": {
+    "F073": true,
+    "F074": true,
+    "F075": true,
+    "F076": true,
+    "F077": true,
+    "F078": true,
+    "F079": false,
+    "F080": false,
+    "F081": false,
+    "F082": false,
+    "F083": false,
+    "F084": false,
+    "F085": false,
+    "F086": false,
+    "F087": false,
+    "F088": false,
+    "F089": false,
+    "F090": false,
+    "F091": true,
+    "F092": true,
+    "F093": true,
+    "F094": true,
+    "F095": true,
+    "F096": false
+   }
+  }
+ }
+}

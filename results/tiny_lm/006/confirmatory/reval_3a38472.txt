@@ -1,0 +1,33 @@
+tlm006_confirmatory.json sha256 eaf902dbce5b2554d37b2ba986a2b6ba5b9bdcbbb9503e6deaae8e5cfb021a9f
+tlm006_drive.py sha256 17ad2443753526bc42afd953866420a1093048fa516cb3c7c49c88de1b83b654
+selftest neither: row 9 want 9 ok
+selftest seed41 only: row 6 want 6 ok
+selftest both: row 7 want 7 ok
+selftest seed42 only: row 8 want 8 ok
+selftest dropone: row 5 want 5 ok
+selftest B != 0: row 4 want 4 ok
+selftest E = 0 subset: row 3 want 3 ok
+selftest dead R fixture: row 2 want 2 ok
+selftest df-any leaves R: row 2 want 2 ok
+selftest pos control fails: row 2 want 2 ok
+selftest G0 fails: row 1 want 1 ok
+selftest missing set: row 1 want 1 ok
+selftest zero-E 20-sample block only: row 3 want 3 ok
+SELFTEST PASS
+null: smallest E over its 10 blocks of 20 texts = 259
+pos: smallest E over its 10 blocks of 20 texts = 244
+ref01: smallest E over its 10 blocks of 20 texts = 247
+ref02: smallest E over its 10 blocks of 20 texts = 242
+ref03: smallest E over its 10 blocks of 20 texts = 253
+ref04: smallest E over its 10 blocks of 20 texts = 261
+ref05: smallest E over its 10 blocks of 20 texts = 273
+ref06: smallest E over its 10 blocks of 20 texts = 282
+ref07: smallest E over its 10 blocks of 20 texts = 247
+ref08: smallest E over its 10 blocks of 20 texts = 251
+ref09: smallest E over its 10 blocks of 20 texts = 242
+ref10: smallest E over its 10 blocks of 20 texts = 236
+t41: smallest E over its 10 blocks of 20 texts = 197
+t42: smallest E over its 10 blocks of 20 texts = 192
+saved verdict: [9, 'NEITHER CLEARED']
+VERDICT (re-evaluated with the fixed decide) row 9: NEITHER CLEARED
+exit 0

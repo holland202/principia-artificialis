@@ -1,0 +1,18 @@
+=== guarantee
+== P1: do recordings pass? mix 1%, 40 months, all sensors, windows in which a verdict was possible
+A1 plain recording                    22 of  34412 pass   0.064%
+A2 spliced recording                  37 of  34412 pass   0.108%
+A3 frozen                             21 of  34412 pass   0.061%
+A4 late                               18 of  34412 pass   0.052%
+all four                              98 of 137648 pass   0.071%   HELD (at most 0.15%)
+
+worst single sensor:
+  A1 plain recording               P_J307  0.27%
+  A2 spliced recording             F_PU1   0.27%
+  A3 frozen                        L_T1    0.36%
+  A4 late                          P_J280  0.45%
+
+for scale, honest readings of the six daily pump flows: 6720 of 6720 pass
+
+digest 64588cea0ad0b0f08b8e611ceb0b8b12568b65090aa70c83fa8079bf05385e69
+exit 0

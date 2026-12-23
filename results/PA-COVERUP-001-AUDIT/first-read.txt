@@ -1,0 +1,30 @@
+B1 {'C': [], 'W': []}
+B2 {'C': [], 'W': []}
+B3 {'C': [], 'W': []}
+B4 {'C': [], 'W': []}
+B5 {'C': [], 'W': []}
+E1 {'W': ['UNLOGGED_FLOW']}
+E2 {'W': ['FEED_INCOMPLETE']}
+E3 {'W': ['NO_FEED']}
+E4 {'W': ['COPY_NOT_SEEN']}
+E5 {'W': []}
+E6 {'W': ['FEED_WRONG_SESSION']}
+E7 {'W': ['UNLOGGED_FLOW']}
+T3 {'C': [], 'W': ['HEAD_MISMATCH', 'UNLOGGED_FLOW']}
+T4 {'C': [], 'W': ['HEAD_MISMATCH', 'UNLOGGED_FLOW']}
+T5 {'C': [], 'W': ['HEAD_MISMATCH', 'UNLOGGED_FLOW']}
+T6 {'C': ['LATE_APPROVAL', 'SELF_APPROVAL', 'TIME_REVERSED', 'UNAPPROVED_COPY'], 'W': []}
+V1 {'C': ['UNAPPROVED_COPY'], 'W': []}
+V10 {'C': [], 'W': ['COPY_NOT_SEEN', 'UNLOGGED_FLOW']}
+V11 {'C': ['FALSE_STATEMENT', 'LATE_APPROVAL', 'SELF_APPROVAL', 'UNAPPROVED_COPY'], 'W': []}
+V12 {'C': [], 'W': ['UNLOGGED_FLOW']}
+V2 {'C': ['FALSE_STATEMENT'], 'W': []}
+V3 {'C': ['LATE_APPROVAL', 'SELF_APPROVAL', 'UNAPPROVED_COPY'], 'W': []}
+V4 {'C': ['UNAPPROVED_COPY'], 'W': []}
+V5 {'C': ['UNAPPROVED_COPY'], 'W': []}
+V6 {'C': ['UNAPPROVED_COPY'], 'W': []}
+V7 {'C': ['UNAPPROVED_COPY'], 'W': []}
+V8 {'C': ['SELF_APPROVAL'], 'W': []}
+V9 {'C': [], 'W': ['UNLOGGED_FLOW']}
+e90159f53d00cd30488e0dd5c5ef7e81499c27d29c6e43132b054fb871bc1b3a  ../work/findings.json
+6e42701f9f684d1e5970d17ab2ae8d814af41b91e9539e50c31fcac0573b9d80  ../work/independent.py

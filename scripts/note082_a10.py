@@ -35,6 +35,11 @@ OBS7 = os.path.join(ROOT, "results", "note082", "a7", "observations.json")
 # W4 pin (appended after the C3 run, 6ee3744): exit 0 only on the recorded outcome. P16-P6 adds one HELD.
 RECORDED = {"base_digest": "57267795ddd7507e9b05b5146bd2aad268ad75fce2a8fafad41be3e86e74c36c",
             "record_digest": "3ab4a5b0ecda9c1ec2fa5323eac3f5b373250b82efc5aad68dad70e1ea659d8c"}  # C5 (062bbf9e under C4, 13d2115e under C3)
+# P16-P3 is REFUTED since C8's R6: library/policy_log.jsonl does not exist (C8 results 1, P16-P3r). It stays refuted, and it
+# is part of the recorded outcome: this script exits 0 only if exactly the predictions named here are refuted.
+RECORDED_REFUTED = ("P16-P3",)
+REGISTERED_EVENTS = 1491
+DECIDES = ("ADMIT", "REJECT", "CHECK", "SUPERSEDE", "RESOLVE")
 SABOTAGE_MUST_MISS = ["N1", "N2b", "N3", "N7", "N10", "N11", "N27", "N31", "N39"]  # C4 adds N31, N39
 RIVAL_GIVES = ["N1", "N2a", "N4", "N7", "N10", "N13", "N14", "N15", "N21", "N23", "N25"]
 RIVAL_MISSES = ["N2b", "N3", "N11", "N27"]
@@ -144,13 +149,32 @@ def p1_p2(X, mode="normal", quiet=False, exp_path=None):
 
 
 def p3(X):
-    rows, code, _ = examine(X, os.path.join(ROOT, "library", "examiner_contract.json"))
-    led = L.read_ledger()
-    dec = sum(e["event"] in ("ADMIT", "REJECT", "CHECK", "SUPERSEDE", "RESOLVE") for e in led)
+    """Asked of the ledger as registered, its first 1491 events, because the committed one is meant to grow (landing
+    record of 2026-12-23). What came after the boundary is counted and reported, not scored."""
+    lib = os.path.join(ROOT, "library")
+    with open(os.path.join(lib, "ledger.jsonl"), "rb") as fh:
+        lines = fh.read().splitlines(keepends=True)
+    log = os.path.join(lib, "policy_log.jsonl")
+    with tempfile.TemporaryDirectory(prefix="p3_") as d:
+        shutil.copy(os.path.join(lib, "examiner_contract.json"), d)
+        if os.path.exists(log):
+            shutil.copy(log, d)
+        with open(os.path.join(d, "ledger.jsonl"), "wb") as fh:
+            fh.write(b"".join(lines[:REGISTERED_EVENTS]))
+        ex = X.Examiner(os.path.join(d, "examiner_contract.json"))
+        rows, code, _ = ex.run()
+    led = [json.loads(x) for x in lines[:REGISTERED_EVENTS]]
+    dec = sum(e["event"] in DECIDES for e in led)
     unp = sum(r[3] == "UNPINNED" for r in rows)
     rec = sum(r[3] == "RECONSTRUCTED" for r in rows)
     print("  P16-P3 committed ledger: %d events, %d decisions; UNPINNED %d; RECONSTRUCTED %d; exit %d" % (
         len(led), dec, unp, rec, code))
+    if ex.no_result:
+        print("  P16-P3 gave NO_RESULT %s" % ex.no_result)
+    later = [json.loads(x) for x in lines[REGISTERED_EVENTS:]]
+    made = [e for e in later if e["event"] in DECIDES]
+    print("  after the boundary (not scored): %d events, %d decisions, %d of them with a policy pin" % (
+        len(later), len(made), sum("policy" in e for e in made)))
     return dec == 1116 and unp == len(led) and rec == 0 and code == 3
 
 
@@ -390,7 +414,7 @@ def main(argv):
         v = res.get(p)
         print("  %s  %s" % (p, "NOT RUN" if v is None else ("HELD" if v else "REFUTED")))
         n += bool(v)
-    ran = sum(res.get(p) is not None for p in order)
+    refuted = tuple(p for p in order if res.get(p) is False)
     print("VERDICT %d of %d as registered" % (n, len(order)))
     record = {"base": rows, "controls": results}
     dig = hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest()
@@ -398,7 +422,8 @@ def main(argv):
     if (base_digest, dig) != (RECORDED["base_digest"], RECORDED["record_digest"]):
         print("RECORDED differs: base %s, record %s" % (RECORDED["base_digest"], RECORDED["record_digest"]))
         return 1
-    return 0 if n == ran else 1
+    print("refuted: %s; recorded as refuted: %s" % (", ".join(refuted) or "none", ", ".join(RECORDED_REFUTED)))
+    return 0 if refuted == RECORDED_REFUTED else 1
 
 
 if __name__ == "__main__":

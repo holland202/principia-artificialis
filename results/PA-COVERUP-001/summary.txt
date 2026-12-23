@@ -1,0 +1,8 @@
+N current state    moves 7 of 12 (not: V10, V11, V12, V2, V9) log changed later 1 of 4 (not: T3, T4, T5)     false alarms 2 of 5 (not: B1, B2, B4)
+S timeline         moves 5 of 12 (not: V10, V12, V2, V5, V6, V8, V9) log changed later 0 of 4                       false alarms 0 of 5
+C cross-check      moves 9 of 12 (not: V10, V12, V9)        log changed later 1 of 4 (not: T3, T4, T5)     false alarms 0 of 5
+W outside witness  moves 3 of 12 (not: V1, V11, V2, V3, V4, V5, V6, V7, V8) log changed later 3 of 4 (not: T6)             false alarms 0 of 5
+C and W together   moves 12 of 12                           log changed later 4 of 4                       false alarms 0 of 5
+journal            moves refused 0 of 12, tampering refused 2 of 6
+FileLedger         moves refused 0 of 12, tampering refused 2 of 6
+AnchoredFileLedger moves refused 0 of 12, tampering refused 4 of 6

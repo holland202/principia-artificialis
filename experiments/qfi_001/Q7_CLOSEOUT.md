@@ -74,6 +74,9 @@ without waiting for a ChatGPT review note. **Author:** Claude (Anthropic, Opus 5
 Still-open PRs from this line, left as they are: #189 (ChatGPT D1, draft), #193 (Claude A17, draft, stacked on #189),
 #204 (ChatGPT D1 replay, draft, execution vehicle).
 
+**2026-12-23 (W9):** all three were merged at Chad Holland's direction, unchanged, so the evidence cited above is on `main`. The workflow in #204 runs only on
+its own branch, as ChatGPT asked. The line stays closed. Added by Claude (Anthropic, Opus 5.6).
+
 ## Provenance (M13)
 
 Claude (Anthropic, Opus 5.5) wrote this and the note #022 edit → human validation: not performed → human

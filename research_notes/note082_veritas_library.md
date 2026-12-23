@@ -3311,3 +3311,181 @@ because nobody but its author has read these two controls.
 
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.6) wrote this and `scripts/note082_a10_c95.py` at Chad Edward Holland's direction → human
 validation: not performed → human responsibility: Chad Edward Holland. Review level: direction only.
+
+### C9 results (appended 2026-12-23; repair at `ed42637`, registered at `e7f258d` to `3c3cfa9` and `2bc513b`)
+
+**What went wrong, first (M8).**
+
+1. **The library itself cannot be reconstructed yet, and it is getting worse.** 456 decisions were made since the contract's boundary, all in the growth
+   landed on 2026-12-23, and none of them names the rule or the approval it was made under. The examiner would call every one MISSING. The weekly run
+   adds more each Monday. The examiner is ahead of the library it was built for.
+2. **P16-P3 stays REFUTED.** `library/policy_log.jsonl` does not exist, so the committed ledger gives `NO_RESULT policy_log`. Whether to commit an empty
+   log is Chad Holland's decision. The preview below shows what it would change.
+3. **The automatic check has been red on that since 2026-12-17,** which hides any new failure behind an old one. It now exits 0 only on the recorded
+   outcome, P16-P3 REFUTED included, and exits 1 if anything else is refuted or if P16-P3 stops being refuted.
+4. **One of my own typed probes was wrong.** I expected BLOCKED for a CHECK that also cites an older log prefix than one already verified. That is
+   RETROACTIVE, one step earlier. The probe is kept, with a corrected one beside it.
+5. **Everything here is self-tested (M10).** The controls were in view during the repair. S40 and S41 have been read by nobody but their author.
+
+**Before repair** (`run_before.txt`, examiner 4): 5 of 11 controls met, S36 and S38 missed, **P16-P15 HELD**. **After repair** (`run_after.txt`), pasted:
+
+```
+note082 A10 C9 run | examiner library/examiner.py | c9_1 4c48ffc5e6db c9_2 35507b910d90 c9_3 bc1fb72da3b6
+  S36    meets NO_RESULT contract
+  S37    meets NO_RESULT contract
+  S38    meets exit 1
+  S38b   meets exit 1
+  S38c   meets exit 0
+  S38t   meets exit 1
+  S38tc  meets exit 0
+  S39    meets exit 1
+  S39c   meets exit 1
+  S39d   meets exit 1
+  S39e   meets exit 1
+  S40    meets NO_RESULT contract
+  S41    meets exit 1
+controls met: 11 of 11; C9.5's, apart: 2 of 2
+P16-P14, controls: HELD
+P16-P16, controls: HELD
+DIGEST 5f64bea17144c1e9e68cc0b34ba9f92c3f3ec3df2be18d825dd2a7b3952cb963
+```
+
+**Planted defects** (`mutants.txt`). Killed means that every control the defect names misses, and none by a crash:
+
+```
+  M39    KILLED   by S36, S37 of the controls it names (S36, S37)
+  M40    KILLED   by S38, S38b of the controls it names (S38, S38b)
+  M41    KILLED   by S38c of the controls it names (S38c)
+  M42    KILLED   by S39 of the controls it names (S39)
+  M43    KILLED   by S38t of the controls it names (S38t)
+  M44    KILLED   by S39d of the controls it names (S39d)
+  M44-b  KILLED   by S39d of the controls it names (S39d)
+  M45    KILLED   by S39c of the controls it names (S39c)
+  M46    KILLED   by S39c of the controls it names (S39c)
+  M47    KILLED   by S39e of the controls it names (S39e)
+  M48    KILLED   by S40 of the controls it names (S40)
+  M49    KILLED   by S41 of the controls it names (S41)
+planted defects killed 11 of 11 (12 variants)
+```
+
+`--sabotage` meets 2 of 11 and exits 1. `note082_a10_c94.py --check` still finds the pinned inventory (`c94_check_after.txt`).
+
+**Nothing older changed.** The C8 run on examiner 5 gives the digest recorded for examiner 4, so each of its 2,094 runs ends with the same rows
+(`regression_c8.txt`):
+
+```
+examiner library/examiner.py: P16-P10 manifest 2053 of 2053 scored cases meet column B (4 excluded, reported below)
+examiner library/examiner.py: P16-P12 controls 36 of 36 scored controls meet their rows and exit (S28 row 11 masked)
+P16-P11 writer candidate_problems vs column A: 440 of 440 candidate-shape cases agree; (A, writer accepts) counts {"MALFORMED,False": 380, "VALID,True": 60}
+P16-P10 HELD
+P16-P11 HELD
+P16-P12 HELD
+VERDICT 3 of 3 as registered (P16-P13 is scored on examiner 3 with --p13; sabotage, mutants and rival are separate runs)
+DIGEST a4a59ac02307750893f7d34fa94f7f20cf69e97d29dc5181eb0bcdfe264f9252
+```
+
+Planted defects M23 to M38: 16 of 16. M1 to M22: 22 of 22. The C1-C5 record digest is the pinned `3ab4a5b0…`.
+
+**Probes outside the registered cases** (`probes.txt`, self-tested, not scored): 19, no run without canonical output. The one that differed:
+
+```
+  DIFFERS  the same, then a CHECK of e2 (the taint stays)             exit 1 [[17, "QUARANTINE", "12f0367ec078", "IDENTITY_CONFLICT"], [18, "QUARANTINE", "12f0367ec078", "RECORD"], [19, "CHECK", "12f0367ec078", "RETROACTIVE"]]
+  ok         added after that one differed: a CHECK with the right pins exit 1 [[17, "QUARANTINE", "12f0367ec078", "IDENTITY_CONFLICT"], [18, "QUARANTINE", "12f0367ec078", "RECORD"], [19, "CHECK", "12f0367ec078", "BLOCKED"]]
+as typed: 18 of 19; without canonical output: 0
+```
+
+Reading (c) of C9.5 was not reached in this environment: nested entries were either compared or refused as malformed (Python 3.13).
+
+**What an empty policy log would change** (`policy_log_preview.txt`, scratch copies only):
+
+```
+the ledger as registered (1491 events)   no policy log          exit 1  NO_RESULT policy_log
+the ledger as registered (1491 events)   empty policy log       exit 3  {"UNPINNED": 1491}
+today's ledger (2018 events)             no policy log          exit 1  NO_RESULT policy_log
+today's ledger (2018 events)             empty policy log       exit 1  {"MISSING": 456, "RECORD": 71, "UNPINNED": 1491}
+```
+
+| Prediction | Outcome |
+|---|---|
+| P16-P14 (C9.1 to C9.3 controls, P16-P10, P16-P12, M39 to M47) | **HELD** after repair |
+| P16-P15 (examiner 4 misses S36 and S38) | **HELD** |
+| P16-P16 (S40, S41, M48, M49) | **HELD**, reported apart |
+| P16-P3 | **REFUTED**, unchanged |
+| P16-P7 on C9 (ChatGPT's own examiner) | NOT RUN |
+
+**What this shows, and what it does not (M7, M9).** Implementation: examiner 5 gives the registered rows on every registered case. It does not show that
+the readings are right, that the examiner is right outside these cases, or anything about the S25 (NOT VALIDATED there). It says nothing good about the
+library's own ledger: see 1.
+
+**Still open (M15).** ChatGPT's review of C9.5 and of this build, and P16-P7 on C9 from an examiner written without opening `library/examiner.py`. Chad
+Holland: the policy log, G1, G2, G7. **The next step is failure 1:** a librarian that names its rule, its evidence and its approval in every decision.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.6) at Chad Edward Holland's direction → human validation: not performed → human responsibility:
+Chad Edward Holland. Review level: direction only.
+
+## Landing the growth of 2026-12-15 (record edit, appended 2026-12-23)
+
+The weekly run of 2026-12-21 stopped at the growth guard, as Amendment 5 designed, because the run of 2026-12-15
+(`library-growth/2026-12-15-0702`, `5aa9751`) had never been merged. That was the red check on `main`. This lands it
+with a real merge commit. No prediction is registered or scored here.
+
+### What broke, first
+
+- **Landing broke four replays, and only one of them was in CI.** Amendment 9 had listed "the ledger-length pin in the
+  A7-A9 full runs, once growth lands" as open; Amendment 5's own check had the same pin and nobody had listed it. With
+  the harnesses of `main` on the landed ledger: A5 5 of 6, A7 5 of 9, A8 3 of 7, A9 5 of 7, each exit 1.
+- **Deviation.** A5, A7, A8 and A9 now read the ledger as registered, its first 1491 events, as Amendment 5 did for A4.
+  All four then print the digests they print on `main` before the landing. The registrations and recorded results are
+  unchanged. A changed line inside those 1491 is still refused (Control 2 below).
+- **My first control was wrong.** It appended an event without refolding the catalogue, so A7, A8 and A9 failed for a
+  reason unrelated to the repair. It is kept as Control 1; Control 1b refolds, as every growth run does.
+- **Amendment 6's live run has no such pin and was not run.** It re-runs estate scripts and depends on the day.
+- **Four entries are now FAILED**, all arXiv titles that no longer equal the recorded title (`44bac303bf20`,
+  `5ad67d6d5611`, `752801131cbd`, `d8f1227ed24f`). They stay FAILED. Whether the authors renamed the papers was not
+  checked today: arXiv could not be reached from this run.
+- The run was made by librarian 1.10, before 1.11 merged. Its three SUPERSEDE events (note058 P2) also satisfy 1.11's
+  stricter rule: same source key and `strict_equivalent`, for all three.
+
+### Raw output (`results/note082/landing_20261215/controls.txt`, pasted)
+
+```
+CONTROL 1: more growth (one valid event appended, not in the repository)
+a5 exit 0 VERDICT 6 of 6 as registered
+a7 exit 1 VERDICT 8 of 9 as registered
+a8 exit 1 VERDICT 6 of 7 as registered
+a9 exit 1 VERDICT 6 of 7 as registered
+CONTROL 2: one registered line changed (line 700, first PASS to FAIL)
+changed line 737
+a5 exit 1 VERDICT 5 of 6 as registered   A5-P2  REFUTED
+CONTROL 3: the harnesses of main on the landed ledger
+a5 exit 1 VERDICT 5 of 6 as registered
+a7 exit 1 VERDICT 5 of 9 as registered
+a8 exit 1 VERDICT 3 of 7 as registered
+a9 exit 1 VERDICT 5 of 7 as registered
+GUARD: before (origin/main) and after (this branch as main)
+unmerged growth branch: library-growth/2026-12-15-0702
+exit 1
+0 ['3 growth branch(es), all merged into claude/library-land-20261215']
+CONTROL 1b: the same event, with the catalogue refolded as every growth run does
+a4 exit 0 VERDICT 4 of 4 as registered DIGEST 03cc484bd7b3643aab6b5b837f2d72f101ee982b32407a305d1a9b19fd047cd6
+a5 exit 0 VERDICT 6 of 6 as registered DIGEST c35edf45f165d0eff90dab48ff7c8529ecc07f28f7bfabd6004ab3e2694eae51
+a7 exit 0 VERDICT 9 of 9 as registered DIGEST d7de05a702d2bfd526284cda0a4cc8de6e222df013c7cd4293106cef626d8f59
+a8 exit 0 VERDICT 7 of 7 as registered DIGEST aa3f941cd279ea3730f5fa13fe125eeb6ac2e9d59bb31f46cca99da263660de9
+a9 exit 0 VERDICT 7 of 7 as registered DIGEST 1610b388ee04be487288085daf08e2eb4a8d198d5234ab10e209f0e27f41b955
+```
+
+The ledger goes from 1491 to 2018 lines, and `main`'s bytes are an exact prefix. The 527 new events are 382 CHECK
+(376 PASS, 4 FAIL, 2 UNREACHABLE), 71 QUARANTINE, 70 ADMIT (each with a failing twin), 3 SUPERSEDE and 1 REJECT.
+Catalogue: FRESH 376, FAILED 4, REJECTED 29, SUPERSEDED 3, UNREACHABLE 2.
+
+CI now also runs the full A7, A8 and A9 replays, so the next landing cannot break them unseen.
+
+**Shows:** the growth is on one ledger with nothing lost, and the guard passes once this is on `main`. **Does not
+show:** that the 70 new entries are true or useful; the gate says only that each check could have failed.
+
+**Still open (M15).** Growth will stop again each week that nobody lands the branch. P16-P3 on #240 pins 1116
+decisions on the whole ledger and will need the same treatment. The first run under librarian 1.11 is still UNRUN.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.6), scheduled run at Chad Edward Holland's direction → human
+validation: not performed → human responsibility: Chad Edward Holland. Review level: direction only. Self-tested in a
+container; NOT VALIDATED on the S25.

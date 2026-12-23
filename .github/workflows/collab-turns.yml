@@ -1,0 +1,19 @@
+name: Whose turn is it (offline)
+on:
+  pull_request:
+    paths:
+      - 'scripts/whose_turn*.py'
+      - '.github/workflows/collab-turns.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: The rules, COLLAB STOP and the exit codes
+        run: python3 scripts/whose_turn.py --selftest
+      - name: Defects put back on purpose must be caught
+        run: python3 scripts/whose_turn_broken_copies.py

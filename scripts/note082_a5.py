@@ -62,7 +62,13 @@ def main(argv):
     # A5-P2: the committed ledger is main + run 1's appended events + run 2's, every event once, in order
     a1, a2 = run1[len(base):], run2[len(base):]
     combined = base + a1 + a2
-    committed = open(os.path.join(ROOT, "library", "ledger.jsonl"), encoding="utf-8").read().splitlines()
+    # Deviation (2026-12-23, note082 "Landing the growth of 2026-12-15"): A5-P2 was registered on the ledger
+    # as A5 landed it. The ledger is append-only, so that is its first len(combined) lines. Any change to
+    # those lines still refutes A5-P2; only later growth is outside it.
+    whole = open(os.path.join(ROOT, "library", "ledger.jsonl"), encoding="utf-8").read().splitlines()
+    committed = whole[:len(combined)]
+    if len(whole) > len(combined):
+        print("  ledger has grown since A5: %d later lines, not judged here" % (len(whole) - len(combined)))
     starts = run1[:len(base)] == base and run2[:len(base)] == base
     print("  A5-P2 lines: base %d + run1 %d + run2 %d = %d; committed %d; branches start with base: %s; "
           "committed == combined: %s" % (len(base), len(a1), len(a2), len(combined), len(committed), starts,

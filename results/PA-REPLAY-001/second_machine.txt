@@ -1,0 +1,86 @@
+GitHub runner, ubuntu-26.04 image, commit 5d973b6, python run.py --part guarantee --workers 4, then --part map --workers 4
+gcc version, processor, then the output as printed:
+
+15.2.0
+model name	: AMD EPYC 9V74 80-Core Processor
+== P1: do recordings pass? mix 1%, 40 months, all sensors, windows in which a verdict was possible
+A1 plain recording                    21 of  34412 pass   0.061%
+A2 spliced recording                  38 of  34412 pass   0.110%
+A3 frozen                              0 of  34412 pass   0.000%
+A4 late                               18 of  34412 pass   0.052%
+all four                              77 of 137648 pass   0.056%   HELD (at most 0.15%)
+
+worst single sensor:
+  A1 plain recording               F_V2    0.27%
+  A2 spliced recording             F_PU1   0.27%
+  A3 frozen                        L_T1    0.00%
+  A4 late                          P_J280  0.45%
+
+for scale, honest readings of the six daily pump flows: 6720 of 6720 pass
+
+digest f46ff56171e2f1c813a69c770488aefb42218acfb77f42b61a46cb34ffbf5e3c
+== The map: share of honest 24-hour windows proven live, 5 months (140 windows a cell)
+         fast 0.25%  fast 0.5%    fast 1%    fast 2% slow 0.25%  slow 0.5%    slow 1%    slow 2%  mix 0.25%   mix 0.5%     mix 1%     mix 2%             answers to (mix 1%)
+L_T1             0%         0%         0%         0%         1%         0%         0%         0%         0%         0%         0%         0%                   PU10, at once
+L_T2             0%         1%         1%         1%         0%         0%         0%         1%         0%         0%         0%         1%                    PU2, at once
+L_T3             0%         0%         0%         2%         0%         0%         1%         0%         0%         0%         0%         0%                    PU8, at once
+L_T4             0%         2%         4%        31%         0%         0%         0%         1%         0%         0%         1%         3%                    PU1, at once
+L_T5             0%         1%         1%         4%         0%         0%         0%         0%         1%         1%         0%         1%                    PU8, at once
+L_T6             0%         0%         0%         0%         1%         0%         1%         0%         1%         0%         0%         1%                  PU1, adding up
+L_T7             0%         0%         4%        35%         0%         0%         0%         0%         0%         0%         0%         4%                   PU10, at once
+F_PU1          100%       100%       100%       100%        33%        92%        99%       100%        99%       100%       100%       100%                    PU1, at once
+F_PU2          100%       100%       100%       100%        24%        61%        75%        83%        88%       100%       100%       100%                    PU2, at once
+F_PU3            0%         0%         0%         0%         0%         0%         0%         0%         0%         0%         0%         0%                    PU1, at once
+F_PU4          100%       100%       100%       100%         0%         2%        26%        57%        51%       100%       100%       100%                    PU4, at once
+F_PU5            0%         0%         0%         0%         0%         0%         0%         0%         0%         0%         0%         0%                    PU1, at once
+F_PU6            1%         3%         6%         4%         0%         0%         0%         0%         0%         4%         4%         4%                    PU1, at once
+F_PU7          100%       100%       100%       100%        24%        84%       100%       100%       100%       100%       100%       100%                    PU7, at once
+F_PU8          100%       100%       100%       100%         6%        56%        91%        96%        80%       100%       100%       100%                    PU8, at once
+F_PU9            0%         0%         0%         0%         0%         0%         0%         0%         0%         0%         0%         0%                    PU1, at once
+F_PU10         100%       100%       100%       100%         1%        28%        92%       100%        64%       100%       100%       100%                   PU10, at once
+F_PU11           0%         0%         0%         0%         0%         0%         0%         0%         0%         0%         0%         0%                    PU1, at once
+F_V2             5%        31%        90%        99%         0%         0%         0%         3%         3%         3%        21%        87%                    PU1, at once
+P_J280           0%         0%         0%         0%         0%         0%         0%         0%         0%         0%         1%         0%                    PU1, at once
+P_J269          99%       100%       100%       100%         1%        11%        30%        50%        43%        99%       100%       100%                    PU1, at once
+P_J300           4%        55%        96%       100%         0%         1%         7%        28%         1%         6%        51%        97%                    PU7, at once
+P_J256          97%       100%       100%       100%         0%         0%         7%        29%        26%        94%       100%       100%                    PU4, at once
+P_J289           6%        52%        99%       100%         0%         1%         8%        33%         1%         7%        51%        97%                    PU7, at once
+P_J415         100%       100%       100%       100%         1%        12%        66%        99%        91%       100%       100%       100%                    PU7, at once
+P_J302          31%        99%       100%       100%         0%         1%         2%        11%         6%        31%        98%       100%                    PU8, at once
+P_J306         100%       100%       100%       100%         3%        13%        58%        94%        91%       100%       100%       100%                    PU8, at once
+P_J307          36%        96%       100%       100%         0%         1%         2%         9%         4%        46%        97%       100%                    PU8, at once
+P_J317          58%       100%       100%       100%         0%         0%         5%        31%         9%        52%        99%       100%                   PU10, at once
+P_J14            0%         9%        44%        87%         0%         0%         0%         4%         1%         1%         7%        43%                    PU1, at once
+P_J422           7%        36%        84%       100%         0%         1%         6%        18%         0%         2%        32%        89%                    PU7, at once
+covered          10         13         15         17          0          0          2          5          2          9         13         15
+
+== Predictions
+P2    REFUTED  daily pump flows covered at 1%, of 6: {'fast': 6, 'slow': 2, 'mix': 6}
+P3    REFUTED  pressures covered, mix 1%: 7 of 12
+P4    REFUTED  tank levels covered at 1%: slow 0 of 7, fast 0 of 7
+P5    REFUTED  one hour is enough, fast 1%: 9559 of 13568 (70.5%)
+      not registered: two hours: 6119 of 6127 (99.9%)
+P6    REFUTED  R2 (follows the switch) raises an alarm: honest 1 of 726 (0%), A1 plain recording 467 of 726 (64%), A2 spliced recording 71 of 726 (10%)
+P7    HELD     R1 (looks normal) raises an alarm: honest 1.1%, A1 plain recording 1.0%, A2 spliced recording 0.6%
+P8    HELD     what beats it, mix 1%: A6 hears the orders in time 100%, A7 passes the wiggle on, 12 h 100%, A8 live plus 10% 100%
+P9    REFUTED  A7 with 2 hours passes: fast 100%, slow 90%, mix 100%
+P10   REFUTED  A5 (hears the orders 5 minutes late) passes, fast 1%: 24 of 4238 (0.57%)
+      not registered: slow 1%: 166 of 4340 (3.82%)
+      not registered: mix 1%: 2 of 4266 (0.05%)
+P11   HELD     worst month: energy 0.09%, pump starts 0.7%, lowest customer pressure -0.06 m
+P12   HELD     three times the noise, daily flows: 100%, 100%, 99%, 100%, 100%, 100%
+P13   HELD     without nudges: 2 of 4290 proven live (0.05%)
+
+== Every attacker, share of windows that pass, 1%, all sensors with a verdict
+A1 plain recording                fast:   0.12%   slow:   0.09%   mix:   0.14%
+A2 spliced recording              fast:   0.12%   slow:   0.07%   mix:   0.09%
+A3 frozen                         fast:   0.00%   slow:   0.00%   mix:   0.00%
+A4 late                           fast:   0.09%   slow:   4.98%   mix:   0.02%
+A5 hears the orders late          fast:   0.57%   slow:   3.82%   mix:   0.05%
+A6 hears the orders in time       fast:  40.18%   slow:  16.34%   mix:  36.71%
+A8 live plus 10%                  fast:  57.13%   slow:  21.77%   mix:  48.01%
+A7 passes the wiggle on, 2 h      fast:  54.11%   slow:  19.19%   mix:  44.96%
+A7 passes the wiggle on, 12 h     fast:  56.94%   slow:  21.38%   mix:  47.96%
+'cannot tell' exactly when the pump ran less than an hour: True
+
+digest bceff59e678e0500a0fba5eef68a740ae893805ba84708142cbe219c4bff6588

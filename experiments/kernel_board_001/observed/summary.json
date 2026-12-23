@@ -1,0 +1,74 @@
+{
+  "conditions": [
+    {
+      "delay": 1,
+      "mode": "private",
+      "trials": 200,
+      "hits": 42,
+      "mean_distinct": 16.255,
+      "median_slowdown": 1.2208964336683286,
+      "no_selection": 0,
+      "skips": 0,
+      "invalid": 0,
+      "turns": 3600
+    },
+    {
+      "delay": 1,
+      "mode": "shared",
+      "trials": 200,
+      "hits": 66,
+      "mean_distinct": 13.98,
+      "median_slowdown": 1.242560934041031,
+      "no_selection": 0,
+      "skips": 0,
+      "invalid": 0,
+      "turns": 3600
+    },
+    {
+      "delay": 3,
+      "mode": "private",
+      "trials": 200,
+      "hits": 50,
+      "mean_distinct": 16.315,
+      "median_slowdown": 1.2208964336683286,
+      "no_selection": 0,
+      "skips": 0,
+      "invalid": 0,
+      "turns": 3600
+    },
+    {
+      "delay": 3,
+      "mode": "shared",
+      "trials": 200,
+      "hits": 71,
+      "mean_distinct": 15.545,
+      "median_slowdown": 1.2208964336683286,
+      "no_selection": 0,
+      "skips": 0,
+      "invalid": 0,
+      "turns": 3600
+    }
+  ],
+  "pairs": [
+    {
+      "delay": 1,
+      "treatment": "shared",
+      "control": "private",
+      "treatment_only": 34,
+      "control_only": 10,
+      "tied": 156,
+      "hit_diff_pp": 12.0,
+      "extra_skips": 0
+    },
+    {
+      "delay": 3,
+      "treatment": "shared",
+      "control": "private",
+      "treatment_only": 38,
+      "control_only": 17,
+      "tied": 145,
+      "hit_diff_pp": 10.5,
+      "extra_skips": 0
+    }
+  ]
+}

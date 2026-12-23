@@ -1,0 +1,11 @@
+set 9cb66469a053: 8 clean, 16 broken
+
+C and W together            false alarms 0 of 8 | caught 14 of 16 | missed h09 h18
+C cross-check               false alarms 0 of 8 | caught  8 of 16 | missed h05 h09 h12 h16 h17 h18 h21 h22
+W outside witness           false alarms 0 of 8 | caught  6 of 16 | missed h01 h03 h06 h07 h09 h10 h13 h18 h19 h24
+N current state             false alarms 7 of 8 | caught  8 of 16 | missed h03 h05 h06 h07 h16 h17 h21 h22
+S timeline                  false alarms 1 of 8 | caught  3 of 16 | missed h03 h05 h06 h07 h09 h12 h13 h16 h17 h18 h19 h21 h22
+ChatGPT: snapshot           false alarms 4 of 8 | caught  5 of 16 | missed h03 h05 h06 h07 h09 h12 h16 h17 h18 h21 h22
+ChatGPT: timeline           false alarms 0 of 8 | caught  8 of 16 | missed h05 h09 h12 h16 h17 h18 h21 h22
+ChatGPT: counts             false alarms 0 of 8 | caught  4 of 16 | missed h01 h03 h06 h07 h09 h10 h12 h13 h18 h19 h21 h24
+ChatGPT: timeline + counts  false alarms 0 of 8 | caught 12 of 16 | missed h09 h12 h18 h21

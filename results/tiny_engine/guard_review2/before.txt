@@ -1,0 +1,182 @@
+...........FF.FFFFFFFFF
+======================================================================
+FAIL: test_copies_that_differ_only_in_an_added_field (__main__.SecondReview.test_copies_that_differ_only_in_an_added_field)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "experiments/tiny_engine/test_guard.py", line 128, in test_copies_that_differ_only_in_an_added_field
+    self.refused("score2.py", self.relabelled(change))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "experiments/tiny_engine/test_guard.py", line 47, in refused
+    self.assertEqual(code, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : seed periodic_heldout_L128 recall_L128 copy_L128 periodic_heldout_L256 recall_L256 copy_L256 periodic_heldout_L512 recall_L512 copy_L512 periodic_heldout_L1024 recall_L1024
+   1 0.998 1.000 1.000 0.999 1.000 0.996 0.999 1.000 0.997 0.996 1.000
+   2 0.998 1.000 1.000 0.999 1.000 0.996 0.999 1.000 0.997 0.996 1.000
+   3 0.998 1.000 1.000 0.999 1.000 0.996 0.999 1.000 0.997 0.996 1.000
+   4 0.998 1.000 1.000 0.999 1.000 0.996 0.999 1.000 0.997 0.996 1.000
+   5 0.998 1.000 1.000 0.999 1.000 0.996 0.999 1.000 0.997 0.996 1.000
+   6 0.998 1.000 1.000 0.999 1.000 0.996 0.999 1.000 0.997 0.996 1.000
+Q1: HELD (6/6 seeds meet every threshold; need 5)
+Q2: HELD (6/6 seeds meet every threshold; need 5)
+Q3: HELD (6/6 seeds meet every threshold; need 5)
+Q4: HELD (6/6 seeds meet every threshold; need 5)
+
+
+======================================================================
+FAIL: test_copies_that_differ_only_in_an_unscored_field (__main__.SecondReview.test_copies_that_differ_only_in_an_unscored_field)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "experiments/tiny_engine/test_guard.py", line 123, in test_copies_that_differ_only_in_an_unscored_field
+    self.refused("score2.py", self.relabelled(change))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "experiments/tiny_engine/test_guard.py", line 47, in refused
+    self.assertEqual(code, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : seed periodic_heldout_L128 recall_L128 copy_L128 periodic_heldout_L256 recall_L256 copy_L256 periodic_heldout_L512 recall_L512 copy_L512 periodic_heldout_L1024 recall_L1024
+   1 0.998 1.000 1.000 0.999 1.000 0.996 0.999 1.000 0.997 0.996 1.000
+   2 0.998 1.000 1.000 0.999 1.000 0.996 0.999 1.000 0.997 0.996 1.000
+   3 0.998 1.000 1.000 0.999 1.000 0.996 0.999 1.000 0.997 0.996 1.000
+   4 0.998 1.000 1.000 0.999 1.000 0.996 0.999 1.000 0.997 0.996 1.000
+   5 0.998 1.000 1.000 0.999 1.000 0.996 0.999 1.000 0.997 0.996 1.000
+   6 0.998 1.000 1.000 0.999 1.000 0.996 0.999 1.000 0.997 0.996 1.000
+Q1: HELD (6/6 seeds meet every threshold; need 5)
+Q2: HELD (6/6 seeds meet every threshold; need 5)
+Q3: HELD (6/6 seeds meet every threshold; need 5)
+Q4: HELD (6/6 seeds meet every threshold; need 5)
+
+
+======================================================================
+FAIL: test_not_an_object (__main__.SecondReview.test_not_an_object) (body='[]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "experiments/tiny_engine/test_guard.py", line 142, in test_not_an_object
+    self.refused("score2.py", d)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "experiments/tiny_engine/test_guard.py", line 47, in refused
+    self.assertEqual(code, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 1 != 2 : 
+
+======================================================================
+FAIL: test_not_an_object (__main__.SecondReview.test_not_an_object) (body='null')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "experiments/tiny_engine/test_guard.py", line 142, in test_not_an_object
+    self.refused("score2.py", d)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "experiments/tiny_engine/test_guard.py", line 47, in refused
+    self.assertEqual(code, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 1 != 2 : 
+
+======================================================================
+FAIL: test_not_an_object (__main__.SecondReview.test_not_an_object) (body='3')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "experiments/tiny_engine/test_guard.py", line 142, in test_not_an_object
+    self.refused("score2.py", d)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "experiments/tiny_engine/test_guard.py", line 47, in refused
+    self.assertEqual(code, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 1 != 2 : 
+
+======================================================================
+FAIL: test_not_an_object (__main__.SecondReview.test_not_an_object) (body='"seed"')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "experiments/tiny_engine/test_guard.py", line 142, in test_not_an_object
+    self.refused("score2.py", d)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "experiments/tiny_engine/test_guard.py", line 47, in refused
+    self.assertEqual(code, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 1 != 2 : 
+
+======================================================================
+FAIL: test_not_an_object (__main__.SecondReview.test_not_an_object) (body='true')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "experiments/tiny_engine/test_guard.py", line 142, in test_not_an_object
+    self.refused("score2.py", d)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "experiments/tiny_engine/test_guard.py", line 47, in refused
+    self.assertEqual(code, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 1 != 2 : 
+
+======================================================================
+FAIL: test_not_an_object (__main__.SecondReview.test_not_an_object) (body='[[1]]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "experiments/tiny_engine/test_guard.py", line 142, in test_not_an_object
+    self.refused("score2.py", d)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "experiments/tiny_engine/test_guard.py", line 47, in refused
+    self.assertEqual(code, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 1 != 2 : 
+
+======================================================================
+FAIL: test_one_file_with_another_set_of_score_names (__main__.SecondReview.test_one_file_with_another_set_of_score_names)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "experiments/tiny_engine/test_guard.py", line 135, in test_one_file_with_another_set_of_score_names
+    self.refused("score2.py", d)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "experiments/tiny_engine/test_guard.py", line 47, in refused
+    self.assertEqual(code, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : seed periodic_heldout_L128 recall_L128 copy_L128 periodic_heldout_L256 recall_L256 copy_L256 periodic_heldout_L512 recall_L512 copy_L512 periodic_heldout_L1024 recall_L1024
+   1 0.998 1.000 1.000 0.999 1.000 0.996 0.999 1.000 0.997 0.996 1.000
+   2 0.998 1.000 1.000 0.999 0.999 0.999 0.998 0.999 0.998 0.997 0.999
+   3 0.999 1.000 1.000 0.999 1.000 0.998 0.999 1.000 0.997 0.995 1.000
+   4 0.998 1.000 1.000 0.999 1.000 0.999 0.999 1.000 0.999 0.996 1.000
+   5 0.999 1.000 1.000 0.999 1.000 0.998 0.998 1.000 0.998 0.997 1.000
+   6 0.998 1.000 1.000 0.999 1.000 0.998 0.998 1.000 0.998 0.996 1.000
+Q1: HELD (6/6 seeds meet every threshold; need 5)
+Q2: HELD (6/6 seeds meet every threshold; need 5)
+Q3: HELD (6/6 seeds meet every threshold; need 5)
+Q4: HELD (6/6 seeds meet every threshold; need 5)
+
+
+======================================================================
+FAIL: test_the_same_name_twice_in_one_file (__main__.SecondReview.test_the_same_name_twice_in_one_file)
+json.loads keeps the last of two equal names, so a file could show one score and be judged on another.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "experiments/tiny_engine/test_guard.py", line 158, in test_the_same_name_twice_in_one_file
+    self.refused("score2.py", d)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "experiments/tiny_engine/test_guard.py", line 47, in refused
+    self.assertEqual(code, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 0 != 2 : seed periodic_heldout_L128 recall_L128 copy_L128 periodic_heldout_L256 recall_L256 copy_L256 periodic_heldout_L512 recall_L512 copy_L512 periodic_heldout_L1024 recall_L1024
+   1 0.998 1.000 1.000 0.999 1.000 0.996 0.999 1.000 0.997 0.996 1.000
+   2 0.998 1.000 1.000 0.999 0.999 0.999 0.998 0.999 0.998 0.997 0.999
+   3 0.999 1.000 1.000 0.999 1.000 0.998 0.999 1.000 0.997 0.995 1.000
+   4 0.998 1.000 1.000 0.999 1.000 0.999 0.999 1.000 0.999 0.996 1.000
+   5 0.999 1.000 1.000 0.999 1.000 0.998 0.998 1.000 0.998 0.997 1.000
+   6 0.998 1.000 1.000 0.999 1.000 0.998 0.998 1.000 0.998 0.996 1.000
+Q1: HELD (6/6 seeds meet every threshold; need 5)
+Q2: HELD (6/6 seeds meet every threshold; need 5)
+Q3: HELD (6/6 seeds meet every threshold; need 5)
+Q4: HELD (6/6 seeds meet every threshold; need 5)
+
+
+======================================================================
+FAIL: test_unreadable_bytes_and_depth (__main__.SecondReview.test_unreadable_bytes_and_depth) (name='nested too deep')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "experiments/tiny_engine/test_guard.py", line 150, in test_unreadable_bytes_and_depth
+    self.refused("score2.py", d)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "experiments/tiny_engine/test_guard.py", line 47, in refused
+    self.assertEqual(code, 2, out)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+AssertionError: 1 != 2 : 
+
+----------------------------------------------------------------------
+Ran 18 tests in 64.647s
+
+FAILED (failures=11)

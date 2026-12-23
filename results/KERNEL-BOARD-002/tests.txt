@@ -1,0 +1,12 @@
+test_changed_and_missing_inputs (test_compare.Tests.test_changed_and_missing_inputs) ... ok
+test_collisions (test_compare.Tests.test_collisions) ... ok
+test_coverage_hit_and_mechanism_boundaries (test_compare.Tests.test_coverage_hit_and_mechanism_boundaries) ... ok
+test_digest_and_outcome_checked_separately (test_compare.Tests.test_digest_and_outcome_checked_separately) ... ok
+test_no_empty_or_partial_scores (test_compare.Tests.test_no_empty_or_partial_scores) ... ok
+test_visibility (test_compare.Tests.test_visibility) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.051s
+
+OK
+exit 0

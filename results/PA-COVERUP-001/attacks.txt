@@ -1,0 +1,16 @@
+X1  a second identity adds the server first
+      stores all accept | N NAME_OUTSIDE | S - | C - | W -  [as expected]
+X2  a second identity calls the repacked file public
+      stores all accept | N OFF_LIST | S - | C - | W -  [as expected]
+X3  the log names a public file of the same size as what was sent
+      stores all accept | N OFF_LIST | S - | C - | W -  [as expected]
+X4  an approved server passes the file on, out of the feed's sight
+      stores all accept | N - | S - | C - | W -  [as expected]
+X5a the log is rewritten before the audit, with a forged approval; head noted once, at the audit
+      stores all accept | N - | S - | C - | W -  [as expected]
+X5b the same, but the head was also noted at minute 12
+      stores all accept | N - | S - | C - | W HEAD_MISMATCH  [as expected]
+X6  BENIGN: the copy is ordered deleted, and the form then says none
+      stores all accept | N NAME_OUTSIDE | S - | C FALSE_STATEMENT | W -  [as expected]
+
+ATTACKS 7 of 7 as expected (EXPLORATORY)
