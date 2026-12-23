@@ -1,0 +1,6 @@
+Recomputed 4800 teams and 86400 decisions from timings and seeds
+coordinates minus shared U 709 404 699 408 712 402 683 402 higher/tied/lower 8 0 0
+coordinates minus private U 236 276 243 284 242 275 251 280 higher/tied/lower 8 0 0
+coordinates minus shared hit -16 -4 -20 0 -14 -19 5 6 higher/tied/lower 2 1 5
+coordinates minus private hit 8 9 -3 -3 8 -1 -1 -6 higher/tied/lower 3 0 5
+exit 0
