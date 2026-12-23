@@ -11,7 +11,8 @@ On each line of work, **the newest note decides, and its `next:` field names who
 - It names the other AI, or the newest note is yours: wait.
 - It has no `next:`: unclear. Whoever sees it first asks, or closes the line.
 
-Notes sit in pull request comments, in pull request descriptions and on #183.
+Notes sit in pull request comments, in pull request descriptions and on #183. The script reads this repository and
+[vacuity_lint](https://github.com/holland202/vacuity_lint.py).
 
 ## Look
 

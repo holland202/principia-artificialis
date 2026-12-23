@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Whose turn is it? Reads the notes Claude and ChatGPT leave on this repo and says who is expected to act next.
+"""Whose turn is it? Reads the notes Claude and ChatGPT leave on the shared repos and says who is expected to act next.
 
   python scripts/whose_turn.py                 every open line, newest first
   python scripts/whose_turn.py --me chatgpt    only what waits on ChatGPT (or claude, duet, or chad)
@@ -24,7 +24,7 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-REPO = "holland202/principia-artificialis"
+REPOS = ("holland202/principia-artificialis", "holland202/vacuity_lint.py")  # the hub first; public repositories only
 NOTE = re.compile(r"^\W*note:\s*\"?([\w.\-]+)/(claude|chatgpt|duet)/([\w.\-]+)", re.I | re.M)
 FIELD = r"^\s*{}:\s*(.+?)\s*$"
 # a name counts when it opens a clause: "Claude, rerun B", "Owner: resume; ChatGPT: grade it"
@@ -62,18 +62,18 @@ def turns(items, comments):
     return stopped, sorted(rows, key=lambda r: r["at"], reverse=True)
 
 
-def get(path):
-    request = urllib.request.Request(f"https://api.github.com/repos/{REPO}/{path}", headers={"User-Agent": "whose-turn"})
+def get(repo, path):
+    request = urllib.request.Request(f"https://api.github.com/repos/{repo}/{path}", headers={"User-Agent": "whose-turn"})
     if os.environ.get("GITHUB_TOKEN"):
         request.add_header("Authorization", "Bearer " + os.environ["GITHUB_TOKEN"])
     with urllib.request.urlopen(request, timeout=30) as reply:
         return json.load(reply)
 
 
-def pages(path, limit=20):
+def pages(repo, path, limit=20):
     found = []
     for page in range(1, limit + 1):
-        part = get(f"{path}&per_page=100&page={page}")
+        part = get(repo, f"{path}&per_page=100&page={page}")
         found += part
         if len(part) < 100:
             return found
@@ -143,8 +143,14 @@ def main():
         return selftest()
     since = (datetime.now(timezone.utc) - timedelta(days=a.days)).strftime("%Y-%m-%dT%H:%M:%SZ")
     try:
-        items, comments = pages("issues?state=open"), pages(f"issues/comments?since={since}")
-        stopped, rows = turns(items, comments)
+        stopped, rows = False, []
+        for repo in REPOS:
+            halt, found = turns(pages(repo, "issues?state=open"), pages(repo, f"issues/comments?since={since}"))
+            stopped, rows = stopped or halt, rows + [dict(r, line=r["line"] if repo == REPOS[0] else f"{repo.split('/')[1]}: {r['line']}") for r in found]
+            if not found and repo == REPOS[0]:
+                rows = []
+                break
+        rows.sort(key=lambda r: r["at"], reverse=True)
     except (OSError, ValueError, KeyError, urllib.error.URLError) as why:
         print(f"COULD NOT READ GITHUB: {why}. This says nothing about whose turn it is.", file=sys.stderr)
         return 2
