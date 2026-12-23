@@ -24,7 +24,8 @@ LEAN_COMMIT = "6be762c4573d467cf3159beda61a8e74cc269a36"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 VARIANTS = ["FalseSensitivity", "FalseZeroL", "FalseNegativeRate", "FalseUpper"]
 HEAD = "theorem claim : Claim := by"
-RECORDED = None  # (outcomes, digest), pinned in a later commit
+RECORDED = (["P1 HELD", "P2 HELD", "P3 HELD", "P4 HELD", "P5 HELD", "R1 HELD"],
+            "f8696670b1869d0db809a00cb23bbe75f6ea307c540ea940d5c33a3c2e604f05")
 
 
 def frozen(data):
