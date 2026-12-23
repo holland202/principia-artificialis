@@ -94,7 +94,6 @@ the values outside the grid.
 
 ## Triggered controls (M16)
 
-<!-- excerpt: METHOD.md#triggers -->
 | Trigger | Answer yes if … | Control | Answer (yes / no + reason) |
 |---|---|---|---|
 | Feasibility | the design depends on how many inputs, units or records have some property (real data, logs, corpora, model outputs) | C-FEAS | no: one statement and four variants, all written here |
@@ -111,7 +110,6 @@ the values outside the grid.
 | Design | a claim goes beyond "this code, on these inputs, gives this output": a cause, a population, people's behaviour, or a field | C-DESIGN | no: the claim is about one formal statement |
 | Held-out | the same evidence could be used both to choose something (a selection, tuning, training, a threshold, or a change to a generator or harness) and to judge the claim | C-HOLDOUT | no: nothing is selected or tuned |
 | Generated inputs | generated or synthetic inputs (generators, mutators, scenarios, synthetic datasets) feed a result | C-SYNTH | yes, for the rival only: a fixed grid of fractions, fully enumerated and printed as counts |
-<!-- /excerpt -->
 
 ## Exploration, disclosed
 
@@ -132,3 +130,8 @@ bound covers the true rate with probability at least 1 - α.
 AI participation → human validation → human editing/curation → human responsibility. Claude (Anthropic, Opus 5.6) wrote
 this at Chad Holland's direction. Human validation: direction only, this text has not been read by him. Human
 editing: none. Responsibility: Chad Holland.
+
+## Deviation D1, 2026-12-23, before any proof existed
+
+The first commit of this file (`af810fe`) marked the filled-in trigger table as a verbatim excerpt, which
+`scripts/method_lint.py` rightly refuses. The two marker lines were removed. Nothing else above changed.
