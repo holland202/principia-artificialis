@@ -151,7 +151,8 @@ class Shelf:
         return [raw.count(b"\n"), sha(raw)]
 
     def step(self, name, answers, at=T_RUN):
-        ob = self.L.Observer(replay=answers)
+        """answers: a dict of recorded answers, or an observer of this shelf's librarian."""
+        ob = self.L.Observer(replay=answers) if isinstance(answers, dict) else answers
         new = getattr(self.L, name)(self.L.read_ledger(), ob, at, reasons=self.L.Reasons(self.L.rule_in_force(at), ob))
         self.L.append(new)
         return new
@@ -840,7 +841,121 @@ def p13(quiet=False):
 
 PREDICTIONS = {"P1": lambda: p1(), "P2": lambda: p2(new_examiner()), "P3": lambda: p3(new_examiner()), "P4": lambda: p4(),
                "P5": lambda: p5(new_examiner())[0], "P6": lambda: p6(new_examiner()), "P7": lambda: p7(new_examiner())[0], "P10": lambda: p10(new_examiner())[0], "P11": lambda: p11(new_examiner()),
-               "P12": lambda: p12(new_examiner()), "P13": lambda: p13()}
+               "P12": lambda: p12(new_examiner()), "P13": lambda: p13(), "P16": lambda: p16(new_examiner())[0]}
+
+
+# --------------------------------------------------------------------------------------- P16: clarification K1, my own attacks
+
+SECRET = "a guide MARK-THAT-MUST-NOT-BE-PUBLISHED\n"
+
+
+def evidence_text(s):
+    folder = os.path.join(s.lib, "observations")
+    return b"".join(read(folder, f) for f in sorted(os.listdir(folder))).decode() if os.path.isdir(folder) else ""
+
+
+def outcomes(made, names_):
+    """name of the candidate -> what was decided first about it."""
+    first = {}
+    for e in made:
+        first.setdefault(e["id"], e["event"] if e["event"] == "ADMIT" else e.get("reason") or e["event"] + " " + e["outcome"])
+    return {n: first.get(i) for n, i in names_.items()}
+
+
+def repo_shelf(librarian=None):
+    """A scratch library inside a git repository of its own, beside files that must stay private."""
+    s = Shelf(b"", 0, librarian).approve()
+    outside = tempfile.mkdtemp(prefix="outside_", dir=SCRATCH)
+    write(SECRET.encode(), outside, "private.txt")
+    write(b"this is a guide to the shelf\n", s.root, DOC)
+    write(("print(%r)\n" % FIVE).encode(), s.root, "scripts", "k.py")
+    write(SECRET.encode(), s.root, "untracked.txt")
+    os.symlink(os.path.join(outside, "private.txt"), os.path.join(s.root, "link.txt"))
+    for cmd in (["init", "-q"], ["config", "user.name", "a guide MARK-THAT-MUST-NOT-BE-PUBLISHED"], ["add", DOC, "scripts/k.py", "link.txt"]):
+        subprocess.run(["git"] + cmd, cwd=s.root, check=True)
+    s.outside = outside
+    return s
+
+
+def p16(X, librarian=None, tool=None, quiet=False):
+    ok = {}
+
+    def note(case, good, text):
+        ok[case] = bool(good)
+        if not quiet:
+            print("P16 %-3s %-120s %s" % (case, text, "as registered" if good else "DIFFERS"))
+
+    # W: one page, two fields, in every order the shelf can hold them
+    page = json.dumps({"title": "Right title", "license": "mit"}).encode()
+    orders, bad = set(), []
+    for n in range(60):
+        three = {"title": ("title", "Right title"), "wrong licence": ("license", "Right title"), "licence": ("license", "mit")}
+        cands = {k: candidate("paper", "%s %d" % (k, n), {"type": "api_field", "url": WEB, "field": f, "equals": v}) for k, (f, v) in three.items()}
+        M = from_source(librarian or read(LIB, "librarian.py"), "librarian")
+        order = tuple(sorted(cands, key=lambda k: ids(M, cands)[k]))
+        if order in orders:
+            continue
+        orders.add(order)
+        s = Shelf(b"".join((canon(e) + "\n").encode() for e in quarantine(M, cands)), 0, librarian).approve()
+
+        class Web(s.L.Observer):
+            def _fetch(self, check):
+                return {"status": 200, "sha256": sha(page), "value": s.L.extract(page, "json", check["field"])}
+        got = outcomes(s.step("admit_pending", Web()), ids(M, cands))
+        rows, code, _ = s.examine(X)
+        if got != {"title": "ADMIT", "wrong licence": "REJECT_CHECK_FAILED", "licence": "ADMIT"} or code != 0:
+            bad.append((order, got, code))
+    note("W", len(orders) == 6 and not bad, "%d orders of three candidates on one page; decided wrongly in %d" % (len(orders), len(bad)))
+
+    # S, C: what may be read and run, because it is published
+    s = repo_shelf(librarian)
+    said_to = {"S0": DOC, "S1": ".git/config", "S2": os.path.relpath(os.path.join(s.outside, "private.txt"), s.root),
+               "S3": os.path.join(s.outside, "private.txt"), "S4": "link.txt", "S5": "untracked.txt", "S6": "nowhere.txt"}
+    cands = {c: candidate("note", c, {"type": "file_contains", "path": p, "text": "a guide"}) for c, p in said_to.items()}
+    ran = os.path.join(s.root, "ran.txt")
+    cands["C0"] = candidate("finding", "C0", {"type": "reproduce", "cmd": ["python", "scripts/k.py"], "expect_line": FIVE})
+    cands["C1"] = candidate("finding", "C1", {"type": "reproduce", "cmd": ["python", "-c", "open(%r, 'w'); print(%r)" % (ran, FIVE)], "expect_line": FIVE})
+    s.add(*quarantine(s.L, cands))
+    got = outcomes(s.step("admit_pending", s.L.Observer(repo=s.root)), ids(s.L, cands))
+    rows, code, _ = s.examine(X)
+    kept = evidence_text(s)
+    for c in sorted(cands):
+        want = {"S0": "ADMIT", "S6": "REJECT_CHECK_FAILED", "C0": "ADMIT"}.get(c, "CHECK UNREACHABLE")
+        quiet_too = "MARK-THAT" not in kept if c in ("S1", "S2", "S3", "S4", "S5") else not os.path.exists(ran) if c == "C1" else True
+        note(c, got[c] == want and quiet_too and code == 0, "%s; %s" % (got[c], {
+            "S": "private text in the evidence: %s" % ("MARK-THAT" in kept), "C": "the command ran: %s" % os.path.exists(ran)}[c[0]]))
+
+    # Z: evidence without end
+    s = Shelf(b"", 0, librarian).approve()
+    s.add(*quarantine(s.L, {"guide": SMALL["guide"]}))
+    made = s.step("admit_pending", {"file:" + DOC: {"text": "a guide " + "x" * 5000000}})
+    rows, code, _ = s.examine(X)
+    size = cost(s)[1]
+    note("Z1", outcomes(made, ids(s.L, {"g": SMALL["guide"]}))["g"] == "CHECK UNREACHABLE" and code == 0 and size < 1000, "%s; %d bytes of evidence; exit %d" % (
+        dict(kinds(made)), size, code))
+
+    # H: the sentence and nothing else
+    blank = approval_shelf(tool)
+    _, text = quiet_main(blank.A, ["propose"], now=T_PROPOSED)
+    line = text.strip().splitlines()[-1]
+    for case, body, want in (("H0", "\n\n" + line + "\n\n", 0), ("H1", "Thank you, this helps.\n\n<!--\n" + line + "\n-->\n", 1), ("H2", "Looks good.\n\n" + line, 1)):
+        s = approval_shelf(tool)
+        quiet_main(s.A, ["propose"], now=T_PROPOSED)
+        before = tree(s.lib)
+        code, text = quiet_main(s.A, ["record", PR], get=lambda path, b=body: said(b), now=T_NOW)
+        note(case, code == want and (tree(s.lib) == before) == (want != 0), "exit %d %s" % (code, text.strip()[:90]))
+
+    # J: the judge that was approved is the judge in use
+    for case, which in (("J0", None), ("J1", ("examiner.py",)), ("J2", ("schema", "note082_fields_3.json")), ("J3", ("examiner_contract.json",))):
+        s = approval_shelf(tool)
+        quiet_main(s.A, ["propose"], now=T_PROPOSED)
+        quiet_main(s.A, ["record", PR], get=lambda path: said(line), now=T_NOW)
+        if which:
+            raw = read(s.lib, *which)
+            write(raw.replace(b'"Chad Holland"', b'"Chad Holland", "Somebody Else"') if which[0] == "examiner_contract.json" else raw + b"\n", s.lib, *which)
+        code, text = quiet_main(s.A, ["check"], get=lambda path: said(line))
+        note(case, code == (1 if which else 0), "exit %d %s" % (code, "; ".join(text.strip().splitlines())[-100:]))
+    return all(ok.values()), [n for n in ok if not ok[n]]
 
 
 # -------------------------------------------------------------------------------------------- sabotage and the planted defects
