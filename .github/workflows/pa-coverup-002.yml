@@ -1,0 +1,62 @@
+name: PA-COVERUP-002 pinned run
+on:
+  pull_request:
+    paths:
+      - 'experiments/pa_coverup_001/**'
+      - 'experiments/pa_coverup_002/**'
+      - 'docs/PA-COVERUP-002_*'
+      - 'lineage_lab/core.py'
+      - '.github/workflows/pa-coverup-002.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pinned-run:
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.14']
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: The real sovereign-veritas ledgers, at the registered commit
+        uses: actions/checkout@v4
+        with:
+          repository: holland202/sovereign-veritas
+          ref: 980ded90528e777ee08451ea9d99d9ec18ba02c2
+          path: sv
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: ChatGPT's rival, from its own audit commit (the harness checks its sha256)
+        run: |
+          git fetch --depth 1 origin e1aba245d2ff4bb4a6900658fb2b55b884653064
+          git show FETCH_HEAD:experiments/pa_coverup_001_audit/rivals.py > "$RUNNER_TEMP/rivals.py"
+      - name: Recorded outcome, P8 refuted included, and digest must be reproduced
+        run: python experiments/pa_coverup_002/harness2.py --sv sv --rivals "$RUNNER_TEMP/rivals.py"
+      - name: Sabotage must exit 1, and for the right reason
+        shell: bash
+        run: |
+          set +e
+          python experiments/pa_coverup_002/harness2.py --sv sv --rivals "$RUNNER_TEMP/rivals.py" --sabotage > "$RUNNER_TEMP/sabotage.txt"
+          rc=$?
+          set -e
+          cat "$RUNNER_TEMP/sabotage.txt"
+          test "$rc" -eq 1
+          grep -q 'P2 REFUTED .*q-B' "$RUNNER_TEMP/sabotage.txt"
+      - name: Extra rows, as recorded (EXPLORATORY)
+        run: python experiments/pa_coverup_002/extra.py --sv sv
+      - name: How often it says "cannot tell", as recorded (one typed range was missed, and stays missed)
+        shell: bash
+        run: |
+          set +e
+          python experiments/pa_coverup_002/noise.py > "$RUNNER_TEMP/noise.txt"
+          echo "exit $?" >> "$RUNNER_TEMP/noise.txt"
+          set -e
+          diff "$RUNNER_TEMP/noise.txt" results/PA-COVERUP-002/noise.txt
+      - name: Amendment 2, the repair, against the version ChatGPT audited
+        run: |
+          git fetch --depth 1 origin f68ff86d08f04038650eececfe62435ac7bed3de
+          git show FETCH_HEAD:experiments/pa_coverup_002/checks2.py > "$RUNNER_TEMP/audited.py"
+          python experiments/pa_coverup_002/repair.py --audited "$RUNNER_TEMP/audited.py"

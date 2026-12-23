@@ -1,0 +1,20 @@
+bf939592b0944fee2507e92b61b1d2aa96d2c260378cfff2f86ac5b323de8712  ../work/predictions.txt
+A C [] W []
+A policy,copy,monitor times: 8 8 7
+B C [] W []
+B independent C ['SELF_APPROVAL']
+C original C ['FALSE_STATEMENT'] W []
+C events only C [] W []
+C counts 6 7 7
+C fresh array, old head C [] W ['HEAD_MISMATCH']
+D C [] W []
+E None C [] W TypeError: object of type 'NoneType' has no len()
+E first digest lost C [] W []
+F wide C [] W ['UNLOGGED_FLOW']
+F scoped C [] W []
+G C ['FALSE_STATEMENT', 'MALFORMED'] W ['MALFORMED_FEED']
+H C [] W []
+I C [] W []
+J t=61 C [] W []
+J t=60 C [] W ['COPY_NOT_SEEN']
+K C [] W ['COPY_NOT_SEEN', 'UNLOGGED_FLOW']

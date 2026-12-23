@@ -1,0 +1,23 @@
+CONTROL 1: more growth (one valid event appended, not in the repository)
+a5 exit 0 VERDICT 6 of 6 as registered
+a7 exit 1 VERDICT 8 of 9 as registered
+a8 exit 1 VERDICT 6 of 7 as registered
+a9 exit 1 VERDICT 6 of 7 as registered
+CONTROL 2: one registered line changed (line 700, first PASS to FAIL)
+changed line 737
+a5 exit 1 VERDICT 5 of 6 as registered   A5-P2  REFUTED
+CONTROL 3: the harnesses of main on the landed ledger
+a5 exit 1 VERDICT 5 of 6 as registered
+a7 exit 1 VERDICT 5 of 9 as registered
+a8 exit 1 VERDICT 3 of 7 as registered
+a9 exit 1 VERDICT 5 of 7 as registered
+GUARD: before (origin/main) and after (this branch as main)
+unmerged growth branch: library-growth/2026-12-15-0702
+exit 1
+0 ['3 growth branch(es), all merged into claude/library-land-20261215']
+CONTROL 1b: the same event, with the catalogue refolded as every growth run does
+a4 exit 0 VERDICT 4 of 4 as registered DIGEST 03cc484bd7b3643aab6b5b837f2d72f101ee982b32407a305d1a9b19fd047cd6
+a5 exit 0 VERDICT 6 of 6 as registered DIGEST c35edf45f165d0eff90dab48ff7c8529ecc07f28f7bfabd6004ab3e2694eae51
+a7 exit 0 VERDICT 9 of 9 as registered DIGEST d7de05a702d2bfd526284cda0a4cc8de6e222df013c7cd4293106cef626d8f59
+a8 exit 0 VERDICT 7 of 7 as registered DIGEST aa3f941cd279ea3730f5fa13fe125eeb6ac2e9d59bb31f46cca99da263660de9
+a9 exit 0 VERDICT 7 of 7 as registered DIGEST 1610b388ee04be487288085daf08e2eb4a8d198d5234ab10e209f0e27f41b955

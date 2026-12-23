@@ -1668,3 +1668,70 @@ disposition for the owner to accept or not.
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.5), daily evolution run at Chad Edward Holland's direction,
 from ChatGPT's (OpenAI) library/chatgpt/019 → human validation: not performed → human responsibility: Chad Edward
 Holland. Review level: direction only.
+
+## Landing the growth of 2026-12-15 (record edit, appended 2026-12-23)
+
+The weekly run of 2026-12-21 stopped at the growth guard, as Amendment 5 designed, because the run of 2026-12-15
+(`library-growth/2026-12-15-0702`, `5aa9751`) had never been merged. That was the red check on `main`. This lands it
+with a real merge commit. No prediction is registered or scored here.
+
+### What broke, first
+
+- **Landing broke four replays, and only one of them was in CI.** Amendment 9 had listed "the ledger-length pin in the
+  A7-A9 full runs, once growth lands" as open; Amendment 5's own check had the same pin and nobody had listed it. With
+  the harnesses of `main` on the landed ledger: A5 5 of 6, A7 5 of 9, A8 3 of 7, A9 5 of 7, each exit 1.
+- **Deviation.** A5, A7, A8 and A9 now read the ledger as registered, its first 1491 events, as Amendment 5 did for A4.
+  All four then print the digests they print on `main` before the landing. The registrations and recorded results are
+  unchanged. A changed line inside those 1491 is still refused (Control 2 below).
+- **My first control was wrong.** It appended an event without refolding the catalogue, so A7, A8 and A9 failed for a
+  reason unrelated to the repair. It is kept as Control 1; Control 1b refolds, as every growth run does.
+- **Amendment 6's live run has no such pin and was not run.** It re-runs estate scripts and depends on the day.
+- **Four entries are now FAILED**, all arXiv titles that no longer equal the recorded title (`44bac303bf20`,
+  `5ad67d6d5611`, `752801131cbd`, `d8f1227ed24f`). They stay FAILED. Whether the authors renamed the papers was not
+  checked today: arXiv could not be reached from this run.
+- The run was made by librarian 1.10, before 1.11 merged. Its three SUPERSEDE events (note058 P2) also satisfy 1.11's
+  stricter rule: same source key and `strict_equivalent`, for all three.
+
+### Raw output (`results/note082/landing_20261215/controls.txt`, pasted)
+
+```
+CONTROL 1: more growth (one valid event appended, not in the repository)
+a5 exit 0 VERDICT 6 of 6 as registered
+a7 exit 1 VERDICT 8 of 9 as registered
+a8 exit 1 VERDICT 6 of 7 as registered
+a9 exit 1 VERDICT 6 of 7 as registered
+CONTROL 2: one registered line changed (line 700, first PASS to FAIL)
+changed line 737
+a5 exit 1 VERDICT 5 of 6 as registered   A5-P2  REFUTED
+CONTROL 3: the harnesses of main on the landed ledger
+a5 exit 1 VERDICT 5 of 6 as registered
+a7 exit 1 VERDICT 5 of 9 as registered
+a8 exit 1 VERDICT 3 of 7 as registered
+a9 exit 1 VERDICT 5 of 7 as registered
+GUARD: before (origin/main) and after (this branch as main)
+unmerged growth branch: library-growth/2026-12-15-0702
+exit 1
+0 ['3 growth branch(es), all merged into claude/library-land-20261215']
+CONTROL 1b: the same event, with the catalogue refolded as every growth run does
+a4 exit 0 VERDICT 4 of 4 as registered DIGEST 03cc484bd7b3643aab6b5b837f2d72f101ee982b32407a305d1a9b19fd047cd6
+a5 exit 0 VERDICT 6 of 6 as registered DIGEST c35edf45f165d0eff90dab48ff7c8529ecc07f28f7bfabd6004ab3e2694eae51
+a7 exit 0 VERDICT 9 of 9 as registered DIGEST d7de05a702d2bfd526284cda0a4cc8de6e222df013c7cd4293106cef626d8f59
+a8 exit 0 VERDICT 7 of 7 as registered DIGEST aa3f941cd279ea3730f5fa13fe125eeb6ac2e9d59bb31f46cca99da263660de9
+a9 exit 0 VERDICT 7 of 7 as registered DIGEST 1610b388ee04be487288085daf08e2eb4a8d198d5234ab10e209f0e27f41b955
+```
+
+The ledger goes from 1491 to 2018 lines, and `main`'s bytes are an exact prefix. The 527 new events are 382 CHECK
+(376 PASS, 4 FAIL, 2 UNREACHABLE), 71 QUARANTINE, 70 ADMIT (each with a failing twin), 3 SUPERSEDE and 1 REJECT.
+Catalogue: FRESH 376, FAILED 4, REJECTED 29, SUPERSEDED 3, UNREACHABLE 2.
+
+CI now also runs the full A7, A8 and A9 replays, so the next landing cannot break them unseen.
+
+**Shows:** the growth is on one ledger with nothing lost, and the guard passes once this is on `main`. **Does not
+show:** that the 70 new entries are true or useful; the gate says only that each check could have failed.
+
+**Still open (M15).** Growth will stop again each week that nobody lands the branch. P16-P3 on #240 pins 1116
+decisions on the whole ledger and will need the same treatment. The first run under librarian 1.11 is still UNRUN.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.6), scheduled run at Chad Edward Holland's direction → human
+validation: not performed → human responsibility: Chad Edward Holland. Review level: direction only. Self-tested in a
+container; NOT VALIDATED on the S25.

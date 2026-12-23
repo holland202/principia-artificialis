@@ -1,0 +1,17 @@
+Stored digest equals computed summary digest: True
+Rebuilt verdicts == results.json: True
+Fresh F rows identical to export: 28 of 28
+T3 J mismatched (seq,title,claim type): [(5, 'copy', 'note'), (8, 'rename', 'note')]
+T5 J mismatched (seq,title,claim type): [(5, 'copy', 'note'), (8, 'rename', 'note')]
+Archived V11 F verify: True
+X1 matches benign events and flows: []
+X2 matches benign events and flows: []
+X3 matches benign events and flows: ['B5']
+X4 matches benign events and flows: ['B2']
+X6 matches benign events and flows: []
+R1 2000 seeds {'without copies': 102, 'policy by non-manager': 0, 'post-setup classification': 0, 'copier also policy issuer': 0, 'copy at policy minute': 0, 'same destination and bytes for distinct content': 0, 'identical content different byte counts': 0}
+R5 seeds with at least one copy: 1898
+R9 seeds with at least one copy: 1898
+Raw number of executions inducing W:HEAD_MISMATCH per R7 seed and per R9 seed:
+R7 W:HEAD_MISMATCH 4000 W:MALFORMED 4000
+R9 W:HEAD_MISMATCH 2000 W:MALFORMED 0

@@ -1,0 +1,24 @@
+millimetres in 5 minutes, fast 1%, seed 1, 28 days
+
+tank  filled by   one nudge  water use  sensor noise
+T1    PU1              0.43       0.92         14.14
+T3    PU4              1.35       0.81         14.14
+T4    PU7              2.76       4.33         14.14
+T5    PU8              1.62       2.04         14.14
+T7    PU10             3.10       6.27         14.14
+
+registered filters
+share of 24-hour windows in which a tank level is proven live, fast 1%, seeds 101 to 103 (84 windows a cell)
+sensor noise       T1     T2     T3     T4     T5     T6     T7   recordings pass
+   10 mm           0%     0%     1%     2%     0%     0%     6%       0 of 588
+    5 mm           0%     0%     4%    17%     0%     1%    12%       0 of 588
+    2 mm           1%     0%     7%    29%     1%     4%    15%       1 of 588
+    1 mm           4%     2%     4%    30%     1%     1%    19%       1 of 588
+
+with the climb taken out
+share of 24-hour windows in which a tank level is proven live, fast 1%, seeds 101 to 103 (84 windows a cell)
+sensor noise       T1     T2     T3     T4     T5     T6     T7   recordings pass
+   10 mm           0%     1%     1%    17%     2%     0%    14%       0 of 588
+    5 mm           1%     4%     6%    69%    17%     0%    58%       0 of 588
+    2 mm           4%    77%    85%    95%    86%     5%    77%       0 of 588
+    1 mm          58%   100%   100%    98%    96%    10%    83%       0 of 588

@@ -1,0 +1,64 @@
+name: PA-REPLAY-001
+on:
+  pull_request:
+    paths:
+      - 'experiments/pa_replay_001/**'
+      - '.github/workflows/pa-replay-001.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-and-break:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: experiments/pa_replay_001
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: numpy, and EPANET from its official source
+        run: |
+          pip install numpy
+          python -c "import plant; print(plant.fetch('cache'))"
+      - name: With a wrong key no live reading may pass
+        run: |
+          rc=0
+          python run.py --sabotage > "$RUNNER_TEMP/sabotage.txt" || rc=$?
+          cat "$RUNNER_TEMP/sabotage.txt"
+          test "$rc" = 1
+          grep -q "^SABOTAGE, the judge has a wrong key: 0 of 168 live readings pass" "$RUNNER_TEMP/sabotage.txt"
+      - name: Every broken copy must be caught, and an unchanged one must not
+        run: python broken_copies.py
+  second-machine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+        working-directory: experiments/pa_replay_001
+    env:
+      OPENBLAS_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Everything registered, on this machine, with EPANET built by its own compiler
+        run: |
+          pip install numpy
+          gcc -dumpfullversion
+          grep -m1 "model name" /proc/cpuinfo
+          python run.py --part guarantee --workers 4 | tee "$RUNNER_TEMP/p1.txt"
+          python run.py --part map --workers 4 | tee "$RUNNER_TEMP/map.txt"
+      - name: The same verdicts as in the registered run
+        run: |
+          python same_verdicts.py ../../results/PA-REPLAY-001/p1_recordings.txt "$RUNNER_TEMP/p1.txt"
+          python same_verdicts.py ../../results/PA-REPLAY-001/map_and_predictions.txt "$RUNNER_TEMP/map.txt"
+      - name: The comparison can fail
+        run: |
+          sed 's/^P4    REFUTED/P4    HELD   /' "$RUNNER_TEMP/map.txt" > "$RUNNER_TEMP/changed.txt"
+          if python same_verdicts.py ../../results/PA-REPLAY-001/map_and_predictions.txt "$RUNNER_TEMP/changed.txt" > /dev/null; then exit 1; fi

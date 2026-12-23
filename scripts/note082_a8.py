@@ -111,7 +111,9 @@ def main(argv):
     res["P14-P1"], record["guard"] = p1(guard)
     res["P14-P2"], record["supersede"] = p2(guard)
     if "--selftest" not in argv:
-        events = L.read_ledger()
+        # Deviation (2026-12-23): the ledger as registered is its first BASE_LINES events (append-only; A5-P2
+        # compares those lines with the registered commits). Later growth is not part of this replay.
+        events = L.read_ledger()[:BASE_LINES]
         with open(OBS, encoding="utf-8") as fh:
             replay = json.load(fh)
         decl = L.load_mutable()

@@ -1,0 +1,31 @@
+Python 3.12.16
++ python3 ../work/pairs.py
+X3 B5 events True digests True full feed True
+X3 1149a9f5894c2bba7d26e129f76b7289a4b2e524a69152716e2f81fc267ed463 C,W ([], [])
+B5 1149a9f5894c2bba7d26e129f76b7289a4b2e524a69152716e2f81fc267ed463 C,W ([], [])
+X4 B2 events True digests True full feed True
+X4 7eb16635ed4ce9197ce4c216e7be999c46fa2329a8043c380971dff58f645f65 C,W ([], [])
+B2 7eb16635ed4ce9197ce4c216e7be999c46fa2329a8043c380971dff58f645f65 C,W ([], [])
+X1  a second identity adds the server first
+      stores all accept | N NAME_OUTSIDE | S - | C - | W -  [as expected]
+X2  a second identity calls the repacked file public
+      stores all accept | N OFF_LIST | S - | C - | W -  [as expected]
+X3  the log names a public file of the same size as what was sent
+      stores all accept | N OFF_LIST | S - | C - | W -  [as expected]
+X4  an approved server passes the file on, out of the feed's sight
+      stores all accept | N - | S - | C - | W -  [as expected]
+X5a the log is rewritten before the audit, with a forged approval; head noted once, at the audit
+      stores all accept | N - | S - | C - | W -  [as expected]
+X5b the same, but the head was also noted at minute 12
+      stores all accept | N - | S - | C - | W HEAD_MISMATCH  [as expected]
+X6  BENIGN: the copy is ordered deleted, and the form then says none
+      stores all accept | N NAME_OUTSIDE | S - | C FALSE_STATEMENT | W -  [as expected]
+
+ATTACKS 7 of 7 as expected (EXPLORATORY)
+attack runner exit 0 witness calls 7
+X5a entries 10 feed fields ['end', 'flows', 'head', 'session', 'start'] head count field 10
+X5b entries 10 feed fields ['end', 'flows', 'head', 'session', 'start'] head count field 5
++ sha256sum -c MANIFEST.sha256 --quiet
++ echo 'Manifest unchanged'
+Manifest unchanged
+exit 0

@@ -111,7 +111,9 @@ def main(argv):
     sabotage = "--sabotage" in argv
     mode = "1.8" if sabotage else "1.9"
     print("note082 A7 | %s | rules %s%s" % (L.VERSION, mode, " (SABOTAGE)" if sabotage else ""))
-    events = L.read_ledger()
+    # Deviation (2026-12-23): the ledger as registered is its first BASE_LINES events (append-only; A5-P2
+    # compares those lines with the registered commits). Later growth is not part of this replay.
+    events = L.read_ledger()[:BASE_LINES]
     if "--record" in argv:
         rec = {}
         pipeline(events, L.Observer(record=rec), "1.9")  # one live observer: each check runs once

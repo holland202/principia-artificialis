@@ -1,0 +1,36 @@
+rows: repaired (findings | cannot tell | outside), then the audited version (findings | cannot tell)
+  w-1  - | - | -                                   - | APPROVAL_TOO_CLOSE
+  w-2  - | - | -                                   - | -
+  w-3  - | - | -                                   - | -
+  w-4  - | APPROVAL_TOO_CLOSE | -                  - | APPROVAL_TOO_CLOSE
+  w-5  - | - | -                                   - | -
+  w-6  - | APPROVAL_TOO_CLOSE | -                  - | APPROVAL_TOO_CLOSE
+  w-7  - | - | UNAPPROVED_COPY                     UNAPPROVED_COPY | -
+  w-8  UNAPPROVED_COPY | - | -                     UNAPPROVED_COPY | -
+  w-9  - | - | UNAPPROVED_COPY                     UNAPPROVED_COPY | -
+  w-10 - | - | -                                   - | -
+  w-11 MALFORMED | - | -                           MALFORMED | -
+  w-12 UNAPPROVED_COPY | - | LATE_APPROVAL         LATE_APPROVAL, UNAPPROVED_COPY | -
+  w-13 - | - | SELF_APPROVAL                       SELF_APPROVAL | -
+  w-14 - | - | FALSE_STATEMENT                     FALSE_STATEMENT | -
+
+Q7: 0 of 235200 cases differ from the wording
+    right answers reached: UNLOGGED_FLOW 69960, COPY_NOT_SEEN 42860, COPY_AT_EDGE 27100, APPROVAL_TOO_CLOSE 8573
+    the audited version differs in 2644: raised without need 2644, raised without need and with no finding beside it 1484, missed 0; first: copies (1,), flows (0, 1), approved 1, period 0-1: ['UNLOGGED_FLOW']
+Q8: 0 violations in 2000 seeds, five periods each
+    periods: an act in its period 4169, an act outside its period 3220, copy 1765, form 1695, in order after all 20, late 1625, reversed 1640, self 1690, unreadable 1565
+
+broken copies of the repaired version
+  SURVIVED  control: an unchanged copy, which must survive
+  row w-1   a the old rule 10
+  Q7        b only the copies' side of the new rule
+  Q7        c only the flows' side of the new rule
+  Q7        d approvals of copies outside the period count too
+  row w-7   e acts are not sorted by period
+  row w-7   f acts outside the period are dropped
+  Q8        g a reversed stamp counts only in its own period
+
+P12  HELD     repaired as typed on 14 of 14 rows; the audited version wrong on w-1, w-7, w-9, w-12, w-13, w-14
+P13  HELD     Q7 0 differences, Q8 0 violations; the audited version differs in 2644 cases of Q7
+P14  HELD     7 of 7 broken copies caught; the unchanged copy SURVIVED
+exit 0

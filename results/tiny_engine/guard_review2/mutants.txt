@@ -1,0 +1,7 @@
+ok  unchanged copy (must pass): OK
+ok  compare all scores, as before: FAILED (failures=2)
+ok  allow equal registered scores: FAILED (failures=3)
+ok  allow different score names: FAILED (failures=1)
+ok  accept a non-object: FAILED (failures=6)
+ok  accept a repeated name: FAILED (failures=1)
+ok  let deep nesting crash: FAILED (failures=1)

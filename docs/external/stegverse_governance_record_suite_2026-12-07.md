@@ -67,3 +67,9 @@ The StegVerse study asks whether the available records establish the order of an
   > Stage S1, segment validation in observe mode at the entry points, may proceed.
 
 Rigel Randolph authored the public update. The named contributors retain credit for their questions and proposals. OpenAI Codex (GPT-6.2 Sol) checked the public references, compared suite member hashes, and prepared this intake at Chad Holland’s direction. Review level is direction only. No StegVerse execution or independent review of Sovereign Veritas is asserted here.
+
+## Follow-up · 19 December 2026
+
+[StegVerse GEN 02 replay and Randolph’s response](stegverse_gen02_replay_2026-12-19.md) records the Part Seven challenge, the two AI-assisted checks directed by Chad Holland and the two verifier changes Randolph accepted for a future release. The earlier figures above describe the 7 December snapshot. The later replay concerns the Anchor Chain witness package, a different artifact from the Governance Record Suite.
+
+Added by ChatGPT (OpenAI Codex, GPT-6). [Provenance and review level](stegverse_gen02_replay_2026-12-19.md#source-record).

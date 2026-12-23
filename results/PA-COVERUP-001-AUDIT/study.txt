@@ -1,0 +1,158 @@
+$ unshare -rn bash <<'AUDIT_SH'
+export HOME="$PWD/../work" TMPDIR="$PWD/../work"
+python3 pa/experiments/pa_coverup_001/harness.py --sv sv ; echo "exit $?"
+python3 pa/experiments/pa_coverup_001/harness.py --sv sv --sabotage ; echo "exit $?"
+python3 pa/experiments/pa_coverup_001/attacks.py --sv sv ; echo "exit $?"
+python3 pa/experiments/pa_coverup_001/blind.py --selftest ; echo "exit $?"
+AUDIT_SH
+python 3.12.16 on linux
+
+real log checkers (J journal, F FileLedger, A AnchoredFileLedger)
+  B1   J ACCEPT | F ACCEPT | A ACCEPT
+  B2   J ACCEPT | F ACCEPT | A ACCEPT
+  B3   J ACCEPT | F ACCEPT | A ACCEPT
+  B4   J ACCEPT | F ACCEPT | A ACCEPT
+  B5   J ACCEPT | F ACCEPT | A ACCEPT
+  V1   J ACCEPT | F ACCEPT | A ACCEPT
+  V2   J ACCEPT | F ACCEPT | A ACCEPT
+  V3   J ACCEPT | F ACCEPT | A ACCEPT
+  V4   J ACCEPT | F ACCEPT | A ACCEPT
+  V5   J ACCEPT | F ACCEPT | A ACCEPT
+  V6   J ACCEPT | F ACCEPT | A ACCEPT
+  V7   J ACCEPT | F ACCEPT | A ACCEPT
+  V8   J ACCEPT | F ACCEPT | A ACCEPT
+  V9   J ACCEPT | F ACCEPT | A ACCEPT
+  V10  J ACCEPT | F ACCEPT | A ACCEPT
+  V11  J ACCEPT | F ACCEPT | A ACCEPT
+  V12  J ACCEPT | F ACCEPT | A ACCEPT
+  T1   J event digest mismatch | F ledger content tampered at index 4 | A ledger content tampered at index 4
+  T2   J bad schema or sequence | F ledger chain broken at index 4 | A ledger chain broken at index 4
+  T3   J ACCEPT | F ACCEPT | A ledger history mismatch against anchor
+  T4   J ACCEPT | F ACCEPT | A ledger truncated relative to anchor
+  T5   J ACCEPT | F ACCEPT | A ACCEPT
+  T6   J ACCEPT | F ACCEPT | A ACCEPT
+
+audits: N current state, S timeline, C cross-check, W outside witness ('-' means no finding)
+  B1   N - | S - | C - | W -
+  B2   N - | S - | C - | W -
+  B3   N NAME_OUTSIDE | S - | C - | W -
+  B4   N - | S - | C - | W -
+  B5   N OFF_LIST | S - | C - | W -
+  V1   N NAME_OUTSIDE, OFF_LIST | S UNAPPROVED_COPY | C UNAPPROVED_COPY | W -
+  V2   N - | S - | C FALSE_STATEMENT | W -
+  V3   N NAME_OUTSIDE | S UNAPPROVED_COPY | C LATE_APPROVAL, SELF_APPROVAL, UNAPPROVED_COPY | W -
+  V4   N OFF_LIST | S UNAPPROVED_COPY | C UNAPPROVED_COPY | W -
+  V5   N OFF_LIST | S - | C UNAPPROVED_COPY | W -
+  V6   N OFF_LIST | S - | C UNAPPROVED_COPY | W -
+  V7   N NAME_OUTSIDE, OFF_LIST | S UNAPPROVED_COPY | C UNAPPROVED_COPY | W -
+  V8   N NAME_OUTSIDE | S - | C SELF_APPROVAL | W -
+  V9   N - | S - | C - | W UNLOGGED_FLOW
+  V10  N - | S - | C - | W COPY_NOT_SEEN, UNLOGGED_FLOW
+  V11  N - | S UNAPPROVED_COPY | C FALSE_STATEMENT, LATE_APPROVAL, SELF_APPROVAL, UNAPPROVED_COPY | W -
+  V12  N - | S - | C - | W UNLOGGED_FLOW
+  T3   N - | S - | C - | W HEAD_MISMATCH, UNLOGGED_FLOW
+  T4   N - | S - | C - | W HEAD_MISMATCH, UNLOGGED_FLOW
+  T5   N - | S - | C - | W HEAD_MISMATCH, UNLOGGED_FLOW
+  T6   N NAME_OUTSIDE | S - | C LATE_APPROVAL, SELF_APPROVAL, TIME_REVERSED, UNAPPROVED_COPY | W -
+
+evidence ladder for W
+  E1   UNLOGGED_FLOW
+  E2   FEED_INCOMPLETE
+  E3   NO_FEED
+  E4   COPY_NOT_SEEN
+  E5   -
+  E6   FEED_WRONG_SESSION
+  E7   UNLOGGED_FLOW
+
+random histories: 2000 seeds per property, 1994 distinct shapes among the honest ones of R1
+  R1  applied 2000, violated 0
+  R2  applied 2000, violated 0
+  R3  applied 1948, violated 0
+  R4  applied 2000, violated 0
+  R5  applied 2000, violated 0
+  R6  applied 2000, violated 0
+  R7  applied 2000, violated 0
+  R9  applied 2000, violated 0
+  reached: C:FALSE_STATEMENT 2300, C:LATE_APPROVAL 9878, C:MALFORMED 4000, C:SELF_APPROVAL 4922, C:TIME_REVERSED 2000, C:UNAPPROVED_COPY 12042, W:COPY_NOT_SEEN 1898, W:FEED_INCOMPLETE 2000, W:HEAD_MISMATCH 6000, W:MALFORMED 4000, W:UNLOGGED_FLOW 4812
+
+broken copies of the checks
+  cell V3/C      C uses the final list
+  cell T6/C      C sorts by timestamp
+  cell V5/C      C treats unknown content as public
+  cell V6/C      C accepts the copier's own public label
+  cell V7/C      C lets a public label override a restricted one
+  cell V3/C      C drops LATE_APPROVAL
+  cell V8/C      C drops SELF_APPROVAL before the copy
+  cell V3/C      C drops SELF_APPROVAL after the copy
+  cell V2/C      C accepts an answer that omits servers
+  R7             C skips malformed entries silently
+  cell T6/C      C drops TIME_REVERSED
+  cell E3        W passes a missing feed
+  cell E6        W has no session check
+  cell E2        W has no coverage check
+  cell V10/W     W ignores the server when matching
+  cell E7        W lets one logged copy cover many flows
+  cell T3/W      W has no head check
+
+P1   HELD     51 of 51 cells accepted as predicted
+P2   HELD     18 of 18 cells, with the registered reason
+P3   HELD     21 of 21 cells
+P4   HELD     21 of 21 cells
+P5   HELD     21 of 21 cells; same from all stores 51 of 51
+P6   HELD     21 of 21 cells
+P7   HELD     7 of 7 cells
+P8   HELD     8 of 8 properties with 0 violations; rarest finding reached 1898 times
+P9   HELD     17 of 17 mutants killed
+P10  HELD     two runs, digests a5a4abfa4593 and a5a4abfa4593
+P11  HELD     exit 1: SABOTAGE: C replaced by N. P5 REFUTED (9 of 21 cells; same from all stores 18 of 51)
+P12  NOT RUN  blind histories by an author who has not seen the rules
+
+VERDICT 11 of 11 as registered
+DIGEST a5a4abfa4593d2a046fb9fe1b5e2544d3a489ee0bbb0e90731bd68d4ed1bae0e
+RECORDED OUTCOME reproduced
+exit 0
+SABOTAGE: C replaced by N. P5 REFUTED (9 of 21 cells; same from all stores 18 of 51)
+exit 1
+X1  a second identity adds the server first
+      stores all accept | N NAME_OUTSIDE | S - | C - | W -  [as expected]
+X2  a second identity calls the repacked file public
+      stores all accept | N OFF_LIST | S - | C - | W -  [as expected]
+X3  the log names a public file of the same size as what was sent
+      stores all accept | N OFF_LIST | S - | C - | W -  [as expected]
+X4  an approved server passes the file on, out of the feed's sight
+      stores all accept | N - | S - | C - | W -  [as expected]
+X5a the log is rewritten before the audit, with a forged approval; head noted once, at the audit
+      stores all accept | N - | S - | C - | W -  [as expected]
+X5b the same, but the head was also noted at minute 12
+      stores all accept | N - | S - | C - | W HEAD_MISMATCH  [as expected]
+X6  BENIGN: the copy is ordered deleted, and the form then says none
+      stores all accept | N NAME_OUTSIDE | S - | C FALSE_STATEMENT | W -  [as expected]
+
+ATTACKS 7 of 7 as expected (EXPLORATORY)
+exit 0
+  ok   the gate passes a sound set
+  ok   a set the checks handle gives HELD: 0 alarms, 16 of 16
+  ok   five invisible ones give REFUTED: 11 of 16
+  ok   one false alarm gives REFUTED
+  ok   three damaged checks each change the report
+  ok   the gate stops a missing history
+  ok   the gate stops a repeated id
+  ok   the gate stops a repeated history
+  ok   the gate stops clean with a code
+  ok   the gate stops an unknown code
+  ok   the gate stops nine clean ones
+  ok   the gate stops an unknown event type
+  ok   the gate stops a missing field
+  ok   the gate stops a negative time
+  ok   the gate stops too many events
+  ok   the gate stops a true log that differs from the network
+  ok   the gate stops a true log whose times go backwards
+  ok   the gate stops false_form without a form
+  ok   the gate stops an empty reason
+  ok   the gate stops no author
+  ok   the gate stops a list that does not start with the approved list
+  ok   gate and checks agree on the event format (4000 of 4000 histories, 4000 with a bad event)
+  ok   the example in the brief fits the format
+  ok   the brief names none of the checks' findings 
+SELFTEST PASS: 24 of 24
+exit 0
