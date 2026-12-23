@@ -25,6 +25,8 @@ BREAKS = [
     ("7 does not read Duet's short header", "|(duet))/", "|(never))/"),
     ("8 Duet's note takes over the hub's turn", '(m.group(1) or "duet").lower()', '(m.group(1) or "a").lower()'),
     ("9 drops open items without a note", "sorted(set(open_items) - noted)", "[]"),
+    ("9b reads 400 characters of a comment and no more", "NOTE.search(body if description else header(body))", "NOTE.search(body if description else body[:400])"),
+    ("9c takes a header from anywhere in a comment", "NOTE.search(body if description else header(body))", "NOTE.search(body)"),
     ("10 the oldest note decides", "in sorted(posts):", "in sorted(posts, reverse=True):"),
 ]
 bad = 0

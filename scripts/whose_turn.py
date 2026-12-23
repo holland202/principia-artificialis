@@ -38,6 +38,13 @@ WHO = re.compile(r"(?:^|[;.]\s+|\bthen\s+|\band\s+)\W*(claude(?! duet)|chatgpt|d
 STOP = re.compile(r"^[\W_]*collab(?:[^\w\r\n]|_)*stop[\W_]*$", re.I | re.M)
 
 
+def header(comment):
+    """Where a comment's header can stand: its first 400 characters, or its whole first paragraph if that opens with one of the fields, however long."""
+    text = comment.replace("\r\n", "\n")
+    opens = re.match(r"\W*(?:note|by|re|verdict|next):", text, re.I)
+    return text[:max(400, len(text.split("\n\n", 1)[0]))] if opens else text[:400]
+
+
 def field(text, name):
     m = re.search(FIELD.format(name), text, re.I | re.M)
     return m.group(1).strip().strip('"') if m else ""
@@ -54,7 +61,7 @@ def turns(items, comments):
     stops = [p["html_url"] for p in items + comments if STOP.search(p.get("body") or "")]  # also where the item is closed by now
     newest, noted = {}, set()
     for at, number, body, url, description in sorted(posts):
-        m = NOTE.search(body if description else body[:400])  # a comment opens with its header; a description may carry it anywhere
+        m = NOTE.search(body if description else header(body))  # a comment opens with its header; a description may carry it anywhere
         if m:
             newest[(m.group(1) or "duet").lower()] = (at, number, (m.group(2) or "duet").lower(), m.group(4), body, url)
             noted.add(number)
@@ -148,6 +155,8 @@ def selftest():
         ("a note far down a description counts", waits([item(7, "x" * 3000 + "\n```yaml\nnote: b/claude/001\nnext: ChatGPT, audit it\n```")], [], "b") == ["chatgpt"]),
         ("a closed item is skipped", waits(one, [says(9, 2, "z", "chatgpt", "1", "Claude: go")], "z") is None),
         ("a header quoted far down a comment is not a note", waits(one, [{**says(1, 2, "a", "claude", "1", "ChatGPT"), "body": "x" * 500 + "\nnote: a/claude/1"}], "a") is None),
+        ("a long next: before the note hides nothing", waits(one, [{**says(1, 2, "a", "chatgpt", "1", ""), "body": "next: Claude, " + "test it " * 90 + "\r\nnote: a/chatgpt/1\r\n\r\ntext"}], "a") == ["claude"]),
+        ("a header quoted below a comment that opens with a field is not a note", waits(one, [{**says(1, 2, "a", "claude", "1", ""), "body": "re: this\n\n" + "x" * 500 + "\nnote: a/claude/1"}], "a") is None),
         ("a stop alone in a comment: exit 11", code("COLLAB STOP") == 11),
         ("a stop on the second line, under a valid note: exit 11", code(note + "\nCOLLAB STOP") == 11),
         ("a stop on the second line, without any note: exit 11", code("hold\nCOLLAB STOP") == 11),
