@@ -4,6 +4,7 @@ name: library-rehearsal
 on:
   workflow_dispatch:
   push:
+    branches: ['claude/library-*']
     paths: ['results/note088/rehearsal_request.txt']
 permissions:
   contents: read
