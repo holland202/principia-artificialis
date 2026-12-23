@@ -79,6 +79,26 @@ That the scan misses most new papers: two papers are too few for a rate. That th
 Open: the same four queries and controls against arXiv's own dated listing. If ExpGuard is returned, the source was the fault; if not, the queries are too. NOT RUN.
 Related intake: [2026-11-25](../intake_2026-11-25/INTAKE.md).
 
+## Addendum, 2026-12-23 18:50 New York time: fingerprints of the raw answers
+
+Missing from the first version. The raw answers hold other people's abstracts and stay out of the repository; `hits.json` keeps ids, dates and titles. SHA-256
+of the three Hugging Face answers as received (JSON text saved by the tool):
+
+```
+274ea18c8c75eb12896e9ecea07dd6c85cf4768b932f78297a84342a0d4153c0  first call, Q1 whole, Q2 cut, Q3 empty
+162fcd1eb300d077b21214adfbf1f66eaf8f1d8b727022774fea7cf1e4545284  Q2 repeated
+dfc2df8f4a416423a966dbffe1e082a1e1b85f68327e3913e41bf8b61bfe720d  Q3 repeated
+```
+
+The answers behind the cause, as received:
+
+```
+stat hf://papers/2611.32085               {"exists":false,"type":"missing","path":"2611.32085"}   (shortened)
+cat  hf://papers/2611.32088/metadata.json  ENOENT: no such paper at hf://papers/2611.32088
+```
+
+The web answer (Q4) was not saved as a file, so it has no fingerprint: its ten titles in `hits.json` were copied from the screen. Limit of the record.
+
 ---
 
 AI participation: Claude (Anthropic, Opus 5.6) ran the scan and wrote this; the workflow is ChatGPT's (OpenAI, GPT-6.2) → human validation: not performed → human
