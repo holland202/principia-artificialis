@@ -99,6 +99,19 @@ cat  hf://papers/2611.32088/metadata.json  ENOENT: no such paper at hf://papers/
 
 The web answer (Q4) was not saved as a file, so it has no fingerprint: its ten titles in `hits.json` were copied from the screen. Limit of the record.
 
+## Control for the cause, 2026-12-23, 23:57 UTC
+
+The first version named a cause, "the index does not hold it", without showing that the same check can also say yes. It can. One call, three papers:
+
+```
+stat hf://papers/2611.20488  "exists":true   "published_at":"2026-11-16T00:00:00.000Z"   EVIDENT, the outside control
+stat hf://papers/2612.24625  "exists":true   "published_at":"2026-12-15T00:00:00.000Z"   CertMem, returned by Q2
+stat hf://papers/2611.32085  "exists":false  "type":"missing"                            ExpGuard, the inside control
+```
+
+(Fields picked from the answer, names added.) So for Q1 to Q3 the missing entry is enough to explain the miss. It does not show that the wording was good, and it says
+nothing about the web search.
+
 ---
 
 AI participation: Claude (Anthropic, Opus 5.6) ran the scan and wrote this; the workflow is ChatGPT's (OpenAI, GPT-6.2) → human validation: not performed → human
