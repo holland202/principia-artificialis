@@ -1,0 +1,18 @@
+note082 A10 C9 run | examiner library/examiner.py | c9_1 4c48ffc5e6db c9_2 35507b910d90 c9_3 bc1fb72da3b6
+  S36    meets NO_RESULT contract
+  S37    meets NO_RESULT contract
+  S38    meets exit 1
+  S38b   meets exit 1
+  S38c   meets exit 0
+  S38t   meets exit 1
+  S38tc  meets exit 0
+  S39    meets exit 1
+  S39c   meets exit 1
+  S39d   meets exit 1
+  S39e   meets exit 1
+  S40    meets NO_RESULT contract
+  S41    meets exit 1
+controls met: 11 of 11; C9.5's, apart: 2 of 2
+P16-P14, controls: HELD
+P16-P16, controls: HELD
+DIGEST 5f64bea17144c1e9e68cc0b34ba9f92c3f3ec3df2be18d825dd2a7b3952cb963

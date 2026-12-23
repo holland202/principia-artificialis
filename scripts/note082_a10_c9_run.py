@@ -31,7 +31,31 @@ PINNED = {"c9_1.json": "4c48ffc5e6db6b417bfa92b3ed394fc8368c9603da79cd1c2ac490e4
 APART = "c9_5.json", "7bf5ad956d9165732a6111c7c01279ef1efa809a4b19ea29ddf4bb51394f9802"  # C9.5: P16-P16, scored apart
 REPLACED = {("c9_1.json", "S39c")}  # C9.2 withdrew this expectation
 P15_NAMED = ("S36", "S38")
-MUTANTS = []  # filled with the repair: (id, controls its registered text names, source edits of the repaired examiner)
+COUNT = "                max_n = max(max_n, verified_n)\n"
+KEEP = "            verified = None if late else n  # C9.5 (b): an impossible prefix never counts, whatever the verdict below\n"
+JUDGED = "            return self._judge(rec, idx, max_n, n, late), verified\n"
+RANGE = ('        if not 0 <= c["boundary"]["lines"] <= len(frame(out[0])):  # C9 R8, before the policy log is asked for (C9.5 a)\n'
+         '            raise NoResult("contract")\n')
+LOG = '        out.append(self._file("policy_log"))\n'
+FIRST = '        first = self.entries.setdefault(rec["id"], rec["entry"])\n'
+SAME = '            return "RECORD" if canonical(first) == canonical(rec["entry"]) else "IDENTITY_CONFLICT"\n'
+# (id, the controls its registered text names, source edits of library/examiner.py, examiner 5); "-b" is a second form of the
+# same defect. Killed means: every control it names misses, and none by a crash.
+MUTANTS = [
+    ("M39", ["S36", "S37"], [(RANGE, "")]),
+    ("M40", ["S38", "S38b"], [(SAME, '            return "RECORD"\n')]),
+    ("M41", ["S38c"], [(FIRST, '        if rec["id"] in self.entries:\n            return "IDENTITY_CONFLICT"\n' + FIRST)]),
+    ("M42", ["S39"], [('                return "TAMPERED", None\n', '                return "TAMPERED", n\n')]),
+    ("M43", ["S38t"], [('                if v != "RECORD":\n', '                if v == "ERROR":\n')]),
+    ("M44", ["S39d"], [(COUNT, "                pass\n")]),
+    ("M44-b", ["S39d"], [(COUNT, "                max_n = max(max_n, min(verified_n, 1))\n")]),
+    ("M45", ["S39c"], [('            late = self.mode == "normal" and self.later_row(n, rec["at"])\n', "            late = False\n")]),
+    ("M46", ["S39c"], [(KEEP, "            verified = n\n")]),
+    ("M47", ["S39e"], [('r["at"] > at', 'r["at"] >= at')]),
+    ("M48", ["S40"], [(RANGE + LOG, LOG + RANGE)]),
+    ("M49", ["S41"], [(KEEP + JUDGED, "            verified = n\n            v = self._judge(rec, idx, max_n, n, late)\n"
+                                      '            return v, None if late and v == "RETROACTIVE" else n\n')]),
+]
 RECORDED = None  # W4 pin, set in its own commit after the run
 
 

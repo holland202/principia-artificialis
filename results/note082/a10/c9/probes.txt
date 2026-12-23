@@ -1,0 +1,21 @@
+note082 A10 C9 probes (self-tested, not registered, not scored): 19 on examiner 5, Python 3.13
+  ok       e1 again, keys in another order and with spaces            exit 0 [[17, "QUARANTINE", "446eeca45b1b", "RECORD"]]
+  ok       e1 again, one letter written as an escape                  exit 0 [[17, "QUARANTINE", "446eeca45b1b", "RECORD"]]
+  ok       a new id with 1, then with 1.0                             exit 1 [[17, "QUARANTINE", "aaaaaaaaaaaa", "RECORD"], [18, "QUARANTINE", "aaaaaaaaaaaa", "IDENTITY_CONFLICT"]]
+  ok       a legacy entry again after the boundary, the same          exit 0 [[17, "QUARANTINE", "2f96f13318d2", "RECORD"]]
+  ok       a legacy entry again after the boundary, another title     exit 1 [[17, "QUARANTINE", "2f96f13318d2", "IDENTITY_CONFLICT"]]
+  ok       e2 in conflict, then its first entry again                 exit 1 [[17, "QUARANTINE", "12f0367ec078", "IDENTITY_CONFLICT"], [18, "QUARANTINE", "12f0367ec078", "RECORD"]]
+  DIFFERS  the same, then a CHECK of e2 (the taint stays)             exit 1 [[17, "QUARANTINE", "12f0367ec078", "IDENTITY_CONFLICT"], [18, "QUARANTINE", "12f0367ec078", "RECORD"], [19, "CHECK", "12f0367ec078", "RETROACTIVE"]]
+  ok         added after that one differed: a CHECK with the right pins exit 1 [[17, "QUARANTINE", "12f0367ec078", "IDENTITY_CONFLICT"], [18, "QUARANTINE", "12f0367ec078", "RECORD"], [19, "CHECK", "12f0367ec078", "BLOCKED"]]
+  ok       a log row that is no POLICY, written later, cited by d10   exit 1 [[16, "REJECT", "cab356848b08", "RETROACTIVE"]]
+  ok       a log row without a real time, cited by d10                exit 0 []
+  ok       the boundary at the ledger's last line                     exit 3 [[2, "QUARANTINE", "446eeca45b1b", "UNPINNED"], [3, "QUARANTINE", "12f0367ec078", "UNPINNED"], [4, "QUARANTINE", "577f1ee45928", "UNPINNED"], [5, "QUARANTINE", "5a7e9326ccfd", "UNPINNED"], [6, "QUARANTIN
+  ok       the boundary at 0                                          exit 1 [[0, "QUARANTINE", "2f96f13318d2", "RECORD"], [1, "ADMIT", "2f96f13318d2", "MISSING"]]
+  ok       two equal entries nested 50 deep                           exit 0 [[17, "QUARANTINE", "aaaaaaaaaaaa", "RECORD"], [18, "QUARANTINE", "aaaaaaaaaaaa", "RECORD"]]
+  ok       two equal entries nested 500 deep                          exit 0 [[17, "QUARANTINE", "aaaaaaaaaaaa", "RECORD"], [18, "QUARANTINE", "aaaaaaaaaaaa", "RECORD"]]
+  ok       two equal entries nested 900 deep                          exit 0 [[17, "QUARANTINE", "aaaaaaaaaaaa", "RECORD"], [18, "QUARANTINE", "aaaaaaaaaaaa", "RECORD"]]
+  ok       two equal entries nested 960 deep                          exit 0 [[17, "QUARANTINE", "aaaaaaaaaaaa", "RECORD"], [18, "QUARANTINE", "aaaaaaaaaaaa", "RECORD"]]
+  ok       two equal entries nested 990 deep                          exit 0 [[17, "QUARANTINE", "aaaaaaaaaaaa", "RECORD"], [18, "QUARANTINE", "aaaaaaaaaaaa", "RECORD"]]
+  ok       two equal entries nested 3000 deep                         exit 0 [[17, "QUARANTINE", "aaaaaaaaaaaa", "RECORD"], [18, "QUARANTINE", "aaaaaaaaaaaa", "RECORD"]]
+  ok       two equal entries nested 20000 deep                        exit 1 [[17, null, null, "MALFORMED"], [18, null, null, "MALFORMED"]]
+as typed: 18 of 19; without canonical output: 0

@@ -1,0 +1,20 @@
+planted defects M23-M38 (each run on the cases its registered text names):
+  M23      KILLED   by 3 of 3 named cases: C8-0363, C8-0617, C8-2014
+  M24      KILLED   by 2 of 2 named cases: C8-0716, C8-0762
+  M25      KILLED   by 2 of 2 named cases: C8-0172, C8-0396
+  M26      KILLED   by 2 of 2 named cases: C8-0044, S17
+  M27      KILLED   by 6 of 6 named cases: C8-0499, C8-0500, C8-1448, C8-1449, C8-1450, C8-1451
+  M28      KILLED   by 4 of 4 named cases: C8-0508, C8-1466, C8-1467, S19
+  M29      KILLED   by 1 of 12 named cases: S33
+  M30      KILLED   by 6 of 6 named cases: C8-1855, C8-1856, C8-1970, C8-2027, C8-2037, C8-2049
+  M31      KILLED   by 5 of 8 named cases: C8-2032, C8-2033, C8-2034, C8-2035, C8-2036
+  M32      KILLED   by 200 of 227 named cases: C8-1417, C8-1419, C8-1421, C8-1423, C8-1425, C8-1427 ...
+  M33      KILLED   by 2 of 2 named cases: C8-0529, C8-0534
+  M34      KILLED   by 15 of 15 named cases: C8-2012, C8-2013, C8-2014, C8-2015, C8-2016, C8-2017 ...
+  M35      KILLED   by 3 of 3 named cases: C8-1027, C8-1044, S34
+  M36      KILLED   by 4 of 4 named cases: C8-1851, C8-1852, C8-1853, C8-1854
+  M37      KILLED   by 110 of 176 named cases: C8-0112, C8-0113, C8-0114, C8-0115, C8-0116, C8-0117 ...
+  M38      KILLED   by 1 of 1 named cases: S23
+  M35-root KILLED   by 1 of 3 named cases: S34
+planted defects killed 16 of 16 (M35-root reported apart)
+exit 0

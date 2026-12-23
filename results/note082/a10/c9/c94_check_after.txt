@@ -1,0 +1,4 @@
+inventory: 2155 items; root 63ce6caaa25472aad12d6f7c5fe9536e69e4d088473560730a49d7b540411dd5
+scan counts: {"C1-C5": 48, "C8": 2057, "base": 1, "c8_1.json": 37, "c9_1.json": 9, "c9_2.json": 2, "c9_3.json": 1}
+inventory root as pinned: True; counts as expected: True; hit set as expected: True
+c9_4 unchanged

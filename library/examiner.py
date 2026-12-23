@@ -1,4 +1,4 @@
-"""The Veritas Library examiner (note082 Amendment 10, P16; examiner 4).
+"""The Veritas Library examiner (note082 Amendment 10, P16; examiner 5).
 
 Reconstructs, for every decision in a library ledger, which policy, declarations, code and observation allowed it,
 from the ledger, the content-addressed policy store, the policy log and the observation store only. It never imports
@@ -13,6 +13,9 @@ frozen field table library/schema/note082_fields_2.json (SHA-256 8298b3e4...97c5
 candidates, C1-C6 for the rest), raw JSON is strict (duplicate keys and non-finite numbers refused, C7), selection
 skips provably invalid activations before any snapshot lookup (C6 point 4, C8 R3), and the readings R1-R7 of C8
 are applied as registered. Every run ends with canonical rows and an exit code, or with one NO_RESULT line (R6).
+Examiner 4 (25bcd0a) is kept in history. Examiner 5 is the repair under C9-C9.5: the contract's boundary must lie
+inside the ledger (R8), a second QUARANTINE that gives an id a different entry is IDENTITY_CONFLICT (R9'), and a
+decision cannot rest on a policy-log row written after it (G14), nor can such a prefix raise the count (R10, C9.5 b).
 
   python library/examiner.py CONTRACT.json [--sabotage | --rival] [--json]
 
@@ -32,7 +35,7 @@ import types
 from datetime import datetime
 from urllib.parse import urlsplit
 
-VERSION = "examiner 4"
+VERSION = "examiner 5"
 TABLE_SHA256 = "8298b3e4dc272c4c88d55f371cd11317d5bbe2bcc150eebcbcae489997d97c50"  # note082-fields/2, transcribed below
 DECISIONS = ("ADMIT", "REJECT", "CHECK", "SUPERSEDE", "RESOLVE")
 EVENTS = ("QUARANTINE",) + DECISIONS
@@ -433,20 +436,24 @@ class Examiner:
         if not ok or not contract_shape(c):
             raise NoResult("contract")
         self.c = c
-        out = []
-        for key, label in (("ledger", "ledger"), ("policy_log", "policy_log")):
-            p = os.path.join(self.root, c[key])
-            if not os.path.isfile(p):
-                raise NoResult(label)
-            try:
-                with open(p, "rb") as fh:
-                    out.append(fh.read())
-            except OSError:
-                raise NoResult(label)
+        out = [self._file("ledger")]
+        if not 0 <= c["boundary"]["lines"] <= len(frame(out[0])):  # C9 R8, before the policy log is asked for (C9.5 a)
+            raise NoResult("contract")
+        out.append(self._file("policy_log"))
         self.store = Store(self.root, c, verify=(self.mode != "sabotage"))
         self.approvers = list(c["approvers"])
         self.allow = set(c["code_allowlist"])
         return out
+
+    def _file(self, key):
+        p = os.path.join(self.root, self.c[key])
+        if not os.path.isfile(p):
+            raise NoResult(key)
+        try:
+            with open(p, "rb") as fh:
+                return fh.read()
+        except OSError:
+            raise NoResult(key)
 
     def _state(self, eid):
         return self.st.setdefault(eid, {"admitted": False, "held": False, "review": None, "superseded": False,
@@ -506,8 +513,10 @@ class Examiner:
                 rows.append(envelope(idx, rec, "MALFORMED"))
                 continue
             if rec["event"] == "QUARANTINE":
-                self.entries.setdefault(rec["id"], rec["entry"])
-                rows.append([idx, "QUARANTINE", rec["id"], "RECORD"])
+                v = self.identity(rec)
+                if v != "RECORD":
+                    self._taint(rec)
+                rows.append([idx, "QUARANTINE", rec["id"], v])
                 continue
             decisions += 1
             v, verified_n = (shape, None) if shape else self.judge(rec, idx, max_n)
@@ -540,21 +549,40 @@ class Examiner:
         elif rec.get("event") in DECISIONS and isinstance(rec.get("id"), str):
             self._apply(rec, idx)
 
-    # ---- C2.1 precedence, with C4-C8.1's changes, for one well-shaped decision ----
+    def identity(self, rec):
+        """C9.1 R9': the first entry an id was quarantined with stays. The same entry again changes nothing; a different
+        one is IDENTITY_CONFLICT; one that cannot be compared is ERROR (C9.5 c)."""
+        first = self.entries.setdefault(rec["id"], rec["entry"])
+        try:
+            return "RECORD" if canonical(first) == canonical(rec["entry"]) else "IDENTITY_CONFLICT"
+        except Exception:
+            return "ERROR"
+
+    def later_row(self, n, at):
+        """C9.2 G14: do the first n policy-log rows hold one written after the decision? Equal times are allowed (C9.3).
+        Rows whose own time is not a strict timestamp are left to the selection rules."""
+        for ln, _end, _term in self.llines[:n]:
+            ok, r = try_loads(ln)
+            if ok and isinstance(r, dict) and is_ts(r.get("at")) and r["at"] > at:
+                return True
+        return False
+
+    # ---- C2.1 precedence, with C4-C9.5's changes, for one well-shaped decision ----
     def judge(self, rec, idx, max_n):
-        """Returns (verdict, the plog count if its prefix verified, else None). Any exception while judging is
-        ERROR (C5 point 4), never a traceback."""
+        """Returns (verdict, the plog count if its prefix verified and holds no later row, else None). Any exception
+        while judging is ERROR (C5 point 4), never a traceback."""
         verified = None
         try:
             n, pdig = rec["plog"]
             if self.mode != "sabotage" and not prefix_ok(self.lraw, self.llines, n, pdig):
                 return "TAMPERED", None
-            verified = n
-            return self._judge(rec, idx, max_n, n), verified
+            late = self.mode == "normal" and self.later_row(n, rec["at"])
+            verified = None if late else n  # C9.5 (b): an impossible prefix never counts, whatever the verdict below
+            return self._judge(rec, idx, max_n, n, late), verified
         except Exception:
             return "ERROR", verified
 
-    def _judge(self, rec, idx, max_n, n):
+    def _judge(self, rec, idx, max_n, n, late):
         err, snap = self.store.policy(rec["policy"])
         if err:
             return err
@@ -571,7 +599,7 @@ class Examiner:
         if self.mode in ("sabotage", "rival"):
             sel, serr = self._current(rows)
         else:
-            if n < max_n:
+            if late or n < max_n:  # step 5: G14 first, then an older prefix than one already verified
                 return "RETROACTIVE"
             sel, serr = select(rows[:n], rec["at"], self.store, self.approvers)
         if serr:

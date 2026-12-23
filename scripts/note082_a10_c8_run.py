@@ -279,7 +279,7 @@ TS_ASCII = 'TS = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]
 TS_D = 'TS = re.compile(r"\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z")'
 OPT_NULL = ('            elif force == "req" or (force == "opt" and f in rec):\n',
             '            elif force == "req":\n')
-MUTANTS = {  # each: source edits of library/examiner.py (examiner 4), each old text found exactly once
+MUTANTS = {  # each: source edits of library/examiner.py (written for examiner 4, unchanged for 5), each old text found exactly once
     "M23": [("    return type(x) is int  #", "    return isinstance(x, int)  #")],
     "M24": [OPT_NULL],
     "M25": [('"reason": ("req", "string")}', '"reason": ("opt", "string")}'),
@@ -323,7 +323,7 @@ RIVAL = [  # M14: the writer's candidate_problems, plain json.loads and isinstan
     ("    return type(x) is int  #", "    return isinstance(x, int)  #"),
     OPT_NULL,
     ('            elif force == "req":\n                return "MALFORMED"\n', ""),
-    ('VERSION = "examiner 4"', 'VERSION = "examiner 4 RIVAL"\nsys.path.insert(0, %r)\nimport librarian as _WRITER  # noqa'
+    ('VERSION = "examiner 5"', 'VERSION = "examiner 5 RIVAL"\nsys.path.insert(0, %r)\nimport librarian as _WRITER  # noqa'
      % os.path.join(ROOT, "library")),
 ]
 

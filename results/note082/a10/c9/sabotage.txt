@@ -1,0 +1,17 @@
+note082 A10 C9 run | examiner library/examiner.py --sabotage | c9_1 4c48ffc5e6db c9_2 35507b910d90 c9_3 bc1fb72da3b6
+  S36    meets NO_RESULT contract
+  S37    meets NO_RESULT contract
+  S38    MISS  exit 1: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "RECONSTRUCTED"]
+  S38b   MISS  exit 1: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "RECONSTRUCTED"]
+  S38c   MISS  exit 1: exit 1, registered 0; row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "RECONSTRUCTED"]
+  S38t   MISS  exit 1: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "RECONSTRUCTED"]
+  S38tc  MISS  exit 1: exit 1, registered 0; row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "RECONSTRUCTED"]
+  S39    MISS  exit 1: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 12 ["ADMIT", "577f1ee45928", "RECONSTRUCTED"], registered ["ADMIT", "577f1ee45928", "TAMPERED"]; row 15 ["CHECK", "577f1ee45928", "RECONSTRUCTED"], registe
+  S39c   MISS  exit 1: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 12 ["ADMIT", "577f1ee45928", "RECONSTRUCTED"], registered ["ADMIT", "577f1ee45928", "RETROACTIVE"]; row 15 ["CHECK", "577f1ee45928", "RECONSTRUCTED"], regi
+  S39d   MISS  exit 1: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "RETROACTIVE"]; row 14 ["CHECK", "5a7e9326ccfd", "RECONSTRUCTED"], re
+  S39e   MISS  exit 1: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]; row 13 ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], registered ["SUPERSEDE", "446eeca45b1b", "RETROACTIVE"]; row 14 ["CHECK", "5a7e9326ccfd", "RECONSTRUCTED"], re
+  S40    meets NO_RESULT contract
+  S41    MISS  exit 1: row 9 ["CHECK", "446eeca45b1b", "DIVERGENT"], registered ["CHECK", "446eeca45b1b", "RECONSTRUCTED"]
+controls met: 2 of 11; C9.5's, apart: 1 of 2
+SABOTAGE: the controls fail (as required)
+DIGEST eaa2d065fc54a5ba14c9f3eae73c5560a21c038c747c6427e3121cd4f1d93e8e
