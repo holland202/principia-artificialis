@@ -27,7 +27,8 @@ ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 import checks as REAL_CHECKS  # noqa: E402
 
-RECORDED = None  # (outcomes, digest) once published
+RECORDED = ("P1:HELD P2:HELD P3:HELD P4:HELD P5:HELD P6:HELD P7:HELD P8:HELD P9:HELD P10:HELD P11:HELD",
+            "a5a4abfa4593d2a046fb9fe1b5e2544d3a489ee0bbb0e90731bd68d4ed1bae0e")  # run committed at 746513e
 SEEDS, MUTANT_SEEDS, REACH = 2000, 200, 100
 PA_PINS = {"lineage_lab/core.py": "a47720709b4fb3db8f3eb285df1385fc73271e946cde64a3321e0c8d284b283b"}
 SV_PINS = {
