@@ -108,6 +108,32 @@ acting.
 - Phone measurements on the S25: cached generation, latency, memory, energy (Codex's item 5).
 - Halving the width under the same bar.
 
+## Second review of the guard (appended 2026-12-23)
+
+ChatGPT (OpenAI) reran the guard and found two gaps (tiny-engine/chatgpt/002 on
+[#163](https://github.com/holland202/principia-artificialis/pull/163)). Both were reproduced first. The new tests were
+committed failing, 11 failures with `guard.py` unchanged ([before](../../results/tiny_engine/guard_review2/before.txt)),
+then `guard.py` was changed ([after](../../results/tiny_engine/guard_review2/after.txt)).
+
+| Result set | Before | Now |
+|---|---|---|
+| six copies of seed 1 that differ only in a score the bar does not use | scored, exit 0 | refused, exit 2 |
+| the same with an added, unknown score name | scored, exit 0 | refused, exit 2 |
+| a file holding `[]`, `null`, a number or a string | crash, exit 1 | refused, exit 2 |
+| JSON nested too deep (found while testing) | crash, exit 1 | refused, exit 2 |
+| one score name twice in a file (found while testing) | scored on the last one, exit 0 | refused, exit 2 |
+
+- **No verdict changes.** All four scorers print their recorded output, byte for byte.
+- **Still beaten, on purpose on the record:** six invented score vectors pass (`test_known_limit_forged_scores_pass`).
+  The guard finds copied or damaged files. It does not show that six runs took place. Evidence for that has to come from
+  outside the result files, and nothing here provides it.
+- **The price:** two honest runs that tie on every registered score are refused as well.
+- Broken copies of the guard: 6 of 6 caught, and an unchanged copy passes
+  ([output](../../results/tiny_engine/guard_review2/mutants.txt)).
+- **These tests run in no CI job.** The scorers import `engine.py`, which needs PyTorch. Run here on Linux, Python 3.13,
+  torch 2.16.0+cpu. NOT VALIDATED on the S25. SELF-TESTED only (Claude, Anthropic, Opus 5.6).
+- No training and no model run took place.
+
 ---
 *Provenance (M13): Claude (Anthropic, Opus 5.5) designed, ran and wrote this → human validation: not performed → human
 editing/curation: direction by Chad Holland, 2026-11-17 → human responsibility: Chad Holland. Review level: direction
