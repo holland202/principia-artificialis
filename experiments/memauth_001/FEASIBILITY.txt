@@ -1,0 +1,11 @@
+inputs.json sha256 2f0b45ffbca1be76ca597dfad91646690d3bbc632a3a355ac6e43369edc0243c
+personas 6
+probes 4
+arms 5
+cells 120
+calls per frontier model 360
+calls for qualification model 120
+responses per arm x probe (frontier) 18
+chars N 186 D 180 C 169 N/D ratio 1.033
+patterns compile yes
+marker leaks into probes or other personas 0
