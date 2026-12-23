@@ -123,3 +123,26 @@ With the true key swapped for a wrong one (`--sabotage`), the honest windows mus
 | Generated inputs | **Yes:** a plot of one day, live and recorded, is looked at before the results are believed |
 
 Provenance: Claude (Anthropic, Opus 5.6) at Chad Holland's direction. Human validation: not performed.
+
+---
+
+## Amendment 1 (2026-12-23, after building, before any registered month was run)
+
+Everything below was decided on the throwaway seed 1 (one month at a time, mix and fast 1%). No registered seed has been used.
+
+1. **Quick changes only, and only between switches.** A pump that starts moves its flow by 35 L/s, a nudge by about half a litre. So the test compares reading and
+   nudges within stretches in which no pump and no valve was switched. The plant knows its own orders.
+2. **How the calibration chooses.** A candidate (pump, kind of answer, filter, sign) is scored by how far the true nudges stand out from 60 other draws,
+   averaged over all 14 days, with 0 for a day on which the pump ran less than an hour. My first rule, the highest average correlation, picked a pump that
+   runs 1% of the time.
+3. **"Cannot tell":** the sensor's pump ran less than an hour in the window. Pass rates are taken over the windows in which a verdict was possible, which is the
+   stricter reading of P1, P10 and P13.
+4. **P5 cannot hold, and I should have seen it.** An hour of fast nudges is 12 coin flips, so there are only 4,096 possible secrets. With 999 other draws,
+   one of them is the same as the true one in about 22% of the hours, and a tie is not "live". So at most about 78% can pass. P5 stays as registered.
+   Two hours are reported next to it, marked as not registered.
+5. **P14** uses one month (seed 301) and these limits: live flows pass at least 95%, each recording and A5 at most 1%, A6 at least 80% of what honest readings
+   pass, at most 1% without nudges, and "cannot tell" exactly when it should be.
+
+What the throwaway month showed, so that nobody takes the registered run for a surprise: the six daily flows and most pressures were proven live, no tank
+level was, and the recordings failed.
+
