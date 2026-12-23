@@ -4,6 +4,7 @@
   python experiments/pa_coverup_002/harness2.py --sv PATH_TO_SOVEREIGN_VERITAS --rivals PATH_TO_rivals.py [--json OUT.json]
   python experiments/pa_coverup_002/harness2.py --sv PATH --rivals PATH --sabotage     # must exit 1, because of q-B
   python experiments/pa_coverup_002/harness2.py --sample                               # random histories for a person to read
+  ... --without-used-set        never opens the used set and reports P9 as NOT RUN, for an auditor who must not see cases (Amendment 2)
 
 exit 0: the recorded outcome was reproduced (or, before pinning, every prediction held) | 1: it was not | 2: could not run
 
@@ -144,6 +145,11 @@ def new_rows(stores, work):
     return rows
 
 
+def told(result):
+    """The two lists the registration typed. The third one, outside, came with Amendment 2 and is tested in repair.py."""
+    return {k: result[k] for k in ("findings", "cannot_tell")}
+
+
 def answers(checks, rival, rows):
     """What version 2, version 1 and the rival say on each new row."""
     out = {}
@@ -152,7 +158,7 @@ def answers(checks, rival, rows):
             w = K1.witness_check(events, digests, one_head(feed), SESSION, 0, END)
         except Exception:
             w = "crash"
-        out[name] = {"v2": checks.review(events, digests, feed, SESSION, 0, END),
+        out[name] = {"v2": told(checks.review(events, digests, feed, SESSION, 0, END)),
                      "v1": {"C": K1.cross_check(events), "W": w}, "rival_alarm": rival(events, feed)}
     return out
 
@@ -429,8 +435,8 @@ MUTANTS = [
     ("5b does not look at the digests' form", " or not all(digest(d) for d in digests)", ""),
     ("6a accepts records outside the feed's hours", ' and feed["start"] <= x["t"] <= feed["end"] for k', " for k"),
     ("6b accepts heads that go back", "return all(a[0] <= b[0] and a[1] <= b[1] for a, b in zip(marks, marks[1:]))", "return True"),
-    ("7a judges flows after the period", 'pair([f for f in flows if start <= f["t"] <= end], copies)', "pair(flows, copies)"),
-    ("7b explains flows only by copies inside the period", 'if start <= f["t"] <= end], copies)', 'if start <= f["t"] <= end], [c for c in copies if start <= c["t"] <= end])'),
+    ("7a judges flows after the period", 'asked = [f for f in flows if start <= f["t"] <= end]', "asked = flows"),  # 7a, 7b: moved with the code (Amendment 2)
+    ("7b explains flows only by copies inside the period", "for _, hit in pair(asked, copies))", 'for _, hit in pair(asked, [c for c in copies if start <= c["t"] <= end]))'),
     ("8a looks only at the last head", 'for head in feed["heads"]:', 'for head in feed["heads"][-1:]:'),
     ("8b looks only at the first head", 'for head in feed["heads"]:', 'for head in feed["heads"][:1]:'),
     ("9a misses entries slipped in after a head", 'e["t"] + DRIFT < head["t"] for e in entries[n:]', 'False for e in entries[n:]'),
@@ -450,7 +456,7 @@ def first_difference(checks, rows, loaded, cells, want):
             return f"crash: {type(exc).__name__}"
 
     for row, (events, digests, feed) in rows.items():
-        if ask(lambda: checks.review(events, digests, feed, SESSION, 0, END)) != want[row]["v2"]:
+        if ask(lambda: told(checks.review(events, digests, feed, SESSION, 0, END))) != want[row]["v2"]:
             return f"row {row}"
     if ask(lambda: old_cells(checks, loaded)) != cells:
         return "a cell of 001"
@@ -474,12 +480,12 @@ def used_set(checks):
     for h in json.loads((OLD / "used_set_2026-12-23.json").read_text(encoding="utf-8"))["histories"]:
         digests = chain(h["events"])
         end = max(x["t"] for x in h["events"] + h["network"])
-        out[h["id"]] = {**checks.review(h["events"], digests, feed_of(h["network"], [mark(end, digests)], end, "s"), "s", 0, end),
+        out[h["id"]] = {**told(checks.review(h["events"], digests, feed_of(h["network"], [mark(end, digests)], end, "s"), "s", 0, end)),
                         "clean": h["label"]["clean"]}
     return out
 
 
-def experiment(stores, rival, expected_old, expected_new, sabotage=False, quick=False):
+def experiment(stores, rival, expected_old, expected_new, sabotage=False, quick=False, used=True):
     checks = REAL
     if sabotage:  # version 1's memory of approvals, put back
         name, old, new = MUTANTS[0]
@@ -490,7 +496,8 @@ def experiment(stores, rival, expected_old, expected_new, sabotage=False, quick=
         _, loaded = H1.run_stores(stores, Path(tmp) / "old")
         rows = new_rows(stores, Path(tmp))
     cells = old_cells(checks, loaded)
-    out = {"old_cells": cells[0], "old_questions": cells[1], "new_rows": answers(checks, rival, rows), "used_set": used_set(checks)}
+    out = {"old_cells": cells[0], "old_questions": cells[1], "new_rows": answers(checks, rival, rows),
+           "used_set": used_set(checks) if used else {}}
     if not sabotage and not quick:
         tally, extra = Counter(), Counter()
         out["properties"] = run_properties(checks, SEEDS, tally, extra)
@@ -532,6 +539,8 @@ def grade(got, expected_old, expected_new):
     alarms = [h for h, r in got["used_set"].items() if r["findings"]]
     false = [h for h in alarms if got["used_set"][h]["clean"]]
     out["P9"] = held(alarms == expected_new["used_set_alarms"], f"alarms on {len(alarms)} histories, {len(false)} of them clean (regression, not blind)")
+    if not got["used_set"]:
+        out["P9"] = ("NOT RUN", "the used set was left out and not opened")
     return out
 
 
@@ -573,6 +582,7 @@ def main():
     ap.add_argument("--json")
     ap.add_argument("--sabotage", action="store_true")
     ap.add_argument("--sample", action="store_true")
+    ap.add_argument("--without-used-set", action="store_true")
     a = ap.parse_args()
     if a.sample:
         for seed in range(3):
@@ -583,6 +593,8 @@ def main():
         return 0
     try:
         for path, want in PINS.items():
+            if a.without_used_set and path.name.startswith("used_set"):
+                continue
             if sha(path) != want:
                 raise RuntimeError(f"{path.name} is not the pinned file")
         if not a.sv or not a.rivals:
@@ -593,7 +605,8 @@ def main():
     except (OSError, RuntimeError, ImportError, ValueError) as exc:
         print(f"COULD NOT RUN: {exc}")
         return 2
-    got = experiment(stores, rival, expected_old, expected_new, a.sabotage)
+    used = not a.without_used_set
+    got = experiment(stores, rival, expected_old, expected_new, a.sabotage, used=used)
     marks = grade(got, expected_old, expected_new)
     if a.sabotage:
         off = marks["P2"]
@@ -601,8 +614,8 @@ def main():
         return 1 if off[0] == "REFUTED" and "q-B" in off[1] else 0
     print(f"python {sys.version.split()[0]} on {sys.platform}\n")
     show(got, expected_new)
-    first, second = digest_of(got), digest_of(experiment(stores, rival, expected_old, expected_new))
-    spoiled = grade(experiment(stores, rival, expected_old, expected_new, sabotage=True), expected_old, expected_new)["P2"]
+    first, second = digest_of(got), digest_of(experiment(stores, rival, expected_old, expected_new, used=used))
+    spoiled = grade(experiment(stores, rival, expected_old, expected_new, sabotage=True, used=used), expected_old, expected_new)["P2"]
     marks["P10"] = ("HELD" if first == second and spoiled[0] == "REFUTED" and "q-B" in spoiled[1] else "REFUTED",
                     f"two runs, digests {first[:12]} and {second[:12]}; sabotage: P2 {spoiled[0]} ({spoiled[1]})")
     print()
@@ -614,6 +627,10 @@ def main():
         Path(a.json).write_text(json.dumps({"verdict": line, "digest": first, **got}, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     if RECORDED is None:
         return 0 if all(m == "HELD" for m, _ in marks.values()) else 1
+    if not used:  # everything but P9; the digest covers the used set, so it cannot be compared
+        same = line == RECORDED[0].replace("P9:HELD", "P9:NOT RUN")
+        print("RECORDED OUTCOME, P9 left out, " + ("reproduced" if same else "NOT reproduced"))
+        return 0 if same else 1
     same = (line, first) == RECORDED
     print("RECORDED OUTCOME " + ("reproduced" if same else "NOT reproduced"))
     return 0 if same else 1

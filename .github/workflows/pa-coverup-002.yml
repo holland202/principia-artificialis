@@ -55,3 +55,8 @@ jobs:
           echo "exit $?" >> "$RUNNER_TEMP/noise.txt"
           set -e
           diff "$RUNNER_TEMP/noise.txt" results/PA-COVERUP-002/noise.txt
+      - name: Amendment 2, the repair, against the version ChatGPT audited
+        run: |
+          git fetch --depth 1 origin f68ff86d08f04038650eececfe62435ac7bed3de
+          git show FETCH_HEAD:experiments/pa_coverup_002/checks2.py > "$RUNNER_TEMP/audited.py"
+          python experiments/pa_coverup_002/repair.py --audited "$RUNNER_TEMP/audited.py"

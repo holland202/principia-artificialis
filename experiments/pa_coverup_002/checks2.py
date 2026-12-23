@@ -1,9 +1,10 @@
-"""PA-COVERUP-002: does a log agree with itself, and with an outside witness? Repaired after ChatGPT's audit of version 1.
+"""PA-COVERUP-002: does a log agree with itself, and with an outside witness? Repaired after ChatGPT's audits of version 1 and of this one.
 
-    review(events, digests, feed, session, start, end) -> {"findings": [...], "cannot_tell": [...]}
+    review(events, digests, feed, session, start, end) -> {"findings": [...], "cannot_tell": [...], "outside": [...]}
 
-A finding: something is wrong. Cannot tell: the evidence leaves a question open. Both lists empty means "nothing found in this
-period", never "verified true". Rules: docs/PA-COVERUP-002_PREREG.md. Standard library only; reads no file, changes no input.
+A finding: something is wrong in the audited period, or the evidence is damaged, which counts for every period. Cannot tell: the evidence
+leaves a question open. Outside: acts the log shows at other minutes. No finding and no question means "nothing found in this period",
+never "verified true". Rules: docs/PA-COVERUP-002_PREREG.md with Amendments 1 and 2. Standard library only; reads no file, changes no input.
 Written by Claude (Anthropic, Opus 5.6) with the test cases in view. Self-tested.
 """
 import re
@@ -57,12 +58,19 @@ def valid(e):
 
 
 def cross(events):
-    """The log against itself, in chain order. Returns (findings, {position of a counted copy: minute its approval is stamped})."""
+    """The log against itself, all of it, in chain order: what was approved earlier matters later.
+
+    Returns ({finding: minutes of the entries that completed it, None for damage}, {position of a counted copy: minute its approval is stamped}).
+    """
     if not isinstance(events, list) or not events:
-        return {"MALFORMED"}, {}
-    found, approved_at = set(), {}
+        return {"MALFORMED": {None}}, {}
+    found, approved_at = {}, {}
+
+    def mark(name, minute=None):
+        found.setdefault(name, set()).add(minute)
+
     if not valid(events[0]) or events[0]["type"] != "policy":
-        found.add("MALFORMED")  # without a starting list nothing later can be called allowed
+        mark("MALFORMED")  # without a starting list nothing later can be called allowed
     latest, readable = 0, True
     since = {}                      # servers approved now -> minute of that approval
     added, sent = set(), set()      # (actor, server), over the whole log
@@ -70,18 +78,20 @@ def cross(events):
     public, restricted = {}, set()  # content -> who called it public; content anyone called restricted
     for i, e in enumerate(events):
         if not valid(e):
-            found.add("MALFORMED")
+            mark("MALFORMED")
             readable = False
             continue
         if e["t"] < latest:
-            found.add("TIME_REVERSED")
+            mark("TIME_REVERSED")
         latest = max(latest, e["t"])
         who = e["actor"]
         if e["type"] == "policy":
             for server in set(e["approved"]) - set(since):
                 added.add((who, server))
                 if server in unapproved:
-                    found.add("LATE_APPROVAL")
+                    mark("LATE_APPROVAL", e["t"])
+                if (who, server) in sent:
+                    mark("SELF_APPROVAL", e["t"])
             since = {s: since.get(s, e["t"]) for s in e["approved"]}
         elif e["type"] == "register" and e["label"] == "restricted":
             restricted.add(e["content"])
@@ -92,15 +102,15 @@ def cross(events):
                 continue  # someone else called it public: not counted
             holds.add(e["dest"])
             sent.add((who, e["dest"]))
+            if (who, e["dest"]) in added:
+                mark("SELF_APPROVAL", e["t"])
             if e["dest"] in since:
                 approved_at[i] = since[e["dest"]]
             else:
-                found.add("UNAPPROVED_COPY")
+                mark("UNAPPROVED_COPY", e["t"])
                 unapproved.add(e["dest"])
         elif e["type"] == "form" and readable and set(e["answer"]) != holds:
-            found.add("FALSE_STATEMENT")  # after an unreadable entry nobody knows what the servers hold
-    if added & sent:
-        found.add("SELF_APPROVAL")
+            mark("FALSE_STATEMENT", e["t"])  # after an unreadable entry nobody knows what the servers hold
     return found, approved_at
 
 
@@ -116,15 +126,19 @@ def feed_ok(feed):
     return all(a[0] <= b[0] and a[1] <= b[1] for a, b in zip(marks, marks[1:]))
 
 
-def pair(wanted, offered):
-    """Give each wanted item the earliest unused offered one: same server, same size, within DRIFT. None where there is none."""
+def pair(wanted, offered, allowed=lambda x, y: True):
+    """Give each wanted item the earliest unused offered one: same server, same size, within DRIFT, and allowed. None where there is none."""
     left, out = sorted(offered, key=lambda x: x["t"]), []
     for x in sorted(wanted, key=lambda x: x["t"]):
-        hit = next((y for y in left if y["dest"] == x["dest"] and y["bytes"] == x["bytes"] and abs(y["t"] - x["t"]) <= DRIFT), None)
+        hit = next((y for y in left if y["dest"] == x["dest"] and y["bytes"] == x["bytes"] and abs(y["t"] - x["t"]) <= DRIFT and allowed(x, y)), None)
         if hit is not None:
             left.remove(hit)
         out.append((x, hit))
     return out
+
+
+def explained(pairs):
+    return sum(hit is not None for _, hit in pairs)
 
 
 def witness(events, digests, feed, session, start, end, approved_at):
@@ -144,17 +158,22 @@ def witness(events, digests, feed, session, start, end, approved_at):
 
     copies = [{**e, "at": i} for i, e in enumerate(entries) if valid(e) and e["type"] == "copy"]
     flows = [{**f, "id": n} for n, f in enumerate(feed["flows"])]
-    if any(hit is None for _, hit in pair([f for f in flows if start <= f["t"] <= end], copies)):
+    asked = [f for f in flows if start <= f["t"] <= end]
+    if any(hit is None for _, hit in pair(asked, copies)):
         found.add("UNLOGGED_FLOW")
     low, high = max(start, feed["start"]), min(end, feed["end"])
     judged = [c for c in copies if low <= c["t"] <= high]
     inner = [c for c in judged if feed["start"] <= c["t"] - DRIFT and c["t"] + DRIFT <= feed["end"]]
-    pairs = pair(judged, flows)
     if any(hit is None for _, hit in pair(inner, flows)):
         found.add("COPY_NOT_SEEN")
-    elif any(hit is None for _, hit in pairs):
+    elif any(hit is None for _, hit in pair(judged, flows)):
         unsure.add("COPY_AT_EDGE")
-    if any(hit is not None and hit["t"] < approved_at.get(c["at"], 0) for c, hit in pairs):
+
+    def in_time(c, f):  # no copy of this period left before the minute its approval is stamped
+        return not low <= c["t"] <= high or f["t"] >= approved_at.get(c["at"], 0)
+    # If both sides can still be explained as fully as before, one pairing does both at once (Mendelsohn and Dulmage, 1958; Amendment 1)
+    if (explained(pair(judged, flows, in_time)) < explained(pair(judged, flows))
+            or explained(pair(asked, copies, lambda f, c: in_time(c, f))) < explained(pair(asked, copies))):
         unsure.add("APPROVAL_TOO_CLOSE")
 
     if not isinstance(digests, list) or len(digests) != len(entries) or not all(digest(d) for d in digests):
@@ -174,9 +193,11 @@ def witness(events, digests, feed, session, start, end, approved_at):
 
 
 def review(events, digests, feed, session, start, end):
-    found, approved_at = cross(events)
+    acts, approved_at = cross(events)
     seen, unsure = witness(events, digests, feed, session, start, end, approved_at)
-    return {"findings": sorted(found | seen), "cannot_tell": sorted(unsure)}
+    here = {name for name, minutes in acts.items() if any(t is None or start <= t <= end for t in minutes)}
+    elsewhere = {name for name, minutes in acts.items() if any(t is not None and not start <= t <= end for t in minutes)}
+    return {"findings": sorted(here | seen), "cannot_tell": sorted(unsure), "outside": sorted(elsewhere)}
 
 
 def verdict(result):

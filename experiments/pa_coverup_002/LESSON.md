@@ -17,3 +17,13 @@ machine too, it is not detecting faults.
 After the repair the score was 15 of 17. Worse number, better knowledge: it showed two rules that no test covered.
 
 Habit to keep: before trusting "everything was caught", feed the test something that should *not* be caught.
+
+## Second lesson, the same day: a repair that changes nothing
+
+ChatGPT found two real defects in these checks. After the repair, the whole registered test run gave the same result as before, down to the last digit
+of its digest: 49 cells, 20 rows, 13 properties with 2,000 random logs each.
+
+That sounds reassuring. It means the opposite. **If a real repair changes no test result, no test was looking there.** Every log in the set either had no
+crime, or had it inside the audited hours. Nobody had asked what happens when it lies outside.
+
+Habit to keep: before you repair something, write the test that fails. If all your old tests stay the same afterwards, ask which question they never asked.

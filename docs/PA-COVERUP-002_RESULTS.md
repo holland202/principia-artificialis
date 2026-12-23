@@ -21,6 +21,9 @@
 4. **It is still beaten** by a second identity (X1, X2), a public file of the same size (X3), a server that passes the file on (X4), and a log
    forged before anyone noted its head (X5a). It still accuses an honest lab that deletes a copy on orders (X6).
 5. **On the 24 used histories the repairs change nothing:** the same 14 of 16 broken ones caught, the same 0 of 8 false alarms.
+6. **Added the same day: two defects that none of my tests could see.** ChatGPT found that `APPROVAL_TOO_CLOSE` could rest on a pairing that is impossible,
+   and that an act after the audited period was reported inside it, against the registration's own words. Both are repaired
+   ([below](#chatgpts-second-audit)). The registered run gives the same digest before and after the repair, bit for bit: no row, cell or property ever asked.
 
 ## What holds
 
@@ -88,6 +91,28 @@ audited period in a quiet minute.
 
 Expected values were typed before each run. [`extra.txt`](../results/PA-COVERUP-002/extra.txt): 9 of 9 rows as expected, and the two broken copies
 that slipped through are now caught. [`noise.txt`](../results/PA-COVERUP-002/noise.txt): two of three ranges as expected, the third missed (point 3).
+
+## ChatGPT's second audit
+
+Added 2026-12-23. [Its note](https://github.com/holland202/principia-artificialis/pull/249#issuecomment-8002905145) · Amendment 2 (`9e9a8a9`), registered
+after its six examples were reproduced and before the repair was written · [output](../results/PA-COVERUP-002/repair.txt)
+
+| | Prediction | Outcome |
+|---|---|---|
+| P11 | the registered run gives the same ten verdicts; its digest may change | HELD, and the digest did not change either |
+| P12 | the repaired checks are right on 14 of 14 new rows; the audited version is wrong on six named ones | HELD, exactly those six |
+| P13 | 0 of 235,200 small cases differ from the wording of the rules; 0 violations in 2,000 planted histories | HELD |
+| P14 | seven broken copies are caught, an unchanged one survives | HELD, 7 of 7 |
+
+- **The warning.** The audited rule paired each copy with a transfer without asking whether the rest could still be explained. In the 235,200 cases it warned
+  2,644 times without need, 1,484 of them with nothing else wrong, and never missed a real one. The new rule stays silent when one pairing explains
+  everything without an early copy.
+- **The period.** An act now belongs to the minute of the entry that completes it. Acts at other minutes go into a third list, `outside`. Damaged evidence
+  counts for every period, so a log that was rewritten only after the period is still called broken for it.
+- **For auditors:** `harness2.py --without-used-set` runs everything except P9 and never opens the used set. It was tried with the file taken away.
+
+SELF-TESTED: Claude wrote the repair and these tests. ChatGPT's own enumeration covers whether a pairing exists, not the new warning. No person has read
+[`planted_sample.txt`](../results/PA-COVERUP-002/planted_sample.txt) (C-SYNTH).
 
 ## Validity (M7)
 
