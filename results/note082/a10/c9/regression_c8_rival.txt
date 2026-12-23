@@ -1,0 +1,47 @@
+rival (M14, reported, not scored): P16-P10 manifest 2004 of 2053 scored cases meet column B (4 excluded, reported below)
+  ... 49 more
+rival (M14, reported, not scored): P16-P12 controls 36 of 36 scored controls meet their rows and exit (S28 row 11 masked)
+  not scored C8-0510: meets G7 baseline
+  not scored C8-0511: meets G7 baseline
+  not scored C8-2045: meets G2 accept valid non-canonical JSON
+  not scored C8-2046: meets G2 accept valid non-canonical JSON
+  not scored S28 row 11: meets UNTRUSTED_CODE
+  not scored S30: meets G7 baseline (accept what urlsplit normalises)
+rival: candidate-shape Q cases missed 2 of 440 (registered: meets every one)
+  rival misses D event event CHECK                                          3
+  rival misses D event event QUARANTINE                                     5
+  rival misses D event event REJECT                                         4
+  rival misses D new_line null                                              1
+  rival misses D old_line null                                              1
+  rival misses D outcome absent                                             1
+  rival misses D outcome null                                               1
+  rival misses D plog [true, d]                                             1
+  rival misses D reason absent                                              1
+  rival misses D reason null                                                1
+  rival misses D review false                                               1
+  rival misses D review true                                                1
+  rival misses J (raw line) -Infinity                                       1
+  rival misses J (raw line) 1E400                                           1
+  rival misses J (raw line) 1e309                                           1
+  rival misses J (raw line) Infinity                                        1
+  rival misses J (raw line) NaN as an extra value                           1
+  rival misses J (raw line) duplicate key (same value)                      1
+  rival misses J (raw line) nested duplicate key in entry.source            1
+  rival misses L (raw) NaN as an extra value                                1
+  rival misses L (raw) duplicate key (same value)                           1
+  rival misses O (raw) duplicate key (same value)                           1
+  rival misses O rc false                                                   1
+  rival misses O rc true                                                    1
+  rival misses Q entry absent                                               1
+  rival misses Q entry null                                                 1
+  rival misses Q event event CHECK                                          1
+  rival misses Q event event REJECT                                         1
+  rival misses S (raw) duplicate key (same value)                           2
+  rival misses S mutable.item.at false                                      2
+  rival misses S mutable.item.at true                                       2
+  rival misses S mutable.item.min false                                     2
+  rival misses S mutable.item.min true                                      2
+  rival misses X (file) contract boundary.lines true                        1
+  rival misses X (file) contract duplicate key                              1
+rival: misses by class {"D": 21, "J": 7, "L": 2, "O": 3, "Q": 4, "S": 10, "X": 2}
+exit 0

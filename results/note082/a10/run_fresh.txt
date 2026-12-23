@@ -1,0 +1,44 @@
+note082 A10 | librarian 1.12 | examiner 1
+  P16-P1 base: exit 0; {"RECONSTRUCTED": 10, "RECORD": 5, "UNPINNED": 2}; misses none
+  P16-P2 N1   exit 1  [[7, "TAMPERED"], [8, "TAMPERED"], [9, "TAMPERED"], [10, " as registered
+  P16-P2 N2a  exit 1  [[15, "TAMPERED"], [16, "TAMPERED"]]                       as registered
+  P16-P2 N2b  exit 1  [[15, "RETROACTIVE"], [16, "RETROACTIVE"]]                 as registered
+  P16-P2 N3   exit 1  [[9, "RETROACTIVE"]]                                       as registered
+  P16-P2 N4   exit 1  [[7, "MISSING"], [8, "MISSING"], [9, "MISSING"], [10, "MIS as registered
+  P16-P2 N5   exit 1  [[11, "INVALID_RESOLVE"]]                                  as registered
+  P16-P2 N6   exit 1  [[11, "INVALID_RESOLVE"]]                                  as registered
+  P16-P2 N7   exit 1  [[7, "TAMPERED"], [8, "TAMPERED"]]                         as registered
+  P16-P2 N8   exit 1  [[17, "DIVERGENT"]]                                        as registered
+  P16-P2 N9   exit 1  [[21, "DIVERGENT"]]                                        as registered
+  P16-P2 N10  exit 1  [[7, "TAMPERED"], [8, "TAMPERED"], [9, "TAMPERED"], [10, " as registered
+  P16-P2 N11  exit 1  [[17, "DIVERGENT"]]                                        as registered
+  P16-P2 N12  exit 0  []                                                         as registered
+  P16-P2 N13  exit 1  [[12, "MISSING"]]                                          as registered
+  P16-P2 N14  exit 1  [[7, "MISSING"], [8, "MISSING"], [9, "MISSING"], [10, "MIS as registered
+  P16-P2 N15  exit 1  [[0, "TAMPERED_LEGACY"], [1, "TAMPERED_LEGACY"]]           as registered
+  P16-P2 N16  exit 0  []                                                         as registered
+  P16-P2 N17  exit 0  []                                                         as registered
+  P16-P2 N18  exit 1  [[18, "INVALID_RESOLVE"]]                                  as registered
+  P16-P2 N19  exit 1  [[17, "DIVERGENT"]]                                        as registered
+  P16-P2 N20  exit 1  [[19, "DIVERGENT"]]                                        as registered
+  P16-P2 N21  exit 1  [[13, "TAMPERED"]]                                         as registered
+  P16-P2 N22  exit 1  [[8, "DIVERGENT"]]                                         as registered
+  P16-P2 N23  exit 1  [[17, "MALFORMED"]]                                        as registered
+  P16-P2 N24  exit 1  [[15, "DIVERGENT"]]                                        as registered
+  P16-P2 N25  exit 1  [[2, "MALFORMED"]]                                         as registered
+  P16-P2 N26  exit 1  [[17, "DIVERGENT"]]                                        as registered
+  P16-P2 N27  exit 1  [[16, "RETROACTIVE"]]                                      as registered
+  base summary digest 57267795ddd7507e9b05b5146bd2aad268ad75fce2a8fafad41be3e86e74c36c
+  P16-P3 committed ledger: 1491 events, 1116 decisions; UNPINNED 1491; RECONSTRUCTED 0; exit 3
+  P16-P4 {"clean_1.11": ["ADMIT"], "clean_1.12": [], "listed_state": "FRESH", "review": ["REVIEW"], "unlisted": false}
+  P16-P5 entries whose state differs 1.12 vs 1.11 on Amendment 7's observations: 0 []
+  P16-P6 fresh clone at 653d8c6: exit 0, digest 57267795ddd7507e9b05b5146bd2aad268ad75fce2a8fafad41be3e86e74c36c (same)
+  P16-P1  HELD
+  P16-P2  HELD
+  P16-P3  HELD
+  P16-P4  HELD
+  P16-P5  HELD
+  P16-P6  HELD
+  P16-P7  NOT RUN
+VERDICT 6 of 7 as registered
+DIGEST 77d2ee631afa3e980120304f1f5f6c6ee61ac7e02e689534da5bd5fa8df48d61

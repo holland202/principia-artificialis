@@ -1,0 +1,4 @@
+the ledger as registered (1491 events)   no policy log          exit 1  NO_RESULT policy_log
+the ledger as registered (1491 events)   empty policy log       exit 3  {"UNPINNED": 1491}
+today's ledger (2018 events)             no policy log          exit 1  NO_RESULT policy_log
+today's ledger (2018 events)             empty policy log       exit 1  {"MISSING": 456, "RECORD": 71, "UNPINNED": 1491}

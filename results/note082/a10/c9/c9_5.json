@@ -1,0 +1,73 @@
+{
+ "about": "note082 A10 C9.5: controls for two build readings, pinned before the repair",
+ "planted_defects": {
+  "M48": "the policy log asked for before the contract's range is judged: caught by S40",
+  "M49": "a prefix holding a later row advances the count when its decision fails an earlier step: caught by S41"
+ },
+ "semantic_controls": [
+  {
+   "B": {
+    "exit": 1,
+    "no_result": "contract",
+    "rows": {}
+   },
+   "change": "contract boundary.lines = -1 (as S36) and no policy log",
+   "fixture": {
+    "changed": {
+     "contract.json": "4bb994e70ea432f58f8bd3e30daec0c91b97a846b6da5c637ae96ed5c4687303"
+    },
+    "edit": {
+     "store": {
+      "contract.json": "{\"approvers\":[\"Chad Holland\"],\"boundary\":{\"lines\":-1,\"sha256\":\"b171b8191673a827f8b87dcfd65549a6b7aa67ed8065f458a91c49031aaada69\"},\"code_allowlist\":[\"d397ce96aa1c47e22bf845c4f224341f46d61274bc30d0838d036c269693d969\"],\"code_dir\":\"code\",\"ledger\":\"ledger.jsonl\",\"obs_dir\":\"observations\",\"policy_dir\":\"policy\",\"policy_log\":\"policy_log.jsonl\"}",
+      "policy_log.jsonl": null
+     }
+    },
+    "removed": [
+     "policy_log.jsonl"
+    ],
+    "tree": "64fab7ae1f1b428c4029a4b8be100d88550dcdbfb7ee9d05676f9f9e0d0d9fde"
+   },
+   "id": "S40",
+   "note": "reading (a): the contract is judged whole, R8 included, before the policy log is asked for",
+   "scored": true
+  },
+  {
+   "B": {
+    "exit": 1,
+    "rows": {
+     "12": [
+      "ADMIT",
+      "577f1ee45928",
+      "MISSING"
+     ],
+     "13": [
+      "SUPERSEDE",
+      "446eeca45b1b",
+      "BLOCKED"
+     ],
+     "15": [
+      "CHECK",
+      "577f1ee45928",
+      "BLOCKED"
+     ]
+    }
+   },
+   "change": "S39c with d6 citing a policy id that names no stored policy",
+   "fixture": {
+    "changed": {
+     "ledger.jsonl": "27f2d5b6a69a8f2b789880979362be2ea12b82bd84574c7e6822c671372cad95"
+    },
+    "edit": {
+     "ledger_lines": {
+      "12": "{\"at\":\"2026-12-15T06:00:00Z\",\"event\":\"ADMIT\",\"id\":\"577f1ee45928\",\"obs\":\"1920d965174437700578e7c9ac2310648b60bdccd3c1d9443eb78bf38796d6c5\",\"plog\":[2,\"bb1bcba579a715b63451884908254c7929eee26e4a1294b46ab36eb75e5ca9eb\"],\"policy\":\"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff\"}"
+     }
+    },
+    "removed": [],
+    "tree": "b95c0bb83734ceb7709f4f9a238cb8e4dad7b71431cb6badfbe52658f15fd168"
+   },
+   "id": "S41",
+   "note": "reading (b): d6 fails at step 3 (MISSING) before G14 is reached, and its prefix still holds a row written after it, so it does not advance the count: d8 (n=1) stays RECONSTRUCTED",
+   "scored": true
+  }
+ ]
+}

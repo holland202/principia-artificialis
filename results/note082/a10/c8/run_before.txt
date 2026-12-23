@@ -1,0 +1,31 @@
+note082 A10 C8 run | examiner library/examiner.py | manifest c1c42d982da6 | c8_1 802ef45ae96a
+examiner library/examiner.py: P16-P10 manifest 1663 of 2053 scored cases meet column B (4 excluded, reported below)
+  MISS C8-0045: row 13 ["SUPERSEDE", "446eeca45b1b", "RETROACTIVE"], registered ["SUPERSEDE", "446eeca45b1b", "BLOCKED"]; row 14 ["CHECK", "5a7e9326ccfd", "RETROACTIVE"], registered ["CHECK", "5a7e9326ccfd", "RECONSTRUCTED"]; row 15 ["CHECK", "577f1ee45928
+  MISS C8-0046: row 13 ["SUPERSEDE", "446eeca45b1b", "RETROACTIVE"], registered ["SUPERSEDE", "446eeca45b1b", "BLOCKED"]; row 14 ["CHECK", "5a7e9326ccfd", "RETROACTIVE"], registered ["CHECK", "5a7e9326ccfd", "RECONSTRUCTED"]; row 15 ["CHECK", "577f1ee45928
+  MISS C8-0110: row 13 ["SUPERSEDE", "446eeca45b1b", "DIVERGENT"], registered ["SUPERSEDE", "446eeca45b1b", "BLOCKED"]
+  MISS C8-0111: row 13 ["SUPERSEDE", "446eeca45b1b", "DIVERGENT"], registered ["SUPERSEDE", "446eeca45b1b", "BLOCKED"]
+  MISS C8-0112: row 13 ["SUPERSEDE", "446eeca45b1b", "DIVERGENT"], registered ["SUPERSEDE", "446eeca45b1b", "BLOCKED"]
+  MISS C8-0113: row 13 ["SUPERSEDE", "446eeca45b1b", "DIVERGENT"], registered ["SUPERSEDE", "446eeca45b1b", "BLOCKED"]
+  MISS C8-0114: row 13 ["SUPERSEDE", "446eeca45b1b", "DIVERGENT"], registered ["SUPERSEDE", "446eeca45b1b", "BLOCKED"]
+  MISS C8-0115: row 13 ["SUPERSEDE", "446eeca45b1b", "DIVERGENT"], registered ["SUPERSEDE", "446eeca45b1b", "BLOCKED"]
+  MISS C8-0116: row 13 ["SUPERSEDE", "446eeca45b1b", "DIVERGENT"], registered ["SUPERSEDE", "446eeca45b1b", "BLOCKED"]
+  MISS C8-0117: row 13 ["SUPERSEDE", "446eeca45b1b", "DIVERGENT"], registered ["SUPERSEDE", "446eeca45b1b", "BLOCKED"]
+  MISS C8-0118: row 13 ["SUPERSEDE", "446eeca45b1b", "DIVERGENT"], registered ["SUPERSEDE", "446eeca45b1b", "BLOCKED"]
+  MISS C8-0119: row 13 ["SUPERSEDE", "446eeca45b1b", "DIVERGENT"], registered ["SUPERSEDE", "446eeca45b1b", "BLOCKED"]
+  ... 378 more
+examiner library/examiner.py: P16-P12 controls 32 of 36 scored controls meet their rows and exit (S28 row 11 masked)
+  MISS S4: exit 1, registered 0; row 17 ["CHECK", "12f0367ec078", "MISSING"], registered ["CHECK", "12f0367ec078", "RECONSTRUCTED"]
+  MISS S7: row 16 ["REJECT", "cab356848b08", "MALFORMED"], registered ["REJECT", "cab356848b08", "RECONSTRUCTED"]
+  MISS S33: exit 0, registered 1; row 8 ["CHECK", "446eeca45b1b", "RECONSTRUCTED"], registered ["CHECK", "446eeca45b1b", "MALFORMED"]; row 9 ["CHECK", "446eeca45b1b", "RECONSTRUCTED"], registered ["CHECK", "446eeca45b1b", "BLOCKED"]; row 13 ["SUPERSEDE
+  MISS S35: row 12 ["ADMIT", "577f1ee45928", "RETROACTIVE"], registered ["ADMIT", "577f1ee45928", "TAMPERED"]
+  not scored C8-0510: meets G7 baseline
+  not scored C8-0511: meets G7 baseline
+  not scored C8-2045: meets G2 accept valid non-canonical JSON
+  not scored C8-2046: meets G2 accept valid non-canonical JSON
+  not scored S28 row 11: meets UNTRUSTED_CODE
+  not scored S30: meets G7 baseline (accept what urlsplit normalises)
+misses by class: {"D": 59, "J": 7, "L": 2, "O": 1, "Q": 110, "S": 203, "X": 8}
+runs without canonical output: 24 C8-1057, C8-1058, C8-1059, C8-1060, C8-1065, C8-1163, C8-1164, C8-1165, C8-1166, C8-1171
+P16-P13 examiner before repair does not meet P16-P10, and C8-0172 and C8-0762 differ: HELD
+DIGEST 850d071e57ef502c19686cc7242648190d32c0fbfe43481037d7adaa885a1441
+exit 0

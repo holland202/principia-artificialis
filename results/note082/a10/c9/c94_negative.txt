@@ -1,0 +1,6 @@
+negative 1 (rename N1 -> N1_RENAMED, bytes unchanged): --check exit 1; inventory root as pinned: False; counts as expected: True; hit set as expected: True
+negative 2 (substitute N1 with a copy of the base): --check exit 1; inventory root as pinned: False; counts as expected: True; hit set as expected: True
+negative 3 (one byte appended to an N1 observation): --check exit 1; inventory root as pinned: False; counts as expected: True; hit set as expected: True
+negative 4 (N1 removed): --check exit 1; inventory root as pinned: False; counts as expected: False; hit set as expected: True
+negative 5 (N1 duplicated as N1_COPY): --check exit 1; inventory root as pinned: False; counts as expected: False; hit set as expected: True
+positive (committed controls): --check exit 0

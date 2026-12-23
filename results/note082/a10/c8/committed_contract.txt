@@ -1,0 +1,2 @@
+NO_RESULT contract
+exit 1
