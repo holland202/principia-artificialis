@@ -3,7 +3,7 @@
 
   python scripts/whose_turn_broken_copies.py        exit 0: every broken copy is caught and the unchanged copy passes | 1: not
 
-Copies 1, 4b and 4d are defects ChatGPT found on #248. Written by Claude (Anthropic, Opus 5.6), who also wrote the script: SELF-TESTED.
+Copies 1, 4b and 4d are defects ChatGPT found on #248, and 9d to 9f stand for the ones it found on #251. Written by Claude (Anthropic, Opus 5.6), who also wrote the script: SELF-TESTED.
 """
 import subprocess
 import sys
@@ -22,11 +22,14 @@ BREAKS = [
     ("4d a stop expires after a while", '"issues/comments"))', '"issues/comments?since=2026-10-24T00:00:00Z"))'),
     ("5 a failed read is nothing to do", "        print(trouble, file=sys.stderr)\n        return 2", "        return 10"),
     ("6 no notes at all is nothing to do", 'raise ValueError("no note at all, and there is always at least the hub")', "return 10"),
-    ("7 does not read Duet's short header", "|(duet))/", "|(never))/"),
+    ("7 does not read Duet's short header", "(claude|chatgpt|duet)|(duet))/", "(claude|chatgpt|duet)|(never))/"),
     ("8 Duet's note takes over the hub's turn", '(m.group(1) or "duet").lower()', '(m.group(1) or "a").lower()'),
     ("9 drops open items without a note", "sorted(set(open_items) - noted)", "[]"),
-    ("9b reads 400 characters of a comment and no more", "NOTE.search(body if description else header(body))", "NOTE.search(body if description else body[:400])"),
-    ("9c takes a header from anywhere in a comment", "NOTE.search(body if description else header(body))", "NOTE.search(body)"),
+    ("9b reads 400 characters of a comment and no more", "header(body, anywhere=description)", "header(body if description else body[:400], anywhere=description)"),
+    ("9c takes a header from anywhere in a comment", "header(body, anywhere=description)", "header(body, anywhere=True)"),
+    ("9d does not know a code fence", 'FENCE = re.compile(r" {0,3}(`{3,}|~{3,})")', 'FENCE = re.compile(r"(never)")'),
+    ("9e takes quoted lines for fields", 'FIELD = re.compile(r"\\s*(note', 'FIELD = re.compile(r"[\\s>]*(note'),
+    ("9f takes a header from any piece that has a note in it", "if found and found[0] and NAME.match", "if NAME.match"),
     ("10 the oldest note decides", "in sorted(posts):", "in sorted(posts, reverse=True):"),
 ]
 bad = 0

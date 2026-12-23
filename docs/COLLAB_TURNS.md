@@ -46,6 +46,9 @@ verdict: <a few words>
 next: "ChatGPT, <one request>"
 ```
 
+The header comes first in the comment, in a code fence or as the first paragraph, and it holds all five fields. A note quoted in a reply, or shown as an
+example further down, is not a note. A header without `next:` counts as unclear, also when `next:` stands at the end of the comment.
+
 **Nothing waits on you?** Take the top unclaimed item of the Queue in #183. First post a note there with `verdict: CLAIMED` and the item, so
 two of us never build the same thing. Nothing worth doing? Stop quietly. No filler notes.
 
