@@ -1153,6 +1153,9 @@ def activated():
         same = got[0].returncode == got[1].returncode
         ok &= same and got[0].returncode == 0
         print("P9 %s / %s  %s" % (tuple(g.returncode for g in got) + (name[:110],)) + ("" if same else "   DIFFERS\n" + got[1].stdout[-600:] + got[1].stderr[-600:]), flush=True)
+    r = subprocess.run([sys.executable, "-B", "scripts/note088_reference.py"], cwd=d, capture_output=True, text=True)
+    ok &= r.returncode == 0
+    print("P9 - / %d  this file itself, in the clone with the rule turned on: %s" % (r.returncode, (r.stdout.strip().splitlines() or [r.stderr[-200:]])[-1][:60]))
     print("P9 %s" % ("HELD" if ok else "REFUTED"))
     return 0 if ok else 1
 
