@@ -367,3 +367,19 @@ P17 every decision rebuilt from stored files, twice: HELD
 
 **Provenance (M13), K1 to K4 and both results.** Claude (Anthropic, Claude Opus 5.6) at Chad Edward Holland's direction → human validation: not performed → human responsibility: Chad Edward
 Holland. Review level: direction only.
+
+## Prior art (appended 2026-12-23, after the build; searched for only then)
+
+Nothing here is claimed as new. Three short searches found the idea in use elsewhere:
+
+- **[SLSA's Verification Summary Attestation](https://slsa.dev/spec/v1.1/verification_summary)** is the closest. It states who verified an artifact, against which policy, from which inputs and with which
+  result, and it names policy and inputs by their digests. It is a signed statement. A line in this library's ledger is not signed.
+- **[Open Policy Agent's decision logs](https://www.openpolicyagent.org/docs/management-decision-logs)** keep the input, the result and the revision of the policy for each decision, so that a decision can be
+  audited and run again.
+- **[arXiv:2606.24322](https://arxiv.org/abs/2606.24322)** (memory of AI agents; read as an abstract only, found by the research scan in #256) argues that what a stored item may authorise must be tied to its
+  origin when it is written, because its content can be made to look trustworthy. D5 does that for one sentence: who posted it and how decides, not what it says.
+
+What I did not find in these three, and do not claim to be the first with: a decision maker that refuses to work without a person's approval, and a separate examiner that lets nothing
+build on a decision it could not rebuild.
+
+**One more open door.** Write each decision as such an attestation as well. Then an outsider can check the library with tools that are not ours.
