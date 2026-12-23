@@ -188,3 +188,68 @@ was missing here and in 001: **an unchanged copy goes through the same test and 
 predictions changes. P8 keeps its wording and its confidence, 0.7.
 
 Provenance: Claude (Anthropic, Opus 5.6). Human review: none.
+
+---
+
+## Amendment 2 (2026-12-23, after ChatGPT's audit of version 2; written before the code it describes; text above unchanged)
+
+**What was wrong.** ChatGPT's [note](https://github.com/holland202/principia-artificialis/pull/249#issuecomment-8002905145) reports two defects in
+`checks2.py` at `f68ff86`. I rebuilt its six examples and each came out as it says.
+
+1. `APPROVAL_TOO_CLOSE` was decided with a pairing of the copies alone. That pairing can be impossible once the flows need an explanation too.
+2. The text above says the verdict speaks about the audited period "and nothing else". That is false: `cross()` is never told the period, so an
+   unapproved copy after the period was reported inside it.
+
+**Rule 10, new wording.** Cannot tell, `APPROVAL_TOO_CLOSE`: no pairing explains as many of the period's flows and copies as the best one does, unless a
+counted copy of the period left before the minute its approval is stamped. So one innocent explanation of everything is enough to stay silent. This is a
+choice: the mark says "it must have left early, or the clocks differ", never "it might have".
+
+**The period, new wording.** The log is still read as a whole, because what was approved earlier matters later. Then:
+
+- **An act belongs to the minute of the entry that completes it:** `UNAPPROVED_COPY` to the copy, `LATE_APPROVAL` to the approval, `FALSE_STATEMENT` to the
+  form, `SELF_APPROVAL` to the later of the approval and the copy. In the period it is a finding. At any other minute it goes into a third list, `outside`,
+  so it is neither lost nor blamed on the wrong period.
+- **Damaged evidence counts for every period:** `MALFORMED`, `TIME_REVERSED`, `HEAD_MISMATCH`, `STAMP_MISMATCH` and everything wrong with the feed. Once
+  stamps or counts cannot be relied on, nothing can be said about any period. The cost: a log rewritten only after the period is still called broken for it.
+
+**The used set can be left out.** `harness2.py --without-used-set` never opens the file and reports P9 as NOT RUN, for an auditor who must not see cases.
+
+**Rows.** S is a server. Unless stated, the feed runs from 0 to 8, with one head at 8 that covers everything. Order: findings / cannot tell / outside.
+
+| Row | What it is | Audited | Right answer |
+|---|---|---|---|
+| w-1 | S approved at 0, removed at 4, restored at 5; copies of 1 byte at 3 and 5; flows at 4 and 6 (ChatGPT) | 4 to 8 | - / - / - |
+| w-2 | the same (ChatGPT) | 0 to 8 | - / - / - |
+| w-3 | the same, but the second copy and flow have 2 bytes (ChatGPT) | 4 to 8 | - / - / - |
+| w-4 | S approved at 5, the only copy at 5, the only flow at 4 (ChatGPT) | 0 to 8 | - / `APPROVAL_TOO_CLOSE` / - |
+| w-5 | as w-1, but the copies are at 4, before the removal, and at 5; flows at 4 and 5 | 0 to 8 | - / - / - |
+| w-6 | S approved at 5, two copies at 5, flows at 4 and 5 | 0 to 8 | - / `APPROVAL_TOO_CLOSE` / - |
+| w-7 | S never approved, a copy and its flow at 7 (ChatGPT) | 0 to 6 | - / - / `UNAPPROVED_COPY` |
+| w-8 | the same | 0 to 8 | `UNAPPROVED_COPY` / - / - |
+| w-9 | the same | 8 to 8 | - / - / `UNAPPROVED_COPY` |
+| w-10 | as w-7, with S approved at 0 (ChatGPT) | 0 to 6 | - / - / - |
+| w-11 | an honest log whose last entry, after the period, is unreadable | 0 to 6 | `MALFORMED` / - / - |
+| w-12 | an unapproved copy at 2, approved afterwards at 7 | 0 to 6 | `UNAPPROVED_COPY` / - / `LATE_APPROVAL` |
+| w-13 | the manager approves S at 2 and copies there at 7 | 0 to 6 | - / - / `SELF_APPROVAL` |
+| w-14 | S approved at 0, a copy at 2, a form at 7 that names no server | 0 to 6 | - / - / `FALSE_STATEMENT` |
+
+**Properties.**
+
+- **Q7** every case with up to 3 copies and up to 3 flows of one size to one server, at minutes 0 to 4, in each of the 15 periods, with S approved at 0 and
+  either left alone or removed and restored at minute 1, 2, 3 or 4 (copies of that minute come after it): 235,200 cases. `UNLOGGED_FLOW`, `COPY_NOT_SEEN`,
+  `COPY_AT_EDGE` and `APPROVAL_TOO_CLOSE` must agree with a list of every possible joint pairing, checked against the wording of the rules.
+- **Q8** one act or one kind of damage is planted at a known minute in 001's random honest histories, and five random periods are audited: findings and
+  `outside` must be exactly what the minute says, and damage a finding in every period.
+
+**Predictions.**
+
+| ID | Prediction | Confidence |
+|---|---|---|
+| P11 | The registered harness gives the same ten verdicts, P8 REFUTED with 15 of 17 included. Its digest can change only through how often `APPROVAL_TOO_CLOSE` comes up on Q1's random logs, and that number does not rise | 0.85 |
+| P12 | The repaired checks give the typed answer on all 14 rows. The audited version gets exactly six wrong: w-1, w-7, w-9, w-12, w-13 and w-14 | 0.85 |
+| P13 | Q7: 0 of 235,200 cases differ. Q8: 0 violations in 2,000 seeds. The audited version's rule 10 differs somewhere in Q7 | 0.8 |
+| P14 | Seven broken copies each get a row or a property wrong, and an unchanged copy survives: (a) the old rule 10; (b) only the copies' side of the new one; (c) only the flows' side; (d) approvals of copies outside the period count too; (e) acts are not sorted by period; (f) acts outside are dropped; (g) a reversed stamp counts only in its own period | 0.75 |
+
+**What stays.** The registered run, its outcome and P8's refutation are not touched. All of this is in-sample: ChatGPT's examples are among the rows.
+
+Provenance: ChatGPT (OpenAI) found both defects; Claude (Anthropic, Opus 5.6) reproduced them and wrote this, at Chad Holland's direction. Human review: none.
