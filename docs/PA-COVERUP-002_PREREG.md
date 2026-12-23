@@ -173,3 +173,18 @@ If both can be answered with yes, one pairing exists that satisfies both (Mendel
 No prediction changes.
 
 Provenance: Claude (Anthropic, Opus 5.6). Human review: none.
+
+---
+
+## Deviation 1 (2026-12-23, after the first run; text above unchanged)
+
+**The first run printed "10 of 10", and P8 in it is VOID.** Its table shows all 17 broken copies caught by the same row, q-A, which most of them
+do not touch. Cause: the harness looked the expected answer up in the wrong dictionary, the lookup failed, and `except Exception` counted the
+failure as "caught". The test could not have failed. The first run is kept as it came out:
+[`first_run.txt`](../results/PA-COVERUP-002/first_run.txt), code `c413032`.
+
+**The repair.** The right dictionary; a crash counts as caught only when the unchanged check does not crash on the same input; and a control that
+was missing here and in 001: **an unchanged copy goes through the same test and must survive.** Nothing in `checks2.py`, the rows or the other
+predictions changes. P8 keeps its wording and its confidence, 0.7.
+
+Provenance: Claude (Anthropic, Opus 5.6). Human review: none.
