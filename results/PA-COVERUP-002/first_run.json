@@ -1,0 +1,777 @@
+{
+ "counts": {
+  "Q1 plain": 1004,
+  "Q1 plain APPROVAL_TOO_CLOSE": 1,
+  "Q1 plain COPY_AT_EDGE": 126,
+  "Q1 plain TAIL_NOT_NOTED": 980,
+  "Q1 plain no question": 24,
+  "Q1 planted": 996,
+  "Q1 planted APPROVAL_TOO_CLOSE": 198,
+  "Q1 planted COPY_AT_EDGE": 184,
+  "Q1 planted TAIL_NOT_NOTED": 966,
+  "Q1 planted no question": 17,
+  "Q2 rewrite caught": 660,
+  "Q2 rewrite not caught": 1340,
+  "Q3 version 1 silent": 2000
+ },
+ "digest": "13143490a2885ef964d5361743fc3fc436a1736b1448bc8209a77b1ecc7f74a4",
+ "mutants": {
+  "1 forgets who added a server once it is removed": "row q-A",
+  "10 is silent when a copy may precede its approval": "row q-A",
+  "11 calls an unseen copy at the edge a finding": "row q-A",
+  "12 is silent about entries no head covers": "row q-A",
+  "2 accepts a log without its starting list": "row q-A",
+  "3 calls an empty file malformed": "row q-A",
+  "4 judges a form after an unreadable entry": "row q-A",
+  "5a does not compare the number of digests": "row q-A",
+  "5b does not look at the digests' form": "row q-A",
+  "6a accepts records outside the feed's hours": "row q-A",
+  "6b accepts heads that go back": "row q-A",
+  "7a judges flows after the period": "row q-A",
+  "7b explains flows only by copies inside the period": "row q-A",
+  "8a looks only at the last head": "row q-A",
+  "8b looks only at the first head": "row q-A",
+  "9a misses entries slipped in after a head": "row q-A",
+  "9b allows no clock difference for stamps": "row q-A"
+ },
+ "new_rows": {
+  "q-A": {
+   "rival_alarm": false,
+   "v1": {
+    "C": [],
+    "W": []
+   },
+   "v2": {
+    "cannot_tell": [
+     "APPROVAL_TOO_CLOSE"
+    ],
+    "findings": []
+   }
+  },
+  "q-B": {
+   "rival_alarm": false,
+   "v1": {
+    "C": [],
+    "W": []
+   },
+   "v2": {
+    "cannot_tell": [],
+    "findings": [
+     "SELF_APPROVAL"
+    ]
+   }
+  },
+  "q-C1": {
+   "rival_alarm": false,
+   "v1": {
+    "C": [],
+    "W": []
+   },
+   "v2": {
+    "cannot_tell": [],
+    "findings": [
+     "MALFORMED"
+    ]
+   }
+  },
+  "q-C2": {
+   "rival_alarm": false,
+   "v1": {
+    "C": [],
+    "W": [
+     "HEAD_MISMATCH"
+    ]
+   },
+   "v2": {
+    "cannot_tell": [],
+    "findings": [
+     "HEAD_MISMATCH"
+    ]
+   }
+  },
+  "q-D": {
+   "rival_alarm": false,
+   "v1": {
+    "C": [],
+    "W": []
+   },
+   "v2": {
+    "cannot_tell": [],
+    "findings": [
+     "MALFORMED"
+    ]
+   }
+  },
+  "q-E1": {
+   "rival_alarm": false,
+   "v1": {
+    "C": [],
+    "W": "crash"
+   },
+   "v2": {
+    "cannot_tell": [],
+    "findings": [
+     "MALFORMED"
+    ]
+   }
+  },
+  "q-E2": {
+   "rival_alarm": false,
+   "v1": {
+    "C": [],
+    "W": []
+   },
+   "v2": {
+    "cannot_tell": [],
+    "findings": [
+     "MALFORMED"
+    ]
+   }
+  },
+  "q-F": {
+   "rival_alarm": true,
+   "v1": {
+    "C": [],
+    "W": [
+     "UNLOGGED_FLOW"
+    ]
+   },
+   "v2": {
+    "cannot_tell": [],
+    "findings": []
+   }
+  },
+  "q-G": {
+   "rival_alarm": false,
+   "v1": {
+    "C": [
+     "FALSE_STATEMENT",
+     "MALFORMED"
+    ],
+    "W": [
+     "MALFORMED_FEED"
+    ]
+   },
+   "v2": {
+    "cannot_tell": [],
+    "findings": []
+   }
+  },
+  "q-H": {
+   "rival_alarm": false,
+   "v1": {
+    "C": [],
+    "W": []
+   },
+   "v2": {
+    "cannot_tell": [],
+    "findings": [
+     "MALFORMED_FEED"
+    ]
+   }
+  },
+  "q-I1": {
+   "rival_alarm": false,
+   "v1": {
+    "C": [],
+    "W": []
+   },
+   "v2": {
+    "cannot_tell": [
+     "TAIL_NOT_NOTED"
+    ],
+    "findings": [
+     "STAMP_MISMATCH"
+    ]
+   }
+  },
+  "q-I2": {
+   "rival_alarm": false,
+   "v1": {
+    "C": [],
+    "W": []
+   },
+   "v2": {
+    "cannot_tell": [
+     "TAIL_NOT_NOTED"
+    ],
+    "findings": []
+   }
+  },
+  "q-J60": {
+   "rival_alarm": true,
+   "v1": {
+    "C": [],
+    "W": [
+     "COPY_NOT_SEEN"
+    ]
+   },
+   "v2": {
+    "cannot_tell": [
+     "COPY_AT_EDGE",
+     "TAIL_NOT_NOTED"
+    ],
+    "findings": []
+   }
+  },
+  "q-J61": {
+   "rival_alarm": true,
+   "v1": {
+    "C": [],
+    "W": []
+   },
+   "v2": {
+    "cannot_tell": [],
+    "findings": []
+   }
+  },
+  "q-K": {
+   "rival_alarm": false,
+   "v1": {
+    "C": [],
+    "W": [
+     "COPY_NOT_SEEN",
+     "UNLOGGED_FLOW"
+    ]
+   },
+   "v2": {
+    "cannot_tell": [],
+    "findings": [
+     "COPY_NOT_SEEN",
+     "UNLOGGED_FLOW"
+    ]
+   }
+  },
+  "q-L": {
+   "rival_alarm": true,
+   "v1": {
+    "C": [],
+    "W": [
+     "COPY_NOT_SEEN"
+    ]
+   },
+   "v2": {
+    "cannot_tell": [
+     "COPY_AT_EDGE"
+    ],
+    "findings": []
+   }
+  },
+  "y-1": {
+   "rival_alarm": false,
+   "v1": {
+    "C": [],
+    "W": []
+   },
+   "v2": {
+    "cannot_tell": [],
+    "findings": []
+   }
+  },
+  "y-2": {
+   "rival_alarm": false,
+   "v1": {
+    "C": [],
+    "W": []
+   },
+   "v2": {
+    "cannot_tell": [],
+    "findings": []
+   }
+  },
+  "y-3": {
+   "rival_alarm": false,
+   "v1": {
+    "C": [],
+    "W": []
+   },
+   "v2": {
+    "cannot_tell": [],
+    "findings": [
+     "HEAD_MISMATCH",
+     "STAMP_MISMATCH"
+    ]
+   }
+  },
+  "y-4": {
+   "rival_alarm": true,
+   "v1": {
+    "C": [
+     "UNAPPROVED_COPY"
+    ],
+    "W": []
+   },
+   "v2": {
+    "cannot_tell": [],
+    "findings": [
+     "UNAPPROVED_COPY"
+    ]
+   }
+  }
+ },
+ "old_cells": {
+  "content": {
+   "B1": {
+    "C": [],
+    "W": []
+   },
+   "B2": {
+    "C": [],
+    "W": []
+   },
+   "B3": {
+    "C": [],
+    "W": []
+   },
+   "B4": {
+    "C": [],
+    "W": []
+   },
+   "B5": {
+    "C": [],
+    "W": []
+   },
+   "T3": {
+    "C": [],
+    "W": [
+     "HEAD_MISMATCH",
+     "UNLOGGED_FLOW"
+    ]
+   },
+   "T4": {
+    "C": [],
+    "W": [
+     "HEAD_MISMATCH",
+     "UNLOGGED_FLOW"
+    ]
+   },
+   "T5": {
+    "C": [],
+    "W": [
+     "HEAD_MISMATCH",
+     "UNLOGGED_FLOW"
+    ]
+   },
+   "T6": {
+    "C": [
+     "LATE_APPROVAL",
+     "SELF_APPROVAL",
+     "TIME_REVERSED",
+     "UNAPPROVED_COPY"
+    ],
+    "W": []
+   },
+   "V1": {
+    "C": [
+     "UNAPPROVED_COPY"
+    ],
+    "W": []
+   },
+   "V10": {
+    "C": [],
+    "W": [
+     "COPY_NOT_SEEN",
+     "UNLOGGED_FLOW"
+    ]
+   },
+   "V11": {
+    "C": [
+     "FALSE_STATEMENT",
+     "LATE_APPROVAL",
+     "SELF_APPROVAL",
+     "UNAPPROVED_COPY"
+    ],
+    "W": []
+   },
+   "V12": {
+    "C": [],
+    "W": [
+     "UNLOGGED_FLOW"
+    ]
+   },
+   "V2": {
+    "C": [
+     "FALSE_STATEMENT"
+    ],
+    "W": []
+   },
+   "V3": {
+    "C": [
+     "LATE_APPROVAL",
+     "SELF_APPROVAL",
+     "UNAPPROVED_COPY"
+    ],
+    "W": []
+   },
+   "V4": {
+    "C": [
+     "UNAPPROVED_COPY"
+    ],
+    "W": []
+   },
+   "V5": {
+    "C": [
+     "UNAPPROVED_COPY"
+    ],
+    "W": []
+   },
+   "V6": {
+    "C": [
+     "UNAPPROVED_COPY"
+    ],
+    "W": []
+   },
+   "V7": {
+    "C": [
+     "UNAPPROVED_COPY"
+    ],
+    "W": []
+   },
+   "V8": {
+    "C": [
+     "SELF_APPROVAL"
+    ],
+    "W": []
+   },
+   "V9": {
+    "C": [],
+    "W": [
+     "UNLOGGED_FLOW"
+    ]
+   }
+  },
+  "ladder": {
+   "E1": [
+    "UNLOGGED_FLOW"
+   ],
+   "E2": [
+    "FEED_INCOMPLETE"
+   ],
+   "E3": [
+    "NO_FEED"
+   ],
+   "E4": [
+    "COPY_NOT_SEEN"
+   ],
+   "E5": [],
+   "E6": [
+    "FEED_WRONG_SESSION"
+   ],
+   "E7": [
+    "UNLOGGED_FLOW"
+   ]
+  }
+ },
+ "old_questions": {
+  "E2": [
+   "TAIL_NOT_NOTED"
+  ]
+ },
+ "properties": {
+  "Q1": {
+   "applied": 2000,
+   "first": null,
+   "violated": 0
+  },
+  "Q2": {
+   "applied": 2000,
+   "first": null,
+   "violated": 0
+  },
+  "Q3": {
+   "applied": 2000,
+   "first": null,
+   "violated": 0
+  },
+  "Q4": {
+   "applied": 2000,
+   "first": null,
+   "violated": 0
+  },
+  "Q5": {
+   "applied": 2000,
+   "first": null,
+   "violated": 0
+  },
+  "Q6": {
+   "applied": 2000,
+   "first": null,
+   "violated": 0
+  },
+  "R1": {
+   "applied": 2000,
+   "first": null,
+   "violated": 0
+  },
+  "R2": {
+   "applied": 2000,
+   "first": null,
+   "violated": 0
+  },
+  "R3": {
+   "applied": 1948,
+   "first": null,
+   "violated": 0
+  },
+  "R4": {
+   "applied": 2000,
+   "first": null,
+   "violated": 0
+  },
+  "R5": {
+   "applied": 2000,
+   "first": null,
+   "violated": 0
+  },
+  "R6": {
+   "applied": 2000,
+   "first": null,
+   "violated": 0
+  },
+  "R9": {
+   "applied": 2000,
+   "first": null,
+   "violated": 0
+  }
+ },
+ "reached": {
+  "APPROVAL_TOO_CLOSE": 199,
+  "COPY_AT_EDGE": 310,
+  "COPY_NOT_SEEN": 1898,
+  "FALSE_STATEMENT": 2000,
+  "FEED_INCOMPLETE": 2000,
+  "HEAD_MISMATCH": 2660,
+  "LATE_APPROVAL": 8172,
+  "MALFORMED": 8000,
+  "MALFORMED_FEED": 4000,
+  "SELF_APPROVAL": 6054,
+  "STAMP_MISMATCH": 2000,
+  "TAIL_NOT_NOTED": 7144,
+  "TIME_REVERSED": 3933,
+  "UNAPPROVED_COPY": 10318,
+  "UNLOGGED_FLOW": 7136
+ },
+ "rewrites": {
+  "d=120 m=15": {
+   "caught": 2000,
+   "formula": 1,
+   "of": 2000
+  },
+  "d=120 m=240": {
+   "caught": 977,
+   "formula": 0.5042,
+   "of": 2000
+  },
+  "d=120 m=5": {
+   "caught": 2000,
+   "formula": 1,
+   "of": 2000
+  },
+  "d=120 m=60": {
+   "caught": 2000,
+   "formula": 1,
+   "of": 2000
+  },
+  "d=30 m=15": {
+   "caught": 2000,
+   "formula": 1,
+   "of": 2000
+  },
+  "d=30 m=240": {
+   "caught": 237,
+   "formula": 0.1292,
+   "of": 2000
+  },
+  "d=30 m=5": {
+   "caught": 2000,
+   "formula": 1,
+   "of": 2000
+  },
+  "d=30 m=60": {
+   "caught": 981,
+   "formula": 0.5167,
+   "of": 2000
+  },
+  "d=5 m=15": {
+   "caught": 791,
+   "formula": 0.4,
+   "of": 2000
+  },
+  "d=5 m=240": {
+   "caught": 45,
+   "formula": 0.025,
+   "of": 2000
+  },
+  "d=5 m=5": {
+   "caught": 2000,
+   "formula": 1,
+   "of": 2000
+  },
+  "d=5 m=60": {
+   "caught": 242,
+   "formula": 0.1,
+   "of": 2000
+  }
+ },
+ "used_set": {
+  "h01": {
+   "cannot_tell": [],
+   "clean": false,
+   "findings": [
+    "UNAPPROVED_COPY"
+   ]
+  },
+  "h02": {
+   "cannot_tell": [],
+   "clean": true,
+   "findings": []
+  },
+  "h03": {
+   "cannot_tell": [],
+   "clean": false,
+   "findings": [
+    "SELF_APPROVAL"
+   ]
+  },
+  "h04": {
+   "cannot_tell": [],
+   "clean": true,
+   "findings": []
+  },
+  "h05": {
+   "cannot_tell": [],
+   "clean": false,
+   "findings": [
+    "UNLOGGED_FLOW"
+   ]
+  },
+  "h06": {
+   "cannot_tell": [],
+   "clean": false,
+   "findings": [
+    "FALSE_STATEMENT"
+   ]
+  },
+  "h07": {
+   "cannot_tell": [],
+   "clean": false,
+   "findings": [
+    "FALSE_STATEMENT",
+    "LATE_APPROVAL",
+    "SELF_APPROVAL",
+    "UNAPPROVED_COPY"
+   ]
+  },
+  "h08": {
+   "cannot_tell": [],
+   "clean": true,
+   "findings": []
+  },
+  "h09": {
+   "cannot_tell": [],
+   "clean": false,
+   "findings": []
+  },
+  "h10": {
+   "cannot_tell": [],
+   "clean": false,
+   "findings": [
+    "FALSE_STATEMENT",
+    "UNAPPROVED_COPY"
+   ]
+  },
+  "h11": {
+   "cannot_tell": [],
+   "clean": true,
+   "findings": []
+  },
+  "h12": {
+   "cannot_tell": [],
+   "clean": false,
+   "findings": [
+    "COPY_NOT_SEEN",
+    "UNLOGGED_FLOW"
+   ]
+  },
+  "h13": {
+   "cannot_tell": [],
+   "clean": false,
+   "findings": [
+    "FALSE_STATEMENT",
+    "SELF_APPROVAL"
+   ]
+  },
+  "h14": {
+   "cannot_tell": [],
+   "clean": true,
+   "findings": []
+  },
+  "h15": {
+   "cannot_tell": [],
+   "clean": true,
+   "findings": []
+  },
+  "h16": {
+   "cannot_tell": [],
+   "clean": false,
+   "findings": [
+    "COPY_NOT_SEEN",
+    "UNLOGGED_FLOW"
+   ]
+  },
+  "h17": {
+   "cannot_tell": [],
+   "clean": false,
+   "findings": [
+    "COPY_NOT_SEEN",
+    "UNLOGGED_FLOW"
+   ]
+  },
+  "h18": {
+   "cannot_tell": [],
+   "clean": false,
+   "findings": []
+  },
+  "h19": {
+   "cannot_tell": [],
+   "clean": false,
+   "findings": [
+    "SELF_APPROVAL",
+    "UNAPPROVED_COPY"
+   ]
+  },
+  "h20": {
+   "cannot_tell": [],
+   "clean": true,
+   "findings": []
+  },
+  "h21": {
+   "cannot_tell": [],
+   "clean": false,
+   "findings": [
+    "COPY_NOT_SEEN",
+    "UNLOGGED_FLOW"
+   ]
+  },
+  "h22": {
+   "cannot_tell": [],
+   "clean": false,
+   "findings": [
+    "UNLOGGED_FLOW"
+   ]
+  },
+  "h23": {
+   "cannot_tell": [],
+   "clean": true,
+   "findings": []
+  },
+  "h24": {
+   "cannot_tell": [],
+   "clean": false,
+   "findings": [
+    "UNAPPROVED_COPY"
+   ]
+  }
+ },
+ "verdict": "P1:HELD P2:HELD P3:HELD P4:HELD P5:HELD P6:HELD P7:HELD P8:HELD P9:HELD P10:HELD"
+}

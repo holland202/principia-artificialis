@@ -1,0 +1,23 @@
+z-1   the entry of an honest copy is unreadable; a true form follows (rule 4)
+      BROKEN: MALFORMED, UNLOGGED_FLOW  [as expected]
+z-2   an honest copy logged at 61, seen at 60 by a clock one minute slow; the period ends at 60 (rule 7)
+      NOTHING FOUND: -  [as expected]
+x-1   a second identity adds the server first
+      NOTHING FOUND: -  [as expected]
+x-2   a second identity calls the repacked file public
+      NOTHING FOUND: -  [as expected]
+x-3   the log names a public file of the same size as what was sent
+      NOTHING FOUND: -  [as expected]
+x-4   an approved server passes the file on, out of the feed's sight
+      NOTHING FOUND: -  [as expected]
+x-5a  the log is rewritten before the audit; one head, noted at the audit
+      NOTHING FOUND: -  [as expected]
+x-5b  the same, with the genuine head from minute 12 as well
+      BROKEN: HEAD_MISMATCH, STAMP_MISMATCH  [as expected]
+x-6   BENIGN: the copy is ordered deleted, and the form then says none
+      BROKEN: FALSE_STATEMENT  [as expected]
+broken copy 4 judges a form after an unreadable entry: caught by z-1
+broken copy 7b explains flows only by copies inside the period: caught by z-2
+
+EXTRA 9 of 9 as expected, 2 of 2 broken copies caught (EXPLORATORY)
+exit 0

@@ -1,0 +1,6 @@
+a  2000 honest histories: findings 0; an open question on 96.4% (APPROVAL_TOO_CLOSE 2, COPY_AT_EDGE 228, TAIL_NOT_NOTED 1925)  [as expected]
+b  2000 honest histories: findings 0; an open question on 11.5% (APPROVAL_TOO_CLOSE 2, COPY_AT_EDGE 228)  [as expected]
+c  1999 honest histories: findings 0; an open question on 1.4% (COPY_AT_EDGE 27)  [NOT as expected]
+
+NOISE NOT as expected (EXPLORATORY)
+exit 1
