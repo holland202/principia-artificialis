@@ -1,0 +1,227 @@
+#!/usr/bin/env python3
+"""approve.py: one sentence from its owner turns a rule on for the Veritas Library (note088 D5).
+
+  python library/approve.py propose       say in plain words what would be allowed, and print the sentence that allows it
+  python library/approve.py record URL    read the owner's comment at URL; if it holds the sentence, put the rule in force
+  python library/approve.py check         read the comments behind all recorded approvals again
+
+exit 0: done | 1: refused, with the reason (check: a comment was changed or is gone) | 2: GitHub could not be read
+
+A proposal is a file that names the rule, the code of the librarian and the examiner, the field table, the drift fields, who may
+settle a review, and the contract with its boundary. Its own SHA-256 is its name. If anything it names changes, its name no
+longer fits, and the sentence is worth nothing.
+
+Only the owner's own words count: a comment by his account that GitHub says no app posted and nobody edited. GitHub cannot tell
+a person from a script that holds his token. The comment as read is stored beside the policy, so anyone can compare it.
+Standard library only. GITHUB_TOKEN is used if it is set.
+Written by Claude (Anthropic, Opus 5.6) at Chad Holland's direction. Self-tested.
+"""
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import librarian as L  # noqa: E402
+
+REPO, ACCOUNT, OWNER = "holland202/principia-artificialis", "holland202", "Chad Holland"
+RULE = "strict-1.11"  # note082 Amendment 9; the librarian that applies it is named by its hash
+TABLE = os.path.join("schema", "note082_fields_3.json")
+SENTENCE = "I approve library policy "
+COMMENT = re.compile(r"https://github\.com/([\w.-]+/[\w.-]+)/(?:issues|pull)/\d+#issuecomment-(\d+)")
+FENCE = re.compile(r" {0,3}(`{3,}|~{3,})")
+
+
+class Refused(Exception):
+    pass
+
+
+class Unreadable(Exception):
+    """GitHub gave no usable answer. That is never the same as "refused"."""
+
+
+def read(*parts):
+    with open(os.path.join(HERE, *parts), "rb") as f:
+        return f.read()
+
+
+def save(raw, *parts):
+    path = os.path.join(HERE, *parts)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    L.put(path, raw)
+
+
+def canon(o):
+    return L.canonical(o).encode("utf-8")
+
+
+def proposal(at):
+    """What the files as they stand now would mean if they were approved. The boundary moves once, when the first rule is put
+    in force, to the end of the ledger. After that it stays, so that no decision with a reason can ever lose it."""
+    contract, ledger, code = L.strict_json(read("examiner_contract.json")), read("ledger.jsonl"), L.sha256_hex(read("librarian.py"))
+    log = os.path.join(HERE, contract["policy_log"])
+    if not os.path.exists(log) or not os.path.getsize(log):
+        if any("policy" in json.loads(x) for x in ledger.splitlines()):
+            raise Refused("the policy log is empty, but the ledger holds decisions that name a policy")
+        contract["boundary"] = {"lines": ledger.count(b"\n"), "sha256": L.sha256_hex(ledger)}
+    contract["code_allowlist"] = sorted(set(contract["code_allowlist"]) | {code})
+    return {"schema": "note088-proposal/1", "proposed_at": at, "rule": RULE, "librarian_sha256": code,
+            "examiner_sha256": L.sha256_hex(read("examiner.py")), "table_sha256": L.sha256_hex(read(TABLE)),
+            "mutable": L.load_mutable(), "resolvers": [OWNER], "approver": OWNER, "contract": contract,
+            "ledger": {"lines": ledger.count(b"\n"), "sha256": L.sha256_hex(ledger)}}
+
+
+def in_words(p):
+    """The proposal for a person. Numbers come from the proposal and the ledger it names."""
+    lines = [json.loads(x) for x in read("ledger.jsonl").splitlines()[:p["contract"]["boundary"]["lines"]]]
+    bare = sum(e["event"] != "QUARANTINE" for e in lines)
+    drift = "; ".join("%s: %s" % (k, ", ".join("%s (at least %s)" % (f["unit"], f["min"]) for f in v)) for k, v in sorted(p["mutable"].items()))
+    return "\n".join([
+        "What you would allow:",
+        "- From the next run on, the librarian decides by its rule %s, and each decision names that rule, its evidence and your approval." % p["rule"],
+        "- Numbers that may move without a person looking: %s." % (drift or "none"),
+        "- Only %s settles a review." % " or ".join(p["resolvers"]),
+        "- The %d decisions in the first %d ledger lines name no reason. They stay as they are, marked UNPINNED for good." % (bare, len(lines)),
+        "- The examiner that checks all this, and what it accepts as evidence (field table 3).",
+        "It allows nothing else. If the librarian, the examiner, the table or the ledger changes first, the sentence no longer fits."])
+
+
+def approved_name(body):
+    """The name in the one approval sentence that stands alone on a line, outside quotes and code. Refused otherwise."""
+    names, fence = [], ""
+    for line in body.replace("\r\n", "\n").split("\n"):
+        mark = FENCE.match(line)
+        if fence:
+            if mark and mark.group(1).startswith(fence) and line.strip() == mark.group(1):
+                fence = ""
+            continue
+        if mark:
+            fence = mark.group(1)
+            continue
+        if re.match(r" {0,3}>| {4}|\t", line) or "approve library policy" not in line.lower():
+            continue
+        m = re.fullmatch(r"\s*" + SENTENCE + r"([0-9a-f]{64})\s*", line)
+        if not m:
+            raise Refused("this line is close to the sentence, but not the sentence: %s" % line.strip()[:90])
+        names.append(m.group(1))
+    if len(names) != 1:
+        raise Refused("the comment holds %d approval sentences, not one" % len(names))
+    return names[0]
+
+
+def github(path):
+    """GitHub's JSON answer. None: it says there is no such thing."""
+    head = {"Accept": "application/vnd.github+json", "User-Agent": "veritas-library-approve"}
+    if os.environ.get("GITHUB_TOKEN"):
+        head["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
+    try:
+        with urllib.request.urlopen(urllib.request.Request("https://api.github.com" + path, headers=head), timeout=30) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        if e.code in (404, 410):
+            return None
+        raise
+
+
+def comment(url, get):
+    """What GitHub says about the comment, reduced to the fields the approval rests on."""
+    m = COMMENT.fullmatch(url)
+    if not m or m.group(1) != REPO:
+        raise Refused("not a link to a comment on an issue or pull request of %s" % REPO)
+    try:
+        c = get("/repos/%s/issues/comments/%s" % (REPO, m.group(2)))
+    except (OSError, ValueError) as e:
+        raise Unreadable("%s: %s" % (type(e).__name__, e))
+    if c is None:
+        raise Refused("the comment is gone")
+    app = c.get("performed_via_github_app", {"slug": "not stated"})
+    return {"url": url, "account": (c.get("user") or {}).get("login"), "app": None if app is None else app.get("slug") or "without a name",
+            "created_at": c.get("created_at"), "updated_at": c.get("updated_at"), "body": c.get("body") or ""}
+
+
+def by_owner(c):
+    """Refuses unless the comment is the owner's, posted by hand and never edited."""
+    if c["account"] != ACCOUNT:
+        raise Refused("posted by %s, not by %s" % (c["account"], ACCOUNT))
+    if c["app"] is not None:
+        raise Refused("posted through an app: %s" % c["app"])
+    if not L.is_time(c["created_at"]) or c["updated_at"] != c["created_at"]:
+        raise Refused("the comment was edited, or GitHub gives no time for it")
+
+
+def record(url, now, get):
+    """Puts the rule in force, or refuses and writes nothing. The log line comes last: until then no rule is in force."""
+    c = comment(url, get)
+    by_owner(c)
+    name = approved_name(c["body"])
+    path = os.path.join("proposals", name + ".json")
+    if L.stored(os.path.join(HERE, "proposals"), name, ".json") is None:
+        raise Refused("there is no proposal of that name here")
+    p = L.strict_json(read(path))
+    if c["created_at"] < p["proposed_at"]:
+        raise Refused("the comment is older than the proposal")
+    today = proposal(p["proposed_at"])
+    if L.sha256_hex(canon(today)) != name:
+        raise Refused("changed since the proposal: %s" % ", ".join(sorted(k for k in p if today.get(k) != p[k])))
+    at = max(now, c["created_at"])
+    policy = canon({"schema": "note082-policy/1", "rule": p["rule"], "librarian_sha256": p["librarian_sha256"], "mutable": p["mutable"],
+                    "resolvers": p["resolvers"], "approved_by": p["approver"], "approval_ref": url, "approved_at": c["created_at"]})
+    pid, contract = L.sha256_hex(policy), p["contract"]
+    save(read("librarian.py"), contract["code_dir"], p["librarian_sha256"] + ".py")
+    save(policy, contract["policy_dir"], pid + ".json")
+    save(canon(dict(c, proposal=name)), "approvals", pid + ".json")
+    save((json.dumps(contract, indent=1, sort_keys=True) + "\n").encode("utf-8"), "examiner_contract.json")
+    L.put(os.path.join(HERE, contract["policy_log"]), canon({"event": "POLICY", "id": pid, "at": at, "effective_from": at}) + b"\n", "ab")
+    return pid
+
+
+def check(get):
+    """[(policy, VERIFIED | CHANGED | GONE | UNREACHABLE)] for every recorded approval."""
+    folder, out = os.path.join(HERE, "approvals"), []
+    for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        kept = L.strict_json(read("approvals", name))
+        try:
+            now = comment(kept["url"], get)
+            state = "VERIFIED" if all(kept[k] == now[k] for k in now) else "CHANGED"
+        except Refused:
+            state = "GONE"
+        except Unreadable:
+            state = "UNREACHABLE"
+        out.append((name[:-5], state))
+    return out
+
+
+def main(argv, get=github, now=None):
+    now = now or L.iso(L.utc_now())
+    try:
+        if argv == ["propose"]:
+            p = proposal(now)
+            name = L.sha256_hex(canon(p))
+            save(canon(p), "proposals", name + ".json")
+            print(in_words(p))
+            print("\nTo allow it, post this line alone, by hand, as a comment on an issue or pull request of %s:\n\n%s%s" % (REPO, SENTENCE, name))
+            return 0
+        if len(argv) == 2 and argv[0] == "record":
+            print("in force: policy %s" % record(argv[1], now, get))
+            return 0
+    except Refused as e:
+        print("REFUSED: %s" % e)
+        return 1
+    except Unreadable as e:
+        print("GitHub could not be read: %s" % e)
+        return 2
+    if argv == ["check"]:
+        states = check(get)
+        for pid, state in states:
+            print("%s %s" % (pid, state))
+        print("%d recorded approval(s)" % len(states))
+        return 2 if any(s == "UNREACHABLE" for _, s in states) else 1 if any(s != "VERIFIED" for _, s in states) else 0
+    print(__doc__)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

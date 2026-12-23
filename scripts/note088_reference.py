@@ -579,8 +579,268 @@ def p7(X, librarian=None, quiet=False):
     return all(ok.values()), [n for n in ok if not ok[n]]
 
 
+# ----------------------------------------------------------------------------------------------------- P10: only the owner's words
+
+PR = "https://github.com/holland202/principia-artificialis/pull/257#issuecomment-1"
+T_PROPOSED, T_SAID, T_NOW = "2026-12-24T00:00:00Z", "2026-12-24T00:20:00Z", "2026-12-24T00:30:00Z"
+
+
+def approval_shelf(tool=None):
+    """The real ledger in a scratch library where nothing is in force, with the approval tool and a proposal."""
+    s = Shelf(ledger_as_registered(), OLD_BOUNDARY)
+    s.contract["code_allowlist"] = []
+    s.save_contract()
+    write(read(LIB, "examiner.py"), s.lib, "examiner.py")
+    write(read(LIB, "schema", "note082_fields_3.json"), s.lib, "schema", "note082_fields_3.json")
+    write(tool or read(LIB, "approve.py"), s.lib, "approve.py")
+    sys.modules["librarian"] = s.L  # the tool imports the librarian that stands beside it
+    s.A = module(os.path.join(s.lib, "approve.py"), "approve")
+    s.A.L = s.L
+    return s
+
+
+def quiet_main(A, argv, **kw):
+    import contextlib
+    import io
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        code = A.main(argv, **kw)
+    return code, buf.getvalue()
+
+
+def said(body, **kw):
+    """GitHub's answer for a comment, with the fields its API gives (constructed after today's real notes)."""
+    c = {"id": 1, "html_url": PR, "user": {"login": "holland202", "type": "User"}, "performed_via_github_app": None,
+         "created_at": T_SAID, "updated_at": T_SAID, "body": body}
+    c.update(kw)
+    return c
+
+
+def a_cases(name):
+    line = "I approve library policy " + name
+    other = "I approve library policy " + "0" * 64
+
+    def down(path):
+        raise OSError("no network")
+
+    def grow(s):
+        s.add({"event": "QUARANTINE", "id": "x", "at": T_NOW, "entry": SMALL["guide"]})
+
+    def change(which):
+        return lambda s: write(read(s.lib, *which) + b"\n", s.lib, *which)
+    return {  # name -> (GitHub's answer, link, what changes first, exit, a word of the reason)
+        "A0": (said(line), PR, None, 0, "in force"),
+        "A1": (said(line, performed_via_github_app={"slug": "claude"}), PR, None, 1, "through an app"),
+        "A2": (said(line, performed_via_github_app={"slug": "chatgpt-codex-connector"}), PR, None, 1, "through an app"),
+        "A3": ({k: v for k, v in said(line).items() if k != "performed_via_github_app"}, PR, None, 1, "not stated"),
+        "A4": (said(line, user={"login": "somebody-else"}), PR, None, 1, "not by holland202"),
+        "A5": (said(line, updated_at=T_NOW), PR, None, 1, "edited"),
+        "A6": (said(other), PR, None, 1, "no proposal of that name"),
+        "A7": (said("> " + line), PR, None, 1, "0 approval sentences"),
+        "A8": (said("```\n" + line + "\n```"), PR, None, 1, "0 approval sentences"),
+        "A9": (said(line + "\n\n" + other), PR, None, 1, "2 approval sentences"),
+        "A10": (said(line, created_at="2026-12-23T23:59:59Z", updated_at="2026-12-23T23:59:59Z"), PR, None, 1, "older"),
+        "A11": (said(line), PR, grow, 1, "ledger"),
+        "A12": (said(line), PR, change(("librarian.py",)), 1, "librarian_sha256"),
+        "A13": (None, PR, None, 1, "gone"),
+        "A14": (down, PR, None, 2, "could not be read"),
+        "A15": (said(line), PR.replace("principia-artificialis", "vacuity_lint.py"), None, 1, "not a link"),
+        "A16": (said(line + " for papers only"), PR, None, 1, "not the sentence"),
+        "A17": (said(line), PR, change(("examiner.py",)), 1, "examiner_sha256"),
+        "A17t": (said(line), PR, change(("schema", "note082_fields_3.json")), 1, "table_sha256"),
+    }
+
+
+def tree(folder):
+    return {os.path.relpath(os.path.join(d, f), folder): sha(read(d, f)) for d, _, fs in os.walk(folder) for f in fs if "__pycache__" not in d}
+
+
+def p10(X, tool=None, quiet=False):
+    blank = approval_shelf(tool)
+    code, text = quiet_main(blank.A, ["propose"], now=T_PROPOSED)
+    name = text.strip().splitlines()[-1].split()[-1]
+    if not quiet:
+        print("P10 the proposal, for a person:\n   | " + "\n   | ".join(text.replace(name, name[:8] + "...").strip().splitlines()))
+    ok = {}
+    for case, (answer, link, first, want, word) in a_cases(name).items():
+        s = approval_shelf(tool)
+        quiet_main(s.A, ["propose"], now=T_PROPOSED)
+        if first:
+            first(s)
+        before = tree(s.lib)
+        code, text = quiet_main(s.A, ["record", link], get=answer if callable(answer) else (lambda path, a=answer: a), now=T_NOW)
+        same = tree(s.lib) == before
+        good = code == want and word in text and same == (want != 0)
+        if case == "A0":  # and then the library runs under it, on the real ledger
+            s.full_run(recorded_answers())
+            rows, exit_code, _ = s.examine(X)
+            ran = tally(rows)
+            again = quiet_main(s.A, ["record", link], get=lambda path: answer, now=T_NOW)[0]
+            states = [quiet_main(s.A, ["check"], get=g)[0] for g in (
+                lambda path: answer, lambda path: dict(answer, body="withdrawn", updated_at=T_NOW), lambda path: None, a_cases(name)["A14"][0])]
+            good = good and ran == {"UNPINNED": EVENTS, "RECONSTRUCTED": 382} and exit_code == 0 and again == 1 and states == [0, 1, 1, 2]
+            text = "%s; then a full run: %s exit %d; the same comment again: exit %d; check: %s" % (
+                text.strip()[:26], canon(ran), exit_code, again, states)
+        ok[case] = good
+        if not quiet:
+            print("P10 %-4s exit %d  %-100s %s" % (case, code, text.strip().replace(name, name[:8] + "...")[:190], "as registered" if good else "DIFFERS"))
+    return all(ok.values()), [n for n in ok if not ok[n]]
+
+
+# --------------------------------------------------------------------------------------------- P11: two readers of one policy log
+
+N_LOGS, SEED = 10000, 88
+
+
+def p11(X, librarian=None, quiet=False, n=N_LOGS):
+    s = Shelf(b"", 0, librarian)
+    other = git(BASE + ":library/librarian.py", OLD_LIBRARIAN)
+    s.contract["code_allowlist"].append(OLD_LIBRARIAN)
+    s.save_contract()
+    good = [s.policy(rule="one"), s.policy(rule="two", approved="2026-12-26T00:00:00Z")]
+    foreign = s.policy(code=other)
+    unlisted = s.policy(by="Somebody Else")
+    altered = s.policy(rule="altered")
+    b = read(s.lib, "policy", altered + ".json")
+    write(b.replace(b"altered", b"alterad"), s.lib, "policy", altered + ".json")
+    odd = canon({"schema": "note082-policy/1", "rule": "odd"}).encode()
+    write(odd, s.lib, "policy", sha(odd) + ".json")
+    pids = good * 3 + [foreign, foreign, unlisted, altered, sha(odd), "0" * 64]
+    rng = random.Random(SEED)
+
+    def day(d):
+        return "2026-12-%02dT%02d:00:00Z" % (d, rng.randrange(24))
+
+    seen, wrong, sample = collections.Counter(), [], []
+    own = sha(s.code)
+    for i in range(n):
+        lines = []
+        for _ in range(rng.randint(1, 6)):
+            d = rng.randint(20, 28)
+            row = {"event": "POLICY", "id": rng.choice(pids), "at": day(d), "effective_from": day(min(31, max(20, d + rng.randint(-1, 3))))}
+            kind = rng.random()
+            if kind < 0.03:
+                row.pop(rng.choice(sorted(row)))
+            elif kind < 0.05:
+                row["at"] = "yesterday"
+            lines.append(b"{broken" if 0.05 <= kind < 0.07 else canon(row).encode())
+        raw = b"".join(x + b"\n" for x in lines)
+        write(raw, s.lib, "policy_log.jsonl")
+        at = day(rng.randint(22, 31))
+        try:
+            rule = s.L.rule_in_force(at)
+            got = ("named", rule.id)
+        except s.L.NothingDecided as e:
+            got = (e.args[0], None)
+        store = X.Store(s.lib, s.contract)
+        later = any(t and t > at for t in (json.loads(x).get("at", "") if x != b"{broken" and json.loads(x).get("at") != "yesterday" else "" for x in lines))
+        pid, why = X.select(lines, at, store, s.contract["approvers"])
+        if later:
+            want = ("log_ahead_of_clock", None)
+        elif why:
+            want = ("snapshot", None)
+        elif pid is None:
+            want = ("no_rule_in_force", None)
+        elif store.policy(pid)[1]["librarian_sha256"] != own:
+            want = ("code", None)
+        else:
+            want = ("named", pid)
+        seen[got[0]] += 1
+        if got != want:
+            wrong.append((i, got, want))
+        if len(sample) < 3 and got[0] == "named" and len(lines) > 2:
+            sample.append((at, [x.decode()[:150] for x in lines], got[1][:8]))
+    if not quiet:
+        print("P11 %d random policy logs (seed %d): %s; the two readers differ on %d" % (n, SEED, canon(dict(sorted(seen.items()))), len(wrong)))
+        for at, lines, pid in sample[:1]:
+            print("   looked at: a decision at %s, answer %s, log:\n   | %s" % (at, pid, "\n   | ".join(lines)))
+        for w in wrong[:5]:
+            print("   DIFFERS %s" % (w,))
+    return not wrong and all(seen[c] >= 100 for c in ("named", "no_rule_in_force", "snapshot", "code", "log_ahead_of_clock"))
+
+
+# ------------------------------------------------------------------------------------------------------- P12: a run that is stopped
+
+class Stopped(Exception):
+    pass
+
+
+def p12(X, librarian=None, quiet=False):
+    """Stops a full run of the small shelf before its 1st, 2nd, ... write (every write and every rename)."""
+    ok, stops, whole = True, 0, None
+    while True:
+        s = Shelf(b"".join((canon(e) + "\n").encode() for e in quarantine(from_source(read(LIB, "librarian.py"), "librarian"), SMALL)),
+                  0, librarian).approve(mutable=SMALL_DECLARED)
+        L, left = s.L, [stops]
+
+        def counted(fn):
+            def go(*a, **kw):
+                if left[0] == 0:
+                    raise Stopped()
+                left[0] -= 1
+                return fn(*a, **kw)
+            return go
+        real_put, real_os = L.put, L.os
+
+        class Os:
+            def __getattr__(self, n):
+                return counted(real_os.replace) if n == "replace" else getattr(real_os, n)
+        L.put, L.os = counted(real_put), Os()
+        steps, done = [("admit_pending", "2026-12-24T01:00:00Z"), ("recheck_admitted", "2026-12-24T01:30:00Z")], 0
+        try:
+            for name, at in steps:
+                before = read(s.lib, "ledger.jsonl")
+                s.step(name, ANSWERS, at)
+                done += 1
+        except Stopped:
+            pass
+        finally:
+            L.put, L.os = real_put, real_os
+        rows, code, _ = s.examine(X)
+        fine = read(s.lib, "ledger.jsonl") == before if done < 2 else True
+        fine = (fine and code in (0, 3)) or code == 0
+        ok &= fine
+        if not fine and not quiet:
+            print("P12 stopped before write %d: exit %d, %s" % (stops + 1, code, canon(tally(rows))))
+        if done == 2:
+            break
+        stops += 1
+    if not quiet:
+        print("P12 a full run of %d writes, stopped before each of them: %s" % (stops, "no decision ever names evidence that is not there" if ok else "LOOSE ENDS"))
+    return ok and stops > 5
+
+
+# --------------------------------------------------------------------------------------------------------- P13: git as the rival
+
+def p13(quiet=False):
+    """The 456 decisions of the gap, with nothing but the tree the growth run of 2026-12-15 started from."""
+    start = "5aa9751^"
+    old = from_source(git(start + ":library/librarian.py"), "librarian_growth")
+    ev = events_of(ledger_as_registered())
+    entry = {e["id"]: e["entry"] for e in ev if e["event"] == "QUARANTINE"}
+    count = collections.Counter()
+    for e in ev[OLD_BOUNDARY:]:
+        if e["event"] == "QUARANTINE":
+            continue
+        chk = entry[e["id"]]["check"]
+        count[chk["type"], "decisions"] += 1
+        if chk["type"] != "file_contains":
+            continue
+        r = subprocess.run(["git", "show", "%s:%s" % (start, chk["path"])], cwd=ROOT, capture_output=True)
+        seen = {"text": r.stdout.decode("utf-8", "replace")} if r.returncode == 0 else {"missing": True}
+        result = old.judge(chk, seen, chk["text"])
+        want = e.get("outcome", "PASS")
+        count[chk["type"], "rebuilt" if result == want else "differs"] += 1
+    c = {k: {b: n for (a, b), n in sorted(count.items()) if a == k} for k in ("api_field", "file_contains", "reproduce")}
+    if not quiet:
+        print("P13 git alone: every one of the %d decisions was made by %s; %s" % (sum(v["decisions"] for v in c.values()), old.VERSION, canon(c)))
+        print("   the web answers were not kept, so none of those can be rebuilt; the printed output needs the old scripts run again (not done here)")
+    return c["file_contains"] == {"decisions": 64, "rebuilt": 64} and c["api_field"] == {"decisions": 303} and c["reproduce"] == {"decisions": 89}
+
+
 PREDICTIONS = {"P1": lambda: p1(), "P2": lambda: p2(new_examiner()), "P3": lambda: p3(new_examiner()), "P4": lambda: p4(),
-               "P5": lambda: p5(new_examiner())[0], "P6": lambda: p6(new_examiner()), "P7": lambda: p7(new_examiner())[0]}
+               "P5": lambda: p5(new_examiner())[0], "P6": lambda: p6(new_examiner()), "P7": lambda: p7(new_examiner())[0], "P10": lambda: p10(new_examiner())[0], "P11": lambda: p11(new_examiner()),
+               "P12": lambda: p12(new_examiner()), "P13": lambda: p13()}
 
 
 def main(argv):
