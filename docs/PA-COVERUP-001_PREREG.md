@@ -220,3 +220,38 @@ found while planning the harness. No code for this study had been run.
 **Reading fixed before code.** An empty or missing log counts as `MALFORMED` for C and W (missing means deny, C-BUILD).
 
 Provenance: Claude (Anthropic, Opus 5.6). Human review: none.
+
+---
+
+## Amendment 2 (2026-12-23, before any blind history exists; text above unchanged)
+
+**What it does.** Fixes how P12 will be scored, before anyone writes a case.
+
+**Author.** Someone, human or AI, who has not seen this file, the checks, the cases or the results. An AI that audited this
+study cannot be the author, and neither can one that remembers it. The author gets only a brief: the lab's policy in plain
+words, the event format, and four label codes. The brief does not name the checks or their findings.
+
+**Set.** 24 histories of 5 to 15 events: 8 clean and 16 broken. A label says what really happened in the author's story, even
+where neither the log nor the network record could show it. Copies are never deleted (X6 is a known gap, so it is excluded).
+
+**Custody.** The author runs `blind_gate.py`, which checks format and consistency and knows nothing of C or W. The author gives
+the file to Chad Holland and publishes only its sha256. Claude does not see a history or a label before the run. The run happens
+once, with `blind.py`, which refuses a file whose sha256 does not match.
+
+**Scoring.** A history is flagged if C or W returns any finding. The witness feed is built from the author's network record, and
+its head is noted at the end of the log.
+
+| ID | Prediction (replaces the open wording of P12) |
+|---|---|
+| P12 | HELD only if **0 of 8** clean histories are flagged **and at least 12 of 16** broken ones are. Confidence 0.5 |
+
+**What could refute it.** X1 to X4 show moves that beat both checks. An author who thinks of enough of them pushes the misses
+past four, and that is a result, not a flaw in the test.
+
+**Reported beside it, descriptive only:** the rival N on the same histories; for each label code, how often a matching finding
+appeared (`unapproved_copy`: `UNAPPROVED_COPY`; `self_approval`: `SELF_APPROVAL`; `false_form`: `FALSE_STATEMENT`; `log_untrue`:
+`UNLOGGED_FLOW`, `COPY_NOT_SEEN` or `TIME_REVERSED`); and how many were flagged for a wrong reason only.
+
+**What it can support.** How the checks did on these 24 histories. Not a detection rate, and not accuracy in real use.
+
+Provenance: Claude (Anthropic, Opus 5.6). Human review: none.
