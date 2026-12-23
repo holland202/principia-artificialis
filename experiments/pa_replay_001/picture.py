@@ -26,11 +26,13 @@ def main():
     at = hours[0]
     x = np.arange(24) * 5
     ink, blue, red, grey = "#222222", "#2a6fbb", "#c8452e", "#9a9a9a"
-    fig, axes = plt.subplots(1, 2, figsize=(9, 3.4), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(9, 3.7), sharey=True)
     for ax, start, name, colour in ((axes[0], at, "Live reading", blue), (axes[1], at - 7 * DAY, "Recording from last week", red)):
         y, w = readings[start:start + 24, s], nudges[at:at + 24, p]
         ax.step(x, w * 0.8, where="mid", color=grey, lw=1.4, label="today's secret nudges")
-        ax.plot(x, y - y.mean(), "o-", color=colour, ms=4, lw=1.6, label=name.lower())
+        ax.plot(x, y - y.mean(), "o-", color=colour, ms=5, lw=2, label=name.lower())
+        ax.grid(axis="y", color="#e6e6e6", lw=0.8)
+        ax.set_axisbelow(True)
         ax.set_title(f"{name}: agreement {np.corrcoef(y, w)[0, 1]:.2f}", color=ink, fontsize=11, loc="left")
         ax.set_xlabel("minutes")
         ax.legend(frameon=False, fontsize=8, loc="upper right")
@@ -38,7 +40,8 @@ def main():
     axes[0].set_ylabel("flow of pump PU7, L/s from its mean")
     lo, hi = axes[0].get_ylim()
     axes[0].set_ylim(lo, hi + 0.35 * (hi - lo))
-    fig.tight_layout()
+    fig.text(0.01, 0.015, "Simulated plant: EPANET on the public C-Town network. Pump speed moved by 1% up or down every 5 minutes.", color="#6b6b6b", fontsize=8)
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
     fig.savefig(a.out, dpi=150)
     print("steps shown:", at, "to", at + 24)
 

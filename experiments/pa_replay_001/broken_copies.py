@@ -25,6 +25,8 @@ BREAKS = [
     ("the slow coin is always heads", 'coin(key, "slow", p, h)', "1"),
     ("a frozen reading may win by rounding", "moves & (fits[0]", "(fits[0]"),
 ]
+# Said openly rather than dropped. Before the repair this one let readings pass that never move.
+SURVIVES = {"a tie counts as live": "over 24 hours two different secrets never tie, and a reading that does not move can no longer win"}
 
 
 def load(source):
@@ -77,10 +79,10 @@ def main():
         found = pool.map(outcomes, copies, chunksize=1)
     print(f"{'unchanged copy':<46} {'left alone' if not found[0] else 'WRONGLY CAUGHT: ' + '; '.join(found[0])}")
     for (name, _, _), wrong in zip(BREAKS, found[1:]):
-        print(f"{name:<46} {'caught: ' + '; '.join(wrong)[:120] if wrong else 'SURVIVED'}")
-    survived = sum(not w for w in found[1:])
-    print(f"\n{len(BREAKS) - survived} of {len(BREAKS)} broken copies caught")
-    return int(bool(survived or found[0]))
+        print(f"{name:<46} {'caught: ' + '; '.join(wrong)[:120] if wrong else 'SURVIVED' + (', as expected: ' + SURVIVES[name] if name in SURVIVES else '')}")
+    survived = {name for (name, _, _), w in zip(BREAKS, found[1:]) if not w}
+    print(f"\n{len(BREAKS) - len(survived)} of {len(BREAKS)} broken copies caught, {len(survived & set(SURVIVES))} survive for a known reason")
+    return int(survived != set(SURVIVES) or bool(found[0]))
 
 
 if __name__ == "__main__":

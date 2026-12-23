@@ -1,0 +1,16 @@
+unchanged copy                                 left alone
+only 9 other draws, not 999                    caught: A1 plain recording passes 8.9%; A2 spliced recording passes 9.6%; A4 late passes 5.1%; A5 hears the orders late passes 6
+better than half of the others is enough       caught: A1 plain recording passes 45.2%; A2 spliced recording passes 45.6%; A4 late passes 32.3%; A5 hears the orders late passe
+the sign of the answer is ignored              caught: live suction pressures pass only 0%
+the other draws are empty                      caught: A1 plain recording passes 45.2%; A2 spliced recording passes 45.9%; A4 late passes 32.9%; A5 hears the orders late passe
+the judge looks at the nudge of 5 minutes ago  caught: live flows pass only 0%; live suction pressures pass only 0%; A4 late passes 17.4%; A5 hears the orders late passes 37.1
+switches are not taken out                     caught: live flows pass only 32%; live suction pressures pass only 4%; A6 loses
+the secret repeats every week                  caught: A1 plain recording passes 13.2%; A2 spliced recording passes 3.4%; A5 hears the orders late passes 1.4%
+a tie counts as live                           SURVIVED, as expected: over 24 hours two different secrets never tie, and a reading that does not move can no longer win
+a pump that hardly ran is judged anyway        caught: cannot tell is wrong
+every sensor is tied to the first pump         caught: live flows pass only 21%; live suction pressures pass only 0%; A6 loses
+a flow is taken to add up like a tank          caught: live suction pressures pass only 61%; A5 hears the orders late passes 15.3%; A6 loses
+the slow coin is always heads                  caught: A1 plain recording passes 5.2%; A2 spliced recording passes 5.1%; A4 late passes 8.1%; A5 hears the orders late passes 8
+a frozen reading may win by rounding           caught: a frozen reading passes
+
+12 of 13 broken copies caught, 1 survive for a known reason
