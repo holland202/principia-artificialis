@@ -1,0 +1,93 @@
+python 3.13.18 on linux
+
+new rows (version 2 | version 1 | ChatGPT's rival)
+  q-A   CANNOT TELL   APPROVAL_TOO_CLOSE                        | -                                               | -
+  q-B   BROKEN        SELF_APPROVAL                             | -                                               | -
+  q-C1  BROKEN        MALFORMED                                 | -                                               | -
+  q-C2  BROKEN        HEAD_MISMATCH                             | HEAD_MISMATCH                                   | -
+  q-D   BROKEN        MALFORMED                                 | -                                               | -
+  q-E1  BROKEN        MALFORMED                                 | crash                                           | -
+  q-E2  BROKEN        MALFORMED                                 | -                                               | -
+  q-F   NOTHING FOUND -                                         | UNLOGGED_FLOW                                   | alarm
+  q-G   NOTHING FOUND -                                         | FALSE_STATEMENT, MALFORMED, MALFORMED_FEED      | -
+  q-H   BROKEN        MALFORMED_FEED                            | -                                               | -
+  q-I1  BROKEN        STAMP_MISMATCH, TAIL_NOT_NOTED            | -                                               | -
+  q-I2  CANNOT TELL   TAIL_NOT_NOTED                            | -                                               | -
+  q-J61 NOTHING FOUND -                                         | -                                               | alarm
+  q-J60 CANNOT TELL   COPY_AT_EDGE, TAIL_NOT_NOTED              | COPY_NOT_SEEN                                   | alarm
+  q-K   BROKEN        COPY_NOT_SEEN, UNLOGGED_FLOW              | COPY_NOT_SEEN, UNLOGGED_FLOW                    | -
+  q-L   CANNOT TELL   COPY_AT_EDGE                              | COPY_NOT_SEEN                                   | alarm
+  y-1   NOTHING FOUND -                                         | -                                               | -
+  y-2   NOTHING FOUND -                                         | -                                               | -
+  y-3   BROKEN        HEAD_MISMATCH, STAMP_MISMATCH             | -                                               | -
+  y-4   BROKEN        UNAPPROVED_COPY                           | UNAPPROVED_COPY                                 | alarm
+
+random histories, 2000 seeds per property
+  Q1  applied 2000, violated 0
+  Q2  applied 2000, violated 0
+  Q3  applied 2000, violated 0
+  Q4  applied 2000, violated 0
+  Q5  applied 2000, violated 0
+  Q6  applied 2000, violated 0
+  R1  applied 2000, violated 0
+  R2  applied 2000, violated 0
+  R3  applied 1948, violated 0
+  R4  applied 2000, violated 0
+  R5  applied 2000, violated 0
+  R6  applied 2000, violated 0
+  R9  applied 2000, violated 0
+  reached: APPROVAL_TOO_CLOSE 199, COPY_AT_EDGE 310, COPY_NOT_SEEN 1898, FALSE_STATEMENT 2000, FEED_INCOMPLETE 2000, HEAD_MISMATCH 2660, LATE_APPROVAL 8172, MALFORMED 8000, MALFORMED_FEED 4000, SELF_APPROVAL 6054, STAMP_MISMATCH 2000, TAIL_NOT_NOTED 7144, TIME_REVERSED 3933, UNAPPROVED_COPY 10318, UNLOGGED_FLOW 7136
+  counts: Q1 plain 1004; Q1 plain APPROVAL_TOO_CLOSE 1; Q1 plain COPY_AT_EDGE 126; Q1 plain TAIL_NOT_NOTED 980; Q1 plain no question 24; Q1 planted 996; Q1 planted APPROVAL_TOO_CLOSE 198; Q1 planted COPY_AT_EDGE 184; Q1 planted TAIL_NOT_NOTED 966; Q1 planted no question 17; Q2 rewrite caught 660; Q2 rewrite not caught 1340; Q3 version 1 silent 2000
+
+a rewrite d minutes after the entry, heads noted every m minutes: caught (formula)
+  d=5 m=5       1.000 (1.000)
+  d=5 m=15      0.396 (0.400)
+  d=5 m=60      0.121 (0.100)
+  d=5 m=240     0.022 (0.025)
+  d=30 m=5      1.000 (1.000)
+  d=30 m=15     1.000 (1.000)
+  d=30 m=60     0.490 (0.517)
+  d=30 m=240    0.118 (0.129)
+  d=120 m=5     1.000 (1.000)
+  d=120 m=15    1.000 (1.000)
+  d=120 m=60    1.000 (1.000)
+  d=120 m=240   0.488 (0.504)
+
+broken copies of version 2
+  SURVIVED        0 control: an unchanged copy, which must survive
+  row q-B         1 forgets who added a server once it is removed
+  row q-D         2 accepts a log without its starting list
+  row q-G         3 calls an empty file malformed
+  SURVIVED        4 judges a form after an unreadable entry
+  row q-C1        5a does not compare the number of digests
+  row q-E2        5b does not look at the digests' form
+  row q-H         6a accepts records outside the feed's hours
+  Q4              6b accepts heads that go back
+  row q-F         7a judges flows after the period
+  SURVIVED        7b explains flows only by copies inside the period
+  row y-3         8a looks only at the last head
+  Q2              8b looks only at the first head
+  row q-I1        9a misses entries slipped in after a head
+  Q1              9b allows no clock difference for stamps
+  row q-A         10 is silent when a copy may precede its approval
+  row q-J60       11 calls an unseen copy at the edge a finding
+  row q-I1        12 is silent about entries no head covers
+
+the used set (regression only)
+  alarms: h01 h03 h05 h06 h07 h10 h12 h13 h16 h17 h19 h21 h22 h24
+  no alarm, open question: none
+
+P1   HELD     49 of 49 cells unchanged; open questions on E2
+P2   HELD     version 2 as typed on 20 of 20 rows
+P3   HELD     version 1 as typed on 20 of 20 rows
+P4   HELD     the rival as typed on 20 of 20 rows
+P5   HELD     6 of 6 properties with 0 violations; rarest answer APPROVAL_TOO_CLOSE, 199 times
+P6   HELD     7 of 7 properties with 0 violations
+P7   HELD     largest gap to the formula 0.0262 over 12 cells
+P8   REFUTED  15 of 17 broken copies caught; the unchanged copy SURVIVED; not caught: ['4 judges a form after an unreadable entry', '7b explains flows only by copies inside the period']
+P9   HELD     alarms on 14 histories, 0 of them clean (regression, not blind)
+P10  HELD     two runs, digests 0ce4fc625ad9 and 0ce4fc625ad9; sabotage: P2 REFUTED (version 2 as typed on 19 of 20 rows; not on q-B)
+
+VERDICT 9 of 10 as registered
+DIGEST 0ce4fc625ad9d6a252928869984e107a2826bdaae17372ccc04357a41909691e
+exit 1

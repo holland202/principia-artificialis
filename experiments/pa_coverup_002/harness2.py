@@ -31,7 +31,8 @@ import checks2 as REAL  # noqa: E402  version 2, under test
 import harness as H1  # noqa: E402  001's cases, stores, random histories
 from harness import END, EXT, HIDDEN, OWN, SESSION, canon, chain, cp, ev, flows_of, form, honest, log_of, rename, retell, start  # noqa: E402
 
-RECORDED = None  # (verdict line, digest), set once the registered run is committed
+RECORDED = ("P1:HELD P2:HELD P3:HELD P4:HELD P5:HELD P6:HELD P7:HELD P8:REFUTED P9:HELD P10:HELD",
+            "0ce4fc625ad9d6a252928869984e107a2826bdaae17372ccc04357a41909691e")  # the second run; the first is void in P8 (Deviation 1)
 SEEDS, MUTANT_SEEDS, REACH = 2000, 200, 100
 PINS = {
     OLD / "checks.py": "f7dad073f1ded3a3882012ba663622ba633a0c47379d8bb7cfccb7e8806637fd",
