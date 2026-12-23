@@ -146,3 +146,10 @@ Everything below was decided on the throwaway seed 1 (one month at a time, mix a
 What the throwaway month showed, so that nobody takes the registered run for a surprise: the six daily flows and most pressures were proven live, no tank
 level was, and the recordings failed.
 
+## Amendment 2 (2026-12-23, still before any registered month was run)
+
+The plot promised under "Generated inputs" showed that something was wrong: for 55 minutes the nudge flipped and the live flow did not move. The network's
+own rules ("pump on while the tank is below 3 m") fire at every step and set the speed back to exactly 1. In a 3-day check only 119 of PU1's 864 nudges
+reached the pump. Now the rules switch a pump on at its nudged speed, and the driver stops with an error if any running pump does not have the speed it
+was given. A pump therefore carries its nudge from the moment it starts. Everything else is as registered.
+

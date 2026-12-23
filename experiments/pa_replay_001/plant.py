@@ -75,7 +75,7 @@ class Epanet:
 def run(files, days, seed, nudges, size):
     """One plant for `days` days. `nudges` is steps x pumps with values from -1 to 1; `size` is how much of the speed they move.
 
-    Returns the true values of all sensors, which pumps ran with a nudge on, the state of every pump and of the valve, and what it cost.
+    Returns the true values of all sensors, which pumps ran, the state of every pump and of the valve, and what it cost.
     """
     steps, rng = days * DAY, np.random.default_rng([seed, 1])
     en = Epanet(*files)
@@ -96,13 +96,20 @@ def run(files, days, seed, nudges, size):
             check(lib.ENgetpatternvalue(k, q, C.byref(value)))
             row.append(value.value)
         patterns.append(row)
+    rules = []  # the network's own "pump on below this level" rules: each sets the speed anew every step, so each must know today's nudge
+    for k in range(1, en.count(5) + 1):
+        kind, link, node = C.c_int(), C.c_int(), C.c_int()
+        setting, level = C.c_float(), C.c_float()
+        check(lib.ENgetcontrol(k, C.byref(kind), C.byref(link), C.byref(setting), C.byref(node), C.byref(level)))
+        if link.value - 1 in pumps and setting.value != 0:
+            rules.append((k, kind.value, int(np.flatnonzero(pumps == link.value - 1)[0]), node.value, level.value))
     shocks = rng.normal(0, DEMAND_NOISE * (1 - DEMAND_MEMORY ** 2) ** 0.5, (steps + 1, len(patterns)))
     drift = np.zeros(len(patterns))
     true, on, orders = np.zeros((steps, len(SENSORS))), np.zeros((steps, len(PUMPS)), bool), np.zeros((steps, len(PUMPS) + 1), bool)
     energy, starts, lowest, before = 0.0, 0, np.inf, None
     check(lib.ENopenH())
     check(lib.ENinitH(0))
-    now, ahead, coming = C.c_long(), C.c_long(), 0
+    now, ahead, coming, speed = C.c_long(), C.c_long(), 0, np.ones(len(PUMPS))
     while True:
         if coming % 300 == 0:
             at = coming // 300
@@ -110,18 +117,22 @@ def run(files, days, seed, nudges, size):
             for k, row in enumerate(patterns):
                 hour = (coming // 3600) % len(row)
                 check(lib.ENsetpatternvalue(k + 1, hour + 1, C.c_float(max(0.0, row[hour] * (1 + drift[k])))))
-            running = en.everything("link", STATUS, links)[pumps] > 0
-            if at < steps and size:
-                for k in np.flatnonzero(running):
-                    check(lib.ENsetlinkvalue(int(pumps[k]) + 1, SETTING, C.c_float(1 + size * nudges[at, k])))
+            if at < steps:
+                speed = 1 + size * nudges[at]
+                for k in np.flatnonzero(en.everything("link", STATUS, links)[pumps] > 0):
+                    check(lib.ENsetlinkvalue(int(pumps[k]) + 1, SETTING, C.c_float(speed[k])))
+                for number, kind, k, node, level in rules:
+                    check(lib.ENsetcontrol(number, kind, int(pumps[k]) + 1, C.c_float(speed[k]), node, C.c_float(level)))
         check(lib.ENrunH(C.byref(now)))
+        ran = en.everything("link", STATUS, links)[pumps] > 0
+        if not np.allclose(en.everything("link", SETTING, links)[pumps][ran], speed[ran], atol=1e-6):
+            raise RuntimeError(f"a nudge did not reach its pump at {now.value} s")
         if now.value % 300 == 0 and now.value // 300 < steps:
             at = now.value // 300
             pressure, flow = en.everything("node", PRESSURE, nodes), en.everything("link", FLOW, links)
             orders[at] = en.everything("link", STATUS, links)[flows] > 0
-            state = orders[at, :-1]
+            state = on[at] = ran
             true[at] = np.concatenate([pressure[tanks], flow[flows], pressure[pressures]])  # a tank's level is the pressure at its floor, in m
-            on[at] = state & running
             energy += en.everything("link", ENERGY, links)[pumps].sum() / 12  # kW for 5 minutes, in kWh
             starts += 0 if before is None else int((state & ~before).sum())
             before = state
