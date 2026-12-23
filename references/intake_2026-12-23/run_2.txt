@@ -1,0 +1,17 @@
+$ python trial_2.py
+returned 30 distinct 23
+numbered 2611 or 2612: ['2611.23346', '2611.31266', '2611.34132']
+ExpGuard returned: False
+BiDE-Mem returned: False
+S1 HELD (neither is returned)
+OUTCOME INSTRUMENT FAIL
+exit 1
+
+$ python trial_2.py --plant
+returned 31 distinct 24
+numbered 2611 or 2612: ['2611.23346', '2611.31266', '2611.32085', '2611.34132']
+ExpGuard returned: True
+BiDE-Mem returned: False
+S1 REFUTED (neither is returned)
+OUTCOME CONTROL PASSES
+exit 0
