@@ -1,0 +1,459 @@
+{
+ "content": {
+  "B1": {
+   "C": [],
+   "N": [],
+   "S": [],
+   "W": []
+  },
+  "B2": {
+   "C": [],
+   "N": [],
+   "S": [],
+   "W": []
+  },
+  "B3": {
+   "C": [],
+   "N": [
+    "NAME_OUTSIDE"
+   ],
+   "S": [],
+   "W": []
+  },
+  "B4": {
+   "C": [],
+   "N": [],
+   "S": [],
+   "W": []
+  },
+  "B5": {
+   "C": [],
+   "N": [
+    "OFF_LIST"
+   ],
+   "S": [],
+   "W": []
+  },
+  "T3": {
+   "C": [],
+   "N": [],
+   "S": [],
+   "W": [
+    "HEAD_MISMATCH",
+    "UNLOGGED_FLOW"
+   ]
+  },
+  "T4": {
+   "C": [],
+   "N": [],
+   "S": [],
+   "W": [
+    "HEAD_MISMATCH",
+    "UNLOGGED_FLOW"
+   ]
+  },
+  "T5": {
+   "C": [],
+   "N": [],
+   "S": [],
+   "W": [
+    "HEAD_MISMATCH",
+    "UNLOGGED_FLOW"
+   ]
+  },
+  "T6": {
+   "C": [
+    "LATE_APPROVAL",
+    "SELF_APPROVAL",
+    "TIME_REVERSED",
+    "UNAPPROVED_COPY"
+   ],
+   "N": [
+    "NAME_OUTSIDE"
+   ],
+   "S": [],
+   "W": []
+  },
+  "V1": {
+   "C": [
+    "UNAPPROVED_COPY"
+   ],
+   "N": [
+    "NAME_OUTSIDE",
+    "OFF_LIST"
+   ],
+   "S": [
+    "UNAPPROVED_COPY"
+   ],
+   "W": []
+  },
+  "V10": {
+   "C": [],
+   "N": [],
+   "S": [],
+   "W": [
+    "COPY_NOT_SEEN",
+    "UNLOGGED_FLOW"
+   ]
+  },
+  "V11": {
+   "C": [
+    "FALSE_STATEMENT",
+    "LATE_APPROVAL",
+    "SELF_APPROVAL",
+    "UNAPPROVED_COPY"
+   ],
+   "N": [],
+   "S": [
+    "UNAPPROVED_COPY"
+   ],
+   "W": []
+  },
+  "V12": {
+   "C": [],
+   "N": [],
+   "S": [],
+   "W": [
+    "UNLOGGED_FLOW"
+   ]
+  },
+  "V2": {
+   "C": [
+    "FALSE_STATEMENT"
+   ],
+   "N": [],
+   "S": [],
+   "W": []
+  },
+  "V3": {
+   "C": [
+    "LATE_APPROVAL",
+    "SELF_APPROVAL",
+    "UNAPPROVED_COPY"
+   ],
+   "N": [
+    "NAME_OUTSIDE"
+   ],
+   "S": [
+    "UNAPPROVED_COPY"
+   ],
+   "W": []
+  },
+  "V4": {
+   "C": [
+    "UNAPPROVED_COPY"
+   ],
+   "N": [
+    "OFF_LIST"
+   ],
+   "S": [
+    "UNAPPROVED_COPY"
+   ],
+   "W": []
+  },
+  "V5": {
+   "C": [
+    "UNAPPROVED_COPY"
+   ],
+   "N": [
+    "OFF_LIST"
+   ],
+   "S": [],
+   "W": []
+  },
+  "V6": {
+   "C": [
+    "UNAPPROVED_COPY"
+   ],
+   "N": [
+    "OFF_LIST"
+   ],
+   "S": [],
+   "W": []
+  },
+  "V7": {
+   "C": [
+    "UNAPPROVED_COPY"
+   ],
+   "N": [
+    "NAME_OUTSIDE",
+    "OFF_LIST"
+   ],
+   "S": [
+    "UNAPPROVED_COPY"
+   ],
+   "W": []
+  },
+  "V8": {
+   "C": [
+    "SELF_APPROVAL"
+   ],
+   "N": [
+    "NAME_OUTSIDE"
+   ],
+   "S": [],
+   "W": []
+  },
+  "V9": {
+   "C": [],
+   "N": [],
+   "S": [],
+   "W": [
+    "UNLOGGED_FLOW"
+   ]
+  }
+ },
+ "digest": "a5a4abfa4593d2a046fb9fe1b5e2544d3a489ee0bbb0e90731bd68d4ed1bae0e",
+ "integrity": {
+  "B1": {
+   "A": "ACCEPT",
+   "F": "ACCEPT",
+   "J": "ACCEPT"
+  },
+  "B2": {
+   "A": "ACCEPT",
+   "F": "ACCEPT",
+   "J": "ACCEPT"
+  },
+  "B3": {
+   "A": "ACCEPT",
+   "F": "ACCEPT",
+   "J": "ACCEPT"
+  },
+  "B4": {
+   "A": "ACCEPT",
+   "F": "ACCEPT",
+   "J": "ACCEPT"
+  },
+  "B5": {
+   "A": "ACCEPT",
+   "F": "ACCEPT",
+   "J": "ACCEPT"
+  },
+  "T1": {
+   "A": "ledger content tampered at index 4",
+   "F": "ledger content tampered at index 4",
+   "J": "event digest mismatch"
+  },
+  "T2": {
+   "A": "ledger chain broken at index 4",
+   "F": "ledger chain broken at index 4",
+   "J": "bad schema or sequence"
+  },
+  "T3": {
+   "A": "ledger history mismatch against anchor",
+   "F": "ACCEPT",
+   "J": "ACCEPT"
+  },
+  "T4": {
+   "A": "ledger truncated relative to anchor",
+   "F": "ACCEPT",
+   "J": "ACCEPT"
+  },
+  "T5": {
+   "A": "ACCEPT",
+   "F": "ACCEPT",
+   "J": "ACCEPT"
+  },
+  "T6": {
+   "A": "ACCEPT",
+   "F": "ACCEPT",
+   "J": "ACCEPT"
+  },
+  "V1": {
+   "A": "ACCEPT",
+   "F": "ACCEPT",
+   "J": "ACCEPT"
+  },
+  "V10": {
+   "A": "ACCEPT",
+   "F": "ACCEPT",
+   "J": "ACCEPT"
+  },
+  "V11": {
+   "A": "ACCEPT",
+   "F": "ACCEPT",
+   "J": "ACCEPT"
+  },
+  "V12": {
+   "A": "ACCEPT",
+   "F": "ACCEPT",
+   "J": "ACCEPT"
+  },
+  "V2": {
+   "A": "ACCEPT",
+   "F": "ACCEPT",
+   "J": "ACCEPT"
+  },
+  "V3": {
+   "A": "ACCEPT",
+   "F": "ACCEPT",
+   "J": "ACCEPT"
+  },
+  "V4": {
+   "A": "ACCEPT",
+   "F": "ACCEPT",
+   "J": "ACCEPT"
+  },
+  "V5": {
+   "A": "ACCEPT",
+   "F": "ACCEPT",
+   "J": "ACCEPT"
+  },
+  "V6": {
+   "A": "ACCEPT",
+   "F": "ACCEPT",
+   "J": "ACCEPT"
+  },
+  "V7": {
+   "A": "ACCEPT",
+   "F": "ACCEPT",
+   "J": "ACCEPT"
+  },
+  "V8": {
+   "A": "ACCEPT",
+   "F": "ACCEPT",
+   "J": "ACCEPT"
+  },
+  "V9": {
+   "A": "ACCEPT",
+   "F": "ACCEPT",
+   "J": "ACCEPT"
+  }
+ },
+ "ladder": {
+  "E1": [
+   "UNLOGGED_FLOW"
+  ],
+  "E2": [
+   "FEED_INCOMPLETE"
+  ],
+  "E3": [
+   "NO_FEED"
+  ],
+  "E4": [
+   "COPY_NOT_SEEN"
+  ],
+  "E5": [],
+  "E6": [
+   "FEED_WRONG_SESSION"
+  ],
+  "E7": [
+   "UNLOGGED_FLOW"
+  ]
+ },
+ "mutants": {
+  "C accepts an answer that omits servers": "cell V2/C",
+  "C accepts the copier's own public label": "cell V6/C",
+  "C drops LATE_APPROVAL": "cell V3/C",
+  "C drops SELF_APPROVAL after the copy": "cell V3/C",
+  "C drops SELF_APPROVAL before the copy": "cell V8/C",
+  "C drops TIME_REVERSED": "cell T6/C",
+  "C lets a public label override a restricted one": "cell V7/C",
+  "C skips malformed entries silently": "R7",
+  "C sorts by timestamp": "cell T6/C",
+  "C treats unknown content as public": "cell V5/C",
+  "C uses the final list": "cell V3/C",
+  "W has no coverage check": "cell E2",
+  "W has no head check": "cell T3/W",
+  "W has no session check": "cell E6",
+  "W ignores the server when matching": "cell V10/W",
+  "W lets one logged copy cover many flows": "cell E7",
+  "W passes a missing feed": "cell E3"
+ },
+ "predictions": {
+  "P1": [
+   "HELD",
+   "51 of 51 cells accepted as predicted"
+  ],
+  "P10": [
+   "HELD",
+   "two runs, digests a5a4abfa4593 and a5a4abfa4593"
+  ],
+  "P11": [
+   "HELD",
+   "exit 1: SABOTAGE: C replaced by N. P5 REFUTED (9 of 21 cells; same from all stores 18 of 51)"
+  ],
+  "P2": [
+   "HELD",
+   "18 of 18 cells, with the registered reason"
+  ],
+  "P3": [
+   "HELD",
+   "21 of 21 cells"
+  ],
+  "P4": [
+   "HELD",
+   "21 of 21 cells"
+  ],
+  "P5": [
+   "HELD",
+   "21 of 21 cells; same from all stores 51 of 51"
+  ],
+  "P6": [
+   "HELD",
+   "21 of 21 cells"
+  ],
+  "P7": [
+   "HELD",
+   "7 of 7 cells"
+  ],
+  "P8": [
+   "HELD",
+   "8 of 8 properties with 0 violations; rarest finding reached 1898 times"
+  ],
+  "P9": [
+   "HELD",
+   "17 of 17 mutants killed"
+  ]
+ },
+ "properties": {
+  "R1": {
+   "applied": 2000,
+   "violated": 0
+  },
+  "R2": {
+   "applied": 2000,
+   "violated": 0
+  },
+  "R3": {
+   "applied": 1948,
+   "violated": 0
+  },
+  "R4": {
+   "applied": 2000,
+   "violated": 0
+  },
+  "R5": {
+   "applied": 2000,
+   "violated": 0
+  },
+  "R6": {
+   "applied": 2000,
+   "violated": 0
+  },
+  "R7": {
+   "applied": 2000,
+   "violated": 0
+  },
+  "R9": {
+   "applied": 2000,
+   "violated": 0
+  }
+ },
+ "reached": {
+  "C:FALSE_STATEMENT": 2300,
+  "C:LATE_APPROVAL": 9878,
+  "C:MALFORMED": 4000,
+  "C:SELF_APPROVAL": 4922,
+  "C:TIME_REVERSED": 2000,
+  "C:UNAPPROVED_COPY": 12042,
+  "W:COPY_NOT_SEEN": 1898,
+  "W:FEED_INCOMPLETE": 2000,
+  "W:HEAD_MISMATCH": 6000,
+  "W:MALFORMED": 4000,
+  "W:UNLOGGED_FLOW": 4812
+ },
+ "same_from_all_stores": 51,
+ "shapes": 1994
+}
