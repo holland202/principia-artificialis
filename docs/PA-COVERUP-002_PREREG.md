@@ -149,3 +149,27 @@ which counts alarms stays the same when every reason is wrong.
 AI participation: Claude (Anthropic, Opus 5.6) wrote this registration and will write the code; ChatGPT (OpenAI Codex, GPT-6) found the defects and wrote
 the rival → human validation: not performed → human editing/curation: direction by Chad Holland → human responsibility: Chad Holland. Review level:
 direction only.
+
+---
+
+## Amendment 1 (2026-12-23, while planning the code, before any of it was written or run; text above unchanged)
+
+**1. Matching asks two questions instead of one.** 001 paired flows and copies in one pass, earliest first, and called the leftovers findings. At
+the edge of a feed that can blame the wrong copy. Example: two honest copies of the same size to the same server at minutes 0 and 1, and a
+witness clock one minute slow. The first flow falls before the feed starts, so the feed shows one flow, at 0. One pass gives that flow to the
+copy at 0, and the honest copy at 1 looks unseen.
+
+Version 2 asks two separate questions, each matched earliest first within one minute:
+
+- Can every flow in the period be explained by a logged copy, each copy used once? If not: `UNLOGGED_FLOW`.
+- Can every copy in the period be explained by a flow, each flow used once? If not: `COPY_NOT_SEEN`, or `COPY_AT_EDGE` when leaving out the
+  copies next to the feed's first or last minute settles it.
+
+If both can be answered with yes, one pairing exists that satisfies both (Mendelsohn and Dulmage, 1958), so nothing is lost by asking separately.
+
+**2. Q1 gets a planted near miss.** In half of its honest histories a server is approved and used in the same minute. Without that,
+`APPROVAL_TOO_CLOSE` might not be reached 100 times. The share of "cannot tell" is reported separately for histories without the planted pair.
+
+No prediction changes.
+
+Provenance: Claude (Anthropic, Opus 5.6). Human review: none.
