@@ -198,9 +198,24 @@ function slip(e) {
     file_contains: "reads " + e.check.path + " and needs the exact title",
     api_field: "re-fetches the source's own API and needs the same " + (e.check.field === "tags" ? "licence tag" : "title")}[e.check.type] || "";
   add("p", "", "The check " + what + ".").style.margin = "12px 0 6px";
+  why(e, el, row, add);
   const a = add("a", ""); a.href = e.source.url; a.textContent = "Open the source →"; a.rel = "noopener";
   const ol = add("ol");
   for (const h of e.history) { const li = document.createElement("li"); li.textContent = h.at.slice(0, 16).replace("T", " ") + " " + h.event + (h.outcome ? " · " + h.outcome : ""); ol.appendChild(li); }
+}
+
+const POLICIES = {};  // policy id -> its file, read once
+function why(e, el, row, add) {  // the rule, the evidence and the approval behind the latest decision (note 088)
+  const b = e.because;
+  if (!b) { row("Reason", "not recorded"); add("p", "muted", "This was decided before the library wrote down its reasons."); return; }
+  const p = add("p", "", "Reason: "), link = (href, text) => { const x = document.createElement("a"); x.href = href; x.textContent = text; x.rel = "noopener"; p.append(x, " "); };
+  if (b.obs) link("library/observations/" + b.obs + ".json", "the evidence, as it was seen →");
+  link("library/policy/" + b.policy + ".json", "the rule →");
+  POLICIES[b.policy] = POLICIES[b.policy] || fetch("library/policy/" + b.policy + ".json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  POLICIES[b.policy].then((s) => {
+    if (!s || sel !== e.id || !/^https:\/\//.test(s.approval_ref)) return;
+    link(b.approval_ref && /^https:\/\//.test(b.approval_ref) ? b.approval_ref : s.approval_ref, "approved by " + s.approved_by + " on " + s.approved_at.slice(0, 10) + " →");
+  });
 }
 
 function door() {

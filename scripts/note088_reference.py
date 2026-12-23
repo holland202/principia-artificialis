@@ -851,7 +851,7 @@ def p13(quiet=False):
 
 PREDICTIONS = {"P1": lambda: p1(), "P2": lambda: p2(new_examiner()), "P3": lambda: p3(new_examiner()), "P4": lambda: p4(),
                "P5": lambda: p5(new_examiner())[0], "P6": lambda: p6(new_examiner()), "P7": lambda: p7(new_examiner())[0], "P10": lambda: p10(new_examiner())[0], "P11": lambda: p11(new_examiner()),
-               "P12": lambda: p12(new_examiner()), "P13": lambda: p13(), "P16": lambda: p16(new_examiner())[0]}
+               "P12": lambda: p12(new_examiner()), "P13": lambda: p13(), "P16": lambda: p16(new_examiner())[0], "P19": lambda: p19()}
 
 
 # --------------------------------------------------------------------------------------- P16: clarification K1, my own attacks
@@ -968,6 +968,30 @@ def p16(X, librarian=None, tool=None, quiet=False):
     return all(ok.values()), [n for n in ok if not ok[n]]
 
 
+# ------------------------------------------------------------------------------------------------- P19: the reason on the slip
+
+def p19(librarian=None, quiet=False):
+    s, made = real_shelf(librarian)
+    L = s.L
+    ev = L.read_ledger()
+    last = {e["id"]: e for e in ev if e["event"] != "QUARANTINE"}
+    cat = {e["id"]: e for e in L.fold(ev, L.parse_iso(T_RUN))["entries"]}
+    decided = {e["id"] for e in made}
+    right = [i for i in decided if cat[i].get("because") == {k: last[i][k] for k in ("policy", "obs")}
+             and L.stored(os.path.join(s.lib, "observations"), last[i]["obs"], ".json") is not None]
+    others = [i for i in cat if i not in decided]
+    before = L.fold(events_of(ledger_as_registered()), L.parse_iso(T_RUN))["entries"]
+    small, runs = small_shelf(librarian)  # here entries are decided more than once
+    again = {e["id"]: e for e in small.L.fold(small.L.read_ledger(), L.parse_iso("2026-12-25T00:00:00Z"))["entries"]}
+    newest = {e["id"]: e for e in sum(runs, [])}
+    follows = all(again[i]["because"] == {k: e[k] for k in ("policy", "obs")} for i, e in newest.items())
+    if not quiet:
+        print("P19 %d entries decided in this run, %d show the names of their last decision; %d others, %d of them show any; committed ledger: %d; the latest reason wins: %s" % (
+            len(decided), len(right), len(others), sum("because" in cat[i] for i in others), sum("because" in e for e in before), follows))
+    return len(decided) == len(right) == 382 and len(others) == 32 and not any("because" in cat[i] for i in others) \
+        and not any("because" in e for e in before) and follows
+
+
 # -------------------------------------------------------------------------------------------- sabotage and the planted defects
 
 NOT_STORED = [('if stored(self.folder, name, ".json") is None:', 'if False:'),
@@ -1028,6 +1052,8 @@ MUTANTS = [  # registered in note 088
     ("L14 runs any command", "librarian", [
         ('if len(cmd) < 2 or not os.path.basename(cmd[0]).startswith("python") or self._ours(cmd[1])[0] is None:', "if False:")]),
     ("L15 keeps evidence of any size", "librarian", [("if text is None or len(text) > MAX_EVIDENCE:", "if text is None:")]),
+    ("L16 keeps the first reason, not the latest", "librarian", [
+        ('        e.pop("because", None)\n        if "policy" in ev:', '        if "policy" in ev and "because" not in e:')]),
     ("X6 does not compare the field", "examiner", [
         ('if ob is not None and "field" in ob and (ob["format"], ob["field"]) != (chk.get("format", "json"), chk.get("field")):', "if False:")]),
     ("T7 finds the sentence inside a longer comment", "approve", [("m = re.fullmatch(SENTENCE", "m = re.search(SENTENCE")]),
@@ -1058,7 +1084,7 @@ def mutants():
             runs = [("P2", lambda: p2(X, lib, quiet=True)), ("P3", lambda: p3(X, lib, quiet=True)), ("P7", lambda: p7(X, lib, quiet=True))]
             if lib:
                 runs += [("P5", lambda: p5(X, lib, quiet=True)), ("P11", lambda: p11(X, lib, quiet=True, n=2000)), ("P12", lambda: p12(X, lib, quiet=True)),
-                         ("P16", lambda: p16(X, lib, None, quiet=True))]
+                         ("P16", lambda: p16(X, lib, None, quiet=True)), ("P19", lambda: p19(lib, quiet=True))]
         said_ = [(p, tried(fn)) for p, fn in runs]
         caught = [(p, w) for p, w in said_ if w and not w.startswith("crash")]
         crashed = [(p, w) for p, w in said_ if w.startswith("crash")]

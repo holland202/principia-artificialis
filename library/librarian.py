@@ -605,6 +605,9 @@ def fold(events, now, repeat_admit_resets=False, durable=True):
                 e.update(decision="REJECT_RESOLVED", rejected_at=ev["at"])
                 e.pop("admitted_at", None)  # librarian 1.13 (C4 point 4): a rejected entry is no longer admitted
         e["history"].append({"at": ev["at"], "event": k, "outcome": ev.get("outcome") or ev.get("reason")})
+        e.pop("because", None)
+        if "policy" in ev:  # librarian 1.14: the reason behind the latest decision (note088 K3)
+            e["because"] = {x: ev[x] for x in ("policy", "obs", "approval_ref") if x in ev}
     out = []
     for e in entries.values():
         e["state"] = state_of(e, now, durable)
