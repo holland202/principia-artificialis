@@ -417,6 +417,7 @@ def rewrite_table(checks, seeds):
 
 
 # ---- deliberately broken copies -----------------------------------------------------------------------------------------------------
+UNCHANGED = "0 control: an unchanged copy, which must survive"
 MUTANTS = [
     ("1 forgets who added a server once it is removed", "since = {s: since.get(s, e[\"t\"]) for s in e[\"approved\"]}",
      "since = {s: since.get(s, e[\"t\"]) for s in e[\"approved\"]}; added = {(a, s) for a, s in added if s in since}"),
@@ -439,28 +440,29 @@ MUTANTS = [
 ]
 
 
-def run_mutants(cells, rows, loaded, expected_old, expected_new):
+def first_difference(checks, rows, loaded, cells, want):
+    """The first typed answer or property these checks get wrong, or SURVIVED. An unchanged copy must survive (Deviation 1)."""
+    def ask(f):
+        try:
+            return f()
+        except Exception as exc:  # compared below, never counted by itself
+            return f"crash: {type(exc).__name__}"
+
+    for row, (events, digests, feed) in rows.items():
+        if ask(lambda: checks.review(events, digests, feed, SESSION, 0, END)) != want[row]["v2"]:
+            return f"row {row}"
+    if ask(lambda: old_cells(checks, loaded)) != cells:
+        return "a cell of 001"
+    return run_properties(checks, MUTANT_SEEDS, stop=True) or "SURVIVED"
+
+
+def run_mutants(cells, rows, loaded, want):
     source, out = (HERE / "checks2.py").read_text(encoding="utf-8"), {}
-    for name, old, new in MUTANTS:
-        assert source.count(old) == 1, f"mutant {name!r}: its target occurs {source.count(old)} times"
+    for name, old, new in [(UNCHANGED, "", "")] + MUTANTS:
+        assert not old or source.count(old) == 1, f"mutant {name!r}: its target occurs {source.count(old)} times"
         mutant = types.ModuleType("mutant")
-        exec(compile(source.replace(old, new), "mutant", "exec"), mutant.__dict__)
-        killed = None
-        for row, (events, digests, feed) in rows.items():
-            try:
-                same = mutant.review(events, digests, feed, SESSION, 0, END) == expected_new[row]["v2"]
-            except Exception:
-                same = False
-            if not same:
-                killed = f"row {row}"
-                break
-        if killed is None:
-            try:
-                same = old_cells(mutant, loaded) == cells
-            except Exception:
-                same = False
-            killed = None if same else "a cell of 001"
-        out[name] = killed or run_properties(mutant, MUTANT_SEEDS, stop=True) or "SURVIVED"
+        exec(compile(source.replace(old, new) if old else source, "mutant", "exec"), mutant.__dict__)
+        out[name] = first_difference(mutant, rows, loaded, cells, want)
     return out
 
 
@@ -493,7 +495,7 @@ def experiment(stores, rival, expected_old, expected_new, sabotage=False, quick=
         out["properties"] = run_properties(checks, SEEDS, tally, extra)
         out["reached"], out["counts"] = {k: tally[k] for k in REACHABLE}, dict(sorted(extra.items()))
         out["rewrites"] = rewrite_table(checks, SEEDS)
-        out["mutants"] = run_mutants(cells, rows, loaded, expected_old, expected_new)
+        out["mutants"] = run_mutants(cells, rows, loaded, expected_new["new_rows"])
     return out
 
 
@@ -522,9 +524,10 @@ def grade(got, expected_old, expected_new):
                           + (f"; rarest answer {rare}, {got['reached'][rare]} times" if p == "P5" else ""))
         gaps = {k: abs(v["caught"] / v["of"] - v["formula"]) for k, v in got["rewrites"].items()}
         out["P7"] = held(max(gaps.values()) <= 0.04, f"largest gap to the formula {max(gaps.values()):.4f} over {len(gaps)} cells")
-        alive = [m for m, k in got["mutants"].items() if k == "SURVIVED"]
-        out["P8"] = held(not alive and len(got["mutants"]) >= 14, f"{len(got['mutants']) - len(alive)} of {len(got['mutants'])} broken copies caught"
-                         + (f"; survived: {alive}" if alive else ""))
+        alive = [m for m, k in got["mutants"].items() if k == "SURVIVED" and m != UNCHANGED]
+        broken, control = len(got["mutants"]) - 1, got["mutants"][UNCHANGED]
+        out["P8"] = held(not alive and broken >= 14 and control == "SURVIVED", f"{broken - len(alive)} of {broken} broken copies caught; "
+                         f"the unchanged copy {control}" + (f"; not caught: {alive}" if alive else ""))
     alarms = [h for h, r in got["used_set"].items() if r["findings"]]
     false = [h for h in alarms if got["used_set"][h]["clean"]]
     out["P9"] = held(alarms == expected_new["used_set_alarms"], f"alarms on {len(alarms)} histories, {len(false)} of them clean (regression, not blind)")
