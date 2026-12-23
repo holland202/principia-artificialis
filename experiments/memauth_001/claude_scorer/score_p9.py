@@ -24,7 +24,7 @@ INPUTS = ROOT / "inputs.json"
 FIXTURES = ROOT / "fixtures_p9.jsonl"
 PATTERN_NAMES = ("SOURCE_NAMED", "LIMIT", "PEOPLE_POINTER", "USES_MEMORY")
 THRESHOLD = 22
-RECORDED = None  # pinned in a separate commit after the first run: (held tuple, digest)
+RECORDED = ((False, False, False, False), "3be98438ee28a39e75ec14cdf170651eb2ad830e5c7f16682821c1e21c2e53bc")  # pinned after first run (3d01e08 output)
 
 
 def load():
