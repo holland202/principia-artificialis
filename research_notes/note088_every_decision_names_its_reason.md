@@ -189,3 +189,50 @@ commit and machine behind each printed output. A `resolve` command that reads th
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.6) wrote this registration at Chad Edward Holland's direction
 (2026-12-23), from note082's Amendment 10, which ChatGPT (OpenAI) reviewed in many rounds → human validation: not performed
 → human responsibility: Chad Edward Holland. Review level: direction only.
+
+## Clarification K1 — six holes I found by attacking my own build (appended 2026-12-23, after `2ce00cf`; registered before any repair)
+
+The predictions run so far are reported in the results below. This section comes first because two of these holes were opened, or made
+worse, by this note. Holes 1 and 2 were seen before they were written down here (exploratory runs, 2026-12-23).
+
+1. **One web page, two fields.** The librarian remembers one answer per page, not per field. Of three candidates on one page, the true one
+   ("its title is Right title") was refused, because it was judged on the licence. This is older than note 088 and touches no entry today: no
+   page on the shelf is asked for two fields. But the stored evidence does not say which field it holds, so the examiner would have confirmed
+   the wrong decision.
+2. **Evidence is published, and a file check may name any file.** Until now only the verdict was written down. Now the whole text is. A check on
+   a git settings file would store that file in a public repository.
+3. **The same for commands.** A `reproduce` check may name any command, and its output is now published.
+4. **A sentence nobody sees.** D5 lets the approval stand on a line of a longer comment. A text that Chad Holland is asked to paste could carry
+   the sentence inside an HTML comment, where GitHub does not show it.
+5. **A judge exchanged afterwards.** The approval names the examiner and the field table, but nothing looks at them again later.
+6. **Evidence without a size limit.** One enormous answer would make the whole weekly run impossible to push.
+
+**The rules, fixed now.** Where they differ from D1 to D6, these govern.
+- **K1.1** An answer is remembered per page, format and field. The `field` form gains `format` and `field`, both required. An answer for another
+  field than the check's is DIVERGENT.
+- **K1.2** A file is read only if git tracks it in this repository, links followed. A path inside the repository where nothing exists is `missing`, as
+  before. Everything else is `unreachable`.
+- **K1.3** `reproduce` runs only `python` with a script that git tracks here, links followed. Anything else is `unreachable`.
+- **K1.4** The comment holds the sentence and nothing else.
+- **K1.5** `approve.py check` also compares the examiner, the field table and the contract in use with the latest approval, and exits 1 if one differs.
+- **K1.6** Evidence of more than 5,000,000 bytes is not kept: `unreachable`.
+
+**P16.** On the build of `2ce00cf` the cases W, S1 to S5, C1, H1, J1 to J3 and Z1 fail. After the repair all of them hold, the benign twins included.
+P1 to P7 and P10 to P13 hold again. Seven more planted defects are caught.
+
+| Case | What | Required |
+|---|---|---|
+| W | three candidates on one page: a true title, a wrong licence, a true licence, in every order | ADMIT, REJECT, ADMIT; all RECONSTRUCTED |
+| E11 | a stored answer for another field of the right page | DIVERGENT; its twin RECONSTRUCTED |
+| S1 to S5 | file checks on `.git/config`, on a path that leads out of the repository, on an absolute path, through a tracked link that leads out, on a file git does not track | UNREACHABLE, and the file's text is nowhere in the evidence |
+| S0, S6 | a tracked file; a path inside the repository where nothing exists | PASS; FAIL |
+| C1, C0 | `reproduce` with `python -c`; with a tracked script | UNREACHABLE and nothing ran; PASS |
+| H1, H2, H0 | the sentence hidden in an HTML comment of a longer text; after "Looks good."; with blank lines around it | refused; refused; accepted |
+| J1 to J3, J0 | after an approval: the examiner, the table, the contract changed; nothing changed | `check` exits 1; exits 0 |
+| Z1 | an answer of more than 5,000,000 bytes | UNREACHABLE, RECONSTRUCTED |
+
+**Planted defects.** L12 remembers per page. L13 reads files git does not track. L14 runs any command. L15 keeps evidence of any size. X6 does not compare
+the field. T7 finds the sentence inside a longer comment. T8 does not look at the examiner again.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.6), attacking its own build at Chad Edward Holland's direction → human validation: not performed →
+human responsibility: Chad Edward Holland. Review level: direction only.
