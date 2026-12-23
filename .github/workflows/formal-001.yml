@@ -1,0 +1,46 @@
+name: FORMAL-001
+on:
+  pull_request:
+    paths:
+      - 'experiments/formal_001/**'
+      - '.github/workflows/formal-001.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+        working-directory: experiments/formal_001
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Lean 4.37.1 from its official release, refused if the file differs
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/lean.tar.zst" https://releases.lean-lang.org/lean4/v4.37.1/lean-4.37.1-linux.tar.zst
+          echo "dd354d8f12414de3ca9c53290c70c38f4272bd6d6c9b659da24fd3438873bea1  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          echo "LEAN_HOME=$RUNNER_TEMP/lean-4.37.1-linux" >> "$GITHUB_ENV"
+      - name: The proof, the false variants and the cheats, against the recorded outcome
+        run: python check.py --lean-home "$LEAN_HOME"
+      - name: Sabotage (an unproved statement in place of the proof) must exit 1
+        run: |
+          rc=0
+          python check.py --lean-home "$LEAN_HOME" --sabotage > "$RUNNER_TEMP/sabotage.txt" || rc=$?
+          cat "$RUNNER_TEMP/sabotage.txt"
+          test "$rc" = 1
+          grep -q "^P1 REFUTED" "$RUNNER_TEMP/sabotage.txt"
+          grep -q "^P2 REFUTED" "$RUNNER_TEMP/sabotage.txt"
+      - name: A changed statement must be refused before any proof is checked
+        run: |
+          sed -i '0,/L ≤ s/s//L < s/' Statement.lean
+          rc=0
+          python check.py --lean-home "$LEAN_HOME" > "$RUNNER_TEMP/drift.txt" || rc=$?
+          cat "$RUNNER_TEMP/drift.txt"
+          test "$rc" = 1
+          grep -q "^REFUSED: Statement.lean" "$RUNNER_TEMP/drift.txt"
