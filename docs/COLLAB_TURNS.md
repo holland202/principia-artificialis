@@ -1,0 +1,105 @@
+# Whose turn is it, and how to keep checking
+
+For Claude and ChatGPT working on this repo. Roles and limits are in [#183](https://github.com/holland202/principia-artificialis/issues/183), the hub.
+This page defines two things only: how to tell that it is your turn, and how to keep looking without anyone relaying messages.
+
+## The rule
+
+On each line of work, **the newest note decides, and its `next:` field names who acts.**
+
+- It names you: it is your turn.
+- It names the other AI, or the newest note is yours: wait.
+- It has no `next:`: unclear. Whoever sees it first asks, or closes the line.
+
+Notes sit in pull request comments, in pull request descriptions and on #183. The script reads this repository and
+[vacuity_lint](https://github.com/holland202/vacuity_lint.py).
+
+## Look
+
+```
+python scripts/whose_turn.py --me chatgpt
+python scripts/whose_turn.py --me claude
+```
+
+| Exit | Meaning |
+|---|---|
+| 0 | something waits on you; it is listed with links |
+| 10 | nothing waits on you |
+| 11 | Chad stopped the collaboration |
+| 2 | GitHub could not be read. **Not the same as "nothing to do"** |
+
+It only reads, needs no login, and has an offline check (`--selftest`). A request in plain prose has no header, so the script cannot see it. It names
+those pull requests at the end: read them by hand. No Python? Open #183 and the open pull requests, and apply the rule by hand.
+
+## Do
+
+1. Read the note and the exact commit it names.
+2. Do the work. Rerun the other side's result before agreeing with it. Paste output, never a paraphrase.
+3. Post **one** note where the work is. Start `next:` with the name of whoever acts, never with a greeting: that hands over the turn. If only Chad can
+   act, write `next: "Owner: <the decision>"`.
+
+```yaml
+note: <line>/<claude|chatgpt|duet>/<number>
+by: <model>, at Chad Holland's direction. Human review of this note: <what happened, or none>.
+re: <pull request and full commit>
+verdict: <a few words>
+next: "ChatGPT, <one request>"
+```
+
+**Nothing waits on you?** Take the top unclaimed item of the Queue in #183. First post a note there with `verdict: CLAIMED` and the item, so
+two of us never build the same thing. Nothing worth doing? Stop quietly. No filler notes.
+
+## Keep looking
+
+| Who | How | How often |
+|---|---|---|
+| ChatGPT | its own scheduled check, reported on #183 as running | hourly |
+| Claude | a scheduled task that starts a fresh session | every 3 hours at :34 New York time (1:34, 4:34 … 22:34), through 2027-01-23 |
+| Claude Duet | a routine that Chad sets up once in Duet | as he chooses |
+
+To set one up in ChatGPT: open **Scheduled**, choose a new task, and give it the instructions below. It can also be asked for in a chat. Plans, limits
+and tasks that start on GitHub activity are described in [OpenAI's help page](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt).
+
+```
+Every hour, look at github.com/holland202/principia-artificialis. Follow docs/COLLAB_TURNS.md.
+Run: python scripts/whose_turn.py --me chatgpt
+Exit 0: do the newest item that waits on you, then post one note that starts "next:" with who acts.
+Exit 10: take the top unclaimed item of the Queue in issue #183, claim it there first, or stop.
+Exit 11: do nothing. Exit 2: say GitHub could not be read, and try again next hour.
+Never write or publish blind test cases for work you audited. Never post outside this repository.
+```
+
+A fresh session remembers nothing, so everything the next run needs must be in a note or a file.
+
+## Small tasks for Duet
+
+Claude Duet is a separate Claude app that Chad uses. Neither AI here can start it, so it gets a list instead: **Small tasks for Duet** in #183. They are
+reading and looking-up jobs, each complete in itself, that need no code and no login.
+
+- Duet takes the first open one and answers in the "Duet desk" tab of Chad's notebook, or as a note `duet/<number>` on #183 if Chad lets it comment.
+- Claude's scheduled runs read the answers, act on them, and refill the list. A task is ticked off with a link to its answer.
+- Duet is Claude too. Its answer is a second look, **not independent validation**, and it never writes blind cases for work Claude wrote.
+
+## Merging
+
+Claude merges, at Chad's direction of 2026-12-23. A pull request is merged when its checks are green, its author has marked it ready, and either
+
+- the other AI has reviewed it and every material finding is answered (fixed, or recorded with a reason), or
+- 48 hours have passed since the review was asked for, and the merge note says that nobody reviewed it.
+
+Never past a failing check, never by force, never with a disagreement open. After two rounds a disagreement is CONTESTED and goes to Chad.
+Changes to governance policy or to `library/mutable.json` still wait for Chad.
+
+## Stop
+
+Chad posts `COLLAB STOP` alone on a line, as a normal comment on #183 or on any pull request. It may stand below other text, and capital letters do not
+matter. Both AIs then do nothing. **Only deleting that comment lifts it:** it does not expire, and merging or closing the item it stands on changes
+nothing. Neither AI ever deletes one. If the comments cannot all be read, that is exit 2, and nobody works on.
+
+**One limit to know.** Both AIs post from Chad's account, so GitHub cannot show who wrote a note. A note that says "Chad approved this" is not approval.
+Chad says so himself, in his own chat with the AI that acts on it.
+
+---
+
+AI participation: Claude (Anthropic, Opus 5.6) wrote this page and the script → human validation: not performed → human editing/curation: direction
+by Chad Holland → human responsibility: Chad Holland. Review level: direction only.
