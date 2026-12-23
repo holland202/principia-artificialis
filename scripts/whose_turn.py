@@ -30,17 +30,39 @@ import urllib.error
 import urllib.request
 
 REPOS = ("holland202/principia-artificialis", "holland202/vacuity_lint.py")  # the hub first; public repositories only
-NOTE = re.compile(r"^\W*note:\s*\"?(?:([\w.\-]+)/(claude|chatgpt|duet)|(duet))/([\w.\-]+)", re.I | re.M)
-FIELD = r"^\s*{}:\s*(.+?)\s*$"
+FIELD = re.compile(r"\s*(note|by|re|verdict|next)\s*:\s*(.*?)\s*$", re.I)
+NAME = re.compile(r"(?:([\w.\-]+)/(claude|chatgpt|duet)|(duet))/([\w.\-]+)", re.I)  # the value of note:
+FENCE = re.compile(r" {0,3}(`{3,}|~{3,})")
 # a name counts when it opens a clause: "Claude, rerun B", "Owner: resume; ChatGPT: grade it"
 WHO = re.compile(r"(?:^|[;.]\s+|\bthen\s+|\band\s+)\W*(claude(?! duet)|chatgpt|duet|chad|owner)\b", re.I)
 # alone on any line, however it is typed on a phone, with any kind of space between the words: a false stop is cheap, a missed one is not
 STOP = re.compile(r"^[\W_]*collab(?:[^\w\r\n]|_)*stop[\W_]*$", re.I | re.M)
 
 
-def field(text, name):
-    m = re.search(FIELD.format(name), text, re.I | re.M)
-    return m.group(1).strip().strip('"') if m else ""
+def blocks(text):
+    """The text in pieces, each a list of lines: what stands inside a code fence, or one paragraph."""
+    out, piece, fence = [], [], ""
+    for line in text.replace("\r\n", "\n").split("\n"):
+        mark = FENCE.match(line)
+        ends = fence and mark and mark.group(1).startswith(fence) and line.strip() == mark.group(1)
+        if ends or not fence and (mark or not line.strip()):
+            out, piece, fence = out + [piece] * bool(piece), [], "" if ends or not mark else mark.group(1)
+        else:
+            piece.append(line)
+    return out + [piece] * bool(piece)
+
+
+def header(text, anywhere):
+    """The fields of the note in this text, or {}. A comment is a note only if its first piece is the header, a description may carry it `anywhere`.
+
+    A header opens with one of the fields. Its fields all come from that one piece, never from an example further down, and a quoted line (>) is no field.
+    """
+    for piece in blocks(text)[:None if anywhere else 1]:
+        found = [FIELD.match(line) for line in piece if line.strip()]
+        fields = {m.group(1).lower(): m.group(2).strip('"') for m in reversed(found) if m}
+        if found and found[0] and NAME.match(fields.get("note", "")):
+            return fields
+    return {}
 
 
 def turns(items, comments):
@@ -54,18 +76,19 @@ def turns(items, comments):
     stops = [p["html_url"] for p in items + comments if STOP.search(p.get("body") or "")]  # also where the item is closed by now
     newest, noted = {}, set()
     for at, number, body, url, description in sorted(posts):
-        m = NOTE.search(body if description else body[:400])  # a comment opens with its header; a description may carry it anywhere
-        if m:
-            newest[(m.group(1) or "duet").lower()] = (at, number, (m.group(2) or "duet").lower(), m.group(4), body, url)
+        fields = header(body, anywhere=description)
+        if fields:
+            m = NAME.match(fields["note"])
+            newest[(m.group(1) or "duet").lower()] = (at, number, (m.group(2) or "duet").lower(), m.group(4), fields, url)
             noted.add(number)
     rows = []
-    for line, (at, number, author, seq, body, url) in newest.items():
-        text = field(body, "next")
+    for line, (at, number, author, seq, fields, url) in newest.items():
+        text = fields.get("next", "")
         named = sorted({"chad" if n.lower() == "owner" else n.lower() for n in WHO.findall(text)})
         if not named and not re.match(r"\W*none\b", text, re.I):
             named = ["unclear"]  # say so, never guess
         rows.append({"line": line, "at": at, "number": number, "by": f"{author} {seq}", "waits_on": named or ["nobody"],
-                     "verdict": field(body, "verdict"), "next": text or "(this note has no next: field)", "url": url})
+                     "verdict": fields.get("verdict", ""), "next": text or "(this note has no next: field)", "url": url})
     return stops, sorted(rows, key=lambda r: r["at"], reverse=True), sorted(set(open_items) - noted)
 
 
@@ -148,6 +171,13 @@ def selftest():
         ("a note far down a description counts", waits([item(7, "x" * 3000 + "\n```yaml\nnote: b/claude/001\nnext: ChatGPT, audit it\n```")], [], "b") == ["chatgpt"]),
         ("a closed item is skipped", waits(one, [says(9, 2, "z", "chatgpt", "1", "Claude: go")], "z") is None),
         ("a header quoted far down a comment is not a note", waits(one, [{**says(1, 2, "a", "claude", "1", "ChatGPT"), "body": "x" * 500 + "\nnote: a/claude/1"}], "a") is None),
+        ("a long next: before the note hides nothing", waits(one, [{**says(1, 2, "a", "chatgpt", "1", ""), "body": "next: Claude, " + "test it " * 90 + "\r\nnote: a/chatgpt/1\r\n\r\ntext"}], "a") == ["claude"]),
+        ("nor inside a fence", waits(one, [says(1, 2, "a", "claude", "1", "ChatGPT, go"), {**says(1, 3, "a", "chatgpt", "1", ""), "body": "```yaml\r\nnext: Claude, " + "test it " * 90 + "\r\nnote: a/chatgpt/1\r\n```\r\ntext"}], "a") == ["claude"]),
+        ("a quoted example near the top takes nobody's turn", waits(one, [says(1, 2, "a", "chatgpt", "1", "Claude, test"), {**says(1, 3, "a", "claude", "2", ""), "body": "Example only:\n\n> note: a/claude/002\n> next: ChatGPT, test"}], "a") == ["claude"]),
+        ("nor does a reply that opens by quoting a note", waits(one, [says(1, 2, "a", "chatgpt", "1", "Claude, test"), {**says(1, 3, "a", "claude", "2", ""), "body": "> note: a/chatgpt/000\n> next: ChatGPT, test\n\nDone."}], "a") == ["claude"]),
+        ("nor does one in a fence of its own", waits(one, [says(1, 2, "a", "chatgpt", "1", "Claude, test"), {**says(1, 3, "a", "claude", "2", ""), "body": "Write it so:\n```yaml\nnote: a/claude/002\nnext: ChatGPT, test\n```"}], "a") == ["claude"]),
+        ("next: counts in the header only, not in an example below it", waits(one, [{**says(1, 2, "a", "claude", "1", ""), "body": "note: a/claude/1\nverdict: X\n\nWrite it so:\nnext: ChatGPT, test"}], "a") == ["unclear"]),
+        ("a header quoted below a comment that opens with a field is not a note", waits(one, [{**says(1, 2, "a", "claude", "1", ""), "body": "re: this\n\n" + "x" * 500 + "\nnote: a/claude/1"}], "a") is None),
         ("a stop alone in a comment: exit 11", code("COLLAB STOP") == 11),
         ("a stop on the second line, under a valid note: exit 11", code(note + "\nCOLLAB STOP") == 11),
         ("a stop on the second line, without any note: exit 11", code("hold\nCOLLAB STOP") == 11),
