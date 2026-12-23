@@ -26,7 +26,8 @@ ARMS = ("private", "coordinates", "shared")
 CELLS = tuple(itertools.product(range(1, 5), (1, 3)))
 TRIALS = range(300, 500)
 EXPECTED = {(t, d, i, a) for t, d in CELLS for i in TRIALS for a in ARMS}
-RECORDED = None
+RECORDED = (('HELD', 'HELD', 'HELD', 'REFUTED'),
+            "532ddda860f7c1d4ec840dec97dbb33fece84bc6e0d6d03c793d48efc973ce98")
 
 
 def require(ok, message):
@@ -146,9 +147,6 @@ def compare(data):
 
 
 def check_pin(outcomes, digest, recorded):
-    if recorded is None:
-        print("FIRST RUN without a pin")
-        return 0
     if (outcomes, digest) != recorded:
         print("RECORDED OUTCOME MISMATCH")
         return 1
