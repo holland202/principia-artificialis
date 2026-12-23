@@ -1,0 +1,7 @@
+Supplemental scoring checks written after the main registration and examples were visible.
+Use only the supplied self-test controls and supplied records. No external test file.
+
+A. Reconstruct the 28 exported rows from all three original stores in temporary storage. Expect equality with the shipped JSON. Confirm the two loose study documents match the included ones.
+B. Using the scorer with its own known controls, preserve where alarms occur but replace every nonempty set of C/W findings with just MALFORMED. Expect zero per-label matches, 16 wrong-reason alerts, zero clean alerts and the same HELD decision. This checks interpretation of the score, not a failure by the actual detector.
+C. For the P8 and P9 grading functions only, remove one property, one reachability category and one mutant from a disposable in-memory result. Expect HELD for both despite reduced denominators. Expect a different result digest, so the full pinned run would detect that change.
+D. For P2 only, change one in-memory refusal reason by appending unrelated words. Expect it to still match by prefix despite the text specifying exact cells. The full pinned result digest would change.

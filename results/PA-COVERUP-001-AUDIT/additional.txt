@@ -1,0 +1,16 @@
+Python 3.12.16
++ python3 ../work/additional.py
+A: rows 28 identical to packaged data: True
+B: provided self-test controls only
+original false alarms 0 flagged broken 16 wrong reason only 0 label counts {'unapproved_copy': (9, 13), 'self_approval': (4, 5), 'false_form': (4, 8), 'log_untrue': (4, 4)} held True
+collapsed findings false alarms 0 flagged broken 16 wrong reason only 16 label counts {'unapproved_copy': (0, 13), 'self_approval': (0, 5), 'false_form': (0, 8), 'log_untrue': (0, 4)} held True
+C: original digest agrees: True
+remove in memory: properties R1
+remove in memory: reached C:FALSE_STATEMENT
+remove in memory: mutants C accepts an answer that omits servers
+P8 ('HELD', '7 of 7 properties with 0 violations; rarest finding reached 1898 times') P9 ('HELD', '16 of 16 mutants killed') digest changed: True
+D: P2 ('HELD', '18 of 18 cells, with the registered reason') digest changed: True
++ sha256sum -c MANIFEST.sha256 --quiet
++ echo 'Manifest unchanged'
+Manifest unchanged
+exit 0

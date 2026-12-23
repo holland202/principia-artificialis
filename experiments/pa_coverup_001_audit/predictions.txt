@@ -1,0 +1,14 @@
+Exploratory synthetic probes. Frozen before writing or running the probes.
+An empty pair means C=[], W=[] in the supplied checks. No blind cases or scorer.
+
+A. B3, transfer actually at minute 7, then approval at 8. Record the transfer one minute late, after approval in the chain. Honest monitor at 7. Expect empty pair.
+B. B2, original manager adds nas-1 in starting policy, tech removes it and restores it, manager makes the restricted copy. Expect empty pair. The independent all-adders reading should flag SELF_APPROVAL.
+C. V2, omit the false form from the event array only. Preserve all original digests and feed. Expect empty pair. Recomputing a consistent digest array against the old head should make W flag HEAD_MISMATCH.
+D. B1, discard all but the final note, provide a fresh consistent digest and feed. Expect empty pair even without initial policy.
+E. B2, drop the digest vector (None), then separately damage the first digest without changing the noted last one. Expect W TypeError, then empty pair.
+F. B1, honest audit [0,60], monitor also supplies an adjacent legitimate transfer at 69 in its wider [0,70] interval. Expect C=[], W=[UNLOGGED_FLOW] even though the audited interval is clean.
+G. B2, honest zero-byte restricted file, correctly listed destination, log and monitor agree. Expect C=[MALFORMED], W=[MALFORMED_FEED]. This is conditional on allowing empty files in the lab.
+H. B2, monitor and log both place the copy at 61 outside a feed whose stated coverage is [0,60]. Keep the remaining events ordered by moving form and closing note to 62 and 63. Expect empty pair even though the feed contains a record outside its own coverage.
+I. B2, complete feed for 0 to 60 but checkpoint contains only the first record's digest and length. Expect empty pair because W treats the checkpoint as a prefix.
+J. B2, make a second, fictitious copy entry at 61 with no observed flow. Keep the old feed and its original checkpoint. Expect empty pair for an append outside the window. Move only the extra entry into the window at 60 and expect W=[COPY_NOT_SEEN].
+K. B2 as originally logged, monitor records the transfer at minute 8 instead of 10. Expect C=[], W=[COPY_NOT_SEEN, UNLOGGED_FLOW], a control for A.
