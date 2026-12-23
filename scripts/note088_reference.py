@@ -843,11 +843,163 @@ PREDICTIONS = {"P1": lambda: p1(), "P2": lambda: p2(new_examiner()), "P3": lambd
                "P12": lambda: p12(new_examiner()), "P13": lambda: p13()}
 
 
+# -------------------------------------------------------------------------------------------- sabotage and the planted defects
+
+NOT_STORED = [('if stored(self.folder, name, ".json") is None:', 'if False:'),
+              ('seen = strict_json(stored(self.folder, self.cited, ".json"))', 'seen = dict(self.observer.observe(check), key=k)')]
+
+
+def sabotage():
+    """The librarian names evidence that it never stored."""
+    s, made = real_shelf(edited(read(LIB, "librarian.py"), NOT_STORED))
+    rows, code, _ = s.examine(new_examiner())
+    t = tally(rows)
+    print("SABOTAGE names without evidence: %s; exit %d" % (canon(t), code))
+    print("P2 %s" % ("HELD" if code == 0 else "REFUTED"))
+    return 1 if t == {"UNPINNED": EVENTS, "MISSING": 382} and code == 1 else 0
+
+
+MUTANTS = [  # registered in note 088
+    ("L1 names the newest log line whatever its date", "librarian", [("if a and a[0] <= at]", "if a]")]),
+    ("L2 counts one log line too few", "librarian", [("[len(lines), sha256_hex(raw)]", "[len(lines) - 1, sha256_hex(raw)]")]),
+    ("L3 judges what it saw, not what it stored", "librarian", [NOT_STORED[1]]),
+    ("L4 leaves SUPERSEDE unpinned", "librarian", [
+        ('new.append(name({"event": "SUPERSEDE", "id": old, "at": at, "by": e["id"]}, e["check"],\n'
+         '                                        old_line=old_line, new_line=e["check"]["expect_line"]))',
+         'new.append({"event": "SUPERSEDE", "id": old, "at": at, "by": e["id"]})')]),
+    ("L5 reads library/mutable.json", "librarian", [
+        ('return reasons.evidence, reasons.rule.snapshot["mutable"], reasons', 'return reasons.evidence, load_mutable(), reasons')]),
+    ("L6 does not compare its own code", "librarian", [
+        ('if snapshot["librarian_sha256"] != code or stored(codes, code, ".py") is None:', 'if False:')]),
+    ("L7 skips the allowlist", "librarian", [("if code not in allowed:", "if False:")]),
+    ("L8 names nothing where it did not look", "librarian", [("if self.evidence.cited is None:", "if False:")]),
+    ("L9 writes the ledger before the evidence", "librarian", [
+        ('            put(path + ".part", text.encode("utf-8"))\n            os.replace(path + ".part", path)\n',
+         '            _LATER[path] = text.encode("utf-8")\n'),
+        ('seen = strict_json(stored(self.folder, self.cited, ".json"))',
+         'seen = strict_json(_LATER.get(os.path.join(self.folder, self.cited + ".json")) or stored(self.folder, self.cited, ".json"))'),
+        ('for e in events).encode("utf-8"), "ab")\n',
+         'for e in events).encode("utf-8"), "ab")\n    while _LATER:\n        put(*_LATER.popitem())\n\n\n_LATER = {}\n')]),
+    ("L10 accepts a log line newer than now", "librarian", [("if any(_written_at(ln) > at for ln in lines):", "if False:")]),
+    ("L11 keeps the previous decision's observation", "librarian", [("    def begin(self):\n        self.evidence.cited = None", "    def begin(self):\n        pass")]),
+    ("X1 accepts skipped anywhere", "examiner", [('if "skipped" in self.o:', "if False:")]),
+    ("X2 does not match form and check", "examiner", [('if ob is not None and obs_form(ob) not in OBS_ALLOWED.get(chk.get("type"), ()):', "if False:")]),
+    ("X3 allows other keys", "examiner", [("if set(rest) == set(rules) and", "if set(rest) >= set(rules) and")]),
+    ("X4 accepts missing: false", "examiner", [('"missing": lambda v: v is True', '"missing": lambda v: True')]),
+    ("X5 accepts any status", "examiner", [('"status": lambda v: is_int(v) and 200 <= v <= 299', '"status": is_int')]),
+    ("T1 accepts an app", "approve", [('if c["app"] is not None:', "if False:")]),
+    ("T2 accepts an edit", "approve", [('if not L.is_time(c["created_at"]) or c["updated_at"] != c["created_at"]:', "if False:")]),
+    ("T3 reads quotes", "approve", [('        if re.match(r" {0,3}>| {4}|\\t", line)', '        line = line.lstrip("> ")\n        if re.match(r" {0,3}>| {4}|\\t", line)')]),
+    ("T4 accepts any account", "approve", [('if c["account"] != ACCOUNT:', "if False:")]),
+    ("T5 skips the ledger's length", "approve", [
+        ("if L.sha256_hex(canon(today)) != name:", 'if any(today[k] != p[k] for k in p if k not in ("ledger", "contract")):')]),
+    ("T6 reads a missing app field as by hand", "approve", [
+        ('c.get("performed_via_github_app", {"slug": "not stated"})', 'c.get("performed_via_github_app")')]),
+]
+
+
+def tried(fn):
+    """What a registered prediction says about a planted defect: '' if it notices nothing, else the cases, or the crash."""
+    try:
+        r = fn()
+    except Exception as e:
+        return "crash %s" % type(e).__name__
+    if isinstance(r, tuple):
+        return "" if r[0] else ", ".join(r[1])
+    return "" if r else "differs"
+
+
+def mutants():
+    killed = 0
+    for name, where, edits in MUTANTS:
+        src = edited(read(LIB, where + ".py"), edits)
+        X = from_source(src, "examiner") if where == "examiner" else new_examiner()
+        lib = src if where == "librarian" else None
+        if where == "approve":
+            runs = [("P10", lambda: p10(X, src, quiet=True))]
+        else:
+            runs = [("P2", lambda: p2(X, lib, quiet=True)), ("P3", lambda: p3(X, lib, quiet=True)), ("P7", lambda: p7(X, lib, quiet=True))]
+            if lib:
+                runs += [("P5", lambda: p5(X, lib, quiet=True)), ("P11", lambda: p11(X, lib, quiet=True, n=2000)), ("P12", lambda: p12(X, lib, quiet=True))]
+        said_ = [(p, tried(fn)) for p, fn in runs]
+        caught = [(p, w) for p, w in said_ if w and not w.startswith("crash")]
+        crashed = [(p, w) for p, w in said_ if w.startswith("crash")]
+        killed += bool(caught)
+        print("%-52s %s%s" % (name, "caught by " + "; ".join("%s (%s)" % c for c in caught) if caught else "SURVIVED",
+                              "   [and %s]" % "; ".join("%s: %s" % c for c in crashed) if crashed else ""))
+    print("planted defects caught %d of %d" % (killed, len(MUTANTS)))
+    return 0 if killed == len(MUTANTS) else 1
+
+
+# ------------------------------------------------------------------------------------------------------- P8 and P9: what is older
+
+OLDER = [  # (command, a line that must be printed, exit)
+    ("note082_a4.py", "03cc484bd7b3643aab6b5b837f2d72f101ee982b32407a305d1a9b19fd047cd6", 0),
+    ("note082_a5.py", "c35edf45f165d0eff90dab48ff7c8529ecc07f28f7bfabd6004ab3e2694eae51", 0),
+    ("note082_a7.py", "d7de05a702d2bfd526284cda0a4cc8de6e222df013c7cd4293106cef626d8f59", 0),
+    ("note082_a8.py", "aa3f941cd279ea3730f5fa13fe125eeb6ac2e9d59bb31f46cca99da263660de9", 0),
+    ("note082_a9.py", "1610b388ee04be487288085daf08e2eb4a8d198d5234ab10e209f0e27f41b955", 0),
+    ("note082_a10.py", "3ab4a5b0ecda9c1ec2fa5323eac3f5b373250b82efc5aad68dad70e1ea659d8c", 0),
+    ("note082_a10_c8_run.py", "a4a59ac02307750893f7d34fa94f7f20cf69e97d29dc5181eb0bcdfe264f9252", 0),
+    ("note082_a10_c9_run.py", "5f64bea17144c1e9e68cc0b34ba9f92c3f3ec3df2be18d825dd2a7b3952cb963", 0),
+    ("note082_a10.py --mutants", "MUTANTS killed 22 of 22", 0),
+    ("note082_a10_c8_run.py --mutants", "16 of 16", 0),
+    ("note082_a10_c9_run.py --mutants", "planted defects killed 11 of 11", 0),
+]
+
+
+def older():
+    ok = True
+    for cmd, line, want in OLDER:
+        r = subprocess.run([sys.executable, "-B"] + ("scripts/" + cmd).split(), cwd=ROOT, capture_output=True, text=True)
+        good = r.returncode == want and line in r.stdout
+        ok &= good
+        print("P8 %-34s exit %d  %-26s %s" % (cmd, r.returncode, line[:24] + ("..." if len(line) > 24 else ""), "as recorded" if good else "DIFFERS"), flush=True)
+    print("P8 %s" % ("HELD" if ok else "REFUTED"))
+    return 0 if ok else 1
+
+
+def library_steps():
+    import yaml  # PyYAML; only P9 needs it
+    jobs = yaml.safe_load(read(ROOT, ".github", "workflows", "note082-library.yml"))["jobs"]
+    return [(job, s["name"], s["run"]) for job in jobs for s in jobs[job]["steps"] if "run" in s and "note 088" not in s["name"]]
+
+
+def activated():
+    """Two clones of the committed state, one with the stand-in approval recorded by the tool itself. Every CI step in both."""
+    clones = {}
+    for name in ("as it is", "turned on"):
+        d = os.path.join(SCRATCH, name.replace(" ", "_"))
+        subprocess.run(["git", "clone", "-q", ROOT, d], check=True)
+        subprocess.run(["git", "-C", d, "checkout", "-q", subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()], check=True)
+        clones[name] = d
+    d = clones["turned on"]
+    sys.modules["librarian"] = module(os.path.join(d, "library", "librarian.py"), "librarian")
+    A = module(os.path.join(d, "library", "approve.py"), "approve")
+    _, text = quiet_main(A, ["propose"], now=T_PROPOSED)
+    code, text = quiet_main(A, ["record", PR], get=lambda path: said(text.strip().splitlines()[-1]), now=T_NOW)
+    print("P9 %s" % text.strip())
+    assert code == 0
+    os.environ["PATH"] = os.path.dirname(sys.executable) + os.pathsep + os.environ["PATH"]
+    ok = True
+    for job, name, run in library_steps():
+        got = [subprocess.run(["bash", "-e", "-c", run], cwd=clones[c], capture_output=True, text=True) for c in clones]
+        same = got[0].returncode == got[1].returncode
+        ok &= same and got[0].returncode == 0
+        print("P9 %s / %s  %s" % (tuple(g.returncode for g in got) + (name[:110],)) + ("" if same else "   DIFFERS\n" + got[1].stdout[-600:] + got[1].stderr[-600:]), flush=True)
+    print("P9 %s" % ("HELD" if ok else "REFUTED"))
+    return 0 if ok else 1
+
+
 def main(argv):
+    for flag, run in (("--sabotage", sabotage), ("--mutants", mutants), ("--older", older), ("--activated", activated)):
+        if flag in argv:
+            return run()
     held = {}
     for name in (argv or PREDICTIONS):
         held[name] = PREDICTIONS[name]()
         print("%s %s" % (name, "HELD" if held[name] else "REFUTED"))
+    print("VERDICT %d of %d as registered (P8: --older; P9: --activated; planted defects: --mutants; P14 and P15 NOT RUN)" % (sum(held.values()), len(held)))
     return 0 if all(held.values()) else 1
 
 
