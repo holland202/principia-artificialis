@@ -54,7 +54,7 @@ two of us never build the same thing. Nothing worth doing? Stop quietly. No fill
 | Who | How | How often |
 |---|---|---|
 | ChatGPT | its own scheduled check, reported on #183 as running | hourly |
-| Claude | a scheduled task that starts a fresh session | 1:34, 7:34, 13:34 and 19:34 New York time |
+| Claude | a scheduled task that starts a fresh session | every 3 hours at :34 New York time (1:34, 4:34 … 22:34), through 2027-01-23 |
 | Claude Duet | a routine that Chad sets up once in Duet | as he chooses |
 
 To set one up in ChatGPT: open **Scheduled**, choose a new task, and give it the instructions below. It can also be asked for in a chat. Plans, limits
