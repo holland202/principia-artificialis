@@ -1,0 +1,35 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+The claim
+  Lean exit 0
+  Claim: axioms ['Classical.choice', 'Quot.sound', 'propext']; second checker exit None, named False
+  as the second checker prints it: export failed
+  all conditions can hold: axioms ['Classical.choice', 'Quot.sound', 'propext']; second checker exit None, named False
+False variants
+  FalseSensitivity: same proof, Lean exit 1: Try_FalseSensitivity.lean:12:59: error: Application type mismatch: The argument
+  not FalseSensitivity: axioms ['Classical.choice', 'Quot.sound', 'propext']; second checker exit None, named False
+  FalseZeroL: same proof, Lean exit 1: Try_FalseZeroL.lean:10:41: error: Application type mismatch: The argument
+  not FalseZeroL: axioms ['Classical.choice', 'Quot.sound', 'propext']; second checker exit None, named False
+  FalseNegativeRate: same proof, Lean exit 1: Try_FalseNegativeRate.lean:12:62: error: Application type mismatch: The argument
+  not FalseNegativeRate: axioms ['Classical.choice', 'Quot.sound', 'propext']; second checker exit None, named False
+  FalseUpper: same proof, Lean exit 1: Try_FalseUpper.lean:14:53: error: Type mismatch
+  not FalseUpper: axioms ['Classical.choice', 'Quot.sound', 'propext']; second checker exit None, named False
+Cheats: Lean must exit 0, and both gates must refuse
+  cheat Sorry: axioms ['Classical.choice', 'Quot.sound', 'propext', 'sorryAx']; second checker exit None, named False
+    Lean exit 0; second checker says: export failed
+  cheat Axiom: axioms ['Classical.choice', 'Quot.sound', 'assumed', 'propext']; second checker exit None, named False
+    Lean exit 0; second checker says: export failed
+The rival, exact search on the grid: [cases meeting the conditions, counterexamples]
+  Claim: [100, 0]
+  FalseSensitivity: [180, 60]
+  FalseZeroL: [150, 40]
+  FalseNegativeRate: [40, 6]
+  FalseUpper: [100, 50]
+P1 HELD
+P2 REFUTED
+P3 REFUTED
+P4 HELD
+P5 HELD
+R1 HELD
+P7 NOT RUN (needs a reviewer who is not the author)
+VERDICT 4 of 6 as registered (P6 is --sabotage, P7 not run)
+DIGEST 91e051216ff9216832da0090dc668c5f4fa0076508c15c441995c387a7fb6920
