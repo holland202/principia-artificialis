@@ -1,0 +1,60 @@
+Python 3.12.16
+kernel_board_001 best holdout (ns) 1067876 qualifying settings 1
+1 private 42 16.255 1.2209
+1 shared 66 13.98 1.2426
+change (percentage points) 12.0
+3 private 50 16.315 1.2209
+3 shared 71 15.545 1.2209
+change (percentage points) 10.5
+repeat2 best holdout (ns) 1187016 qualifying settings 2
+1 private 73 16.22 1.1297
+1 shared 90 13.965 1.1297
+change (percentage points) 8.5
+3 private 72 16.33 1.1297
+3 shared 78 15.58 1.1297
+change (percentage points) 3.0
+repeat3 best holdout (ns) 1181976 qualifying settings 1
+1 private 56 16.175 1.3001
+1 shared 77 13.88 1.3001
+change (percentage points) 10.5
+3 private 41 16.315 1.3001
+3 shared 46 15.57 1.3001
+change (percentage points) 2.5
+repeat4 best holdout (ns) 1265817 qualifying settings 1
+1 private 7 16.18 1.185
+1 shared 4 14.16 1.1825
+change (percentage points) -1.5
+3 private 11 16.31 1.1825
+3 shared 6 15.6 1.1825
+change (percentage points) -2.5
+Verified all measured tables and scores.
+identical ./observed/trials.csv
+identical ./observed/summary.json
+identical ./observed/events.jsonl
+identical repeat2/observed/trials.csv
+identical repeat2/observed/summary.json
+identical repeat2/observed/events.jsonl
+identical repeat3/observed/trials.csv
+identical repeat3/observed/summary.json
+identical repeat3/observed/events.jsonl
+identical repeat4/observed/trials.csv
+identical repeat4/observed/summary.json
+identical repeat4/observed/events.jsonl
+  14400 observed/events.jsonl
+  14400 repeat2/observed/events.jsonl
+  14400 repeat3/observed/events.jsonl
+  14400 repeat4/observed/events.jsonl
+  57600 total
+test_incomplete_benchmark (test_pilot.Tests.test_incomplete_benchmark) ... ok
+test_invalid_not_skip (test_pilot.Tests.test_invalid_not_skip) ... ok
+test_mock_local_http (test_pilot.Tests.test_mock_local_http) ... ok
+test_no_fallback (test_pilot.Tests.test_no_fallback) ... ok
+test_no_holdout_leakage (test_pilot.Tests.test_no_holdout_leakage) ... ok
+test_privacy_and_timing (test_pilot.Tests.test_privacy_and_timing) ... ok
+test_threshold_and_selection (test_pilot.Tests.test_threshold_and_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.571s
+
+OK
+exit 0
