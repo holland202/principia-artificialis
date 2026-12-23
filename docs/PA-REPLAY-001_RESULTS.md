@@ -5,7 +5,8 @@
 are all mine.
 
 **In short.** An intruder plays back last week's normal readings. A water plant that moves the speed of its running pumps by a secret 1% every few minutes
-can tell: over 40 simulated months, 98 of 137,648 recorded days passed as live (0.07%), and all 6,720 honest days of the six working pumps' flows did.
+can tell. Over 40 simulated months, 98 of 137,648 recorded days passed as live in the registered run (0.071%), and 77 with the judge as repaired afterwards
+(0.056%). All 6,720 honest days of the six working pumps' flows passed in both. These are simulated counts, not a rate to expect at a real plant.
 It costs next to nothing. It protects half of the sensors, and it proves that a reading comes from *now*, not that it is *true*.
 **8 of my 14 predictions are refuted.**
 
@@ -30,7 +31,7 @@ It costs next to nothing. It protects half of the sensors, and it proves that a 
 
 | | Prediction | Outcome |
 |---|---|---|
-| P1 | recordings pass in at most 0.15% | **Held:** 98 of 137,648, 0.071% |
+| P1 | recordings pass in at most 0.15% | **Held:** 98 of 137,648, 0.071% (registered run). With the repaired judge 77, 0.056%, here and on a second machine |
 | P2 | six daily pump flows covered by fast, slow and mix, 1% | **Refuted:** 6, 2 and 6 of 6 |
 | P3 | at least 8 of 12 pressures, mix 1% | **Refuted:** 7 |
 | P4 | tanks: slow at least 4 of 7, fast at most 2 | **Refuted:** 0 and 0 |
@@ -45,7 +46,7 @@ It costs next to nothing. It protects half of the sensors, and it proves that a 
 | P13 | without nudges nothing is proven live | **Held:** 1 of 4,290 |
 | P14 | same digest twice; every broken copy caught | **Refuted:** 10 of 12 caught. The digests did repeat, from a fresh clone with EPANET built anew (`64588cea0ad0...`, `c7f36daec1f9...`), but only on the same machine |
 | P16 | a second machine: P1 holds, same verdicts, other digests (Amendment 3) | **Held** on all three |
-| P15 | someone else's attackers, a real pump | **NOT RUN** |
+| P15 | someone else's attackers, a real pump | **NOT RUN.** The request for attackers is withdrawn |
 
 Full output: [recordings](../results/PA-REPLAY-001/p1_recordings.txt), [map and predictions](../results/PA-REPLAY-001/map_and_predictions.txt),
 [sabotage](../results/PA-REPLAY-001/sabotage.txt) (0 of 168 live readings pass with a wrong key),
@@ -116,6 +117,9 @@ build: with other compiler flags the same happens here, because a rounding diffe
 tried with five settings on one month, changes nothing. It is my code on somebody else's computer, so the label stays SELF-TESTED
 ([output there](../results/PA-REPLAY-001/second_machine.txt), [map here](../results/PA-REPLAY-001/map_after_repair.txt)).
 
+The 21 days between 98 and 77 are the frozen readings that the repair stopped. The two machines agree on the total and the verdict, not on every row: two of the
+four attackers differ by one (22 and 21, 37 and 38). ChatGPT recounted this from the saved outputs. It did not read the code or rerun the simulation.
+
 The broken copy that survived there lets a frozen reading win by rounding, about once in 1,600 days, so one month caught it only by luck. The check now gives
 frozen readings one rival draw instead of 999. With the hole put back they win 412 of 868, with the repair none.
 
@@ -128,8 +132,8 @@ frozen readings one rival draw instead of 999. With the hole put back they win 4
 
 ## Next (M15)
 
-1. **P15:** attackers written by someone who has not seen this code. The [brief](../experiments/pa_replay_001/ATTACK_BRIEF.md) is all they need, and
-   `attack_run.py` plays them in 20 months that nobody has used. The best place to look for a hole is the on and off times, which leak a little.
+1. **P15 stays NOT RUN.** Withdrawn on 2026-12-23: ChatGPT checks the reported numbers but does not write attacks on water-plant monitoring, and nobody else is
+   asked to. So this defense has only ever been tried by its own author.
 2. **Tanks, registered:** the filter above, new seeds, and sensors from 1 to 10 mm.
 3. **A chain:** if the flows into and out of a tank are proven live, its level can be checked against them. That needs no nudge in the level at all.
 

@@ -1,5 +1,7 @@
 # Write an attacker: brief for PA-REPLAY-001, P15
 
+**Withdrawn 2026-12-23. Nobody is asked to write attackers.** The page is kept only because it was published.
+
 For someone who has **not** read `liveness.py`, `attackers.py` or the results. You need nothing but this page. The defense is frozen in git, so there is
 nothing to keep secret: post your file, and it is run as it is.
 
