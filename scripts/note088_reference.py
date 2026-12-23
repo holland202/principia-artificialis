@@ -326,6 +326,11 @@ def field(value, status=200):
     return {"status": status, "sha256": sha(json.dumps(value).encode()), "value": value}
 
 
+def named(answer, of="title"):
+    """A web answer as it is stored: with the field it holds."""
+    return dict(answer, format="json", field=of)
+
+
 def ids(L, cands):
     return {n: L.entry_id(c["kind"], c["source"]["ref"], c["claim"]) for n, c in cands.items()}
 
@@ -437,6 +442,8 @@ def f_case(name, librarian=None):
     write(raw, s.lib, "ledger.jsonl")
     s.contract["boundary"] = {"lines": 2, "sha256": sha(b"".join(raw.splitlines(keepends=True)[:2]))}
     write(b"this is a guide to the shelf\n", s.root, DOC)
+    for cmd in (["init", "-q"], ["add", DOC]):  # since K1.2 only files that git tracks are read
+        subprocess.run(["git"] + cmd, cwd=s.root, check=True)
     log = os.path.join(s.lib, "policy_log.jsonl")
     kw = {"approved": "2026-12-01T00:00:00Z"}
     if name == "F4":
@@ -536,19 +543,20 @@ def e_cases():
     good_text = "a guide, seen once more\n"
     run = {"key": key(out(SIX)), "rc": 0, "lines": [SIX]}
     honest_text = check("guide", "PASS", file(text=good_text))
-    page = field("Right title")
+    page = named(field("Right title"))
     return {
         "E1": (check("guide", "FAIL", file(skipped="not needed")), "DIVERGENT", check("guide", "FAIL", file(text="nothing here"))),
         "E2": (check("guide", "FAIL", file(rc=0, lines=["a guide"])), "DIVERGENT", check("guide", "FAIL", file(text="nothing here"))),
         "E3": (check("six", "UNREACHABLE", dict(run, unreachable="no answer")), "MALFORMED",
                check("six", "UNREACHABLE", {"key": run["key"], "unreachable": "no answer"})),
         "E4": (check("guide", "FAIL", file(missing=False)), "MALFORMED", check("guide", "FAIL", file(missing=True))),
-        "E5": (check("paper", "PASS", web(**field("Right title", 500))), "MALFORMED", check("paper", "PASS", web(**page))),
+        "E5": (check("paper", "PASS", web(**dict(page, status=500))), "MALFORMED", check("paper", "PASS", web(**page))),
         "E6": (then(honest_text, lambda path: write(read(path).replace(b"once", b"0nce"), path)), "TAMPERED", honest_text),
         "E7": (then(honest_text, os.remove), "MISSING", honest_text),
         "E8": (check("guide", "PASS", file(text="nothing here")), "DIVERGENT", honest_text),
         "E9": (supersede([NINE]), "DIVERGENT", supersede([SEVEN])),
         "E10": (check("paper", "FAIL", web(status=200)), "MALFORMED", check("paper", "FAIL", web(status=404))),
+        "E11": (check("paper", "PASS", web(**dict(page, field="licence"))), "DIVERGENT", check("paper", "PASS", web(**page))),
     }
 
 
@@ -637,16 +645,16 @@ def a_cases(name):
         "A4": (said(line, user={"login": "somebody-else"}), PR, None, 1, "not by holland202"),
         "A5": (said(line, updated_at=T_NOW), PR, None, 1, "edited"),
         "A6": (said(other), PR, None, 1, "no proposal of that name"),
-        "A7": (said("> " + line), PR, None, 1, "0 approval sentences"),
-        "A8": (said("```\n" + line + "\n```"), PR, None, 1, "0 approval sentences"),
-        "A9": (said(line + "\n\n" + other), PR, None, 1, "2 approval sentences"),
+        "A7": (said("> " + line), PR, None, 1, "nothing else"),
+        "A8": (said("```\n" + line + "\n```"), PR, None, 1, "nothing else"),
+        "A9": (said(line + "\n\n" + other), PR, None, 1, "nothing else"),
         "A10": (said(line, created_at="2026-12-23T23:59:59Z", updated_at="2026-12-23T23:59:59Z"), PR, None, 1, "older"),
         "A11": (said(line), PR, grow, 1, "ledger"),
         "A12": (said(line), PR, change(("librarian.py",)), 1, "librarian_sha256"),
         "A13": (None, PR, None, 1, "gone"),
         "A14": (down, PR, None, 2, "could not be read"),
         "A15": (said(line), PR.replace("principia-artificialis", "vacuity_lint.py"), None, 1, "not a link"),
-        "A16": (said(line + " for papers only"), PR, None, 1, "not the sentence"),
+        "A16": (said(line + " for papers only"), PR, None, 1, "nothing else"),
         "A17": (said(line), PR, change(("examiner.py",)), 1, "examiner_sha256"),
         "A17t": (said(line), PR, change(("schema", "note082_fields_3.json")), 1, "table_sha256"),
     }
@@ -923,7 +931,7 @@ def p16(X, librarian=None, tool=None, quiet=False):
         want = {"S0": "ADMIT", "S6": "REJECT_CHECK_FAILED", "C0": "ADMIT"}.get(c, "CHECK UNREACHABLE")
         quiet_too = "MARK-THAT" not in kept if c in ("S1", "S2", "S3", "S4", "S5") else not os.path.exists(ran) if c == "C1" else True
         note(c, got[c] == want and quiet_too and code == 0, "%s; %s" % (got[c], {
-            "S": "private text in the evidence: %s" % ("MARK-THAT" in kept), "C": "the command ran: %s" % os.path.exists(ran)}[c[0]]))
+            "S": "private text in the evidence: %s" % ("MARK-THAT" in kept), "C": "" if c == "C0" else "the command ran: %s" % os.path.exists(ran)}[c[0]]))
 
     # Z: evidence without end
     s = Shelf(b"", 0, librarian).approve()
@@ -1004,12 +1012,24 @@ MUTANTS = [  # registered in note 088
     ("X5 accepts any status", "examiner", [('"status": lambda v: is_int(v) and 200 <= v <= 299', '"status": is_int')]),
     ("T1 accepts an app", "approve", [('if c["app"] is not None:', "if False:")]),
     ("T2 accepts an edit", "approve", [('if not L.is_time(c["created_at"]) or c["updated_at"] != c["created_at"]:', "if False:")]),
-    ("T3 reads quotes", "approve", [('        if re.match(r" {0,3}>| {4}|\\t", line)', '        line = line.lstrip("> ")\n        if re.match(r" {0,3}>| {4}|\\t", line)')]),
+    ("T3 reads quotes", "approve", [("body.strip())", 'body.strip().lstrip("> "))')]),
     ("T4 accepts any account", "approve", [('if c["account"] != ACCOUNT:', "if False:")]),
     ("T5 skips the ledger's length", "approve", [
         ("if L.sha256_hex(canon(today)) != name:", 'if any(today[k] != p[k] for k in p if k not in ("ledger", "contract")):')]),
     ("T6 reads a missing app field as by hand", "approve", [
         ('c.get("performed_via_github_app", {"slug": "not stated"})', 'c.get("performed_via_github_app")')]),
+    # K1
+    ("L12 remembers one answer per page", "librarian", [
+        ('return Observer.key(check), check.get("format", "json"), check.get("field")', 'return Observer.key(check), "json", ""')]),
+    ("L13 reads files git does not track", "librarian", [
+        ('return real if inside and os.path.relpath(real, root) in self._tracked else None,', 'return real,')]),
+    ("L14 runs any command", "librarian", [
+        ('if len(cmd) < 2 or not os.path.basename(cmd[0]).startswith("python") or self._ours(cmd[1])[0] is None:', "if False:")]),
+    ("L15 keeps evidence of any size", "librarian", [("if text is None or len(text) > MAX_EVIDENCE:", "if text is None:")]),
+    ("X6 does not compare the field", "examiner", [
+        ('if ob is not None and "field" in ob and (ob["format"], ob["field"]) != (chk.get("format", "json"), chk.get("field")):', "if False:")]),
+    ("T7 finds the sentence inside a longer comment", "approve", [("m = re.fullmatch(SENTENCE", "m = re.search(SENTENCE")]),
+    ("T8 does not look at the examiner again", "approve", [('now = {"examiner_sha256": L.sha256_hex(read("examiner.py")), ', "now = {")]),
 ]
 
 
@@ -1031,11 +1051,12 @@ def mutants():
         X = from_source(src, "examiner") if where == "examiner" else new_examiner()
         lib = src if where == "librarian" else None
         if where == "approve":
-            runs = [("P10", lambda: p10(X, src, quiet=True))]
+            runs = [("P10", lambda: p10(X, src, quiet=True)), ("P16", lambda: p16(X, None, src, quiet=True))]
         else:
             runs = [("P2", lambda: p2(X, lib, quiet=True)), ("P3", lambda: p3(X, lib, quiet=True)), ("P7", lambda: p7(X, lib, quiet=True))]
             if lib:
-                runs += [("P5", lambda: p5(X, lib, quiet=True)), ("P11", lambda: p11(X, lib, quiet=True, n=2000)), ("P12", lambda: p12(X, lib, quiet=True))]
+                runs += [("P5", lambda: p5(X, lib, quiet=True)), ("P11", lambda: p11(X, lib, quiet=True, n=2000)), ("P12", lambda: p12(X, lib, quiet=True)),
+                         ("P16", lambda: p16(X, lib, None, quiet=True))]
         said_ = [(p, tried(fn)) for p, fn in runs]
         caught = [(p, w) for p, w in said_ if w and not w.startswith("crash")]
         crashed = [(p, w) for p, w in said_ if w.startswith("crash")]

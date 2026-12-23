@@ -5,14 +5,16 @@
   python library/approve.py record URL    read the owner's comment at URL; if it holds the sentence, put the rule in force
   python library/approve.py check         read the comments behind all recorded approvals again
 
-exit 0: done | 1: refused, with the reason (check: a comment was changed or is gone) | 2: GitHub could not be read
+exit 0: done | 1: refused, with the reason (check: a comment was changed or is gone, or the examiner, the field table or the
+contract in use is not the approved one) | 2: GitHub could not be read
 
 A proposal is a file that names the rule, the code of the librarian and the examiner, the field table, the drift fields, who may
 settle a review, and the contract with its boundary. Its own SHA-256 is its name. If anything it names changes, its name no
 longer fits, and the sentence is worth nothing.
 
-Only the owner's own words count: a comment by his account that GitHub says no app posted and nobody edited. GitHub cannot tell
-a person from a script that holds his token. The comment as read is stored beside the policy, so anyone can compare it.
+Only the owner's own words count: a comment by his account that GitHub says no app posted and nobody edited, and that holds the
+sentence and nothing else, so that a longer text he is asked to paste cannot carry it unseen. GitHub cannot tell a person from a
+script that holds his token. The comment as read is stored beside the policy, so anyone can compare it.
 Standard library only. GITHUB_TOKEN is used if it is set.
 Written by Claude (Anthropic, Opus 5.6) at Chad Holland's direction. Self-tested.
 """
@@ -32,7 +34,6 @@ RULE = "strict-1.11"  # note082 Amendment 9; the librarian that applies it is na
 TABLE = os.path.join("schema", "note082_fields_3.json")
 SENTENCE = "I approve library policy "
 COMMENT = re.compile(r"https://github\.com/([\w.-]+/[\w.-]+)/(?:issues|pull)/\d+#issuecomment-(\d+)")
-FENCE = re.compile(r" {0,3}(`{3,}|~{3,})")
 
 
 class Refused(Exception):
@@ -90,26 +91,11 @@ def in_words(p):
 
 
 def approved_name(body):
-    """The name in the one approval sentence that stands alone on a line, outside quotes and code. Refused otherwise."""
-    names, fence = [], ""
-    for line in body.replace("\r\n", "\n").split("\n"):
-        mark = FENCE.match(line)
-        if fence:
-            if mark and mark.group(1).startswith(fence) and line.strip() == mark.group(1):
-                fence = ""
-            continue
-        if mark:
-            fence = mark.group(1)
-            continue
-        if re.match(r" {0,3}>| {4}|\t", line) or "approve library policy" not in line.lower():
-            continue
-        m = re.fullmatch(r"\s*" + SENTENCE + r"([0-9a-f]{64})\s*", line)
-        if not m:
-            raise Refused("this line is close to the sentence, but not the sentence: %s" % line.strip()[:90])
-        names.append(m.group(1))
-    if len(names) != 1:
-        raise Refused("the comment holds %d approval sentences, not one" % len(names))
-    return names[0]
+    """The name in the approval sentence, if the comment is that sentence and nothing else (K1.4)."""
+    m = re.fullmatch(SENTENCE + "([0-9a-f]{64})", body.strip())
+    if not m:
+        raise Refused("the comment must be the sentence and nothing else")
+    return m.group(1)
 
 
 def github(path):
@@ -178,6 +164,21 @@ def record(url, now, get):
     return pid
 
 
+def exchanged():
+    """Which of the examiner, the field table and the contract in use is not the one that the latest approval names (K1.5)."""
+    contract = L.strict_json(read("examiner_contract.json"))
+    log = os.path.join(HERE, contract["policy_log"])
+    if not os.path.exists(log) or not os.path.getsize(log):
+        return []
+    try:
+        latest = L.strict_json(read(contract["policy_log"]).splitlines()[-1])["id"]
+        p = L.strict_json(read("proposals", L.strict_json(read("approvals", latest + ".json"))["proposal"] + ".json"))
+    except (OSError, ValueError, KeyError, TypeError):
+        return ["the approval itself: it is not recorded here"]
+    now = {"examiner_sha256": L.sha256_hex(read("examiner.py")), "table_sha256": L.sha256_hex(read(TABLE)), "contract": contract}
+    return sorted(k for k in now if now[k] != p[k])
+
+
 def check(get):
     """[(policy, VERIFIED | CHANGED | GONE | UNREACHABLE)] for every recorded approval."""
     folder, out = os.path.join(HERE, "approvals"), []
@@ -217,8 +218,11 @@ def main(argv, get=github, now=None):
         states = check(get)
         for pid, state in states:
             print("%s %s" % (pid, state))
-        print("%d recorded approval(s)" % len(states))
-        return 2 if any(s == "UNREACHABLE" for _, s in states) else 1 if any(s != "VERIFIED" for _, s in states) else 0
+        other = exchanged()
+        print("%d recorded approval(s)%s" % (len(states), "; in use, but not what was approved: " + ", ".join(other) if other else ""))
+        if other or any(s in ("CHANGED", "GONE") for _, s in states):
+            return 1
+        return 2 if any(s == "UNREACHABLE" for _, s in states) else 0
     print(__doc__)
     return 2
 

@@ -244,6 +244,16 @@
   },
   "forms": {
    "field": {
+    "field": {
+     "type": "string"
+    },
+    "format": {
+     "one_of": [
+      "json",
+      "atom"
+     ],
+     "type": "string"
+    },
     "parse_error": {
      "optional": true,
      "type": "string"
@@ -303,6 +313,7 @@
    "type": "string"
   },
   "rules": {
+   "field": "semantic: an answer whose format or field is not the check's (format json if the check names none) is DIVERGENT (K1.1)",
    "form_and_check": "semantic: a form the entry's check does not allow is DIVERGENT",
    "shape": "not exactly one of the forms: MALFORMED",
    "skipped": "semantic: DIVERGENT if the pinned rule asks for the observation",

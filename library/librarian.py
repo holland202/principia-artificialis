@@ -57,6 +57,7 @@ TWIN_SUFFIX = " ≠"
 UA = "VeritasLibrary/1.0 (Principia Artificialis note082; https://github.com/holland202/principia-artificialis)"
 REPRODUCE_TIMEOUT = 900
 FETCH_TIMEOUT = 30
+MAX_EVIDENCE = 5000000  # bytes of one stored observation (note088 K1.6)
 
 
 # --------------------------------------------------------------------------
@@ -95,6 +96,7 @@ class Observer:
         self.replay = replay            # dict key -> observation, or None for live
         self.record = record            # dict to fill with observations, or None
         self._cache = {}
+        self._tracked = None
         self._last_arxiv = 0.0
 
     @staticmethod
@@ -106,33 +108,51 @@ class Observer:
             return "file:" + check["path"]
         return t + ":" + check.get("url", "")
 
+    @staticmethod
+    def slot(check):
+        """What one answer is good for. A web page answers differently for each field (note088 K1.1)."""
+        return Observer.key(check), check.get("format", "json"), check.get("field")
+
     def observe(self, check):
-        k = self.key(check)
-        if k in self._cache:
-            return self._cache[k]
+        k, slot = self.key(check), self.slot(check)
+        if slot in self._cache:
+            return self._cache[slot]
         if self.replay is not None:
             obs = self.replay.get(k, {"unreachable": "not in the replay record"})
         else:
             obs = self._live(check)
-        self._cache[k] = obs
+        self._cache[slot] = obs
         if self.record is not None:
             self.record[k] = obs
         return obs
+
+    def _ours(self, path):
+        """(the file's real path or None, is there nothing at this place in the repository). Only a file that git tracks here
+        counts, links followed: what is read or run is published as evidence (note088 K1.2, K1.3)."""
+        if self._tracked is None:
+            p = subprocess.run(["git", "ls-files", "-z"], cwd=self.repo, capture_output=True)
+            self._tracked = set(os.fsdecode(p.stdout).split("\0")) if p.returncode == 0 else set()
+        real, root = os.path.realpath(os.path.join(self.repo, path)), os.path.realpath(self.repo)
+        inside = os.path.commonpath([real, root]) == root
+        return real if inside and os.path.relpath(real, root) in self._tracked else None, inside and not os.path.lexists(real)
 
     def _live(self, check):
         t = check["type"]
         try:
             if t == "reproduce":
                 cmd = list(check["cmd"])
-                if os.path.basename(cmd[0]).startswith("python"):  # Amendment 1: run with this interpreter
-                    cmd[0] = sys.executable
+                if len(cmd) < 2 or not os.path.basename(cmd[0]).startswith("python") or self._ours(cmd[1])[0] is None:
+                    return {"unreachable": "only a Python script that git tracks here is run"}
+                cmd[0] = sys.executable  # Amendment 1: run with this interpreter
                 p = subprocess.run(cmd, cwd=self.repo, capture_output=True, text=True,
                                    timeout=REPRODUCE_TIMEOUT)
                 lines = [ln.strip() for ln in p.stdout.splitlines() if ln.strip()]
                 return {"rc": p.returncode, "lines": lines}
             if t == "file_contains":
-                path = os.path.join(self.repo, check["path"])
-                if not os.path.isfile(path):
+                path, nothing = self._ours(check["path"])
+                if path is None and not nothing:
+                    return {"unreachable": "only a file that git tracks here is read"}
+                if path is None or not os.path.isfile(path):
                     return {"missing": True}
                 with open(path, encoding="utf-8", errors="replace") as f:
                     return {"text": f.read()}
@@ -1157,10 +1177,13 @@ class Evidence:
         self._ids = {}
 
     def keep(self, obs):
+        why = "too large"
         try:
             text = canonical(obs)
-        except (ValueError, TypeError, RecursionError) as e:
-            text = canonical({"key": obs["key"], "unreachable": "what was seen cannot be stored: %s" % type(e).__name__})
+        except (ValueError, TypeError, RecursionError):
+            text, why = None, "not exact in JSON"
+        if text is None or len(text) > MAX_EVIDENCE:
+            text = canonical({"key": obs["key"], "unreachable": "what was seen cannot be stored: " + why})
         name = sha256_hex(text)
         if stored(self.folder, name, ".json") is None:
             os.makedirs(self.folder, exist_ok=True)
@@ -1170,10 +1193,13 @@ class Evidence:
         return name
 
     def observe(self, check):
-        k = Observer.key(check)
-        if k not in self._ids:
-            self._ids[k] = self.keep(dict(self.observer.observe(check), key=k))
-        self.cited = self._ids[k]
+        slot = Observer.slot(check)
+        if slot not in self._ids:
+            seen = dict(self.observer.observe(check), key=slot[0])
+            if "value" in seen:  # of all that the page says, this is one field
+                seen.update(format=slot[1], field=slot[2])
+            self._ids[slot] = self.keep(seen)
+        self.cited = self._ids[slot]
         seen = strict_json(stored(self.folder, self.cited, ".json"))
         del seen["key"]
         return seen

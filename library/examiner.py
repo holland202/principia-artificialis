@@ -17,7 +17,7 @@ Examiner 4 (25bcd0a) is kept in history. Examiner 5 is the repair under C9-C9.5:
 inside the ledger (R8), a second QUARANTINE that gives an id a different entry is IDENTITY_CONFLICT (R9'), and a
 decision cannot rest on a policy-log row written after it (G14), nor can such a prefix raise the count (R10, C9.5 b).
 Examiner 5 (ed42637) is kept in history. Examiner 6 reads what the librarian saw in files and web answers too, under field
-table library/schema/note082_fields_3.json (note 088 D4, a6cf7a4: PROPOSED until Chad Holland approves it): an observation
+table library/schema/note082_fields_3.json (note 088 D4 and K1, 131f7fe: PROPOSED until Chad Holland approves it): an observation
 is exactly one of seven forms, the entry's check decides which are allowed, and one that says nobody looked cannot carry a
 decision for which the rule looks.
 
@@ -40,7 +40,7 @@ from datetime import datetime
 from urllib.parse import urlsplit
 
 VERSION = "examiner 6"
-TABLE_SHA256 = "87eb9c64f876f78df2d763111ff3ecbb10899a0ee9eaeb9a04ec35ba1e7e871c"  # note082-fields/3, transcribed below
+TABLE_SHA256 = "2da1fec501efa0caf7f9d14c47995c408445a770d40cedc66fdba38d821a6205"  # note082-fields/3, transcribed below
 DECISIONS = ("ADMIT", "REJECT", "CHECK", "SUPERSEDE", "RESOLVE")
 EVENTS = ("QUARANTINE",) + DECISIONS
 PINS = {"ADMIT": ("policy", "plog", "obs"), "REJECT": ("policy", "plog", "obs"), "CHECK": ("policy", "plog", "obs"),
@@ -250,7 +250,8 @@ OBS_FORMS = {  # the table's observation section: each form's keys beside "key",
     "run": {"rc": is_int, "lines": lambda v: isinstance(v, list) and all(is_str(x) for x in v)},
     "file": {"text": is_str},
     "no_file": {"missing": lambda v: v is True},
-    "field": {"status": lambda v: is_int(v) and 200 <= v <= 299, "sha256": is_hex64, "value": lambda v: True},
+    "field": {"status": lambda v: is_int(v) and 200 <= v <= 299, "sha256": is_hex64, "value": lambda v: True,
+              "format": lambda v: is_str(v) and v in ("json", "atom"), "field": is_str},
     "gone": {"status": lambda v: is_int(v) and v in (404, 410)},
     "unreachable": {"unreachable": is_str},
     "skipped": {"skipped": is_str},
@@ -691,6 +692,8 @@ class Examiner:
             return "DIVERGENT"
         if ob is not None and obs_form(ob) not in OBS_ALLOWED.get(chk.get("type"), ()):  # a SUPERSEDE's two entries share a check type
             return "DIVERGENT"
+        if ob is not None and "field" in ob and (ob["format"], ob["field"]) != (chk.get("format", "json"), chk.get("field")):
+            return "DIVERGENT"  # another field of the right page (K1.1)
         if k == "RESOLVE":
             if not s["held"] or rec["review"] != s["review"]:
                 return "INVALID_RESOLVE"
