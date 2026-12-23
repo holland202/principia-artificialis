@@ -998,7 +998,7 @@ def p19(librarian=None, quiet=False):
 
 def p21(tool=None, quiet=False):
     ok = {}
-    for case in ("V0", "V1", "V2", "V3", "V4"):
+    for case in ("V0", "V1", "V2", "V3", "V4", "V5"):
         s = approval_shelf(tool)
         lib = s.lib
         _, text = quiet_main(s.A, ["propose"], now=T_PROPOSED)
@@ -1033,6 +1033,16 @@ def p21(tool=None, quiet=False):
             by_hand({"approval_ref": PR[:-1] + "2"}, PR)
         elif case == "V4":
             by_hand({"rule": "older"}, record=False, first=True)
+        elif case == "V5":  # the owner approves a second proposal; then somebody writes the first policy into the log again
+            write(json.dumps({}).encode(), lib, "mutable.json")
+            _, text = quiet_main(s.A, ["propose"], now="2026-12-25T00:00:00Z")
+            second = said(text.strip().splitlines()[-1], created_at="2026-12-25T00:10:00Z", updated_at="2026-12-25T00:10:00Z")
+            answers[PR[:-1] + "3"] = second
+            assert quiet_main(s.A, ["record", PR[:-1] + "3"], get=get, now="2026-12-25T00:20:00Z")[0] == 0
+            assert quiet_main(s.A, ["check"], get=get)[0] == 0, "two proper approvals must pass"
+            old = json.loads(read(lib, "policy_log.jsonl").splitlines()[0])
+            old.update(at="2026-12-26T00:00:00Z", effective_from="2026-12-26T00:00:00Z")
+            write(read(lib, "policy_log.jsonl") + (canon(old) + "\n").encode(), lib, "policy_log.jsonl")
         code, text = quiet_main(s.A, ["check"], get=get)
         ok[case] = code == (0 if case == "V0" else 1)
         if not quiet:

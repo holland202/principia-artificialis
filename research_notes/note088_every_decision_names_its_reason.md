@@ -401,3 +401,6 @@ Suggested by another Claude session on #257 (`named-reasons/claude/003` of 23:47
 | V3 | a policy whose snapshot links to another comment than the recorded one | exit 1 |
 | V4 | an older policy in the log with no recorded comment at all, before a proper one | exit 1 |
 | V0 | nothing; one proper approval | exit 0 |
+
+**K5.1 (appended the same day, before its repair).** One sentence puts a rule in force once. **V5:** an older approved policy is put in force a second time by a hand-written log line, after a newer one replaced it. It passes
+`check` now; it must exit 1. `record` never writes a policy twice, so a policy that stands in the log twice was put there by hand. Planted defect T11, repeats are not noticed, is caught.
