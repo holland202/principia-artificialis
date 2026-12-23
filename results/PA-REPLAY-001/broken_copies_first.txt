@@ -1,0 +1,17 @@
+=== broken copies
+unchanged copy                                 left alone
+only 9 other draws, not 999                    caught: A1 plain recording passes 8.9%; A2 spliced recording passes 9.6%; A3 frozen passes 4.6%; A4 late passes 5.1%; A5 hears t
+better than half of the others is enough       caught: A1 plain recording passes 45.2%; A2 spliced recording passes 45.6%; A3 frozen passes 22.1%; A4 late passes 32.3%; A5 hea
+the sign of the answer is ignored              SURVIVED
+the other draws are empty                      caught: A1 plain recording passes 45.2%; A2 spliced recording passes 45.9%; A3 frozen passes 22.1%; A4 late passes 32.9%; A5 hea
+the judge looks at the nudge of 5 minutes ago  caught: live flows pass only 0%; A4 late passes 17.4%; A5 hears the orders late passes 37.1%; A6 loses
+switches are not taken out                     caught: live flows pass only 32%; A6 loses
+the secret repeats every week                  caught: A1 plain recording passes 13.2%; A2 spliced recording passes 3.4%; A5 hears the orders late passes 1.4%
+a tie counts as live                           caught: A1 plain recording passes 13.6%; A2 spliced recording passes 13.3%; A3 frozen passes 35.9%; A4 late passes 13.3%; A5 hea
+a pump that hardly ran is judged anyway        caught: cannot tell is wrong
+every sensor is tied to the first pump         caught: live flows pass only 21%; A6 loses
+a flow is taken to add up like a tank          caught: A5 hears the orders late passes 15.3%; A6 loses
+the fast and the slow coin are the same        SURVIVED
+
+10 of 12 broken copies caught
+exit 1

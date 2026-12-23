@@ -116,7 +116,9 @@ class Test:
             mine = [s for s, c in enumerate(self.choice) if c[:3] == way]
             sign = np.array([self.choice[s][3] for s in mine])
             for verdict, window in zip(verdicts, shown):
-                fits = (wr @ window[:, mine]) / size[:, None] * sign
+                y = window[:, mine]
+                fits = (wr @ y) / size[:, None] * sign
                 best = fits[1:].max(0)
-                verdict[mine] = np.where(fits[0] > best + 1e-9 * np.abs(best), "live", "no")
+                moves = (y * (compare[name] @ y)).sum(0) > 1e-12 * (y * y).sum(0)  # a frozen reading has no quick changes: only rounding is left to win
+                verdict[mine] = np.where(moves & (fits[0] > best + 1e-9 * np.abs(best)), "live", "no")
         return verdicts

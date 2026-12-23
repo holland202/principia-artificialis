@@ -22,7 +22,8 @@ BREAKS = [
     ("a pump that hardly ran is judged anyway", "            if run.sum() < LEAST:\n                continue\n            draws", "            draws"),
     ("every sensor is tied to the first pump", "best = max(table, key=lambda k: abs(table[k][0][s]))", "best = max((k for k in table if k[0] == 0), key=lambda k: abs(table[k][0][s]))"),
     ("a flow is taken to add up like a tank", '    if kind == "at once":\n        return nudges\n', ""),
-    ("the fast and the slow coin are the same", 'coin(key, "slow", p, h)', 'coin(key, "fast", p, h)'),
+    ("the slow coin is always heads", 'coin(key, "slow", p, h)', "1"),
+    ("a frozen reading may win by rounding", "moves & (fits[0]", "(fits[0]"),
 ]
 
 
@@ -43,6 +44,11 @@ def outcomes(source):
     share = lambda r, n, key="live", of="told", sensors=slice(None): np.array(r[n][key])[sensors].sum() / max(1, np.array(r[n][of])[sensors].sum())  # noqa: E731
     if share(a, "honest", sensors=run.DAILY) < 0.95:
         wrong.append(f"live flows pass only {100 * share(a, 'honest', sensors=run.DAILY):.0f}%")
+    suction = [run.SENSORS.index(n) for n in ("P_J302", "P_J307")]  # these answer with a minus: more speed, less pressure before the pump
+    if share(a, "honest", sensors=suction) < 0.9:
+        wrong.append(f"live suction pressures pass only {100 * share(a, 'honest', sensors=suction):.0f}%")
+    if share(a, "A3 frozen") > 0:
+        wrong.append("a frozen reading passes")
     for n in run.RECORDINGS + ["A5 hears the orders late"]:
         if share(a, n) > 0.01:
             wrong.append(f"{n} passes {100 * share(a, n):.1f}%")
