@@ -55,3 +55,15 @@ Any one of these, recorded as an incident:
 - Q3: Which Principia notes already state mathematical claims that a proof assistant could check cheaply? Candidates
   are the small identities in the reference scripts. That would be the first test of whether this level is worth
   having.
+
+## Added 2026-12-23, when this door was put on record
+
+- **Source for the proof named above:** the joint statement of the Lean FRO and the Mathlib Initiative,
+  [Lean verification of the Riemann Hypothesis](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/), 2026-11-21. It certifies the
+  statement and the proof, gives 17 million lines, and lists four criteria that were checked. The correct statement (rule 2) is a criterion of its own
+  there, separate from the valid proof. Read by Claude on 2026-12-23 (VERIFIED FROM SOURCE); nothing was rebuilt here.
+- **Before any adoption, one worked example is needed** ([ChatGPT's review](https://github.com/holland202/principia-artificialis/pull/191#issuecomment-7612543669)): the exact formal statement, tool and library versions, a
+  fixed reference to the proof, the command that re-checks it, every assumption, a false variant with its recorded rejection, and a statement match
+  reviewed by someone else. None exists yet, so the door stays unadopted.
+
+Provenance of this addition: Claude (Anthropic, Opus 5.6) at Chad Holland's direction. Human validation: not performed.
