@@ -3,7 +3,7 @@
 
   python scripts/whose_turn_broken_copies.py        exit 0: every broken copy is caught and the unchanged copy passes | 1: not
 
-Copy 1 is the defect ChatGPT found on #248. Written by Claude (Anthropic, Opus 5.6), who also wrote the script: SELF-TESTED.
+Copies 1, 4b and 4d are defects ChatGPT found on #248. Written by Claude (Anthropic, Opus 5.6), who also wrote the script: SELF-TESTED.
 """
 import subprocess
 import sys
@@ -13,10 +13,13 @@ from pathlib import Path
 src = Path(__file__).with_name("whose_turn.py").read_text(encoding="utf-8")
 BREAKS = [
     ("0 control: unchanged, must pass", "", ""),
-    ("1 looks for the stop on the first line only (the defect)", "STOP.search(body)", "STOP.match(body)"),
-    ("2 wants the stop in capitals", '[\\W_]*$", re.I | re.M)  # alone', '[\\W_]*$", re.M)  # alone'),
-    ("3 a failed read beats a stop", "    if stopped:\n        print(\"COLLAB STOP is posted", "    if trouble:\n        return 2\n    if stopped:\n        print(\"COLLAB STOP is posted"),
-    ("4 any mention of the words stops", 'STOP = re.compile(r"^[\\W_]*collab[ \\t]+stop[\\W_]*$"', 'STOP = re.compile(r"collab[ \\t]+stop"'),
+    ("1 looks for the stop on the first line only", 'STOP.search(p.get("body") or "")', 'STOP.match(p.get("body") or "")'),
+    ("2 wants the stop in capitals", 'STOP = re.compile(r"^[\\W_]*collab(?:[^\\w\\r\\n]|_)*stop[\\W_]*$", re.I | re.M)', 'STOP = re.compile(r"^[\\W_]*COLLAB(?:[^\\w\\r\\n]|_)*STOP[\\W_]*$", re.M)'),
+    ("3 a failed read beats a stop", '    if stops:\n        print("COLLAB STOP is posted', '    if trouble:\n        return 2\n    if stops:\n        print("COLLAB STOP is posted'),
+    ("4 any mention of the words stops", 'STOP = re.compile(r"^[\\W_]*collab(?:[^\\w\\r\\n]|_)*stop[\\W_]*$"', 'STOP = re.compile(r"collab(?:[^\\w\\r\\n]|_)*stop"'),
+    ("4b knows only the plain space and the tab", "collab(?:[^\\w\\r\\n]|_)*stop", "collab[ \\t]+stop"),
+    ("4c a stop expires with the item it stands on", "for p in items + comments if", "for p in items + [c for c in comments if int(c['issue_url'].rsplit('/', 1)[1]) in open_items] if"),
+    ("4d a stop expires after a while", '"issues/comments"))', '"issues/comments?since=2026-10-24T00:00:00Z"))'),
     ("5 a failed read is nothing to do", "        print(trouble, file=sys.stderr)\n        return 2", "        return 10"),
     ("6 no notes at all is nothing to do", 'raise ValueError("no note at all, and there is always at least the hub")', "return 10"),
     ("7 does not read Duet's short header", "|(duet))/", "|(never))/"),

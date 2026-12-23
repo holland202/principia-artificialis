@@ -9,7 +9,10 @@ The rule: on each line of work the newest note decides, and its `next:` field na
 `note: <line>/<claude|chatgpt|duet>/<number>` (Duet may write `note: duet/<number>`) and sit in comments or in a pull request's description. Closed items
 are skipped. A request in plain prose has no header and is not seen: those pull requests are listed by number at the end.
 
-exit 0: something waits on you (or the self-test passed) | 10: nothing waits on you | 11: Chad stopped the collaboration
+COLLAB STOP alone on a line of any comment stops everything until that comment is deleted. It never expires, and closing or merging the item it stands on
+does not lift it. All comments are therefore read each time, seven requests today. If one page cannot be read, the answer is exit 2, not silence.
+
+exit 0: something waits on you (or the self-test passed) | 10: nothing waits on you | 11: Chad stopped the collaboration (with the link)
 exit 2: GitHub could not be read. That is never "nothing to do" (1: the self-test failed)
 
 Standard library only. No login needed for a public repo; GITHUB_TOKEN is used if it is set. It only reads.
@@ -25,14 +28,14 @@ import re
 import sys
 import urllib.error
 import urllib.request
-from datetime import datetime, timedelta, timezone
 
 REPOS = ("holland202/principia-artificialis", "holland202/vacuity_lint.py")  # the hub first; public repositories only
 NOTE = re.compile(r"^\W*note:\s*\"?(?:([\w.\-]+)/(claude|chatgpt|duet)|(duet))/([\w.\-]+)", re.I | re.M)
 FIELD = r"^\s*{}:\s*(.+?)\s*$"
 # a name counts when it opens a clause: "Claude, rerun B", "Owner: resume; ChatGPT: grade it"
 WHO = re.compile(r"(?:^|[;.]\s+|\bthen\s+|\band\s+)\W*(claude(?! duet)|chatgpt|duet|chad|owner)\b", re.I)
-STOP = re.compile(r"^[\W_]*collab[ \t]+stop[\W_]*$", re.I | re.M)  # alone on any line, however it is typed on a phone: a false stop is cheap, a missed one is not
+# alone on any line, however it is typed on a phone, with any kind of space between the words: a false stop is cheap, a missed one is not
+STOP = re.compile(r"^[\W_]*collab(?:[^\w\r\n]|_)*stop[\W_]*$", re.I | re.M)
 
 
 def field(text, name):
@@ -41,16 +44,16 @@ def field(text, name):
 
 
 def turns(items, comments):
-    """items: open issues and PRs. comments: any order. Returns (stopped, rows newest first, numbers of open items without any note)."""
+    """items: open issues and PRs. comments: all of them, any order. Returns (links to a stop, rows newest first, open items without any note)."""
     open_items = {i["number"]: i for i in items}
     posts = [(i["created_at"], i["number"], i.get("body") or "", i["html_url"], True) for i in items]
     for c in comments:
         number = int(c["issue_url"].rsplit("/", 1)[1])
         if number in open_items:
             posts.append((c["created_at"], number, c.get("body") or "", c["html_url"], False))
-    newest, stopped, noted = {}, False, set()
+    stops = [p["html_url"] for p in items + comments if STOP.search(p.get("body") or "")]  # also where the item is closed by now
+    newest, noted = {}, set()
     for at, number, body, url, description in sorted(posts):
-        stopped = stopped or bool(STOP.search(body))
         m = NOTE.search(body if description else body[:400])  # a comment opens with its header; a description may carry it anywhere
         if m:
             newest[(m.group(1) or "duet").lower()] = (at, number, (m.group(2) or "duet").lower(), m.group(4), body, url)
@@ -63,7 +66,7 @@ def turns(items, comments):
             named = ["unclear"]  # say so, never guess
         rows.append({"line": line, "at": at, "number": number, "by": f"{author} {seq}", "waits_on": named or ["nobody"],
                      "verdict": field(body, "verdict"), "next": text or "(this note has no next: field)", "url": url})
-    return stopped, sorted(rows, key=lambda r: r["at"], reverse=True), sorted(set(open_items) - noted)
+    return stops, sorted(rows, key=lambda r: r["at"], reverse=True), sorted(set(open_items) - noted)
 
 
 def get(repo, path):
@@ -74,10 +77,10 @@ def get(repo, path):
         return json.load(reply)
 
 
-def pages(repo, path, limit=20):
+def pages(repo, path, limit=100):
     found = []
     for page in range(1, limit + 1):
-        part = get(repo, f"{path}&per_page=100&page={page}")
+        part = get(repo, f"{path}{'&' if '?' in path else '?'}per_page=100&page={page}")
         found += part
         if len(part) < 100:
             return found
@@ -113,16 +116,18 @@ def selftest():
     def waits(items, comments, line):
         return next((r["waits_on"] for r in turns(items, comments)[1] if r["line"] == line), None)
 
-    def code(body, me="claude", broken=()):
-        """The exit code when the hub holds one comment with this body. broken: paths that cannot be read."""
+    def code(body, me="claude", broken=(), extra=()):
+        """The exit code when the hub holds one comment with this body. broken: paths that cannot be read. extra: more comments."""
         def read(repo, path):
             if any(b in f"{repo}/{path}" for b in broken):
                 raise OSError("no network")
             if repo != REPOS[0]:
                 return []
-            return [item(1)] if "state=open" in path else [{**says(1, 2, "a", "chatgpt", "1", ""), "body": body}]
+            if "since" in path:
+                raise AssertionError("a stop must not expire, so comments are read without a time limit")
+            return [item(1)] if "state=open" in path else [{**says(1, 2, "a", "chatgpt", "1", ""), "body": body}, *extra]
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-            return look(read, me, "")
+            return look(read, me)
 
     note = "note: a/chatgpt/001\nnext: Claude, test it"
     one = [item(1)]
@@ -147,6 +152,10 @@ def selftest():
         ("a stop on the second line, under a valid note: exit 11", code(note + "\nCOLLAB STOP") == 11),
         ("a stop on the second line, without any note: exit 11", code("hold\nCOLLAB STOP") == 11),
         ("a stop as a phone types it: exit 11", code("Hold on.\n\n**Collab stop.**\r\nThanks") == 11),
+        ("a stop with any kind of space in it: exit 11", {code(f"COLLAB{s}STOP") for s in ("\u00a0", "\u202f", "\u2009", "\u3000", "\u200b", "  ", "\t", "-", "")} == {11}),
+        ("the two words on two lines are not a stop", code(note + "\nCOLLAB\nSTOP") == 0),
+        ("a stop from years ago still holds: exit 11", code(note, extra=[{**says(1, 1, "a", "claude", "1", ""), "created_at": "2020-01-01T00:00:00Z", "body": "COLLAB STOP"}]) == 11),
+        ("a stop on an item that is closed by now still holds: exit 11", code(note, extra=[{**says(77, 1, "a", "claude", "1", ""), "body": "COLLAB STOP"}]) == 11),
         ("a stop is obeyed when the other repository cannot be read", code("COLLAB STOP", broken=[REPOS[1]]) == 11),
         ("talking about the stop word does not stop", code(note + "\nChad can post COLLAB STOP here.\nnot COLLAB STOP") == 0),
         ("something waits on you: exit 0", code(note) == 0),
@@ -170,22 +179,22 @@ def selftest():
     return 0 if good == len(checks) else 1
 
 
-def look(read, me, since):
+def look(read, me):
     """read(repo, path) gives a list. Prints the answer and returns the exit code. A stop that was seen beats everything, a failed read included."""
-    stopped, rows, silent, trouble = False, [], [], ""
+    stops, rows, silent, trouble = [], [], [], ""
     try:
         for repo in REPOS:
             short = "" if repo == REPOS[0] else repo.split("/")[1]
-            halt, found, quiet = turns(read(repo, "issues?state=open"), read(repo, f"issues/comments?since={since}"))
-            stopped = stopped or halt
+            halt, found, quiet = turns(read(repo, "issues?state=open"), read(repo, "issues/comments"))
+            stops += halt
             rows += [dict(r, line=f"{short}: {r['line']}" if short else r["line"]) for r in found]
             silent += [f"{short}#{n}" for n in quiet]
             if not found and not short:
                 raise ValueError("no note at all, and there is always at least the hub")
     except (OSError, ValueError, KeyError, urllib.error.URLError) as why:
         trouble = f"COULD NOT READ GITHUB: {why}. This says nothing about whose turn it is."
-    if stopped:
-        print("COLLAB STOP is posted on an open item. Do nothing until it is lifted.")
+    if stops:
+        print("COLLAB STOP is posted. Do nothing until Chad deletes it: " + " ".join(stops))
         return 11
     if trouble:
         print(trouble, file=sys.stderr)
@@ -201,12 +210,11 @@ def look(read, me, since):
 def main():
     p = argparse.ArgumentParser(description="Whose turn is it on the shared work?")
     p.add_argument("--me", choices=["claude", "chatgpt", "duet", "chad"])
-    p.add_argument("--days", type=int, default=60, help="how far back to read comments (default 60)")
     p.add_argument("--selftest", action="store_true")
     a = p.parse_args()
     if a.selftest:
         return selftest()
-    return look(pages, a.me, (datetime.now(timezone.utc) - timedelta(days=a.days)).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    return look(pages, a.me)
 
 
 if __name__ == "__main__":
