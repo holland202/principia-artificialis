@@ -9,7 +9,8 @@ notice, and whether two new checks catch the rest.
 ## Ground rules
 
 - **Change nothing** under `pa/` or `sv/`. Put your own files in a new folder.
-- **Report only.** No fixes, commits, merges, posts or messages to anyone. No network is needed.
+- **Report only.** Post your report as a comment on this study's pull request if you can reach GitHub. Otherwise give it to
+  Chad. Nothing else: no fixes, commits, merges or messages to anyone. The runs need no network.
 - **Paste raw output.** If a step cannot run, write NOT RUN and say why.
 - **Do not write blind test cases in this chat.** You will have seen the rules, so they could not be used.
 - **Do not add model runs.** The events are a script, and this study makes no claim about how any AI behaves.

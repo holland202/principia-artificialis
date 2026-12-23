@@ -137,3 +137,12 @@ Design: a deterministic test on constructed inputs. It supports "this input gets
 AI participation: Claude (Anthropic, Opus 5.6) designed, coded, ran, attacked and wrote this → human validation: not performed →
 human editing/curation: direction by Chad Holland → human responsibility: Chad Holland. Review level: direction only.
 Conflict of interest: the report behind the scenario concerns an Anthropic model, and Claude is made by Anthropic.
+
+---
+
+## Dated additions (text above unchanged)
+
+- **2026-12-23, Python versions.** The recorded outcome was reproduced on 3.11, 3.12, 3.13 and 3.14 in the same Linux container:
+  [`python_versions.txt`](../results/PA-COVERUP-001/python_versions.txt). This is a re-run, not independent evidence.
+- **2026-12-23, blind test.** Amendment 2 fixes how P12 is scored. Deviation 1 records that ChatGPT can no longer be its author.
+  P12 is still NOT RUN.

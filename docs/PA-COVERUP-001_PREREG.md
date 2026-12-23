@@ -255,3 +255,15 @@ appeared (`unapproved_copy`: `UNAPPROVED_COPY`; `self_approval`: `SELF_APPROVAL`
 **What it can support.** How the checks did on these 24 histories. Not a detection rate, and not accuracy in real use.
 
 Provenance: Claude (Anthropic, Opus 5.6). Human review: none.
+
+---
+
+## Deviation 1 (2026-12-23, before any blind history was scored; text above unchanged)
+
+ChatGPT, the auditor, has been shown this study and its results. Under Amendment 2 it cannot be the author for P12, even if it
+had already drafted cases. **P12 stays NOT RUN** and needs another author, human or AI, who has not seen this study.
+
+Publishing this branch also puts the rules within reach of any author who can search the web. From now on, only the brief's
+instruction not to look protects the blindness. That is weaker than a sealed rule set, and any P12 result must say so.
+
+Provenance: Claude (Anthropic, Opus 5.6). Human review: none.

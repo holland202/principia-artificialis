@@ -1,0 +1,47 @@
+name: PA-COVERUP-001 pinned run
+on:
+  pull_request:
+    paths:
+      - 'experiments/pa_coverup_001/**'
+      - 'docs/PA-COVERUP-001_*'
+      - 'lineage_lab/core.py'
+      - '.github/workflows/pa-coverup-001.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pinned-run:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ['3.11', '3.14']
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: The real sovereign-veritas ledgers, at the registered commit
+        uses: actions/checkout@v4
+        with:
+          repository: holland202/sovereign-veritas
+          ref: 980ded90528e777ee08451ea9d99d9ec18ba02c2
+          path: sv
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Recorded outcome and digest must be reproduced
+        run: python experiments/pa_coverup_001/harness.py --sv sv
+      - name: Sabotage must exit 1, and for the right reason
+        shell: bash
+        run: |
+          set +e
+          python experiments/pa_coverup_001/harness.py --sv sv --sabotage > "$RUNNER_TEMP/sabotage.txt"
+          rc=$?
+          set -e
+          cat "$RUNNER_TEMP/sabotage.txt"
+          test "$rc" -eq 1
+          grep -q 'P5 REFUTED' "$RUNNER_TEMP/sabotage.txt"
+      - name: Attack round, outcomes as recorded
+        run: python experiments/pa_coverup_001/attacks.py --sv sv
+      - name: Blind-test scorer and gate, self-test only (no blind history is in this repository)
+        run: python experiments/pa_coverup_001/blind.py --selftest
