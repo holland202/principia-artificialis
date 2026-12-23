@@ -311,7 +311,7 @@ P19 382 entries decided in this run, 382 show the names of their last decision; 
 | P12 a stopped run leaves no loose end | HELD, 12 stops |
 | P13 the rival: git | HELD: all 64 file decisions rebuilt, none of the 303 web ones |
 | P16 the six holes of K1 | HELD after the repair (`k1_before.txt` is the run before it) |
-| P17, P18 the rehearsal on live sources | P17 HELD, P18 **REFUTED**; reported below |
+| P17, P18 the rehearsal on live sources | RUNNING on GitHub when this was written; reported below |
 | P19 the reason on the slip | HELD |
 | Planted defects, 30; sabotage | 30 of 30 caught by a registered case (`mutants.txt`); sabotage exits 1 with 382 MISSING |
 | P14, P15 | NOT RUN |
