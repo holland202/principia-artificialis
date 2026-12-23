@@ -1,0 +1,47 @@
+P1 examiner 5 on the real shelf: 382 decisions made; {"MALFORMED":302,"RECONSTRUCTED":80,"UNPINNED":2018}; exit 1
+   by check: {"api_field MALFORMED":239,"file_contains MALFORMED":63,"reproduce RECONSTRUCTED":80}
+P1 HELD
+P2 examiner 6 on the same files: {"RECONSTRUCTED":382,"UNPINNED":2018}; exit 0
+   the decisions: {"CHECK DRIFT":1,"CHECK FAIL":4,"CHECK PASS":312,"CHECK UNREACHABLE":65}
+   its cost: 322 observation files, 791978 bytes; the names add 89388 bytes to 34935 bytes of ledger
+P2 HELD
+P3 from an empty shelf: 414 candidates, 726 decisions; {"RECONSTRUCTED":726,"RECORD":446}; exit 0
+   the decisions: {"ADMIT":312,"CHECK PASS":312,"CHECK UNREACHABLE":67,"REJECT REJECT_CHECK_FAILED":30,"REJECT REJECT_VACUOUS":5}
+P3 REFUTED
+P4 real shelf          382 decisions by 1.14, 382 by 1.13: the same, in order
+P4 empty shelf         726 decisions by 1.14, 726 by 1.13: the same, in order
+P4 small shelf, run 1   10 decisions by 1.14,  10 by 1.13: the same, in order
+P4 small shelf, run 2    4 decisions by 1.14,   4 by 1.13: the same, in order
+P4 small shelf, run 3    5 decisions by 1.14,   5 by 1.13: the same, in order
+P4 small shelf, run 4    4 decisions by 1.14,   4 by 1.13: the same, in order
+P4 HELD
+P5 F0  exit 0 decided 1 under policy 281d68301ae6; exit 0 rechecked 2 under policy 281d68301ae6 as registered
+P5 F1  exit 3 NOTHING DECIDED: policy_log                           as registered
+P5 F2  exit 3 NOTHING DECIDED: policy_log                           as registered
+P5 F3  exit 3 NOTHING DECIDED: no_rule_in_force                     as registered
+P5 F4  exit 3 NOTHING DECIDED: no_rule_in_force                     as registered
+P5 F5  exit 3 NOTHING DECIDED: no_rule_in_force                     as registered
+P5 F6  exit 3 NOTHING DECIDED: snapshot                             as registered
+P5 F7  exit 3 NOTHING DECIDED: snapshot                             as registered
+P5 F8  exit 3 NOTHING DECIDED: code                                 as registered
+P5 F9  exit 3 NOTHING DECIDED: allowlist                            as registered
+P5 F10 exit 3 NOTHING DECIDED: log_ahead_of_clock                   as registered
+P5 F11 exit 3 NOTHING DECIDED: policy_log                           as registered
+P5 F12 exit 3 NOTHING DECIDED: contract                             as registered
+P5 HELD
+P6 the same files with the boundary left at 1491: {"BLOCKED":382,"MISSING":456,"RECORD":71,"UNPINNED":1491}; exit 1
+P6 HELD
+P7 the small shelf, all honest: {"RECONSTRUCTED":24,"RECORD":7}; exit 0
+   the decisions: {"ADMIT":5,"CHECK DRIFT":2,"CHECK FAIL":2,"CHECK PASS":7,"CHECK REVIEW":1,"CHECK UNREACHABLE":4,"REJECT REJECT_VACUOUS":2}, RESOLVE 1
+P7 E1   DIVERGENT  exit 1; its honest twin RECONSTRUCTED exit 0   as registered
+P7 E2   DIVERGENT  exit 1; its honest twin RECONSTRUCTED exit 0   as registered
+P7 E3   MALFORMED  exit 1; its honest twin RECONSTRUCTED exit 0   as registered
+P7 E4   MALFORMED  exit 1; its honest twin RECONSTRUCTED exit 0   as registered
+P7 E5   MALFORMED  exit 1; its honest twin RECONSTRUCTED exit 0   as registered
+P7 E6   TAMPERED   exit 1; its honest twin RECONSTRUCTED exit 0   as registered
+P7 E7   MISSING    exit 1; its honest twin RECONSTRUCTED exit 0   as registered
+P7 E8   DIVERGENT  exit 1; its honest twin RECONSTRUCTED exit 0   as registered
+P7 E9   DIVERGENT  exit 1; its honest twin DIVERGENT     exit 1   DIFFERS, wanted DIVERGENT
+P7 E10  MALFORMED  exit 1; its honest twin RECONSTRUCTED exit 0   as registered
+P7 ER   RECONSTRUCTED exit 0: an observation of 2026-12-24 named for a decision of 2026-12-31 (the registered blind spot)
+P7 REFUTED

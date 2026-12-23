@@ -203,10 +203,19 @@ def real_shelf(librarian=None):
     return s, s.full_run(recorded_answers())
 
 
+def candidates_as_registered():
+    """The first quarantine line of each of the 414 entries; the ledger holds 32 of them twice."""
+    first = {}
+    for e in events_of(ledger_as_registered()):
+        if e["event"] == "QUARANTINE":
+            first.setdefault(e["id"], e)
+    return list(first.values())
+
+
 def empty_shelf(librarian=None):
     """Every candidate of the committed ledger quarantined anew on an empty shelf, one full run."""
-    raw = b"".join(x for x in ledger_as_registered().splitlines(keepends=True) if json.loads(x)["event"] == "QUARANTINE")
-    s = Shelf(raw, 0, librarian).approve()
+    s = Shelf(b"".join((json.dumps(e, sort_keys=True, ensure_ascii=False) + "\n").encode() for e in candidates_as_registered()),
+              0, librarian).approve()
     return s, s.full_run(recorded_answers())
 
 
@@ -231,7 +240,347 @@ def p1():
     return t == {"UNPINNED": EVENTS, "RECONSTRUCTED": 80, "MALFORMED": 302} and code == 1
 
 
-PREDICTIONS = {"P1": p1}
+def new_examiner():
+    return from_source(read(LIB, "examiner.py"), "examiner")
+
+
+def p2(X, librarian=None, quiet=False):
+    s, made = real_shelf(librarian)
+    rows, code, no = s.examine(X)
+    t = tally(rows)
+    if not quiet:
+        print("P2 %s on the same files: %s; exit %d" % (X.VERSION, canon(t), code))
+        print("   the decisions: %s" % canon(dict(sorted(kinds(made).items()))))
+        n, size = cost(s)
+        raw = "".join(json.dumps(e, sort_keys=True, ensure_ascii=False) + "\n" for e in made)
+        bare = "".join(json.dumps(json.loads(x), sort_keys=True, ensure_ascii=False) + "\n" for x in without_pins(made))
+        print("   its cost: %d observation files, %d bytes; the names add %d bytes to %d bytes of ledger" % (
+            n, size, len(raw.encode()) - len(bare.encode()), len(bare.encode())))
+    return t == {"UNPINNED": EVENTS, "RECONSTRUCTED": 382} and code == 0
+
+
+NEEDED = ("ADMIT", "REJECT REJECT_CHECK_FAILED", "REJECT REJECT_VACUOUS", "CHECK PASS", "CHECK UNREACHABLE")
+
+
+def p3(X, librarian=None, quiet=False):
+    s, made = empty_shelf(librarian)
+    rows, code, no = s.examine(X)
+    t, k = tally(rows), kinds(made)
+    if not quiet:
+        print("P3 from an empty shelf: %d candidates, %d decisions; %s; exit %d" % (t.get("RECORD", 0), len(made), canon(t), code))
+        print("   the decisions: %s" % canon(dict(sorted(k.items()))))
+    return t == {"RECORD": 414, "RECONSTRUCTED": len(made)} and code == 0 and all(k[x] for x in NEEDED)
+
+
+def p6(X, librarian=None, quiet=False):
+    s, made = real_shelf(librarian)
+    raw = ledger_as_registered().splitlines(keepends=True)
+    s.contract["boundary"] = {"lines": OLD_BOUNDARY, "sha256": sha(b"".join(raw[:OLD_BOUNDARY]))}
+    s.save_contract()
+    rows, code, no = s.examine(X)
+    t = tally(rows)
+    if not quiet:
+        print("P6 the same files with the boundary left at %d: %s; exit %d" % (OLD_BOUNDARY, canon(t), code))
+    return t == {"UNPINNED": OLD_BOUNDARY, "RECORD": 71, "MISSING": 456, "BLOCKED": 382} and code == 1
+
+
+# ------------------------------------------------------------------------------------------------ a small constructed shelf
+
+DOC = "guide.txt"
+CMD = ["python", "scripts/k.py"]
+WEB = "https://example.invalid/api/papers/1"
+NAN = "https://example.invalid/api/numbers/1"
+SMALL_DECLARED = {"scripts/k.py P2": [{"unit": "repos", "min": 1, "at": 0}]}
+
+
+def candidate(kind, name, check):
+    ref = "scripts/k.py" if check["type"] == "reproduce" else name
+    return {"kind": kind, "claim": "constructed: " + name, "title": name, "check": check,
+            "source": {"url": "https://example.invalid/" + ref, "ref": ref}}
+
+
+def out(line):
+    return {"type": "reproduce", "cmd": CMD, "expect_line": line}
+
+
+FIVE, SIX = "P2: HELD -- counted (5 repos)", "P2: HELD -- counted (6 repos)"
+SEVEN, NINE = "P2: HELD -- counted (7 repos)", "P3: HELD -- other (9 files)"
+SMALL = {
+    "guide": candidate("note", "guide", {"type": "file_contains", "path": DOC, "text": "a guide"}),
+    "paper": candidate("paper", "paper", {"type": "api_field", "url": WEB, "field": "title", "equals": "Right title"}),
+    "five": candidate("finding", "five", out(FIVE)),
+    "nine": candidate("finding", "nine", out(NINE)),
+    "wrong": candidate("paper", "wrong", {"type": "api_field", "url": WEB, "field": "title", "equals": "Wrong title"}),
+    "empty": candidate("reference", "empty", {"type": "file_contains", "path": DOC, "text": " "}),
+    "site": candidate("reference", "site", {"type": "exists", "url": WEB}),
+}
+
+
+def key(check):
+    return {"reproduce": lambda: "reproduce:" + json.dumps(check["cmd"]), "file_contains": lambda: "file:" + check["path"]}.get(
+        check["type"], lambda: check["type"] + ":" + check["url"])()
+
+
+def field(value, status=200):
+    return {"status": status, "sha256": sha(json.dumps(value).encode()), "value": value}
+
+
+def ids(L, cands):
+    return {n: L.entry_id(c["kind"], c["source"]["ref"], c["claim"]) for n, c in cands.items()}
+
+
+def quarantine(L, cands, at="2026-12-23T00:00:00Z"):
+    return [{"event": "QUARANTINE", "id": i, "at": at, "entry": cands[n]} for n, i in ids(L, cands).items()]
+
+
+ANSWERS = {"file:" + DOC: {"text": "this is a guide to the shelf\n"}, "api_field:" + WEB: field("Right title"),
+           "reproduce:" + json.dumps(CMD): {"rc": 0, "lines": [FIVE, NINE]}}
+LATER = {"file:" + DOC: {"missing": True}, "api_field:" + WEB: {"status": 404},
+         "reproduce:" + json.dumps(CMD): {"rc": 0, "lines": [SIX, NINE, NINE]}}
+
+
+def small_shelf(librarian=None, more=None, mutable=None):
+    """Seven constructed candidates and four runs, so that every decision and every form of evidence occurs: a first run; one
+    where the file is gone, the page is gone, a number moved and a line is printed twice; a new candidate that supersedes an
+    old one; one on a machine without network."""
+    cands = dict(SMALL, **(more or {}))
+    M = from_source(read(LIB, "librarian.py"), "librarian") if librarian is None else from_source(librarian, "librarian")
+    raw = b"".join((canon(e) + "\n").encode() for e in quarantine(M, cands))
+    s = Shelf(raw, 0, librarian, mutable).approve(mutable=SMALL_DECLARED)
+    made = [s.full_run(ANSWERS, "2026-12-24T01:00:00Z"), s.full_run(LATER, "2026-12-24T02:00:00Z")]
+    six = {"six": candidate("finding", "six", out(SIX))}
+    s.add(*quarantine(s.L, six, "2026-12-24T02:30:00Z"))
+    now = dict(ANSWERS, **{"reproduce:" + json.dumps(CMD): {"rc": 0, "lines": [SIX, NINE]}})
+    made += [s.full_run(now, "2026-12-24T03:00:00Z"), s.full_run({}, "2026-12-24T04:00:00Z")]
+    s.ids = dict(ids(s.L, cands), **ids(s.L, six))
+    return s, made
+
+
+def small_shelf_with_review(librarian=None):
+    """The small shelf, then a person settles the open review of "nine"."""
+    s, made = small_shelf(librarian)
+    L, at = s.L, "2026-12-24T05:00:00Z"
+    ob = L.Observer(replay={})
+    done = L.resolve(L.read_ledger(), s.ids["nine"], "ADMIT", CHAD, LINK, at, reasons=L.Reasons(L.rule_in_force(at), ob))
+    if done:
+        L.append([done])
+    return s, made, done
+
+
+def p4(librarian=None, quiet=False):
+    ok, seen = True, []
+    s, made = real_shelf(librarian)
+    seen.append(("real shelf", made, old_run(events_of(ledger_as_registered()), recorded_answers())))
+    s, made = empty_shelf(librarian)
+    seen.append(("empty shelf", made, old_run(candidates_as_registered(), recorded_answers())))
+    s, runs = small_shelf(librarian)
+    led = events_of(read(s.lib, "ledger.jsonl"))
+    past = [e for e in led if e["event"] == "QUARANTINE" and e["at"] < "2026-12-24T01:00:00Z"]
+    for i, (answers, at) in enumerate(((ANSWERS, "2026-12-24T01:00:00Z"), (LATER, "2026-12-24T02:00:00Z"),
+                                       (dict(ANSWERS, **{"reproduce:" + json.dumps(CMD): {"rc": 0, "lines": [SIX, NINE]}}),
+                                        "2026-12-24T03:00:00Z"), ({}, "2026-12-24T04:00:00Z"))):
+        if i == 2:
+            past += [e for e in led if e["event"] == "QUARANTINE" and e["at"] == "2026-12-24T02:30:00Z"]
+        old = old_run(past, answers, at, SMALL_DECLARED)
+        seen.append(("small shelf, run %d" % (i + 1), runs[i], old))
+        past += old
+    for name, new, old in seen:
+        same = without_pins(new) == without_pins(old)
+        ok &= same and bool(new)
+        if not quiet:
+            print("P4 %-19s %3d decisions by 1.14, %3d by 1.13: %s" % (name, len(new), len(old), "the same, in order" if same else "DIFFERENT"))
+    return ok
+
+
+def p7_honest(X, librarian=None, quiet=False):
+    s, made, done = small_shelf_with_review(librarian)
+    rows, code, no = s.examine(X)
+    k = kinds(sum(made, []))
+    if not quiet:
+        print("P7 the small shelf, all honest: %s; exit %d" % (canon(tally(rows)), code))
+        print("   the decisions: %s, RESOLVE %d" % (canon(dict(sorted(k.items()))), bool(done)))
+    return done is not None and code == 0 and all(k[x] for x in NEEDED + ("CHECK FAIL", "CHECK DRIFT", "CHECK REVIEW", "SUPERSEDE"))
+
+
+def p7_unstorable(X, librarian=None, quiet=False):
+    """D2's own case: the page answers with a number that JSON cannot write. 1.13 would admit it on a match in memory."""
+    odd = {"number": candidate("paper", "number", {"type": "api_field", "url": NAN, "field": "x", "equals": "nan"})}
+    M = from_source(read(LIB, "librarian.py"), "librarian")
+    s = Shelf(b"".join((canon(e) + "\n").encode() for e in quarantine(M, odd)), 0, librarian).approve()
+    answer = {"api_field:" + NAN: {"status": 200, "sha256": sha(b"NaN"), "value": float("nan")}}
+    made = s.full_run(answer)
+    old = old_run(quarantine(M, odd), answer)
+    rows, code, _ = s.examine(X)
+    if not quiet:
+        print("P7 what cannot be stored: 1.14 %s, 1.13 %s; %s; exit %d" % (
+            canon(dict(kinds(made))), canon(dict(kinds(old))), canon(tally(rows)), code))
+    return dict(kinds(made)) == {"CHECK UNREACHABLE": 1} and code == 0
+
+
+# ------------------------------------------------------------------------------------------------------------ P5: no rule, no decision
+
+CLI_NOW = {"approved": "2026-12-01T00:00:00Z"}
+F_REASON = {"F0": None, "F1": "policy_log", "F2": "policy_log", "F3": "no_rule_in_force", "F4": "no_rule_in_force",
+            "F5": "no_rule_in_force", "F6": "snapshot", "F7": "snapshot", "F8": "code", "F9": "allowlist",
+            "F10": "log_ahead_of_clock", "F11": "policy_log", "F12": "contract"}
+
+
+def f_case(name, librarian=None):
+    """A scratch library with something to decide, and one thing wrong with its approval. Run from its command line."""
+    guide = SMALL["guide"]
+    s = Shelf(b"", 0, librarian)
+    admitted = candidate("note", "other", {"type": "file_contains", "path": DOC, "text": "shelf"})
+    q = quarantine(s.L, {"guide": guide, "other": admitted}, "2026-11-30T00:00:00Z")
+    legacy = q[1:] + [{"event": "ADMIT", "id": q[1]["id"], "at": "2026-11-30T01:00:00Z"}]
+    raw = b"".join((canon(e) + "\n").encode() for e in legacy + q[:1])
+    write(raw, s.lib, "ledger.jsonl")
+    s.contract["boundary"] = {"lines": 2, "sha256": sha(b"".join(raw.splitlines(keepends=True)[:2]))}
+    write(b"this is a guide to the shelf\n", s.root, DOC)
+    log = os.path.join(s.lib, "policy_log.jsonl")
+    kw = {"approved": "2026-12-01T00:00:00Z"}
+    if name == "F4":
+        kw["by"] = "Somebody Else"
+    if name == "F8":
+        kw["code"] = git(BASE + ":library/librarian.py", OLD_LIBRARIAN)
+        s.contract["code_allowlist"].append(OLD_LIBRARIAN)
+    pid = s.policy(**kw)
+    if name == "F2":
+        write(b"", log)
+    elif name == "F3":
+        s.activate(pid, "2026-12-01T01:00:00Z", "2099-01-01T00:00:00Z")
+    elif name == "F5":
+        s.activate(pid, "2026-12-01T01:00:00Z", "2026-12-01T00:30:00Z")
+    elif name != "F1":
+        s.activate(pid, "2026-12-01T01:00:00Z")
+    snap = os.path.join(s.lib, "policy", pid + ".json")
+    if name == "F6":
+        os.remove(snap)
+    if name == "F7":
+        b = read(snap)
+        write(b.replace(b"stand-in", b"stand-on", 1), snap)
+    if name == "F9":
+        s.contract["code_allowlist"] = []
+    if name == "F10":
+        s.activate(pid, "2099-01-01T00:00:00Z")
+    if name == "F11":
+        write(read(log)[:-1], log)
+    s.save_contract()
+    if name == "F12":
+        write(b"{", s.lib, "examiner_contract.json")
+    return s
+
+
+def snapshot_of(s):
+    folder = os.path.join(s.lib, "observations")
+    return sha(read(s.lib, "ledger.jsonl")), sorted(os.listdir(folder)) if os.path.isdir(folder) else []
+
+
+def p5(X, librarian=None, quiet=False):
+    ok = {}
+    for name, reason in F_REASON.items():
+        s = f_case(name, librarian)
+        before, got = snapshot_of(s), []
+        for cmd in ("admit", "recheck"):
+            r = subprocess.run([sys.executable, "-B", os.path.join(s.lib, "librarian.py"), cmd], capture_output=True, text=True, cwd=s.root)
+            got.append((r.returncode, r.stdout.strip().splitlines()[0] if r.stdout.strip() else r.stderr.strip()[-80:]))
+        same = snapshot_of(s) == before
+        if reason is None:
+            rows, code, _ = s.examine(X)
+            ok[name] = [g[0] for g in got] == [0, 0] and not same and code == 0 and tally(rows, 2) == {"RECONSTRUCTED": 3, "RECORD": 1}
+        else:
+            ok[name] = got == [(3, "NOTHING DECIDED: " + reason)] * 2 and same
+        if not quiet:
+            print("P5 %-3s %-60s %s" % (name, "; ".join("exit %d %s" % g for g in dict.fromkeys(got)), "as registered" if ok[name] else "DIFFERS"))
+    return all(ok.values()), [n for n in ok if not ok[n]]
+
+
+# ------------------------------------------------------------------------------------------------------------ P7: swapped evidence
+
+def e_cases():
+    """name -> (what to append or alter, the verdict it must get). Each returns the index of the row that is judged."""
+    guide, paper = SMALL["guide"]["check"], SMALL["paper"]["check"]
+    at = "2026-12-24T06:00:00Z"
+
+    def check(entry, outcome, obs):
+        def make(s):
+            s.add({"event": "CHECK", "id": s.ids[entry], "at": at, "outcome": outcome, "policy": s.pid, "plog": s.plog(),
+                   "obs": s.keep(obs)})
+        return make
+
+    def then(make, change):
+        def both(s):
+            make(s)
+            last = events_of(read(s.lib, "ledger.jsonl"))[-1]
+            change(os.path.join(s.lib, "observations", last["obs"] + ".json"))
+        return both
+
+    def supersede(lines):
+        def make(s):
+            seven = {"seven": candidate("finding", "seven", out(SEVEN))}
+            i = ids(s.L, seven)["seven"]
+            good = s.keep({"key": key(out(SEVEN)), "rc": 0, "lines": [SEVEN]})
+            pins = {"policy": s.pid, "plog": s.plog()}
+            s.add(*quarantine(s.L, seven, at),
+                  dict({"event": "ADMIT", "id": i, "at": at, "obs": good}, **pins),
+                  dict({"event": "SUPERSEDE", "id": s.ids["six"], "at": at, "by": i, "old_line": SIX, "new_line": SEVEN,
+                        "obs": s.keep({"key": key(out(SEVEN)), "rc": 0, "lines": lines})}, **pins))
+        return make
+
+    def file(**kw):
+        return dict({"key": key(guide)}, **kw)
+
+    def web(**kw):
+        return dict({"key": key(paper)}, **kw)
+
+    good_text = "a guide, seen once more\n"
+    run = {"key": key(out(SIX)), "rc": 0, "lines": [SIX]}
+    honest_text = check("guide", "PASS", file(text=good_text))
+    page = field("Right title")
+    return {
+        "E1": (check("guide", "FAIL", file(skipped="not needed")), "DIVERGENT", check("guide", "FAIL", file(text="nothing here"))),
+        "E2": (check("guide", "FAIL", file(rc=0, lines=["a guide"])), "DIVERGENT", check("guide", "FAIL", file(text="nothing here"))),
+        "E3": (check("six", "UNREACHABLE", dict(run, unreachable="no answer")), "MALFORMED",
+               check("six", "UNREACHABLE", {"key": run["key"], "unreachable": "no answer"})),
+        "E4": (check("guide", "FAIL", file(missing=False)), "MALFORMED", check("guide", "FAIL", file(missing=True))),
+        "E5": (check("paper", "PASS", web(**field("Right title", 500))), "MALFORMED", check("paper", "PASS", web(**page))),
+        "E6": (then(honest_text, lambda path: write(read(path).replace(b"once", b"0nce"), path)), "TAMPERED", honest_text),
+        "E7": (then(honest_text, os.remove), "MISSING", honest_text),
+        "E8": (check("guide", "PASS", file(text="nothing here")), "DIVERGENT", honest_text),
+        "E9": (supersede([NINE]), "DIVERGENT", supersede([SEVEN])),
+        "E10": (check("paper", "FAIL", web(status=200)), "MALFORMED", check("paper", "FAIL", web(status=404))),
+    }
+
+
+def p7(X, librarian=None, quiet=False):
+    ok = {"honest": p7_honest(X, librarian, quiet), "unstorable": p7_unstorable(X, librarian, quiet)}
+    blank, _ = small_shelf(librarian)
+    for name, (bad, verdict, twin) in e_cases().items():
+        got = []
+        for make in (bad, twin):
+            s = copy.copy(blank)
+            s.root = tempfile.mkdtemp(prefix="shelf_", dir=SCRATCH)
+            s.lib = os.path.join(s.root, "library")
+            shutil.copytree(blank.lib, s.lib)
+            make(s)
+            rows, code, _ = s.examine(X)
+            got.append((rows[-1][3], code, tally(rows[:-1]).keys() <= {"RECORD", "RECONSTRUCTED"}))
+        ok[name] = got == [(verdict, 1, True), ("RECONSTRUCTED", 0, True)]
+        if not quiet:
+            print("P7 %-4s %-10s exit %d; its honest twin %-13s exit %d   %s" % (
+                name, got[0][0], got[0][1], got[1][0], got[1][1], "as registered" if ok[name] else "DIFFERS, wanted %s" % verdict))
+    s, _ = small_shelf(librarian)
+    old = [e for e in events_of(read(s.lib, "ledger.jsonl")) if e["id"] == s.ids["guide"] and e.get("outcome") == "PASS"][0]
+    s.add(dict(old, at="2026-12-31T00:00:00Z"))
+    rows, code, _ = s.examine(X)
+    ok["ER"] = (rows[-1][3], code) == ("RECONSTRUCTED", 0)
+    if not quiet:
+        print("P7 ER   %-10s exit %d: an observation of %s named for a decision of 2026-12-31 (the registered blind spot)" % (
+            rows[-1][3], code, old["at"][:10]))
+    return all(ok.values()), [n for n in ok if not ok[n]]
+
+
+PREDICTIONS = {"P1": lambda: p1(), "P2": lambda: p2(new_examiner()), "P3": lambda: p3(new_examiner()), "P4": lambda: p4(),
+               "P5": lambda: p5(new_examiner())[0], "P6": lambda: p6(new_examiner()), "P7": lambda: p7(new_examiner())[0]}
 
 
 def main(argv):

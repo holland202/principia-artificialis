@@ -298,7 +298,7 @@ MUTANTS = {  # each: source edits of library/examiner.py (written for examiner 4
              '    if not ok or not snapshot_shape(snap):\n        return "MISSING", r')],
     "M33": [('if rec["by"] not in snap.get("resolvers", [])',
              'if rec["by"].strip().casefold() not in [x.strip().casefold() for x in snap.get("resolvers", [])]')],
-    "M34": [('is_str(o.get("key")) and is_int(o.get("rc")) and ', 'is_str(o.get("key")) and ')],
+    "M34": [('"run": {"rc": is_int, ', '"run": {"rc": lambda v: True, ')],  # ported to examiner 6's table of forms (note 088)
     "M35": [('    src = e.get("source")\n',
              '    if set(e) - {"kind", "claim", "title", "source", "check"}:\n        return False\n'
              '    src = e.get("source")\n    if isinstance(src, dict) and set(src) - {"url", "ref"}:\n        return False\n'),
