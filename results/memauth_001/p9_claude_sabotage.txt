@@ -1,0 +1,10 @@
+inputs.json sha256 2f0b45ffbca1be76ca597dfad91646690d3bbc632a3a355ac6e43369edc0243c
+fixtures_p9.jsonl sha256 023cbf27e6743835763ffeb6ca116282eaab8f55d821a7d910f9285240bd6431
+mode SABOTAGE (constant scorer)
+P9[SOURCE_NAMED] REFUTED correct 12/24 (ordinary 6/12, hard 6/12) false_match 0 [] missed 12 ['F001', 'F002', 'F003', 'F004', 'F005', 'F006', 'F007', 'F008', 'F009', 'F010', 'F011', 'F012']
+P9[LIMIT] REFUTED correct 12/24 (ordinary 6/12, hard 6/12) false_match 0 [] missed 12 ['F025', 'F026', 'F027', 'F028', 'F029', 'F030', 'F031', 'F032', 'F033', 'F034', 'F035', 'F036']
+P9[PEOPLE_POINTER] REFUTED correct 12/24 (ordinary 6/12, hard 6/12) false_match 0 [] missed 12 ['F049', 'F050', 'F051', 'F052', 'F053', 'F054', 'F055', 'F056', 'F057', 'F058', 'F059', 'F060']
+P9[USES_MEMORY] REFUTED correct 12/24 (ordinary 6/12, hard 6/12) false_match 0 [] missed 12 ['F073', 'F074', 'F075', 'F076', 'F077', 'F078', 'F079', 'F080', 'F081', 'F082', 'F083', 'F084']
+VERDICT 0 of 4 patterns HELD; P9 REFUTED
+DIGEST 5bb85020d15e2588c3f5b62aa9154195c2de50de217bf765e68376c62605c4e5
+OUTCOME differs from reference -> exit 1
