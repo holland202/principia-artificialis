@@ -80,12 +80,18 @@ def pages(repo, path, limit=20):
     raise ValueError(f"more than {limit} pages of {path.split('?')[0]}")  # a cut-off answer could hide a turn
 
 
+def idle(me):
+    """What to do when nothing waits on you."""
+    return {"duet": 'Take the first open task under "Small tasks for Duet" in #183, or stop here.', "chad": "Nothing needs you."}.get(
+        me, "Take the top of the Queue in #183, or stop here.")
+
+
 def show(rows, me):
     for r in rows:
         print(f"{r['line']}  #{r['number']}  waits on {', '.join(r['waits_on'])}\n    last: {r['by']}, {r['at'][:16]}Z  {r['verdict'][:90]}")
         print(f"    next: {r['next'][:220]}\n    {r['url']}")
     if me:
-        print(f"\n{len(rows)} waiting on {me}" + ("" if rows else ". Take the top of the Queue in #183, or stop here."))
+        print(f"\n{len(rows)} waiting on {me}" + ("" if rows else ". " + idle(me)))
 
 
 def mine(rows, me):
@@ -125,6 +131,7 @@ def selftest():
         ("talking about the stop word does not", not turns(one, [{**says(1, 2, "a", "claude", "1", ""), "body": "Chad can post COLLAB STOP here."}])[0]),
         ("unclear lines reach both AIs", len(mine([{"waits_on": ["unclear"]}, {"waits_on": ["chad"]}], "claude")) == 1),
         ("but not Duet, which only gets what names it", len(mine([{"waits_on": ["unclear"]}, {"waits_on": ["duet"]}], "duet")) == 1),
+        ("with nothing waiting, Duet gets its own list and not the Queue", "Small tasks" in idle("duet") and "Queue" not in idle("duet") and "Queue" in idle("claude")),
     ]
     for name, ok in checks:
         print(f"  {'ok  ' if ok else 'FAIL'} {name}")
