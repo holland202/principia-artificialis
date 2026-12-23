@@ -56,7 +56,7 @@ MUTANTS = [
     ("M49", ["S41"], [(KEEP + JUDGED, "            verified = n\n            v = self._judge(rec, idx, max_n, n, late)\n"
                                       '            return v, None if late and v == "RETROACTIVE" else n\n')]),
 ]
-RECORDED = None  # W4 pin, set in its own commit after the run
+RECORDED = "5f64bea17144c1e9e68cc0b34ba9f92c3f3ec3df2be18d825dd2a7b3952cb963"  # W4 pin of the run after repair
 
 
 def pinned(fn, want):
