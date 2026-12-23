@@ -34,7 +34,9 @@ def frozen(data):
 class Lean:
     def __init__(self, home, work):
         self.bin, self.work = Path(home) / "bin", Path(work)
-        self.env = {**os.environ, "LEAN_PATH": str(work)}
+        # leanexport finds its library by calling `lean`, so the pinned one must be first on PATH
+        self.env = {**os.environ, "LEAN_PATH": str(work),
+                    "PATH": f"{self.bin}{os.pathsep}{os.environ.get('PATH', '')}"}
 
     def run(self, tool, *args, **kw):
         return subprocess.run([str(self.bin / tool), *args], cwd=self.work, env=self.env,
@@ -61,7 +63,7 @@ class Lean:
         full = f"Formal001.{theorem}"
         ex = self.run("leanexport", module, "--", full)
         if ex.returncode != 0 or not ex.stdout.strip():
-            return None, False, "export failed"
+            return None, False, "EXPORT FAILED: " + (ex.stderr.strip() or "no message")
         cfg = self.work / f"{module}_{theorem}.json"
         cfg.write_text(json.dumps({
             "use_stdin": True, "permitted_axioms": sorted(ALLOWED), "unpermitted_axiom_hard_error": True,
@@ -164,9 +166,12 @@ def main():
         for name, text in cheats.items():
             rc, out = L.compile(name, text)
             one, two, msg = accepted(name, "cheat", "FalseSensitivity", f"cheat {name}")
-            print(f"    Lean exit {rc}; second checker says: {(msg.splitlines() or ['nothing'])[-1][:200]}")
-            rec[name] = [rc, one, two]
-            ok.append(rc == 0 and rec[f"cheat {name}"][0] is not None and not one and not two)
+            print(f"    Lean exit {rc}; second checker says: {(msg.splitlines() or ['nothing'])[0][:200]}")
+            # a refusal counts only if the second checker ran and named the axiom it refused
+            rc2 = rec[f"cheat {name}"][1]
+            refused = rc2 not in (None, 0) and {"Sorry": "sorryAx", "Axiom": "Formal001.assumed"}[name] in msg
+            rec[name] = [rc, one, refused]
+            ok.append(rc == 0 and rec[f"cheat {name}"][0] is not None and not one and refused)
         held["P4"] = len(ok) == 2 and all(ok)
 
     print("The rival, exact search on the grid: [cases meeting the conditions, counterexamples]")
