@@ -1,8 +1,8 @@
 """note088 reference code: does every decision of the Veritas Library name its rule, its evidence and its approval?
 
-  python scripts/note088_reference.py              P1 to P7, P10 to P13, then VERDICT; exit 0 only as RECORDED
+  python scripts/note088_reference.py              P1 to P7, P10 to P13, P16, P19, then VERDICT; exit 0 only if all hold
   python scripts/note088_reference.py --sabotage   the librarian names evidence it does not store; must exit 1
-  python scripts/note088_reference.py --mutants    the 22 planted defects; exit 0 only if all are caught
+  python scripts/note088_reference.py --mutants    the 30 planted defects; exit 0 only if all are caught
   python scripts/note088_reference.py --older      P8: every recorded digest of note082 again (minutes)
   python scripts/note088_reference.py --activated  P9: the library's CI steps in a clone with the rule turned on (minutes)
 

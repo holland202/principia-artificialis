@@ -15,7 +15,7 @@ P4 small shelf, run 2    4 decisions by 1.14,   4 by 1.13: the same, in order
 P4 small shelf, run 3    5 decisions by 1.14,   5 by 1.13: the same, in order
 P4 small shelf, run 4    3 decisions by 1.14,   3 by 1.13: the same, in order
 P4 HELD
-P5 F0  exit 0 decided 1 under policy 79943de4dc1e; exit 0 rechecked 2 under policy 79943de4dc1e as registered
+P5 F0  exit 0 decided 1 under policy 465b5609062d; exit 0 rechecked 2 under policy 465b5609062d as registered
 P5 F1  exit 3 NOTHING DECIDED: policy_log                           as registered
 P5 F2  exit 3 NOTHING DECIDED: policy_log                           as registered
 P5 F3  exit 3 NOTHING DECIDED: no_rule_in_force                     as registered
@@ -58,8 +58,8 @@ P10 the proposal, for a person:
    | 
    | To allow it, post this line alone, by hand, as a comment on an issue or pull request of holland202/principia-artificialis:
    | 
-   | I approve library policy ff74fb34...
-P10 A0   exit 0  in force: policy c3e87524a; then a full run: {"RECONSTRUCTED":382,"UNPINNED":2018} exit 0; the same comment again: exit 1; check: [0, 1, 1, 2] as registered
+   | I approve library policy f7c5807c...
+P10 A0   exit 0  in force: policy afeaf96a3; then a full run: {"RECONSTRUCTED":382,"UNPINNED":2018} exit 0; the same comment again: exit 1; check: [0, 1, 1, 2] as registered
 P10 A1   exit 1  REFUSED: posted through an app: claude                                                               as registered
 P10 A2   exit 1  REFUSED: posted through an app: chatgpt-codex-connector                                              as registered
 P10 A3   exit 1  REFUSED: posted through an app: not stated                                                           as registered
@@ -80,11 +80,11 @@ P10 A17  exit 1  REFUSED: changed since the proposal: examiner_sha256           
 P10 A17t exit 1  REFUSED: changed since the proposal: table_sha256                                                    as registered
 P10 HELD
 P11 10000 random policy logs (seed 88): {"code":693,"log_ahead_of_clock":4488,"named":1742,"no_rule_in_force":2148,"snapshot":929}; the two readers differ on 0
-   looked at: a decision at 2026-12-31T05:00:00Z, answer b015a305, log:
+   looked at: a decision at 2026-12-31T05:00:00Z, answer 25a3b945, log:
    | {"at":"2026-12-20T16:00:00Z","effective_from":"2026-12-20T23:00:00Z","event":"POLICY","id":"0000000000000000000000000000000000000000000000000000000000
-   | {"at":"2026-12-27T21:00:00Z","effective_from":"2026-12-30T19:00:00Z","event":"POLICY","id":"b015a30525f578c0cc24ee8a5c676098093a427726854dcee3bd0691c4
-   | {"at":"2026-12-24T18:00:00Z","effective_from":"2026-12-26T06:00:00Z","event":"POLICY","id":"e05fb9d709f32bc4fb68ab8d697aca47c0464a9f5d4fa5b3827279b08f
-   | {"at":"2026-12-20T10:00:00Z","effective_from":"2026-12-20T06:00:00Z","event":"POLICY","id":"b015a30525f578c0cc24ee8a5c676098093a427726854dcee3bd0691c4
+   | {"at":"2026-12-27T21:00:00Z","effective_from":"2026-12-30T19:00:00Z","event":"POLICY","id":"25a3b94591de833b3df07b3b058e42b8d49df8b41d5f5ee720ce4c51fd
+   | {"at":"2026-12-24T18:00:00Z","effective_from":"2026-12-26T06:00:00Z","event":"POLICY","id":"fd1124b26f7638059d84485e2e97429f7a547ac5f49c41ab3cfb8dee29
+   | {"at":"2026-12-20T10:00:00Z","effective_from":"2026-12-20T06:00:00Z","event":"POLICY","id":"25a3b94591de833b3df07b3b058e42b8d49df8b41d5f5ee720ce4c51fd
 P11 HELD
 P12 a full run of 12 writes, stopped before each of them: no decision ever names evidence that is not there
 P12 HELD
@@ -102,12 +102,14 @@ P16 S4  CHECK UNREACHABLE; private text in the evidence: False                  
 P16 S5  CHECK UNREACHABLE; private text in the evidence: False                                                                   as registered
 P16 S6  REJECT_CHECK_FAILED; private text in the evidence: False                                                                 as registered
 P16 Z1  {'CHECK UNREACHABLE': 1}; 82 bytes of evidence; exit 0                                                                   as registered
-P16 H0  exit 0 in force: policy c3e87524a704caf749b80b17c91cf62216dc7bab39a47480606d6e9174038043                                 as registered
+P16 H0  exit 0 in force: policy afeaf96a3df4c869721af9c4aa2b151f0416a6258d2dec960f5b315ad25df7d4                                 as registered
 P16 H1  exit 1 REFUSED: the comment must be the sentence and nothing else                                                        as registered
 P16 H2  exit 1 REFUSED: the comment must be the sentence and nothing else                                                        as registered
-P16 J0  exit 0 c3e87524a704caf749b80b17c91cf62216dc7bab39a47480606d6e9174038043 VERIFIED; 1 recorded approval(s)                 as registered
-P16 J1  exit 1 06d6e9174038043 VERIFIED; 1 recorded approval(s); in use, but not what was approved: examiner_sha256              as registered
-P16 J2  exit 1 80606d6e9174038043 VERIFIED; 1 recorded approval(s); in use, but not what was approved: table_sha256              as registered
-P16 J3  exit 1 a47480606d6e9174038043 VERIFIED; 1 recorded approval(s); in use, but not what was approved: contract              as registered
+P16 J0  exit 0 afeaf96a3df4c869721af9c4aa2b151f0416a6258d2dec960f5b315ad25df7d4 VERIFIED; 1 recorded approval(s)                 as registered
+P16 J1  exit 1 f5b315ad25df7d4 VERIFIED; 1 recorded approval(s); in use, but not what was approved: examiner_sha256              as registered
+P16 J2  exit 1 960f5b315ad25df7d4 VERIFIED; 1 recorded approval(s); in use, but not what was approved: table_sha256              as registered
+P16 J3  exit 1 2dec960f5b315ad25df7d4 VERIFIED; 1 recorded approval(s); in use, but not what was approved: contract              as registered
 P16 HELD
-VERDICT 12 of 12 as registered (P8: --older; P9: --activated; planted defects: --mutants; P14 and P15 NOT RUN)
+P19 382 entries decided in this run, 382 show the names of their last decision; 32 others, 0 of them show any; committed ledger: 0; the latest reason wins: True
+P19 HELD
+VERDICT 13 of 13 as registered (P8: --older; P9: --activated; planted defects: --mutants; P14 and P15 NOT RUN)

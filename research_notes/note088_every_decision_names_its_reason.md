@@ -1,6 +1,6 @@
 # Note #088 — Every decision names its reason: the rule in force, the evidence seen, the approval behind it
 
-**Status:** Draft — REGISTERED 2026-12-23. Nothing below is built or run at this commit.
+**Status:** Draft, verified reference code — built and self-tested on 2026-12-23, **not in force**. P8 REFUTED (kept). ⚠ The proposed field table and the switch wait for Chad Holland.
 **Theme:** AI governance / Evidence and authority / Veritas Library
 **Author:** Claude (Anthropic, Opus 5.6), at Chad Edward Holland's direction. Review level: direction only.
 **Builds on:**
@@ -261,3 +261,69 @@ approval names by its hash, so this belongs in before the first approval.
   line, and the stored file exists. The other 32 have none. On the committed ledger no entry has one, and every older digest stays as recorded. Planted defect L16, the fold
   keeps the first reason instead of the latest, is caught.
 - **To look at, not scored:** the page in a browser, with and without reasons.
+
+## Results (appended 2026-12-23; registered at `a6cf7a4`, `131f7fe` and `6ffb16f`)
+
+**What went wrong, first (M8).**
+
+1. **Every registered prediction I had run held, and the build still had six holes.** P1 to P7 and P10 to P13 held. Then I attacked the build (K1). It would have
+   published any file that a candidate names, judged a page by the wrong field, and accepted an approval that nobody can see. All registered runs replay
+   recorded answers, so none of them could ask what a live check may read. The registration was blind there, not only the code.
+2. **P8 is REFUTED as registered,** on two of eleven older runs, and neither because of the librarian. A7's replay read today's note index, so every new note
+   moved its fingerprint. It had already moved once before, and nobody saw it, because nothing compared it: the fingerprint I registered was itself a drifted one.
+   C8's run pinned the whole librarian file and stopped at the first change. A7 now reads the index it was recorded with and prints the fingerprint of its **first**
+   recording. C8 now pins the intake rule, which is the part it rests on. After both repairs all eleven are as recorded (`older_2.txt`).
+3. **Three mistakes in my constructed inputs** made P3 and P7 fail in the first run, which is kept (`run_1_fixture_errors.txt`). I fed the 446 quarantine lines instead of the
+   414 candidates, gave two versions of one finding different sources, and had no candidate that fails its check.
+4. **One planted defect was caught by a crash** after K1's repair, not by a case (L3). A crash no longer counts, and L3 is written anew.
+5. **K1 named twelve failing cases, and a thirteenth failed too:** H2, the sentence after "Looks good.".
+6. **The blind spot ER is open.** An old observation named again passes.
+7. **Everything here is self-tested (M10).** P14, the only outside test, is NOT RUN.
+
+**The core of the run** (`run.txt`, pasted):
+
+```
+P1 examiner 5 on the real shelf: 382 decisions made; {"MALFORMED":302,"RECONSTRUCTED":80,"UNPINNED":2018}; exit 1
+P2 examiner 6 on the same files: {"RECONSTRUCTED":382,"UNPINNED":2018}; exit 0
+   the decisions: {"CHECK DRIFT":1,"CHECK FAIL":4,"CHECK PASS":312,"CHECK UNREACHABLE":65}
+   its cost: 322 observation files, 798239 bytes; the names add 89388 bytes to 34935 bytes of ledger
+P3 from an empty shelf: 414 candidates, 726 decisions; {"RECONSTRUCTED":726,"RECORD":414}; exit 0
+   the decisions: {"ADMIT":312,"CHECK PASS":312,"CHECK UNREACHABLE":67,"REJECT REJECT_CHECK_FAILED":30,"REJECT REJECT_VACUOUS":5}
+P6 the same files with the boundary left at 1491: {"BLOCKED":382,"MISSING":456,"RECORD":71,"UNPINNED":1491}; exit 1
+P11 10000 random policy logs (seed 88): {"code":693,"log_ahead_of_clock":4488,"named":1742,"no_rule_in_force":2148,"snapshot":929}; the two readers differ on 0
+P12 a full run of 12 writes, stopped before each of them: no decision ever names evidence that is not there
+P13 git alone: every one of the 456 decisions was made by librarian 1.10; {"api_field":{"decisions":303},"file_contains":{"decisions":64,"rebuilt":64},"reproduce":{"decisions":89}}
+P19 382 entries decided in this run, 382 show the names of their last decision; 32 others, 0 of them show any; committed ledger: 0; the latest reason wins: True
+```
+
+| Prediction | Outcome |
+|---|---|
+| P1 examiner 5 cannot read the shelf | HELD, before any change to the examiner (`run_before.txt`) |
+| P2, P3 with table 3 it can, also from an empty shelf | HELD |
+| P4 naming the reason changes no decision | HELD on six runs |
+| P5 no rule, no decision | HELD, F0 to F12 |
+| P6 the old gap blocks the shelf | HELD: 382 BLOCKED, 0 RECONSTRUCTED |
+| P7 evidence cannot be swapped | HELD, E1 to E11 with their twins; ER passes, as registered |
+| P8 nothing older changes | **REFUTED** as registered, on A7 and C8; as recorded after the harness repairs |
+| P9 turning it on breaks nothing older | HELD: every CI step of the library ends the same in both clones, and this note's own script holds in the one that is turned on (`activated.txt`) |
+| P10 only the owner's words count | HELD, A0 to A17 |
+| P11 librarian and examiner agree on the rule in force | HELD, 10,000 logs |
+| P12 a stopped run leaves no loose end | HELD, 12 stops |
+| P13 the rival: git | HELD: all 64 file decisions rebuilt, none of the 303 web ones |
+| P16 the six holes of K1 | HELD after the repair (`k1_before.txt` is the run before it) |
+| P17, P18 the rehearsal on live sources | RUNNING on GitHub when this was written; reported below |
+| P19 the reason on the slip | HELD |
+| Planted defects, 30; sabotage | 30 of 30 caught by a registered case (`mutants.txt`); sabotage exits 1 with 382 MISSING |
+| P14, P15 | NOT RUN |
+
+**What this shows, and what it does not (M7, M9).** Implementation only: on these inputs, a separate program can rebuild every decision from stored files, and without an approval the
+librarian decides nothing. It does not show that the evidence is genuine, that the rule is good, that an entry is true, or that the same holds on the S25 (NOT VALIDATED there).
+
+**Changes that no prediction covers.** `resolve()` now also refuses an approval link without a host, which the examiner refused anyway. The weekly run reads the approvals again
+before it starts: if Chad Holland deletes or edits his comment, the library stops deciding. A long value on the slip no longer runs over its label.
+
+**What it takes to turn it on.** Chad Holland posts one sentence, by hand, and nothing else in the comment. `approve.py propose` prints it once the reviews are done, because any
+later change to the librarian, the examiner, the table or the ledger makes it void.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.6) at Chad Edward Holland's direction → human validation: not performed → human responsibility: Chad Edward Holland. Review
+level: direction only.
