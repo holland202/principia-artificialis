@@ -23,6 +23,8 @@ It costs next to nothing. It protects half of the sensors, and it proves that a 
    before the run, not before registering it.
 6. **Two of twelve broken copies survived** (P14). One showed a real hole: my check only looked at pump flows, which all answer with a plus.
 7. **An answer that comes 5 minutes late passed 24 times** (P10), all in two readings that add up over time. For those, a little late is nearly right.
+8. **Added the same day: my digests do not travel.** They repeat only with the same build of EPANET. GitHub's check found it, because a broken copy that was
+   caught here survived there. The verdicts do travel, see [A second machine](#a-second-machine).
 
 ## The predictions
 
@@ -41,7 +43,8 @@ It costs next to nothing. It protects half of the sensors, and it proves that a 
 | P11 | cost of mix 1% | **Held.** Worst month: energy 0.09%, pump starts 0.7%, lowest customer pressure 0.06 m lower |
 | P12 | three times the sensor noise | **Held:** 99% to 100% for the six flows |
 | P13 | without nudges nothing is proven live | **Held:** 1 of 4,290 |
-| P14 | same digest twice; every broken copy caught | **Refuted:** 10 of 12 caught. The digests did repeat, from a fresh clone with EPANET built anew (`64588cea0ad0...`, `c7f36daec1f9...`) |
+| P14 | same digest twice; every broken copy caught | **Refuted:** 10 of 12 caught. The digests did repeat, from a fresh clone with EPANET built anew (`64588cea0ad0...`, `c7f36daec1f9...`), but only on the same machine |
+| P16 | a second machine: P1 holds, same verdicts, other digests (Amendment 3) | **Held** on all three |
 | P15 | someone else's attackers, a real pump | **NOT RUN** |
 
 Full output: [recordings](../results/PA-REPLAY-001/p1_recordings.txt), [map and predictions](../results/PA-REPLAY-001/map_and_predictions.txt),
@@ -93,6 +96,29 @@ that changed nothing was replaced. The same 40 months again: 0 of 34,412
 frozen days pass, and nothing else changes ([output](../results/PA-REPLAY-001/p1_after_repair.txt)). Now 12 of 13 broken copies are caught. The one left, "a tie
 counts as live", did harm only through readings that never move ([output](../results/PA-REPLAY-001/broken_copies_after_repair.txt)).
 
+## A second machine
+
+Added 2026-12-23, after the repair. The prediction was pushed first (Amendment 3, `5d973b6`), and that push started
+[GitHub's run](https://github.com/holland202/principia-artificialis/actions/runs/51371013694).
+
+| The repaired code | here | GitHub's runner |
+|---|---|---|
+| processor, compiler | Intel Xeon, gcc 13.3 | AMD EPYC, gcc 15.2 |
+| recorded days that pass | 77 of 137,648 | 77 of 137,648 |
+| honest days of the six daily pump flows | 6,720 of 6,720 | 6,720 of 6,720 |
+| verdicts on P1 to P13 | as registered | the same 13 |
+| sensors covered, all 12 settings | as in the map | the same numbers |
+| digest, recordings | `80f080de0a54...` | `f46ff56171e2...` |
+| digest, map | `4b5df5c8276c...` | `bceff59e678e...` |
+
+Of the map's 372 percentages 30 differ, by at most 4 points, and none crosses the 95% line. Most likely that is EPANET's
+build: with other compiler flags the same happens here, because a rounding difference moves the moment a tank rule switches a pump. Numpy's matrix library,
+tried with five settings on one month, changes nothing. It is my code on somebody else's computer, so the label stays SELF-TESTED
+([output there](../results/PA-REPLAY-001/second_machine.txt), [map here](../results/PA-REPLAY-001/map_after_repair.txt)).
+
+The broken copy that survived there lets a frozen reading win by rounding, about once in 1,600 days, so one month caught it only by luck. The check now gives
+frozen readings one rival draw instead of 999. With the hole put back they win 412 of 868, with the repair none.
+
 ## What this does not show
 
 - Nothing about a real plant. The noise, the speed control and the perfect knowledge of the plant's own orders are my assumptions.
@@ -117,6 +143,7 @@ python run.py --part guarantee      # about 3 minutes on two cores
 python run.py --part map            # about 4 minutes
 python run.py --sabotage            # must exit 1
 python broken_copies.py
+python same_verdicts.py REGISTERED NEW   # compare two saved outputs; do not compare digests between machines
 ```
 
 AI participation: Claude (Anthropic, Opus 5.6) designed, built, ran and wrote this → human validation: not performed → human editing/curation: direction
