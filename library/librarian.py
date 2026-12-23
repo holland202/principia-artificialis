@@ -12,6 +12,9 @@ to fail. Standard library only; runs in Termux, CI and the container.
   python library/librarian.py ingest FILE.json --by NAME     a contributor's candidates -> QUARANTINE
   python library/librarian.py selftest                       the verdict parser's registered cases
 
+admit and recheck need an approved rule in force (note088). Without one they print "NOTHING DECIDED: <reason>", write
+nothing and exit 3. Each decision names the rule, the policy log as it stood, and the stored observation it rests on.
+
 Design (registered in research_notes/note082_veritas_library.md):
   * The ledger (library/ledger.jsonl) is append-only. The catalogue is a fold of it.
   * Check outcomes: PASS, FAIL (source reached and disagrees), UNREACHABLE (could not look).
@@ -33,8 +36,9 @@ import re
 import subprocess
 import sys
 import time
-import urllib.error
 import unicodedata
+import urllib.error
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -42,11 +46,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 LEDGER = os.path.join(HERE, "ledger.jsonl")
 CATALOG = os.path.join(HERE, "catalog.json")
-VERSION = "librarian 1.13"
+VERSION = "librarian 1.14"
 MUTABLE = os.path.join(HERE, "mutable.json")
-POLICY_DIR = os.path.join(HERE, "policy")          # librarian 1.12 (note082 Amendment 10): content-addressed
-POLICY_LOG = os.path.join(HERE, "policy_log.jsonl")  # append-only activations
-OBS_DIR = os.path.join(HERE, "observations")       # content-addressed observations
+CONTRACT = os.path.join(HERE, "examiner_contract.json")  # librarian 1.14: names the policy log and the stores
 
 HALF_LIFE_DAYS = {"reproduce": 30.0, "file_contains": 30.0, "api_field": 90.0}
 CHECK_TYPES = ("reproduce", "file_contains", "api_field", "exists")
@@ -486,10 +488,16 @@ def read_ledger(path=LEDGER):
         return [json.loads(ln) for ln in f if ln.strip()]
 
 
+def put(path, data, mode="wb"):
+    """Every byte of evidence and ledger goes through here, in one write per file."""
+    with open(path, mode, buffering=0) as f:
+        if f.write(data) != len(data):
+            raise OSError("%s: not all bytes were written" % path)
+
+
 def append(events, path=LEDGER):
-    with open(path, "a", encoding="utf-8") as f:
-        for e in events:
-            f.write(json.dumps(e, sort_keys=True, ensure_ascii=False) + "\n")
+    if events:
+        put(path, "".join(json.dumps(e, sort_keys=True, ensure_ascii=False) + "\n" for e in events).encode("utf-8"), "ab")
 
 
 def freshness(last_pass, half_life, now):
@@ -870,7 +878,7 @@ def first_seen(qevents, events):
 
 
 def admit_pending(events, observer, at, sabotage=False, supersede=True, guard=True, mutable=None, strict=True,
-                  durable=True):
+                  durable=True, reasons=None):
     """Decide every entry still in quarantine (or unreachable). Returns new events.
 
     Librarian 1.9 (note082 Amendment 7): admitting a finding supersedes every other admitted, not yet
@@ -879,8 +887,9 @@ def admit_pending(events, observer, at, sabotage=False, supersede=True, guard=Tr
     entry whose line is equivalent under the declared mutable fields is superseded; guard=False is 1.9.
     Librarian 1.11 (Amendment 9): with guard and strict (the default), the lineage key includes the source,
     supersession uses strict_equivalent, and an ambiguous observation is CHECK REVIEW, not ADMIT.
-    strict=False is 1.10."""
-    mutable = load_mutable() if mutable is None else mutable
+    strict=False is 1.10. Librarian 1.14 (note088): with reasons, evidence is stored first and each decision names it;
+    the declared fields come from the approved policy. Without reasons (replays) the events are those of 1.13."""
+    observer, mutable, name = _with_reasons(observer, mutable, reasons)
     strict = bool(strict and guard)
     cat = fold(events, parse_iso(at))
     live = {}
@@ -894,37 +903,39 @@ def admit_pending(events, observer, at, sabotage=False, supersede=True, guard=Tr
             continue
         if e.get("held") and durable:  # librarian 1.12: only a RESOLVE lifts a review
             continue
+        name.begin()
         dec, outcome, twin, note = admission(e["check"], observer, sabotage, kind=e.get("kind"), strict=strict)
         if dec == "REVIEW":
-            new.append({"event": "CHECK", "id": e["id"], "at": at, "outcome": "REVIEW", "note": note})
+            new.append(name({"event": "CHECK", "id": e["id"], "at": at, "outcome": "REVIEW", "note": note}, e["check"]))
             continue
         if dec == "ADMIT":
-            new.append({"event": "ADMIT", "id": e["id"], "at": at, "twin": twin, "note": note})
+            new.append(name({"event": "ADMIT", "id": e["id"], "at": at, "twin": twin, "note": note}, e["check"]))
             k = finding_key(e, source=strict)
             if supersede and k:
                 keep = []
                 same = strict_equivalent if strict else equivalent
                 for old, old_line in live.get(k, []):
                     if not guard or same(e["check"]["cmd"], old_line, e["check"]["expect_line"], mutable):
-                        new.append({"event": "SUPERSEDE", "id": old, "at": at, "by": e["id"]})
+                        new.append(name({"event": "SUPERSEDE", "id": old, "at": at, "by": e["id"]}, e["check"],
+                                        old_line=old_line, new_line=e["check"]["expect_line"]))
                     else:
                         keep.append((old, old_line))
                 live[k] = keep + [(e["id"], e["check"]["expect_line"])]
         elif dec == "UNREACHABLE":
-            new.append({"event": "CHECK", "id": e["id"], "at": at, "outcome": "UNREACHABLE", "note": note})
+            new.append(name({"event": "CHECK", "id": e["id"], "at": at, "outcome": "UNREACHABLE", "note": note}, e["check"]))
         else:
-            new.append({"event": "REJECT", "id": e["id"], "at": at, "reason": dec, "outcome": outcome,
-                        "twin": twin, "note": note})
+            new.append(name({"event": "REJECT", "id": e["id"], "at": at, "reason": dec, "outcome": outcome,
+                             "twin": twin, "note": note}, e["check"]))
     return new
 
 
-def recheck_admitted(events, observer, at, drift=True, guard=True, mutable=None, strict=True, durable=True):
+def recheck_admitted(events, observer, at, drift=True, guard=True, mutable=None, strict=True, durable=True, reasons=None):
     """Librarian 1.9: a failed `reproduce` finding whose line only drifted is recorded as DRIFT, not FAIL.
     drift=False restores the 1.8 behaviour. Librarian 1.10 (Amendment 8): with guard=True the class comes from
     guard_class (DRIFT or REVIEW); guard=False is 1.9. Librarian 1.11 (Amendment 9): with drift, guard and
     strict (the default), every `reproduce` check, PASS included, takes its outcome from strict_class, so an
-    exact line printed beside a contradicting one is REVIEW. strict=False is 1.10."""
-    mutable = load_mutable() if mutable is None else mutable
+    exact line printed beside a contradicting one is REVIEW. strict=False is 1.10. Librarian 1.14: reasons as above."""
+    observer, mutable, name = _with_reasons(observer, mutable, reasons)
     cat = fold(events, parse_iso(at))
     new = []
     for e in cat["entries"]:
@@ -932,6 +943,7 @@ def recheck_admitted(events, observer, at, drift=True, guard=True, mutable=None,
             continue
         if durable and e.get("held"):  # librarian 1.12: a held entry is not re-checked
             continue
+        name.begin()
         obs = observer.observe(e["check"])
         exp = str(e["check"][expected_of(e["check"])])
         outcome = judge(e["check"], obs, exp)
@@ -943,31 +955,261 @@ def recheck_admitted(events, observer, at, drift=True, guard=True, mutable=None,
             cls = guard_class(e["kind"], e["check"].get("cmd"), exp, obs, mutable) if guard \
                 else drift_class(e["kind"], exp, obs)
             outcome = {"DRIFTED": "DRIFT", "REVIEW_REQUIRED": "REVIEW"}.get(cls, outcome)
-        new.append({"event": "CHECK", "id": e["id"], "at": at, "outcome": outcome})
+        new.append(name({"event": "CHECK", "id": e["id"], "at": at, "outcome": outcome}, e["check"]))
     return new
 
 
-def resolve(events, entry_id, decision, by, approval_ref, at, resolvers):
+def resolve(events, entry_id, decision, by, approval_ref, at, resolvers=None, reasons=None):
     """Librarian 1.12 (note082 Amendment 10): a RESOLVE event for the latest open review of a held entry, or None
-    when it may not be written: unknown or unheld entry, unknown decision, resolver not listed, no approval URL."""
+    when it may not be written: unknown or unheld entry, unknown decision, resolver not listed, no approval URL.
+    Librarian 1.14 (note088): with reasons, the resolvers are the approved policy's, and the event names that policy."""
+    if reasons:
+        resolvers = reasons.rule.snapshot["resolvers"]
     if decision not in ("ADMIT", "REJECT", "KEEP_REVIEW") or by not in (resolvers or []):
         return None
-    if not (isinstance(approval_ref, str) and approval_ref.startswith(("http://", "https://"))):
+    if not (isinstance(approval_ref, str) and approval_ref.startswith(("http://", "https://")) and _is_link(approval_ref)):
         return None
     e = {x["id"]: x for x in fold(events, parse_iso(at))["entries"]}.get(entry_id)
     if not e or not e.get("held"):
         return None
-    return {"event": "RESOLVE", "id": entry_id, "at": at, "review": e["open_review"], "decision": decision,
-            "by": by, "approval_ref": approval_ref}
+    ev = {"event": "RESOLVE", "id": entry_id, "at": at, "review": e["open_review"], "decision": decision,
+          "by": by, "approval_ref": approval_ref}
+    if reasons:
+        ev.update(policy=reasons.rule.id, plog=list(reasons.rule.plog))
+    return ev
 
 
 def canonical(o):
-    """Librarian 1.12: the canonical JSON text of the P16 contract (no trailing newline)."""
-    return json.dumps(o, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    """Librarian 1.12: the canonical JSON text of the P16 contract (no trailing newline). 1.14: a number that JSON cannot
+    write (NaN, infinity) raises ValueError."""
+    return json.dumps(o, sort_keys=True, separators=(",", ":"), ensure_ascii=True, allow_nan=False)
 
 
 def sha256_hex(b):
     return hashlib.sha256(b if isinstance(b, bytes) else b.encode("utf-8")).hexdigest()
+
+
+# --------------------------------------------------------------------------
+# reasons: the rule in force, the stored evidence, and what each decision names (librarian 1.14, note088)
+# --------------------------------------------------------------------------
+
+class NothingDecided(Exception):
+    """D1: no decision may be made. args[0] is contract, policy_log, no_rule_in_force, snapshot, code, allowlist or
+    log_ahead_of_clock."""
+
+
+def _refuse(why):
+    def hook(x):
+        raise ValueError("%s: %s" % (why, str(x)[:60]))
+    return hook
+
+
+def _no_twice(pairs):
+    out = dict(pairs)
+    return out if len(out) == len(pairs) else _refuse("a key stands twice")([k for k, _ in pairs])
+
+
+def _finite(text):
+    x = float(text)
+    return x if abs(x) != float("inf") else _refuse("not a finite number")(text)
+
+
+def strict_json(raw):
+    """Bytes to a JSON value: UTF-8 only, no key twice, no NaN or infinity. ValueError otherwise."""
+    try:
+        return json.loads(raw.decode("utf-8"), object_pairs_hook=_no_twice, parse_constant=_refuse("not JSON"),
+                          parse_float=_finite)
+    except RecursionError:
+        raise ValueError("nested too deeply")
+
+
+def is_time(x):
+    if not (isinstance(x, str) and re.fullmatch("[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z", x)):
+        return False
+    try:
+        return bool(parse_iso(x))
+    except ValueError:
+        return False
+
+
+def _is_link(x):
+    try:
+        u = urllib.parse.urlsplit(x) if isinstance(x, str) else None
+        return bool(u and u.scheme.lower() in ("http", "https") and u.hostname)
+    except ValueError:
+        return False
+
+
+def _texts(x):
+    return isinstance(x, list) and all(isinstance(v, str) for v in x)
+
+
+def _field_ok(f):
+    """One declared drift field: {unit: text, min: whole number or null, at: whole number (may be left out)}."""
+    return (isinstance(f, dict) and {"unit", "min"} <= set(f) <= {"unit", "min", "at"} and isinstance(f["unit"], str)
+            and (f["min"] is None or type(f["min"]) is int) and type(f.get("at", 0)) is int)
+
+
+def policy_ok(p):
+    """Is this a policy snapshot of the P16 contract (schema note082-policy/1), all fields and no others?"""
+    if not isinstance(p, dict) or sorted(p) != ["approval_ref", "approved_at", "approved_by", "librarian_sha256", "mutable",
+                                                "resolvers", "rule", "schema"]:
+        return False
+    return (p["schema"] == "note082-policy/1" and isinstance(p["rule"], str) and isinstance(p["approved_by"], str)
+            and isinstance(p["librarian_sha256"], str) and re.fullmatch("[0-9a-f]{64}", p["librarian_sha256"]) is not None
+            and _is_link(p["approval_ref"]) and is_time(p["approved_at"]) and _texts(p["resolvers"])
+            and isinstance(p["mutable"], dict)
+            and all(isinstance(fs, list) and all(_field_ok(f) for f in fs) for fs in p["mutable"].values()))
+
+
+def stored(folder, name, ending):
+    """The bytes of a file that is named by its own SHA-256, or None: absent, or not what its name says."""
+    path = os.path.join(folder, name + ending)
+    if not re.fullmatch("[0-9a-f]{64}", name) or not os.path.isfile(path):
+        return None
+    with open(path, "rb") as f:
+        raw = f.read()
+    return raw if sha256_hex(raw) == name else None
+
+
+def _activation(line, folder, approvers):
+    """One policy-log line: None if it is provably no valid activation (skipped), else (effective_from, policy id,
+    snapshot), where the snapshot is None if it cannot be shown."""
+    try:
+        row = strict_json(line)
+        if row["event"] != "POLICY" or not isinstance(row["id"], str) or not is_time(row["at"]) or \
+                not is_time(row["effective_from"]) or row["effective_from"] < row["at"]:
+            return None
+    except (ValueError, KeyError, TypeError):
+        return None
+    raw = stored(folder, row["id"], ".json")
+    if raw is None:
+        return row["effective_from"], row["id"], None
+    try:
+        p = strict_json(raw)
+    except ValueError:
+        return None
+    if not policy_ok(p) or p["approved_by"] not in approvers or row["effective_from"] < p["approved_at"]:
+        return None
+    return row["effective_from"], row["id"], p
+
+
+def _written_at(line):
+    try:
+        row = strict_json(line)
+        return row["at"] if is_time(row["at"]) else ""
+    except (ValueError, KeyError, TypeError):
+        return ""
+
+
+class Rule:
+    """The policy in force for one run: its id, its snapshot, the log as it stood ([lines, their SHA-256]), and the folder
+    the run's evidence goes to."""
+
+    def __init__(self, pid, snapshot, plog, evidence_folder):
+        self.id, self.snapshot, self.plog, self.evidence_folder = pid, snapshot, plog, evidence_folder
+
+
+def rule_in_force(at, root=HERE, code=None):
+    """D1: the Rule a decision made at `at` may rest on, or NothingDecided. `code` is the SHA-256 of the running librarian."""
+    try:
+        with open(os.path.join(root, os.path.basename(CONTRACT)), "rb") as f:
+            c = strict_json(f.read())
+        approvers, allowed = c["approvers"], c["code_allowlist"]
+        log, policies, codes, evidence = (os.path.join(root, c[k]) for k in ("policy_log", "policy_dir", "code_dir", "obs_dir"))
+        if not (_texts(approvers) and _texts(allowed)):
+            raise ValueError("lists of text are needed")
+    except (OSError, ValueError, KeyError, TypeError):
+        raise NothingDecided("contract")
+    try:
+        with open(log, "rb") as f:
+            raw = f.read()
+    except OSError:
+        raise NothingDecided("policy_log")
+    if not raw.endswith(b"\n"):  # empty, or its last line was cut off
+        raise NothingDecided("policy_log")
+    lines = raw[:-1].split(b"\n")
+    if any(_written_at(ln) > at for ln in lines):
+        raise NothingDecided("log_ahead_of_clock")
+    active = [(a[0], i, a) for i, a in enumerate(_activation(ln, policies, approvers) for ln in lines) if a and a[0] <= at]
+    if not active:
+        raise NothingDecided("no_rule_in_force")
+    _, pid, snapshot = max(active, key=lambda x: x[:2])[2]  # the latest to take effect; of two at once, the later line
+    if snapshot is None:
+        raise NothingDecided("snapshot")
+    if code is None:
+        with open(os.path.abspath(__file__), "rb") as f:
+            code = sha256_hex(f.read())
+    if snapshot["librarian_sha256"] != code or stored(codes, code, ".py") is None:
+        raise NothingDecided("code")
+    if code not in allowed:
+        raise NothingDecided("allowlist")
+    return Rule(pid, snapshot, [len(lines), sha256_hex(raw)], evidence)
+
+
+class Evidence:
+    """D2: an Observer whose every observation is stored, read back, and answered from the stored copy.
+    `cited` is the observation used since begin()."""
+
+    def __init__(self, observer, folder):
+        self.observer, self.folder = observer, folder
+        self.cited = None
+        self._ids = {}
+
+    def keep(self, obs):
+        try:
+            text = canonical(obs)
+        except (ValueError, TypeError, RecursionError) as e:
+            text = canonical({"key": obs["key"], "unreachable": "what was seen cannot be stored: %s" % type(e).__name__})
+        name = sha256_hex(text)
+        if stored(self.folder, name, ".json") is None:
+            os.makedirs(self.folder, exist_ok=True)
+            path = os.path.join(self.folder, name + ".json")
+            put(path + ".part", text.encode("utf-8"))
+            os.replace(path + ".part", path)
+        return name
+
+    def observe(self, check):
+        k = Observer.key(check)
+        if k not in self._ids:
+            self._ids[k] = self.keep(dict(self.observer.observe(check), key=k))
+        self.cited = self._ids[k]
+        seen = strict_json(stored(self.folder, self.cited, ".json"))
+        del seen["key"]
+        return seen
+
+
+class Reasons:
+    """D3: what every decision of one run names."""
+
+    def __init__(self, rule, observer):
+        self.rule, self.evidence = rule, Evidence(observer, rule.evidence_folder)
+
+    def begin(self):
+        self.evidence.cited = None
+
+    def __call__(self, event, check, **lines):
+        if self.evidence.cited is None:  # a check that could never fail is refused unseen
+            self.evidence.cited = self.evidence.keep({"key": Observer.key(check), "skipped": event.get("note", "")})
+        event.update(lines, policy=self.rule.id, plog=list(self.rule.plog), obs=self.evidence.cited)
+        return event
+
+
+class _NoReasons:
+    """The events of librarian 1.13, for replays of runs made before note088."""
+
+    def begin(self):
+        pass
+
+    def __call__(self, event, check, **lines):
+        return event
+
+
+def _with_reasons(observer, mutable, reasons):
+    """(observer to use, declared drift fields, what adds the names)."""
+    if reasons:
+        return reasons.evidence, reasons.rule.snapshot["mutable"], reasons
+    return observer, load_mutable() if mutable is None else mutable, _NoReasons()
 
 
 def query(cat, words, limit=20):
@@ -1038,14 +1280,15 @@ def main(argv):
         append(new)
         print("candidates %d, new to quarantine %d" % (len(cands), len(new)))
         return 0
-    if cmd == "admit":
-        new = admit_pending(events, obs, at)
+    if cmd in ("admit", "recheck"):
+        try:
+            rule = rule_in_force(at)
+        except NothingDecided as e:
+            print("NOTHING DECIDED: %s" % e.args[0])
+            return 3
+        new = (admit_pending if cmd == "admit" else recheck_admitted)(events, obs, at, reasons=Reasons(rule, obs))
         append(new)
-        print("decided %d" % len(new))
-    elif cmd == "recheck":
-        new = recheck_admitted(events, obs, at)
-        append(new)
-        print("rechecked %d" % len(new))
+        print("%s %d under policy %s" % ("decided" if cmd == "admit" else "rechecked", len(new), rule.id[:12]))
     elif cmd == "query":
         cat = fold(events, now)
         for e in query(cat, rest):
