@@ -2,13 +2,14 @@
 
 Registered before this file existed: C9 (e7f258d), C9.1 (5765205), C9.2 (3d2e805), C9.3 (4b954f5) and C9.4 (3c3cfa9),
 reviewed by ChatGPT (OpenAI) in library/chatgpt/035 to /038. The controls scored are those of C9.1 except its S39c,
-which C9.2 replaced, plus C9.2's S39c and S39d and C9.3's S39e: eleven.
+which C9.2 replaced, plus C9.2's S39c and S39d and C9.3's S39e: eleven. C9.5's S40 and S41, registered before the
+repair but read by nobody except their author, are scored apart as P16-P16.
 
   python scripts/note082_a10_c9_run.py                   the control half of P16-P14 on library/examiner.py
   python scripts/note082_a10_c9_run.py --examiner PATH   the same against another examiner file
   python scripts/note082_a10_c9_run.py --p15             P16-P15: the examiner before repair must miss S36 and S38
   python scripts/note082_a10_c9_run.py --sabotage        the examiner's --sabotage switch: must fail
-  python scripts/note082_a10_c9_run.py --mutants         planted defects M39-M47 against the controls they name
+  python scripts/note082_a10_c9_run.py --mutants         planted defects M39-M49 against the controls they name
 
 P16-P14 also needs scripts/note082_a10_c8_run.py (P16-P10, P16-P12, M23-M38) and note082_a10_c94.py --check.
 Fixtures, process isolation and comparison are the C8 runner's, imported unchanged.
@@ -27,24 +28,29 @@ C9 = os.path.join(ROOT, "results", "note082", "a10", "c9")
 PINNED = {"c9_1.json": "4c48ffc5e6db6b417bfa92b3ed394fc8368c9603da79cd1c2ac490e46b3d41cc",
           "c9_2.json": "35507b910d903f22c15e2322edf066f4ca1380a54bf7ec23b4190288b35d2c6b",
           "c9_3.json": "bc1fb72da3b649f10b06dd0010f499eeb0b518c1ef65b08c41e362db0a7e0c2e"}
+APART = "c9_5.json", "7bf5ad956d9165732a6111c7c01279ef1efa809a4b19ea29ddf4bb51394f9802"  # C9.5: P16-P16, scored apart
 REPLACED = {("c9_1.json", "S39c")}  # C9.2 withdrew this expectation
 P15_NAMED = ("S36", "S38")
 MUTANTS = []  # filled with the repair: (id, controls its registered text names, source edits of the repaired examiner)
 RECORDED = None  # W4 pin, set in its own commit after the run
 
 
+def pinned(fn, want):
+    with open(os.path.join(C9, fn), "rb") as fh:
+        b = fh.read()
+    if R.sha(b) != want:
+        raise SystemExit("REGISTERED INPUT CHANGED: %s %s" % (fn, R.sha(b)))
+    return [c for c in json.loads(b)["semantic_controls"] if (fn, c["id"]) not in REPLACED]
+
+
 def load():
-    out = []
-    for fn, want in sorted(PINNED.items()):
-        with open(os.path.join(C9, fn), "rb") as fh:
-            b = fh.read()
-        if R.sha(b) != want:
-            raise SystemExit("REGISTERED INPUT CHANGED: %s %s" % (fn, R.sha(b)))
-        out += [c for c in json.loads(b)["semantic_controls"] if (fn, c["id"]) not in REPLACED]
-    ids = [c["id"] for c in out]
-    if len(ids) != 11 or len(set(ids)) != 11:
-        raise SystemExit("expected eleven different controls, found %s" % ids)
-    return sorted(out, key=lambda c: c["id"])
+    """(the eleven reviewed controls, C9.5's two)"""
+    out = [c for fn, want in sorted(PINNED.items()) for c in pinned(fn, want)]
+    apart = pinned(*APART)
+    ids = [c["id"] for c in out + apart]
+    if len(out) != 11 or len(apart) != 2 or len(set(ids)) != 13:
+        raise SystemExit("expected eleven controls and two apart, all different, found %s" % ids)
+    return sorted(out, key=lambda c: c["id"]), apart
 
 
 def run(controls, examiner, flags=(), only=None):
@@ -87,7 +93,8 @@ def run_mutants(controls):
 
 
 def main(argv):
-    controls = load()
+    reviewed, apart = load()
+    controls = reviewed + apart
     examiner = os.path.abspath(argv[argv.index("--examiner") + 1]) if "--examiner" in argv else R.EXAMINER
     if "--mutants" in argv:
         return 0 if run_mutants(controls) else 1
@@ -95,11 +102,14 @@ def main(argv):
     label = "examiner %s%s" % (os.path.relpath(examiner, ROOT), " --sabotage" if flags else "")
     print("note082 A10 C9 run | %s | c9_1 %s c9_2 %s c9_3 %s" % ((label,) + tuple(v[:12] for _k, v in sorted(PINNED.items()))))
     res = run(controls, examiner, flags)
-    missed = [k for k, (bad, _o) in res.items() if bad]
+    alone = {c["id"] for c in apart}
+    missed = [k for k, (bad, _o) in res.items() if bad and k not in alone]
+    missed_apart = [k for k, (bad, _o) in res.items() if bad and k in alone]
     for k, (bad, o) in res.items():
         shown = "NO_RESULT %s" % o["no_result"] if "no_result" in o else "exit %s" % o.get("exit")
         print("  %-6s %-5s %s%s" % (k, "MISS" if bad else "meets", shown, ": " + "; ".join(bad)[:260] if bad else ""))
-    print("controls met: %d of %d" % (len(res) - len(missed), len(res)))
+    print("controls met: %d of %d; C9.5's, apart: %d of %d"
+          % (len(reviewed) - len(missed), len(reviewed), len(apart) - len(missed_apart), len(apart)))
     dg = digest(res)
     if flags:
         print("SABOTAGE: the controls %s" % ("fail (as required)" if missed else "are MET (sabotage is vacuous)"))
@@ -111,10 +121,11 @@ def main(argv):
         print("DIGEST %s" % dg)
         return 0 if held else 1
     print("P16-P14, controls: %s" % ("HELD" if not missed else "REFUTED"))
+    print("P16-P16, controls: %s" % ("HELD" if not missed_apart else "REFUTED"))
     print("DIGEST %s" % dg)
     if RECORDED is not None:
         return 0 if dg == RECORDED else 1
-    return 0 if not missed else 1
+    return 0 if not missed + missed_apart else 1
 
 
 if __name__ == "__main__":

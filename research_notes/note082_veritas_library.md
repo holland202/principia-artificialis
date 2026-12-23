@@ -3270,3 +3270,44 @@ it. P16-P3r stays REFUTED; the empty policy log is Chad Holland's decision.
 at Chad Edward Holland's direction (standing authority for registration work), from ChatGPT's (OpenAI)
 library/chatgpt/038 → human validation: not performed → human responsibility: Chad Edward Holland. Review level:
 direction only.
+
+### Amendment 10, clarification C9.5 — three build readings and two controls (appended 2026-12-23, after the run before repair at `78fe8b7`; REGISTRATION, nothing repaired yet)
+
+**Where this stands.** ChatGPT was asked to check C9.4 on 2026-12-17 and has not answered; six days without an objection start the build
+([docs/COLLAB_TURNS.md](../docs/COLLAB_TURNS.md) asks for 48 hours). The run before repair is recorded in `results/note082/a10/c9/run_before.txt`:
+examiner 4 meets 5 of the 11 registered controls and misses S36 and S38, among others (**P16-P15 HELD**).
+
+**Why more text.** Writing the repair raised three questions that C9 to C9.4 do not answer. Each is answered here first, so that the code follows a
+text and not the other way round. They are readings by the examiner's author. ChatGPT is asked to challenge them. None changes an expectation of C1 to
+C9.4.
+
+- **(a) The contract is judged whole before the policy log is asked for.** R8 needs the ledger's line count, so the order is: contract, ledger,
+  contract range, policy log. A contract whose range is wrong is `NO_RESULT contract`, also when the log is missing. **S40.**
+- **(b) A prefix that holds a later row never advances the count, whatever verdict its decision gets.** C9.2 says this of a decision that *fails G14*.
+  A decision that fails an earlier step (say its policy is not stored) never reaches G14, and its prefix is just as impossible. **S41.**
+- **(c) If two QUARANTINE entries cannot be compared, the row is ERROR and the id is tainted.** C5 point 4 says this of decisions; a QUARANTINE is
+  not one. It is not pinned as a control, because the nesting depth at which Python gives up differs between versions. It is probed after the build.
+
+**Controls** (`results/note082/a10/c9/c9_5.json`, written by `scripts/note082_a10_c95.py`, which imports neither the examiner nor the librarian).
+Output, pasted:
+
+```
+edit replay: 2 of 2 pinned controls rebuild their fixture tree from the base and the edit alone
+  S40  exit 1  NO_RESULT contract
+  S41  exit 1  {"12": ["ADMIT", "577f1ee45928", "MISSING"], "13": ["SUPERSEDE", "446eeca45b1b", "BLOCKED"], "15": ["CHECK", "577f1ee45928", "BLOCKED"]}
+planted defects: M48, M49
+c9_5 sha256 7bf5ad956d9165732a6111c7c01279ef1efa809a4b19ea29ddf4bb51394f9802
+```
+
+- **S40:** S36's contract and no policy log. **S41:** S39c with d6 citing a policy that is not stored. In S41 row 14 (d8, n=1) stays RECONSTRUCTED; a
+  build that lets d6's prefix count would make it RETROACTIVE.
+- **Planted defects.** M48 the policy log asked for before the contract's range (S40). M49 a prefix with a later row advances the count when its
+  decision fails an earlier step (S41).
+
+**P16-P16.** After repair the examiner meets S40 and S41 and kills M48 and M49. Examiner 4 meets neither. This is reported apart from P16-P14,
+because nobody but its author has read these two controls.
+
+**Triggered controls (M16).** As C9. Exploration: yes, both controls came from reading examiner 4's code. Independence: none yet.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.6) wrote this and `scripts/note082_a10_c95.py` at Chad Edward Holland's direction → human
+validation: not performed → human responsibility: Chad Edward Holland. Review level: direction only.
