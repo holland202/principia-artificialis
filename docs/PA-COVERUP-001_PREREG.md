@@ -203,3 +203,20 @@ Review level: direction only. The commit order shows registration before code, b
 the branch is pushed.
 
 **Next unrun test:** P12, a natural task for an auditor who has not read this file. After it, a run on the S25.
+
+---
+
+## Amendment 1 (2026-12-22, before any code was run; text above unchanged)
+
+**What was wrong.** P8's R8 requires the random histories to reach every finding of W except the feed-level ones, but R1–R7
+never create the conditions for `COPY_NOT_SEEN`, `FEED_INCOMPLETE` or `HEAD_MISMATCH`. R8 could only have failed. This was
+found while planning the harness. No code for this study had been run.
+
+**Added property (seeds 0–1999), part of P8 from here on.**
+- R9, on honest histories: (a) one logged copy's flow removed from the feed gives W exactly `COPY_NOT_SEEN`; (b) a feed cut
+  off before the audit ends, with its head noted at the cut, gives exactly `FEED_INCOMPLETE`; (c) the text of one note
+  changed and the chain recomputed after the head was noted gives exactly `HEAD_MISMATCH`. (a) applies where the history has a copy.
+
+**Reading fixed before code.** An empty or missing log counts as `MALFORMED` for C and W (missing means deny, C-BUILD).
+
+Provenance: Claude (Anthropic, Opus 5.6). Human review: none.
