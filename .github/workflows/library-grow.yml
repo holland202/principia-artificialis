@@ -2,6 +2,8 @@ name: library-grow
 # The Veritas Library grows here: crawl, admit through the librarian, re-check what is shelved.
 # It never touches main. Each run pushes a new dated branch for a person to review and merge.
 # note082 Amendment 5: it stops if an earlier growth branch is still unmerged, so runs cannot fork.
+# note 088: it decides nothing without a rule Chad Holland approved, it commits the evidence with the decisions, and it is
+# red unless the examiner can rebuild every new decision from the stored files alone.
 on:
   workflow_dispatch:
   schedule:
@@ -20,18 +22,31 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       - run: pip install numpy
+      - name: the approvals still stand (the owner withdraws one by deleting or editing his comment)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python library/approve.py check
       - name: crawl, admit, re-check, fold
         run: |
           python library/librarian.py crawl all
           python library/librarian.py admit
           python library/librarian.py recheck
           python library/librarian.py fold
-      - name: push a review branch (never main)
+      - name: can every new decision be rebuilt from the stored files alone?
+        id: examiner
+        run: |
+          code=0
+          python library/examiner.py library/examiner_contract.json > "$RUNNER_TEMP/examiner.txt" || code=$?
+          tail -3 "$RUNNER_TEMP/examiner.txt"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+      - name: push a review branch (never main), whatever the examiner said
         run: |
           git config user.name "veritas-library-bot"
           git config user.email "actions@users.noreply.github.com"
           b="library-growth/$(date -u +%Y-%m-%d-%H%M)"
           git checkout -b "$b"
-          git add library/ledger.jsonl library/catalog.json
-          git commit -m "library growth $(date -u +%Y-%m-%d): crawl, admit, re-check (automated; review before merge)" || exit 0
+          git add library/ledger.jsonl library/catalog.json library/observations
+          git commit -m "library growth $(date -u +%Y-%m-%d): crawl, admit, re-check; examiner exit ${{ steps.examiner.outputs.code }} (automated; review before merge)" || exit 0
           git push origin "$b"
+      - name: red unless the examiner rebuilt every new decision
+        run: test "${{ steps.examiner.outputs.code }}" = 0

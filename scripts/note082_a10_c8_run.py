@@ -34,7 +34,9 @@ MANIFEST, C81 = os.path.join(C8, "manifest.json"), os.path.join(C8, "c8_1.json")
 MANIFEST_SHA = "c1c42d982da6e756a5bf996521e12d2a9e4fbbc616717ed7e99aea8a672696bb"
 C81_SHA = "802ef45ae96a5b544954f5382881a02d1375bcbd69a1a1a79e3dacfab80515a2"
 WRITER = os.path.join(ROOT, "library", "librarian.py")
-WRITER_SHA = "28d40c6e51cd60c99591eab04203cd64f3f8d30fa57ba6760aa42c1eb94bdafb"
+# Deviation (2026-12-23, note 088): this run rests on the writer's intake rule, so it pins that part of the file. It used to
+# pin the whole file (librarian 1.13, 28d40c6e...), and stopped at the first change anywhere in it.
+INTAKE_SHA = "802dbf14fc6c775d328a6f486333afb9d39baebd0719dbce936da1fbdc694560"  # of librarian 1.13
 EXAMINER = os.path.join(ROOT, "library", "examiner.py")
 EXCLUDED = ("C8-0510", "C8-0511", "C8-2045", "C8-2046")  # C8.1 item 5 (G2, G7): reported, not scored
 UNSCORED_CONTROLS = ("S30",)                              # G7
@@ -171,10 +173,16 @@ def score(m, c81, obs):
     return p10, p12, excluded
 
 
+def intake(src):
+    """The shelves and the intake rule, as they stand in the librarian's file."""
+    kinds = src[src.index(b"\nKINDS = "):]
+    return kinds[:kinds.index(b"\n", 1)] + src[src.index(b"\ndef _text(v):"):src.index(b"\ndef first_seen(")]
+
+
 def load_writer():
-    src = open(WRITER, "rb").read()
-    if sha(src) != WRITER_SHA:
-        raise SystemExit("WRITER CHANGED: %s" % sha(src))
+    got = sha(intake(open(WRITER, "rb").read()))
+    if got != INTAKE_SHA:
+        raise SystemExit("WRITER CHANGED: %s" % got)
     sys.path.insert(0, os.path.join(ROOT, "library"))
     import librarian  # noqa: E402  (the unchanged writer; intake rule only)
     return librarian

@@ -936,7 +936,9 @@ def mutants():
 OLDER = [  # (command, a line that must be printed, exit)
     ("note082_a4.py", "03cc484bd7b3643aab6b5b837f2d72f101ee982b32407a305d1a9b19fd047cd6", 0),
     ("note082_a5.py", "c35edf45f165d0eff90dab48ff7c8529ecc07f28f7bfabd6004ab3e2694eae51", 0),
-    ("note082_a7.py", "d7de05a702d2bfd526284cda0a4cc8de6e222df013c7cd4293106cef626d8f59", 0),
+    # Registered here as d7de05a7..., which is what it printed on 2026-12-23. P8 was REFUTED on it: the replay read today's note
+    # index, and this branch adds a note. It now reads the index it was recorded with and prints its first recorded digest.
+    ("note082_a7.py", "c377dbe9f2c5bab3c7beddbf27225aa25d37e20fdd21081aa5987d0c94c67a86", 0),
     ("note082_a8.py", "aa3f941cd279ea3730f5fa13fe125eeb6ac2e9d59bb31f46cca99da263660de9", 0),
     ("note082_a9.py", "1610b388ee04be487288085daf08e2eb4a8d198d5234ab10e209f0e27f41b955", 0),
     ("note082_a10.py", "3ab4a5b0ecda9c1ec2fa5323eac3f5b373250b82efc5aad68dad70e1ea659d8c", 0),

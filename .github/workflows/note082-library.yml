@@ -1,9 +1,9 @@
 name: note082-library
 on:
   push:
-    paths: ['library/**', 'scripts/note082_*', 'results/note082/**', 'library.html', '.github/workflows/note082-library.yml']
+    paths: ['library/**', 'scripts/note082_*', 'scripts/note088_*', 'results/note082/**', 'results/note088/**', 'library.html', '.github/workflows/note082-library.yml']
   pull_request:
-    paths: ['library/**', 'scripts/note082_*', 'results/note082/**', 'library.html', '.github/workflows/note082-library.yml']
+    paths: ['library/**', 'scripts/note082_*', 'scripts/note088_*', 'results/note082/**', 'results/note088/**', 'library.html', '.github/workflows/note082-library.yml']
 jobs:
   replay:
     runs-on: ubuntu-latest
@@ -143,3 +143,15 @@ jobs:
           python scripts/note082_a10.py
           python scripts/note082_a10.py --mutants
           set +e; python scripts/note082_a10.py --sabotage; test "$?" -eq 1 || exit 1
+      - name: note 088 (librarian 1.14, examiner 6, approve.py) as registered; planted defects caught; --sabotage must exit 1
+        run: |
+          python scripts/note088_reference.py
+          python scripts/note088_reference.py --mutants
+          set +e; python scripts/note088_reference.py --sabotage; test "$?" -eq 1 || exit 1
+      - name: note 088 - once a rule is in force, the examiner must rebuild every decision on the committed ledger
+        run: |
+          if [ ! -s library/policy_log.jsonl ]; then echo "no rule in force yet: the librarian decides nothing"; exit 0; fi
+          code=0
+          python library/examiner.py library/examiner_contract.json > examiner.txt || code=$?
+          tail -3 examiner.txt
+          test "$code" -eq 0 || test "$code" -eq 3   # 3: in force, and nothing decided yet
