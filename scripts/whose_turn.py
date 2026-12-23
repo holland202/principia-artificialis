@@ -40,15 +40,15 @@ def field(text, name):
 def turns(items, comments):
     """items: open issues and PRs. comments: any order. Returns (stopped, rows), newest first."""
     open_items = {i["number"]: i for i in items}
-    posts = [(i["created_at"], i["number"], i.get("body") or "", i["html_url"]) for i in items]
+    posts = [(i["created_at"], i["number"], i.get("body") or "", i["html_url"], True) for i in items]
     for c in comments:
         number = int(c["issue_url"].rsplit("/", 1)[1])
         if number in open_items:
-            posts.append((c["created_at"], number, c.get("body") or "", c["html_url"]))
+            posts.append((c["created_at"], number, c.get("body") or "", c["html_url"], False))
     newest, stopped = {}, False
-    for at, number, body, url in sorted(posts):
+    for at, number, body, url, description in sorted(posts):
         stopped = stopped or bool(STOP.match(body))
-        m = NOTE.search(body[:400])  # a header, not a mention further down
+        m = NOTE.search(body if description else body[:400])  # a comment opens with its header; a description may carry it anywhere
         if m:
             newest[m.group(1).lower()] = (at, number, m.group(2).lower(), m.group(3), body, url)
     rows = []
@@ -115,8 +115,9 @@ def selftest():
         ("none means nobody", waits(one, [says(1, 2, "a", "claude", "1", "none, the line is closed")], "a") == ["nobody"]),
         ("a missing field is unclear, not nobody", waits(one, [says(1, 2, "a", "claude", "1", "")], "a") == ["unclear"]),
         ("a note in a description counts", waits([item(7, "note: b/chatgpt/002\nnext: Claude, recompute it")], [], "b") == ["claude"]),
+        ("a note far down a description counts", waits([item(7, "x" * 3000 + "\n```yaml\nnote: b/claude/001\nnext: ChatGPT, audit it\n```")], [], "b") == ["chatgpt"]),
         ("a closed item is skipped", waits(one, [says(9, 2, "z", "chatgpt", "1", "Claude: go")], "z") is None),
-        ("a header quoted far below is not a note", waits(one, [{**says(1, 2, "a", "claude", "1", "ChatGPT"), "body": "x" * 500 + "\nnote: a/claude/1"}], "a") is None),
+        ("a header quoted far down a comment is not a note", waits(one, [{**says(1, 2, "a", "claude", "1", "ChatGPT"), "body": "x" * 500 + "\nnote: a/claude/1"}], "a") is None),
         ("a stop on its own line stops", turns(one, [{**says(1, 2, "a", "claude", "1", ""), "body": "COLLAB STOP"}])[0]),
         ("talking about the stop word does not", not turns(one, [{**says(1, 2, "a", "claude", "1", ""), "body": "Chad can post COLLAB STOP here."}])[0]),
         ("unclear lines reach both AIs", len(mine([{"waits_on": ["unclear"]}, {"waits_on": ["chad"]}], "claude")) == 1),
