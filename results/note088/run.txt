@@ -106,11 +106,18 @@ P16 Z1  {'CHECK UNREACHABLE': 1}; 82 bytes of evidence; exit 0                  
 P16 H0  exit 0 in force: policy f55056533932dcc7b5375216819b280a398aae5d5ff5eb100c8d5e02ca2c6a65                                 as registered
 P16 H1  exit 1 REFUSED: the comment must be the sentence and nothing else                                                        as registered
 P16 H2  exit 1 REFUSED: the comment must be the sentence and nothing else                                                        as registered
-P16 J0  exit 0 f55056533932dcc7b5375216819b280a398aae5d5ff5eb100c8d5e02ca2c6a65 VERIFIED; 1 recorded approval(s)                 as registered
-P16 J1  exit 1 c8d5e02ca2c6a65 VERIFIED; 1 recorded approval(s); in use, but not what was approved: examiner_sha256              as registered
-P16 J2  exit 1 100c8d5e02ca2c6a65 VERIFIED; 1 recorded approval(s); in use, but not what was approved: table_sha256              as registered
-P16 J3  exit 1 f5eb100c8d5e02ca2c6a65 VERIFIED; 1 recorded approval(s); in use, but not what was approved: contract              as registered
+P16 J0  exit 0 f55056533932dcc7b5375216819b280a398aae5d5ff5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log                    as registered
+P16 J1  exit 1 100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: examiner_sha256              as registered
+P16 J2  exit 1 5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: table_sha256              as registered
+P16 J3  exit 1 d5ff5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: contract              as registered
 P16 HELD
 P19 382 entries decided in this run, 382 show the names of their last decision; 32 others, 0 of them show any; committed ledger: 0; the latest reason wins: True
 P19 HELD
-VERDICT 13 of 13 as registered (P8: --older; P9: --activated; planted defects: --mutants; P14 and P15 NOT RUN)
+P21 V0  exit 0  f5505653... VERIFIED; 1 policy in the log                                                                                as registered
+P21 V1  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                  as registered
+P21 V2  exit 1  f5505653... VERIFIED; e9c1e5e5... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered
+P21 V3  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered
+P21 V4  exit 1  c30c6335... NOT AN APPROVAL: no comment is recorded for it; f5505653... VERIFIED; 2 policies in the log                  as registered
+P21 V5  exit 1  f5505653... NOT AN APPROVAL: one sentence puts a rule in force once, and it stands in the log again; bf858ea4... VERIFIE as registered
+P21 HELD
+VERDICT 14 of 14 as registered (P8: --older; P9: --activated; planted defects: --mutants; P14 and P15 NOT RUN)

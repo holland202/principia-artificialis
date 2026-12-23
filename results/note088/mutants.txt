@@ -29,4 +29,7 @@ L16 keeps the first reason, not the latest           caught by P19 (differs)
 X6 does not compare the field                        caught by P7 (E11)
 T7 finds the sentence inside a longer comment        caught by P10 (A7, A8, A9, A16); P16 (H1, H2)
 T8 does not look at the examiner again               caught by P16 (J1)
-planted defects caught 31 of 31
+T9 does not judge the comment again                  caught by P21 (V1)
+T11 does not notice a repeat                         caught by P21 (V5)
+T10 does not build the snapshot again                caught by P21 (V2, V3)
+planted defects caught 34 of 34

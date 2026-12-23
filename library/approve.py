@@ -217,8 +217,9 @@ def check(get):
             pid = L.strict_json(line)["id"]
         except (ValueError, KeyError, TypeError):
             pid = "a line that names no policy"
-        pids += [pid] * (pid not in pids)
-    return [(pid, approval_state(str(pid), get)) for pid in pids]
+        pids.append(str(pid))
+    return [(pid, approval_state(pid, get) if pids.count(pid) == 1 else "NOT AN APPROVAL: one sentence puts a rule in force once, and it stands in the log again")
+            for pid in dict.fromkeys(pids)]
 
 
 def main(argv, get=github, now=None):

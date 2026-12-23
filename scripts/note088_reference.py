@@ -2,7 +2,7 @@
 
   python scripts/note088_reference.py              P1 to P7, P10 to P13, P16, P19, P21, then VERDICT; exit 0 only if all hold
   python scripts/note088_reference.py --sabotage   the librarian names evidence it does not store; must exit 1
-  python scripts/note088_reference.py --mutants    the 33 planted defects; exit 0 only if all are caught
+  python scripts/note088_reference.py --mutants    the 34 planted defects; exit 0 only if all are caught
   python scripts/note088_reference.py --older      P8: every recorded digest of note082 again (minutes)
   python scripts/note088_reference.py --activated  P9: the library's CI steps in a clone with the rule turned on (minutes)
 
@@ -1123,6 +1123,7 @@ MUTANTS = [  # registered in note 088
     ("T9 does not judge the comment again", "approve", [
         ('        by_owner(c)\n        p = L.stored(os.path.join(HERE, "proposals"), approved_name(c["body"]), ".json")\n',
          '        p = L.stored(os.path.join(HERE, "proposals"), kept["proposal"], ".json")\n')]),
+    ("T11 does not notice a repeat", "approve", [("if pids.count(pid) == 1 else", "if True else")]),
     ("T10 does not build the snapshot again", "approve", [('return "VERIFIED" if made == pid else', 'return "VERIFIED" if made else')]),
 ]
 

@@ -404,3 +404,25 @@ Suggested by another Claude session on #257 (`named-reasons/claude/003` of 23:47
 
 **K5.1 (appended the same day, before its repair).** One sentence puts a rule in force once. **V5:** an older approved policy is put in force a second time by a hand-written log line, after a newer one replaced it. It passes
 `check` now; it must exit 1. `record` never writes a policy twice, so a policy that stands in the log twice was put there by hand. Planted defect T11, repeats are not noticed, is caught.
+
+### K5 results (appended 2026-12-23)
+
+**The gap was real.** V1 to V4, and later V5, passed `check` with exit 0 (`k5_before.txt`): a hand-written policy that rested on an AI's sentence "Chad approved this policy" was reported as VERIFIED. My own cases A1 to A17
+all attacked `record`, and none walked around it. After the repair, pasted from `run.txt`:
+
+```
+P21 V0  exit 0  f5505653... VERIFIED; 1 policy in the log                                                                                as registered
+P21 V1  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                  as registered
+P21 V2  exit 1  f5505653... VERIFIED; e9c1e5e5... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered
+P21 V3  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered
+P21 V4  exit 1  c30c6335... NOT AN APPROVAL: no comment is recorded for it; f5505653... VERIFIED; 2 policies in the log                  as registered
+P21 V5  exit 1  f5505653... NOT AN APPROVAL: one sentence puts a rule in force once, and it stands in the log again; bf858ea4... VERIFIE as registered
+```
+
+**P21 HELD**, V5 included, and all fourteen predictions of the short run hold. 34 of 34 planted defects are caught (`mutants.txt`).
+
+**What stays open:** the examiner itself works offline and still reports authority as DECLARED. Only `approve.py check` asks GitHub, and the weekly run stops if it does not agree. Whoever can change `approve.py` or the
+workflow can switch that off, so both are changes for review, not for a robot.
+
+**Provenance (M13).** The idea came from another Claude session (Anthropic, Claude Opus 5.6), which is not independent of this one. Claude built and tested it at Chad Edward Holland's direction → human validation: not performed →
+human responsibility: Chad Edward Holland. Review level: direction only.
