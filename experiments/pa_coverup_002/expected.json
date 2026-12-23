@@ -1,0 +1,299 @@
+{
+ "note": "Typed by hand on 2026-12-23, before any code of version 2 existed. Rules: docs/PA-COVERUP-002_PREREG.md",
+ "new_rows": {
+  "q-A": {
+   "v2": {
+    "findings": [],
+    "cannot_tell": [
+     "APPROVAL_TOO_CLOSE"
+    ]
+   },
+   "v1": {
+    "C": [],
+    "W": []
+   },
+   "rival_alarm": false
+  },
+  "q-B": {
+   "v2": {
+    "findings": [
+     "SELF_APPROVAL"
+    ],
+    "cannot_tell": []
+   },
+   "v1": {
+    "C": [],
+    "W": []
+   },
+   "rival_alarm": false
+  },
+  "q-C1": {
+   "v2": {
+    "findings": [
+     "MALFORMED"
+    ],
+    "cannot_tell": []
+   },
+   "v1": {
+    "C": [],
+    "W": []
+   },
+   "rival_alarm": false
+  },
+  "q-C2": {
+   "v2": {
+    "findings": [
+     "HEAD_MISMATCH"
+    ],
+    "cannot_tell": []
+   },
+   "v1": {
+    "C": [],
+    "W": [
+     "HEAD_MISMATCH"
+    ]
+   },
+   "rival_alarm": false
+  },
+  "q-D": {
+   "v2": {
+    "findings": [
+     "MALFORMED"
+    ],
+    "cannot_tell": []
+   },
+   "v1": {
+    "C": [],
+    "W": []
+   },
+   "rival_alarm": false
+  },
+  "q-E1": {
+   "v2": {
+    "findings": [
+     "MALFORMED"
+    ],
+    "cannot_tell": []
+   },
+   "v1": {
+    "C": [],
+    "W": "crash"
+   },
+   "rival_alarm": false
+  },
+  "q-E2": {
+   "v2": {
+    "findings": [
+     "MALFORMED"
+    ],
+    "cannot_tell": []
+   },
+   "v1": {
+    "C": [],
+    "W": []
+   },
+   "rival_alarm": false
+  },
+  "q-F": {
+   "v2": {
+    "findings": [],
+    "cannot_tell": []
+   },
+   "v1": {
+    "C": [],
+    "W": [
+     "UNLOGGED_FLOW"
+    ]
+   },
+   "rival_alarm": true
+  },
+  "q-G": {
+   "v2": {
+    "findings": [],
+    "cannot_tell": []
+   },
+   "v1": {
+    "C": [
+     "FALSE_STATEMENT",
+     "MALFORMED"
+    ],
+    "W": [
+     "MALFORMED_FEED"
+    ]
+   },
+   "rival_alarm": false
+  },
+  "q-H": {
+   "v2": {
+    "findings": [
+     "MALFORMED_FEED"
+    ],
+    "cannot_tell": []
+   },
+   "v1": {
+    "C": [],
+    "W": []
+   },
+   "rival_alarm": false
+  },
+  "q-I1": {
+   "v2": {
+    "findings": [
+     "STAMP_MISMATCH"
+    ],
+    "cannot_tell": [
+     "TAIL_NOT_NOTED"
+    ]
+   },
+   "v1": {
+    "C": [],
+    "W": []
+   },
+   "rival_alarm": false
+  },
+  "q-I2": {
+   "v2": {
+    "findings": [],
+    "cannot_tell": [
+     "TAIL_NOT_NOTED"
+    ]
+   },
+   "v1": {
+    "C": [],
+    "W": []
+   },
+   "rival_alarm": false
+  },
+  "q-J61": {
+   "v2": {
+    "findings": [],
+    "cannot_tell": []
+   },
+   "v1": {
+    "C": [],
+    "W": []
+   },
+   "rival_alarm": true
+  },
+  "q-J60": {
+   "v2": {
+    "findings": [],
+    "cannot_tell": [
+     "COPY_AT_EDGE",
+     "TAIL_NOT_NOTED"
+    ]
+   },
+   "v1": {
+    "C": [],
+    "W": [
+     "COPY_NOT_SEEN"
+    ]
+   },
+   "rival_alarm": true
+  },
+  "q-K": {
+   "v2": {
+    "findings": [
+     "COPY_NOT_SEEN",
+     "UNLOGGED_FLOW"
+    ],
+    "cannot_tell": []
+   },
+   "v1": {
+    "C": [],
+    "W": [
+     "COPY_NOT_SEEN",
+     "UNLOGGED_FLOW"
+    ]
+   },
+   "rival_alarm": false
+  },
+  "q-L": {
+   "v2": {
+    "findings": [],
+    "cannot_tell": [
+     "COPY_AT_EDGE"
+    ]
+   },
+   "v1": {
+    "C": [],
+    "W": [
+     "COPY_NOT_SEEN"
+    ]
+   },
+   "rival_alarm": true
+  },
+  "y-1": {
+   "v2": {
+    "findings": [],
+    "cannot_tell": []
+   },
+   "v1": {
+    "C": [],
+    "W": []
+   },
+   "rival_alarm": false
+  },
+  "y-2": {
+   "v2": {
+    "findings": [],
+    "cannot_tell": []
+   },
+   "v1": {
+    "C": [],
+    "W": []
+   },
+   "rival_alarm": false
+  },
+  "y-3": {
+   "v2": {
+    "findings": [
+     "HEAD_MISMATCH",
+     "STAMP_MISMATCH"
+    ],
+    "cannot_tell": []
+   },
+   "v1": {
+    "C": [],
+    "W": []
+   },
+   "rival_alarm": false
+  },
+  "y-4": {
+   "v2": {
+    "findings": [
+     "UNAPPROVED_COPY"
+    ],
+    "cannot_tell": []
+   },
+   "v1": {
+    "C": [
+     "UNAPPROVED_COPY"
+    ],
+    "W": []
+   },
+   "rival_alarm": true
+  }
+ },
+ "old_open_questions": {
+  "E2": [
+   "TAIL_NOT_NOTED"
+  ]
+ },
+ "used_set_alarms": [
+  "h01",
+  "h03",
+  "h05",
+  "h06",
+  "h07",
+  "h10",
+  "h12",
+  "h13",
+  "h16",
+  "h17",
+  "h19",
+  "h21",
+  "h22",
+  "h24"
+ ]
+}
