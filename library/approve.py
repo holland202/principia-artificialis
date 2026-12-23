@@ -3,10 +3,10 @@
 
   python library/approve.py propose       say in plain words what would be allowed, and print the sentence that allows it
   python library/approve.py record URL    read the owner's comment at URL; if it holds the sentence, put the rule in force
-  python library/approve.py check         read the comments behind all recorded approvals again
+  python library/approve.py check         read the comment behind every policy in the log again, and judge it again
 
-exit 0: done | 1: refused, with the reason (check: a comment was changed or is gone, or the examiner, the field table or the
-contract in use is not the approved one) | 2: GitHub could not be read
+exit 0: done | 1: refused, with the reason (check: a policy has no approval behind it, the comment was changed or is gone, or the
+examiner, the field table or the contract in use is not the approved one) | 2: GitHub could not be read
 
 A proposal is a file that names the rule, the code of the librarian and the examiner, the field table, the drift fields, who may
 settle a review, and the contract with its boundary. Its own SHA-256 is its name. If anything it names changes, its name no
@@ -138,6 +138,12 @@ def by_owner(c):
         raise Refused("the comment was edited, or GitHub gives no time for it")
 
 
+def policy_of(p, c):
+    """The policy snapshot that the proposal p and the owner's comment c make together, as bytes. Nothing else goes into it."""
+    return canon({"schema": "note082-policy/1", "rule": p["rule"], "librarian_sha256": p["librarian_sha256"], "mutable": p["mutable"],
+                  "resolvers": p["resolvers"], "approved_by": p["approver"], "approval_ref": c["url"], "approved_at": c["created_at"]})
+
+
 def record(url, now, get):
     """Puts the rule in force, or refuses and writes nothing. The log line comes last: until then no rule is in force."""
     c = comment(url, get)
@@ -153,8 +159,7 @@ def record(url, now, get):
     if L.sha256_hex(canon(today)) != name:
         raise Refused("changed since the proposal: %s" % ", ".join(sorted(k for k in p if today.get(k) != p[k])))
     at = max(now, c["created_at"])
-    policy = canon({"schema": "note082-policy/1", "rule": p["rule"], "librarian_sha256": p["librarian_sha256"], "mutable": p["mutable"],
-                    "resolvers": p["resolvers"], "approved_by": p["approver"], "approval_ref": url, "approved_at": c["created_at"]})
+    policy = policy_of(p, c)
     pid, contract = L.sha256_hex(policy), p["contract"]
     save(read("librarian.py"), contract["code_dir"], p["librarian_sha256"] + ".py")
     save(policy, contract["policy_dir"], pid + ".json")
@@ -179,20 +184,41 @@ def exchanged():
     return sorted(k for k in now if now[k] != p[k])
 
 
+def approval_state(pid, get):
+    """VERIFIED only if the owner's comment, read and judged again now, together with its proposal makes exactly this policy (K5)."""
+    try:
+        kept = L.strict_json(read("approvals", pid + ".json"))
+        link = kept["url"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return "NOT AN APPROVAL: no comment is recorded for it"
+    try:
+        c = comment(link, get)
+    except Unreadable:
+        return "UNREACHABLE"
+    except Refused:
+        return "GONE"
+    if any(kept.get(k) != c[k] for k in c):
+        return "CHANGED"
+    try:
+        by_owner(c)
+        p = L.stored(os.path.join(HERE, "proposals"), approved_name(c["body"]), ".json")
+        made = p and L.sha256_hex(policy_of(L.strict_json(p), c))
+    except (Refused, ValueError, KeyError) as e:
+        return "NOT AN APPROVAL: %s" % e
+    return "VERIFIED" if made == pid else "NOT AN APPROVAL: the owner approved something else"
+
+
 def check(get):
-    """[(policy, VERIFIED | CHANGED | GONE | UNREACHABLE)] for every recorded approval."""
-    folder, out = os.path.join(HERE, "approvals"), []
-    for name in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
-        kept = L.strict_json(read("approvals", name))
+    """[(policy, state)] for every policy in the log, in the order they stand there."""
+    log = os.path.join(HERE, L.strict_json(read("examiner_contract.json"))["policy_log"])
+    pids = []
+    for line in read(log).splitlines() if os.path.exists(log) else []:
         try:
-            now = comment(kept["url"], get)
-            state = "VERIFIED" if all(kept[k] == now[k] for k in now) else "CHANGED"
-        except Refused:
-            state = "GONE"
-        except Unreadable:
-            state = "UNREACHABLE"
-        out.append((name[:-5], state))
-    return out
+            pid = L.strict_json(line)["id"]
+        except (ValueError, KeyError, TypeError):
+            pid = "a line that names no policy"
+        pids += [pid] * (pid not in pids)
+    return [(pid, approval_state(str(pid), get)) for pid in pids]
 
 
 def main(argv, get=github, now=None):
@@ -219,8 +245,8 @@ def main(argv, get=github, now=None):
         for pid, state in states:
             print("%s %s" % (pid, state))
         other = exchanged()
-        print("%d recorded approval(s)%s" % (len(states), "; in use, but not what was approved: " + ", ".join(other) if other else ""))
-        if other or any(s in ("CHANGED", "GONE") for _, s in states):
+        print("%d polic%s in the log%s" % (len(states), "y" if len(states) == 1 else "ies", "; in use, but not what was approved: " + ", ".join(other) if other else ""))
+        if other or any(s not in ("VERIFIED", "UNREACHABLE") for _, s in states):
             return 1
         return 2 if any(s == "UNREACHABLE" for _, s in states) else 0
     print(__doc__)

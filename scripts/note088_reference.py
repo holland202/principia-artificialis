@@ -1,8 +1,8 @@
 """note088 reference code: does every decision of the Veritas Library name its rule, its evidence and its approval?
 
-  python scripts/note088_reference.py              P1 to P7, P10 to P13, P16, P19, then VERDICT; exit 0 only if all hold
+  python scripts/note088_reference.py              P1 to P7, P10 to P13, P16, P19, P21, then VERDICT; exit 0 only if all hold
   python scripts/note088_reference.py --sabotage   the librarian names evidence it does not store; must exit 1
-  python scripts/note088_reference.py --mutants    the 31 planted defects; exit 0 only if all are caught
+  python scripts/note088_reference.py --mutants    the 33 planted defects; exit 0 only if all are caught
   python scripts/note088_reference.py --older      P8: every recorded digest of note082 again (minutes)
   python scripts/note088_reference.py --activated  P9: the library's CI steps in a clone with the rule turned on (minutes)
 
@@ -1110,6 +1110,10 @@ MUTANTS = [  # registered in note 088
         ('if ob is not None and "field" in ob and (ob["format"], ob["field"]) != (chk.get("format", "json"), chk.get("field")):', "if False:")]),
     ("T7 finds the sentence inside a longer comment", "approve", [("m = re.fullmatch(SENTENCE", "m = re.search(SENTENCE")]),
     ("T8 does not look at the examiner again", "approve", [('now = {"examiner_sha256": L.sha256_hex(read("examiner.py")), ', "now = {")]),
+    ("T9 does not judge the comment again", "approve", [
+        ('        by_owner(c)\n        p = L.stored(os.path.join(HERE, "proposals"), approved_name(c["body"]), ".json")\n',
+         '        p = L.stored(os.path.join(HERE, "proposals"), kept["proposal"], ".json")\n')]),
+    ("T10 does not build the snapshot again", "approve", [('return "VERIFIED" if made == pid else', 'return "VERIFIED" if made else')]),
 ]
 
 
@@ -1131,7 +1135,7 @@ def mutants():
         X = from_source(src, "examiner") if where == "examiner" else new_examiner()
         lib = src if where == "librarian" else None
         if where == "approve":
-            runs = [("P10", lambda: p10(X, src, quiet=True)), ("P16", lambda: p16(X, None, src, quiet=True))]
+            runs = [("P10", lambda: p10(X, src, quiet=True)), ("P16", lambda: p16(X, None, src, quiet=True)), ("P21", lambda: p21(src, quiet=True))]
         else:
             runs = [("P2", lambda: p2(X, lib, quiet=True)), ("P3", lambda: p3(X, lib, quiet=True)), ("P7", lambda: p7(X, lib, quiet=True))]
             if lib:
