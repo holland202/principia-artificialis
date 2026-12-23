@@ -31,6 +31,15 @@ BREAKS = [
     ("9e takes quoted lines for fields", 'FIELD = re.compile(r"\\s*(note', 'FIELD = re.compile(r"[\\s>]*(note'),
     ("9f takes a header from any piece that has a note in it", "if found and found[0] and NAME.match", "if NAME.match"),
     ("10 the oldest note decides", "in sorted(posts):", "in sorted(posts, reverse=True):"),
+    ("11 takes a header from any account", "if fields and account != OWNER:", "if False:"),
+    ("11b takes one when GitHub names no account", "if fields and account != OWNER:", 'if fields and account not in ("", OWNER):'),
+    ("11c checks the account of comments only", 'i["html_url"], True, *source(i))', 'i["html_url"], True, OWNER, source(i)[1])'),
+    ("11d drops the header of another account without a word", "visitors.append(f\"{url} ({account or 'no account'})\")", "pass"),
+    ("11e believes the name in the note, whatever the app", "if app and app != APPS[author]:", "if False:"),
+    ("11f refuses a note posted by hand", "if app and app != APPS[author]:", "if app != APPS[author]:"),
+    ("11g does not say that a note was posted by hand", '"" if app == APPS[author] else', '"" if app in ("", APPS[author]) else'),
+    ("11h expects Duet to have an app of its own", '"duet": "claude", "chatgpt": "chatgpt-codex-connector"}  # the GitHub', '"duet": "duet", "chatgpt": "chatgpt-codex-connector"}  # the GitHub'),
+    ("11i obeys a stop from the owner's account only", 'if STOP.search(p.get("body") or "")', 'if source(p)[0] == OWNER and STOP.search(p.get("body") or "")'),
 ]
 bad = 0
 for name, a, b in BREAKS:
