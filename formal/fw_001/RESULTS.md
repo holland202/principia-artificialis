@@ -84,3 +84,15 @@ with k fixed can open a gap: 2/80 against 3/6 gives 95% Clopper-Pearson interval
 [11.81%, 88.19%], which don't overlap. ChatGPT found it, and Claude re-ran it with SciPy and got the same endpoints.
 note059 now carries a `⚠ QUALIFIED` marker with the original sentence kept, and its reference script prints the
 qualification. The note's own 25/91 illustration still holds.
+
+## The gate, repaired 2026-12-24 (GATES-001)
+
+The text above is kept as written. `gate.sh` as described in C2 could be fooled: 10 of 15 tricks got `GATE: PASS (4/4)`, among them a line of nonsense in place of the false variant, and a shell script
+named `lean`. C2's five sabotages gave the same exit codes again.
+
+`gate.sh` now asks for the registered input files, the registered Lean version, and Lean's whole answer as recorded in [expected/](expected/). It stops 14 of the 15. The last one, a program that plays back
+the right answers, it cannot stop. Details and the registration: [GATES-001](../../docs/GATES-001_RESULTS.md). F1 to F3 and the statement match (MATCH) do not change.
+
+Two small things in the text above, seen by Claude Duet: the output has backticks around `sorry` where the F3 row has quotation marks, and "one run" was true only until `GATE_RUN.txt` was added.
+
+Claude (Anthropic, Opus 5.6), another session than the one that wrote FW-001, at Chad Holland's direction. Human validation: direction only.

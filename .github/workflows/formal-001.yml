@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'experiments/formal_001/**'
+      - 'formal/fw_001/**'
       - '.github/workflows/formal-001.yml'
   workflow_dispatch:
 permissions:
@@ -10,7 +11,7 @@ permissions:
 jobs:
   recheck:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     defaults:
       run:
         shell: bash
@@ -18,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # the old checker, at 57553f6, is needed below
+          fetch-depth: 0  # older versions of both checkers are needed below
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
@@ -32,11 +33,21 @@ jobs:
         run: python check.py --lean-home "$LEAN_HOME"
       - name: Every fault must be caught, and none may be counted as a refusal
         run: python faults.py --lean-home "$LEAN_HOME"
-      - name: The same faults must show the old checker to be blind to exactly three
+      - name: The same faults must show two older versions to be blind to exactly the registered ones
         run: |
-          mkdir "$RUNNER_TEMP/old"
-          git archive 57553f61877645c8c915d967d555e7caee4e2e02 . | tar -x -C "$RUNNER_TEMP/old"
-          python faults.py --lean-home "$LEAN_HOME" --old "$RUNNER_TEMP/old"
+          mkdir "$RUNNER_TEMP/v1" "$RUNNER_TEMP/v2"
+          git archive 57553f61877645c8c915d967d555e7caee4e2e02 . | tar -x -C "$RUNNER_TEMP/v1"
+          git archive 4f78ae76ff222417c2d9ea3e25e6845a88a2c734 . | tar -x -C "$RUNNER_TEMP/v2"
+          python faults.py --lean-home "$LEAN_HOME" --old "$RUNNER_TEMP/v1" --blind "import,named,elsewhere,guard off"
+          python faults.py --lean-home "$LEAN_HOME" --old "$RUNNER_TEMP/v2" --blind "guard off"
+      - name: FW-001, its gate, and 15 ways to break it (docs/GATES-001_PREREG.md)
+        working-directory: formal/fw_001
+        run: |
+          PATH="$LEAN_HOME/bin:$PATH" sh gate.sh
+          python gate_faults.py --lean-home "$LEAN_HOME"
+          mkdir "$RUNNER_TEMP/old_gate"
+          git archive 4f78ae76ff222417c2d9ea3e25e6845a88a2c734 . | tar -x -C "$RUNNER_TEMP/old_gate"
+          python gate_faults.py --lean-home "$LEAN_HOME" --old "$RUNNER_TEMP/old_gate"
       - name: Sabotage (an unproved statement in place of the proof) must exit 1
         run: |
           rc=0
