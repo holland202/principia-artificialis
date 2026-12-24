@@ -1244,6 +1244,8 @@ MUTANTS = [  # registered in note 088
     ("T12 keeps the link as it was typed", "approve", [('"url": own.group(0)', '"url": url')]),
     ("T13 does not compare the dates on the lines", "approve", [
         ('elif state in ("VERIFIED", "UNREACHABLE") and not (dated and max(written, posted or "") <= at <= now):', "elif False:")]),
+    ("T15 does not ask the librarian's reader", "approve", [
+        ('elif state in ("VERIFIED", "UNREACHABLE") and (seen is None or seen[1] != pid or seen[2] is None):', "elif False:")]),
     ("T14 records a comment that is not newer", "approve", [('if c["created_at"] <= last_approval(p["contract"]):', "if False:")]),
 ]
 

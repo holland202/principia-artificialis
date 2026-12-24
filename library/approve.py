@@ -230,10 +230,13 @@ def approval_state(pid, get):
 def check(get, now):
     """[(policy, state)] for every line of the log, in order. One sentence puts a rule in force once and in its own place (K6): a
     line takes effect when it was written, after its comment and not before the line above; and each comment is newer than the
-    one above. Without this an old approval could come back by a second line, or by a later date on its own line."""
-    log = os.path.join(HERE, L.strict_json(read("examiner_contract.json"))["policy_log"])
+    one above. Without this an old approval could come back by a second line, or by a later date on its own line. The librarian's
+    own reader is asked about each line (K6.4): one that it skips leaves an older rule in force, however proper it looks here."""
+    contract = L.strict_json(read("examiner_contract.json"))
+    log, folder = (os.path.join(HERE, contract[k]) for k in ("policy_log", "policy_dir"))
+    raw = read(log) if os.path.exists(log) else b""
     states, written, said = [], "", ""
-    for line in read(log).splitlines() if os.path.exists(log) else []:
+    for line in raw.removesuffix(b"\n").split(b"\n") if raw else []:
         try:
             row = L.strict_json(line)
             pid, at, effective = str(row["id"]), row["at"], row["effective_from"]
@@ -242,10 +245,13 @@ def check(get, now):
             states.append(("a line that names no policy", "NOT AN APPROVAL"))
             continue
         state, posted = approval_state(pid, get)
+        seen = L._activation(line, folder, contract["approvers"])
         if state == "VERIFIED" and posted <= said:
             state = "NOT AN APPROVAL: its comment is not newer than the one above it in the log"
         elif state in ("VERIFIED", "UNREACHABLE") and not (dated and max(written, posted or "") <= at <= now):
             state = "NOT AN APPROVAL: the dates on its line are not the ones it was put in force with"
+        elif state in ("VERIFIED", "UNREACHABLE") and (seen is None or seen[1] != pid or seen[2] is None):
+            state = "NOT AN APPROVAL: the librarian does not read this line as this policy"
         states.append((pid, state))
         written, said = max(written, at) if dated else written, max(said, posted or "")
     return states

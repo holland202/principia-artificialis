@@ -118,6 +118,18 @@ P21 V1  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: posted throug
 P21 V2  exit 1  f5505653... VERIFIED; e9c1e5e5... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered
 P21 V3  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered
 P21 V4  exit 1  c30c6335... NOT AN APPROVAL: no comment is recorded for it; f5505653... VERIFIED; 2 policies in the log                  as registered
-P21 V5  exit 1  f5505653... NOT AN APPROVAL: one sentence puts a rule in force once, and it stands in the log again; bf858ea4... VERIFIE as registered
+P21 V5  exit 1  f5505653... VERIFIED; bf858ea4... VERIFIED; f5505653... NOT AN APPROVAL: its comment is not newer than the one above it  as registered
 P21 HELD
-VERDICT 14 of 14 as registered (P8: --older; P9: --activated; planted defects: --mutants; P14 and P15 NOT RUN)
+P22 V6  exit 1  A rules; f5505653... VERIFIED; bf858ea4... VERIFIED; bd0d3d33... CHANGED; 3 policies in the log                                                                                                          as required
+P22 V7  exit 1  A rules; f5505653... VERIFIED; bf858ea4... NOT AN APPROVAL: the dates on its line are not the ones it was put in force with; 2 policies in the log                                                       as required
+P22 V8  exit 1  REFUSED: the comment is not newer than the last approval in the log; 1 line(s) in the log                                                                                                                as required
+P22 V9  exit 0  A rules; f5505653... VERIFIED; 1 policy in the log                                                                                                                                                       as required
+P22 V10 exit 0  in force: policy f5505653...; the same files as with GitHub's own link: True                                                                                                                             as required
+P22 V11 exit 0  B rules; f5505653... VERIFIED; bf858ea4... VERIFIED; 2 policies in the log                                                                                                                               as required
+P22 HELD
+P23 V12 exit 1  A rules; cecb59ef... VERIFIED; 61e8b528... NOT AN APPROVAL: the librarian does not read this line as this policy; 2 policies in the log                                                                                 as required
+P23 V13 exit 1  A rules; cecb59ef... VERIFIED; a line that names no policy NOT AN APPROVAL; 2 policies in the log                                                                                                                       as required
+P23 V14 exit 1  A does not rule; cecb59ef... VERIFIED; d4825f1e... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                                                                                                as required
+P23 V15 exit 1  A does not rule; 218d4f0b... NOT AN APPROVAL: the owner approved something else; 1 policy in the log                                                                                                                    as required
+P23 HELD
+VERDICT 16 of 16 as registered (P8: --older; P9: --activated; planted defects: --mutants; P14 and P15 NOT RUN)
