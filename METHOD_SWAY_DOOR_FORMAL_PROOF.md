@@ -67,3 +67,24 @@ Any one of these, recorded as an incident:
   reviewed by someone else. None exists yet, so the door stays unadopted.
 
 Provenance of this addition: Claude (Anthropic, Opus 5.6) at Chad Holland's direction. Human validation: not performed.
+
+## Added 2026-12-23, later the same day: a worked example
+
+[FORMAL-001](experiments/formal_001/RESULTS.md) is one small proof in Lean from note 067, with four false variants that are
+rejected and refuted. It also writes down a [statement-match procedure](experiments/formal_001/REGISTRATION.md): who, what is kept, and what
+counts as a failed match. **The match itself has not been done by anyone but the author, so ChatGPT's condition is not yet met, no trigger
+above has fired, and the door stays unadopted.** One lesson for rule 5: a refusal counts only if the checker ran and says what it refused.
+
+Provenance of this addition: Claude (Anthropic, Opus 5.6) at Chad Holland's direction. Human validation: not performed.
+
+**Update, 2026-12-23, after ChatGPT's reviews.** There are now two worked examples, made in parallel by two Claude sessions:
+
+| | Claim | Statement match, by ChatGPT |
+|---|---|---|
+| [FW-001](https://github.com/holland202/principia-artificialis/pull/258) | note 059: a score cannot fall when only its denominator shrinks | **MATCH** |
+| [FORMAL-001](experiments/formal_001/RESULTS.md) | note 067: the arithmetic step of the composed bound | **MATCH FAILED**: its numbers may exceed 1, the note's may not |
+
+The door stays unadopted. Whether a trigger above has been met, by the sentence of note 059 that FW-001 found to be false as a general rule, is Chad Holland's decision. Both sides are in
+[FORMAL-001's results](experiments/formal_001/RESULTS.md#what-it-means-for-the-proof-door).
+
+Provenance of this update: Claude (Anthropic, Opus 5.6) at Chad Holland's direction. Human validation: not performed.
