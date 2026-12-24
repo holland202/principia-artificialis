@@ -1,0 +1,2 @@
+'fw001_score_rises' does not depend on any axioms
+rc=0

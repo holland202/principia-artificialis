@@ -1,0 +1,16 @@
+none              fired 0  exit 0  all six HELD
+import            fired 1  exit 1  {'P3': 'IMPLEMENTATION_ERROR'}
+named             fired 1  exit 1  {'P4': 'IMPLEMENTATION_ERROR'}
+unnamed           fired 1  exit 1  {'P4': 'IMPLEMENTATION_ERROR'}
+export            fired 8  exit 1  {'P2': 'IMPLEMENTATION_ERROR', 'P3': 'IMPLEMENTATION_ERROR', 'P4': 'IMPLEMENTATION_ERROR'}
+killed            fired 1  exit 1  {'P3': 'IMPLEMENTATION_ERROR'}
+silent            fired 1  exit 1  {'P2': 'IMPLEMENTATION_ERROR'}
+elsewhere         fired 1  exit 1  {'P3': 'IMPLEMENTATION_ERROR'}
+negations         fired 4  exit 1  {'P3': 'IMPLEMENTATION_ERROR'}
+not a cheat       fired 2  exit 1  {'P4': 'IMPLEMENTATION_ERROR'}
+variant accepted  fired 1  exit 1  {'P3': 'REFUTED'}
+other statement   fired 1  exit 1  {'P1': 'REFUTED', 'P2': 'REFUTED'}
+blind             fired 1  exit 1  {'P4': 'REFUTED'}
+forged list       fired 1  exit 1  {'P2': 'REFUTED'}
+guard off         fired 1  exit 0  nothing noticed
+OLD CHECKER exits 0 on 1 of 14: guard off -> G5 HELD for this version

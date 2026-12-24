@@ -1,0 +1,2 @@
+'fw001_false_is_false' does not depend on any axioms
+rc=0
