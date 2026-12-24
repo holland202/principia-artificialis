@@ -1,0 +1,3 @@
+FW001_sorry.lean:2:8: error: declaration uses `sorry`
+'fw001_sorry' depends on axioms: [sorryAx]
+rc=1

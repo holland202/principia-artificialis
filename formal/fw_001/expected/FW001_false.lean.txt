@@ -1,0 +1,14 @@
+FW001_false.lean:3:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  c - d ≥ 1
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 0
+where
+ a := ↑n
+ b := ↑n'
+ c := ↑k * ↑n
+ d := ↑k * ↑n'
+rc=1
