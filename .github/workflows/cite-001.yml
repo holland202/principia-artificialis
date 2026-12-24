@@ -1,0 +1,24 @@
+name: CITE-001
+# docs/CITE-001_PREREG.md. The program is tested and the count repeated from the stored answers. arXiv is not asked here.
+on:
+  pull_request:
+    paths: ['experiments/cite_001/**', 'results/cite_001/**', '.github/workflows/cite-001.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - name: planted cases
+        run: python experiments/cite_001/cite.py --selftest --offline
+      - name: broken copies of the program must be caught
+        run: python experiments/cite_001/broken_copies.py
+      - name: the count from the stored answers is the one in the results
+        run: |
+          { echo '$ python experiments/cite_001/cite.py'; python experiments/cite_001/cite.py; echo "exit $?"; } > "$RUNNER_TEMP/run.txt"
+          diff "$RUNNER_TEMP/run.txt" results/cite_001/run.txt

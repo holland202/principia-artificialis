@@ -3,6 +3,7 @@
 
   python experiments/cite_001/cite.py --collect    finds the numbers, asks arXiv, stores its answers in results/cite_001/ (about 12 minutes)
   python experiments/cite_001/cite.py              classes every pair of number and file from the stored answers, no network
+  python experiments/cite_001/cite.py --older      asks once more for the titles of earlier versions that arXiv refused
   python experiments/cite_001/cite.py --look       prints what a reader has to look at, both sides
   python experiments/cite_001/cite.py --selftest   planted cases; exit 0 only if all come out as registered
 
@@ -84,9 +85,9 @@ def judge(number, where, paper):
         return "NOT THERE"
     if named(paper["title"], where):
         return "TITLE"
-    if any(named(t, where) for t in paper.get("older", [])):
+    if any(named(t, where) for t in paper.get("titles_by_version", {}).values()):
         return "OLD TITLE"
-    if any(len(a.split()[-1]) > 1 and fold(a.split()[-1]) in fold(where) for a in paper["authors"]):
+    if any(len(a) > 1 and fold(a) in fold(where) for a in paper["authors"]):
         return "AUTHOR"
     return "LOOK"
 
@@ -110,8 +111,8 @@ def atom(raw):
         if "/abs/" not in link or not title:
             continue
         number, v = re.fullmatch(r"(.+?)(?:v(\d+))?", link.split("/abs/", 1)[1]).groups()
-        got[number + ("v" + v if v else "")] = {"title": title, "authors": [a.findtext(ATOM + "name", "") for a in e.findall(ATOM + "author")],
-                                              "published": e.findtext(ATOM + "published", "")[:10], "abstract": " ".join(e.findtext(ATOM + "summary", "").split())[:600]}
+        names = [a.findtext(ATOM + "name", "").split() for a in e.findall(ATOM + "author")]
+        got[number + ("v" + v if v else "")] = {"title": title, "authors": [n[-1] for n in names if n], "published": e.findtext(ATOM + "published", "")[:10]}  # surnames only
     return got
 
 
@@ -141,17 +142,27 @@ def papers(numbers, wait=(10, 5), say=print):
             say("no version record for %s: %s" % (n, e))
             p["versions"] = []
         out[n] = p
-    many = ["%sv%d" % (n, v) for n, p in out.items() if isinstance(p, dict) for v in range(1, len(p["versions"]))]
+    return older(out, wait[0], say)
+
+
+def older(out, wait, say):
+    """Adds the titles of all earlier versions that are still missing: {"titles_by_version": {"1": ...}}."""
+    many = ["%sv%d" % (n, v) for n, p in out.items() if isinstance(p, dict) for v in range(1, len(p["versions"])) if str(v) not in p.setdefault("titles_by_version", {})]
     say("older versions to ask for: %d" % len(many))
     for i in range(0, len(many), 40):
         try:
-            for k, p in atom(ask("https://export.arxiv.org/api/query?max_results=100&id_list=" + ",".join(many[i:i + 40]), wait[0])).items():
-                n = re.sub(r"v\d+$", "", k)
-                if n in out and p["title"] != out[n]["title"]:
-                    out[n].setdefault("older", []).append(p["title"])
+            for k, p in atom(ask("https://export.arxiv.org/api/query?max_results=100&id_list=" + ",".join(many[i:i + 40]), wait)).items():
+                n, v = k.rsplit("v", 1)
+                if n in out:
+                    out[n]["titles_by_version"][v] = p["title"]
         except (OSError, ET.ParseError) as e:
             say("older titles unreachable: %s" % e)
     return out
+
+
+def lacking(paper):
+    """How many earlier versions have no stored title."""
+    return len(paper["versions"]) - 1 - len(paper.get("titles_by_version", {})) if isinstance(paper, dict) and paper["versions"] else 0
 
 
 def collect():
@@ -192,8 +203,9 @@ def report(look=False):
         for (n, f), (kind, m) in sorted(best.items()):
             if kind in ("AUTHOR", "LOOK", "OLD TITLE"):
                 p = data["papers"][n]
-                print("\n### %s | %s | %s:%d\nOURS:  %s\nARXIV: %s\n       older: %s\n       %s (%s)\n       %s" % (
-                    n, kind, f, m["line"], " ".join(m["place"].split())[:900], p["title"], p.get("older", []), ", ".join(p["authors"][:8]), p["published"], p["abstract"][:420]))
+                print("\n### %s | %s | %s:%d\nOURS:  %s\nARXIV: %s\n       older: %s\n       %s (%s)\n       https://arxiv.org/abs/%s" % (
+                    n, kind, f, m["line"], " ".join(m["place"].split())[:900], p["title"], sorted(set(p.get("titles_by_version", {}).values()) - {p["title"]}),
+                    ", ".join(p["authors"][:8]), p["published"], n))
         return 0
     print("asked at %s, texts at %s" % (data["asked_at"], data["commit"][:7]))
     print("mentions %d | numbers %d | files %d | pairs of number and file %d" % (len(data["mentions"]), len(data["papers"]), len({f for _, f in best}), len(best)))
@@ -214,12 +226,14 @@ def report(look=False):
         print("P2 %s | P3 %s (%d numbers with a wrong pair)" % ("HELD" if wrong else "REFUTED", "HELD" if n < 6 else "REFUTED", n))
     else:
         print("P2, P3: not decided until all are read")
-    print("P4 %s | P5 %s" % ("HELD" if not gone else "REFUTED", "HELD" if kinds["OLD TITLE"] else "REFUTED"))
+    blind = sum(lacking(p) for p in data["papers"].values())
+    print("P4 %s" % ("HELD" if not gone else "REFUTED"))
+    print("P5 %s" % ("HELD" if kinds["OLD TITLE"] else "not decided: %d older titles are missing" % blind if blind else "REFUTED"))
     return 0
 
 
-REAL = {"title": "ExpGuard: Guarding Long-Horizon LLM Agents against Corrupted Experience", "authors": ["Yuzhou Chen", "Licheng Pan"], "published": "2026-11-24", "abstract": "",
-        "versions": [{"size": "100kb"}, {"size": "101kb"}], "older": ["Guarding Agents against Bad Experience"]}
+REAL = {"title": "ExpGuard: Guarding Long-Horizon LLM Agents against Corrupted Experience", "authors": ["Chen", "Pan"], "published": "2026-11-24",
+        "versions": [{"size": "100kb"}, {"size": "101kb"}], "titles_by_version": {"1": "Guarding Agents against Bad Experience"}}
 CASES = [
     ("right title", "- ExpGuard: guarding long-horizon *LLM agents* against corrupted experience (arXiv:2611.32085)", REAL, "TITLE"),
     ("title broken over two lines", "- **ExpGuard: Guarding Long-Horizon LLM\n  Agents against Corrupted Experience**, arXiv:2611.32085", REAL, "TITLE"),
@@ -229,6 +243,8 @@ CASES = [
     ("another paper's title and authors", "- Kaplan et al., Scaling Laws for Neural Language Models (arXiv:2611.32085)", REAL, "LOOK"),
     ("right title, but in the next list item", "- see arXiv:2611.32085\n- ExpGuard: Guarding Long-Horizon LLM Agents against Corrupted Experience", REAL, "LOOK"),
     ("right title, but in another table row", "| x | arXiv:2611.32085 |\n| ExpGuard | y |", REAL, "LOOK"),
+    ("right title, but in the line under the table", "| x | arXiv:2611.32085 |\nExpGuard is another matter.", REAL, "LOOK"),
+    ("the same title in small letters", "- scaling laws of small things (arXiv:2611.32085)", dict(REAL, title="Scaling Laws of Small Things"), "TITLE"),
     ("one ordinary word before the colon is no name", "| attention matters here | arXiv:2611.32085 |", dict(REAL, title="Attention: a study of something"), "LOOK"),
     ("no such paper", "- ExpGuard (arXiv:2611.32085)", None, "NOT THERE"),
     ("arXiv did not answer", "- ExpGuard (arXiv:2611.32085)", "UNREACHABLE", "UNREACHABLE"),
@@ -256,6 +272,7 @@ def selftest(live=True):
     case("withdrawn by source type", withdrawn(dict(REAL, versions=[{"size": "9kb"}, {"size": "3kb", "source_type": "I"}])), True)
     case("withdrawn by size", withdrawn(dict(REAL, versions=[{"size": "9kb"}, {"size": "0kb"}])), True)
     case("two ordinary versions", withdrawn(REAL), False)
+    case("a missing older title is counted", (lacking(REAL), lacking(dict(REAL, titles_by_version={}))), (0, 1))
     case("an old empty version does not count", withdrawn(dict(REAL, versions=[{"size": "0kb", "source_type": "I"}, {"size": "9kb"}])), False)
     if live:
         got = papers(["2611.32085", "2612.26409", "2612.06285", "2601.99999"], say=lambda s: None)
@@ -264,7 +281,7 @@ def selftest(live=True):
         case("live: the same under another title", judge("2611.32085", CASES[5][1], got["2611.32085"]), "LOOK")
         case("live: a withdrawn paper", withdrawn(got["2612.26409"]), True)
         case("live: a paper with two ordinary versions", withdrawn(got["2612.06285"]), False)
-    total = len(CASES) + len(FORMS) + 5 + 5 * live
+    total = len(CASES) + len(FORMS) + 6 + 5 * live
     print("SELFTEST %s: %d of %d" % ("FAIL" if wrong else "PASS", total - len(wrong), total))
     return 1 if wrong else 0
 
@@ -273,6 +290,13 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a == ["--collect"]:
         collect()
+    elif a == ["--older"]:
+        name = os.path.join(OUT, "answers.json")
+        data = json.load(open(name, encoding="utf-8"))
+        older(data["papers"], 60, lambda s: print(s, flush=True))
+        data["older_titles_asked_again_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        with open(name, "w", encoding="utf-8") as f:
+            f.write(json.dumps(data, indent=1, ensure_ascii=False, sort_keys=True) + "\n")
     elif a in ([], ["--look"]):
         sys.exit(report(bool(a)))
     elif a in (["--selftest"], ["--selftest", "--offline"]):

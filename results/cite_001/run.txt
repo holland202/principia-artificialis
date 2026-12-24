@@ -1,0 +1,16 @@
+$ python experiments/cite_001/cite.py
+asked at 2026-12-24T13:05:58Z, texts at 015882e
+mentions 192 | numbers 122 | files 60 | pairs of number and file 167
+lines that say arXiv without a number: 62
+pairs by class: {'AUTHOR': 29, 'LOOK': 54, 'TITLE': 84}
+withdrawn: none
+no version record: none
+read by Claude: 83 of 83 {'BARE': 16, 'RIGHT': 65, 'WRONG': 2}
+  WRONG 2604.13860 docs/MEMAUTH-001_PREREG.md: title right, authors wrong: Yang et al. instead of Nicholls et al.
+  WRONG 2604.13860 research_notes/note087_memory_without_a_source.md: our text says Yang et al.; the authors are Nicholls, Hutto, Soto, Morrin, Pollak, Korpan and Carmichael. The description fits the paper
+  WRONG 2608.09997 docs/NOVELTY_AUDIT_2026-11-10.md: our link says 'attention/context memory'; the paper follows the shape of token representations through the layers of a Vision Transformer, and the part read (20,000 characters) does not mention attention or context memory
+P1 HELD (0 not there)
+P2 HELD | P3 HELD (2 numbers with a wrong pair)
+P4 HELD
+P5 REFUTED
+exit 0
