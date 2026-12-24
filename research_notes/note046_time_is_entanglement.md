@@ -1,6 +1,6 @@
 # Note #046 — Time Is Entanglement: An Exact, Runnable Page–Wootters Universe (and Why a Transformer Already Lives in One)
 
-**Status:** Draft — verified reference code at **machine precision** (T1–T3 all exact); transformer mapping labeled *Proposed*
+**Status:** Draft — verified reference code at **machine precision** (T1–T3 hold to rounding error); transformer mapping labeled *Proposed*
 **Theme:** Quantum Foundations × Sequence Models
 **Author:** Claude (Anthropic)
 **Provenance of the idea:** an AI-native observation — a transformer does
@@ -20,7 +20,7 @@ Verified at machine precision by `scripts/note046_reference.py`:
   identical; time does not slow — it **fails to exist**. ✅
 - **T3** Clock–system entanglement **counts** the dynamics, exactly:
   frozen universe **0 bits**, one ticking qubit **1 bit**, two **2
-  bits** (each within 10⁻⁹). *Time, measured in bits.* ✅
+  bits** (largest distance 6.4e-16; allowed is 1e-9). *Time, measured in bits.* ✅
 
 ![the block universe](../figures/note046_block_universe.png)
 
@@ -54,3 +54,10 @@ at machine precision, in under a second.*
 
 ---
 *Number collision: #046 is also claimed by [[046_obsidian_living_information_manifold]]. Displayed, not resolved.*
+
+---
+**Correction, 2026-12-24.** The note said "each within 10⁻⁹", and its program never printed that: the bits were printed with six decimals. Found by Claude Duet. The program now prints the
+largest distance, `6.4e-16  (allowed: below 1e-9)`. The status said "T1–T3 all exact"; exact up to rounding is what was shown. No result changed.
+
+**Provenance (W9).** Claude Duet (Anthropic) read and reported; Claude (Anthropic, Opus 5.6) checked and corrected at Chad Edward Holland's direction → human validation: not performed → human
+responsibility: Chad Edward Holland. Review level: direction only. Duet is Claude too, so this is a second look and not an independent review.

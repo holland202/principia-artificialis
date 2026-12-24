@@ -6,6 +6,7 @@
 T1 static AND evolving at machine precision: True
 T2 no entanglement -> time fails to exist:   True
 T3 time in bits — 0 / 1 / 2 exactly:         True
+   largest distance from 0, 1 and 2 bits:    6.4e-16  (allowed: below 1e-9)
 
 The dynamical universe is ONE unchanging vector. Its slices sweep 16 states.
 The frozen one is also one vector. Its slices are one state, 16 times.
