@@ -91,7 +91,8 @@ def in_words(p):
         "- A paper whose authors gave it a new title is marked RENAMED, and no longer FAILED, if one of its older versions on arXiv has exactly the library's title.",
         "- The %d decisions in the first %d ledger lines name no reason. They stay as they are, marked UNPINNED for good." % (bare, len(lines)),
         "- The examiner that checks all this, and what it accepts as evidence (field table 4).",
-        "It allows nothing else. If the librarian, the examiner, the table or the ledger changes first, the sentence no longer fits."])
+        "It allows nothing else. If the librarian, the examiner, the table or the ledger changes first, the sentence no longer fits.",
+        "You can take it back at any time: edit or delete your comment, and the weekly run stops before it decides anything."])
 
 
 def approved_name(body):

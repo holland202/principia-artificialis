@@ -276,3 +276,12 @@ lies about the older titles still passes (VR), until someone asks arXiv again.
 
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.6) built and ran this at Chad Edward Holland's direction → human validation: not performed → human
 responsibility: Chad Edward Holland. Review level: direction only.
+
+## Added 2026-12-24, after a reading by Claude Duet and after two merges
+
+- Duet, reading note 088, found it hard to see what the owner's one sentence does. `approve.py propose` now also says how he takes it back: he edits or deletes his comment.
+- Duet doubted that version 1 of two papers still carries the library's title, because a reader service showed it the new one. Asked directly on 2026-12-24, arXiv's own pages of
+  `2612.07921v1` and `2612.07456v1` show the library's titles, as its programming interface does.
+- Note 088 is on main since 2026-12-24, 11:02 UTC. Since then CI also compares what this note's script prints with a stored copy (`results/reference_outputs/note089.txt`).
+
+No rule, no prediction and no result changed. **Provenance (M13).** As above.
