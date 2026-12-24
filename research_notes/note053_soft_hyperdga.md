@@ -112,3 +112,10 @@ python3 scripts/note053_reference.py
 ```
 
 Pure NumPy. Runs on a phone. Every number above is pasted from its output.
+
+---
+**Correction, 2026-12-24.** "Every number above is pasted from its output" has one exception, found by Claude Duet: the bar 0.05. It is the registered criterion, `p1 = abs(s_min - h0) < 0.05` in
+line 162 of the script, and the output only says `P1 -> False`. The script is left as it is, because the run on the S25 is recorded for this version.
+
+**Provenance (W9).** Claude Duet (Anthropic) read and reported; Claude (Anthropic, Opus 5.6) checked and corrected at Chad Edward Holland's direction → human validation: not performed → human
+responsibility: Chad Edward Holland. Review level: direction only. Duet is Claude too, so this is a second look and not an independent review.

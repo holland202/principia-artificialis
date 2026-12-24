@@ -70,10 +70,12 @@ rm = checks(U_one,   psi0, "HALF-ALIVE universe")
 print("="*88)
 t1 = r1[0] < 1e-10 and r1[1] < 1e-10
 t2 = r0[2] < 1e-12 and r0[3] < 1e-10
-t3 = (abs(r0[2]-0) < 1e-9) and (abs(rm[2]-1) < 1e-9) and (abs(r1[2]-2) < 1e-9)
+off = max(abs(r0[2]-0), abs(rm[2]-1), abs(r1[2]-2))   # largest distance from 0, 1 and 2 bits
+t3 = off < 1e-9
 print(f"T1 static AND evolving at machine precision: {t1}")
 print(f"T2 no entanglement -> time fails to exist:   {t2}")
 print(f"T3 time in bits — 0 / 1 / 2 exactly:         {t3}")
+print(f"   largest distance from 0, 1 and 2 bits:    {off:.1e}  (allowed: below 1e-9)")
 print(f"\nThe dynamical universe is ONE unchanging vector. Its slices sweep "
       f"{T} states.\nThe frozen one is also one vector. Its slices are one "
       f"state, {T} times.\nThe difference between a world with history and a "
