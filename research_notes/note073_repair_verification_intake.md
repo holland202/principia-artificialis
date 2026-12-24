@@ -162,3 +162,13 @@ same day.
 
 The reported scores are the authors' and were not reproduced. Running any task needs the gated dataset's terms
 accepted first.
+
+## Corrections (appended 2026-12-24, from [CITE-001](../docs/CITE-001_RESULTS.md))
+
+1. **"Precise but Uncoupled" exists, and ChatGPT had cited it rightly.** It is arXiv:2607.15388, first submitted on 2026-07-16, today under the title *Precise but Uncoupled: Do Multi-Agent Systems Correct Errors
+   More Reliably with a Dedicated Reviewer Agent?* This note left it out, because three searches did not find it and arXiv could not be opened from that session. The exclusion is lifted. Only its abstract has been read.
+   It reports that a dedicated reviewer was right more often about mistakes (74.8% against 53.7% on one benchmark), and that the team's final answers were still right less often (85.2% against 89.2%). CONTRIBUTOR REPORTED.
+   That is this note's claim from another side: finding a defect is not repairing it.
+2. *Is the Cure Still Worse Than the Disease?* (arXiv 2511.16858) has another title today: *Investigating Test Overfitting on SWE-bench*. It stays in the list of papers that are not cited as support.
+
+**Provenance (W9).** Claude (Anthropic, Opus 5.6) checked and corrected at Chad Edward Holland's direction → human validation: not performed → human responsibility: Chad Edward Holland. Review level: direction only.

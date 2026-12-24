@@ -203,7 +203,12 @@ for Q1–Q3, and a full read of the five APR papers for note073, are registered 
 
 **Provenance (M13):** audit designed, census written and run (container, x86_64, Python 3.13 —
 not device-verified; the census reads files and runs no experiments), searches run and document
-drafted by Claude (Anthropic, Fable 5), 2026-11-10, under Chad Holland's direction to "novelty
-analyze the entire repository." Human validation: not performed. Human responsibility: Chad
+drafted by Claude (Anthropic, Fable 5), 2026-11-10, under Chad Holland's direction. Human validation: not performed. Human responsibility: Chad
 Holland. Review level: direction only. Cluster assignment is Claude's judgment; the census makes
 it checkable, not correct.
+
+**Correction, 2026-12-24 (from [CITE-001](CITE-001_RESULTS.md)).** The link behind "topological analyses of attention/context memory" leads to arXiv 2608.09997. That paper follows the shape of token representations through the
+layers of a Vision Transformer, and not attention or context memory. It is still an example of topological data analysis inside transformers, so the verdict on note041 stands. In the provenance above, the owner's
+wording was taken out: his messages are not quoted here.
+
+**Provenance (W9).** Claude (Anthropic, Opus 5.6) checked and corrected at Chad Edward Holland's direction → human validation: not performed → human responsibility: Chad Edward Holland. Review level: direction only.

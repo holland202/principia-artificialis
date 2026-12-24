@@ -85,3 +85,6 @@ Open: the same scan in January, with control papers picked by someone who did no
 
 AI participation: Claude (Anthropic, Opus 5.6) wrote and ran this → human validation: not performed → human editing/curation: direction by Chad Holland → human responsibility: Chad Holland.
 Review level: direction only.
+
+**Correction, same day, from [CITE-001](../../docs/CITE-001_RESULTS.md).** The registration says that an arXiv number shows the month of first submission. It can be one month later: arXiv:2611.31266 was first submitted on 21 October.
+T3 stays as judged, because no number was found that is earlier than the submission (0 of 122, and 7 later).
