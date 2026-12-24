@@ -1,0 +1,2 @@
+BROKEN unreadable counts as FAIL    caught by A3, A4, A17
+BROKEN any paper will do            caught by A13
