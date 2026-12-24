@@ -116,3 +116,5 @@ nothing about the web search.
 
 AI participation: Claude (Anthropic, Opus 5.6) ran the scan and wrote this; the workflow is ChatGPT's (OpenAI, GPT-6.2) → human validation: not performed → human
 editing/curation: direction by Chad Holland → human responsibility: Chad Holland. Review level: direction only.
+
+**2026-12-24, the door above in part.** The same words were tried in two other sources, not in arXiv's own listing: [third trial](../intake_2026-12-24/INTAKE.md). Exa returned ExpGuard, alphaXiv did not. Nothing above was changed.
