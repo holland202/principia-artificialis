@@ -510,3 +510,30 @@ change to `library/policy_log.jsonl` is what stands against it.
 **The next unrun test (M15).** After a decision under B, cut B's line off and run the examiner: does it notice that the decision names a longer log?
 
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.6) found, registered, repaired and tested this in a scheduled run → human validation: not performed → human responsibility: Chad Edward Holland. Review level: direction only.
+
+## Clarification K7 — the log only grows (appended 2026-12-24, after `74df826`; registered before it is built or run)
+
+K6 left V9 open: cut the last line off the log before any decision was made under it, and the older rule is back, "because nothing stored says that B existed". That reason is wrong. Two things say so. `record` also keeps B's
+comment in `library/approvals/`, and git keeps every version of the log that this branch ever had. The second also covers whoever removes both.
+
+- **K7.1** A new command, `approve.py history`: every version of the policy log in the history of the commit in use must be an exact beginning of the log as it stands now. Of a merge, only the first parent counts, which is the branch's
+  own past. Exit 1 if one is not. Exit 2 if git cannot tell: no repository, or a clone without its whole history.
+- **K7.2** The weekly run asks it before anything is decided, and CI asks it as soon as a rule is in force.
+
+| Case | What is done, and committed | `check` | `history` |
+|---|---|---|---|
+| V16 | V9: after A and B, B's line is cut off | exit 0 | exit 1 |
+| V17 | everything of B is removed: line, policy, recorded comment, proposal | exit 0 | exit 1 |
+| V18 | after A alone: an earlier date on A's own line, still after its comment | exit 0 | exit 1 |
+| V19 | the log is deleted, and A's approval is recorded again into a new one | exit 0 | exit 1 |
+| V20 | benign: B is approved on a side branch, which is then merged | exit 0 | exit 0 |
+| V21 | benign: no log yet; A; A and B | exit 0 | exit 0 each time |
+| V22 | A and B, in a clone of depth 1 | exit 0 | exit 2 |
+| V23 | V16, and the commits that held B are removed from the history as well | exit 0 | exit 0: **stays open** |
+
+- **P24.** All eight behave as the table says. **Planted defects:** T16 compares the lengths only, T17 trusts a clone of any depth, T18 looks only at the newest version. Each is caught by a case, not by a crash.
+
+**How this could mislead.** All cases are built by Claude in small repositories of its own. V23 is the limit of anything that is stored in the repository itself: whoever may rewrite the history of `main` can remove the proof too. GitHub
+shows a rewritten branch, and this repository only takes merge commits.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.6), the session that wrote `approve.py`, after K6 by another Claude session → human validation: not performed → human responsibility: Chad Edward Holland. Review level: direction only.
