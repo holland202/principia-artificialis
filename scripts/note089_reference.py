@@ -408,6 +408,8 @@ def books():
 
 def p11(X, librarian=None, quiet=False, page=None):
     """The state on the page's stamp, worked out by the page's own function."""
+    if not shutil.which("node"):
+        return None, ["it needs node"]
     text = (page or R.read(R.ROOT, "library.html")).decode()
     start = text.index("function live(e) {")
     now, es = books()
@@ -543,8 +545,8 @@ def main(argv):
     held = {}
     for name in [a for a in argv if a in predictions] or predictions:
         held[name] = predictions[name]()
-        print("%s %s" % (name, "HELD" if held[name] else "REFUTED"))
-    print("VERDICT %d of %d as registered (P7's older digests: --older; P8 is the live run; P9 and P10 NOT RUN)" % (sum(held.values()), len(held)))
+        print("%s %s" % (name, "HELD" if held[name] else "REFUTED" if held[name] is not None else "NOT RUN: it needs node"))
+    print("VERDICT %d of %d as registered (P7's older digests: --older; P8 is the live run; P9 and P10 NOT RUN)" % (sum(map(bool, held.values())), len(held)))
     return 0 if all(held.values()) else 1
 
 
