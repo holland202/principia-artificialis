@@ -1,0 +1,5 @@
+DIFFERS note064: no output was captured
+DIFFERS note065: no output was captured
+DIFFERS note066: no output was captured
+not compared note058: it scans live repositories, so its output is not a fixed result
+35 of 38 match their records (30 byte for byte)

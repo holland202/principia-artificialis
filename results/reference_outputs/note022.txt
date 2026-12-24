@@ -1,0 +1,20 @@
+C1 qubit rotation (r = 0.6): F_Q 0.360000000000 F_C 7.286e-33 F_R 0.360000000000 (closed form 0.36, 0, 0.36)
+C2 commuting family: F_Q 1.159595274 F_C 1.159595274 F_R 0.000e+00 (classical Fisher of p 1.159595274)
+C3 pure qubit: F_Q 4.000000000000 (closed form 4)
+cases public: rc 0 (cases 8, failed 0); expected rc 0
+cases must-fail: rc 1 (cases 3, failed 3); expected rc 1
+Q5 rerun (frozen coefficients, l*) results.json sha256 a2af0db90934bb60eeb85efd5db5cb073ed5f522157268347d162085957a6a32 -> MATCH
+Q6 results.json sha256 6cce420624d8d06a19bde6e9b44e7132954240ef1d18643f302a748b29e122dc -> MATCH
+l* 4; tau_q4 1e-06; Q6 gates passed 13 of 13; DIGEST 7498137c7f73245bdcabb077e944a5a56b84d475d01fcbfbddb1ddd46c164adf
+trained real: G 0.254904 (25.49%) k 159/241 p 3.98826e-07 frames>0 5 of 6 -> HOLDS; recomputed matches the record
+    frame gains: F1 0.0238 F2 0.3962 F3 0.3938 F4 0.2770 F5 0.3309 F6 -0.7428
+trained pc  : G 0.930968 (93.10%) k 179/241 p 1.19804e-14 frames>0 6 of 6 -> HOLDS; recomputed matches the record
+trained nc  : G -0.024766 (-2.48%) k 116/241 p 0.74022 frames>0 3 of 6 -> FAILS; recomputed matches the record
+step0   real: G 0.113533 (11.35%) k 131/241 p 0.0987676 frames>0 4 of 6 -> CONTESTED; recomputed matches the record
+    frame gains: F1 0.2307 F2 0.1167 F3 -0.0570 F4 0.1619 F5 0.3053 F6 -0.4377
+step0   pc  : G 0.895499 (89.55%) k 194/241 p 1.06061e-22 frames>0 6 of 6 -> HOLDS; recomputed matches the record
+step0   nc  : G 0.000560 (0.06%) k 121/241 p 0.5 frames>0 3 of 6 -> FAILS; recomputed matches the record
+H2-P: |P| 241 k 125 p 0.303209 median d 0.0326967 -> FAILS; H2-own -> FAILS; arrays identical True
+Q6 VERDICT CONTESTED (Q4_PREREG rule LEARNED; Amendment 1 rule INDETERMINATE); OUTCOME-SCREENED False
+checks 15 of 15
+VERDICT PASS

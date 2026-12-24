@@ -1,0 +1,12 @@
+junk functional, SELF-generated benchmark : AUC = 0.984
+junk functional, TRANSFER benchmark       : AUC = 0.510
+edge retained under mechanism transfer    : 2%
+
+C1 meaningless metric scores 'perfectly' on its own benchmark (>=0.99): False
+C2 same metric collapses off-mechanism (<=0.65): True
+C3 circularity verdict (edge kept 2% < 40%): True
+
+PROTOCOL for any in-repo functional (incl. FER, #043): report AUC on (i) its own
+synthetic benchmark, (ii) a transfer benchmark with a different failure mechanism,
+(iii) real model outputs. Only (ii) and (iii) carry information. Edge-retention >= 80%
+is the registered bar for a non-circular claim.

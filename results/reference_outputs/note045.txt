@@ -1,0 +1,35 @@
+  regime seed    acc  R(bits)  steps2forget
+  sparse    0  0.991    0.618           225
+  sparse    1  0.999    0.724           308
+  sparse    2  0.998    0.828           244
+  sparse    3  0.998    0.888           214
+   plain    0  0.997    0.941           300
+   plain    1  0.995    0.980           319
+   plain    2  0.998    0.962           277
+   plain    3  0.999    0.977           291
+ dropout    0  0.992    0.962           291
+ dropout    1  0.997    0.979           330
+ dropout    2  0.999    0.967           275
+ dropout    3  0.997    0.973           351
+
+U0 spread 1.6x >= 2x: False
+U1 rho(redundancy, steps-to-forget) = +0.61 (>=+0.7): False
+U2 beats accuracy: |+0.61| > |-0.11|: True
+U3 mean steps — sparse 248 | plain 297 | dropout 312: True
+====================================================================
+note045 -- Stubbornness of the Objective
+====================================================================
+
+--- gates (can this instrument return null?) ---
+    PASS  experiment produced a usable panel (models survived the >=0.95 accuracy filter, and steps-to-forget is not constant)   [n=12 models, steps range 214-351]
+
+--- registered predictions ---
+    U0  REFUTED  anti-vacuity: steps-to-forget spread >= 2x across models   spread 1.64x (>= 2x)
+    U1  REFUTED  redundancy predicts unlearning resistance   rho = +0.6130 (>= +0.70)
+    U2  PASS  redundancy out-predicts clean accuracy for erasability   |+0.6130| > |-0.1095|
+    U3  PASS  dropout-trained models resist unlearning longer than sparse-trained ones   sparse 248 | plain 297 | dropout 312
+
+--- left unrun ---
+    U4  widen the spread: harder tasks, bigger nets, per-example unlearning (forget one datum, not the whole task) -- the industrially real case. Unrun.
+
+4 registered, 2 refuted and kept.

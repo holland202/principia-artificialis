@@ -1,0 +1,51 @@
+======================================================================
+kx_synth v2 -- can geometry predict marginal compute value?
+======================================================================
+
+generating 240 graphs (labels exact, not sampled)...
+  240 graphs, 59,002 nodes, 9 features (region one-hot EXCLUDED from Z)
+  split by graph: 204 train / 36 val (49,841 / 9,161 nodes)
+
+training Z -> eta ...
+    epoch   1  val MSE 6.050202e-03
+    epoch  10  val MSE 9.944986e-04
+    epoch  20  val MSE 5.954012e-04
+    epoch  30  val MSE 4.343520e-04
+    epoch  40  val MSE 3.395317e-04
+
+evaluating matched-budget allocation on held-out graphs...
+
+--- coupled (held-out graphs) ---
+    uniform    mean loss 0.016395   vs uniform +0.0000
+    curvature  mean loss 0.406851   vs uniform -23.8158
+    pred       mean loss 0.021222   vs uniform -0.2944
+    shuffled   mean loss 0.057763   vs uniform -2.5233
+    oracle     mean loss 0.000000   vs uniform +1.0000
+--- decoupled ---
+    uniform    mean loss 0.051868   vs uniform +0.0000
+    pred       mean loss 0.062694   vs uniform -0.2087
+    oracle     mean loss 0.001239   vs uniform +0.9761
+
+--- harness gates ---
+    H1  PASS
+    H2  PASS   (worst spread 0.11% of budget)
+    H3  PASS
+    H4  PASS
+    H5  PASS
+
+======================================================================
+REGISTERED PREDICTIONS
+======================================================================
+P0 anti-vacuity   PASS  oracle +1.0000 (>+0.10), shuffled -2.5233 (<=+0.02)
+P1 (WEAK)         PASS  eta MSE 3.3953e-04 vs global-mean 3.5041e-03
+     ^ this is the test the draft proposed. v1 already passed its
+       analogue (rho=+0.1480 after note054's tie fix; +0.117 before) and still lost the allocation.
+P2 THE TEST       FAIL  pred vs uniform -0.2944 (bar >+0.10)
+P3 null decoupled FAIL  -0.2087 (bar |.|<0.02)
+
+   v1 curvature arm, same harness: -23.8158
+   leakage diagnostic -- WITH region one-hot: 2.9318e-04 vs 3.3953e-04 without
+   (a large gap means region encodes the label; that is why it is
+    excluded from Z, not why it is a finding)
+
+P4 UNRUN: Ollivier-Ricci, and a non-synthetic graph family.

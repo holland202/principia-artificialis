@@ -1,0 +1,9 @@
+=== Persistent components (number of components across thresholds) ===
+Chain (reasoning): thresholds with >1 component = 1 out of 50
+  Mean components: 1.38
+Star (retrieval): thresholds with >1 component = 49 out of 50
+  Mean components: 2.34
+Random: thresholds with >1 component = 15 out of 50
+  Mean components: 4.42
+
+Prediction: chain should show highest mean components, star lowest.

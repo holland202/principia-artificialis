@@ -1,0 +1,19 @@
+====================================================================
+ANTI-VACUITY SELFTEST -- reachability filter
+====================================================================
+  NOTE: these fixtures are REBUILT, not the originals, which were
+  lost with the instrument. full_cov reproduces the original's
+  3/3/0. partial_cov does NOT reproduce the original's 6/3/3 --
+  it is a different fixture testing the same property. The gate
+  asserts the two DIRECTIONS, not the original numbers.
+
+  full_cov.py     eligible=3 reachable=3 unreachable=0
+  partial_cov.py  eligible=8 reachable=2 unreachable=6
+
+  returns null on full coverage        : PASS (expected unreachable=0)
+  returns non-null on partial coverage : PASS (expected unreachable>0)
+
+GATE PASS -- reports zero unreachable on a fully exercised
+file AND nonzero on a partly exercised one. Not stuck on one
+verdict.
+====================================================================

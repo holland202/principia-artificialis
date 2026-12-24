@@ -1,0 +1,14 @@
+========================================================================================
+    DYNAMICAL universe:  ||W Psi - Psi|| = 3.3e-16   Schrodinger err = 0.0e+00   S_time = 2.000000 bits   slice spread = 3.7e-01
+       FROZEN universe:  ||W Psi - Psi|| = 0.0e+00   Schrodinger err = 0.0e+00   S_time = -0.000000 bits   slice spread = 0.0e+00
+   HALF-ALIVE universe:  ||W Psi - Psi|| = 5.6e-17   Schrodinger err = 0.0e+00   S_time = 1.000000 bits   slice spread = 3.5e-01
+========================================================================================
+T1 static AND evolving at machine precision: True
+T2 no entanglement -> time fails to exist:   True
+T3 time in bits — 0 / 1 / 2 exactly:         True
+
+The dynamical universe is ONE unchanging vector. Its slices sweep 16 states.
+The frozen one is also one vector. Its slices are one state, 16 times.
+The difference between a world with history and a world without is 2 bits
+of entanglement with a clock. For a transformer, those bits arrive as position
+encodings: order is data. Time, here, is literally a construct — and constructible.

@@ -1,0 +1,33 @@
+note063_reference.py -- EBLL reference experiment
+Status: Draft, verified reference code
+Validity axes: mathematical=yes, implementation=yes, empirical=synthetic only
+
+H1_dev_delta: 0.25
+H1_dev_result: SUPPORTED
+H1_held_delta: 0.4285714285714286
+H1_held_result: SUPPORTED
+H1_promotion: PROPOSED
+H2_held_result: REFUTED
+H2_n_refutations: 1
+H2_promotion: REJECTED
+H2_refutations_retained: True
+history_immutable: True
+n_decisions: 15
+n_dev: 8
+n_evaluations: 3
+n_heldout: 7
+n_hypotheses: 2
+n_outcomes: 15
+n_promotions: 2
+
+--- claimed numbers ---
+n_decisions: 15
+n_outcomes: 15
+n_dev: 8
+n_heldout: 7
+H1_dev_result: SUPPORTED
+H1_held_result: SUPPORTED
+H2_held_result: REFUTED
+H2_refutations_retained: True
+H2_promotion: REJECTED
+history_immutable: True
