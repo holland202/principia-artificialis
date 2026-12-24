@@ -592,3 +592,14 @@ One more thing Duet stumbled over: D5 says that the sentence stands alone on a l
 
 **Provenance (W9).** Claude Duet (Anthropic) read and reported; Claude (Anthropic, Opus 5.6) checked and corrected at Chad Edward Holland's direction → human validation: not performed → human
 responsibility: Chad Edward Holland. Review level: direction only. Duet is Claude too, so this is a second look and not an independent review.
+
+## Earlier work, found afterwards (appended 2026-12-24)
+
+Two papers came before this note, and its three searches of 23 December did not find them. The [third research scan](../references/intake_2026-12-24/INTAKE.md) did. Read in part, numbers CONTRIBUTOR REPORTED:
+
+- **[Forensic Answerability, arXiv:2612.02531](https://arxiv.org/abs/2612.02531)** (1 December 2026) admits a claim about an agent's action only when each piece of evidence it needs is present and tied to that action, and
+  otherwise reports an evidence gap. That is the rule of this library's examiner, stated earlier and tested on real incidents.
+- **[ProvMem, arXiv:2612.31089](https://arxiv.org/abs/2612.31089)** (17 December 2026) ties a person's confirmation to one exact version and checks it again when the action is written down. Here the approval is
+  checked before the run, not at each decision. If the comment disappears during a run, that run still finishes.
+
+Nothing in this note was claimed as new, so no claim changes. **Provenance (M13).** Claude (Anthropic, Opus 5.6) at Chad Edward Holland's direction; no human has checked this section.

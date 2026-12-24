@@ -1,0 +1,576 @@
+{
+ "sha256_of_the_raw_answers": {
+  "A0": "8c4a2495fe063b2d01ffd9f7820090c61f9999e15f16ddfd0ff552a0d70675d8",
+  "A1": "815459be73ca888446dcd4451600bc25f449c8b0f5db4b6e90d8f490ab95e5a7",
+  "A2": "0d27384b3409b4059a26e5d87e0f3c7d5e8f9535ad61c2b8838d8a684fafe02d",
+  "A3": "da4a9954c40e52b57037c3f319066e28a619742db18a8a8bdc1089bea4b3bea6",
+  "E1": "7ef23cf418bd73e9797ed725f92cfee4eef46191eb8502b21456c0d8cfb237f6",
+  "E2": "8dd59d52608fe2d1a035dc0e1ada2c82b069982abebe810d0cbe1bb29b760041",
+  "E3": "07f4939b1295a430e3dffbd21d34fcd4dd2cea3f5d29d43cb315fa8dd1dcc8b5"
+ },
+ "queries": {
+  "A0": [
+   {
+    "id": "2610.09581",
+    "date": "2026-10-07",
+    "title": "Correct Answers, Unsupported Findings: Evidence Binding in Forensic Reconstruction of LLM Agent Logs"
+   },
+   {
+    "id": "2609.33676",
+    "date": "2026-09-27",
+    "title": "Auditing Agent Actions through Query-Conditioned Attribution"
+   },
+   {
+    "id": "2610.24483",
+    "date": "2026-10-17",
+    "title": "Write Once, Check Many: Reusable Ledgers for Post-Hoc Policy Compliance Auditing of Agent Trajectories"
+   },
+   {
+    "id": "2611.23281",
+    "date": "2026-10-23",
+    "title": "Log Analysis for LLM-Based Agents: A Lifecycle-Oriented Survey"
+   },
+   {
+    "id": "2612.32716",
+    "date": "2026-12-20",
+    "title": "AuditTraceBench: What Evidence Does an Auditor Need from an Agent Trace?"
+   },
+   {
+    "id": "2612.32947",
+    "date": "2026-12-20",
+    "title": "Blame Laundering: Log Deletion Attacks on Multi-Agent Failure Attribution"
+   },
+   {
+    "id": "2611.40996",
+    "date": "2026-11-30",
+    "title": "Can the Audit Trail Be Trusted? Testing Clinical Governance Requirements in a Contained Multi-Agent LLM Pipeline"
+   },
+   {
+    "id": "2612.27678",
+    "date": "2026-12-17",
+    "title": "Did My Agent Email the Right Person? Auditing Recipients in Redacted Agent Logs"
+   },
+   {
+    "id": "2611.23346",
+    "date": "2026-11-17",
+    "title": "Securing and Auditing Long-Horizon LLM Agents: State-Transfer Auditing and Controls in the Agent Harness"
+   },
+   {
+    "id": "2610.07256",
+    "date": "2026-10-05",
+    "title": "Efficient Auditing of Adversarial AI Agent Behavior from Agent Traces"
+   },
+   {
+    "id": "2611.11305",
+    "date": "2026-11-08",
+    "title": "Least-Privilege Auditing of Agent Tool Calls with Intent Graphs and Reasoning-Guided Escalation"
+   },
+   {
+    "id": "2610.07459",
+    "date": "2026-10-05",
+    "title": "Auditable Claims about AI Agents"
+   },
+   {
+    "id": "2612.31089",
+    "date": "2026-12-17",
+    "title": "ProvMem: An Authority-to-Commit Monitor for Persistent-Memory LLM Agents"
+   },
+   {
+    "id": "2609.06063",
+    "date": "2026-09-05",
+    "title": "Explaining AI Agents Through Execution Traces"
+   },
+   {
+    "id": "2610.16281",
+    "date": "2026-10-12",
+    "title": "RelLedger: Relational Information Governance for LLM Agent Organizations"
+   }
+  ],
+  "A1": [
+   {
+    "id": "2612.32716",
+    "date": "2026-12-20",
+    "title": "AuditTraceBench: What Evidence Does an Auditor Need from an Agent Trace?"
+   },
+   {
+    "id": "2612.32947",
+    "date": "2026-12-20",
+    "title": "Blame Laundering: Log Deletion Attacks on Multi-Agent Failure Attribution"
+   },
+   {
+    "id": "2611.40996",
+    "date": "2026-11-30",
+    "title": "Can the Audit Trail Be Trusted? Testing Clinical Governance Requirements in a Contained Multi-Agent LLM Pipeline"
+   },
+   {
+    "id": "2612.27678",
+    "date": "2026-12-17",
+    "title": "Did My Agent Email the Right Person? Auditing Recipients in Redacted Agent Logs"
+   },
+   {
+    "id": "2612.28372",
+    "date": "2026-12-17",
+    "title": "FAIR-ALLOC: A Trajectory-Level Audit of Fairness in Feedback-Driven LLM Multi-Agent Allocation Systems"
+   },
+   {
+    "id": "2612.09438",
+    "date": "2026-12-06",
+    "title": "Forensic Localization in LLM Multi-Agent Systems"
+   },
+   {
+    "id": "2612.31089",
+    "date": "2026-12-17",
+    "title": "ProvMem: An Authority-to-Commit Monitor for Persistent-Memory LLM Agents"
+   },
+   {
+    "id": "2612.22059",
+    "date": "2026-12-14",
+    "title": "A Lifecycle Assurance Framework for Agentic Software with a Formally Analysed Decommissioning Phase"
+   },
+   {
+    "id": "2612.19882",
+    "date": "2026-12-12",
+    "title": "AI Agent Governance with Formal Verification"
+   },
+   {
+    "id": "2612.20492",
+    "date": "2026-12-13",
+    "title": "Policy-Gated Verifiable Inference for GraphRAG"
+   },
+   {
+    "id": "2612.24427",
+    "date": "2026-12-15",
+    "title": "From Natural-Language Questions to Auditable Packet Evidence with an Agentic LLM"
+   },
+   {
+    "id": "2612.02513",
+    "date": "2026-11-30",
+    "title": "Forensic Visibility of Malicious Model Context Protocol (MCP) Servers: An Empirical Study Across Agent and Kernel Trust Boundaries"
+   },
+   {
+    "id": "2611.40358",
+    "date": "2026-11-30",
+    "title": "AI Agent Observability in Finance: A Survey of LLM Trading Agents"
+   },
+   {
+    "id": "2612.37895",
+    "date": "2026-12-22",
+    "title": "Efficient Assertion Judgment Needs More than a Good Detector: A Measurement Audit of Budget-Constrained Agentic Verification"
+   },
+   {
+    "id": "2612.36100",
+    "date": "2026-12-22",
+    "title": "Multi-Level Fault Diagnosis for LLM-based Multi-Agent Systems"
+   },
+   {
+    "id": "2612.05953",
+    "date": "2026-12-03",
+    "title": "TraceMetis: Towards Agent Comprehensibility"
+   },
+   {
+    "id": "2612.06967",
+    "date": "2026-12-04",
+    "title": "EvidenceFlip: Counterfactual Evidence Audits for LLM Judges in Digital Forensics"
+   }
+  ],
+  "A2": [
+   {
+    "id": "2612.30670",
+    "date": "2026-12-18",
+    "title": "Learning to Resist Poisoned Memories: An Empirical Analysis"
+   },
+   {
+    "id": "2612.13381",
+    "date": "2026-12-08",
+    "title": "One Bad Apple Spoils the Bunch: Tracing and Repairing Stealthily Poisoned Memory in LLM Agents"
+   },
+   {
+    "id": "2612.06851",
+    "date": "2026-12-04",
+    "title": "Asynchronous Agentic Poisoning"
+   },
+   {
+    "id": "2611.33385",
+    "date": "2026-11-24",
+    "title": "Poisoning Self-Evolving Security Policies in LLM Agents"
+   },
+   {
+    "id": "2612.12580",
+    "date": "2026-12-08",
+    "title": "Guarding Memory Validity: Learning Joint Schema and Content Maintenance for Trustworthy Self-Evolving Agents"
+   },
+   {
+    "id": "2612.25873",
+    "date": "2026-12-15",
+    "title": "Control What Enters, Unlearn What Persists: MUTE for Memory-Augmented LLM Agents"
+   },
+   {
+    "id": "2612.09438",
+    "date": "2026-12-06",
+    "title": "Forensic Localization in LLM Multi-Agent Systems"
+   },
+   {
+    "id": "2612.17184",
+    "date": "2026-12-10",
+    "title": "Towards a Zero-Trust Communication Plane for Networked LLM Agent Systems"
+   },
+   {
+    "id": "2612.25451",
+    "date": "2026-12-15",
+    "title": "ATTRACK: Attribution-based Taint Tracking with Provable Bounds for Agent Security"
+   },
+   {
+    "id": "2612.04847",
+    "date": "2026-12-03",
+    "title": "Prompt Injection as a Systemic Vulnerability in LLM-Based Tools: Threat Models, Empirical Analysis, and Mitigation Strategies"
+   }
+  ],
+  "A3": [
+   {
+    "id": "2612.36359",
+    "date": "2026-12-22",
+    "title": "Measure First: The Noise Floor of an Autonomous Research Loop Dominates Its Accept Rule"
+   },
+   {
+    "id": "2612.15967",
+    "date": "2026-12-10",
+    "title": "Your Research Loop Is Measuring Noise: Accept Rules for Autonomous Experimentation"
+   },
+   {
+    "id": "2612.02507",
+    "date": "2026-11-30",
+    "title": "The Placebo Improvement: Stress-Testing False Claims by Autonomous Research Agents"
+   },
+   {
+    "id": "2612.32088",
+    "date": "2026-12-19",
+    "title": "Lucky Runs or Real Lessons? Evidence-Gated Memory for Self-Improving Multimodal Agents"
+   },
+   {
+    "id": "2612.13930",
+    "date": "2026-12-08",
+    "title": "Agreement and Run-to-Run Stability of LLM-Generated Programming Skill Profiles: An Exploratory Study"
+   },
+   {
+    "id": "2612.33988",
+    "date": "2026-12-21",
+    "title": "Rollout Reuse and Allocation in Two-Stage LLM Agent Evaluation"
+   },
+   {
+    "id": "2612.03381",
+    "date": "2026-12-02",
+    "title": "ReproBoundary: How Reliably Can Coding Agents Reproduce AI Research Papers?"
+   },
+   {
+    "id": "2612.31708",
+    "date": "2026-12-18",
+    "title": "Numerical Reproducibility: Run-to-Run Variations in an Exascale Supercomputer"
+   },
+   {
+    "id": "2612.10794",
+    "date": "2026-12-07",
+    "title": "When Do Agents Go Wrong: A Failure-Centric Evaluation of Agentic Systems"
+   },
+   {
+    "id": "2612.16805",
+    "date": "2026-12-10",
+    "title": "Understanding the Econometric Decisions of Autonomous AI Agents When Presented With Intentional and Unintentional Primes"
+   },
+   {
+    "id": "2612.25928",
+    "date": "2026-12-16",
+    "title": "Codar-Bio-Bench: Evaluating Autonomous Agents on Open-Ended Bioinformatics Studies with Evidence-Grounded Multimodal Scoring"
+   }
+  ],
+  "E1": [
+   {
+    "id": "2612.32716",
+    "date": "2026-12-20",
+    "title": "AuditTraceBench: What Evidence Does an Auditor Need from an Agent Trace?"
+   },
+   {
+    "id": "2612.31089",
+    "date": "2026-12-17",
+    "title": "ProvMem: An Authority-to-Commit Monitor for Persistent-Memory LLM Agents"
+   },
+   {
+    "id": "2612.28485",
+    "date": "2026-12-16",
+    "title": "AgentDiVer: Auditing LLM Agent Execution from a Program-Analysis Perspective"
+   },
+   {
+    "id": "2612.34533",
+    "date": "2026-12-21",
+    "title": "Provenance-Grounded Runtime Enforcement for Agentic SOC Assistants under Prompt Injection"
+   },
+   {
+    "id": "2612.19882",
+    "date": "2026-12-12",
+    "title": "AI Agent Governance with Formal Verification"
+   },
+   {
+    "id": "2612.05074",
+    "date": "2026-12-03",
+    "title": "TraceWitness: Evidence-Grounded Evaluation of Chain-of-Thought Reconstructions"
+   },
+   {
+    "id": "2612.22059",
+    "date": "2026-12-14",
+    "title": "A Lifecycle Assurance Framework for Agentic Software with a Formally Analysed Decommissioning Phase"
+   },
+   {
+    "id": "2612.00080",
+    "date": "2026-11-30",
+    "title": "Where Should the Supervisor of an LLM Agent Sit?"
+   },
+   {
+    "id": "2612.12436",
+    "date": "2026-12-08",
+    "title": "SRGuard: Step-by-Step Reasoning Guard Against Indirect Prompt Injection in LLM Agents"
+   },
+   {
+    "id": "2612.00411",
+    "date": "2026-11-30",
+    "title": "FormalClaw: Reliable Agent Communication through Verification-Grounded Protocol"
+   },
+   {
+    "id": "2611.41784",
+    "date": "2026-11-30",
+    "title": "Estimating the agent actions that no log recorded: six conditions for capture-recapture over incomplete logs"
+   },
+   {
+    "id": "2611.31010",
+    "date": "2026-11-23",
+    "title": "Airlock: Robust Sandboxing and Governance of Rogue Agents"
+   },
+   {
+    "id": "2612.05953",
+    "date": "2026-12-03",
+    "title": "TraceMetis: Towards Agent Comprehensibility"
+   },
+   {
+    "id": "2612.22953",
+    "date": "2026-12-14",
+    "title": "Provenance Tracing for World Models: Was This Agent Trained in My World Model?"
+   },
+   {
+    "id": "2612.10243",
+    "date": "2026-12-07",
+    "title": "Grounding Safety Principles in Task-Specific Constraints"
+   },
+   {
+    "id": "2612.01175",
+    "date": "2026-12-01",
+    "title": "Show, Don't Tell: Making Execution Evidence a Prerequisite for Tool Use"
+   },
+   {
+    "id": "2612.02531",
+    "date": "2026-12-01",
+    "title": "Forensic Answerability: When Do AI Agent Records Support a Claim?"
+   },
+   {
+    "id": "2612.13974",
+    "date": "2026-12-08",
+    "title": "Choosing the Second Check: Provenance-Guided Verification for AI Agents | alphaXiv"
+   }
+  ],
+  "E2": [
+   {
+    "id": "2612.13381",
+    "date": "2026-12-08",
+    "title": "One Bad Apple Spoils the Bunch: Tracing and Repairing Stealthily Poisoned Memory in LLM Agents"
+   },
+   {
+    "id": "2612.30670",
+    "date": "2026-12-18",
+    "title": "Learning to Resist Poisoned Memories: An Empirical Analysis"
+   },
+   {
+    "id": "2612.24625",
+    "date": "2026-12-15",
+    "title": "CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers"
+   },
+   {
+    "id": "2612.31089",
+    "date": "2026-12-17",
+    "title": "ProvMem: An Authority-to-Commit Monitor for Persistent-Memory LLM Agents"
+   },
+   {
+    "id": "2612.12580",
+    "date": "2026-12-08",
+    "title": "Guarding Memory Validity: Learning Joint Schema and Content Maintenance for Trustworthy Self-Evolving Agents"
+   },
+   {
+    "id": "2612.25873",
+    "date": "2026-12-15",
+    "title": "Control What Enters, Unlearn What Persists: MUTE for Memory-Augmented LLM Agents"
+   },
+   {
+    "id": "2612.12621",
+    "date": "2026-12-08",
+    "title": "MADE: Pre-Generation Auditing of Directional Exposure in Agent Memory"
+   },
+   {
+    "id": "2612.20681",
+    "date": "2026-12-13",
+    "title": "SSGM: A Framework and Evaluation Protocol for Governed Memory in Agentic AI Systems"
+   },
+   {
+    "id": "2612.25039",
+    "date": "2026-12-15",
+    "title": "Lossless Is Not a Benchmark Score: An Occurrence Contract and Storage Audit for Agent Memory"
+   },
+   {
+    "id": "2611.32085",
+    "date": "2026-11-24",
+    "title": "ExpGuard: Guarding Long-Horizon LLM Agents against Corrupted Experience"
+   },
+   {
+    "id": "2611.36401",
+    "date": "2026-11-26",
+    "title": "Ask, Forget, Repair: What Provenance-Gated Agent Memory Costs Across Six Language Models"
+   },
+   {
+    "id": "2611.33385",
+    "date": "2026-11-24",
+    "title": "Poisoning Self-Evolving Security Policies in LLM Agents"
+   },
+   {
+    "id": "2611.31307",
+    "date": "2026-11-22",
+    "title": "When Successful Collaboration Becomes an Attack Surface: Insider Memory Poisoning in Multi-Agent Systems"
+   },
+   {
+    "id": "2612.29983",
+    "date": "2026-12-18",
+    "title": "Ask Once, Answer Many: Rethinking Shared Memory for Multi-User Agents Across Organizational Silos"
+   },
+   {
+    "id": "2612.12108",
+    "date": "2026-12-07",
+    "title": "A Write-Path Reconciliation Leak in Shared Agent Memory"
+   },
+   {
+    "id": "2612.28569",
+    "date": "2026-12-17",
+    "title": "CapProof: Proof-Carrying Authorization for Stateful Tool-Using Agents"
+   },
+   {
+    "id": "2612.12564",
+    "date": "2026-12-08",
+    "title": "LLM Memory After Source Revocation: Claim Persistence and Targeted Invalidation in RAG"
+   },
+   {
+    "id": "2612.15592",
+    "date": "2026-12-07",
+    "title": "Sink-Scoped Control and Recovery for LLM Agents under Indirect Prompt Injection"
+   },
+   {
+    "id": "2612.15274",
+    "date": "2026-12-09",
+    "title": "Authorizing Agent Tool Calls on Clean Model State"
+   },
+   {
+    "id": "2611.25583",
+    "date": "2026-11-19",
+    "title": "DriftGuard: Online Memory-Drift Detection via Causal Attribution for LLM Agents"
+   },
+   {
+    "id": "2611.29449",
+    "date": "2026-11-22",
+    "title": "Detectable Epistemic Attack Layers: A Coverage Theorem and Standardized Harness for Conversation-History Integrity"
+   },
+   {
+    "id": "2612.06851",
+    "date": "2026-12-04",
+    "title": "Asynchronous Agentic Poisoning"
+   }
+  ],
+  "E3": [
+   {
+    "id": "2612.34839",
+    "date": "2026-12-21",
+    "title": "Same Agent, Different Conclusion: Why Recovery-Method Evaluation Is Underspecified"
+   },
+   {
+    "id": "2612.33988",
+    "date": "2026-12-21",
+    "title": "Rollout Reuse and Allocation in Two-Stage LLM Agent Evaluation"
+   },
+   {
+    "id": "2612.16826",
+    "date": "2026-12-10",
+    "title": "EvidenceQuest: A Woven, Deterministically Graded Benchmark for Reproducible Evaluations of Web Agents"
+   },
+   {
+    "id": "2612.06911",
+    "date": "2026-12-04",
+    "title": "What Are We Actually Measuring? A Harness Sensitivity Audit (HSA) for Agent Benchmarks"
+   },
+   {
+    "id": "2611.30259",
+    "date": "2026-11-23",
+    "title": "Attributing Security Outcomes in LLM-Agent Evaluations: The Role of Content-Free State"
+   },
+   {
+    "id": "2612.12308",
+    "date": "2026-12-08",
+    "title": "Benchmarks as Measurement Instruments: Quantifying Signal and Noise for More Efficient AI Evaluations Under Distribution Shift"
+   },
+   {
+    "id": "2612.16742",
+    "date": "2026-12-10",
+    "title": "When the Gain Is in the Ruler: Criteria, Sampling, and Models: Quantifying Measurement Sensitivity in Post-Training and Agent Evaluation"
+   },
+   {
+    "id": "2612.36359",
+    "date": "2026-12-22",
+    "title": "Measure First: The Noise Floor of an Autonomous Research Loop Dominates Its Accept Rule"
+   },
+   {
+    "id": "2612.02506",
+    "date": "2026-11-30",
+    "title": "MergeReady-Bench: Evaluating and Improving Coding Agents Beyond Test Passing"
+   },
+   {
+    "id": "2612.27331",
+    "date": "2026-12-16",
+    "title": "Agent Arena: Large-Scale Randomized Controlled Trials for AI Evaluation"
+   },
+   {
+    "id": "2611.30190",
+    "date": "2026-11-23",
+    "title": "Same Executions, Different Gaps: Judgment Rules in Web-Agent Evaluation"
+   },
+   {
+    "id": "2612.01085",
+    "date": "2026-12-01",
+    "title": "Where Greedy Evaluation Noise Comes From: Request Order, Compile Cache, Device, and Server State in vLLM on Blackwell GPUs"
+   },
+   {
+    "id": "2612.15967",
+    "date": "2026-12-10",
+    "title": "Your Research Loop Is Measuring Noise: Accept Rules for Autonomous Experimentation"
+   },
+   {
+    "id": "2611.23613",
+    "date": "2026-11-17",
+    "title": "MANGO Arena: Same Seeds, Different Chains Evaluating LLM Agents in a Disrupted Supply Chain"
+   },
+   {
+    "id": "2611.29581",
+    "date": "2026-11-22",
+    "title": "Social Interaction Breaks Replicate Independence in Controlled-Clone LLM Agents"
+   }
+  ]
+ },
+ "without_an_arxiv_number": {
+  "A0": 0,
+  "A1": 0,
+  "A2": 3,
+  "A3": 1,
+  "E1": 6,
+  "E2": 2,
+  "E3": 8
+ }
+}
