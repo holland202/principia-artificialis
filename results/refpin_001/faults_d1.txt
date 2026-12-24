@@ -1,0 +1,46 @@
+honest runs differ, not counted: none; 420 faults in 38 scripts
+classes: {'GREEN-CHANGED': 161, 'RED': 145, 'SILENT': 114} | RED by crash: 50 | RED by timeout: 0
+  constant: {'GREEN-CHANGED': 101, 'RED': 52, 'SILENT': 86}
+  comparison: {'GREEN-CHANGED': 23, 'RED': 38, 'SILENT': 7}
+  arithmetic: {'GREEN-CHANGED': 37, 'RED': 55, 'SILENT': 21}
+  note022: effective 8, missed by the exit code 1
+  note038: effective 9, missed by the exit code 6
+  note039: effective 10, missed by the exit code 10
+  note040: effective 12, missed by the exit code 10
+  note041: effective 5, missed by the exit code 5
+  note042: effective 8, missed by the exit code 6
+  note043: effective 7, missed by the exit code 7
+  note044: effective 9, missed by the exit code 9
+  note045: effective 9, missed by the exit code 7
+  note046: effective 10, missed by the exit code 7
+  note047: effective 9, missed by the exit code 5
+  note048: effective 10, missed by the exit code 9
+  note050: effective 12, missed by the exit code 12
+  note051: effective 6, missed by the exit code 6
+  note052: effective 10, missed by the exit code 1
+  note053: effective 11, missed by the exit code 6
+  note054: effective 10, missed by the exit code 7
+  note055: effective 10, missed by the exit code 9
+  note056: effective 12, missed by the exit code 4
+  note057: effective 11, missed by the exit code 3
+  note059: effective 9, missed by the exit code 3
+  note060: effective 7, missed by the exit code 1
+  note061: effective 9, missed by the exit code 4
+  note063: effective 2, missed by the exit code 1
+  note064: effective 1, missed by the exit code 0
+  note065: effective 3, missed by the exit code 0
+  note066: effective 3, missed by the exit code 0
+  note067: effective 9, missed by the exit code 3
+  note077: effective 12, missed by the exit code 1
+  note078: effective 12, missed by the exit code 0
+  note079: effective 10, missed by the exit code 6
+  note080: effective 11, missed by the exit code 7
+  note081: effective 9, missed by the exit code 2
+  note082: effective 5, missed by the exit code 3
+  note083: effective 4, missed by the exit code 0
+  note084: effective 2, missed by the exit code 0
+  note085: effective 1, missed by the exit code 0
+  note086: effective 9, missed by the exit code 0
+P1 HELD: 161 of 306 effective faults stay green (52.6%)
+P2 HELD: 19 scripts miss more than half: 038 039 040 041 042 043 044 045 046 047 048 050 051 053 054 055 079 080 082
+P3 HELD: 43 green faults change a printed verdict

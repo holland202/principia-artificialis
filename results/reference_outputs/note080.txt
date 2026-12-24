@@ -1,0 +1,18 @@
+note080 instrument  N=10  P_FORBID=0.5  sabotage=False
+  T1 baseline size: 45
+  T1 baseline accepted (unrestricted, test instance): (True, True)
+  T2 single deletions rejected: 45 of 45
+  T3 pruned Batcher size, accepted: (32, True)
+  T4 forbidden pair rejected: (False, 'FORBIDDEN pair [0, 2]')
+  T5 malformed rejected: 6 of 6
+  T6 agree with permutation oracle (n=6): 300 of 300; oracle-accepted 213
+  T7 forced pass below 29 gives ALARM: ALARM
+FEASIBILITY (dev seeds only; no study seed exists yet)
+  non-adjacent pairs: 36
+  pruned Batcher distinct non-adjacent pairs: 16
+  dev instances: 1000
+  forbidden count min/mean/max: (8, 18.05, 27)
+  dev instances where pruned Batcher uses a forbidden pair: 1000
+  P(Batcher survives) if independent: 1.5e-05
+DIGEST 59ca4860c30d5420a027fa3fa6e07df66a4f607cfd710d369835365df4a59c45
+SELFTEST PASS

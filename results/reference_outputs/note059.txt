@@ -1,0 +1,97 @@
+note059 -- mutation score needs a denominator
+
+[fixtures]
+  LOUD         baseline_exit=0  mutants= 1  killed=0  survived=1  score=0.0%
+  GATED        baseline_exit=0  mutants= 1  killed=1  survived=0  score=100.0%
+  SPARSE_LOAD  baseline_exit=0  mutants= 1  killed=1  survived=0  score=100.0%
+  SPARSE_DEAD  baseline_exit=1  mutants= 1  killed=0  survived=1  score=0.0%
+
+[GATE] instrument must separate LOUD from GATED
+  equal mutant counts (confound held fixed): True (1 vs 1)
+  LOUD=0.0% and GATED>0.0%: True
+  GATE PASS
+
+[GATE 2] reachability filter must return both directions
+  full_cov.py    eligible=3 reachable=3 unreachable=0
+  partial_cov.py eligible=6 reachable=3 unreachable=3
+  returns null on full coverage       : True (expected True)
+  returns non-null on partial coverage : True (expected True)
+  GATE 2 PASS
+
+[predictions]
+  P2 at n=1 the score is uninformative: SPARSE_LOAD=100.0% SPARSE_DEAD=0.0% -> CONFIRMED
+     Both files are correctly gated. Score alone separates
+     them anyway, so a low score at small n is not evidence
+     of vacuity -- it is evidence of a small denominator.
+  P3 a correctly gated file still leaves survivors: GATED survived=0 -> REFUTED
+     So an exit code keyed to 'any survivor' fires on correct
+     code too, and cannot gate CI without a score threshold.
+
+[P4 -- REFUTED (kept), Amendment 1]
+  The LOUD->GATED shift does NOT reproduce on
+  calibrate_governance.py. Scores 2.3% -> 3.3% across the same
+  commit pair. Re-scored with the crash-detecting probe in
+  Amendment 2 (P6 RESOLVED): the flat result is real, not an
+  artifact of the instrument that measured it.
+
+[P5 -- OPEN, NOT RUN]
+  What fraction of each estate target's eligible sites is
+  reachable under the no-argument invocation mutation_probe
+  uses? On calibrate_governance.py it is 25 of 91. If that
+  holds estate-wide, every published score needs the same
+  correction. See Amendment 3.
+
+[P8 -- OPEN, NOT RUN]
+  Is engine_diagnostic_patch.py's single eligible site
+  reachable at all? One command decides whether that corpus
+  row is weak evidence or none.
+
+======================================================================
+[AMENDMENT 4 -- Clopper-Pearson intervals, P9-P12]
+Amendment 3 is RESERVED for the reachability run P5 promises.
+  [PASS] G1 closed-form agreement (k=0 and k=n)
+  [PASS] G2 bounds satisfy the defining tail equations
+  [PASS] G3 anti-vacuity: wide at n=1 AND tight at n=1000
+  [PASS] G4 anti-vacuity: overlap returns False when separated
+
+  INTERVALS (n = eligible sites, as published)
+    engine_diagnostic_patch.py              0/1   =   0.00%  95% CI [  0.00%,  97.50%]
+    verify_quantum_claims pre-fix  a1c990d  0/7   =   0.00%  95% CI [  0.00%,  40.96%]
+    verify_quantum_claims post-fix 33ad55e  2/7   =  28.57%  95% CI [  3.67%,  70.96%]
+    calibrate_governance  pre-fix  a1c990d  2/87  =   2.30%  95% CI [  0.28%,   8.06%]
+    calibrate_governance  post-fix 33ad55e  3/90  =   3.33%  95% CI [  0.69%,   9.43%]
+
+  P9  n=1 interval spans >90% of [0,1]: width 97.50% -> CONFIRMED
+      P2's claim restated as an interval, not an assertion.
+  P10 calibrate_governance pre/post OVERLAP: [0.28%, 8.06%] vs [0.69%, 9.43%] -> CONFIRMED
+      P4's refutation survives at 95%: no detectable shift.
+  P11 verify_quantum_claims pre/post OVERLAP: [0.00%, 40.96%] vs [3.67%, 70.96%] -> CONFIRMED
+      RETRACTION: the 0.0% -> 28.6% jump is not resolvable at
+      n=7. note057's 'affirmative evidence that the loud variant
+      is detectable' does not stand as a mutation-score claim.
+      Ground truth untouched -- defect and fix were both made
+      deliberately -- only the instrument's resolution is at issue.
+
+  SENSITIVITY TO P5 (assumption, NOT a measurement)
+    A killed mutant is necessarily reachable, so P5's correction
+    shrinks n and leaves k fixed. Applying 25/91 to survivors:
+      calibrate_governance  pre-fix  a1c990d  2/25  =   8.00%  95% CI [  0.98%,  26.03%]
+      calibrate_governance  post-fix 33ad55e  3/27  =  11.11%  95% CI [  2.35%,  29.16%]
+    Smaller n gives WIDER intervals, so every overlap verdict
+    above can only strengthen when P5 runs.
+    QUALIFIED 2026-12-24 (FW-001, PR #258): the line above is not a
+    general rule. With k fixed, 2/87 & 3/90 -> 2/80 & 3/6 gives
+    non-overlapping intervals. Only the illustration above holds;
+    recompute both endpoints for any measured P5 correction.
+
+  LIMITATION: Clopper-Pearson assumes independent trials.
+    Mutants in one function share a code path, so kills are
+    correlated and these intervals are too NARROW. Every overlap
+    reported is a lower bound on the true overlap.
+
+  [P12 -- OPEN, NOT RUN] Recompute with a cluster bootstrap
+    resampling whole FUNCTIONS. Registered: no verdict changes,
+    because correlation widens intervals and all verdicts overlap.
+
+P2 CONFIRMED, P3 REFUTED (kept). Amendment 4 gate: PASS.
+Verdicts stand where the gate passed.

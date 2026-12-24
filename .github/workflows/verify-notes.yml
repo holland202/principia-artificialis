@@ -60,14 +60,28 @@ jobs:
       - name: run every note's reference code
         run: |
           set -e
+          mkdir -p "$RUNNER_TEMP/reference_outputs"
           for f in scripts/note*_reference.py; do
             echo "=== $f ==="
+            out="$RUNNER_TEMP/reference_outputs/$(basename "$f" _reference.py).txt"
+            rc=0
             case "$f" in
-              scripts/note060_reference.py) timeout 900 python "$f" --selftest ;;
-              scripts/note061_reference.py) timeout 900 python "$f" . ;;
-              *) timeout 900 python "$f" ;;
+              scripts/note060_reference.py) timeout 900 python "$f" --selftest > "$out" || rc=$? ;;
+              scripts/note061_reference.py) timeout 900 python "$f" . > "$out" || rc=$? ;;
+              *) timeout 900 python "$f" > "$out" || rc=$? ;;
             esac
+            cat "$out"
+            test "$rc" -eq 0
           done
+      - name: every reference script still prints its recorded output (docs/REFPIN-001_RESULTS.md)
+        run: python scripts/check_reference_outputs.py --from "$RUNNER_TEMP/reference_outputs"
+      - name: the output check can fail - planted cases, sabotage (must exit 1) and broken copies
+        run: |
+          python scripts/check_reference_outputs.py --selftest
+          rc=0
+          python scripts/check_reference_outputs.py --sabotage || rc=$?
+          test "$rc" -eq 1
+          python experiments/refpin_001/broken_copies.py
       - name: note086 constraint-loop replay and single-start sabotage
         run: |
           python scripts/note086_constraints.py > note086.out

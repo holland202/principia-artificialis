@@ -1,0 +1,38 @@
+========================================================================
+SOFT-HyperDGA v0 — registered before running
+========================================================================
+grid points inside Klein disk: 25132   (res 180x180)
+
+--- P0 ANTI-VACUITY: is the discontinuity real here? ---
+  hard score EXACTLY unchanged : 90% of 30 perturbations
+  soft score measurably moved  : 100%
+  P0 -> True
+
+--- P1 FIDELITY: soft -> hard as tau falls ---
+  hard (grid Delaunay) = 0.8696
+    tau=0.5   soft=0.6609
+    tau=0.2   soft=0.7943
+    tau=0.08  soft=0.8686
+    tau=0.03  soft=0.9063
+    tau=0.01  soft=0.9312
+  |soft(0.01) - hard| = 0.0617   P1 -> False
+
+--- P2 USEFULNESS: score rises as clusters separate ---
+    sep=0.05   soft=0.7133   hard=0.7111
+    sep=0.13   soft=0.8242   hard=0.8222
+    sep=0.21   soft=0.8806   hard=0.8222
+    sep=0.29   soft=0.9125   hard=0.8667
+    sep=0.36   soft=0.9311   hard=0.8667
+    sep=0.44   soft=0.9428   hard=0.8605
+    sep=0.52   soft=0.9500   hard=0.8837
+    sep=0.60   soft=0.9540   hard=0.8810
+  Spearman(separation, soft) = 1.0000   P2 -> True
+
+--- P3 GRADIENT: finite and non-negligible where hard is zero ---
+  soft gradient wrt point 0 : [-0.05067, -0.02274]  |g|=0.05554
+  hard gradient wrt point 0 : [+0.00000, +0.00000]  |g|=0.00000
+  P3 -> True
+
+========================================================================
+  P0 anti-vacuity True | P1 fidelity False | P2 usefulness True | P3 gradient True
+========================================================================

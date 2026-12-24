@@ -1,0 +1,150 @@
+P1: HELD
+P2: HELD
+P3: HELD
+P4: HELD
+P5: HELD
+VERDICT 5 of 5 as registered
+DIGEST c20ab3a00385be45ce58611401af3cbe816690db4051e3f805169d1aa9fd7ba2
+{
+  "sqlite_json": {
+    "pairs": 512,
+    "errors": 0,
+    "pair_disagreements": 166,
+    "baseline_oracle_mismatches": 0,
+    "transformed_oracle_mismatches": 166
+  },
+  "sqlite_cast": {
+    "pairs": 512,
+    "errors": 0,
+    "pair_disagreements": 166,
+    "baseline_oracle_mismatches": 0,
+    "transformed_oracle_mismatches": 166
+  },
+  "python": {
+    "pairs": 512,
+    "errors": 0,
+    "pair_disagreements": 0,
+    "baseline_oracle_mismatches": 0,
+    "transformed_oracle_mismatches": 0
+  },
+  "javascript": {
+    "pairs": 512,
+    "errors": 0,
+    "pair_disagreements": 0,
+    "baseline_oracle_mismatches": 0,
+    "transformed_oracle_mismatches": 0
+  }
+}
+SELF-TESTED; human look NOT PERFORMED; empirical validity NOT RUN; novelty UNRESOLVED
+GATE: PASS instrument consistency only
+{
+  "profile": {
+    "cases": 512,
+    "distinct_tokens": 512,
+    "distinct_exact_values": 16,
+    "outcome_classes": {
+      "preserved": 346,
+      "positive_infinity": 40,
+      "positive_zero": 43,
+      "negative_infinity": 40,
+      "negative_zero": 43
+    },
+    "disagreements_by_family_and_padding": [
+      {
+        "family": "fraction_padding",
+        "padding": 99998,
+        "cases": 10
+      },
+      {
+        "family": "fraction_padding",
+        "padding": 99999,
+        "cases": 14
+      },
+      {
+        "family": "fraction_padding",
+        "padding": 100000,
+        "cases": 14
+      },
+      {
+        "family": "fraction_padding",
+        "padding": 100001,
+        "cases": 16
+      },
+      {
+        "family": "fraction_padding",
+        "padding": 100002,
+        "cases": 16
+      },
+      {
+        "family": "fraction_padding",
+        "padding": 131072,
+        "cases": 16
+      },
+      {
+        "family": "integer_padding",
+        "padding": 99998,
+        "cases": 8
+      },
+      {
+        "family": "integer_padding",
+        "padding": 99999,
+        "cases": 8
+      },
+      {
+        "family": "integer_padding",
+        "padding": 100000,
+        "cases": 16
+      },
+      {
+        "family": "integer_padding",
+        "padding": 100001,
+        "cases": 16
+      },
+      {
+        "family": "integer_padding",
+        "padding": 100002,
+        "cases": 16
+      },
+      {
+        "family": "integer_padding",
+        "padding": 131072,
+        "cases": 16
+      }
+    ]
+  },
+  "look_sample": {
+    "human_look": "NOT PERFORMED",
+    "distinct_cases": 7,
+    "roles_to_case_ids": {
+      "benign_identity": 0,
+      "unit_positive_infinity": 12,
+      "unit_positive_zero": 28,
+      "unit_negative_infinity": 44,
+      "unit_negative_zero": 60,
+      "benign_noninteger_small_padding": 193,
+      "integer_midpoint_rounding_control": 256
+    }
+  },
+  "metadata": {
+    "registration": "5089867192d5d42d5c0ab9a3cd1f967cb596bb9f",
+    "executed_at_utc": "2026-11-08T00:44:46.134726+00:00",
+    "sqlite_version": "3.54.1",
+    "sqlite_sourceid": "2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76",
+    "library_sha256": "5505b73cfc376a7b5d5523c8207af4d3d2d5590890448c9a2c76fda75ee184d2",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "node": "v24.22.1",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "source_sha256": {
+      "run.py": "ce55438a3c88cd4f0a2b872d670c7ca62f4e00bdd97ab6aaf6e22fada098b79e",
+      "cases.py": "8a23e2b7af96681d23f6fbec114676813fc71f70c5265dc35622be95e6a7ff0e",
+      "node_parse.mjs": "7d76d2b2b601cbfb39b9cdec113ef095530757c8790d04899bfceac9ee1c0b48"
+    }
+  }
+}
+POST-HOC CLI WITNESSES (same author, not independent):
+sqlite_version|source_id
+3.54.1|2026-10-16 14:45:20 555e07ef33f69a0957d24d8e555b702464a131d6f1607f4c3c1e4551e8e6ca76
+label|bytes|valid_json|sql_type|parsed_value
+baseline|3|1|real|1.0
+integer_padding|100009|1|real|Inf
+fraction_padding|100010|1|real|0.0

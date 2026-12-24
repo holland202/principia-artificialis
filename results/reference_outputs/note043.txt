@@ -1,0 +1,17 @@
+=== Free Energy of Reasoning (FER) ===
+
+Correct reasoning trajectory: F = -1.0232
+  Boltzmann p(correct | F) = 0.7356
+
+Hallucinated reasoning trajectory: F = -0.6320
+  Boltzmann p(correct | F) = 0.6529
+
+--- Multiple trajectories ---
+Correct: F = -1.0232
+Hallucinated: F = -0.6320
+Hallucinated: F = -0.6320
+Hallucinated: F = -0.6320
+Hallucinated: F = -0.6320
+
+--- AUC estimate ---
+Estimated AUC: 1.0000

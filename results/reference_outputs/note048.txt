@@ -1,0 +1,11 @@
+NOTE #048 REFERENCE — registered claims
+============================================================
+C1 a(41.30) = 0.003698 -> rounds to 0.0037 vs device 0.0037 : PASS
+C2 a(40.90) = 0.008230 -> rounds to 0.0082 vs device 0.0082 : PASS
+C3 ungoverned converge step = 153 (claim 153) : PASS
+C4 governed a = 0.005517; dV over 253 steps = 0.0531 in [0.01,0.10] (device 0.0338) : PASS
+C5 predicted converge ~ 2060 +-15%; actual = 2075 : PASS
+C6 anti-vacuity (governor off, same T) converge = 153 (must be 153) : PASS
+============================================================
+VERDICT: 6/6 registered claims pass
+Throttle factor at S25 idle: 181x force attenuation

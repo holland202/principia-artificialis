@@ -1,0 +1,14 @@
+Q1 construction: commutators 0.0e+00 | projector rank 2 | <0L|1L> 0.0e+00 | stabilizer residual 0.0e+00 -> True
+Q2 correction: distinct syndromes 16/16 (perfect code) | worst recovery fidelity 1.000000000000 -> True
+
+fragment size : max & min Holevo chi (bits) over all fragments
+      1       : 0.000000  ..  0.000000
+      2       : 0.000000  ..  0.000000
+      3       : 1.000000  ..  1.000000
+      4       : 1.000000  ..  1.000000
+      5       : 1.000000  ..  1.000000
+
+Q0 anti-vacuity (bare qubit leaks at size 1): chi = 1.000000 -> True
+Q1 exact construction: True
+Q2 perfect correction, 16/16 syndromes: True
+Q3 inverted plateau (0,0 then full): True

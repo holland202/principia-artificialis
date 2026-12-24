@@ -1,0 +1,44 @@
+====================================================================
+kx_probe -- does geometric complexity predict where compute helps?
+====================================================================
+
+graph: n=343 nodes, 584 edges, degree min/mean/max = 1/3.41/6
+regions: grid=144 tree=127 clique=72
+K(x) = Forman-Ricci (unweighted): min -7.500  mean -3.082  max 0.000
+matched budget: 4207 neighbourhood-units (hops per node bounded to [1,4])
+
+--- coupled ---
+    Spearman(kappa, r_true) = +0.1480
+    uniform   MSE 0.022744   spend   4207   hops mean 2.327
+    kx        MSE 0.048930   spend   4207   hops mean 2.624
+    inv-kx    MSE 0.090984   spend   4207   hops mean 2.248
+    shuffled  MSE 0.056536   spend   4207   hops mean 2.341
+    oracle    MSE 0.000000   spend   4207   hops mean 2.210
+
+--- decoupled ---
+    Spearman(kappa, r_true) = +0.0743
+    uniform   MSE 0.051194   spend   4207   hops mean 2.327
+    kx        MSE 0.067811   spend   4207   hops mean 2.624
+    inv-kx    MSE 0.090566   spend   4207   hops mean 2.248
+    shuffled  MSE 0.070008   spend   4207   hops mean 2.341
+    oracle    MSE 0.002019   spend   4207   hops mean 2.329
+
+--- harness gates ---
+    H1             PASS
+    H2_coupled     PASS
+    H2_decoupled   PASS
+    H3             PASS
+    H4             PASS
+    (oracle allocation reproduces r_i exactly on 343/343 nodes at this budget)
+
+====================================================================
+REGISTERED PREDICTIONS
+====================================================================
+P0 anti-vacuity  PASS  oracle +1.0000 (bar >+0.10), shuffled -1.4858 (bar <=+0.02)
+P1 correlation   PASS  Spearman(kappa, r) = +0.1480
+P2 kx > uniform  FAIL  relative MSE gain -1.1513 (bar >+0.10)
+P3 null decoupled FAIL relative gain -0.3246 (bar |.|<0.02)
+   (inv-kx in coupled: -3.0004 -- spending where geometry is flat)
+
+P4 UNRUN: repeat with Ollivier-Ricci. Forman-Ricci is a degree
+   expression here and may be a degree proxy, not curvature.
