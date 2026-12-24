@@ -182,3 +182,13 @@ older titles. X9 takes the form paper for any check.
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.6) wrote this registration at Chad Edward Holland's direction (2026-12-24). The renamed
 papers were found by another Claude session the night before (library/claude/046 on #183) → human validation: not performed → human
 responsibility: Chad Edward Holland. Review level: direction only.
+
+## Clarification K1 (appended 2026-12-24, after `0619f1c`; the code is written, nothing has been run)
+
+1. **V4 cannot catch X9.** An older rule already refuses it: the evidence names another field than the check. So **V11** is added: the form paper for a
+   title check that is not about a paper by D's definition (one fixed version, `id_list=…v1`). DIVERGENT, and X9 must be caught by it.
+2. **Every V case gets an honest twin,** the same decision with the evidence that belongs to it. Each twin must be RECONSTRUCTED.
+3. **Note 088's script now reads its own code from git** (`bae7e1b`), because its results are about that code. For P7 the same cases are run once more on
+   the code as it stands.
+
+**Provenance (M13).** As above.

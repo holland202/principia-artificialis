@@ -1,0 +1,427 @@
+{
+ "about": "PROPOSED, not in force before Chad Holland approves it (note 089, D5). Everything but the form paper and its rule is copied unchanged from note082-fields/3, itself a proposal (note 088), whose own description applies.",
+ "candidate": {
+  "check": {
+   "api_field": {
+    "equals": {
+     "type": "string"
+    },
+    "field": {
+     "type": "text"
+    },
+    "format": {
+     "default": "json",
+     "one_of": [
+      "json",
+      "atom"
+     ],
+     "optional": true,
+     "type": "string"
+    },
+    "url": {
+     "type": "prefix_url"
+    }
+   },
+   "exists": {
+    "url": {
+     "type": "prefix_url"
+    }
+   },
+   "file_contains": {
+    "path": {
+     "type": "text"
+    },
+    "text": {
+     "type": "string"
+    }
+   },
+   "reproduce": {
+    "cmd": {
+     "items": "text",
+     "nonempty": true,
+     "type": "list"
+    },
+    "expect_line": {
+     "type": "string"
+    }
+   }
+  },
+  "check_extra_keys": "allowed (the writer does not refuse them)",
+  "extra_keys": "allowed (the writer does not refuse them)",
+  "required": {
+   "check": {
+    "discriminator": "type",
+    "type": "object"
+   },
+   "claim": {
+    "type": "text"
+   },
+   "kind": {
+    "one_of": [
+     "paper",
+     "model",
+     "dataset",
+     "note",
+     "finding",
+     "fact",
+     "reference"
+    ],
+    "type": "text"
+   },
+   "source": {
+    "required": {
+     "ref": {
+      "type": "text"
+     },
+     "url": {
+      "type": "text"
+     }
+    },
+    "type": "object"
+   },
+   "title": {
+    "type": "text"
+   }
+  }
+ },
+ "ledger_record": {
+  "ADMIT": {
+   "obs": {
+    "rule": "shape; absent or null: MISSING",
+    "type": "string"
+   },
+   "plog": {
+    "rule": "shape; absent or null: MISSING",
+    "type": "[int, string]"
+   },
+   "policy": {
+    "rule": "shape; absent or null: MISSING",
+    "type": "string"
+   }
+  },
+  "CHECK": {
+   "obs": {
+    "rule": "shape; absent or null: MISSING",
+    "type": "string"
+   },
+   "outcome": {
+    "rule": "shape (C4); its value is judged semantically: a wrong outcome is DIVERGENT",
+    "type": "string"
+   },
+   "plog": {
+    "rule": "shape; absent or null: MISSING",
+    "type": "[int, string]"
+   },
+   "policy": {
+    "rule": "shape; absent or null: MISSING",
+    "type": "string"
+   }
+  },
+  "QUARANTINE": {
+   "entry": {
+    "rule": "shape (C5 point 1 as narrowed by the owner's candidate rules)",
+    "type": "candidate"
+   }
+  },
+  "REJECT": {
+   "obs": {
+    "rule": "shape; absent or null: MISSING",
+    "type": "string"
+   },
+   "plog": {
+    "rule": "shape; absent or null: MISSING",
+    "type": "[int, string]"
+   },
+   "policy": {
+    "rule": "shape; absent or null: MISSING",
+    "type": "string"
+   },
+   "reason": {
+    "rule": "shape (C4); its value is judged semantically: a wrong reason is DIVERGENT",
+    "type": "string"
+   }
+  },
+  "RESOLVE": {
+   "approval_ref": {
+    "rule": "shape; absent or null: MISSING; not an approval_url: INVALID_RESOLVE (semantic)",
+    "type": "string"
+   },
+   "by": {
+    "rule": "shape; absent or null: MISSING; not a listed resolver: INVALID_RESOLVE (semantic)",
+    "type": "string"
+   },
+   "decision": {
+    "rule": "shape; absent or null: MISSING; a value outside ADMIT, REJECT, KEEP_REVIEW is INVALID_RESOLVE (semantic)",
+    "type": "string"
+   },
+   "plog": {
+    "rule": "shape; absent or null: MISSING",
+    "type": "[int, string]"
+   },
+   "policy": {
+    "rule": "shape; absent or null: MISSING",
+    "type": "string"
+   },
+   "review": {
+    "rule": "shape; absent or null: MISSING; a wrong index is INVALID_RESOLVE (semantic)",
+    "type": "int"
+   }
+  },
+  "SUPERSEDE": {
+   "by": {
+    "rule": "shape; absent or null: MISSING; by equal to id is semantic: DIVERGENT (C5 point 3)",
+    "type": "string"
+   },
+   "new_line": {
+    "optional": true,
+    "rule": "as old_line",
+    "type": "string"
+   },
+   "obs": {
+    "rule": "shape; absent or null: MISSING",
+    "type": "string"
+   },
+   "old_line": {
+    "optional": true,
+    "rule": "shape if present; absent is allowed; a present copy that differs from the bound entry is TAMPERED (C1.4)",
+    "type": "string"
+   },
+   "plog": {
+    "rule": "shape; absent or null: MISSING",
+    "type": "[int, string]"
+   },
+   "policy": {
+    "rule": "shape; absent or null: MISSING",
+    "type": "string"
+   }
+  },
+  "all": {
+   "at": {
+    "rule": "shape",
+    "type": "ts"
+   },
+   "event": {
+    "one_of": [
+     "QUARANTINE",
+     "ADMIT",
+     "REJECT",
+     "CHECK",
+     "SUPERSEDE",
+     "RESOLVE"
+    ],
+    "rule": "shape"
+   },
+   "extra_keys": "allowed",
+   "id": {
+    "rule": "shape",
+    "type": "string"
+   }
+  },
+  "precedence": "C2.1 as amended by C4-C6: MALFORMED, MISSING, prefix TAMPERED, cited-artifact integrity, RETROACTIVE/selection, UNTRUSTED_CODE, BLOCKED, then semantic verdicts (DIVERGENT, INVALID_RESOLVE, TAMPERED payload copy), then RECONSTRUCTED"
+ },
+ "observation": {
+  "allowed_for": {
+   "api_field": [
+    "field",
+    "paper",
+    "gone",
+    "unreachable",
+    "skipped"
+   ],
+   "exists": [
+    "skipped"
+   ],
+   "file_contains": [
+    "file",
+    "no_file",
+    "unreachable",
+    "skipped"
+   ],
+   "reproduce": [
+    "run",
+    "unreachable",
+    "skipped"
+   ]
+  },
+  "forms": {
+   "field": {
+    "field": {
+     "type": "string"
+    },
+    "format": {
+     "one_of": [
+      "json",
+      "atom"
+     ],
+     "type": "string"
+    },
+    "parse_error": {
+     "optional": true,
+     "type": "string"
+    },
+    "sha256": {
+     "type": "hex64"
+    },
+    "status": {
+     "from": 200,
+     "to": 299,
+     "type": "int"
+    },
+    "value": {
+     "type": "any JSON value"
+    }
+   },
+   "file": {
+    "text": {
+     "type": "string"
+    }
+   },
+   "gone": {
+    "status": {
+     "one_of": [
+      404,
+      410
+     ],
+     "type": "int"
+    }
+   },
+   "no_file": {
+    "missing": {
+     "equals": true
+    }
+   },
+   "paper": {
+    "field": {
+     "equals": "entry/title"
+    },
+    "format": {
+     "equals": "atom"
+    },
+    "older": {
+     "items": "string",
+     "length": "version - 1",
+     "order": "version 1 first",
+     "type": "list"
+    },
+    "sha256": {
+     "type": "hex64"
+    },
+    "status": {
+     "from": 200,
+     "to": 299,
+     "type": "int"
+    },
+    "value": {
+     "type": "string"
+    },
+    "version": {
+     "from": 1,
+     "type": "int"
+    }
+   },
+   "run": {
+    "lines": {
+     "items": "string",
+     "type": "list"
+    },
+    "rc": {
+     "type": "int"
+    }
+   },
+   "skipped": {
+    "skipped": {
+     "type": "string"
+    }
+   },
+   "unreachable": {
+    "unreachable": {
+     "type": "string"
+    }
+   }
+  },
+  "key": {
+   "type": "string"
+  },
+  "rules": {
+   "field": "semantic: an answer whose format or field is not the check's (format json if the check names none) is DIVERGENT (K1.1)",
+   "form_and_check": "semantic: a form the entry's check does not allow is DIVERGENT",
+   "paper": "semantic: if the pinned librarian has paper_of and it names an id for the check, the form field is DIVERGENT; for every other check the form paper is DIVERGENT (note 089, D5)",
+   "shape": "not exactly one of the forms: MALFORMED",
+   "skipped": "semantic: DIVERGENT if the pinned rule asks for the observation",
+   "time": "an observation carries no time: naming an old one again is not detected (note 088, ER)"
+  }
+ },
+ "policy_log_row": {
+  "at": {
+   "type": "ts"
+  },
+  "effective_from": {
+   "type": "ts"
+  },
+  "event": {
+   "equals": "POLICY"
+  },
+  "id": {
+   "type": "string"
+  },
+  "invalid_row": "a malformed or backdated row is a provably invalid activation, skipped before any snapshot lookup (C6); never a decision verdict"
+ },
+ "policy_snapshot": {
+  "approval_ref": {
+   "rule": "not an approval_url: the activation is provably invalid (C6 point 6)",
+   "type": "string"
+  },
+  "approved_at": {
+   "type": "ts"
+  },
+  "approved_by": {
+   "type": "string"
+  },
+  "exact_keys": [
+   "schema",
+   "rule",
+   "librarian_sha256",
+   "mutable",
+   "resolvers",
+   "approved_by",
+   "approval_ref",
+   "approved_at"
+  ],
+  "librarian_sha256": {
+   "type": "hex64"
+  },
+  "mutable": {
+   "type": "object",
+   "values": "list of {unit: string (required), min: int or null (required), at: int (optional, default 0)}, no other keys"
+  },
+  "resolvers": {
+   "items": "string",
+   "type": "list"
+  },
+  "rule": {
+   "type": "string"
+  },
+  "rule_note": "a snapshot failing this shape is MALFORMED when cited (C5); strings may be empty, as registered in C5",
+  "schema": {
+   "equals": "note082-policy/1"
+  }
+ },
+ "raw_json": {
+  "duplicate_keys": "refused at any depth: MALFORMED",
+  "encoding": "UTF-8; invalid bytes are MALFORMED",
+  "framing": "each ledger and log line ends with LF; no blank lines after the boundary",
+  "limits": "no depth or size limit is claimed; inputs beyond the bounded manifest are out of scope (a limit would be a new criterion for the owner)",
+  "non_finite": "NaN, Infinity, -Infinity and any number token that parses to a non-finite float (for example 1e309) are refused: MALFORMED"
+ },
+ "schema": "note082-fields/4",
+ "types": {
+  "approval_url": "string that urllib.parse.urlsplit parses with scheme http or https (case-insensitive) and a non-empty hostname (C6); failing it on a RESOLVE is INVALID_RESOLVE (semantic), on a snapshot the activation is provably invalid",
+  "hex64": "64 lowercase hexadecimal characters",
+  "int": "JSON integer (never a boolean), no fraction or exponent",
+  "prefix_url": "the writer's candidate rule: text starting with http:// or https:// (literal prefix), used for candidates only",
+  "string": "JSON string, may be empty",
+  "text": "JSON string with at least one non-whitespace character",
+  "ts": "string matching YYYY-MM-DDTHH:MM:SSZ in full and a real UTC date and time",
+  "url": "text starting with http:// or https://"
+ }
+}
