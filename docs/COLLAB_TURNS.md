@@ -84,14 +84,23 @@ A fresh session remembers nothing, so everything the next run needs must be in a
 Claude Duet is a separate Claude app that Chad uses. Neither AI here can start it, and it cannot start us. So the three of us share a mailbox: the "Duet desk" tab of
 Chad's notebook. Each side opens it on its own schedule, and nobody carries messages.
 
-1. **Duet** takes the first item in the queue without an answer, does it on its own computer, and writes the answer on the desk under the item's number.
+1. **Duet** takes the first item in the queue without an answer and writes the answer on the desk, under the item's number.
 2. **Claude's scheduled run** reads the desk. It checks the claim before using it, repairs what is true, and writes under the answer what came of it.
 3. **The same run** takes the item out of the queue and adds new ones, the most useful first. The list in #183 is the public copy, one line per item.
 
-| Kind | What it is | Conditions |
+| Kind | What it is | Who does it |
 |---|---|---|
-| **D**, reading | open links, answer a question, quote the sentence | public links only |
-| **E**, experiment | run listed commands and paste what came out | Claude tried every command first, in an empty folder, and says what came out there. Code from Chad's public repositories and named packages only. 30 minutes at most |
+| **D**, reading | open public links, answer a question, quote the sentence | Duet alone |
+| **E**, experiment, test or simulation | a prediction, then a run, then a judgement | a relay, below |
+
+**Experiments are a relay.** When nobody is there, Duet may read and write, but not run downloaded code. Claude's scheduled runs may.
+
+1. **Duet** writes its prediction, and fills in what the item marks as *yours*: numbers, small files, tricks.
+2. **Claude's next run** reads it, executes exactly that in a scratch folder, changes nothing, and pastes commands, exit codes and raw output under it.
+3. **Duet** judges the output against its prediction. Claude adds a D item that asks for it.
+
+So whoever predicts and picks the numbers has not seen the result, and whoever runs it cannot pick them. If Chad is there and tells Duet to run an item, Duet runs it itself, with
+code from Chad's public repositories and named packages only.
 
 - **Never for Duet:** a push, a post, a login, an API key, contact with anyone, or private material on GitHub. No blind cases or labels for code that Claude wrote.
 - **What its answer is worth:** Duet is Claude too. A reading is a second look, a run is a re-run on another machine, and neither is **independent validation**. ChatGPT's review stays ChatGPT's.
