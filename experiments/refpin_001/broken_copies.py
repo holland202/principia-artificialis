@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """REFPIN-001 P6: broken copies of check_reference_outputs.py, in memory; its self-test must catch each. Exit 0 all caught, 1 any survives."""
-import contextlib, io, os, sys
+import contextlib, io, os, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = open(os.path.join(ROOT, "scripts", "check_reference_outputs.py"), encoding="utf-8").read()
 COPIES = [
     ("numbers are never compared", "    if a == b:\n        return True", "    return True"),
     ("integers get the allowance too", 'if "." not in a or "." not in b:\n        return False', 'if "." not in a or "." not in b:\n        return abs(Decimal(a) - Decimal(b)) <= 1'),
-    ("no allowance at all", "return abs(da - db) <= unit", "return False"),
-    ("ten units allowed", "return abs(da - db) <= unit", "return abs(da - db) <= 10 * unit"),
+    ("no allowance at all", "return abs(da - db) <= max(", "return False and max("),
+    ("ten units allowed", "<= max(unit, share", "<= max(10 * unit, share"),
     ("text around numbers is ignored", "if not (text_same and all(", "if not (True and all("),
     ("a different number of lines passes", "if len(a) != len(b):", "if False:"),
     ("an empty output passes", "    if not b:\n", "    if False:\n"),
@@ -19,8 +19,16 @@ COPIES = [
     ("a difference is not reported", "            if d:\n", "            if False:\n"),
     ("a record without a script passes", "for n in sorted(set(records) - set(scripts))]", "for n in []]"),
     ("no scripts at all passes", "    if not scripts:\n", "    if False:\n"),
+    ("noise is compared", "if max(abs(da), abs(db)) < NOISE:", "if False:"),
+    ("noise reaches up to 1e-9", 'NOISE = Decimal("1e-12")', 'NOISE = Decimal("1e-9")'),
+    ("note055 gets no allowance", "max(unit, share * max(abs(da), abs(db)))", "unit"),
+    ("note055 gets 10%", 'Decimal("0.02")', 'Decimal("0.1")'),
+    ("every script gets the allowance of note055", "LOOSE.get(n, Decimal(0))", 'LOOSE["note055"]'),
 ]
+COPIES.append(("the coarser last place counts", "unit = min(", "unit = max("))
 alive = []
+if subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "check_reference_outputs.py"), "--selftest"], stdout=subprocess.DEVNULL).returncode:
+    sys.exit("the honest script fails its own self-test, so nothing below would mean anything")
 for name, old, new in COPIES:
     assert SRC.count(old) == 1, name
     ns = {"__name__": "copy", "__file__": os.path.join(ROOT, "scripts", "check_reference_outputs.py")}

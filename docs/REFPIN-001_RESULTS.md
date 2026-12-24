@@ -28,3 +28,8 @@ Zen) gave the same bytes. The oldest (Nehalem, no AVX) differed in three scripts
   the 35 faster scripts. Wrong if any script differs.
 - **P8:** the planted faults, run again with the new rule, give at most 5 fewer GREEN-CHANGED than the first run. Wrong if more are lost.
 - The self-test gets a passing and a failing case for each allowance, and the broken copies one for each. All caught, or it is said here.
+
+**Found while building D1 (same day).** The registered rule had a hole. "One unit in the last printed place" was taken from the coarser of the two
+numbers, and the last place of `0.0e+00` is 0.1. So an error that went from `0.0e+00` to `9.0e-02` would have passed. A new self-test case
+("small, but not noise") failed and showed it. The finer of the two last places counts now. The first list of 19 broken copies was worthless for the same
+reason: the honest script failed its own self-test, so every copy was "caught". That list now refuses to start unless the honest script passes.

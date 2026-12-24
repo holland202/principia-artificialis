@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """REFPIN-001: plant one fault at a time in each reference script and see whether the exit code notices.
 Registered in docs/REFPIN-001_PREREG.md.   python experiments/refpin_001/faults.py OUT.json   (about 10 minutes, needs numpy, scipy, matplotlib)
-Works in scratch copies made with git worktree-free `git archive`; the repository itself is not changed. The honest run is made first."""
+Works in scratch copies of the repository; the repository itself is not changed. The honest run is made first."""
 import ast, collections, concurrent.futures as cf, json, os, random, re, shutil, subprocess, sys, tempfile, time, queue
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -84,11 +84,11 @@ def main(out):
         elif text == honest:
             cls = "SILENT"
         else:
-            cls = "GREEN-CHANGED" if C.compare(records[name], text) else "TOLERATED"
+            cls = "GREEN-CHANGED" if C.compare(records[name], text, C.LOOSE.get(name, 0)) else "TOLERATED"
         line = raw[:a].count(b"\n") + 1
         return dict(script=name, line=line, kind=kind, old=raw[a:b].decode(), new=new, cls=cls, exit=code, crash=crash,
                     verdict=cls == "GREEN-CHANGED" and WORDS.findall(text) != WORDS.findall(honest),
-                    diff=(C.compare(records[name], text) or "") if cls == "GREEN-CHANGED" else "")
+                    diff=(C.compare(records[name], text, C.LOOSE.get(name, 0)) or "") if cls == "GREEN-CHANGED" else "")
 
     jobs, skipped, nsites = [], [], {}
     for name in sorted(set(C.names(ROOT)) - set(C.SKIP)):

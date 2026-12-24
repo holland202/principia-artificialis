@@ -10,7 +10,8 @@ CI used to run every scripts/noteNNN_reference.py and look at the exit code only
   python scripts/check_reference_outputs.py --selftest      planted cases; --sabotage: comparison off, must exit 1
 
 The rule: exit code 0; same number of lines; same text around the numbers; a number with a decimal point may differ by one unit in its
-last printed place, every other number must be equal. "python X.Y.Z" is read as "python <version>".
+last printed place (the finer of the two), every other number must be equal. Two numbers below 1e-12 in size are both rounding noise and count as equal. A script
+named in LOOSE may differ by more, for the reason given there. "python X.Y.Z" is read as "python <version>".
 A record says that an output has not changed. It does not say that the output is right.
 Exit: 0 all match | 1 something differs, is missing or crashed | 2 wrong usage. Stdlib only.
 """
@@ -23,28 +24,32 @@ from decimal import Decimal
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARGS = {"note060": ["--selftest"], "note061": ["."]}  # the same arguments CI passes
 SKIP = {"note058": "it scans live repositories, so its output is not a fixed result"}
+LOOSE = {"note055": Decimal("0.02")}  # it trains a network: its losses moved by 0.6% between two processors, its verdicts did not
+NOISE = Decimal("1e-12")
 VERSION = re.compile(r"\bpython \d+\.\d+\.\d+\S*", re.I)
 NUM = re.compile(r"(?<![\w.])[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?(?![\w])(?!\.\d)")
 
 
-def same_number(a, b):
+def same_number(a, b, share=Decimal(0)):
     if a == b:
         return True
     if "." not in a or "." not in b:
         return False
     da, db = Decimal(a), Decimal(b)
-    unit = max(Decimal(1).scaleb(da.as_tuple().exponent), Decimal(1).scaleb(db.as_tuple().exponent))
-    return abs(da - db) <= unit
+    unit = min(Decimal(1).scaleb(da.as_tuple().exponent), Decimal(1).scaleb(db.as_tuple().exponent))
+    if max(abs(da), abs(db)) < NOISE:
+        return True
+    return abs(da - db) <= max(unit, share * max(abs(da), abs(db)))
 
 
-def compare(record, output):
+def compare(record, output, share=Decimal(0)):
     """The first difference as text, or None when the output matches."""
     a, b = (VERSION.sub("python <version>", t).splitlines() for t in (record, output))
     if not b:
         return "the output is empty"
     for i, (x, y) in enumerate(zip(a, b), 1):
         text_same = NUM.sub("#", x) == NUM.sub("#", y)
-        if not (text_same and all(same_number(p, q) for p, q in zip(NUM.findall(x), NUM.findall(y)))):
+        if not (text_same and all(same_number(p, q, share) for p, q in zip(NUM.findall(x), NUM.findall(y)))):
             return f"line {i}\n    record: {x.strip()[:160]}\n    output: {y.strip()[:160]}"
     if len(a) != len(b):
         return f"{len(a)} lines in the record, {len(b)} in the output"
@@ -62,7 +67,7 @@ def judge(scripts, records, outputs):
         elif outputs[n][0] != 0:
             bad.append((n, f"exit code {outputs[n][0]}"))
         else:
-            d = compare(records[n], outputs[n][1])
+            d = compare(records[n], outputs[n][1], LOOSE.get(n, Decimal(0)))
             if d:
                 bad.append((n, d))
     bad += [(n, "a record without a script") for n in sorted(set(records) - set(scripts))]
@@ -96,6 +101,13 @@ CASES = [
     ("identical", ["note001"], {"note001": GOOD}, {"note001": (0, GOOD)}, False),
     ("another Python version", ["note001"], {"note001": GOOD}, {"note001": (0, GOOD.replace("3.13.18", "3.11.9"))}, False),
     ("one unit in the last place", ["note001"], {"note001": GOOD}, {"note001": (0, GOOD.replace("4986e", "4985e"))}, False),
+    ("rounding noise", ["note001"], {"note001": "err 3.3e-16\n"}, {"note001": (0, "err 0.0e+00\n")}, False),
+    ("small, but not noise", ["note001"], {"note001": "err 3.3e-11\n"}, {"note001": (0, "err 0.0e+00\n")}, True),
+    ("a zero that became 0.09", ["note001"], {"note001": "err 0.0e+00\n"}, {"note001": (0, "err 9.0e-02\n")}, True),
+    ("1% in note055", ["note055"], {"note055": GOOD}, {"note055": (0, GOOD.replace("0.925014", "0.934"))}, False),
+    ("3% in note055", ["note055"], {"note055": GOOD}, {"note055": (0, GOOD.replace("0.925014", "0.953"))}, True),
+    ("a verdict word in note055", ["note055"], {"note055": GOOD}, {"note055": (0, GOOD.replace("True", "False"))}, True),
+    ("1% in another script", ["note001"], {"note001": GOOD}, {"note001": (0, GOOD.replace("0.925014", "0.934"))}, True),
     ("a changed number", ["note001"], {"note001": GOOD}, {"note001": (0, GOOD.replace("0.925014", "0.925016"))}, True),
     ("a changed verdict word", ["note001"], {"note001": GOOD}, {"note001": (0, GOOD.replace("True", "False"))}, True),
     ("a changed integer", ["note001"], {"note001": GOOD}, {"note001": (0, GOOD.replace("600", "601"))}, True),
@@ -124,7 +136,7 @@ def main(argv):
         return selftest()
     if argv == ["--sabotage"]:
         global compare
-        compare = lambda record, output: None
+        compare = lambda record, output, share=0: None
         return selftest()
     if len(argv) >= 2 and argv[0] == "--write":
         os.makedirs(folder, exist_ok=True)
