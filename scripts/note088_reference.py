@@ -853,7 +853,7 @@ def p13(quiet=False):
 PREDICTIONS = {"P1": lambda: p1(), "P2": lambda: p2(new_examiner()), "P3": lambda: p3(new_examiner()), "P4": lambda: p4(),
                "P5": lambda: p5(new_examiner())[0], "P6": lambda: p6(new_examiner()), "P7": lambda: p7(new_examiner())[0], "P10": lambda: p10(new_examiner())[0], "P11": lambda: p11(new_examiner()),
                "P12": lambda: p12(new_examiner()), "P13": lambda: p13(), "P16": lambda: p16(new_examiner())[0], "P19": lambda: p19(), "P21": lambda: p21()[0], "P22": lambda: p22()[0],
-               "P23": lambda: p23()[0]}
+               "P23": lambda: p23()[0], "P24": lambda: p24()[0]}
 
 
 # --------------------------------------------------------------------------------------- P16: clarification K1, my own attacks
@@ -1164,6 +1164,89 @@ def p23(tool=None, quiet=False):
         if not quiet:
             print("P23 %-3s exit %d  %-215s %s" % (case, code, "; ".join(["A rules" if rules else "A does not rule"] + [
                 re.sub("[0-9a-f]{56}\\b", "...", x) for x in text.strip().splitlines()])[:215], "as required" if ok[case] else "DIFFERS"))
+    return all(ok.values()), [n for n in ok if not ok[n]]
+
+
+# ------------------------------------------------------------------------------------------ P24: clarification K7, the log only grows
+
+K7 = {"V16": (0, 1), "V17": (0, 1), "V18": (0, 1), "V19": (0, 1), "V20": (0, 0), "V21": (0, 0), "V22": (0, 2), "V23": (0, 0)}  # check, history
+
+
+def p24(tool=None, quiet=False):
+    """Each case in a small git repository of its own, with every step committed."""
+    ok = {}
+    for case, want in K7.items():
+        s = approval_shelf(tool)
+        log = os.path.join(s.lib, "policy_log.jsonl")
+        answers = {}
+
+        def run(*cmd, cwd=s.root):
+            return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "init.defaultBranch=main"] + list(cmd),
+                                  cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
+
+        def commit():
+            run("add", "-A")
+            run("commit", "-q", "--allow-empty", "-m", "step")
+            return run("rev-parse", "HEAD")
+
+        def get(path):
+            return dict(answers[path[-1]], html_url=PR[:-1] + path[-1])
+
+        def approve(n, day):
+            """The owner approves what stands here now, with his n-th comment."""
+            line = quiet_main(s.A, ["propose"], now="2026-12-%dT00:00:00Z" % day)[1].strip().splitlines()[-1]
+            answers[n] = said(line, created_at="2026-12-%dT00:10:00Z" % day, updated_at="2026-12-%dT00:10:00Z" % day)
+            assert quiet_main(s.A, ["record", PR[:-1] + n], get=get, now="2026-12-%dT00:20:00Z" % day)[0] == 0
+
+        def asked(A=s.A):
+            return tuple(quiet_main(A, [c], get=get, now="2026-12-30T00:00:00Z") for c in ("check", "history"))
+        run("init", "-q")
+        commit()
+        seen = [asked()] if case == "V21" else []
+        approve("1", 24)
+        first, before = commit(), tree(s.lib)
+        if case == "V21":
+            seen.append(asked())
+        if case == "V20":
+            run("checkout", "-q", "-b", "side")
+        if case not in ("V18", "V19"):
+            write(json.dumps({}).encode(), s.lib, "mutable.json")
+            approve("2", 25)
+            commit()
+        if case in ("V16", "V23"):
+            write(read(log).splitlines(keepends=True)[0], log)
+        elif case == "V17":
+            for name in set(tree(s.lib)) - set(before):
+                os.remove(os.path.join(s.lib, name))
+            write(read(log).splitlines(keepends=True)[0], log)
+        elif case == "V18":
+            write(read(log).replace(b"T00:20:00Z", b"T00:15:00Z"), log)
+        elif case == "V19":
+            os.remove(log)
+            commit()
+            assert quiet_main(s.A, ["record", PR[:-1] + "1"], get=get, now="2026-12-26T00:00:00Z")[0] == 0
+        elif case == "V20":
+            run("checkout", "-q", "main")
+            write(b"meanwhile\n", s.root, "other.txt")
+            commit()
+            run("merge", "-q", "--no-ff", "-m", "merge", "side")
+        commit()
+        A = s.A
+        if case == "V22":
+            shallow = os.path.join(tempfile.mkdtemp(prefix="shallow_", dir=SCRATCH), "clone")
+            run("clone", "-q", "--depth", "1", "file://" + s.root, shallow, cwd=SCRATCH)
+            sys.modules["librarian"] = module(os.path.join(shallow, "library", "librarian.py"), "librarian")
+            A = module(os.path.join(shallow, "library", "approve.py"), "approve")
+        if case == "V23":
+            keep = read(log)
+            run("reset", "-q", "--hard", first)
+            assert read(log) == keep, "the shortened log is the log as it was after the first approval"
+        seen.append(asked(A))
+        got = [tuple(x[0] for x in pair) for pair in seen]
+        ok[case] = got == [want] * len(seen)
+        if not quiet:
+            print("P24 %-3s check, history: %-24s %-150s %s" % (case, " ".join("%d, %d" % g for g in got), seen[-1][1][1].strip().splitlines()[-1][:150],
+                                                               "as registered" if ok[case] else "DIFFERS"))
     return all(ok.values()), [n for n in ok if not ok[n]]
 
 

@@ -1,0 +1,10 @@
+P24 V16 check, history: 0, 2                     Written by Claude (Anthropic, Opus 5.6) at Chad Holland's direction. Self-tested.                                                                      DIFFERS
+P24 V17 check, history: 0, 2                     Written by Claude (Anthropic, Opus 5.6) at Chad Holland's direction. Self-tested.                                                                      DIFFERS
+P24 V18 check, history: 0, 2                     Written by Claude (Anthropic, Opus 5.6) at Chad Holland's direction. Self-tested.                                                                      DIFFERS
+P24 V19 check, history: 0, 2                     Written by Claude (Anthropic, Opus 5.6) at Chad Holland's direction. Self-tested.                                                                      DIFFERS
+P24 V20 check, history: 0, 2                     Written by Claude (Anthropic, Opus 5.6) at Chad Holland's direction. Self-tested.                                                                      DIFFERS
+P24 V21 check, history: 0, 2 0, 2 0, 2           Written by Claude (Anthropic, Opus 5.6) at Chad Holland's direction. Self-tested.                                                                      DIFFERS
+P24 V22 check, history: 0, 2                     Written by Claude (Anthropic, Opus 5.6) at Chad Holland's direction. Self-tested.                                                                      as registered
+P24 V23 check, history: 0, 2                     Written by Claude (Anthropic, Opus 5.6) at Chad Holland's direction. Self-tested.                                                                      DIFFERS
+P24 REFUTED
+VERDICT 0 of 1 as registered (P8: --older; P9: --activated; planted defects: --mutants; P14 and P15 NOT RUN)
