@@ -426,3 +426,36 @@ workflow can switch that off, so both are changes for review, not for a robot.
 
 **Provenance (M13).** The idea came from another Claude session (Anthropic, Claude Opus 5.6), which is not independent of this one. Claude built and tested it at Chad Edward Holland's direction → human validation: not performed →
 human responsibility: Chad Edward Holland. Review level: direction only.
+
+## Clarification K6 — one approval, used once, in its own place (appended 2026-12-24, after `8f97c10`; registered before anything here is run)
+
+K5.1 says that one sentence puts a rule in force once, and that `record` never writes a policy twice. Another Claude session read `approve.py` and expects both to be false. Expected from reading the code only:
+
+| Case | What is done after the owner approved policy A and then policy B | On `8f97c10` I expect | Required |
+|---|---|---|---|
+| V6 | A is written into the log again. Its link names the same comment through another page number (`/issues/1#issuecomment-…`), so the snapshot has another hash and nothing repeats | `check` exit 0, A rules again | exit 1 |
+| V7 | nothing is added. The dates on A's own log line are moved behind B's | `check` exit 0, A rules again | exit 1 |
+| V8 | no B here: `record` is run twice on the same comment, with no library run between | the second `record` exits 0 and the log has two lines | exit 1, nothing written |
+| V9 | B's line is removed from the end of the log, and no decision was made under B | `check` exit 0, A rules again | **stays open**: nothing stored says that B existed |
+| V10 | benign: the owner's comment is given to `record` through another page number | in force, under another hash than with GitHub's own link | in force, under the same hash |
+| V11 | benign: nothing; A, then B, both proper | exit 0, B rules | exit 0, B rules |
+
+"Rules" is asked of the librarian's own lookup, not of `check`.
+
+**The repair, fixed now.**
+
+- **K6.1** The link is the one GitHub gives for the comment (`html_url`), whatever link was typed. A missing one, or one for another comment or repository, is refused.
+- **K6.2** `check` reads the log in order. Each line must take effect when it was written (`effective_from` equals `at`, as `record` writes it), not before its comment, not in the future, and not before the line
+  above it. Each comment must be newer than the one above it. This contains the repeat test of K5.1, which goes.
+- **K6.3** `record` refuses a comment that is not newer than the one behind the last line of the log.
+
+**P22.** V6 to V8 behave on `8f97c10` as the third column says, and as the fourth after the repair. V9 is unchanged by it. V10 and V11 hold after it. V0 to V5 and every other prediction of the short run stay as they are.
+**Planted defects:** T11 is written anew, because its line goes (`check` does not compare the order of the comments). New are T12 (keeps the typed link), T13 (does not compare the dates on the lines) and T14 (`record` does not compare with
+the last approval). All 37 are caught by a case, not by a crash.
+
+**How this could mislead.** The harness gives every constructed comment the same `html_url`. That must be corrected first, or V1 to V5 would fail for the wrong reason. After the repair the reason printed for each case is read, not only the exit code.
+The simplest rival is to do nothing, because a person reviews each change to the log on GitHub. That stays the real protection against V9.
+**The door (M15).** V9: a decision names the length of the log it read, so a shortened log could be noticed once a decision was made under B. Whether the examiner does that is not tested here.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.6), another session than the one that wrote `approve.py`, which does not make it independent (M10) → human validation: not performed → human responsibility: Chad Edward Holland.
+Review level: direction only.
