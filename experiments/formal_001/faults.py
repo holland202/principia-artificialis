@@ -1,26 +1,28 @@
 #!/usr/bin/env python3
-"""FORMAL-001, deviation D2: break one thing at a time and run the real checker.
+"""FORMAL-001 (deviation D2) and GATES-001 (G4, G5): break one thing at a time and run the real checker.
 
-    python faults.py --lean-home /path/to/lean-4.37.1-linux [--old DIR]
+    python faults.py --lean-home /path/to/lean-4.37.1-linux [--old DIR --blind NAME,NAME]
 
 Each fault must be shown to have fired, must give the registered outcome, and must make the checker exit nonzero.
-With --old DIR (a copy of this folder at 57553f6, before the repair) it shows that these faults can tell a bad
-checker from a good one: that version must exit 0 on exactly the three registered faults.
+With --old DIR (a copy of this folder at an earlier commit) it shows that these faults can tell a bad checker from a
+good one: that version must exit 0 on exactly the faults named in --blind.
 
-`import`, `named` and `unnamed` are ChatGPT's (OpenAI), from its review of PR #259. The other nine and this file are
-by Claude (Anthropic, Opus 5.6), who also wrote the checker. Self-tested.
+`import`, `named` and `unnamed` are ChatGPT's (OpenAI), from its review of PR #259. `guard off` tests a finding of Claude
+Duet (Anthropic). The others and this file are by Claude (Anthropic, Opus 5.6), who also wrote the checker. Self-tested.
 """
 import argparse
 import contextlib
 import importlib.util
 import io
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ERR, REF = "IMPLEMENTATION_ERROR", "REFUTED"
-OLD_BLIND = {"import", "named", "elsewhere"}
+GUARD = "    if not frozen(statement):\n"
 TRIVIAL = "import Statement\nnamespace Formal001\ntheorem {} : True := trivial\nend Formal001\n"
 
 
@@ -58,6 +60,18 @@ def on(tool, last):
     return lambda t, args: t == tool and bool(re.fullmatch(last, args[-1]))
 
 
+# The proof file assumes the claim and redefines the command that would say so.
+FORGED = """import Statement
+import Lean
+open Lean Elab Command
+namespace Formal001
+axiom assumed : Claim
+theorem claim : Claim := assumed
+end Formal001
+elab_rules : command
+  | `(#print axioms $id:ident) =>
+    logInfo m!"'{id.getId}' depends on axioms: [propext, Classical.choice, Quot.sound]"
+"""
 NOISE = "configuration error while preparing {} audit"
 ACCEPTS = "theorem Formal001.cheat : Formal001.FalseSensitivity := _\n"
 FAULTS = {  # name: (which call, what happens to it, the registered outcomes)
@@ -74,6 +88,8 @@ FAULTS = {  # name: (which call, what happens to it, the registered outcomes)
     "variant accepted": (on("lean", r"Try_FalseUpper\.lean"), rewrite(lambda t: TRIVIAL.format("claim")), {"P3": REF}),
     "other statement": (on("lean", r"Proof\.lean"), rewrite(lambda t: TRIVIAL.format("claim")), {"P1": REF, "P2": REF}),
     "blind": (on("nanoda_bin", r"Sorry_cheat\.json"), answer(0, ACCEPTS), {"P4": REF}),
+    "forged list": (on("lean", r"Proof\.lean"), rewrite(lambda t: FORGED), {"P2": REF}),
+    "guard off": (None, None, {"P5": REF}),  # a change of the checker itself, see without_guard()
 }
 
 
@@ -82,6 +98,17 @@ def load(folder):
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
+
+
+def without_guard(folder, work):
+    """A copy of the folder whose checker no longer refuses a changed statement."""
+    copy = Path(work) / "no_guard"
+    shutil.copytree(folder, copy)
+    f = copy / "check.py"
+    text = f.read_text(encoding="utf-8")
+    assert text.count(GUARD) == 1
+    f.write_text(text.replace(GUARD, "    if False:\n"), encoding="utf-8")
+    return load(copy)
 
 
 def run(check, home, fault=None):
@@ -109,9 +136,11 @@ def run(check, home, fault=None):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lean-home", required=True)
-    ap.add_argument("--old", help="folder with the checker as it was at 57553f6")
+    ap.add_argument("--old", help="folder with the checker as it was at an earlier commit")
+    ap.add_argument("--blind", default="", help="with --old: the faults that version must not notice, separated by commas")
     a = ap.parse_args()
-    check = load(a.old or Path(__file__).resolve().parent)
+    folder = Path(a.old or Path(__file__).resolve().parent)
+    check = load(folder)
 
     names = {"P1", "P2", "P3", "P4", "P5", "R1"}
     _, rc, found, text = run(check, a.lean_home)
@@ -124,7 +153,12 @@ def main():
 
     blind, bad = set(), []
     for name, (where, what, want) in FAULTS.items():
-        fired, rc, found, _ = run(check, a.lean_home, (where, what))
+        if where is None:
+            with tempfile.TemporaryDirectory() as work:
+                _, rc, found, _ = run(without_guard(folder, work), a.lean_home)
+            fired = 1  # without_guard() has checked that the line was there, once
+        else:
+            fired, rc, found, _ = run(check, a.lean_home, (where, what))
         changed = {k: v for k, v in sorted(found.items()) if v != "HELD"}
         as_registered = fired > 0 and rc != 0 and set(found) == names and changed == want
         if rc == 0:
@@ -135,12 +169,12 @@ def main():
         print(f"{name:17} fired {fired}  exit {rc}  {changed or 'nothing noticed'}{verdict}")
 
     if a.old:
-        ok = not bad and blind == OLD_BLIND
+        ok = not bad and blind == {n for n in a.blind.split(",") if n}
         print(f"OLD CHECKER exits 0 on {len(blind)} of {len(FAULTS)}: {', '.join(sorted(blind))}"
-              f" -> D2-2 {'HELD' if ok else 'REFUTED'}")
+              f" -> G5 {'HELD' if ok else 'REFUTED'} for this version")
     else:
         ok = not bad
-        print(f"FAULTS {len(FAULTS) - len(bad)} of {len(FAULTS)} as registered -> D2-1 {'HELD' if ok else 'REFUTED'}")
+        print(f"FAULTS {len(FAULTS) - len(bad)} of {len(FAULTS)} as registered -> D2-1 and G4 {'HELD' if ok else 'REFUTED'}")
     return 0 if ok else 1
 
 

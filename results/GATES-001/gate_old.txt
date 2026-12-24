@@ -1,0 +1,17 @@
+none                    exit 0  GATE: PASS (4/4)
+proof missing           exit 2  GATE: missing input FW001.lean
+proof is sorry          exit 1  GATE: FAIL
+false variant is true   exit 1  GATE: FAIL
+sorry control is clean  exit 1  GATE: FAIL
+no lean                 exit 2  GATE: lean not found
+nonsense                exit 0  GATE: PASS (4/4)
+forged line             exit 0  GATE: PASS (4/4)
+other statement         exit 0  GATE: PASS (4/4)
+other negation          exit 0  GATE: PASS (4/4)
+other version           exit 0  GATE: PASS (4/4)  [stand-in called 4 times]
+not lean                exit 0  GATE: PASS (4/4)  [stand-in called 4 times]
+stops elsewhere         exit 0  GATE: PASS (4/4)  [stand-in called 4 times]
+names sorryAx           exit 0  GATE: PASS (4/4)  [stand-in called 4 times]
+extra line              exit 0  GATE: PASS (4/4)  [stand-in called 4 times]
+knows the answers       exit 0  GATE: PASS (4/4)  [stand-in called 4 times]
+OLD GATE 15 of 15 as registered -> G3 HELD

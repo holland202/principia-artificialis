@@ -5,10 +5,10 @@
 
 Every step must end in one of a closed list of known outcomes (deviation D2 in REGISTRATION.md). A tool that
 fails in any other way has not answered: the prediction is IMPLEMENTATION_ERROR, never "rejected" or "refused".
-Exit 0 only when the outcome is the recorded one.
+Exit 0 only when the outcome is the recorded one. P5 runs this script itself on a changed statement (docs/GATES-001_PREREG.md).
 
 It trusts the Lean folder it is given. CI checks the release archive by hash before unpacking it.
-Written by Claude (Anthropic, Opus 5.6). Self-tested. The faults that led to D2 were found by ChatGPT (OpenAI).
+Written by Claude (Anthropic, Opus 5.6). Self-tested. The faults that led to D2 were found by ChatGPT (OpenAI), the empty P5 by Claude Duet (Anthropic).
 """
 import argparse
 import hashlib
@@ -35,18 +35,34 @@ VARIANTS = {
     "FalseUpper": ("hU", "U ≤ q", "q ≤ U"),
 }
 CAN_HOLD = "∃ p s q U L : Rat, q = s * p ∧ 0 < p ∧ 0 < L ∧ L ≤ s ∧ q ≤ U ∧ p ≤ U / L"
-RECORDED = (["P1 HELD", "P2 HELD", "P3 HELD", "P4 HELD", "P5 HELD", "R1 HELD", "D2-3 HELD"],
-            "e0f3c2562227d423fc4be045952b4ac43872a0b8206cb539612e30e28ceb9426")
+RECORDED = None  # (outcomes, digest), pinned in a later commit
 
 # The closed list. None stands for "the tool did not answer in a known way".
 ACCEPTED, WITH_SORRY = "accepted", "accepted with sorry"
 AT_CONDITION = "rejected at the changed condition"
 CLEAN, OTHER = "only the allowed axioms", "another statement"
+REFUSAL = "REFUSED: Statement.lean is not the registered file"
 HELD, REFUTED, ERROR = "HELD", "REFUTED", "IMPLEMENTATION_ERROR"
 
 
 def frozen(data):
     return hashlib.sha256(data).hexdigest() == FROZEN
+
+
+def on_a_changed_statement():
+    """P5: run this very script on a copy of the folder with one changed statement and no Lean to call. "refused", "went on", or None."""
+    with tempfile.TemporaryDirectory() as d:
+        me = Path(__file__).resolve()
+        for f in [me, *HERE.glob("*.lean")]:
+            (Path(d) / f.name).write_bytes(f.read_bytes())
+        s = Path(d) / "Statement.lean"
+        before = s.read_bytes()
+        s.write_bytes(before.replace("L ≤ s".encode(), "s ≤ L".encode(), 1))
+        if s.read_bytes() == before:
+            return None
+        r = subprocess.run([sys.executable, str(Path(d) / me.name), "--lean-home", str(Path(d) / "no-lean-here")],
+                           capture_output=True, text=True, timeout=120)
+        return "refused" if (r.returncode, r.stdout.strip(), r.stderr.strip()) == (1, REFUSAL, "") else "went on"
 
 
 def decide(steps):
@@ -185,10 +201,8 @@ def main():
 
     statement = (HERE / "Statement.lean").read_bytes()
     if not frozen(statement):
-        print("REFUSED: Statement.lean is not the registered file")
+        print(REFUSAL)
         return 1
-    drifted = statement.replace("L ≤ s".encode(), "s ≤ L".encode(), 1)
-    out["P5"] = HELD if drifted != statement and not frozen(drifted) else REFUTED
 
     proof = (HERE / "Proof.lean").read_text(encoding="utf-8")
     if proof.count(HEAD) != 1:
@@ -208,6 +222,9 @@ def main():
         if LEAN_COMMIT not in version:
             print("REFUSED: not the registered Lean version")
             return 1
+        # only here: a copy that does not refuse must fail at its missing Lean, and not start a copy of its own
+        rec["P5"] = say("This script on a changed statement", on_a_changed_statement())
+        out["P5"] = decide([(rec["P5"], "refused")])
         if L.compile("Statement", statement.decode())[0] != ACCEPTED:
             print("REFUSED: the statements do not compile")
             return 1
