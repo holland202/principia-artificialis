@@ -1,0 +1,805 @@
+$ python scripts/note055_reference.py --seed 1 --graphs 40 --epochs 20
+======================================================================
+kx_synth v2 -- can geometry predict marginal compute value?
+======================================================================
+
+generating 40 graphs (labels exact, not sampled)...
+  40 graphs, 9,125 nodes, 9 features (region one-hot EXCLUDED from Z)
+  split by graph: 34 train / 6 val (7,815 / 1,310 nodes)
+
+training Z -> eta ...
+    epoch   1  val MSE 3.445724e-02
+    epoch  10  val MSE 5.475437e-03
+    epoch  20  val MSE 3.160593e-03
+
+evaluating matched-budget allocation on held-out graphs...
+
+--- coupled (held-out graphs) ---
+    uniform    mean loss 0.016753   vs uniform +0.0000
+    curvature  mean loss 0.418209   vs uniform -23.9638
+    pred       mean loss 0.038959   vs uniform -1.3255
+    shuffled   mean loss 0.070605   vs uniform -3.2146
+    oracle     mean loss 0.000000   vs uniform +1.0000
+--- decoupled ---
+    uniform    mean loss 0.052960   vs uniform +0.0000
+    pred       mean loss 0.075452   vs uniform -0.4247
+    oracle     mean loss 0.001119   vs uniform +0.9789
+
+--- harness gates ---
+    H1  PASS
+    H2  PASS   (worst spread 0.12% of budget)
+    H3  PASS
+    H4  PASS
+    H5  PASS
+
+======================================================================
+REGISTERED PREDICTIONS
+======================================================================
+P0 anti-vacuity   PASS  oracle +1.0000 (>+0.10), shuffled -3.2146 (<=+0.02)
+P1 (WEAK)         PASS  eta MSE 3.1606e-03 vs global-mean 3.6897e-03
+     ^ this is the test the draft proposed. v1 already passed its
+       analogue (rho=+0.1480 after note054's tie fix; +0.117 before) and still lost the allocation.
+P2 THE TEST       FAIL  pred vs uniform -1.3255 (bar >+0.10)
+P3 null decoupled FAIL  -0.4247 (bar |.|<0.02)
+
+   v1 curvature arm, same harness: -23.9638
+   leakage diagnostic -- WITH region one-hot: 4.0162e-03 vs 3.1606e-03 without
+   (a large gap means region encodes the label; that is why it is
+    excluded from Z, not why it is a finding)
+
+P4 UNRUN: Ollivier-Ricci, and a non-synthetic graph family.
+(exit 0)
+$ python scripts/note055_reference.py --seed 1 --graphs 240 --epochs 40
+======================================================================
+kx_synth v2 -- can geometry predict marginal compute value?
+======================================================================
+
+generating 240 graphs (labels exact, not sampled)...
+  240 graphs, 57,394 nodes, 9 features (region one-hot EXCLUDED from Z)
+  split by graph: 204 train / 36 val (48,444 / 8,950 nodes)
+
+training Z -> eta ...
+    epoch   1  val MSE 7.803653e-03
+    epoch  10  val MSE 1.355377e-03
+    epoch  20  val MSE 7.548222e-04
+    epoch  30  val MSE 5.288639e-04
+    epoch  40  val MSE 4.011513e-04
+
+evaluating matched-budget allocation on held-out graphs...
+
+--- coupled (held-out graphs) ---
+    uniform    mean loss 0.017168   vs uniform +0.0000
+    curvature  mean loss 0.420088   vs uniform -23.4691
+    pred       mean loss 0.014471   vs uniform +0.1571
+    shuffled   mean loss 0.060099   vs uniform -2.5006
+    oracle     mean loss 0.000000   vs uniform +1.0000
+--- decoupled ---
+    uniform    mean loss 0.052882   vs uniform +0.0000
+    pred       mean loss 0.061809   vs uniform -0.1688
+    oracle     mean loss 0.001191   vs uniform +0.9775
+
+--- harness gates ---
+    H1  PASS
+    H2  PASS   (worst spread 0.14% of budget)
+    H3  PASS
+    H4  PASS
+    H5  PASS
+
+======================================================================
+REGISTERED PREDICTIONS
+======================================================================
+P0 anti-vacuity   PASS  oracle +1.0000 (>+0.10), shuffled -2.5006 (<=+0.02)
+P1 (WEAK)         PASS  eta MSE 4.0115e-04 vs global-mean 3.7891e-03
+     ^ this is the test the draft proposed. v1 already passed its
+       analogue (rho=+0.1480 after note054's tie fix; +0.117 before) and still lost the allocation.
+P2 THE TEST       PASS  pred vs uniform +0.1571 (bar >+0.10)
+P3 null decoupled FAIL  -0.1688 (bar |.|<0.02)
+
+   v1 curvature arm, same harness: -23.4691
+   leakage diagnostic -- WITH region one-hot: 3.4342e-04 vs 4.0115e-04 without
+   (a large gap means region encodes the label; that is why it is
+    excluded from Z, not why it is a finding)
+
+P4 UNRUN: Ollivier-Ricci, and a non-synthetic graph family.
+(exit 0)
+$ python scripts/note055_reference.py --seed 1 --graphs 480 --epochs 80
+======================================================================
+kx_synth v2 -- can geometry predict marginal compute value?
+======================================================================
+
+generating 480 graphs (labels exact, not sampled)...
+  480 graphs, 116,743 nodes, 9 features (region one-hot EXCLUDED from Z)
+  split by graph: 408 train / 72 val (99,618 / 17,125 nodes)
+
+training Z -> eta ...
+    epoch   1  val MSE 4.345022e-03
+    epoch  10  val MSE 8.016144e-04
+    epoch  20  val MSE 4.343482e-04
+    epoch  30  val MSE 2.915972e-04
+    epoch  40  val MSE 2.243998e-04
+    epoch  50  val MSE 1.809254e-04
+    epoch  60  val MSE 1.514532e-04
+    epoch  70  val MSE 1.352271e-04
+    epoch  80  val MSE 1.148470e-04
+
+evaluating matched-budget allocation on held-out graphs...
+
+--- coupled (held-out graphs) ---
+    uniform    mean loss 0.017576   vs uniform +0.0000
+    curvature  mean loss 0.411680   vs uniform -22.4228
+    pred       mean loss 0.008090   vs uniform +0.5397
+    shuffled   mean loss 0.062087   vs uniform -2.5325
+    oracle     mean loss 0.000000   vs uniform +1.0000
+--- decoupled ---
+    uniform    mean loss 0.053169   vs uniform +0.0000
+    pred       mean loss 0.060879   vs uniform -0.1450
+    oracle     mean loss 0.001239   vs uniform +0.9767
+
+--- harness gates ---
+    H1  PASS
+    H2  PASS   (worst spread 0.19% of budget)
+    H3  PASS
+    H4  PASS
+    H5  PASS
+
+======================================================================
+REGISTERED PREDICTIONS
+======================================================================
+P0 anti-vacuity   PASS  oracle +1.0000 (>+0.10), shuffled -2.5325 (<=+0.02)
+P1 (WEAK)         PASS  eta MSE 1.1485e-04 vs global-mean 3.4583e-03
+     ^ this is the test the draft proposed. v1 already passed its
+       analogue (rho=+0.1480 after note054's tie fix; +0.117 before) and still lost the allocation.
+P2 THE TEST       PASS  pred vs uniform +0.5397 (bar >+0.10)
+P3 null decoupled FAIL  -0.1450 (bar |.|<0.02)
+
+   v1 curvature arm, same harness: -22.4228
+   leakage diagnostic -- WITH region one-hot: 8.0409e-05 vs 1.1485e-04 without
+   (a large gap means region encodes the label; that is why it is
+    excluded from Z, not why it is a finding)
+
+P4 UNRUN: Ollivier-Ricci, and a non-synthetic graph family.
+(exit 0)
+$ python scripts/note055_reference.py --seed 4242 --graphs 40 --epochs 20
+======================================================================
+kx_synth v2 -- can geometry predict marginal compute value?
+======================================================================
+
+generating 40 graphs (labels exact, not sampled)...
+  40 graphs, 10,054 nodes, 9 features (region one-hot EXCLUDED from Z)
+  split by graph: 34 train / 6 val (8,255 / 1,799 nodes)
+
+training Z -> eta ...
+    epoch   1  val MSE 4.889908e-02
+    epoch  10  val MSE 3.896805e-03
+    epoch  20  val MSE 2.409099e-03
+
+evaluating matched-budget allocation on held-out graphs...
+
+--- coupled (held-out graphs) ---
+    uniform    mean loss 0.015679   vs uniform +0.0000
+    curvature  mean loss 0.415365   vs uniform -25.4915
+    pred       mean loss 0.035788   vs uniform -1.2825
+    shuffled   mean loss 0.062792   vs uniform -3.0048
+    oracle     mean loss 0.000000   vs uniform +1.0000
+--- decoupled ---
+    uniform    mean loss 0.051896   vs uniform +0.0000
+    pred       mean loss 0.071128   vs uniform -0.3706
+    oracle     mean loss 0.001310   vs uniform +0.9747
+
+--- harness gates ---
+    H1  PASS
+    H2  PASS   (worst spread 0.12% of budget)
+    H3  PASS
+    H4  PASS
+    H5  PASS
+
+======================================================================
+REGISTERED PREDICTIONS
+======================================================================
+P0 anti-vacuity   PASS  oracle +1.0000 (>+0.10), shuffled -3.0048 (<=+0.02)
+P1 (WEAK)         PASS  eta MSE 2.4091e-03 vs global-mean 4.2674e-03
+     ^ this is the test the draft proposed. v1 already passed its
+       analogue (rho=+0.1480 after note054's tie fix; +0.117 before) and still lost the allocation.
+P2 THE TEST       FAIL  pred vs uniform -1.2825 (bar >+0.10)
+P3 null decoupled FAIL  -0.3706 (bar |.|<0.02)
+
+   v1 curvature arm, same harness: -25.4915
+   leakage diagnostic -- WITH region one-hot: 3.4573e-03 vs 2.4091e-03 without
+   (a large gap means region encodes the label; that is why it is
+    excluded from Z, not why it is a finding)
+
+P4 UNRUN: Ollivier-Ricci, and a non-synthetic graph family.
+(exit 0)
+$ python scripts/note055_reference.py --seed 4242 --graphs 240 --epochs 40
+======================================================================
+kx_synth v2 -- can geometry predict marginal compute value?
+======================================================================
+
+generating 240 graphs (labels exact, not sampled)...
+  240 graphs, 59,888 nodes, 9 features (region one-hot EXCLUDED from Z)
+  split by graph: 204 train / 36 val (51,184 / 8,704 nodes)
+
+training Z -> eta ...
+    epoch   1  val MSE 7.371832e-03
+    epoch  10  val MSE 1.223425e-03
+    epoch  20  val MSE 6.407569e-04
+    epoch  30  val MSE 4.375745e-04
+    epoch  40  val MSE 3.405585e-04
+
+evaluating matched-budget allocation on held-out graphs...
+
+--- coupled (held-out graphs) ---
+    uniform    mean loss 0.017198   vs uniform +0.0000
+    curvature  mean loss 0.410688   vs uniform -22.8803
+    pred       mean loss 0.014259   vs uniform +0.1709
+    shuffled   mean loss 0.057525   vs uniform -2.3449
+    oracle     mean loss 0.000000   vs uniform +1.0000
+--- decoupled ---
+    uniform    mean loss 0.052779   vs uniform +0.0000
+    pred       mean loss 0.060825   vs uniform -0.1525
+    oracle     mean loss 0.001273   vs uniform +0.9759
+
+--- harness gates ---
+    H1  PASS
+    H2  PASS   (worst spread 0.17% of budget)
+    H3  PASS
+    H4  PASS
+    H5  PASS
+
+======================================================================
+REGISTERED PREDICTIONS
+======================================================================
+P0 anti-vacuity   PASS  oracle +1.0000 (>+0.10), shuffled -2.3449 (<=+0.02)
+P1 (WEAK)         PASS  eta MSE 3.4056e-04 vs global-mean 3.3866e-03
+     ^ this is the test the draft proposed. v1 already passed its
+       analogue (rho=+0.1480 after note054's tie fix; +0.117 before) and still lost the allocation.
+P2 THE TEST       PASS  pred vs uniform +0.1709 (bar >+0.10)
+P3 null decoupled FAIL  -0.1525 (bar |.|<0.02)
+
+   v1 curvature arm, same harness: -22.8803
+   leakage diagnostic -- WITH region one-hot: 3.3704e-04 vs 3.4056e-04 without
+   (a large gap means region encodes the label; that is why it is
+    excluded from Z, not why it is a finding)
+
+P4 UNRUN: Ollivier-Ricci, and a non-synthetic graph family.
+(exit 0)
+$ python scripts/note055_reference.py --seed 4242 --graphs 480 --epochs 80
+======================================================================
+kx_synth v2 -- can geometry predict marginal compute value?
+======================================================================
+
+generating 480 graphs (labels exact, not sampled)...
+  480 graphs, 118,200 nodes, 9 features (region one-hot EXCLUDED from Z)
+  split by graph: 408 train / 72 val (100,821 / 17,379 nodes)
+
+training Z -> eta ...
+    epoch   1  val MSE 4.334548e-03
+    epoch  10  val MSE 6.695956e-04
+    epoch  20  val MSE 3.568440e-04
+    epoch  30  val MSE 2.478657e-04
+    epoch  40  val MSE 1.921079e-04
+    epoch  50  val MSE 1.574659e-04
+    epoch  60  val MSE 1.327725e-04
+    epoch  70  val MSE 1.145722e-04
+    epoch  80  val MSE 1.002779e-04
+
+evaluating matched-budget allocation on held-out graphs...
+
+--- coupled (held-out graphs) ---
+    uniform    mean loss 0.017784   vs uniform +0.0000
+    curvature  mean loss 0.416751   vs uniform -22.4339
+    pred       mean loss 0.006089   vs uniform +0.6576
+    shuffled   mean loss 0.062203   vs uniform -2.4977
+    oracle     mean loss 0.000000   vs uniform +1.0000
+--- decoupled ---
+    uniform    mean loss 0.053137   vs uniform +0.0000
+    pred       mean loss 0.060588   vs uniform -0.1402
+    oracle     mean loss 0.001263   vs uniform +0.9762
+
+--- harness gates ---
+    H1  PASS
+    H2  PASS   (worst spread 0.19% of budget)
+    H3  PASS
+    H4  PASS
+    H5  PASS
+
+======================================================================
+REGISTERED PREDICTIONS
+======================================================================
+P0 anti-vacuity   PASS  oracle +1.0000 (>+0.10), shuffled -2.4977 (<=+0.02)
+P1 (WEAK)         PASS  eta MSE 1.0028e-04 vs global-mean 3.6003e-03
+     ^ this is the test the draft proposed. v1 already passed its
+       analogue (rho=+0.1480 after note054's tie fix; +0.117 before) and still lost the allocation.
+P2 THE TEST       PASS  pred vs uniform +0.6576 (bar >+0.10)
+P3 null decoupled FAIL  -0.1402 (bar |.|<0.02)
+
+   v1 curvature arm, same harness: -22.4339
+   leakage diagnostic -- WITH region one-hot: 7.6890e-05 vs 1.0028e-04 without
+   (a large gap means region encodes the label; that is why it is
+    excluded from Z, not why it is a finding)
+
+P4 UNRUN: Ollivier-Ricci, and a non-synthetic graph family.
+(exit 0)
+$ python scripts/note055_reference.py --seed 65537 --graphs 40 --epochs 20
+======================================================================
+kx_synth v2 -- can geometry predict marginal compute value?
+======================================================================
+
+generating 40 graphs (labels exact, not sampled)...
+  40 graphs, 9,851 nodes, 9 features (region one-hot EXCLUDED from Z)
+  split by graph: 34 train / 6 val (8,509 / 1,342 nodes)
+
+training Z -> eta ...
+    epoch   1  val MSE 3.637484e-02
+    epoch  10  val MSE 5.334501e-03
+    epoch  20  val MSE 3.279494e-03
+
+evaluating matched-budget allocation on held-out graphs...
+
+--- coupled (held-out graphs) ---
+    uniform    mean loss 0.018630   vs uniform +0.0000
+    curvature  mean loss 0.396334   vs uniform -20.2741
+    pred       mean loss 0.031952   vs uniform -0.7151
+    shuffled   mean loss 0.069335   vs uniform -2.7217
+    oracle     mean loss 0.000000   vs uniform +1.0000
+--- decoupled ---
+    uniform    mean loss 0.051856   vs uniform +0.0000
+    pred       mean loss 0.073175   vs uniform -0.4111
+    oracle     mean loss 0.001093   vs uniform +0.9789
+
+--- harness gates ---
+    H1  PASS
+    H2  PASS   (worst spread 0.09% of budget)
+    H3  PASS
+    H4  PASS
+    H5  PASS
+
+======================================================================
+REGISTERED PREDICTIONS
+======================================================================
+P0 anti-vacuity   PASS  oracle +1.0000 (>+0.10), shuffled -2.7217 (<=+0.02)
+P1 (WEAK)         FAIL  eta MSE 3.2795e-03 vs global-mean 2.9754e-03
+     ^ this is the test the draft proposed. v1 already passed its
+       analogue (rho=+0.1480 after note054's tie fix; +0.117 before) and still lost the allocation.
+P2 THE TEST       FAIL  pred vs uniform -0.7151 (bar >+0.10)
+P3 null decoupled FAIL  -0.4111 (bar |.|<0.02)
+
+   v1 curvature arm, same harness: -20.2741
+   leakage diagnostic -- WITH region one-hot: 3.9686e-03 vs 3.2795e-03 without
+   (a large gap means region encodes the label; that is why it is
+    excluded from Z, not why it is a finding)
+
+P4 UNRUN: Ollivier-Ricci, and a non-synthetic graph family.
+(exit 0)
+$ python scripts/note055_reference.py --seed 65537 --graphs 240 --epochs 40
+======================================================================
+kx_synth v2 -- can geometry predict marginal compute value?
+======================================================================
+
+generating 240 graphs (labels exact, not sampled)...
+  240 graphs, 59,148 nodes, 9 features (region one-hot EXCLUDED from Z)
+  split by graph: 204 train / 36 val (50,399 / 8,749 nodes)
+
+training Z -> eta ...
+    epoch   1  val MSE 7.219178e-03
+    epoch  10  val MSE 1.339455e-03
+    epoch  20  val MSE 7.569073e-04
+    epoch  30  val MSE 5.156078e-04
+    epoch  40  val MSE 3.887705e-04
+
+evaluating matched-budget allocation on held-out graphs...
+
+--- coupled (held-out graphs) ---
+    uniform    mean loss 0.017586   vs uniform +0.0000
+    curvature  mean loss 0.404501   vs uniform -22.0009
+    pred       mean loss 0.010148   vs uniform +0.4230
+    shuffled   mean loss 0.061850   vs uniform -2.5169
+    oracle     mean loss 0.000000   vs uniform +1.0000
+--- decoupled ---
+    uniform    mean loss 0.053179   vs uniform +0.0000
+    pred       mean loss 0.061700   vs uniform -0.1602
+    oracle     mean loss 0.001354   vs uniform +0.9745
+
+--- harness gates ---
+    H1  PASS
+    H2  PASS   (worst spread 0.19% of budget)
+    H3  PASS
+    H4  PASS
+    H5  PASS
+
+======================================================================
+REGISTERED PREDICTIONS
+======================================================================
+P0 anti-vacuity   PASS  oracle +1.0000 (>+0.10), shuffled -2.5169 (<=+0.02)
+P1 (WEAK)         PASS  eta MSE 3.8877e-04 vs global-mean 3.5206e-03
+     ^ this is the test the draft proposed. v1 already passed its
+       analogue (rho=+0.1480 after note054's tie fix; +0.117 before) and still lost the allocation.
+P2 THE TEST       PASS  pred vs uniform +0.4230 (bar >+0.10)
+P3 null decoupled FAIL  -0.1602 (bar |.|<0.02)
+
+   v1 curvature arm, same harness: -22.0009
+   leakage diagnostic -- WITH region one-hot: 3.4317e-04 vs 3.8877e-04 without
+   (a large gap means region encodes the label; that is why it is
+    excluded from Z, not why it is a finding)
+
+P4 UNRUN: Ollivier-Ricci, and a non-synthetic graph family.
+(exit 0)
+$ python scripts/note055_reference.py --seed 65537 --graphs 480 --epochs 80
+======================================================================
+kx_synth v2 -- can geometry predict marginal compute value?
+======================================================================
+
+generating 480 graphs (labels exact, not sampled)...
+  480 graphs, 117,985 nodes, 9 features (region one-hot EXCLUDED from Z)
+  split by graph: 408 train / 72 val (100,608 / 17,377 nodes)
+
+training Z -> eta ...
+    epoch   1  val MSE 4.143287e-03
+    epoch  10  val MSE 7.613241e-04
+    epoch  20  val MSE 3.795214e-04
+    epoch  30  val MSE 2.477080e-04
+    epoch  40  val MSE 1.853711e-04
+    epoch  50  val MSE 1.481536e-04
+    epoch  60  val MSE 1.233976e-04
+    epoch  70  val MSE 1.040043e-04
+    epoch  80  val MSE 8.930290e-05
+
+evaluating matched-budget allocation on held-out graphs...
+
+--- coupled (held-out graphs) ---
+    uniform    mean loss 0.018251   vs uniform +0.0000
+    curvature  mean loss 0.409404   vs uniform -21.4324
+    pred       mean loss 0.007233   vs uniform +0.6037
+    shuffled   mean loss 0.062435   vs uniform -2.4210
+    oracle     mean loss 0.000000   vs uniform +1.0000
+--- decoupled ---
+    uniform    mean loss 0.054209   vs uniform +0.0000
+    pred       mean loss 0.061859   vs uniform -0.1411
+    oracle     mean loss 0.001281   vs uniform +0.9764
+
+--- harness gates ---
+    H1  PASS
+    H2  PASS   (worst spread 0.14% of budget)
+    H3  PASS
+    H4  PASS
+    H5  PASS
+
+======================================================================
+REGISTERED PREDICTIONS
+======================================================================
+P0 anti-vacuity   PASS  oracle +1.0000 (>+0.10), shuffled -2.4210 (<=+0.02)
+P1 (WEAK)         PASS  eta MSE 8.9303e-05 vs global-mean 3.4894e-03
+     ^ this is the test the draft proposed. v1 already passed its
+       analogue (rho=+0.1480 after note054's tie fix; +0.117 before) and still lost the allocation.
+P2 THE TEST       PASS  pred vs uniform +0.6037 (bar >+0.10)
+P3 null decoupled FAIL  -0.1411 (bar |.|<0.02)
+
+   v1 curvature arm, same harness: -21.4324
+   leakage diagnostic -- WITH region one-hot: 8.6005e-05 vs 8.9303e-05 without
+   (a large gap means region encodes the label; that is why it is
+    excluded from Z, not why it is a finding)
+
+P4 UNRUN: Ollivier-Ricci, and a non-synthetic graph family.
+(exit 0)
+$ python scripts/note055_reference.py --seed 314159 --graphs 40 --epochs 20
+======================================================================
+kx_synth v2 -- can geometry predict marginal compute value?
+======================================================================
+
+generating 40 graphs (labels exact, not sampled)...
+  40 graphs, 9,383 nodes, 9 features (region one-hot EXCLUDED from Z)
+  split by graph: 34 train / 6 val (7,884 / 1,499 nodes)
+
+training Z -> eta ...
+    epoch   1  val MSE 8.085165e-02
+    epoch  10  val MSE 6.225305e-03
+    epoch  20  val MSE 3.247726e-03
+
+evaluating matched-budget allocation on held-out graphs...
+
+--- coupled (held-out graphs) ---
+    uniform    mean loss 0.017101   vs uniform +0.0000
+    curvature  mean loss 0.415691   vs uniform -23.3082
+    pred       mean loss 0.031756   vs uniform -0.8570
+    shuffled   mean loss 0.061771   vs uniform -2.6122
+    oracle     mean loss 0.000000   vs uniform +1.0000
+--- decoupled ---
+    uniform    mean loss 0.055500   vs uniform +0.0000
+    pred       mean loss 0.070993   vs uniform -0.2791
+    oracle     mean loss 0.001074   vs uniform +0.9807
+
+--- harness gates ---
+    H1  PASS
+    H2  PASS   (worst spread 0.12% of budget)
+    H3  PASS
+    H4  PASS
+    H5  PASS
+
+======================================================================
+REGISTERED PREDICTIONS
+======================================================================
+P0 anti-vacuity   PASS  oracle +1.0000 (>+0.10), shuffled -2.6122 (<=+0.02)
+P1 (WEAK)         PASS  eta MSE 3.2477e-03 vs global-mean 3.2525e-03
+     ^ this is the test the draft proposed. v1 already passed its
+       analogue (rho=+0.1480 after note054's tie fix; +0.117 before) and still lost the allocation.
+P2 THE TEST       FAIL  pred vs uniform -0.8570 (bar >+0.10)
+P3 null decoupled FAIL  -0.2791 (bar |.|<0.02)
+
+   v1 curvature arm, same harness: -23.3082
+   leakage diagnostic -- WITH region one-hot: 2.7895e-03 vs 3.2477e-03 without
+   (a large gap means region encodes the label; that is why it is
+    excluded from Z, not why it is a finding)
+
+P4 UNRUN: Ollivier-Ricci, and a non-synthetic graph family.
+(exit 0)
+$ python scripts/note055_reference.py --seed 314159 --graphs 240 --epochs 40
+======================================================================
+kx_synth v2 -- can geometry predict marginal compute value?
+======================================================================
+
+generating 240 graphs (labels exact, not sampled)...
+  240 graphs, 57,097 nodes, 9 features (region one-hot EXCLUDED from Z)
+  split by graph: 204 train / 36 val (48,738 / 8,359 nodes)
+
+training Z -> eta ...
+    epoch   1  val MSE 9.809264e-03
+    epoch  10  val MSE 1.225762e-03
+    epoch  20  val MSE 6.269145e-04
+    epoch  30  val MSE 4.266124e-04
+    epoch  40  val MSE 3.273259e-04
+
+evaluating matched-budget allocation on held-out graphs...
+
+--- coupled (held-out graphs) ---
+    uniform    mean loss 0.018309   vs uniform +0.0000
+    curvature  mean loss 0.417487   vs uniform -21.8028
+    pred       mean loss 0.011337   vs uniform +0.3808
+    shuffled   mean loss 0.062756   vs uniform -2.4277
+    oracle     mean loss 0.000000   vs uniform +1.0000
+--- decoupled ---
+    uniform    mean loss 0.054403   vs uniform +0.0000
+    pred       mean loss 0.063472   vs uniform -0.1667
+    oracle     mean loss 0.001175   vs uniform +0.9784
+
+--- harness gates ---
+    H1  PASS
+    H2  PASS   (worst spread 0.17% of budget)
+    H3  PASS
+    H4  PASS
+    H5  PASS
+
+======================================================================
+REGISTERED PREDICTIONS
+======================================================================
+P0 anti-vacuity   PASS  oracle +1.0000 (>+0.10), shuffled -2.4277 (<=+0.02)
+P1 (WEAK)         PASS  eta MSE 3.2733e-04 vs global-mean 3.6054e-03
+     ^ this is the test the draft proposed. v1 already passed its
+       analogue (rho=+0.1480 after note054's tie fix; +0.117 before) and still lost the allocation.
+P2 THE TEST       PASS  pred vs uniform +0.3808 (bar >+0.10)
+P3 null decoupled FAIL  -0.1667 (bar |.|<0.02)
+
+   v1 curvature arm, same harness: -21.8028
+   leakage diagnostic -- WITH region one-hot: 3.9868e-04 vs 3.2733e-04 without
+   (a large gap means region encodes the label; that is why it is
+    excluded from Z, not why it is a finding)
+
+P4 UNRUN: Ollivier-Ricci, and a non-synthetic graph family.
+(exit 0)
+$ python scripts/note055_reference.py --seed 314159 --graphs 480 --epochs 80
+======================================================================
+kx_synth v2 -- can geometry predict marginal compute value?
+======================================================================
+
+generating 480 graphs (labels exact, not sampled)...
+  480 graphs, 115,620 nodes, 9 features (region one-hot EXCLUDED from Z)
+  split by graph: 408 train / 72 val (98,446 / 17,174 nodes)
+
+training Z -> eta ...
+    epoch   1  val MSE 5.237392e-03
+    epoch  10  val MSE 5.806675e-04
+    epoch  20  val MSE 3.003168e-04
+    epoch  30  val MSE 1.982787e-04
+    epoch  40  val MSE 1.449341e-04
+    epoch  50  val MSE 1.124655e-04
+    epoch  60  val MSE 9.053676e-05
+    epoch  70  val MSE 7.459233e-05
+    epoch  80  val MSE 6.360653e-05
+
+evaluating matched-budget allocation on held-out graphs...
+
+--- coupled (held-out graphs) ---
+    uniform    mean loss 0.018042   vs uniform +0.0000
+    curvature  mean loss 0.416273   vs uniform -22.0724
+    pred       mean loss 0.002947   vs uniform +0.8367
+    shuffled   mean loss 0.062904   vs uniform -2.4865
+    oracle     mean loss 0.000000   vs uniform +1.0000
+--- decoupled ---
+    uniform    mean loss 0.054266   vs uniform +0.0000
+    pred       mean loss 0.061001   vs uniform -0.1241
+    oracle     mean loss 0.001197   vs uniform +0.9779
+
+--- harness gates ---
+    H1  PASS
+    H2  PASS   (worst spread 0.19% of budget)
+    H3  PASS
+    H4  PASS
+    H5  PASS
+
+======================================================================
+REGISTERED PREDICTIONS
+======================================================================
+P0 anti-vacuity   PASS  oracle +1.0000 (>+0.10), shuffled -2.4865 (<=+0.02)
+P1 (WEAK)         PASS  eta MSE 6.3607e-05 vs global-mean 3.5347e-03
+     ^ this is the test the draft proposed. v1 already passed its
+       analogue (rho=+0.1480 after note054's tie fix; +0.117 before) and still lost the allocation.
+P2 THE TEST       PASS  pred vs uniform +0.8367 (bar >+0.10)
+P3 null decoupled FAIL  -0.1241 (bar |.|<0.02)
+
+   v1 curvature arm, same harness: -22.0724
+   leakage diagnostic -- WITH region one-hot: 9.8033e-05 vs 6.3607e-05 without
+   (a large gap means region encodes the label; that is why it is
+    excluded from Z, not why it is a finding)
+
+P4 UNRUN: Ollivier-Ricci, and a non-synthetic graph family.
+(exit 0)
+$ python scripts/note055_reference.py --seed 777777 --graphs 40 --epochs 20
+======================================================================
+kx_synth v2 -- can geometry predict marginal compute value?
+======================================================================
+
+generating 40 graphs (labels exact, not sampled)...
+  40 graphs, 10,183 nodes, 9 features (region one-hot EXCLUDED from Z)
+  split by graph: 34 train / 6 val (8,639 / 1,544 nodes)
+
+training Z -> eta ...
+    epoch   1  val MSE 6.125862e-02
+    epoch  10  val MSE 5.497606e-03
+    epoch  20  val MSE 2.782817e-03
+
+evaluating matched-budget allocation on held-out graphs...
+
+--- coupled (held-out graphs) ---
+    uniform    mean loss 0.016634   vs uniform +0.0000
+    curvature  mean loss 0.397878   vs uniform -22.9193
+    pred       mean loss 0.036282   vs uniform -1.1812
+    shuffled   mean loss 0.077873   vs uniform -3.6815
+    oracle     mean loss 0.000000   vs uniform +1.0000
+--- decoupled ---
+    uniform    mean loss 0.052439   vs uniform +0.0000
+    pred       mean loss 0.080733   vs uniform -0.5396
+    oracle     mean loss 0.001443   vs uniform +0.9725
+
+--- harness gates ---
+    H1  PASS
+    H2  PASS   (worst spread 0.10% of budget)
+    H3  PASS
+    H4  PASS
+    H5  PASS
+
+======================================================================
+REGISTERED PREDICTIONS
+======================================================================
+P0 anti-vacuity   PASS  oracle +1.0000 (>+0.10), shuffled -3.6815 (<=+0.02)
+P1 (WEAK)         PASS  eta MSE 2.7828e-03 vs global-mean 3.5222e-03
+     ^ this is the test the draft proposed. v1 already passed its
+       analogue (rho=+0.1480 after note054's tie fix; +0.117 before) and still lost the allocation.
+P2 THE TEST       FAIL  pred vs uniform -1.1812 (bar >+0.10)
+P3 null decoupled FAIL  -0.5396 (bar |.|<0.02)
+
+   v1 curvature arm, same harness: -22.9193
+   leakage diagnostic -- WITH region one-hot: 2.4252e-03 vs 2.7828e-03 without
+   (a large gap means region encodes the label; that is why it is
+    excluded from Z, not why it is a finding)
+
+P4 UNRUN: Ollivier-Ricci, and a non-synthetic graph family.
+(exit 0)
+$ python scripts/note055_reference.py --seed 777777 --graphs 240 --epochs 40
+======================================================================
+kx_synth v2 -- can geometry predict marginal compute value?
+======================================================================
+
+generating 240 graphs (labels exact, not sampled)...
+  240 graphs, 59,476 nodes, 9 features (region one-hot EXCLUDED from Z)
+  split by graph: 204 train / 36 val (50,652 / 8,824 nodes)
+
+training Z -> eta ...
+    epoch   1  val MSE 1.017801e-02
+    epoch  10  val MSE 1.409754e-03
+    epoch  20  val MSE 7.538110e-04
+    epoch  30  val MSE 5.078231e-04
+    epoch  40  val MSE 3.847007e-04
+
+evaluating matched-budget allocation on held-out graphs...
+
+--- coupled (held-out graphs) ---
+    uniform    mean loss 0.017863   vs uniform +0.0000
+    curvature  mean loss 0.414062   vs uniform -22.1796
+    pred       mean loss 0.013399   vs uniform +0.2499
+    shuffled   mean loss 0.060665   vs uniform -2.3961
+    oracle     mean loss 0.000000   vs uniform +1.0000
+--- decoupled ---
+    uniform    mean loss 0.053057   vs uniform +0.0000
+    pred       mean loss 0.060423   vs uniform -0.1388
+    oracle     mean loss 0.001355   vs uniform +0.9745
+
+--- harness gates ---
+    H1  PASS
+    H2  PASS   (worst spread 0.13% of budget)
+    H3  PASS
+    H4  PASS
+    H5  PASS
+
+======================================================================
+REGISTERED PREDICTIONS
+======================================================================
+P0 anti-vacuity   PASS  oracle +1.0000 (>+0.10), shuffled -2.3961 (<=+0.02)
+P1 (WEAK)         PASS  eta MSE 3.8470e-04 vs global-mean 3.7315e-03
+     ^ this is the test the draft proposed. v1 already passed its
+       analogue (rho=+0.1480 after note054's tie fix; +0.117 before) and still lost the allocation.
+P2 THE TEST       PASS  pred vs uniform +0.2499 (bar >+0.10)
+P3 null decoupled FAIL  -0.1388 (bar |.|<0.02)
+
+   v1 curvature arm, same harness: -22.1796
+   leakage diagnostic -- WITH region one-hot: 3.7170e-04 vs 3.8470e-04 without
+   (a large gap means region encodes the label; that is why it is
+    excluded from Z, not why it is a finding)
+
+P4 UNRUN: Ollivier-Ricci, and a non-synthetic graph family.
+(exit 0)
+$ python scripts/note055_reference.py --seed 777777 --graphs 480 --epochs 80
+======================================================================
+kx_synth v2 -- can geometry predict marginal compute value?
+======================================================================
+
+generating 480 graphs (labels exact, not sampled)...
+  480 graphs, 117,043 nodes, 9 features (region one-hot EXCLUDED from Z)
+  split by graph: 408 train / 72 val (98,825 / 18,218 nodes)
+
+training Z -> eta ...
+    epoch   1  val MSE 5.143950e-03
+    epoch  10  val MSE 6.330911e-04
+    epoch  20  val MSE 3.331292e-04
+    epoch  30  val MSE 2.968053e-04
+    epoch  40  val MSE 1.887351e-04
+    epoch  50  val MSE 1.501761e-04
+    epoch  60  val MSE 1.341098e-04
+    epoch  70  val MSE 1.134705e-04
+    epoch  80  val MSE 9.808686e-05
+
+evaluating matched-budget allocation on held-out graphs...
+
+--- coupled (held-out graphs) ---
+    uniform    mean loss 0.016935   vs uniform +0.0000
+    curvature  mean loss 0.406825   vs uniform -23.0232
+    pred       mean loss 0.005163   vs uniform +0.6951
+    shuffled   mean loss 0.059804   vs uniform -2.5315
+    oracle     mean loss 0.000000   vs uniform +1.0000
+--- decoupled ---
+    uniform    mean loss 0.052263   vs uniform +0.0000
+    pred       mean loss 0.058500   vs uniform -0.1194
+    oracle     mean loss 0.001285   vs uniform +0.9754
+
+--- harness gates ---
+    H1  PASS
+    H2  PASS   (worst spread 0.19% of budget)
+    H3  PASS
+    H4  PASS
+    H5  PASS
+
+======================================================================
+REGISTERED PREDICTIONS
+======================================================================
+P0 anti-vacuity   PASS  oracle +1.0000 (>+0.10), shuffled -2.5315 (<=+0.02)
+P1 (WEAK)         PASS  eta MSE 9.8087e-05 vs global-mean 3.5291e-03
+     ^ this is the test the draft proposed. v1 already passed its
+       analogue (rho=+0.1480 after note054's tie fix; +0.117 before) and still lost the allocation.
+P2 THE TEST       PASS  pred vs uniform +0.6951 (bar >+0.10)
+P3 null decoupled FAIL  -0.1194 (bar |.|<0.02)
+
+   v1 curvature arm, same harness: -23.0232
+   leakage diagnostic -- WITH region one-hot: 7.6670e-05 vs 9.8087e-05 without
+   (a large gap means region encodes the label; that is why it is
+    excluded from Z, not why it is a finding)
+
+P4 UNRUN: Ollivier-Ricci, and a non-synthetic graph family.
+(exit 0)

@@ -29,6 +29,11 @@ allocation result by 0.0126 — in the wrong direction. Prediction quality and
 allocation value are not the same axis, and the gap is not a data-starvation
 problem.
 
+> **Addition, 2026-12-24: over other seeds, it is a data problem.** [SEEDS-004](../docs/SEEDS-004_RESULTS.md) ran both sizes above and three more with 40 new seeds. At 40/20 the allocation lost to uniform in 40 of 40 (median −1.4991), at
+> 240/40 in 10, and at 480 graphs with 80 epochs in **none** (median +0.6601, all 40 above P2's bar). More graphs alone and longer training alone each helped. The null (P3's decoupled arm) stayed below uniform in the 15 runs that were read.
+> The two numbers in the table are right for seed 20260808. They look alike because this seed was lucky at 40/20, where the best of the 40 has −0.2752, and unlucky at 240/40, where only four are lower. At 480/80 this seed, too, gives +0.6758.
+> *Experiment designed by Claude Duet, extended and run by Claude (Anthropic, Opus 5.6), at Chad Holland's direction; human validation: not performed. The registered result is unchanged.*
+
 **P1 is the test a draft proposal wanted to publish on.** `val_mse /
 uniform_mse < 1.0`, read as "geometry beats uniform." It passes. P2 runs the
 same trained model as an actual allocator at matched budget and it comes in
