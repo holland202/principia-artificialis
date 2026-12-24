@@ -1,0 +1,11 @@
+vacuity_lint.py fetched from pinned commit 718d103 (sha256 verified)
+[PASS] P9  clean tree -> exit 0 (got 0)
+[PASS] P10 defective tree -> nonzero (got 1)
+[PASS] TypeA-1 verify, no fail path: detected=True, expected=True
+[PASS] TypeA-2 test_* no test funcs: detected=True, expected=True
+[PASS] TypeB-1 marker never written: detected=False, expected=False
+[PASS] TypeB-2 dead boolean branch: detected=False, expected=False
+
+detection rate: 2 of 4 (expected 2 of 4 — every Type A, no Type B)
+
+all reference checks passed

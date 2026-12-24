@@ -1,0 +1,41 @@
+====================================================================
+note032 -- curvature of reasoning, measured
+====================================================================
+
+manifold: 1-D Gaussian, Fisher-Rao, 120 points per trajectory
+
+--- covariant estimator, integrated K ---
+    geodesic               K =     0.009069
+    geodesic (uneven v)    K =     0.010538
+    perturbed              K = 10828.687460
+    meandering             K =  2984.870157
+    meandering shuffled    K = 1419958.390783
+    straight line          K =    83.438600
+
+--- naive estimator |D^2h|/|Dh|^3, where truth is exactly 0 ---
+    straight line, varying speed   K =  54477471.3683
+    exact Fisher-Rao geodesic      K =      3412.3060
+====================================================================
+note032 -- can the proposed estimator return zero?
+====================================================================
+
+--- gates (can this instrument return null?) ---
+    PASS  covariant K ~ 0 on an exact geodesic   [< 1e-2]
+    PASS  covariant K clearly nonzero on a curved path   [> 1.0]
+    PASS  covariant estimator is speed-invariant (relative)   [< 0.50, got 0.139]
+    PASS  geodesic reads as null against the curved path   [< 1% of curved]
+
+--- registered predictions ---
+    P1  PASS  D2: naive reports curvature on a straight Euclidean line at varying speed; projection removes it   naive 54477471.3683 vs projected 2.04e-12
+    P2  PASS  naive is nonzero on an exact Fisher-Rao geodesic   K = 3412.3060 (truth 0)
+    P3  REFUTED  covariant K orders geodesic < perturbed < meandering   0.0091 < 10828.6875 < 2984.8702
+    P4  PASS  shuffling the order changes K by more than 20%   47471.9% change
+
+--- observations (NOT registered claims) ---
+    The constant-sigma straight line scores K=83.44 under the covariant estimator. That is CORRECT, not a defect: a horizontal line in (mu,sigma) is not a Fisher-Rao geodesic. Ambient straightness and manifold straightness are different properties, which is defect D1 stated positively.
+    P3 passing does NOT support note032's hypotheses 1-4. Those need a model, labelled tasks, and calibration data. All four unrun.
+
+--- left unrun ---
+    P5  real transformer hidden states via llama.cpp embeddings -- and first, what metric g even is for them. The Fisher metric used here does not transfer to an arbitrary latent space.
+
+4 registered, 1 refuted and kept.
