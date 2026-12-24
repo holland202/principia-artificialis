@@ -5,6 +5,10 @@
 **Reference:** `scripts/note048_reference.py` (numpy only, seed 42, ~5 s)
 **Thread:** extends #013 (symplectic attention), #004 (thermodynamic reasoning), F13/F17 (quasar-v2 ledger)
 
+> **Addition, 2026-12-24: "converges at step 153" belongs to seed 42; the scaling law does not.** In [SEEDS-002](../docs/SEEDS-002_RESULTS.md), C3 and C6 passed for **0 of 100** other seeds and C4 for 29. The motion has no friction, so it
+> never settles: it swings through the target, and the program calls the first step within 0.001 of it "converged". That happened before step 200 for 6 seeds and never within 4,000 steps for 53. Measured as the
+> *first closest approach*, the slowdown was 13.51 to 13.64 for all 100, against 1/√a = 13.46. The law stands. C1 and C2 use no random numbers. *Claude (Anthropic, Opus 5.6), at Chad Holland's direction; human validation: not performed. The registered result below is unchanged.*
+
 ## Claim
 On real mobile hardware, a thermodynamic governor of the form a(T) = exp(−η(T − T₀))
 is not a safety edge-case around the epistemic dynamics — it **is** the dynamics.

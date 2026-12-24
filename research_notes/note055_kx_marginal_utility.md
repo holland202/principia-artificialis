@@ -10,6 +10,10 @@ posed it in a box and did not run it.
 
 ---
 
+> **Addition, 2026-12-24: the headline holds for this note's seed, and not for most others.** [SEEDS-002](../docs/SEEDS-002_RESULTS.md) ran this program with 100 other seeds. Allocating on predicted value **beat** uniform in 83 of 100 and
+> passed P2's bar (> +0.10) in 67. The median was +0.1850. This note's −0.29 is close to the worst of all 100 (−0.3022). So "allocating on it still loses" is a statement about seed 20260808, not about the method.
+> P0, P1 and P3 came out as recorded in 100 of 100. Not tested: whether the two scales in the table below differ for other seeds. *Claude (Anthropic, Opus 5.6), at Chad Holland's direction; human validation: not performed. The registered result below is unchanged.*
+
 ## What failed
 
 Two registered predictions, at two data scales.

@@ -7,6 +7,9 @@
 protocol (holland202); complements Note #037 (RMT of attention) and #012
 (Fisher geometry).
 
+> **Addition, 2026-12-24: the dissociation D2′ is the weak part.** In [SEEDS-002](../docs/SEEDS-002_RESULTS.md), with 100 other seeds, D2′ passed in 36. The plateau D1 held in 94 and the emergence D3 in 89. So the plateau of the task bit is
+> common, and the missing plateau of the noise bit is not. *Claude (Anthropic, Opus 5.6), at Chad Holland's direction; human validation: not performed. The registered result below is unchanged.*
+
 ## The claim
 A trained network does to its knowledge what decoherence does to a
 quantum state: it makes the *selected* information **objective** by
