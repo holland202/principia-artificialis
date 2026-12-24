@@ -227,7 +227,8 @@ CASES = {  # name -> (arXiv's titles, what is spoilt, at the re-check, at the do
     "R14": ([T, U], {2: 429}, "UNREACHABLE", "UNREACHABLE", "FAIL"),
     "R15": ([S, T, U], {2: "without v2"}, "UNREACHABLE", "UNREACHABLE", "FAIL"),
     "R16": ([T], {1: b"<html>Please come back later"}, "UNREACHABLE", "UNREACHABLE", "FAIL"),
-    "R17": ([T], {1: 404}, "FAIL", "REJECT_CHECK_FAILED", "FAIL"),
+    "R17": ([T], {1: 404}, "UNREACHABLE", "UNREACHABLE", "FAIL"),  # registered as FAIL, corrected by K2.1
+    "R18": ([T], {1: "twice"}, "UNREACHABLE", "UNREACHABLE", "PASS"),
 }
 ID = {name: "hep-th/9901001" if name == "R11" else "9999.%05d" % (n + 1) for n, name in enumerate(CASES)}
 
@@ -236,7 +237,7 @@ def constructed():
     papers, spoilt = {ID[c]: CASES[c][0] for c in CASES}, {}
     for c, (titles, bad, _, _, _) in CASES.items():
         for n, what in bad.items():
-            spoilt[ID[c], n] = feed([(ID[c] + "v1", titles[0])]) if what == "without v2" else what
+            spoilt[ID[c], n] = {"without v2": feed([(ID[c] + "v1", titles[0])]), "twice": feed([(ID[c] + "v1", T), (ID[c] + "v1", U)])}.get(what, what)
     return Arxiv(papers, spoilt)
 
 
@@ -340,6 +341,7 @@ def v_cases():
         "V9": ("R1", "RENAMED", dict(one, note="x"), "MALFORMED", ("RENAMED", one)),
         "V10": ("R1 waiting", "ADMIT", one, "DIVERGENT", ("REJECT_CHECK_FAILED", one)),
         "V11": ("fixed", "PASS", evidence([T], "9999.00100v1"), "DIVERGENT", ("PASS", fixed)),
+        "V12": ("R0", "FAIL", {"key": "api_field:" + API + r0, "status": 404}, "DIVERGENT", ("PASS", evidence([T], r0))),
         "VR": ("R1", "FAIL", dict(one, older=[S]), "RECONSTRUCTED", ("RENAMED", one)),
     }
 
@@ -372,6 +374,66 @@ def p5(X, librarian=None, quiet=False):
         if not quiet:
             print("P5 %-4s %-10s with that evidence: %-13s exit %d; its honest twin %s: %s exit %d   %s" % (
                 name, word, got[0][0], got[0][1], twin[0], got[1][0], got[1][1], "as registered" if ok[name] else "DIFFERS, wanted " + verdict))
+    return all(ok.values()), [k for k in ok if not ok[k]]
+
+
+# --------------------------------------------------------------------------------------- P11: the page, P12: two rules in one ledger (K2)
+
+PAGE = """const now = Date.parse(%s); %s
+console.log(JSON.stringify(%s.map((e) => live(e)[0])));"""
+
+
+def books():
+    """One entry in each state the librarian can give, folded by the librarian itself."""
+    L, now = R.from_source(R.source("librarian.py"), "librarian"), "2026-12-24T01:00:00Z"
+    long_ago = {"AGING": "2026-08-20T00:00:00Z", "STALE": "2025-12-24T00:00:00Z"}
+    after = {"FAILED": "FAIL", "DRIFTED": "DRIFT", "RENAMED": "RENAMED", "REVIEW_REQUIRED": "REVIEW", "UNREACHABLE": "UNREACHABLE"}
+    ev = []
+    for state in ("FRESH", "AGING", "STALE", "FAILED", "DRIFTED", "RENAMED", "REVIEW_REQUIRED", "UNREACHABLE", "REJECTED", "QUARANTINE", "SUPERSEDED"):
+        e = {"id": state, "at": long_ago.get(state, "2026-12-23T00:00:00Z")}
+        ev.append(dict(e, event="QUARANTINE", entry=paper(state, T)))
+        if state == "REJECTED":
+            ev.append(dict(e, event="REJECT", reason="REJECT_CHECK_FAILED", outcome="FAIL", twin="FAIL", note=""))
+        elif state != "QUARANTINE":
+            ev.append(dict(e, event="ADMIT", twin="FAIL", note=""))
+        if state in after:
+            ev.append(dict(e, event="CHECK", outcome=after[state]))
+        if state == "SUPERSEDED":
+            ev.append(dict(e, event="SUPERSEDE", by="FRESH"))
+    es = L.fold(ev, L.parse_iso(now))["entries"]
+    assert all(e["state"] == e["id"] for e in es) and len(es) == 11
+    return now, es
+
+
+def p11(X, librarian=None, quiet=False, page=None):
+    """The state on the page's stamp, worked out by the page's own function."""
+    text = (page or R.read(R.ROOT, "library.html")).decode()
+    start = text.index("function live(e) {")
+    now, es = books()
+    program = PAGE % (json.dumps(now), text[start:text.index("\n}\n", start) + 3], json.dumps(es))
+    shown = json.loads(subprocess.run(["node", "-e", program], capture_output=True, check=True).stdout)
+    wrong = ["%s shown as %s" % (e["state"], x) for e, x in zip(es, shown) if x != e["state"]]
+    if not quiet:
+        print("P11 the page and the librarian agree on %d of %d states%s" % (len(es) - len(wrong), len(es), "".join("; " + w for w in wrong)))
+    return not wrong, wrong
+
+
+def p12(X, librarian=None, quiet=False):
+    s = R.Shelf(b"".join(LEDGER), len(LEDGER), R.git(OLD + ":library/librarian.py")).approve()
+    first = tally(said(run(s, Arxiv(ARXIV)), s))
+    s.code = librarian or R.source("librarian.py")
+    R.write(s.code, s.lib, "librarian.py")
+    s.L = R.module(os.path.join(s.lib, "librarian.py"), "librarian")
+    s.contract["code_allowlist"].append(R.sha(s.code))
+    s.save_contract()
+    s.pid = s.policy(approved="2026-12-24T01:30:00Z")
+    s.activate(s.pid, at="2026-12-24T01:30:00Z")
+    then = tally(said(run(s, Arxiv(ARXIV), at=LATER), s))
+    rows, code, _ = s.examine(X)
+    t = R.tally(rows, len(LEDGER))
+    if not quiet:
+        print("P12 under librarian 1.14: %s; after a second approval, under 1.15: %s; %s: %s; exit %d" % (first, then, X.VERSION, R.canon(t), code))
+    ok = {"decisions": (first, then) == ('{"FAIL":6,"PASS":173}', '{"PASS":173,"RENAMED":6}'), "examined": t == {"RECONSTRUCTED": 358} and code == 0}
     return all(ok.values()), [k for k in ok if not ok[k]]
 
 
@@ -463,7 +525,8 @@ def main(argv):
         if flag in argv:
             return go()
     X = new_examiner()
-    predictions = {"P1": lambda: p1(X)[0], "P2": lambda: p2(X)[0], "P3": lambda: p3(X)[0], "P4": lambda: p4(X)[0], "P5": lambda: p5(X)[0], "P6": p6, "P7": p7}
+    predictions = {"P1": lambda: p1(X)[0], "P2": lambda: p2(X)[0], "P3": lambda: p3(X)[0], "P4": lambda: p4(X)[0], "P5": lambda: p5(X)[0], "P6": p6, "P7": p7,
+                   "P11": lambda: p11(X)[0], "P12": lambda: p12(X)[0]}
     held = {}
     for name in [a for a in argv if a in predictions] or predictions:
         held[name] = predictions[name]()
