@@ -1187,8 +1187,12 @@ MUTANTS = [  # registered in note 088
     ("T9 does not judge the comment again", "approve", [
         ('        by_owner(c)\n        p = L.stored(os.path.join(HERE, "proposals"), approved_name(c["body"]), ".json")\n',
          '        p = L.stored(os.path.join(HERE, "proposals"), kept["proposal"], ".json")\n')]),
-    ("T11 does not notice a repeat", "approve", [("if pids.count(pid) == 1 else", "if True else")]),
-    ("T10 does not build the snapshot again", "approve", [('return "VERIFIED" if made == pid else', 'return "VERIFIED" if made else')]),
+    ("T11 does not compare the order of the comments", "approve", [('if state == "VERIFIED" and posted <= said:', "if False:")]),
+    ("T10 does not build the snapshot again", "approve", [('return ("VERIFIED", c["created_at"]) if made == pid else', 'return ("VERIFIED", c["created_at"]) if made else')]),
+    ("T12 keeps the link as it was typed", "approve", [('"url": own.group(0)', '"url": url')]),
+    ("T13 does not compare the dates on the lines", "approve", [
+        ('elif state in ("VERIFIED", "UNREACHABLE") and not (dated and max(written, posted or "") <= at <= now):', "elif False:")]),
+    ("T14 records a comment that is not newer", "approve", [('if c["created_at"] <= last_approval(p["contract"]):', "if False:")]),
 ]
 
 
@@ -1210,7 +1214,8 @@ def mutants():
         X = from_source(src, "examiner") if where == "examiner" else new_examiner()
         lib = src if where == "librarian" else None
         if where == "approve":
-            runs = [("P10", lambda: p10(X, src, quiet=True)), ("P16", lambda: p16(X, None, src, quiet=True)), ("P21", lambda: p21(src, quiet=True))]
+            runs = [("P10", lambda: p10(X, src, quiet=True)), ("P16", lambda: p16(X, None, src, quiet=True)), ("P21", lambda: p21(src, quiet=True)),
+                    ("P22", lambda: p22(src, quiet=True))]
         else:
             runs = [("P2", lambda: p2(X, lib, quiet=True)), ("P3", lambda: p3(X, lib, quiet=True)), ("P7", lambda: p7(X, lib, quiet=True))]
             if lib:

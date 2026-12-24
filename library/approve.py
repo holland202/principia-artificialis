@@ -113,7 +113,8 @@ def github(path):
 
 
 def comment(url, get):
-    """What GitHub says about the comment, reduced to the fields the approval rests on."""
+    """What GitHub says about the comment, reduced to the fields the approval rests on. The link is GitHub's own (K6.1): the
+    page number in a link can be anything, and one comment under two links would make two policies out of one sentence."""
     m = COMMENT.fullmatch(url)
     if not m or m.group(1) != REPO:
         raise Refused("not a link to a comment on an issue or pull request of %s" % REPO)
@@ -123,8 +124,11 @@ def comment(url, get):
         raise Unreadable("%s: %s" % (type(e).__name__, e))
     if c is None:
         raise Refused("the comment is gone")
+    own = COMMENT.fullmatch(c.get("html_url") or "")
+    if not own or own.groups() != m.groups():
+        raise Refused("GitHub gives another link for this comment, or none")
     app = c.get("performed_via_github_app", {"slug": "not stated"})
-    return {"url": url, "account": (c.get("user") or {}).get("login"), "app": None if app is None else app.get("slug") or "without a name",
+    return {"url": own.group(0), "account": (c.get("user") or {}).get("login"), "app": None if app is None else app.get("slug") or "without a name",
             "created_at": c.get("created_at"), "updated_at": c.get("updated_at"), "body": c.get("body") or ""}
 
 
@@ -144,6 +148,18 @@ def policy_of(p, c):
                   "resolvers": p["resolvers"], "approved_by": p["approver"], "approval_ref": c["url"], "approved_at": c["created_at"]})
 
 
+def last_approval(contract):
+    """When the comment behind the last line of the log was posted. "": the log is empty."""
+    log = os.path.join(HERE, contract["policy_log"])
+    lines = read(log).splitlines() if os.path.exists(log) else []
+    if not lines:
+        return ""
+    try:
+        return L.strict_json(read("approvals", L.strict_json(lines[-1])["id"] + ".json"))["created_at"] + ""
+    except (OSError, ValueError, KeyError, TypeError):
+        raise Refused("no comment is recorded for the last line of the policy log")
+
+
 def record(url, now, get):
     """Puts the rule in force, or refuses and writes nothing. The log line comes last: until then no rule is in force."""
     c = comment(url, get)
@@ -158,6 +174,8 @@ def record(url, now, get):
     today = proposal(p["proposed_at"])
     if L.sha256_hex(canon(today)) != name:
         raise Refused("changed since the proposal: %s" % ", ".join(sorted(k for k in p if today.get(k) != p[k])))
+    if c["created_at"] <= last_approval(p["contract"]):
+        raise Refused("the comment is not newer than the last approval in the log")
     at = max(now, c["created_at"])
     policy = policy_of(p, c)
     pid, contract = L.sha256_hex(policy), p["contract"]
@@ -185,41 +203,52 @@ def exchanged():
 
 
 def approval_state(pid, get):
-    """VERIFIED only if the owner's comment, read and judged again now, together with its proposal makes exactly this policy (K5)."""
+    """(state, when the comment was posted). VERIFIED only if the owner's comment, read and judged again now, together with its
+    proposal makes exactly this policy (K5)."""
     try:
         kept = L.strict_json(read("approvals", pid + ".json"))
         link = kept["url"]
     except (OSError, ValueError, KeyError, TypeError):
-        return "NOT AN APPROVAL: no comment is recorded for it"
+        return "NOT AN APPROVAL: no comment is recorded for it", None
     try:
         c = comment(link, get)
     except Unreadable:
-        return "UNREACHABLE"
+        return "UNREACHABLE", None
     except Refused:
-        return "GONE"
+        return "GONE", None
     if any(kept.get(k) != c[k] for k in c):
-        return "CHANGED"
+        return "CHANGED", None
     try:
         by_owner(c)
         p = L.stored(os.path.join(HERE, "proposals"), approved_name(c["body"]), ".json")
         made = p and L.sha256_hex(policy_of(L.strict_json(p), c))
     except (Refused, ValueError, KeyError) as e:
-        return "NOT AN APPROVAL: %s" % e
-    return "VERIFIED" if made == pid else "NOT AN APPROVAL: the owner approved something else"
+        return "NOT AN APPROVAL: %s" % e, None
+    return ("VERIFIED", c["created_at"]) if made == pid else ("NOT AN APPROVAL: the owner approved something else", None)
 
 
-def check(get):
-    """[(policy, state)] for every policy in the log, in the order they stand there."""
+def check(get, now):
+    """[(policy, state)] for every line of the log, in order. One sentence puts a rule in force once and in its own place (K6): a
+    line takes effect when it was written, after its comment and not before the line above; and each comment is newer than the
+    one above. Without this an old approval could come back by a second line, or by a later date on its own line."""
     log = os.path.join(HERE, L.strict_json(read("examiner_contract.json"))["policy_log"])
-    pids = []
+    states, written, said = [], "", ""
     for line in read(log).splitlines() if os.path.exists(log) else []:
         try:
-            pid = L.strict_json(line)["id"]
+            row = L.strict_json(line)
+            pid, at, effective = str(row["id"]), row["at"], row["effective_from"]
+            dated = L.is_time(at) and effective == at
         except (ValueError, KeyError, TypeError):
-            pid = "a line that names no policy"
-        pids.append(str(pid))
-    return [(pid, approval_state(pid, get) if pids.count(pid) == 1 else "NOT AN APPROVAL: one sentence puts a rule in force once, and it stands in the log again")
-            for pid in dict.fromkeys(pids)]
+            states.append(("a line that names no policy", "NOT AN APPROVAL"))
+            continue
+        state, posted = approval_state(pid, get)
+        if state == "VERIFIED" and posted <= said:
+            state = "NOT AN APPROVAL: its comment is not newer than the one above it in the log"
+        elif state in ("VERIFIED", "UNREACHABLE") and not (dated and max(written, posted or "") <= at <= now):
+            state = "NOT AN APPROVAL: the dates on its line are not the ones it was put in force with"
+        states.append((pid, state))
+        written, said = max(written, at) if dated else written, max(said, posted or "")
+    return states
 
 
 def main(argv, get=github, now=None):
@@ -242,7 +271,7 @@ def main(argv, get=github, now=None):
         print("GitHub could not be read: %s" % e)
         return 2
     if argv == ["check"]:
-        states = check(get)
+        states = check(get, now)
         for pid, state in states:
             print("%s %s" % (pid, state))
         other = exchanged()
