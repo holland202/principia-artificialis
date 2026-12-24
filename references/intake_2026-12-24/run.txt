@@ -1,0 +1,133 @@
+$ python scan.py
+A1: 17 papers {'PASS': 17, 'OUT': 0, 'DEFER': 0}
+A2: 10 papers {'PASS': 10, 'OUT': 0, 'DEFER': 0}
+A3: 11 papers {'PASS': 11, 'OUT': 0, 'DEFER': 0}
+alphaXiv: distinct 37, in the window 37, numbered before 2611: 0 []
+  ExpGuard returned: no | BiDE-Mem returned: no | EVIDENT returned: no, rejected: True
+  OUTCOME alphaXiv: INSTRUMENT FAIL
+E1: 18 papers {'PASS': 18, 'OUT': 0, 'DEFER': 0}
+E2: 22 papers {'PASS': 19, 'OUT': 3, 'DEFER': 0}
+E3: 15 papers {'PASS': 13, 'OUT': 2, 'DEFER': 0}
+Exa: distinct 54, in the window 49, numbered before 2611: 0 []
+  ExpGuard returned: ['E2 place 10 of 22'] | BiDE-Mem returned: no | EVIDENT returned: no, rejected: True
+  OUTCOME Exa: CONTROLS PASS
+A0 (no dates asked for): 15 papers, outside the window: 10
+T1 REFUTED
+T2 HELD
+T3 HELD
+T4 HELD
+exit 1
+
+$ python scan.py --sabotage    (the date screen is off)
+A1: 17 papers {'PASS': 17, 'OUT': 0, 'DEFER': 0}
+A2: 10 papers {'PASS': 10, 'OUT': 0, 'DEFER': 0}
+A3: 11 papers {'PASS': 11, 'OUT': 0, 'DEFER': 0}
+alphaXiv: distinct 37, in the window 37, numbered before 2611: 0 []
+  ExpGuard returned: no | BiDE-Mem returned: no | EVIDENT returned: no, rejected: False
+  OUTCOME alphaXiv: INSTRUMENT FAIL
+E1: 18 papers {'PASS': 18, 'OUT': 0, 'DEFER': 0}
+E2: 22 papers {'PASS': 22, 'OUT': 0, 'DEFER': 0}
+E3: 15 papers {'PASS': 15, 'OUT': 0, 'DEFER': 0}
+Exa: distinct 54, in the window 54, numbered before 2611: 0 []
+  ExpGuard returned: ['E2 place 10 of 22'] | BiDE-Mem returned: no | EVIDENT returned: no, rejected: False
+  OUTCOME Exa: INSTRUMENT FAIL
+A0 (no dates asked for): 15 papers, outside the window: 10
+T1 REFUTED
+T2 HELD
+T3 HELD
+T4 HELD
+exit 1
+
+$ python scan.py --drop        (ExpGuard is taken out of the answers)
+A1: 17 papers {'PASS': 17, 'OUT': 0, 'DEFER': 0}
+A2: 10 papers {'PASS': 10, 'OUT': 0, 'DEFER': 0}
+A3: 11 papers {'PASS': 11, 'OUT': 0, 'DEFER': 0}
+alphaXiv: distinct 37, in the window 37, numbered before 2611: 0 []
+  ExpGuard returned: no | BiDE-Mem returned: no | EVIDENT returned: no, rejected: True
+  OUTCOME alphaXiv: INSTRUMENT FAIL
+E1: 18 papers {'PASS': 18, 'OUT': 0, 'DEFER': 0}
+E2: 21 papers {'PASS': 18, 'OUT': 3, 'DEFER': 0}
+E3: 15 papers {'PASS': 13, 'OUT': 2, 'DEFER': 0}
+Exa: distinct 53, in the window 48, numbered before 2611: 0 []
+  ExpGuard returned: no | BiDE-Mem returned: no | EVIDENT returned: no, rejected: True
+  OUTCOME Exa: INSTRUMENT FAIL
+A0 (no dates asked for): 15 papers, outside the window: 10
+T1 REFUTED
+T2 REFUTED
+T3 HELD
+T4 HELD
+exit 1
+
+$ python scan.py --list        (inside the window, most often returned first)
+2612.31089 2026-12-17 A1,E1,E2 | ProvMem: An Authority-to-Commit Monitor for Persistent-Memory LLM Agents
+2611.33385 2026-11-24 A2,E2 | Poisoning Self-Evolving Security Policies in LLM Agents
+2612.05953 2026-12-03 A1,E1 | TraceMetis: Towards Agent Comprehensibility
+2612.06851 2026-12-04 A2,E2 | Asynchronous Agentic Poisoning
+2612.09438 2026-12-06 A1,A2 | Forensic Localization in LLM Multi-Agent Systems
+2612.12580 2026-12-08 A2,E2 | Guarding Memory Validity: Learning Joint Schema and Content Maintenance for Trustworthy Self-Evolving Agents
+2612.13381 2026-12-08 A2,E2 | One Bad Apple Spoils the Bunch: Tracing and Repairing Stealthily Poisoned Memory in LLM Agents
+2612.15967 2026-12-10 A3,E3 | Your Research Loop Is Measuring Noise: Accept Rules for Autonomous Experimentation
+2612.19882 2026-12-12 A1,E1 | AI Agent Governance with Formal Verification
+2612.22059 2026-12-14 A1,E1 | A Lifecycle Assurance Framework for Agentic Software with a Formally Analysed Decommissioning Phase
+2612.25873 2026-12-15 A2,E2 | Control What Enters, Unlearn What Persists: MUTE for Memory-Augmented LLM Agents
+2612.30670 2026-12-18 A2,E2 | Learning to Resist Poisoned Memories: An Empirical Analysis
+2612.32716 2026-12-20 A1,E1 | AuditTraceBench: What Evidence Does an Auditor Need from an Agent Trace?
+2612.33988 2026-12-21 A3,E3 | Rollout Reuse and Allocation in Two-Stage LLM Agent Evaluation
+2612.36359 2026-12-22 A3,E3 | Measure First: The Noise Floor of an Autonomous Research Loop Dominates Its Accept Rule
+2611.30190 2026-11-23 E3 | Same Executions, Different Gaps: Judgment Rules in Web-Agent Evaluation
+2611.30259 2026-11-23 E3 | Attributing Security Outcomes in LLM-Agent Evaluations: The Role of Content-Free State
+2611.31010 2026-11-23 E1 | Airlock: Robust Sandboxing and Governance of Rogue Agents
+2611.32085 2026-11-24 E2 | ExpGuard: Guarding Long-Horizon LLM Agents against Corrupted Experience
+2611.36401 2026-11-26 E2 | Ask, Forget, Repair: What Provenance-Gated Agent Memory Costs Across Six Language Models
+2611.40358 2026-11-30 A1 | AI Agent Observability in Finance: A Survey of LLM Trading Agents
+2611.40996 2026-11-30 A1 | Can the Audit Trail Be Trusted? Testing Clinical Governance Requirements in a Contained Multi-Agent LLM Pipeline
+2611.41784 2026-11-30 E1 | Estimating the agent actions that no log recorded: six conditions for capture-recapture over incomplete logs
+2612.00080 2026-11-30 E1 | Where Should the Supervisor of an LLM Agent Sit?
+2612.00411 2026-11-30 E1 | FormalClaw: Reliable Agent Communication through Verification-Grounded Protocol
+2612.01085 2026-12-01 E3 | Where Greedy Evaluation Noise Comes From: Request Order, Compile Cache, Device, and Server State in vLLM on Blackwell GPUs
+2612.01175 2026-12-01 E1 | Show, Don't Tell: Making Execution Evidence a Prerequisite for Tool Use
+2612.02506 2026-11-30 E3 | MergeReady-Bench: Evaluating and Improving Coding Agents Beyond Test Passing
+2612.02507 2026-11-30 A3 | The Placebo Improvement: Stress-Testing False Claims by Autonomous Research Agents
+2612.02513 2026-11-30 A1 | Forensic Visibility of Malicious Model Context Protocol (MCP) Servers: An Empirical Study Across Agent and Kernel Trust Boundaries
+2612.02531 2026-12-01 E1 | Forensic Answerability: When Do AI Agent Records Support a Claim?
+2612.03381 2026-12-02 A3 | ReproBoundary: How Reliably Can Coding Agents Reproduce AI Research Papers?
+2612.04847 2026-12-03 A2 | Prompt Injection as a Systemic Vulnerability in LLM-Based Tools: Threat Models, Empirical Analysis, and Mitigation Strategies
+2612.05074 2026-12-03 E1 | TraceWitness: Evidence-Grounded Evaluation of Chain-of-Thought Reconstructions
+2612.06911 2026-12-04 E3 | What Are We Actually Measuring? A Harness Sensitivity Audit (HSA) for Agent Benchmarks
+2612.06967 2026-12-04 A1 | EvidenceFlip: Counterfactual Evidence Audits for LLM Judges in Digital Forensics
+2612.10243 2026-12-07 E1 | Grounding Safety Principles in Task-Specific Constraints
+2612.10794 2026-12-07 A3 | When Do Agents Go Wrong: A Failure-Centric Evaluation of Agentic Systems
+2612.12108 2026-12-07 E2 | A Write-Path Reconciliation Leak in Shared Agent Memory
+2612.12308 2026-12-08 E3 | Benchmarks as Measurement Instruments: Quantifying Signal and Noise for More Efficient AI Evaluations Under Distribution Shift
+2612.12436 2026-12-08 E1 | SRGuard: Step-by-Step Reasoning Guard Against Indirect Prompt Injection in LLM Agents
+2612.12564 2026-12-08 E2 | LLM Memory After Source Revocation: Claim Persistence and Targeted Invalidation in RAG
+2612.12621 2026-12-08 E2 | MADE: Pre-Generation Auditing of Directional Exposure in Agent Memory
+2612.13930 2026-12-08 A3 | Agreement and Run-to-Run Stability of LLM-Generated Programming Skill Profiles: An Exploratory Study
+2612.13974 2026-12-08 E1 | Choosing the Second Check: Provenance-Guided Verification for AI Agents | alphaXiv
+2612.15274 2026-12-09 E2 | Authorizing Agent Tool Calls on Clean Model State
+2612.15592 2026-12-07 E2 | Sink-Scoped Control and Recovery for LLM Agents under Indirect Prompt Injection
+2612.16742 2026-12-10 E3 | When the Gain Is in the Ruler: Criteria, Sampling, and Models: Quantifying Measurement Sensitivity in Post-Training and Agent Evaluation
+2612.16805 2026-12-10 A3 | Understanding the Econometric Decisions of Autonomous AI Agents When Presented With Intentional and Unintentional Primes
+2612.16826 2026-12-10 E3 | EvidenceQuest: A Woven, Deterministically Graded Benchmark for Reproducible Evaluations of Web Agents
+2612.17184 2026-12-10 A2 | Towards a Zero-Trust Communication Plane for Networked LLM Agent Systems
+2612.20492 2026-12-13 A1 | Policy-Gated Verifiable Inference for GraphRAG
+2612.20681 2026-12-13 E2 | SSGM: A Framework and Evaluation Protocol for Governed Memory in Agentic AI Systems
+2612.22953 2026-12-14 E1 | Provenance Tracing for World Models: Was This Agent Trained in My World Model?
+2612.24427 2026-12-15 A1 | From Natural-Language Questions to Auditable Packet Evidence with an Agentic LLM
+2612.24625 2026-12-15 E2 | CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers
+2612.25039 2026-12-15 E2 | Lossless Is Not a Benchmark Score: An Occurrence Contract and Storage Audit for Agent Memory
+2612.25451 2026-12-15 A2 | ATTRACK: Attribution-based Taint Tracking with Provable Bounds for Agent Security
+2612.25928 2026-12-16 A3 | Codar-Bio-Bench: Evaluating Autonomous Agents on Open-Ended Bioinformatics Studies with Evidence-Grounded Multimodal Scoring
+2612.27331 2026-12-16 E3 | Agent Arena: Large-Scale Randomized Controlled Trials for AI Evaluation
+2612.27678 2026-12-17 A1 | Did My Agent Email the Right Person? Auditing Recipients in Redacted Agent Logs
+2612.28372 2026-12-17 A1 | FAIR-ALLOC: A Trajectory-Level Audit of Fairness in Feedback-Driven LLM Multi-Agent Allocation Systems
+2612.28485 2026-12-16 E1 | AgentDiVer: Auditing LLM Agent Execution from a Program-Analysis Perspective
+2612.28569 2026-12-17 E2 | CapProof: Proof-Carrying Authorization for Stateful Tool-Using Agents
+2612.29983 2026-12-18 E2 | Ask Once, Answer Many: Rethinking Shared Memory for Multi-User Agents Across Organizational Silos
+2612.31708 2026-12-18 A3 | Numerical Reproducibility: Run-to-Run Variations in an Exascale Supercomputer
+2612.32088 2026-12-19 A3 | Lucky Runs or Real Lessons? Evidence-Gated Memory for Self-Improving Multimodal Agents
+2612.32947 2026-12-20 A1 | Blame Laundering: Log Deletion Attacks on Multi-Agent Failure Attribution
+2612.34533 2026-12-21 E1 | Provenance-Grounded Runtime Enforcement for Agentic SOC Assistants under Prompt Injection
+2612.34839 2026-12-21 E3 | Same Agent, Different Conclusion: Why Recovery-Method Evaluation Is Underspecified
+2612.36100 2026-12-22 A1 | Multi-Level Fault Diagnosis for LLM-based Multi-Agent Systems
+2612.37895 2026-12-22 A1 | Efficient Assertion Judgment Needs More than a Good Detector: A Measurement Audit of Budget-Constrained Agentic Verification
