@@ -1,0 +1,3 @@
+P1 examiner 5 on the real shelf: 382 decisions made; {"MALFORMED":302,"RECONSTRUCTED":80,"UNPINNED":2018}; exit 1
+   by check: {"api_field MALFORMED":239,"file_contains MALFORMED":63,"reproduce RECONSTRUCTED":80}
+P1 HELD

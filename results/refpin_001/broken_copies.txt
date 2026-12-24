@@ -1,0 +1,15 @@
+  caught   numbers are never compared
+  caught   integers get the allowance too
+  caught   no allowance at all
+  caught   ten units allowed
+  caught   text around numbers is ignored
+  caught   a different number of lines passes
+  caught   an empty output passes
+  caught   the Python version is compared
+  caught   a missing record passes
+  caught   a missing output passes
+  caught   a crash passes
+  caught   a difference is not reported
+  caught   a record without a script passes
+  caught   no scripts at all passes
+14 of 14 broken copies caught

@@ -1,0 +1,36 @@
+  regime seed    acc  R (bits)  p_crit KO p_crit flip
+  sparse    0  0.998     0.884       0.55        0.05
+  sparse    1  0.996     0.713       0.75        0.15
+  sparse    2  0.996     0.793       0.70        0.20
+  sparse    3  0.996     0.524       0.45        0.10
+   plain    0  0.998     0.969       0.90        0.20
+   plain    1  0.998     0.981       0.85        0.20
+   plain    2  0.997     0.929       0.85        0.25
+   plain    3  0.997     0.968       0.85        0.25
+ dropout    0  0.998     0.975       0.90        0.20
+ dropout    1  0.997     0.969       0.90        0.25
+ dropout    2  0.999     0.956       0.85        0.25
+ dropout    3  0.997     0.974       0.85        0.25
+
+R0 instrument discriminates (spread 2.0x >= 1.5x): True
+R1 redundancy predicts knockout tolerance: rho = +0.78 (>= +0.7): True
+R2 (#039-D5 CLOSED) mean R — sparse 0.728 | plain 0.962 | dropout 0.968 : True
+R3 R beats accuracy as predictor: |+0.78| > |+0.36| : True
+R4 transfers to SEU sign-flip faults: rho = +0.43 (>= +0.7): False
+====================================================================
+note040 -- Redundancy Dividend
+====================================================================
+
+--- gates (can this instrument return null?) ---
+    PASS  fault instrument discriminates across regimes   [knockout spread >= 1.5x (measured 2.0x)]
+
+--- registered predictions ---
+    R1  PASS  redundancy predicts neuron-knockout tolerance   rho = +0.7818 (>= +0.70)
+    R2  PASS  dropout raises mean redundancy above plain (closes note039's open D5)   sparse 0.728 | plain 0.962 | dropout 0.968
+    R3  PASS  redundancy out-predicts clean accuracy as a hardness proxy   |+0.7818| > |+0.3581|
+    R4  REFUTED  the ranking transfers to SEU sign-flip faults   rho = +0.4250 (>= +0.70)
+
+--- left unrun ---
+    R5  the lying-observer gap closes if redundancy is measured over sign-stable fragments (weight-perturbation-aware redundancy): a corrected metric should recover rho >= +0.7 on sign-flip faults. Unrun.
+
+4 registered, 1 refuted and kept.

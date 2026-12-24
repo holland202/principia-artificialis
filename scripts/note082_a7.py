@@ -14,8 +14,10 @@ harness keeps replaying librarian 1.9 under librarian 1.10. Its self-test digest
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "library"))
@@ -29,6 +31,7 @@ AT = "2026-12-15T00:00:00Z"
 CLOCK = L.parse_iso(AT)
 N058 = (json.dumps(["python", "scripts/note058_reference.py"]), "P2")
 BASE_LINES = 1491
+RECORDED = "c377dbe9f2c5bab3c7beddbf27225aa25d37e20fdd21081aa5987d0c94c67a86"  # results/note082/a7/run_after_refold.txt
 
 
 def entry(kind, cmd, line):
@@ -93,10 +96,23 @@ def p3():
     return not diff
 
 
+def crawl_as_registered(ob):
+    """Deviation (2026-12-23, note 088): the crawl reads the note index as it stood when this run was recorded (cba081f).
+    It used to read today's, so every new note moved the DIGEST below, and nothing compared it."""
+    with tempfile.TemporaryDirectory(prefix="a7_") as d:
+        shutil.copy(os.path.join(RES, "note_index_as_registered.txt"), os.path.join(d, "NOTES_INDEX.md"))
+        os.symlink(os.path.join(ROOT, "scripts"), os.path.join(d, "scripts"))
+        today, L.REPO = L.REPO, d
+        try:
+            return L.crawl_estate(ob)
+        finally:
+            L.REPO = today
+
+
 def pipeline(events, ob, mode):
     """The weekly workflow's estate steps on an in-memory ledger. mode: 1.9, 1.8 or rival."""
     ev = list(events)
-    qs = L.first_seen(L.quarantine_events(L.crawl_estate(ob), AT), ev)
+    qs = L.first_seen(L.quarantine_events(L.crawl_estate(ob) if ob.replay is None else crawl_as_registered(ob), AT), ev)
     if mode == "rival":  # skip admitting a finding whose key already has an admitted, live entry
         live = {L.finding_key(e) for e in L.fold(ev, CLOCK)["entries"]
                 if L.finding_key(e) and e.get("admitted_at") and not e.get("superseded_by")}
@@ -183,7 +199,11 @@ def main(argv):
         n += bool(v)
     ran = sum(res.get(p) is not None for p in order)
     print("VERDICT %d of %d as registered" % (n, len(order)))
-    print("DIGEST", hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest())
+    digest = hashlib.sha256(json.dumps(record, sort_keys=True).encode()).hexdigest()
+    print("DIGEST", digest)
+    if not sabotage and "--selftest" not in argv and digest != RECORDED:
+        print("RECORDED differs: %s" % RECORDED)
+        return 1
     return 0 if n == ran else 1
 
 

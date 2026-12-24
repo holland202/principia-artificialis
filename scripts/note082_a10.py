@@ -149,16 +149,15 @@ def p1_p2(X, mode="normal", quiet=False, exp_path=None):
 
 
 def p3(X):
-    """Asked of the ledger as registered, its first 1491 events, because the committed one is meant to grow (landing
-    record of 2026-12-23). What came after the boundary is counted and reported, not scored."""
+    """Asked of the library as it was: the first 1491 events, the contract of 2026-12-17 and no policy log. The committed
+    ledger is meant to grow (landing record of 2026-12-23), and an approval moves the boundary and starts a log (note 088).
+    What came after the boundary is counted and reported, not scored."""
     lib = os.path.join(ROOT, "library")
     with open(os.path.join(lib, "ledger.jsonl"), "rb") as fh:
         lines = fh.read().splitlines(keepends=True)
-    log = os.path.join(lib, "policy_log.jsonl")
     with tempfile.TemporaryDirectory(prefix="p3_") as d:
-        shutil.copy(os.path.join(lib, "examiner_contract.json"), d)
-        if os.path.exists(log):
-            shutil.copy(log, d)
+        shutil.copy(os.path.join(ROOT, "results", "note082", "a10", "contract_as_registered.json"),
+                    os.path.join(d, "examiner_contract.json"))
         with open(os.path.join(d, "ledger.jsonl"), "wb") as fh:
             fh.write(b"".join(lines[:REGISTERED_EVENTS]))
         ex = X.Examiner(os.path.join(d, "examiner_contract.json"))

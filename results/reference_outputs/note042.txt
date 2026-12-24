@@ -1,0 +1,61 @@
+=== Coarse Ricci Curvature of Synthetic Reasoning Trajectories ===
+
+--- Correct reasoning ---
+ Step   Ricci κ
+   0    0.9357
+   1    0.9274
+   2    0.9174
+   3    0.9051
+   4    0.8900
+   5    0.8709
+   6    0.8464
+   7    0.8141
+   8    0.7705
+   9    0.7094
+  10    0.6204
+  11    0.4829
+  12    0.2542
+  13   -0.1691 *
+ Mean curvature: 0.6982
+ Min curvature:  -0.1691
+ Negative?       YES
+
+--- Hallucination ---
+ Step   Ricci κ
+   0    0.9357
+   1    0.9274
+   2    0.9174
+   3    0.9051
+   4    0.8900
+   5    0.8709
+   6    0.8464
+   7    0.9625
+   8    0.9135
+   9    0.8491
+  10    0.7635
+  11    0.6455
+  12    0.4691
+  13    0.1189
+ Mean curvature: 0.7868
+ Min curvature:  0.1189
+ Negative?       NO
+
+--- Phase Transition Detection ---
+Cumulative Ricci curvature:
+ Step 1: 0.9357
+ Step 2: 1.8630
+ Step 3: 2.7804
+ Step 4: 3.6855
+ Step 5: 4.5755
+ Step 6: 5.4464
+ Step 7: 6.2927
+ Step 8: 7.2552
+ Step 9: 8.1687
+ Step 10: 9.0179
+ Step 11: 9.7813
+ Step 12: 10.4268
+ Step 13: 10.8959
+ Step 14: 11.0148
+ Threshold for significant drop: 0.4603
+ Steps with significant drop: []
+→ No phase transition detected.

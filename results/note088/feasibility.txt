@@ -1,0 +1,11 @@
+ledger: 2018 events, sha256 64774534383056f275d5eaec3eb12af4b9f3fe039e0f6eed529627aea4d96e24
+observations of Amendment 7: 283, sha256 82d821c89390b6dfcb5543d8e28ea553d8502ed4e7074d17742dd667dd48f041
+entries 414 by check: {"api_field": 247, "exists": 1, "file_contains": 65, "reproduce": 101}
+rejections in the ledger: {"REJECT_CHECK_FAILED api_field": 7, "REJECT_CHECK_FAILED file_contains": 1, "REJECT_CHECK_FAILED reproduce": 16, "REJECT_VACUOUS api_field": 1, "REJECT_VACUOUS exists": 1, "REJECT_VACUOUS file_contains": 1, "REJECT_VACUOUS reproduce": 2}
+decisions since the boundary: 456, by check: {"api_field": 303, "file_contains": 64, "reproduce": 89}, naming 386 entries, 0 of them with a policy
+a re-check visits 380 entries: {"api_field": 237, "file_contains": 63, "reproduce": 80}
+  of them named by a decision since the boundary: 380
+  of them with an observation in Amendment 7's record: {"api_field": 174, "file_contains": 63, "reproduce": 80}
+an admission run visits 2 entries: {"api_field": 2}; named since the boundary: 2
+different things to look at in one full run: 322
+shapes in the record: {"api_field sha256+status+value": 174, "api_field unreachable": 2, "file text": 63, "reproduce lines+rc": 44}

@@ -1,0 +1,21 @@
+P16 W   6 orders of three candidates on one page; decided wrongly in 0                                                           as registered
+P16 C0  ADMIT;                                                                                                                   as registered
+P16 C1  CHECK UNREACHABLE; the command ran: False                                                                                as registered
+P16 C2  REJECT_CHECK_FAILED; private text in the evidence: True                                                                  DIFFERS
+P16 S0  ADMIT; private text in the evidence: True                                                                                as registered
+P16 S1  CHECK UNREACHABLE; private text in the evidence: True                                                                    DIFFERS
+P16 S2  CHECK UNREACHABLE; private text in the evidence: True                                                                    DIFFERS
+P16 S3  CHECK UNREACHABLE; private text in the evidence: True                                                                    DIFFERS
+P16 S4  CHECK UNREACHABLE; private text in the evidence: True                                                                    DIFFERS
+P16 S5  CHECK UNREACHABLE; private text in the evidence: True                                                                    DIFFERS
+P16 S6  REJECT_CHECK_FAILED; private text in the evidence: True                                                                  as registered
+P16 Z1  {'CHECK UNREACHABLE': 1}; 82 bytes of evidence; exit 0                                                                   as registered
+P16 H0  exit 0 in force: policy afeaf96a3df4c869721af9c4aa2b151f0416a6258d2dec960f5b315ad25df7d4                                 as registered
+P16 H1  exit 1 REFUSED: the comment must be the sentence and nothing else                                                        as registered
+P16 H2  exit 1 REFUSED: the comment must be the sentence and nothing else                                                        as registered
+P16 J0  exit 0 afeaf96a3df4c869721af9c4aa2b151f0416a6258d2dec960f5b315ad25df7d4 VERIFIED; 1 recorded approval(s)                 as registered
+P16 J1  exit 1 f5b315ad25df7d4 VERIFIED; 1 recorded approval(s); in use, but not what was approved: examiner_sha256              as registered
+P16 J2  exit 1 960f5b315ad25df7d4 VERIFIED; 1 recorded approval(s); in use, but not what was approved: table_sha256              as registered
+P16 J3  exit 1 2dec960f5b315ad25df7d4 VERIFIED; 1 recorded approval(s); in use, but not what was approved: contract              as registered
+P16 REFUTED
+VERDICT 0 of 1 as registered (P8: --older; P9: --activated; planted defects: --mutants; P14 and P15 NOT RUN)

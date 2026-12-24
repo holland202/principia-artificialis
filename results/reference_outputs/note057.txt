@@ -1,0 +1,40 @@
+====================================================================
+P1  A check can detect a real failure, announce it, independently
+    re-verify it, and still exit 0.
+====================================================================
+  quiet  Type A   exit 0   alarm words in output: 0
+  loud   Type A   exit 0   alarm words in output: 2
+  gated           exit 1   alarm words in output: 3
+  P1: CONFIRMED -- loud exits 0 while printing 2 alarm words
+
+====================================================================
+P2  Severity varies WITHIN Type A: quiet and loud are the same
+    class to a detector, but not to a reader.
+====================================================================
+  quiet alarm words: 0    loud alarm words: 2
+  same exit code (0 vs 0), different reader signal: CONFIRMED
+
+====================================================================
+P3  ANTI-VACUITY. The instrument must be able to return null.
+    A gated check must NOT be reported as defective.
+====================================================================
+  gated exit code: 1 (expected 1 -- verdict propagated)
+  P3: PASS -- the probe distinguishes gated from ungated; it is not reporting every file as defective
+
+====================================================================
+P4  A shell pipeline reports the exit status of its LAST command,
+    so `cmd | tail` masks a nonzero exit from cmd.
+====================================================================
+  direct         -> exit 1
+  piped to tail  -> exit 0
+  P4: CONFIRMED -- a verification harness that pipes its subject cannot see the subject fail
+
+====================================================================
+VERDICT
+====================================================================
+  P1: as registered
+  P2: as registered
+  P3: as registered
+  P4: as registered
+
+All four resolved as recorded in note057.
