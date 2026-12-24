@@ -127,7 +127,7 @@ const SHELVES = [["paper", "Papers (arXiv, cs.AI)", "#3b5b8c"], ["model", "Model
   ["finding", "Findings re-proven by code", "#b0412f"], ["fact", "Result fingerprints", "#5b6b2f"],
   ["reference", "References (Crossref)", "#6b5a3a"]];
 const COLOR = Object.fromEntries(SHELVES.map(([k, , c]) => [k, c]));
-let CAT = null, sel = null;
+let CAT = null, sel = null, MUTABLE = {};  // MUTABLE: numbers that a person declared may change
 const now = Date.now();
 const hash = (s) => { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 
@@ -199,12 +199,21 @@ function slip(e) {
     api_field: "re-fetches the source's own API and needs the same " + (e.check.field === "tags" ? "licence tag" : "title")}[e.check.type] || "";
   add("p", "", "The check " + what + ".").style.margin = "12px 0 6px";
   why(e, el, row, add);
+  finding(e, add);
   const a = add("a", ""); a.href = e.source.url; a.textContent = "Open the source →"; a.rel = "noopener";
   const ol = add("ol");
   for (const h of e.history) { const li = document.createElement("li"); li.textContent = h.at.slice(0, 16).replace("T", " ") + " " + h.event + (h.outcome ? " · " + h.outcome : ""); ol.appendChild(li); }
 }
 
 const POLICIES = {};  // policy id -> its file, read once
+function finding(e, add) {  // what was confirmed, and what a pass is worth
+  const [, script, id] = ((e.check.cmd || [])[1] || "").match(/^(scripts\/(note\d+)_reference\.py)$/) || [];
+  if (e.kind !== "finding" || !script) return;
+  add("p", "", "A pass means that the program printed this line again. It does not mean that the statement is true. The commit and the machine are not recorded.").style.margin = "0 0 6px";
+  const pid = (e.check.expect_line || "").split(/\W/)[0], note = CAT.entries.find((x) => x.kind === "note" && x.source.ref.includes("/" + id + "_"));
+  if (MUTABLE[script + " " + pid]) add("p", "muted", "Its numbers of " + MUTABLE[script + " " + pid].map((f) => f.unit).join(" and ") + " may change. The librarian then puts a new book in its place.");
+  if (note) { const a = add("a", ""); a.href = note.source.url; a.textContent = "What " + pid + " says: note " + id.slice(4) + " →"; a.rel = "noopener"; add("br"); }
+}
 function why(e, el, row, add) {  // the rule, the evidence and the approval behind the latest decision (note 088)
   const b = e.because;
   if (!b) { row("Reason", "not recorded"); add("p", "muted", "This was decided before the library wrote down its reasons."); return; }
@@ -243,6 +252,7 @@ for (const b of document.querySelectorAll("[data-copy]")) b.addEventListener("cl
 });
 
 legend();
+fetch("library/mutable.json").then((r) => (r.ok ? r.json() : {})).then((m) => { MUTABLE = m; }).catch(() => {});
 fetch("library/catalog.json").then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((c) => {
   CAT = c; tally(); draw(); door();
   for (const st of new Set(CAT.entries.filter(shelved).map((e) => live(e)[0]))) { const o = document.createElement("option"); o.value = st; o.textContent = st.replace("_", " "); $("#state").appendChild(o); }
