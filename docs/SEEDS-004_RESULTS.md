@@ -47,6 +47,17 @@ DIGEST 3996ed502db93339d8a1c26890a4c669268e2094347424e94707ca2784d2a59a
 
 `--sabotage` (every size replaced by 240/40): B1 REFUTED, exit 1, so B6 HELD ([output](../results/seeds_004/sabotage.txt)). Raw: [Duet's fifteen runs, whole](../results/seeds_004/duet_e8.txt), [all 201 values](../results/seeds_004/values.json).
 
+## Deviation D1, 2026-12-24: the processor moves the values
+
+GitHub's rerun of one seed failed. The tolerance of 0.02 was my guess, and it was too small:
+
+```
+RECHECK 4 of 5 values within 0.02 of the stored ones [(601000, '40/20', '-1.6914', '-1.7289')]
+```
+
+The numbers depend on which matrix kernel OpenBLAS picks for the processor. Checked for three seeds in all nine cells of SEEDS-004 and SEEDS-005: with the Haswell kernel 27 of 27 values equal the stored ones, with the SkylakeX kernel they move by up to 0.0375.
+So all cells were made with the same kernel. The tolerance was not widened. The program now names the kernel, and the rerun must match **exactly**. The effects reported here are many times larger, but a single value is only good to about 0.04 across processors.
+
 ## What it shows
 
 **A2 is the main result.** Before anything ran, Duet wrote down one sentence that would prove note 055's "not a data-starvation problem" wrong. All three parts of it came true, and the 40 other seeds agree. As a general statement, the note's

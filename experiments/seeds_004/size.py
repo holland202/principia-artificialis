@@ -3,7 +3,7 @@
 
   python experiments/seeds_004/size.py --run              40 seeds at five sizes (about 15 minutes on two processors), writes results/seeds_004/values.json
   python experiments/seeds_004/size.py                    judge the stored values and Claude Duet's fifteen runs
-  python experiments/seeds_004/size.py --recheck 601000   run this seed again and compare with the stored values (tolerance 0.02)
+  python experiments/seeds_004/size.py --recheck 601000   run this seed again and compare with the stored values (exactly)
   python experiments/seeds_004/size.py --sabotage         every size replaced by 240/40: B1 must be REFUTED, exit 1
 
 Exit: 0 the outcome is the one pinned in RECORDED (as registered, while nothing is pinned) | 1 not.
@@ -27,6 +27,7 @@ STORE, DUET = os.path.join(HERE, "values.json"), os.path.join(HERE, "duet_e8.txt
 SIZES = ["40/20", "240/40", "240/80", "480/40", "480/80"]
 SEEDS = [600000 + 1000 * i for i in range(1, 41)]
 OWN = 20260808
+KERNEL = "Haswell"  # the matrix kernel that the stored values were made with; another one moves them by up to 0.0375 (SEEDS-004 results, D1)
 GUESS = {"40/20": D("-0.05"), "240/40": D("0.04"), "480/80": D("0.08")}
 VALUE = re.compile(r"--- coupled.*?^\s+pred\s+mean loss \S+\s+vs uniform ([+-]\d+\.\d{4})$", re.S | re.M)
 # (predictions that held, digest), pinned after the first run. A1, A2, B3 and B4 are REFUTED and kept.
@@ -41,7 +42,7 @@ def gain(text):
 def once(seed, size):
     g, e = size.split("/")
     p = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "note055_reference.py"), "--seed", str(seed), "--graphs", g, "--epochs", e],
-                       capture_output=True, encoding="utf-8", cwd=ROOT, env=dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1"))
+                       capture_output=True, encoding="utf-8", cwd=ROOT, env=dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", OPENBLAS_CORETYPE=KERNEL))
     return gain(p.stdout)
 
 
@@ -117,8 +118,8 @@ def main():
     data = json.load(open(STORE, encoding="utf-8"))
     if a.recheck:
         got = many([(k, s) for k in a.recheck for s in SIZES], a.jobs)
-        off = [(k, s, x, data["table"][s][str(k)]) for (k, s), x in got.items() if x is None or abs(D(x) - D(data["table"][s][str(k)])) > D("0.02")]
-        print("RECHECK %d of %d values within 0.02 of the stored ones %s" % (len(got) - len(off), len(got), off or ""))
+        off = [(k, s, x, data["table"][s][str(k)]) for (k, s), x in got.items() if x != data["table"][s][str(k)]]
+        print("RECHECK %d of %d values equal to the stored ones %s" % (len(got) - len(off), len(got), off or ""))
         return 1 if off else 0
     table = {s: data["table"]["240/40"] for s in SIZES} if a.sabotage else data["table"]
     held = judge(data["own"], table, duet())
