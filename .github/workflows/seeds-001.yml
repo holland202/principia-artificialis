@@ -1,0 +1,25 @@
+name: SEEDS-001
+# docs/SEEDS-001_PREREG.md. Only the tool is tested here. The study itself, with changed seeds, is run by someone other than its author.
+on:
+  pull_request:
+    paths: ['experiments/seeds_001/**', '.github/workflows/seeds-001.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tool:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # note061 reads an old commit
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install numpy scipy matplotlib
+      - name: made-up programs whose answer is known
+        run: python experiments/seeds_001/new_seeds.py --selftest
+      - name: control, shift 0 - every program prints its record
+        run: python experiments/seeds_001/new_seeds.py --shift 0
+      - name: broken copies of the tool must be caught
+        run: python experiments/seeds_001/broken_copies.py
