@@ -537,3 +537,26 @@ comment in `library/approvals/`, and git keeps every version of the log that thi
 shows a rewritten branch, and this repository only takes merge commits.
 
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.6), the session that wrote `approve.py`, after K6 by another Claude session → human validation: not performed → human responsibility: Chad Edward Holland. Review level: direction only.
+
+### K7 results (appended 2026-12-24)
+
+**What was wrong, first:** K6's reason for leaving V9 open, and with it my own silence about it in K5. `check` says nothing in any of the eight cases (`k7_before.txt`), so nothing in this note had noticed a shortened log. V23 stays open:
+a rewritten history hides the cut as well.
+
+Pasted from `run.txt` (check, history):
+
+```
+P24 V16 check, history: 0, 1                     3 version(s) of the policy log in this branch's past, 1 of them not continued
+P24 V17 check, history: 0, 1                     3 version(s) of the policy log in this branch's past, 1 of them not continued
+P24 V18 check, history: 0, 1                     2 version(s) of the policy log in this branch's past, 1 of them not continued
+P24 V19 check, history: 0, 1                     3 version(s) of the policy log in this branch's past, 1 of them not continued
+P24 V20 check, history: 0, 0                     2 version(s) of the policy log in this branch's past, 0 of them not continued
+P24 V21 check, history: 0, 0 0, 0 0, 0           2 version(s) of the policy log in this branch's past, 0 of them not continued
+P24 V22 check, history: 0, 2                     CANNOT TELL: git: this clone does not hold the whole history
+P24 V23 check, history: 0, 0                     1 version(s) of the policy log in this branch's past, 0 of them not continued
+```
+
+**P24 HELD** on the first run. All seventeen predictions of the short run hold, and 41 of 41 planted defects are caught (`mutants.txt`). The CI step was tried by hand in a clone with a committed stand-in approval: it ends with exit 0, and with
+exit 1 after the date on the approval's line was changed. P8 and P9 were not run again: K7 adds a command to `approve.py`, which neither of them uses beyond recording the stand-in approval.
+
+**Provenance (M13).** As K7. Self-tested.
