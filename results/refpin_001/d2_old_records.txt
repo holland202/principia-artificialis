@@ -1,0 +1,6 @@
+DIFFERS note082: line 1
+    record: note082 | replay of the recorded run [run1] | python <version> | librarian 1.13 | crawled 2026-12-05T01:00:47Z
+    output: note082 | replay of the recorded run [run1] | python <version> | librarian 1.14 | crawled 2026-12-05T01:00:47Z
+not compared note058: it scans live repositories, so its output is not a fixed result
+38 of 39 match their records (38 byte for byte)
+exit 1
