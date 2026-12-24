@@ -33,8 +33,8 @@ sys.path.insert(0, HERE)
 import librarian as L  # noqa: E402
 
 REPO, ACCOUNT, OWNER = "holland202/principia-artificialis", "holland202", "Chad Holland"
-RULE = "strict-1.11"  # note082 Amendment 9; the librarian that applies it is named by its hash
-TABLE = os.path.join("schema", "note082_fields_3.json")
+RULE = "strict-1.15"  # note082 Amendment 9 and note089 D2; the librarian that applies it is named by its hash
+TABLE = os.path.join("schema", "note082_fields_4.json")
 SENTENCE = "I approve library policy "
 COMMENT = re.compile(r"https://github\.com/([\w.-]+/[\w.-]+)/(?:issues|pull)/\d+#issuecomment-(\d+)")
 
@@ -88,8 +88,9 @@ def in_words(p):
         "- From the next run on, the librarian decides by its rule %s, and each decision names that rule, its evidence and your approval." % p["rule"],
         "- Numbers that may move without a person looking: %s." % (drift or "none"),
         "- Only %s settles a review." % " or ".join(p["resolvers"]),
+        "- A paper whose authors gave it a new title is marked RENAMED, and no longer FAILED, if one of its older versions on arXiv has exactly the library's title.",
         "- The %d decisions in the first %d ledger lines name no reason. They stay as they are, marked UNPINNED for good." % (bare, len(lines)),
-        "- The examiner that checks all this, and what it accepts as evidence (field table 3).",
+        "- The examiner that checks all this, and what it accepts as evidence (field table 4).",
         "It allows nothing else. If the librarian, the examiner, the table or the ledger changes first, the sentence no longer fits."])
 
 

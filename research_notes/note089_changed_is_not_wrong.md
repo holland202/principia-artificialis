@@ -192,3 +192,26 @@ responsibility: Chad Edward Holland. Review level: direction only.
    the code as it stands.
 
 **Provenance (M13).** As above.
+
+## Clarification K2 — what I found by attacking the first build (appended 2026-12-24; registered before any repair)
+
+P1 to P7 held on the first run (`results/note089/run_1.txt`). Then I looked for ways to break it:
+
+1. **HTTP 404 still counts against a paper.** I registered that myself (D2, R17), and it was wrong. arXiv's interface has no 404 for an unknown paper: asked
+   for `2612.99999` on 2026-12-24, it answered 200 with an empty page. So a 404 there means that something is broken, and D1's sentence "nothing is
+   ever said against a paper without the titles of all its versions" was not true. Now: 404 and 410 are `unreachable` for a paper. **R17 becomes
+   UNREACHABLE, and it waits at the door.** The examiner no longer takes the form gone for a paper. **V12:** a FAIL on R0's paper with 404 as its evidence:
+   DIVERGENT. The table's rule says so.
+2. **One version, two titles.** If an answer lists version 1 twice with different titles, the last one wins without a word. Now such an answer is unreadable.
+   **R18:** version 1 listed as T and as U: UNREACHABLE, waits.
+3. **The page would call a renamed book FRESH.** `library.html` works out the state by itself and knows neither RENAMED nor, already today, DRIFTED and
+   REVIEW_REQUIRED. No book has one of the two today. **P11:** for each of the eleven states the librarian can give, the page shows the same word. Only
+   between FRESH, AGING and STALE it may go by today's date.
+4. **Two rules in one ledger.** If note 088 is approved first, some papers are judged by the old rule and later by the new one. **P12:** on one shelf the
+   179 papers are checked under librarian 1.14 and then, after a second approval, under 1.15: 173 PASS and 6 FAIL, then 173 PASS and 6 RENAMED, and
+   examiner 7 rebuilds all 358 decisions.
+
+Planted defects added: N11 a 404 counts as FAIL for a paper. N12 the last of two titles wins. X10 takes the form gone for a paper. X11 asks for the form
+paper from an older librarian, too.
+
+**Provenance (M13).** As above. Self-tested: the attacks are mine, on my own code.

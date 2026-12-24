@@ -18,7 +18,7 @@ nothing and exit 3. Each decision names the rule, the policy log as it stood, an
 Design (registered in research_notes/note082_veritas_library.md):
   * The ledger (library/ledger.jsonl) is append-only. The catalogue is a fold of it.
   * Check outcomes: PASS, FAIL (source reached and disagrees), UNREACHABLE (could not look).
-    UNREACHABLE never becomes PASS or FAIL.
+    UNREACHABLE never becomes PASS or FAIL. RENAMED (note089): a paper's newest title differs, an older one fits.
   * Negative twin: at admission each check is judged again with its expected value
     altered. Admitted only if the real check PASSES and the twin FAILS; otherwise VACUOUS.
   * Freshness is separate from truth: f = 0.5 ** (days since last PASS / half-life).
@@ -46,7 +46,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 LEDGER = os.path.join(HERE, "ledger.jsonl")
 CATALOG = os.path.join(HERE, "catalog.json")
-VERSION = "librarian 1.14"
+VERSION = "librarian 1.15"
 MUTABLE = os.path.join(HERE, "mutable.json")
 CONTRACT = os.path.join(HERE, "examiner_contract.json")  # librarian 1.14: names the policy log and the stores
 
@@ -165,8 +165,8 @@ class Observer:
             return {"unreachable": "%s: %s" % (type(e).__name__, str(e)[:160])}
         return {"unreachable": "unknown check type"}
 
-    def _fetch(self, check):
-        url = check["url"]
+    def _ask(self, url):
+        """(status, body), or the observation that says why there is none."""
         if "arxiv.org" in url:  # arXiv asks for no more than one request every 3 seconds
             wait = 3.1 - (time.time() - self._last_arxiv)
             if wait > 0:
@@ -175,15 +175,22 @@ class Observer:
         req = urllib.request.Request(url, headers={"User-Agent": UA})
         try:
             with urllib.request.urlopen(req, timeout=FETCH_TIMEOUT) as r:
-                raw = r.read()
-                status = r.status
+                return r.status, r.read()
         except urllib.error.HTTPError as e:
             if e.code in (404, 410):
                 return {"status": e.code}
             return {"unreachable": "HTTP %d" % e.code}
         except Exception as e:
             return {"unreachable": "%s: %s" % (type(e).__name__, str(e)[:160])}
+
+    def _fetch(self, check):
+        got = self._ask(check["url"])
+        if isinstance(got, dict):
+            return got
+        status, raw = got
         obs = {"status": status, "sha256": hashlib.sha256(raw).hexdigest()}
+        if paper_of(check):
+            return self._versions(paper_of(check), raw, obs)
         if check["type"] == "api_field":
             try:
                 obs["value"] = extract(raw, check.get("format", "json"), check["field"])
@@ -192,8 +199,46 @@ class Observer:
                 obs["parse_error"] = "%s: %s" % (type(e).__name__, str(e)[:120])
         return obs
 
+    def _versions(self, paper, raw, obs):
+        """note089 D1: the newest title and, in order, the title of every version before it. Anything less is "could not look"."""
+        new, older = titles(raw), []
+        m = re.fullmatch(re.escape(paper) + r"v([1-9]\d*)", " ".join(new))
+        if not m:  # nothing, something else, or more than one thing
+            return {"unreachable": "arXiv's answer is not about this paper"}
+        n = int(m.group(1))
+        if n > 1:
+            ids = ["%sv%d" % (paper, k) for k in range(1, n)]
+            got = self._ask("https://export.arxiv.org/api/query?max_results=%d&id_list=%s" % (n, ",".join(ids)))
+            if isinstance(got, dict):
+                return {"unreachable": "older versions: %s" % (got.get("unreachable") or "HTTP %d" % got["status"])}
+            held = titles(got[1])
+            if set(held) != set(ids):
+                return {"unreachable": "arXiv's answer misses an older version"}
+            older, raw = [held[i] for i in ids], raw + got[1]
+        return dict(obs, sha256=hashlib.sha256(raw).hexdigest(), value=new[m.group(0)], version=n, older=older)
+
 
 ATOM = "{http://www.w3.org/2005/Atom}"
+PAPER = re.compile(r"https://export\.arxiv\.org/api/query\?id_list=([^,&\s]+)")
+
+
+def paper_of(check):
+    """The arXiv id whose newest title a check asks for, or None (note089)."""
+    if (check.get("type"), check.get("format"), check.get("field")) != ("api_field", "atom", "entry/title"):
+        return None
+    m = PAPER.fullmatch(check["url"])
+    return m.group(1) if m and not re.search(r"v\d+$", m.group(1)) else None
+
+
+def titles(raw):
+    """arXiv's answer as {id with its version: title}. A version without a title is an error, not an empty title."""
+    out = {}
+    for e in ET.fromstring(raw).findall(ATOM + "entry"):
+        title = e.find(ATOM + "title").text
+        if not _text(title):
+            raise ValueError("a version without a title")
+        out[e.find(ATOM + "id").text.strip().rsplit("/abs/", 1)[-1]] = norm(title)
+    return out
 
 
 def extract(raw, fmt, field):
@@ -221,7 +266,7 @@ def expected_of(check):
 
 
 def judge(check, obs, expected):
-    """PASS / FAIL / UNREACHABLE for one observation and one expected value."""
+    """PASS / RENAMED / FAIL / UNREACHABLE for one observation and one expected value."""
     if "unreachable" in obs:
         return "UNREACHABLE"
     t = check["type"]
@@ -235,7 +280,9 @@ def judge(check, obs, expected):
         v = obs.get("value")
         if isinstance(v, list):
             return "PASS" if expected in v else "FAIL"
-        return "PASS" if v is not None and norm(v) == norm(expected) else "FAIL"
+        if v is not None and norm(v) == norm(expected):
+            return "PASS"
+        return "RENAMED" if any(norm(t) == norm(expected) for t in obs.get("older", ())) else "FAIL"  # note089 D2
     return "FAIL"
 
 
@@ -487,7 +534,7 @@ def admission(check, observer, sabotage=False, kind=None, strict=False):
     if outcome == "UNREACHABLE":
         return "UNREACHABLE", outcome, None, obs.get("unreachable", "")
     twin = judge(check, obs, exp + TWIN_SUFFIX)
-    if outcome == "FAIL":
+    if outcome in ("FAIL", "RENAMED"):  # at the door an outdated title is a wrong one (note089 D3)
         return "REJECT_CHECK_FAILED", outcome, twin, ""
     if twin != "FAIL":
         return "REJECT_VACUOUS", outcome, twin, "the negative twin also passed"
@@ -540,6 +587,8 @@ def state_of(e, now, durable=True):
     last = e.get("last_outcome")
     if last == "FAIL":
         return "FAILED"
+    if last == "RENAMED":  # librarian 1.15 (note089 D4): on the shelf, but not a passing check
+        return "RENAMED"
     if last == "DRIFT":  # librarian 1.9: re-checked, same verdict, numbers moved
         return "DRIFTED"
     if last == "REVIEW":  # librarian 1.10: same verdict, but a change the guard cannot clear
@@ -1251,7 +1300,7 @@ def query(cat, words, limit=20):
         text = (e.get("title", "") + " " + e["claim"]).lower()
         if all(w in text for w in ws):
             hits.append(e)
-    rank = {"FRESH": 0, "AGING": 1, "STALE": 2, "DRIFTED": 3, "REVIEW_REQUIRED": 4, "UNREACHABLE": 5, "FAILED": 6,
+    rank = {"FRESH": 0, "AGING": 1, "STALE": 2, "DRIFTED": 3, "RENAMED": 3, "REVIEW_REQUIRED": 4, "UNREACHABLE": 5, "FAILED": 6,
             "SUPERSEDED": 7}
     hits.sort(key=lambda e: (rank.get(e["state"], 9), e["id"]))
     return hits[:limit]
