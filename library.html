@@ -91,7 +91,7 @@ ol.steps{padding-left:1.2em}ol.steps li{margin:0 0 10px}
 </style>
 <section class="band door-band"><div class="wrap">
   <h2>Turned away at the door</h2>
-  <p class="lede">Every refusal stays on record. Some were planted on purpose to test the librarian: false titles, a wrong licence, a flipped verdict, a model that doesn't exist, checks that could never fail. The rest were real mistakes the librarian caught. The 14 rows from notes 056, 067 and 081 look right on screen, but they are not: the scripts print two spaces before the verdict (<code>P1&nbsp;&nbsp;HELD</code>), and the first crawler squeezed them to one. The librarian compared against the real output and refused them. Their correctly copied versions are on the shelves.</p>
+  <p class="lede">Every refusal stays on record. Some were planted on purpose to test the librarian: false titles, a wrong licence, a flipped verdict, a model that doesn't exist, checks that could never fail. Three references are false on purpose too, and say so in their titles. The rest were real mistakes the librarian caught, with one exception, and there the mistake was the library's own: <a href="https://arxiv.org/abs/2612.22140">arXiv:2612.22140</a> has exactly the title that was refused. What arXiv answered that day was not kept, so the cause is unknown. The 14 rows from notes 056, 067 and 081 look right on screen, but they are not: the scripts print two spaces before the verdict (<code>P1&nbsp;&nbsp;HELD</code>), and the first crawler squeezed them to one. The librarian compared against the real output and refused them. Their correctly copied versions are on the shelves.</p>
   <div class="scroll"><table class="stack"><thead><tr><th>Why</th><th>Claim</th><th>Planted?</th></tr></thead><tbody id="door"></tbody></table></div>
 </div></section>
 
@@ -103,7 +103,7 @@ ol.steps{padding-left:1.2em}ol.steps li{margin:0 0 10px}
       <li><b>Checked.</b> The librarian re-fetches the source or re-runs the code itself. The claim must match.</li>
       <li><b>Proven able to fail.</b> The same check is run with the expected answer altered. If that still passes, the check is worthless and the entry is refused as <i>vacuous</i>.</li>
       <li><b>Shelved, then aged.</b> Freshness halves every 30 days for code and files, every 90 for paper metadata, until the next passing check.</li>
-      <li><b>Never deleted.</b> A failed recheck marks a book <i>failed</i>; a newer entry can replace it. The ledger only grows.</li>
+      <li><b>Never deleted.</b> A failed recheck marks a book <i>failed</i>. For a paper that means arXiv gave another title, usually because the authors renamed it. It says nothing against the paper. A newer entry can replace it. The ledger only grows.</li>
     </ol>
   </div>
   <div>
@@ -182,6 +182,7 @@ function slip(e) {
   const add = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text !== undefined) x.textContent = text; el.appendChild(x); return x; };
   add("h4", "", "CATALOGUE SLIP · " + e.id);
   add("div", "stamp " + st, st);
+  if (st === "FAILED" && e.kind === "paper") add("p", "", "Not a verdict on the paper: at the last check, arXiv gave another title than the one below. Authors may rename their papers.").style.margin = "0 0 12px";
   add("div", "claim", e.claim);
   const row = (a, b) => { const r = add("div", "row"); const s1 = document.createElement("span"); s1.textContent = a; const i = document.createElement("i"); const s2 = document.createElement("b"); s2.textContent = b; r.append(s1, i, s2); };
   row("Shelf", e.kind);
