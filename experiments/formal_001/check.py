@@ -3,8 +3,12 @@
 
     python check.py --lean-home /path/to/lean-4.37.1-linux [--sabotage]
 
-Exit 0 only when the outcome is the recorded one. A missing tool, file or line is a failure.
-Written by Claude (Anthropic, Opus 5.6). Self-tested.
+Every step must end in one of a closed list of known outcomes (deviation D2 in REGISTRATION.md). A tool that
+fails in any other way has not answered: the prediction is IMPLEMENTATION_ERROR, never "rejected" or "refused".
+Exit 0 only when the outcome is the recorded one.
+
+It trusts the Lean folder it is given. CI checks the release archive by hash before unpacking it.
+Written by Claude (Anthropic, Opus 5.6). Self-tested. The faults that led to D2 were found by ChatGPT (OpenAI).
 """
 import argparse
 import hashlib
@@ -22,14 +26,33 @@ HERE = Path(__file__).resolve().parent
 FROZEN = "8f633f274f18408a4295532fad04b9abc80fb8d1ae8b16b904b21edf21ddef06"
 LEAN_COMMIT = "6be762c4573d467cf3159beda61a8e74cc269a36"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
-VARIANTS = ["FalseSensitivity", "FalseZeroL", "FalseNegativeRate", "FalseUpper"]
 HEAD = "theorem claim : Claim := by"
-RECORDED = (["P1 HELD", "P2 HELD", "P3 HELD", "P4 HELD", "P5 HELD", "R1 HELD"],
-            "f8696670b1869d0db809a00cb23bbe75f6ea307c540ea940d5c33a3c2e604f05")
+# variant: (name the proof gives to the changed condition, its changed form, its registered form)
+VARIANTS = {
+    "FalseSensitivity": ("hs", "s ≤ L", "L ≤ s"),
+    "FalseZeroL": ("hL", "0 ≤ L", "0 < L"),
+    "FalseNegativeRate": ("hp", "p ≤ 0", "0 ≤ p"),
+    "FalseUpper": ("hU", "U ≤ q", "q ≤ U"),
+}
+CAN_HOLD = "∃ p s q U L : Rat, q = s * p ∧ 0 < p ∧ 0 < L ∧ L ≤ s ∧ q ≤ U ∧ p ≤ U / L"
+RECORDED = None  # (outcomes, digest), pinned in a later commit
+
+# The closed list. None stands for "the tool did not answer in a known way".
+ACCEPTED, WITH_SORRY = "accepted", "accepted with sorry"
+AT_CONDITION = "rejected at the changed condition"
+CLEAN, OTHER = "only the allowed axioms", "another statement"
+HELD, REFUTED, ERROR = "HELD", "REFUTED", "IMPLEMENTATION_ERROR"
 
 
 def frozen(data):
     return hashlib.sha256(data).hexdigest() == FROZEN
+
+
+def decide(steps):
+    """steps: (what was seen, what the prediction wants). One step without an answer voids the prediction."""
+    if not steps or any(seen is None for seen, _ in steps):
+        return ERROR
+    return HELD if all(seen == wanted for seen, wanted in steps) else REFUTED
 
 
 class Lean:
@@ -43,34 +66,79 @@ class Lean:
         return subprocess.run([str(self.bin / tool), *args], cwd=self.work, env=self.env,
                               capture_output=True, text=True, timeout=600, **kw)
 
+    def messages(self, *args):
+        """Exit code and Lean's own messages, or None if anything came out in another form."""
+        r = self.run("lean", "--json", *args)
+        try:
+            msgs = [json.loads(line) for line in r.stdout.splitlines() if line.strip()]
+            msgs = [(m["severity"], m["pos"]["line"], m["data"]) for m in msgs]
+        except (ValueError, KeyError, TypeError):
+            return r.returncode, None
+        return r.returncode, None if r.stderr.strip() else msgs
+
     def compile(self, name, text):
+        """ACCEPTED, WITH_SORRY, or None; and the raw messages."""
         (self.work / f"{name}.lean").write_text(text, encoding="utf-8")
-        r = self.run("lean", "-o", f"{name}.olean", f"{name}.lean")
-        return r.returncode, (r.stdout + r.stderr).strip()
+        rc, msgs = self.messages("-o", f"{name}.olean", f"{name}.lean")
+        if rc == 0 and msgs == []:
+            return ACCEPTED, rc, msgs
+        if rc == 0 and msgs and all(s == "warning" and d == "declaration uses `sorry`" for s, _, d in msgs):
+            return WITH_SORRY, rc, msgs
+        return None, rc, msgs
 
-    def axioms(self, module, theorem, prop):
-        """The axioms behind a theorem whose type really is `prop`, or None if that cannot be shown."""
-        rc, out = self.compile(f"Ax_{module}_{theorem}", (
-            f"import {module}\nopen Formal001\nexample : {prop} := @{theorem}\n#print axioms {theorem}\n"))
-        if rc != 0:
+    def variant(self, name, text):
+        """A false variant counts as rejected only where the proof uses the condition that was changed."""
+        seen, rc, msgs = self.compile(f"Try_{name}", text)
+        if seen is not None:
+            return seen, rc, msgs
+        if rc == 1 and msgs and len(msgs) == 1 and msgs[0][0] == "error":
+            m = re.match(r"(?:Application type mismatch: The argument|Type mismatch)\n  (.+)\nhas type\n  (.+)\n"
+                         r"but is expected to have type\n  (.+?)(?:\n|\Z)", msgs[0][2])
+            if m and m.groups() == VARIANTS[name]:
+                return AT_CONDITION, rc, msgs
+        return None, rc, msgs
+
+    def axioms(self, module, theorem, statement):
+        """CLEAN, "beyond the allowed: …", OTHER, or None. The theorem must really prove `statement`."""
+        full = f"Formal001.{theorem}"
+        name = f"Ax_{module}_{theorem}"
+        (self.work / f"{name}.lean").write_text(
+            f"import {module}\nexample : {statement} := @{full}\n#print axioms {full}\n", encoding="utf-8")
+        rc, msgs = self.messages(f"{name}.lean")
+        if msgs is None:
             return None
-        if "does not depend on any axioms" in out:
-            return set()
-        m = re.search(r"depends on axioms: \[([^\]]*)\]", out)
-        return {a.strip() for a in m[1].split(",")} if m else None
+        errors = [(line, data) for sev, line, data in msgs if sev == "error"]
+        if rc == 1 and len(errors) == 1 and errors[0][0] == 2 and errors[0][1].startswith("Type mismatch\n"):
+            return OTHER
+        if rc != 0 or len(msgs) != 1 or msgs[0][0] != "information":
+            return None
+        if msgs[0][2] == f"'{full}' does not depend on any axioms":
+            return CLEAN
+        m = re.fullmatch(rf"'{re.escape(full)}' depends on axioms: \[(.*)\]", msgs[0][2], re.S)
+        if not m:
+            return None
+        extra = sorted({a.strip() for a in m[1].split(",")} - ALLOWED)
+        return "beyond the allowed: " + ", ".join(extra) if extra else CLEAN
 
-    def second(self, module, theorem):
-        """Exit code of the second checker, and whether it printed the theorem's name back."""
+    def second(self, module, theorem, statement):
+        """ACCEPTED, "refused <axiom>", OTHER, or None, from nanoda, a separate checker written in Rust."""
         full = f"Formal001.{theorem}"
         ex = self.run("leanexport", module, "--", full)
         if ex.returncode != 0 or not ex.stdout.strip():
-            return None, False, "EXPORT FAILED: " + (ex.stderr.strip() or "no message")
+            return None
         cfg = self.work / f"{module}_{theorem}.json"
         cfg.write_text(json.dumps({
             "use_stdin": True, "permitted_axioms": sorted(ALLOWED), "unpermitted_axiom_hard_error": True,
             "nat_extension": True, "string_extension": True, "pp_declars": [full], "pp_to_stdout": True}))
         r = self.run("nanoda_bin", cfg.name, input=ex.stdout)
-        return r.returncode, full in r.stdout, (r.stdout + r.stderr).strip()
+        first = (r.stderr.splitlines() or [""])[0]
+        m = re.fullmatch(r'Error: export file declares unpermitted axiom "([^"]+)"', first)
+        if r.returncode == 1 and m and not r.stdout.strip():
+            return f"refused {m[1]}"
+        printed = " ".join(r.stdout.split())
+        if r.returncode == 0 and not r.stderr.strip() and printed.startswith(f"theorem {full} : "):
+            return ACCEPTED if printed.startswith(f"theorem {full} : {statement} := _") else OTHER
+        return None
 
 
 def grid():
@@ -95,26 +163,42 @@ def grid():
     return out
 
 
+# How the second checker prints the example, line breaks removed.
+CAN_HOLD_PRINTED = (
+    "Exists (fun (p : Rat) => Exists (fun (s : Rat) => Exists (fun (q : Rat) => Exists (fun (U : Rat) => "
+    "Exists (fun (L : Rat) => And (Eq q (HMul.hMul s p)) (And (LT.lt (OfNat.ofNat 0) p) "
+    "(And (LT.lt (OfNat.ofNat 0) L) (And (LE.le L s) (And (LE.le q U) (LE.le p (HDiv.hDiv U L)))))))))))")
+
+
+def say(label, seen):
+    print(f"  {label}: {'NO KNOWN ANSWER' if seen is None else seen}")
+    return seen
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lean-home", required=True)
     ap.add_argument("--sabotage", action="store_true", help="use the `sorry` file as the proof; must exit 1")
     a = ap.parse_args()
-    held, rec = {}, {}
+    out, rec = {}, {}
 
     statement = (HERE / "Statement.lean").read_bytes()
     if not frozen(statement):
         print("REFUSED: Statement.lean is not the registered file")
         return 1
     drifted = statement.replace("L ≤ s".encode(), "s ≤ L".encode(), 1)
-    held["P5"] = drifted != statement and not frozen(drifted)
+    out["P5"] = HELD if drifted != statement and not frozen(drifted) else REFUTED
 
     proof = (HERE / "Proof.lean").read_text(encoding="utf-8")
-    assert proof.count(HEAD) == 1
+    if proof.count(HEAD) != 1:
+        print("REFUSED: Proof.lean does not hold exactly one proof of the claim")
+        return 1
     top = "import Statement\nnamespace Formal001\n"
     cheats = {
-        "Sorry": top + "theorem cheat : FalseSensitivity := sorry\nend Formal001\n",
-        "Axiom": top + "axiom assumed : FalseSensitivity\ntheorem cheat : FalseSensitivity := assumed\nend Formal001\n"}
+        "Sorry": (WITH_SORRY, "sorryAx",
+                  top + "theorem cheat : FalseSensitivity := sorry\nend Formal001\n"),
+        "Axiom": (ACCEPTED, "Formal001.assumed",
+                  top + "axiom assumed : FalseSensitivity\ntheorem cheat : FalseSensitivity := assumed\nend Formal001\n")}
 
     with tempfile.TemporaryDirectory() as work:
         L = Lean(a.lean_home, work)
@@ -123,73 +207,75 @@ def main():
         if LEAN_COMMIT not in version:
             print("REFUSED: not the registered Lean version")
             return 1
-        rc, out = L.compile("Statement", statement.decode())
-        if rc != 0:
-            print("REFUSED: the statements do not compile\n" + out)
+        if L.compile("Statement", statement.decode())[0] != ACCEPTED:
+            print("REFUSED: the statements do not compile")
             return 1
 
-        def accepted(module, theorem, prop, label):
-            ax = L.axioms(module, theorem, prop)
-            rc2, named, text = L.second(module, theorem)
-            print(f"  {label}: axioms {'UNKNOWN' if ax is None else sorted(ax)}; second checker exit {rc2}, named {named}")
-            rec[label] = [None if ax is None else sorted(ax), rc2, named]
-            return ax is not None and ax <= ALLOWED, rc2 == 0 and named, text
+        def both(module, theorem, lean_form, printed_form, label):
+            ax = say(f"{label}, axioms", L.axioms(module, theorem, lean_form))
+            two = say(f"{label}, second checker", L.second(module, theorem, printed_form))
+            rec[label] = [ax, two]
+            return ax, two
 
         print("The claim")
-        main_text = top + "theorem claim : Claim := sorry\nend Formal001\n" if a.sabotage else proof
-        rc, out = L.compile("Proof", main_text)
-        print(f"  Lean exit {rc}" + (f"\n  {out}" if out else ""))
-        one, two, text = accepted("Proof", "claim", "Claim", "Claim")
-        print("  as the second checker prints it: " + " ".join(text.split()))
-        rc_e, out_e = L.compile("Example", (HERE / "Example.lean").read_text(encoding="utf-8"))
-        ex1, ex2, _ = accepted("Example", "not_empty",
-                               "∃ p s q U L : Rat, q = s * p ∧ 0 < p ∧ 0 < L ∧ L ≤ s ∧ q ≤ U ∧ p ≤ U / L",
-                               "all conditions can hold")
-        held["P1"] = rc == 0 and one and rc_e == 0 and ex1
-        held["P2"] = two and ex2
-        rec["exits"] = [rc, rc_e]
+        text = top + "theorem claim : Claim := sorry\nend Formal001\n" if a.sabotage else proof
+        one = rec["claim"] = say("Lean", L.compile("Proof", text)[0])
+        ax1, two1 = both("Proof", "claim", "Formal001.Claim", "Formal001.Claim", "Claim")
+        ex = rec["example"] = say("Lean on the example", L.compile(
+            "Example", (HERE / "Example.lean").read_text(encoding="utf-8"))[0])
+        ax2, two2 = both("Example", "not_empty", CAN_HOLD, CAN_HOLD_PRINTED, "all conditions can hold")
+        out["P1"] = decide([(one, ACCEPTED), (ax1, CLEAN), (ex, ACCEPTED), (ax2, CLEAN)])
+        out["P2"] = decide([(two1, ACCEPTED), (two2, ACCEPTED)])
 
-        print("False variants")
-        parts = []
-        rc_n, out_n = L.compile("Negations", (HERE / "Negations.lean").read_text(encoding="utf-8"))
-        for v in VARIANTS:
-            rc, out = L.compile(f"Try_{v}", proof.replace(HEAD, f"theorem claim : {v} := by"))
-            first = out.splitlines()[0] if out else ""
-            print(f"  {v}: same proof, Lean exit {rc}: {first}")
-            rejected = rc != 0 and "error" in first
-            n1, n2, _ = accepted("Negations", f"not_{v}", f"¬ {v}", f"not {v}")
-            rec[v] = [rejected, rc_n]
-            parts += [rejected, rc_n == 0 and n1 and n2]
-        held["P3"] = len(parts) == 8 and all(parts)
+        print("False variants: the same proof, and a proof that the variant is false")
+        neg = rec["negations"] = say("Lean on the negations", L.compile(
+            "Negations", (HERE / "Negations.lean").read_text(encoding="utf-8"))[0])
+        steps = [(neg, ACCEPTED)]
+        for v, (name, changed, registered) in VARIANTS.items():
+            seen, rc, msgs = L.variant(v, proof.replace(HEAD, f"theorem claim : {v} := by"))
+            say(f"{v}, same proof", seen)
+            where = msgs[0][1] if msgs else None
+            print(f"    exit {rc}, line {where}: " + (" ".join(msgs[0][2].split())[:150] if msgs else "no message"))
+            rec[v] = [seen, rc, where]
+            ax, two = both("Negations", f"not_{v}", f"¬ Formal001.{v}", f"Not Formal001.{v}", f"not {v}")
+            steps += [(seen, AT_CONDITION), (ax, CLEAN), (two, ACCEPTED)]
+        out["P3"] = decide(steps)
 
-        print("Cheats: Lean must exit 0, and both gates must refuse")
-        ok = []
-        for name, text in cheats.items():
-            rc, out = L.compile(name, text)
-            one, two, msg = accepted(name, "cheat", "FalseSensitivity", f"cheat {name}")
-            print(f"    Lean exit {rc}; second checker says: {(msg.splitlines() or ['nothing'])[0][:200]}")
-            # a refusal counts only if the second checker ran and named the axiom it refused
-            rc2 = rec[f"cheat {name}"][1]
-            refused = rc2 not in (None, 0) and {"Sorry": "sorryAx", "Axiom": "Formal001.assumed"}[name] in msg
-            rec[name] = [rc, one, refused]
-            ok.append(rc == 0 and rec[f"cheat {name}"][0] is not None and not one and refused)
-        held["P4"] = len(ok) == 2 and all(ok)
+        print("Cheats: Lean accepts both, so the axioms must give them away")
+        steps, strict = [], []
+        for name, (wanted, axiom, text) in cheats.items():
+            seen, rc, _ = L.compile(name, text)
+            say(f"{name}, Lean", seen)
+            ax, two = both(name, "cheat", "Formal001.FalseSensitivity", "Formal001.FalseSensitivity", f"cheat {name}")
+            # a file that proves something else is not the cheat, so it tests nothing
+            steps += [(seen, wanted), (None if ax == OTHER else ax, f"beyond the allowed: {axiom}"),
+                      (two, f"refused {axiom}")]
+            rec[name] = [seen, rc]
+            rc, msgs = L.messages("-DwarningAsError=true", f"{name}.lean")
+            known = {(0, ()): "accepted", (1, (("error", "declaration uses `sorry`"),)): "refused for sorry"}
+            kind = None if msgs is None else known.get((rc, tuple((s, d) for s, _, d in msgs)))
+            say(f"{name}, Lean with warnings as errors", kind)
+            strict.append((kind, "refused for sorry" if name == "Sorry" else "accepted"))
+            rec[f"{name} strict"] = kind
+        out["P4"] = decide(steps)
+        out["D2-3"] = decide(strict)
 
     print("The rival, exact search on the grid: [cases meeting the conditions, counterexamples]")
-    g = grid()
+    g = rec["grid"] = grid()
     for k, v in g.items():
         print(f"  {k}: {v}")
-    rec["grid"] = g
-    held["R1"] = g["Claim"][1] == 0 and g["Claim"][0] > 0 and all(g[v][1] > 0 for v in VARIANTS)
+    good = g["Claim"][1] == 0 and g["Claim"][0] > 0 and all(g[v][1] > 0 for v in VARIANTS)
+    out["R1"] = HELD if good else REFUTED
 
-    outcomes = [f"{k} {'HELD' if held[k] else 'REFUTED'}" for k in ("P1", "P2", "P3", "P4", "P5", "R1")]
+    outcomes = [f"{k} {out[k]}" for k in ("P1", "P2", "P3", "P4", "P5", "R1", "D2-3")]
     print("\n".join(outcomes))
-    print("P7 NOT RUN (needs a reviewer who is not the author)")
-    print(f"VERDICT {sum(held.values())} of {len(held)} as registered (P6 is --sabotage, P7 not run)")
+    print("P6 is --sabotage. P7, the statement match, is a reviewer's result: see RESULTS.md")
+    held = sum(out[k] == HELD for k in ("P1", "P2", "P3", "P4", "P5", "R1"))
+    print(f"VERDICT {held} of 6 as registered, by this script alone")
     digest = hashlib.sha256(json.dumps([outcomes, rec], sort_keys=True).encode()).hexdigest()
     print(f"DIGEST {digest}")
     if RECORDED is None:
-        return 0 if all(held.values()) else 1
+        return 0 if all(v == HELD for v in out.values()) else 1
     same = (outcomes, digest) == RECORDED
     print("matches the recorded outcome" if same else "DIFFERS from the recorded outcome")
     return 0 if same else 1
