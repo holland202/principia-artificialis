@@ -40,10 +40,14 @@ def collect(folder):
                 n = NUMBER.search(url)
                 items.append((n and n.group(1), date and date.group(1), b.splitlines()[0]))
         for number, date, title in items:
+            known = next((r for r in rows if r["id"] == number), None)
             if number is None:
                 other += 1
-            elif number not in [r["id"] for r in rows]:
+            elif known is None:
                 rows.append({"id": number, "date": date, "title": title})
+            elif date and date != known["date"]:  # D1: a page of a later version carries that version's date; the earliest one counts
+                print("  two dates for", number, known["date"], date)
+                known["date"] = min(date, known["date"] or date)
         out["queries"][q], out["without_an_arxiv_number"][q] = rows, other
         out["sha256_of_the_raw_answers"][q] = hashlib.sha256(raw).hexdigest()
         print(q, "results", len(items), "| papers", len(rows), "| without an arXiv number", other)

@@ -5,10 +5,10 @@ A3: 11 papers {'PASS': 11, 'OUT': 0, 'DEFER': 0}
 alphaXiv: distinct 37, in the window 37, numbered before 2611: 0 []
   ExpGuard returned: no | BiDE-Mem returned: no | EVIDENT returned: no, rejected: True
   OUTCOME alphaXiv: INSTRUMENT FAIL
-E1: 18 papers {'PASS': 17, 'OUT': 1, 'DEFER': 0}
+E1: 18 papers {'PASS': 18, 'OUT': 0, 'DEFER': 0}
 E2: 22 papers {'PASS': 19, 'OUT': 3, 'DEFER': 0}
 E3: 15 papers {'PASS': 13, 'OUT': 2, 'DEFER': 0}
-Exa: distinct 54, in the window 48, numbered before 2611: 0 []
+Exa: distinct 54, in the window 49, numbered before 2611: 0 []
   ExpGuard returned: ['E2 place 10 of 22'] | BiDE-Mem returned: no | EVIDENT returned: no, rejected: True
   OUTCOME Exa: CONTROLS PASS
 A0 (no dates asked for): 15 papers, outside the window: 10
@@ -45,10 +45,10 @@ A3: 11 papers {'PASS': 11, 'OUT': 0, 'DEFER': 0}
 alphaXiv: distinct 37, in the window 37, numbered before 2611: 0 []
   ExpGuard returned: no | BiDE-Mem returned: no | EVIDENT returned: no, rejected: True
   OUTCOME alphaXiv: INSTRUMENT FAIL
-E1: 18 papers {'PASS': 17, 'OUT': 1, 'DEFER': 0}
+E1: 18 papers {'PASS': 18, 'OUT': 0, 'DEFER': 0}
 E2: 21 papers {'PASS': 18, 'OUT': 3, 'DEFER': 0}
 E3: 15 papers {'PASS': 13, 'OUT': 2, 'DEFER': 0}
-Exa: distinct 53, in the window 47, numbered before 2611: 0 []
+Exa: distinct 53, in the window 48, numbered before 2611: 0 []
   ExpGuard returned: no | BiDE-Mem returned: no | EVIDENT returned: no, rejected: True
   OUTCOME Exa: INSTRUMENT FAIL
 A0 (no dates asked for): 15 papers, outside the window: 10
@@ -121,6 +121,7 @@ $ python scan.py --list        (inside the window, most often returned first)
 2612.27331 2026-12-16 E3 | Agent Arena: Large-Scale Randomized Controlled Trials for AI Evaluation
 2612.27678 2026-12-17 A1 | Did My Agent Email the Right Person? Auditing Recipients in Redacted Agent Logs
 2612.28372 2026-12-17 A1 | FAIR-ALLOC: A Trajectory-Level Audit of Fairness in Feedback-Driven LLM Multi-Agent Allocation Systems
+2612.28485 2026-12-16 E1 | AgentDiVer: Auditing LLM Agent Execution from a Program-Analysis Perspective
 2612.28569 2026-12-17 E2 | CapProof: Proof-Carrying Authorization for Stateful Tool-Using Agents
 2612.29983 2026-12-18 E2 | Ask Once, Answer Many: Rethinking Shared Memory for Multi-User Agents Across Organizational Silos
 2612.31708 2026-12-18 A3 | Numerical Reproducibility: Run-to-Run Variations in an Exascale Supercomputer
