@@ -119,3 +119,34 @@ every number is equal. GitHub's three runs agree: 34 of 38 were equal byte for b
 The planted faults are not run again: a stricter comparison can only report more, and D1's run had no fault that was tolerated.
 
 **The price.** On a kind of processor nobody has tried, a last digit may differ although nothing is wrong. Then a person looks. That is cheaper than a result that changes unseen.
+
+### D2 results (appended 2026-12-24)
+
+**P9 HELD.** With the new rule and the old records exactly one script is reported, on this machine (`results/refpin_001/d2_old_records.txt`):
+
+```
+DIFFERS note082: line 1
+    record: note082 | replay of the recorded run [run1] | python <version> | librarian 1.13 | crawled 2026-12-05T01:00:47Z
+    output: note082 | replay of the recorded run [run1] | python <version> | librarian 1.14 | crawled 2026-12-05T01:00:47Z
+38 of 39 match their records (38 byte for byte)
+```
+
+With its record renewed, GitHub's runner matches on the first try (commit `673578b`): `39 of 39 match their records (36 byte for byte)`. The three that differ in bytes print the
+Python version or are note055.
+
+**P10 HELD.** The three new cases are reported, the others came out as before, and the broken copy that brings the allowance back is caught.
+
+**Two more gaps, found by reading my own check while I was at it, and closed:**
+
+- The rule that ignores the Python version ignored everything glued to it. `python 3.13.18;P1=True` and `python 3.13.18;P1=False` counted as equal. Now only the version itself is ignored.
+- D1 says that integers in note055 must be equal, and nothing tested it. They were compared rightly; now a case and a broken copy say so.
+
+Now: self-test 26 of 26, broken copies 20 of 20.
+
+**Credit.** Another Claude session (Anthropic, Opus 5.6) found the same gap independently of this one and wrote it down first (`refpin/claude/003` on #183, 11:13 UTC); D2 was registered before I read its
+note. Two sessions of one model agreeing is not independent confirmation.
+
+**What the check still cannot see,** so that nobody has to find it again: what a script writes into files or to stderr; results below 1e-12 in size, such as a very small p-value; a change of up to
+2% in note055; note058; and programs whose name is not `noteNNN_reference.py`.
+
+**Provenance:** as above. SELF-TESTED, x86_64 Linux only.

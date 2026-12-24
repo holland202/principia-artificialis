@@ -1,5 +1,7 @@
   ok    identical: must pass
   ok    another Python version: must pass
+  ok    a release candidate of Python: must pass
+  ok    a verdict glued to the Python version: must be reported
   ok    a last digit that moved by one: must be reported
   ok    a version that moved by 0.01: must be reported
   ok    0.05 that became 0.06: must be reported
@@ -22,4 +24,4 @@
   ok    an empty output, empty record: must be reported
   ok    an output that was not captured: must be reported
   ok    no scripts at all: must be reported
-SELFTEST PASS: 24 of 24
+SELFTEST PASS: 26 of 26

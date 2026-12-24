@@ -26,7 +26,7 @@ ARGS = {"note060": ["--selftest"], "note061": ["."]}  # the same arguments CI pa
 SKIP = {"note058": "it scans live repositories, so its output is not a fixed result"}
 LOOSE = {"note055": Decimal("0.02")}  # it trains a network: its losses moved by 0.6% between two processors, its verdicts did not
 NOISE = Decimal("1e-12")
-VERSION = re.compile(r"\bpython \d+\.\d+\.\d+\S*", re.I)
+VERSION = re.compile(r"\bpython \d+\.\d+\.\d+(?:(?:a|b|rc)\d+)?\+?(?![\w.])", re.I)
 NUM = re.compile(r"(?<![\w.])[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?(?![\w])(?!\.\d)")
 
 
@@ -98,6 +98,8 @@ GOOD = "note x | python 3.13.18 | n=600\nmse 0.925014 at 9.944986e-04\nP1 -> Tru
 CASES = [
     ("identical", ["note001"], {"note001": GOOD}, {"note001": (0, GOOD)}, False),
     ("another Python version", ["note001"], {"note001": GOOD}, {"note001": (0, GOOD.replace("3.13.18", "3.11.9"))}, False),
+    ("a release candidate of Python", ["note001"], {"note001": GOOD}, {"note001": (0, GOOD.replace("3.13.18", "3.15.0rc2+"))}, False),
+    ("a verdict glued to the Python version", ["note001"], {"note001": "python 3.13.18;P1=True\n"}, {"note001": (0, "python 3.13.18;P1=False\n")}, True),
     ("a last digit that moved by one", ["note001"], {"note001": GOOD}, {"note001": (0, GOOD.replace("4986e", "4985e"))}, True),
     ("a version that moved by 0.01", ["note001"], {"note001": "librarian 1.13\n"}, {"note001": (0, "librarian 1.14\n")}, True),
     ("0.05 that became 0.06", ["note001"], {"note001": "p = 0.05\n"}, {"note001": (0, "p = 0.06\n")}, True),

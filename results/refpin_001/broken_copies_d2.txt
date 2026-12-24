@@ -11,10 +11,11 @@
   caught   a different number of lines passes
   caught   an empty output passes
   caught   the Python version is compared
+  caught   whatever is glued to the Python version is ignored
   caught   a missing record passes
   caught   a missing output passes
   caught   a crash passes
   caught   a difference is not reported
   caught   a record without a script passes
   caught   no scripts at all passes
-19 of 19 broken copies caught
+20 of 20 broken copies caught

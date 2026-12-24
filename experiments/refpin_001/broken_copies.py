@@ -19,6 +19,7 @@ COPIES = [
     ("a different number of lines passes", "if len(a) != len(b):", "if False:"),
     ("an empty output passes", "    if not b:\n", "    if False:\n"),
     ("the Python version is compared", 'VERSION.sub("python <version>", t)', "t"),
+    ("whatever is glued to the Python version is ignored", "(?:(?:a|b|rc)\\d+)?\\+?(?![\\w.])", "\\S*"),
     ("a missing record passes", '            bad.append((n, f"no record; make one with --write {n[4:]} and read it"))', "            pass"),
     ("a missing output passes", '            bad.append((n, "no output was captured"))', "            pass"),
     ("a crash passes", "elif outputs[n][0] != 0:", "elif False:"),
