@@ -1,0 +1,6 @@
+PASS F1 true statement proved, no axioms
+PASS F2a false variant rejected
+PASS F2b negation proved, no axioms
+PASS F3 sorry control caught (rc=1, sorryAx listed)
+GATE: PASS (4/4)
+rc=0
