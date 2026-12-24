@@ -1,0 +1,12 @@
+P8 note082_a4.py                      exit 0  03cc484bd7b3643aab6b5b83... as recorded
+P8 note082_a5.py                      exit 0  c35edf45f165d0eff90dab48... as recorded
+P8 note082_a7.py                      exit 0  c377dbe9f2c5bab3c7beddbf... as recorded
+P8 note082_a8.py                      exit 0  aa3f941cd279ea3730f5fa13... as recorded
+P8 note082_a9.py                      exit 0  1610b388ee04be487288085d... as recorded
+P8 note082_a10.py                     exit 0  3ab4a5b0ecda9c1ec2fa5323... as recorded
+P8 note082_a10_c8_run.py              exit 0  a4a59ac02307750893f7d34f... as recorded
+P8 note082_a10_c9_run.py              exit 0  5f64bea17144c1e9e68cc0b3... as recorded
+P8 note082_a10.py --mutants           exit 0  MUTANTS killed 22 of 22    as recorded
+P8 note082_a10_c8_run.py --mutants    exit 0  16 of 16                   as recorded
+P8 note082_a10_c9_run.py --mutants    exit 0  planted defects killed 1... as recorded
+P8 HELD

@@ -198,6 +198,10 @@ function slip(e) {
     file_contains: "reads " + e.check.path + " and needs the exact title",
     api_field: "re-fetches the source's own API and needs the same " + (e.check.field === "tags" ? "licence tag" : "title")}[e.check.type] || "";
   add("p", "", "The check " + what + ".").style.margin = "12px 0 6px";
+  if (st === "RENAMED" && e.because && e.because.obs) {  // the title of today stands in the evidence (note 089 D4)
+    const p = add("p", "", "The authors gave this paper a new title. The one above is the title of an older version.");
+    fetch("library/observations/" + e.because.obs + ".json").then((r) => r.json()).then((o) => { if (sel === e.id) p.append(" Title today: “" + o.value + "”"); }).catch(() => {});
+  }
   why(e, el, row, add);
   finding(e, add);
   const a = add("a", ""); a.href = e.source.url; a.textContent = "Open the source →"; a.rel = "noopener";

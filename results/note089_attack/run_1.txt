@@ -1,0 +1,56 @@
+A1                     UNREACHABLE, door UNREACHABLE, examiner RECONSTRUCTED      expected UNREACHABLE                                  as expected
+A2                     UNREACHABLE, door UNREACHABLE, examiner RECONSTRUCTED      expected UNREACHABLE                                  as expected
+A3                     UNREACHABLE, door UNREACHABLE, examiner RECONSTRUCTED      expected UNREACHABLE                                  as expected
+A4                     UNREACHABLE, door UNREACHABLE, examiner RECONSTRUCTED      expected UNREACHABLE                                  as expected
+A5                     UNREACHABLE, door UNREACHABLE, examiner RECONSTRUCTED      expected PASS/RENAMED/UNREACHABLE                     as expected
+A6                     RENAMED, door REJECT_CHECK_FAILED, examiner RECONSTRUCTED  expected RENAMED                                      as expected
+A6 order               ["Alpha & Beta of Things","Delta of Things"]               expected ["Alpha & Beta of Things","Delta of Things"] as expected
+A7                     UNREACHABLE, door UNREACHABLE, examiner RECONSTRUCTED      expected UNREACHABLE                                  as expected
+A8                     UNREACHABLE, door UNREACHABLE, examiner RECONSTRUCTED      expected UNREACHABLE                                  as expected
+A9 500                 UNREACHABLE, door UNREACHABLE, examiner RECONSTRUCTED      expected UNREACHABLE                                  as expected
+A9 timeout             UNREACHABLE, door UNREACHABLE, examiner RECONSTRUCTED      expected UNREACHABLE                                  as expected
+A10 301                UNREACHABLE, door UNREACHABLE, examiner RECONSTRUCTED      expected UNREACHABLE                                  as expected
+A10 304                UNREACHABLE, door UNREACHABLE, examiner RECONSTRUCTED      expected UNREACHABLE                                  as expected
+A10 400                UNREACHABLE, door UNREACHABLE, examiner RECONSTRUCTED      expected UNREACHABLE                                  as expected
+A10 403                UNREACHABLE, door UNREACHABLE, examiner RECONSTRUCTED      expected UNREACHABLE                                  as expected
+A10 500                UNREACHABLE, door UNREACHABLE, examiner RECONSTRUCTED      expected UNREACHABLE                                  as expected
+A11                    UNREACHABLE, door UNREACHABLE, examiner RECONSTRUCTED      expected FAIL/UNREACHABLE                             as expected
+A12                    UNREACHABLE, door UNREACHABLE, examiner RECONSTRUCTED      expected RENAMED/UNREACHABLE                          as expected
+A13                    UNREACHABLE, door UNREACHABLE, examiner RECONSTRUCTED      expected UNREACHABLE                                  as expected
+A14                    UNREACHABLE, door UNREACHABLE, examiner RECONSTRUCTED      expected UNREACHABLE                                  as expected
+A15 space              PASS, door ADMIT, examiner RECONSTRUCTED                   expected PASS                                         as expected
+A15 entity             PASS, door ADMIT, examiner RECONSTRUCTED                   expected PASS                                         as expected
+A15 cdata              PASS, door ADMIT, examiner RECONSTRUCTED                   expected PASS                                         as expected
+A16                    FAIL, door REJECT_CHECK_FAILED, examiner RECONSTRUCTED     expected PASS/RENAMED/UNREACHABLE                     DIFFERS
+A17                    UNREACHABLE, door UNREACHABLE, examiner RECONSTRUCTED      expected UNREACHABLE                                  as expected
+A18                    RENAMED, door REJECT_CHECK_FAILED, examiner RECONSTRUCTED  expected RENAMED                                      as expected
+B0 honest              RECONSTRUCTED                                              expected RECONSTRUCTED                                as expected
+B1                     MALFORMED                                                  expected MALFORMED                                    as expected
+B2                     MALFORMED                                                  expected MALFORMED                                    as expected
+B3                     MALFORMED                                                  expected MALFORMED                                    as expected
+B4 null                MALFORMED                                                  expected MALFORMED                                    as expected
+B4 number              MALFORMED                                                  expected MALFORMED                                    as expected
+B5 short               MALFORMED                                                  expected MALFORMED                                    as expected
+B5 capitals            MALFORMED                                                  expected MALFORMED                                    as expected
+B6 text                MALFORMED                                                  expected MALFORMED                                    as expected
+B6 true                MALFORMED                                                  expected MALFORMED                                    as expected
+B6 304                 MALFORMED                                                  expected MALFORMED                                    as expected
+B7                     MALFORMED                                                  expected DIVERGENT/MALFORMED                          as expected
+B8                     RECONSTRUCTED                                              expected DIVERGENT/MALFORMED                          DIFFERS
+B9                     DIVERGENT                                                  expected DIVERGENT                                    as expected
+B10 FAIL               DIVERGENT                                                  expected DIVERGENT                                    as expected
+B10 RENAMED            DIVERGENT                                                  expected DIVERGENT                                    as expected
+B11                    RECONSTRUCTED                                              expected DIVERGENT/MALFORMED                          DIFFERS
+B12 (later)            RECONSTRUCTED                                              expected MALFORMED                                    DIFFERS
+C1                     183 arXiv checks in the ledger, 0 not about a paper        expected 0 not about a paper                          as expected
+C2 http                problems []; door ADMIT; after a new title FAIL            expected a known limit: ADMIT, then FAIL              as expected
+C2 max_results         problems []; door ADMIT; after a new title FAIL            expected a known limit: ADMIT, then FAIL              as expected
+C2 order               problems []; door ADMIT; after a new title FAIL            expected a known limit: ADMIT, then FAIL              as expected
+E1                     RENAMED, then UNREACHABLE                                  expected never FRESH                                  as expected
+E2                     after the old title is gone: FAILED                        expected FAILED                                       as expected
+E3                     FAIL under 1.14, RENAMED under 1.15, state RENAMED         expected FAIL, RENAMED, RENAMED                       as expected
+E5                     back under 1.14: FAIL; examiner {"RECONSTRUCTED":3} exit 0 expected all RECONSTRUCTED                            as expected
+E4                     {"Alpha & Beta of Things":"RENAMED","Gamma of Things":"FRESH"} expected the old one RENAMED, the new one FRESH       as expected
+F1 between             approvals 0, check exit 1, nothing decided (code)          expected 0; check not 0; nothing decided              as expected
+F2 after               record exit 0, check exit 0, {"RECONSTRUCTED":764,"UNPINNED":2018}, exit 0 expected 0, 0, nothing but RECONSTRUCTED and UNPINNED as expected
+51 of 55 as expected; DIFFERS: A16, B8, B11, B12 (later)

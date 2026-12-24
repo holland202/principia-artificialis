@@ -1,0 +1,2 @@
+asked at 2026-12-24T08:50:57Z: arXiv:2612.26409: v1 {'size': '69kb'}; v2 {'size': '0kb', 'source_type': 'I'}
+asked at 2026-12-24T08:51:07Z: arXiv:2612.06285: v1 {'size': '1827kb'}; v2 {'size': '1784kb'}
