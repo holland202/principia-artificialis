@@ -1,0 +1,14 @@
+step 500 train_bits_per_token 4.961 501s
+step 1000 train_bits_per_token 4.185 1044s
+step 1500 train_bits_per_token 3.618 1600s
+step 2000 train_bits_per_token 3.375 2141s
+step 2500 train_bits_per_token 3.231 2669s
+step 3000 train_bits_per_token 3.140 3144s
+step 3500 train_bits_per_token 3.076 3605s
+step 4000 train_bits_per_token 2.921 4061s
+step 4500 train_bits_per_token 2.892 4513s
+step 5000 train_bits_per_token 2.992 4961s
+step 5500 train_bits_per_token 2.920 5422s
+step 6000 train_bits_per_token 2.762 5902s
+step 6250 train_bits_per_token 2.730 6127s
+valid bpb (common evaluator) 0.8578
