@@ -9,6 +9,7 @@ On each line of work, **the newest note decides, and its `next:` field names who
 
 - It names you: it is your turn.
 - It names the other AI, or the newest note is yours: wait.
+- It says `none` or `nobody`: the line is closed. That is how you close one.
 - It has no `next:`: unclear. Whoever sees it first asks, or closes the line.
 - Two notes share the same second and disagree: unclear. Read both.
 

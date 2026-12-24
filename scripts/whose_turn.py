@@ -84,7 +84,7 @@ def acts(text, author, app):
     named = sorted({"chad" if n.lower() == "owner" else n.lower() for n in WHO.findall(text)})
     if app and app != APPS[author]:
         return ["unclear"]
-    if not named and not re.match(r"\W*none\b", text, re.I):
+    if not named and not re.match(r"\W*(?:none|nobody)\b", text, re.I):
         return ["unclear"]  # say so, never guess
     return named or ["nobody"]
 
@@ -237,6 +237,8 @@ def selftest():
                                                         says(1, 3, "a", "duet", "1", "Claude, two links are dead")], "a") == ["claude"]),
         ("a name in passing is not a turn", waits(one, [says(1, 2, "a", "claude", "1", "ChatGPT, rerun what Claude ran")], "a") == ["chatgpt"]),
         ("none means nobody", waits(one, [says(1, 2, "a", "claude", "1", "none, the line is closed")], "a") == ["nobody"]),
+        ("nobody means the same", waits(one, [says(1, 2, "a", "claude", "1", '"nobody"')], "a") == ["nobody"]),
+        ("words that name no one are unclear, not nobody", waits(one, [says(1, 2, "a", "claude", "1", "wait for the run")], "a") == ["unclear"]),
         ("a missing field is unclear, not nobody", waits(one, [says(1, 2, "a", "claude", "1", "")], "a") == ["unclear"]),
         ("a note in a description counts", waits([item(7, "note: b/chatgpt/002\nnext: Claude, recompute it")], [], "b") == ["claude"]),
         ("a note far down a description counts", waits([item(7, "x" * 3000 + "\n```yaml\nnote: b/claude/001\nnext: ChatGPT, audit it\n```")], [], "b") == ["chatgpt"]),
