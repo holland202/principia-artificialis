@@ -594,6 +594,7 @@ def p7(X, librarian=None, quiet=False):
 
 PR = "https://github.com/holland202/principia-artificialis/pull/257#issuecomment-1"
 T_PROPOSED, T_SAID, T_NOW = "2026-12-24T00:00:00Z", "2026-12-24T00:20:00Z", "2026-12-24T00:30:00Z"
+T_LATE = "2026-12-27T00:00:00Z"  # after every date that a constructed log holds
 
 
 def approval_shelf(tool=None):
@@ -851,7 +852,7 @@ def p13(quiet=False):
 
 PREDICTIONS = {"P1": lambda: p1(), "P2": lambda: p2(new_examiner()), "P3": lambda: p3(new_examiner()), "P4": lambda: p4(),
                "P5": lambda: p5(new_examiner())[0], "P6": lambda: p6(new_examiner()), "P7": lambda: p7(new_examiner())[0], "P10": lambda: p10(new_examiner())[0], "P11": lambda: p11(new_examiner()),
-               "P12": lambda: p12(new_examiner()), "P13": lambda: p13(), "P16": lambda: p16(new_examiner())[0], "P19": lambda: p19(), "P21": lambda: p21()[0]}
+               "P12": lambda: p12(new_examiner()), "P13": lambda: p13(), "P16": lambda: p16(new_examiner())[0], "P19": lambda: p19(), "P21": lambda: p21()[0], "P22": lambda: p22()[0]}
 
 
 # --------------------------------------------------------------------------------------- P16: clarification K1, my own attacks
@@ -1007,7 +1008,7 @@ def p21(tool=None, quiet=False):
         answers = {PR: real, PR[:-1] + "2": told}
 
         def get(path):
-            return answers[PR[:-1] + path[-1]]
+            return dict(answers[PR[:-1] + path[-1]], html_url=PR[:-1] + path[-1])  # as GitHub does: each comment names its own link
 
         def by_hand(change, link=PR, record=True, first=False):
             """A policy that no approval stands behind, with everything beside it that the tool would write."""
@@ -1039,15 +1040,78 @@ def p21(tool=None, quiet=False):
             second = said(text.strip().splitlines()[-1], created_at="2026-12-25T00:10:00Z", updated_at="2026-12-25T00:10:00Z")
             answers[PR[:-1] + "3"] = second
             assert quiet_main(s.A, ["record", PR[:-1] + "3"], get=get, now="2026-12-25T00:20:00Z")[0] == 0
-            assert quiet_main(s.A, ["check"], get=get)[0] == 0, "two proper approvals must pass"
+            assert quiet_main(s.A, ["check"], get=get, now=T_LATE)[0] == 0, "two proper approvals must pass"
             old = json.loads(read(lib, "policy_log.jsonl").splitlines()[0])
             old.update(at="2026-12-26T00:00:00Z", effective_from="2026-12-26T00:00:00Z")
             write(read(lib, "policy_log.jsonl") + (canon(old) + "\n").encode(), lib, "policy_log.jsonl")
-        code, text = quiet_main(s.A, ["check"], get=get)
+        code, text = quiet_main(s.A, ["check"], get=get, now=T_LATE)
         ok[case] = code == (0 if case == "V0" else 1)
         if not quiet:
             print("P21 %-3s exit %d  %-120s %s" % (case, code, "; ".join(re.sub("[0-9a-f]{56} ", "... ", x) for x in text.strip().splitlines())[:120],
                                                   "as registered" if ok[case] else "DIFFERS"))
+    return all(ok.values()), [n for n in ok if not ok[n]]
+
+
+# ------------------------------------------------------------------------- P22: clarification K6, one approval, used once, in its place
+
+ELSEWHERE = PR.replace("/pull/257#", "/issues/1#")  # another page number, the same comment
+
+
+def p22(tool=None, quiet=False):
+    ok = {}
+    for case in ("V6", "V7", "V8", "V9", "V10", "V11"):
+        s = approval_shelf(tool)
+        lib = s.lib
+        first_line = quiet_main(s.A, ["propose"], now=T_PROPOSED)[1].strip().splitlines()[-1]
+        answers = {"1": said(first_line)}
+
+        def get(path):
+            return dict(answers[path[-1]], html_url=PR[:-1] + path[-1])
+
+        def log():
+            return [json.loads(x) for x in read(lib, "policy_log.jsonl").splitlines()]
+
+        def save_log(rows):
+            write("".join(canon(r) + "\n" for r in rows).encode(), lib, "policy_log.jsonl")
+        code, text = quiet_main(s.A, ["record", ELSEWHERE if case == "V10" else PR], get=get, now=T_NOW)
+        A = log()[0]["id"]
+        if case in ("V6", "V7", "V9", "V11"):  # the owner approves a second proposal
+            write(json.dumps({}).encode(), lib, "mutable.json")
+            line = quiet_main(s.A, ["propose"], now="2026-12-25T00:00:00Z")[1].strip().splitlines()[-1]
+            answers["3"] = said(line, created_at="2026-12-25T00:10:00Z", updated_at="2026-12-25T00:10:00Z")
+            assert quiet_main(s.A, ["record", PR[:-1] + "3"], get=get, now="2026-12-25T00:20:00Z")[0] == 0
+            B, rows = log()[1]["id"], log()
+        late = {"at": "2026-12-26T00:00:00Z", "effective_from": "2026-12-26T00:00:00Z"}
+        if case == "V6":
+            snap = dict(json.loads(read(lib, "policy", A + ".json")), approval_ref=ELSEWHERE)
+            again = sha(canon(snap).encode())
+            write(canon(snap).encode(), lib, "policy", again + ".json")
+            write(canon(dict(json.loads(read(lib, "approvals", A + ".json")), url=ELSEWHERE)).encode(), lib, "approvals", again + ".json")
+            save_log(rows + [dict(rows[0], id=again, **late)])
+        elif case == "V7":
+            save_log([dict(rows[0], **late), rows[1]])
+        elif case == "V9":
+            save_log(rows[:1])
+        if case == "V8":
+            before = tree(lib)
+            code, text = quiet_main(s.A, ["record", PR], get=get, now=T_NOW)
+            ok[case] = code == 1 and tree(lib) == before
+            text = "%s; %d line(s) in the log" % (text.strip(), len(log()))
+        elif case == "V10":
+            other = approval_shelf(tool)
+            quiet_main(other.A, ["propose"], now=T_PROPOSED)
+            quiet_main(other.A, ["record", PR], get=get, now=T_NOW)
+            same = tree(other.lib) == tree(lib)
+            ok[case] = code == 0 and same
+            text = "%s; the same files as with GitHub's own link: %s" % (text.strip(), same)
+        else:
+            code, text = quiet_main(s.A, ["check"], get=get, now=T_LATE)
+            rules = s.L.rule_in_force(T_LATE).snapshot["mutable"]
+            text = "%s rules; %s" % ("B" if rules == {} else "A", text.strip())
+            ok[case] = code == {"V6": 1, "V7": 1, "V9": 0, "V11": 0}[case] and rules == ({} if case == "V11" else DECLARED)
+        if not quiet:
+            print("P22 %-3s exit %d  %-200s %s" % (case, code, "; ".join(re.sub("[0-9a-f]{56}\\b", "...", x) for x in text.splitlines())[:200],
+                                                  "as required" if ok[case] else "DIFFERS"))
     return all(ok.values()), [n for n in ok if not ok[n]]
 
 
