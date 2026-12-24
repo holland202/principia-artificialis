@@ -9,9 +9,9 @@ CI used to run every scripts/noteNNN_reference.py and look at the exit code only
   python scripts/check_reference_outputs.py --write 053     run note053 and replace its record (then read the diff)
   python scripts/check_reference_outputs.py --selftest      planted cases; --sabotage: comparison off, must exit 1
 
-The rule: exit code 0; same number of lines; same text around the numbers; a number with a decimal point may differ by one unit in its
-last printed place (the finer of the two), every other number must be equal. Two numbers below 1e-12 in size are both rounding noise and count as equal. A script
-named in LOOSE may differ by more, for the reason given there. "python X.Y.Z" is read as "python <version>".
+The rule: exit code 0; same number of lines; same text around the numbers; equal numbers. Two numbers below 1e-12 in size are both rounding noise
+and count as equal. A script named in LOOSE may differ by more, for the reason given there. "python X.Y.Z" is read as "python <version>".
+On a kind of processor nobody has tried, a last digit may differ although nothing is wrong: look, then decide.
 A record says that an output has not changed. It does not say that the output is right.
 Exit: 0 all match | 1 something differs, is missing or crashed | 2 wrong usage. Stdlib only.
 """
@@ -36,10 +36,8 @@ def same_number(a, b, share=Decimal(0)):
     if "." not in a or "." not in b:
         return False
     da, db = Decimal(a), Decimal(b)
-    unit = min(Decimal(1).scaleb(da.as_tuple().exponent), Decimal(1).scaleb(db.as_tuple().exponent))
-    if max(abs(da), abs(db)) < NOISE:
-        return True
-    return abs(da - db) <= max(unit, share * max(abs(da), abs(db)))
+    size = max(abs(da), abs(db))
+    return size < NOISE or abs(da - db) <= share * size
 
 
 def compare(record, output, share=Decimal(0)):
@@ -100,12 +98,15 @@ GOOD = "note x | python 3.13.18 | n=600\nmse 0.925014 at 9.944986e-04\nP1 -> Tru
 CASES = [
     ("identical", ["note001"], {"note001": GOOD}, {"note001": (0, GOOD)}, False),
     ("another Python version", ["note001"], {"note001": GOOD}, {"note001": (0, GOOD.replace("3.13.18", "3.11.9"))}, False),
-    ("one unit in the last place", ["note001"], {"note001": GOOD}, {"note001": (0, GOOD.replace("4986e", "4985e"))}, False),
+    ("a last digit that moved by one", ["note001"], {"note001": GOOD}, {"note001": (0, GOOD.replace("4986e", "4985e"))}, True),
+    ("a version that moved by 0.01", ["note001"], {"note001": "librarian 1.13\n"}, {"note001": (0, "librarian 1.14\n")}, True),
+    ("0.05 that became 0.06", ["note001"], {"note001": "p = 0.05\n"}, {"note001": (0, "p = 0.06\n")}, True),
     ("rounding noise", ["note001"], {"note001": "err 3.3e-16\n"}, {"note001": (0, "err 0.0e+00\n")}, False),
     ("small, but not noise", ["note001"], {"note001": "err 3.3e-11\n"}, {"note001": (0, "err 0.0e+00\n")}, True),
     ("a zero that became 0.09", ["note001"], {"note001": "err 0.0e+00\n"}, {"note001": (0, "err 9.0e-02\n")}, True),
     ("1% in note055", ["note055"], {"note055": GOOD}, {"note055": (0, GOOD.replace("0.925014", "0.934"))}, False),
     ("3% in note055", ["note055"], {"note055": GOOD}, {"note055": (0, GOOD.replace("0.925014", "0.953"))}, True),
+    ("an integer in note055", ["note055"], {"note055": GOOD}, {"note055": (0, GOOD.replace("600", "601"))}, True),
     ("a verdict word in note055", ["note055"], {"note055": GOOD}, {"note055": (0, GOOD.replace("True", "False"))}, True),
     ("1% in another script", ["note001"], {"note001": GOOD}, {"note001": (0, GOOD.replace("0.925014", "0.934"))}, True),
     ("a changed number", ["note001"], {"note001": GOOD}, {"note001": (0, GOOD.replace("0.925014", "0.925016"))}, True),

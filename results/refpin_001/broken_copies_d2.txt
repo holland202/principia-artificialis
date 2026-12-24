@@ -1,0 +1,20 @@
+  caught   numbers are never compared
+  caught   one unit in the last place is allowed again
+  caught   integers get the allowance of note055 too
+  caught   noise is compared
+  caught   noise reaches up to 1e-9
+  caught   one number below the noise is enough
+  caught   note055 gets no allowance
+  caught   note055 gets 10%
+  caught   every script gets the allowance of note055
+  caught   text around numbers is ignored
+  caught   a different number of lines passes
+  caught   an empty output passes
+  caught   the Python version is compared
+  caught   a missing record passes
+  caught   a missing output passes
+  caught   a crash passes
+  caught   a difference is not reported
+  caught   a record without a script passes
+  caught   no scripts at all passes
+19 of 19 broken copies caught
