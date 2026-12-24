@@ -48,6 +48,7 @@ h1{font-size:clamp(34px,5vw,52px);font-weight:800}
 .spine.dim{opacity:.12}
 .spine.aging{filter:saturate(.45)}.spine.stale{filter:grayscale(1) brightness(.85)}
 .spine.failed{background:repeating-linear-gradient(45deg,var(--red) 0 3px,transparent 3px 6px),var(--c)}
+.spine:is(.renamed,.drifted,.review_required,.unreachable){background:repeating-linear-gradient(45deg,#c79a2b 0 3px,transparent 3px 6px),var(--c)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--soft);margin:-6px 0 18px}
 .legend i{display:inline-block;width:10px;height:14px;border-radius:2px;margin-right:6px;vertical-align:-2px}
 .slip{position:sticky;top:16px;background:#fbfaf6;color:#1b1a18;padding:22px 20px;font:14px/1.5 "IBM Plex Mono",monospace;filter:drop-shadow(0 12px 18px rgba(0,0,0,.2));border-top:6px solid var(--blue)}
@@ -59,7 +60,7 @@ h1{font-size:clamp(34px,5vw,52px);font-weight:800}
 .slip ol{padding-left:1.2em;margin:8px 0 0;font-size:12.5px}
 .slip .why a{display:block;margin:3px 0 0}
 .stamp{display:inline-block;padding:4px 10px;border:3px solid currentColor;border-radius:6px;font:800 16px/1.1 Archivo,sans-serif;transform:rotate(-2deg);margin:0 0 12px}
-.FRESH{color:var(--blue)}.AGING{color:#8a6a12}.STALE{color:#6d675d}.FAILED,.REJECTED{color:var(--red)}.UNREACHABLE{color:#6d675d}
+.FRESH{color:var(--blue)}.AGING,.RENAMED,.DRIFTED,.REVIEW_REQUIRED{color:#8a6a12}.STALE{color:#6d675d}.FAILED,.REJECTED{color:var(--red)}.UNREACHABLE{color:#6d675d}
 .muted{color:var(--soft);font-size:14px}
 </style>
 <section class="band"><div class="wrap">
@@ -69,7 +70,7 @@ h1{font-size:clamp(34px,5vw,52px);font-weight:800}
   <div class="tools">
     <input id="q" type="search" placeholder="Search titles and claims" aria-label="Search the library">
     <select id="kind" aria-label="Shelf"><option value="">All shelves</option></select>
-    <select id="state" aria-label="State"><option value="">Any state</option><option>FRESH</option><option>AGING</option><option>STALE</option><option>FAILED</option></select>
+    <select id="state" aria-label="State"><option value="">Any state</option></select>
   </div>
   <div class="legend" id="legend"></div>
   <div class="room">
@@ -92,7 +93,7 @@ ol.steps{padding-left:1.2em}ol.steps li{margin:0 0 10px}
 </style>
 <section class="band door-band"><div class="wrap">
   <h2>Turned away at the door</h2>
-  <p class="lede">Every refusal stays on record. Some were planted on purpose to test the librarian: false titles, a wrong licence, a flipped verdict, a model that doesn't exist, checks that could never fail. The rest were real mistakes the librarian caught. The 14 rows from notes 056, 067 and 081 look right on screen, but they are not: the scripts print two spaces before the verdict (<code>P1&nbsp;&nbsp;HELD</code>), and the first crawler squeezed them to one. The librarian compared against the real output and refused them. Their correctly copied versions are on the shelves.</p>
+  <p class="lede">Every refusal stays on record. Some were planted on purpose to test the librarian: false titles, a wrong licence, a flipped verdict, a model that doesn't exist, checks that could never fail. Three references are false on purpose too, and say so in their titles. The rest were real mistakes the librarian caught, with one exception, and there the mistake was the library's own: <a href="https://arxiv.org/abs/2612.22140">arXiv:2612.22140</a> has exactly the title that was refused. What arXiv answered that day was not kept, so the cause is unknown. The 14 rows from notes 056, 067 and 081 look right on screen, but they are not: the scripts print two spaces before the verdict (<code>P1&nbsp;&nbsp;HELD</code>), and the first crawler squeezed them to one. The librarian compared against the real output and refused them. Their correctly copied versions are on the shelves.</p>
   <div class="scroll"><table class="stack"><thead><tr><th>Why</th><th>Claim</th><th>Planted?</th></tr></thead><tbody id="door"></tbody></table></div>
 </div></section>
 
@@ -104,7 +105,7 @@ ol.steps{padding-left:1.2em}ol.steps li{margin:0 0 10px}
       <li><b>Checked.</b> The librarian re-fetches the source or re-runs the code itself. The claim must match.</li>
       <li><b>Proven able to fail.</b> The same check is run with the expected answer altered. If that still passes, the check is worthless and the entry is refused as <i>vacuous</i>.</li>
       <li><b>Shelved, then aged.</b> Freshness halves every 30 days for code and files, every 90 for paper metadata, until the next passing check.</li>
-      <li><b>Never deleted.</b> A failed recheck marks a book <i>failed</i>; a newer entry can replace it. The ledger only grows.</li>
+      <li><b>Never deleted.</b> A failed recheck marks a book <i>failed</i>. For a paper that means arXiv gave another title, usually because the authors renamed it. It says nothing against the paper. A newer entry can replace it. The ledger only grows.</li>
     </ol>
   </div>
   <div>
@@ -130,16 +131,13 @@ let CAT = null, sel = null;
 const now = Date.now();
 const hash = (s) => { let h = 2166136261; for (const ch of s) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 
-function live(e) {  // freshness recomputed against today, exactly as the librarian defines it
-  if (e.superseded_by) return ["SUPERSEDED", null];
-  if (e.state === "REJECTED" || e.state === "QUARANTINE") return [e.state, null];
-  if (e.last_outcome === "FAIL") return ["FAILED", null];
-  if (e.last_outcome === "UNREACHABLE" || e.state === "UNREACHABLE") return ["UNREACHABLE", null];
+function live(e) {  // the librarian's own word for a book. Only its freshness is worked out again for today, as the librarian defines it
+  if (!["FRESH", "AGING", "STALE"].includes(e.state)) return [e.state, null];
   const days = (now - Date.parse(e.last_pass_at)) / 864e5;
   const f = Math.pow(0.5, Math.max(days, 0) / e.half_life_days);
   return [f > 0.5 ? "FRESH" : f > 0.25 ? "AGING" : "STALE", f];
 }
-const shelved = (e) => ["FRESH", "AGING", "STALE", "FAILED"].includes(live(e)[0]);
+const shelved = (e) => e.admitted_at && !["SUPERSEDED", "REJECTED"].includes(e.state);  // a book that could not be checked this week is still on its shelf
 
 function tally() {
   const es = CAT.entries, n = (f) => es.filter(f).length;
@@ -182,7 +180,8 @@ function slip(e) {
   const el = $("#slip"); el.textContent = "";
   const add = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text !== undefined) x.textContent = text; el.appendChild(x); return x; };
   add("h4", "", "CATALOGUE SLIP · " + e.id);
-  add("div", "stamp " + st, st);
+  add("div", "stamp " + st, st.replace("_", " "));
+  if (st === "FAILED" && e.kind === "paper") add("p", "", "Not a verdict on the paper: at the last check, arXiv gave another title than the one below. Authors may rename their papers.").style.margin = "0 0 12px";
   add("div", "claim", e.claim);
   const row = (a, b) => { const r = add("div", "row"); const s1 = document.createElement("span"); s1.textContent = a; const i = document.createElement("i"); const s2 = document.createElement("b"); s2.textContent = b; r.append(s1, i, s2); };
   row("Shelf", e.kind);
@@ -220,7 +219,7 @@ function why(e, el, row, add) {  // the rule, the evidence and the approval behi
 }
 
 function door() {
-  const rej = CAT.entries.filter((e) => e.state === "REJECTED" || e.state === "UNREACHABLE");
+  const rej = CAT.entries.filter((e) => e.state === "REJECTED" || (e.state === "UNREACHABLE" && !shelved(e)));
   rej.sort((a, b) => (a.planted ? 1 : 0) - (b.planted ? 1 : 0) || a.id.localeCompare(b.id));
   const tb = $("#door"); tb.textContent = "";
   for (const e of rej) {
@@ -234,7 +233,7 @@ function door() {
 
 function legend() {
   $("#legend").innerHTML = SHELVES.map(([k, l, c]) => `<span><i style="background:${c}"></i>${l.split(" (")[0]}</span>`).join("")
-    + `<span>Faded colour = aging · grey = stale · red hatching = failed re-check</span>`;
+    + `<span>Faded colour = aging · grey = stale · red hatching = failed re-check · yellow hatching = something else, see its slip</span>`;
   for (const [k, l] of SHELVES) { const o = document.createElement("option"); o.value = k; o.textContent = l; $("#kind").appendChild(o); }
 }
 
@@ -246,6 +245,7 @@ for (const b of document.querySelectorAll("[data-copy]")) b.addEventListener("cl
 legend();
 fetch("library/catalog.json").then((r) => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then((c) => {
   CAT = c; tally(); draw(); door();
+  for (const st of new Set(CAT.entries.filter(shelved).map((e) => live(e)[0]))) { const o = document.createElement("option"); o.value = st; o.textContent = st.replace("_", " "); $("#state").appendChild(o); }
   const first = CAT.entries.find((e) => e.kind === "finding" && shelved(e)) || CAT.entries.find(shelved);
   if (first) { sel = first.id; slip(first); draw(); }
 }).catch((e) => { $("#tally").innerHTML = ""; const d = document.createElement("div"); d.textContent = "The catalogue could not be loaded (" + e.message + ")."; $("#tally").appendChild(d); });
