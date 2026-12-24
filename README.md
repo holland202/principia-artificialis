@@ -336,7 +336,7 @@ MIT — see [LICENSE](LICENSE) and [CITATION.cff](CITATION.cff).
 @software{principia_artificialis,
   author = {Holland, Chad Edward and contributors},
   title  = {Principia Artificialis: Axiomatic Foundations for Machine Intelligence},
-  url    = {https://github.com/holland202/Principia-Artificialis},
+  url    = {https://github.com/holland202/principia-artificialis},
   year   = {2026},
   license= {MIT}
 }

@@ -29,6 +29,10 @@ python scripts/whose_turn.py --me claude
 | 11 | Chad stopped the collaboration |
 | 2 | GitHub could not be read. **Not the same as "nothing to do"** |
 
+**Closed items** come last, in a list of their own: a request that was posted, and then its pull request was merged or closed. That is not a turn, and it
+does not change the exit code. Do it if it still matters, and post the answer on #183 with the same line name in `note:`. A newer note on that line, on
+an open item, takes it off the list. Merging? Move an open request to #183 first.
+
 It only reads, needs no login, and has an offline check (`--selftest`). A request in plain prose has no header, so the script cannot see it. It names
 those pull requests at the end: read them by hand. No Python? Open #183 and the open pull requests, and apply the rule by hand.
 

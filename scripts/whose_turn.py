@@ -6,11 +6,12 @@
   python scripts/whose_turn.py --selftest      offline check of the rules below
 
 The rule: on each line of work the newest note decides, and its `next:` field names who acts. Notes start with
-`note: <line>/<claude|chatgpt|duet>/<number>` (Duet may write `note: duet/<number>`) and sit in comments or in a pull request's description. Closed items
-are skipped. A request in plain prose has no header and is not seen: those pull requests are listed by number at the end.
+`note: <line>/<claude|chatgpt|duet>/<number>` (Duet may write `note: duet/<number>`) and sit in comments or in a pull request's description. A closed
+item gives nobody a turn, but a request whose newest note sits on one is listed after the turns: it was posted, and then the item was merged or closed.
+It never changes the exit code. A newer note on the same line, on an open item, takes it off that list. A request in plain prose has no header and is not seen: those pull requests are listed by number at the end.
 
 COLLAB STOP alone on a line of any comment stops everything until that comment is deleted. It never expires, and closing or merging the item it stands on
-does not lift it. All comments are therefore read each time, seven requests today. If one page cannot be read, the answer is exit 2, not silence.
+does not lift it. All comments are therefore read each time, and all items. If one page cannot be read, the answer is exit 2, not silence.
 
 exit 0: something waits on you (or the self-test passed) | 10: nothing waits on you | 11: Chad stopped the collaboration (with the link)
 exit 2: GitHub could not be read. That is never "nothing to do" (1: the self-test failed)
@@ -123,6 +124,12 @@ def turns(items, comments):
     return stops, sorted(rows, key=lambda r: r["at"], reverse=True), sorted(set(open_items) - noted), visitors
 
 
+def left_behind(items, closed, comments):
+    """Lines whose newest note, over open and closed items together, sits on a closed one. Not turns: the item may be finished for good."""
+    still_open = {i["number"] for i in items}  # an item that closes between the two reads is in both lists, and counts as open
+    return [r for r in turns(items + closed, comments)[1] if r["number"] not in still_open]
+
+
 def get(repo, path):
     request = urllib.request.Request(f"https://api.github.com/repos/{repo}/{path}", headers={"User-Agent": "whose-turn"})
     if os.environ.get("GITHUB_TOKEN"):
@@ -155,6 +162,18 @@ def show(rows, me):
         print(f"\n{len(rows)} waiting on {me}" + ("" if rows else ". " + idle(me)))
 
 
+def show_late(late, me):
+    """Requests on closed items: by name only. The unclear ones are counted, so that nothing is dropped without a word."""
+    asked = [r for r in late if (me in r["waits_on"] if me else set(r["waits_on"]) - {"unclear", "nobody"})]
+    unclear = sum("unclear" in r["waits_on"] for r in late)
+    if asked:
+        print("\nOn a closed item, and not answered on that line since. Not a turn: do it if it still matters, and post the answer on #183.")
+        for r in sorted(asked, key=lambda r: r["at"], reverse=True):
+            print(f"  {r['line']}  #{r['number']}  asks {', '.join(r['waits_on'])}, {r['at'][:16]}Z: {r['next'][:160]}\n    {r['url']}")
+    if unclear and me != "duet":
+        print(f"\n{unclear} more on closed items name nobody.")
+
+
 def mine(rows, me):
     return [r for r in rows if me in r["waits_on"] or ("unclear" in r["waits_on"] and me != "duet")]
 
@@ -176,6 +195,17 @@ def selftest():
     def waits(items, comments, line):
         return next((r["waits_on"] for r in turns(items, comments)[1] if r["line"] == line), None)
 
+    def behind(items, closed, comments):
+        return [r["line"] for r in left_behind(items, closed, comments)]
+
+    def printed(comments, me, closed):
+        """The exit code, and what is printed, when item 9 is closed and item 1 is open."""
+        def read(repo, path):
+            return [] if repo != REPOS[0] else one if "state=open" in path else closed if "state=closed" in path else comments
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            return look(read, me), out.getvalue()
+
     def code(body, me="claude", broken=(), extra=()):
         """The exit code when the hub holds one comment with this body. broken: paths that cannot be read. extra: more comments."""
         def read(repo, path):
@@ -185,7 +215,7 @@ def selftest():
                 return []
             if "since" in path:
                 raise AssertionError("a stop must not expire, so comments are read without a time limit")
-            return [item(1)] if "state=open" in path else [{**says(1, 2, "a", "chatgpt", "1", ""), "body": body}, *extra]
+            return [item(1)] if "state=open" in path else [] if "state=closed" in path else [{**says(1, 2, "a", "chatgpt", "1", ""), "body": body}, *extra]
         with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             return look(read, me)
 
@@ -193,6 +223,8 @@ def selftest():
     one = [item(1)]
     ours = says(1, 2, "a", "claude", "1", "ChatGPT, audit it")
     twin = {**says(1, 2, "a", "chatgpt", "1", "Claude, fix it"), "html_url": "twin"}  # the same second as ours
+    lost = says(9, 3, "z", "claude", "1", "ChatGPT, audit it")
+    here = says(1, 2, "a", "chatgpt", "1", "Claude, test it")
     checks = [
         ("the other names you: your turn", waits(one, [says(1, 2, "a", "claude", "001", "ChatGPT, audit it")], "a") == ["chatgpt"]),
         ("your reply passes the turn back", waits(one, [says(1, 2, "a", "claude", "001", "ChatGPT, audit it"),
@@ -258,6 +290,17 @@ def selftest():
         ("unclear lines reach both AIs", len(mine([{"waits_on": ["unclear"]}, {"waits_on": ["chad"]}], "claude")) == 1),
         ("but not Duet, which only gets what names it", len(mine([{"waits_on": ["unclear"]}, {"waits_on": ["duet"]}], "duet")) == 1),
         ("with nothing waiting, Duet gets its own list and not the Queue", "Small tasks" in idle("duet") and "Queue" not in idle("duet") and "Queue" in idle("claude")),
+        ("a request on a closed item is left behind, and found", behind(one, [item(9)], [here, lost]) == ["z"]),
+        ("one in the description of a closed item too", behind(one, [item(9, "note: y/claude/1\nnext: ChatGPT, audit it")], [here]) == ["y"]),
+        ("one answered later on an open item is not", behind(one, [item(9)], [lost, says(1, 4, "z", "chatgpt", "1", "Claude, fix it")]) == []),
+        ("nor when only the open item speaks", behind(one, [item(9)], [here]) == []),
+        ("an item in both lists is open", behind([item(1), item(9)], [item(9)], [lost]) == []),
+        ("the one it asks sees it, and still has no turn: exit 10", [(c, "z  #9  asks chatgpt" in t) for c, t in [printed([here, lost], "chatgpt", [item(9)])]] == [(10, True)]),
+        ("the other one does not see it", [(c, "z  #9" in t) for c, t in [printed([here, lost], "claude", [item(9)])]] == [(0, False)]),
+        ("without a name everybody's are listed", "z  #9  asks chatgpt" in printed([here, lost], None, [item(9)])[1]),
+        ("closed ones that name nobody are counted", "1 more on closed items name nobody" in printed([here, says(9, 3, "z", "claude", "1", "")], "claude", [item(9)])[1]),
+        ("the closed items cannot be read: exit 2", code(note, broken=["state=closed"]) == 2),
+        ("a stop is obeyed all the same", code("COLLAB STOP", broken=["state=closed"]) == 11),
     ]
     for name, ok in checks:
         print(f"  {'ok  ' if ok else 'FAIL'} {name}")
@@ -268,13 +311,16 @@ def selftest():
 
 def look(read, me):
     """read(repo, path) gives a list. Prints the answer and returns the exit code. A stop that was seen beats everything, a failed read included."""
-    stops, rows, silent, visitors, trouble = [], [], [], [], ""
+    stops, rows, silent, visitors, late, trouble = [], [], [], [], [], ""
     try:
         for repo in REPOS:
             short = "" if repo == REPOS[0] else repo.split("/")[1]
-            halt, found, quiet, others = turns(read(repo, "issues?state=open"), read(repo, "issues/comments"))
+            items, comments = read(repo, "issues?state=open"), read(repo, "issues/comments")
+            halt, found, quiet, others = turns(items, comments)
             stops += halt
+            behind = left_behind(items, read(repo, "issues?state=closed"), comments)  # after the stops, so that a stop beats a failed read here
             rows += [dict(r, line=f"{short}: {r['line']}" if short else r["line"]) for r in found]
+            late += [dict(r, line=f"{short}: {r['line']}" if short else r["line"]) for r in behind]
             silent += [f"{short}#{n}" for n in quiet]
             visitors += others
             if not found and not short:
@@ -294,6 +340,7 @@ def look(read, me):
         print(f"\nNot a turn, because another account posted it: {' '.join(visitors)}")
     if silent:
         print(f"\nNot judged, because no note with a header is there: {' '.join(silent)}. Read those by hand.")
+    show_late(late, me)
     return 0 if rows else 10
 
 
