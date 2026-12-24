@@ -1,0 +1,55 @@
+======================================================================
+kx_synth v2 -- can geometry predict marginal compute value?
+======================================================================
+
+generating 40 graphs (labels exact, not sampled)...
+  40 graphs, 9,994 nodes, 9 features (region one-hot EXCLUDED from Z)
+  split by graph: 34 train / 6 val (8,590 / 1,404 nodes)
+
+training Z -> eta ...
+    epoch   1  val MSE 3.780614e-02
+    epoch  10  val MSE 6.292697e-03
+    epoch  20  val MSE 3.738627e-03
+    epoch  30  val MSE 2.657631e-03
+    epoch  40  val MSE 2.065633e-03
+    epoch  50  val MSE 1.688198e-03
+    epoch  60  val MSE 1.427080e-03
+    epoch  70  val MSE 1.246322e-03
+    epoch  80  val MSE 1.113955e-03
+
+evaluating matched-budget allocation on held-out graphs...
+
+--- coupled (held-out graphs) ---
+    uniform    mean loss 0.019010   vs uniform +0.0000
+    curvature  mean loss 0.425836   vs uniform -21.4006
+    pred       mean loss 0.031904   vs uniform -0.6783
+    shuffled   mean loss 0.076875   vs uniform -3.0439
+    oracle     mean loss 0.000000   vs uniform +1.0000
+--- decoupled ---
+    uniform    mean loss 0.054212   vs uniform +0.0000
+    pred       mean loss 0.072421   vs uniform -0.3359
+    oracle     mean loss 0.001034   vs uniform +0.9809
+
+--- harness gates ---
+    H1  PASS
+    H2  PASS   (worst spread 0.11% of budget)
+    H3  PASS
+    H4  PASS
+    H5  PASS
+
+======================================================================
+REGISTERED PREDICTIONS
+======================================================================
+P0 anti-vacuity   PASS  oracle +1.0000 (>+0.10), shuffled -3.0439 (<=+0.02)
+P1 (WEAK)         PASS  eta MSE 1.1140e-03 vs global-mean 3.7117e-03
+     ^ this is the test the draft proposed. v1 already passed its
+       analogue (rho=+0.1480 after note054's tie fix; +0.117 before) and still lost the allocation.
+P2 THE TEST       FAIL  pred vs uniform -0.6783 (bar >+0.10)
+P3 null decoupled FAIL  -0.3359 (bar |.|<0.02)
+
+   v1 curvature arm, same harness: -21.4006
+   leakage diagnostic -- WITH region one-hot: 1.0668e-03 vs 1.1140e-03 without
+   (a large gap means region encodes the label; that is why it is
+    excluded from Z, not why it is a finding)
+
+P4 UNRUN: Ollivier-Ricci, and a non-synthetic graph family.

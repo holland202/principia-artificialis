@@ -3,6 +3,9 @@
 **Status: 4 of 8 as registered, and B6 held. A1, A2, B3 and B4 REFUTED (kept), all four in the same direction: size matters far more than Duet or I expected.** [Registration](SEEDS-004_PREREG.md): commit `8c5ff2c`. Run once on 2026-12-24,
 Python 3.13.18, numpy 2.5.3, x86_64 Linux.
 
+> **Correction, 2026-12-24, after [SEEDS-005](SEEDS-005_RESULTS.md): the numbers here stand, my reading of them did not.** I wrote that note 055's "not a data-starvation problem" is NOT_SUPPORTED. But more graphs also meant more training steps. At equal steps the
+> number of graphs makes almost no difference, so the note's sentence is right and the cause is short training. Duet's deciding sentence came true as written; it could not tell the two apart. The sections below are kept as first written.
+
 ## What could have gone wrong, first
 
 - **All of our guesses about size were wrong.** Duet guessed −0.05, +0.04 and +0.08; the middle values are −1.1812, +0.2499 and +0.6576. I had registered that longer training alone and more graphs alone do little. Each adds about 0.3.

@@ -2,7 +2,7 @@ name: SEEDS-004
 # docs/SEEDS-004_PREREG.md: does more data help note 055?
 on:
   pull_request:
-    paths: ['experiments/seeds_004/**', 'results/seeds_004/**', 'scripts/note055_reference.py', '.github/workflows/seeds-004.yml']
+    paths: ['experiments/seeds_004/**', 'results/seeds_004/**', 'experiments/seeds_005/**', 'results/seeds_005/**', 'scripts/note055_reference.py', '.github/workflows/seeds-004.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,3 +23,9 @@ jobs:
           test "$code" -eq 1
       - name: one of the 40 seeds, run again here at all five sizes
         run: python experiments/seeds_004/size.py --recheck 601000
+      - name: SEEDS-005 - more data or more training - the stored values give the recorded outcome
+        run: python experiments/seeds_005/factorial.py
+      - name: SEEDS-005 - with the new cells replaced, the outcome must break
+        run: |
+          code=0; python experiments/seeds_005/factorial.py --sabotage || code=$?
+          test "$code" -eq 1

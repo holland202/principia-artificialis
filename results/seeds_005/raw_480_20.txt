@@ -1,0 +1,49 @@
+======================================================================
+kx_synth v2 -- can geometry predict marginal compute value?
+======================================================================
+
+generating 480 graphs (labels exact, not sampled)...
+  480 graphs, 117,288 nodes, 9 features (region one-hot EXCLUDED from Z)
+  split by graph: 408 train / 72 val (98,782 / 18,506 nodes)
+
+training Z -> eta ...
+    epoch   1  val MSE 4.470106e-03
+    epoch  10  val MSE 6.335123e-04
+    epoch  20  val MSE 3.201044e-04
+
+evaluating matched-budget allocation on held-out graphs...
+
+--- coupled (held-out graphs) ---
+    uniform    mean loss 0.016460   vs uniform +0.0000
+    curvature  mean loss 0.413374   vs uniform -24.1143
+    pred       mean loss 0.023756   vs uniform -0.4433
+    shuffled   mean loss 0.068390   vs uniform -3.1550
+    oracle     mean loss 0.000000   vs uniform +1.0000
+--- decoupled ---
+    uniform    mean loss 0.053271   vs uniform +0.0000
+    pred       mean loss 0.067187   vs uniform -0.2612
+    oracle     mean loss 0.001225   vs uniform +0.9770
+
+--- harness gates ---
+    H1  PASS
+    H2  PASS   (worst spread 0.15% of budget)
+    H3  PASS
+    H4  PASS
+    H5  PASS
+
+======================================================================
+REGISTERED PREDICTIONS
+======================================================================
+P0 anti-vacuity   PASS  oracle +1.0000 (>+0.10), shuffled -3.1550 (<=+0.02)
+P1 (WEAK)         PASS  eta MSE 3.2010e-04 vs global-mean 3.6708e-03
+     ^ this is the test the draft proposed. v1 already passed its
+       analogue (rho=+0.1480 after note054's tie fix; +0.117 before) and still lost the allocation.
+P2 THE TEST       FAIL  pred vs uniform -0.4433 (bar >+0.10)
+P3 null decoupled FAIL  -0.2612 (bar |.|<0.02)
+
+   v1 curvature arm, same harness: -24.1143
+   leakage diagnostic -- WITH region one-hot: 2.5903e-04 vs 3.2010e-04 without
+   (a large gap means region encodes the label; that is why it is
+    excluded from Z, not why it is a finding)
+
+P4 UNRUN: Ollivier-Ricci, and a non-synthetic graph family.
