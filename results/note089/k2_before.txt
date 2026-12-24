@@ -1,0 +1,42 @@
+P3 re-check  examiner 7: {"RECONSTRUCTED":19}; exit 0
+P3 door      examiner 7: {"RECONSTRUCTED":19}; exit 0
+P3 R0   re-check PASS         door ADMIT                librarian 1.14: PASS  as registered
+P3 R1   re-check RENAMED      door REJECT_CHECK_FAILED  librarian 1.14: FAIL  as registered
+P3 R2   re-check PASS         door ADMIT                librarian 1.14: PASS  as registered
+P3 R3   re-check RENAMED      door REJECT_CHECK_FAILED  librarian 1.14: FAIL  as registered
+P3 R4   re-check PASS         door ADMIT                librarian 1.14: PASS  as registered
+P3 R5   re-check FAIL         door REJECT_CHECK_FAILED  librarian 1.14: FAIL  as registered
+P3 R6   re-check FAIL         door REJECT_CHECK_FAILED  librarian 1.14: FAIL  as registered
+P3 R7   re-check RENAMED      door REJECT_CHECK_FAILED  librarian 1.14: FAIL  as registered
+P3 R8   re-check RENAMED      door REJECT_CHECK_FAILED  librarian 1.14: FAIL  as registered
+P3 R9   re-check RENAMED      door REJECT_CHECK_FAILED  librarian 1.14: FAIL  as registered
+P3 R10  re-check FAIL         door REJECT_CHECK_FAILED  librarian 1.14: FAIL  as registered
+P3 R11  re-check RENAMED      door REJECT_CHECK_FAILED  librarian 1.14: FAIL  as registered
+P3 R12  re-check UNREACHABLE  door UNREACHABLE          librarian 1.14: FAIL  as registered
+P3 R13  re-check UNREACHABLE  door UNREACHABLE          librarian 1.14: PASS  as registered
+P3 R14  re-check UNREACHABLE  door UNREACHABLE          librarian 1.14: FAIL  as registered
+P3 R15  re-check UNREACHABLE  door UNREACHABLE          librarian 1.14: FAIL  as registered
+P3 R16  re-check UNREACHABLE  door UNREACHABLE          librarian 1.14: FAIL  as registered
+P3 R17  re-check FAIL         door REJECT_CHECK_FAILED  librarian 1.14: FAIL  DIFFERS
+P3 R18  re-check FAIL         door REJECT_CHECK_FAILED  librarian 1.14: PASS  DIFFERS
+P3 REFUTED
+P5 runs of P1 to P4 that examiner 7 rebuilds in full: 2 of 2
+P5 V1   FAIL       with that evidence: DIVERGENT     exit 1; its honest twin RENAMED: RECONSTRUCTED exit 0   as registered
+P5 V2   RENAMED    with that evidence: MALFORMED     exit 1; its honest twin RENAMED: RECONSTRUCTED exit 0   as registered
+P5 V3   PASS       with that evidence: MALFORMED     exit 1; its honest twin PASS: RECONSTRUCTED exit 0   as registered
+P5 V4   PASS       with that evidence: DIVERGENT     exit 1; its honest twin PASS: RECONSTRUCTED exit 0   as registered
+P5 V5   FAIL       with that evidence: DIVERGENT     exit 1; its honest twin RENAMED: RECONSTRUCTED exit 0   as registered
+P5 V6   RENAMED    with that evidence: DIVERGENT     exit 1; its honest twin FAIL: RECONSTRUCTED exit 0   as registered
+P5 V7   RENAMED    with that evidence: DIVERGENT     exit 1; its honest twin PASS: RECONSTRUCTED exit 0   as registered
+P5 V8   FAIL       with that evidence: DIVERGENT     exit 1; its honest twin PASS: RECONSTRUCTED exit 0   as registered
+P5 V9   RENAMED    with that evidence: MALFORMED     exit 1; its honest twin RENAMED: RECONSTRUCTED exit 0   as registered
+P5 V10  ADMIT      with that evidence: DIVERGENT     exit 1; its honest twin REJECT_CHECK_FAILED: RECONSTRUCTED exit 0   as registered
+P5 V11  PASS       with that evidence: DIVERGENT     exit 1; its honest twin PASS: RECONSTRUCTED exit 0   as registered
+P5 V12  FAIL       with that evidence: RECONSTRUCTED exit 0; its honest twin PASS: RECONSTRUCTED exit 0   DIFFERS, wanted DIVERGENT
+P5 VR   FAIL       with that evidence: RECONSTRUCTED exit 0; its honest twin RENAMED: RECONSTRUCTED exit 0   as registered
+P5 REFUTED
+P11 the page and the librarian agree on 8 of 11 states; DRIFTED shown as FRESH; RENAMED shown as FRESH; REVIEW_REQUIRED shown as FRESH
+P11 REFUTED
+P12 under librarian 1.14: {"FAIL":6,"PASS":173}; after a second approval, under 1.15: {"PASS":173,"RENAMED":6}; examiner 7: {"RECONSTRUCTED":358}; exit 0
+P12 HELD
+VERDICT 1 of 4 as registered (P7's older digests: --older; P8 is the live run; P9 and P10 NOT RUN)

@@ -1,4 +1,4 @@
-note082 | replay of the recorded run [run1] | python 3.13.18 | librarian 1.14 | crawled 2026-12-05T01:00:47Z
+note082 | replay of the recorded run [run1] | python 3.13.18 | librarian 1.15 | crawled 2026-12-05T01:00:47Z
   candidates by kind: {"dataset": 17, "fact": 5, "finding": 14, "model": 29, "note": 58, "paper": 60}
   hf items without a license tag (skipped): {"dataset": 13, "model": 1}
   crawler estate candidates  77  admitted  63  rejected  14  unreachable   0

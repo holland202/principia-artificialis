@@ -32,6 +32,7 @@ OLD_LIBRARIAN = "28d40c6e51cd60c99591eab04203cd64f3f8d30fa57ba6760aa42c1eb94bdaf
 OLD_EXAMINER = "6ae8dc7acc7a6025c883e00c78ce37a9f4fdeeefb4062301df9989d4cc24b3ec"
 EVENTS, LEDGER_SHA = 2018, "64774534383056f275d5eaec3eb12af4b9f3fe039e0f6eed529627aea4d96e24"
 OLD_BOUNDARY = 1491
+CODE = "bae7e1b"  # librarian 1.14, examiner 6, approve.py and field table 3: the code this note's results are about. None: the code as it stands
 CHAD = "Chad Holland"
 LINK = "https://example.invalid/stand-in"
 T_APPROVED, T_LOGGED, T_RUN = "2026-12-24T00:00:00Z", "2026-12-24T00:10:00Z", "2026-12-24T01:00:00Z"
@@ -64,9 +65,19 @@ def git(spec, want=None):
     return b
 
 
-def edited(source, edits):
+def source(*parts):
+    """A file of library/ from the commit named by CODE, or as it stands now (note089 K1.3)."""
+    return git("%s:library/%s" % (CODE, "/".join(parts))) if CODE else read(LIB, *parts)
+
+
+def table():
+    """Where the field table stands that approve.py names."""
+    return "schema", re.search(rb'"(note082_fields_\d+\.json)"', source("approve.py")).group(1).decode()
+
+
+def edited(raw, edits):
     """Source text with each edit's text replaced; an edit that does not fit is an error, never a silent no-op."""
-    text = source.decode("utf-8")
+    text = raw.decode("utf-8")
     for old, new in edits:
         assert text.count(old) == 1, "planted defect does not fit: %r stands %d times" % (old[:70], text.count(old))
         text = text.replace(old, new)
@@ -113,7 +124,7 @@ class Shelf:
     def __init__(self, ledger=b"", boundary=0, librarian=None, mutable=None):
         self.root = tempfile.mkdtemp(prefix="shelf_", dir=SCRATCH)
         self.lib = os.path.join(self.root, "library")
-        self.code = librarian if librarian is not None else read(LIB, "librarian.py")
+        self.code = librarian if librarian is not None else source("librarian.py")
         write(self.code, self.lib, "librarian.py")
         write(json.dumps(DECLARED if mutable is None else mutable).encode(), self.lib, "mutable.json")
         write(ledger, self.lib, "ledger.jsonl")
@@ -242,7 +253,7 @@ def p1():
 
 
 def new_examiner():
-    return from_source(read(LIB, "examiner.py"), "examiner")
+    return from_source(source("examiner.py"), "examiner")
 
 
 def p2(X, librarian=None, quiet=False):
@@ -350,7 +361,7 @@ def small_shelf(librarian=None, more=None, mutable=None):
     where the file is gone, the page is gone, a number moved and a line is printed twice; a new candidate that supersedes an
     old one; one on a machine without network."""
     cands = dict(SMALL, **(more or {}))
-    M = from_source(read(LIB, "librarian.py"), "librarian") if librarian is None else from_source(librarian, "librarian")
+    M = from_source(source("librarian.py"), "librarian") if librarian is None else from_source(librarian, "librarian")
     raw = b"".join((canon(e) + "\n").encode() for e in quarantine(M, cands))
     s = Shelf(raw, 0, librarian, mutable).approve(mutable=SMALL_DECLARED)
     made = [s.full_run(ANSWERS, "2026-12-24T01:00:00Z"), s.full_run(LATER, "2026-12-24T02:00:00Z")]
@@ -411,7 +422,7 @@ def p7_honest(X, librarian=None, quiet=False):
 def p7_unstorable(X, librarian=None, quiet=False):
     """D2's own case: the page answers with a number that JSON cannot write. 1.13 would admit it on a match in memory."""
     odd = {"number": candidate("paper", "number", {"type": "api_field", "url": NAN, "field": "x", "equals": "nan"})}
-    M = from_source(read(LIB, "librarian.py"), "librarian")
+    M = from_source(source("librarian.py"), "librarian")
     s = Shelf(b"".join((canon(e) + "\n").encode() for e in quarantine(M, odd)), 0, librarian).approve()
     answer = {"api_field:" + NAN: {"status": 200, "sha256": sha(b"NaN"), "value": float("nan")}}
     made = s.full_run(answer)
@@ -602,9 +613,9 @@ def approval_shelf(tool=None):
     s = Shelf(ledger_as_registered(), OLD_BOUNDARY)
     s.contract["code_allowlist"] = []
     s.save_contract()
-    write(read(LIB, "examiner.py"), s.lib, "examiner.py")
-    write(read(LIB, "schema", "note082_fields_3.json"), s.lib, "schema", "note082_fields_3.json")
-    write(tool or read(LIB, "approve.py"), s.lib, "approve.py")
+    write(source("examiner.py"), s.lib, "examiner.py")
+    write(source(*table()), s.lib, *table())
+    write(tool or source("approve.py"), s.lib, "approve.py")
     sys.modules["librarian"] = s.L  # the tool imports the librarian that stands beside it
     s.A = module(os.path.join(s.lib, "approve.py"), "approve")
     s.A.L = s.L
@@ -659,7 +670,7 @@ def a_cases(name):
         "A15": (said(line), PR.replace("principia-artificialis", "vacuity_lint.py"), None, 1, "not a link"),
         "A16": (said(line + " for papers only"), PR, None, 1, "nothing else"),
         "A17": (said(line), PR, change(("examiner.py",)), 1, "examiner_sha256"),
-        "A17t": (said(line), PR, change(("schema", "note082_fields_3.json")), 1, "table_sha256"),
+        "A17t": (said(line), PR, change(table()), 1, "table_sha256"),
     }
 
 
@@ -781,7 +792,7 @@ def p12(X, librarian=None, quiet=False):
     """Stops a full run of the small shelf before its 1st, 2nd, ... write (every write and every rename)."""
     ok, stops, whole = True, 0, None
     while True:
-        s = Shelf(b"".join((canon(e) + "\n").encode() for e in quarantine(from_source(read(LIB, "librarian.py"), "librarian"), SMALL)),
+        s = Shelf(b"".join((canon(e) + "\n").encode() for e in quarantine(from_source(source("librarian.py"), "librarian"), SMALL)),
                   0, librarian).approve(mutable=SMALL_DECLARED)
         L, left = s.L, [stops]
 
@@ -904,7 +915,7 @@ def p16(X, librarian=None, tool=None, quiet=False):
     for n in range(60):
         three = {"title": ("title", "Right title"), "wrong licence": ("license", "Right title"), "licence": ("license", "mit")}
         cands = {k: candidate("paper", "%s %d" % (k, n), {"type": "api_field", "url": WEB, "field": f, "equals": v}) for k, (f, v) in three.items()}
-        M = from_source(librarian or read(LIB, "librarian.py"), "librarian")
+        M = from_source(librarian or source("librarian.py"), "librarian")
         order = tuple(sorted(cands, key=lambda k: ids(M, cands)[k]))
         if order in orders:
             continue
@@ -960,7 +971,7 @@ def p16(X, librarian=None, tool=None, quiet=False):
         note(case, code == want and (tree(s.lib) == before) == (want != 0), "exit %d %s" % (code, text.strip()[:90]))
 
     # J: the judge that was approved is the judge in use
-    for case, which in (("J0", None), ("J1", ("examiner.py",)), ("J2", ("schema", "note082_fields_3.json")), ("J3", ("examiner_contract.json",))):
+    for case, which in (("J0", None), ("J1", ("examiner.py",)), ("J2", table()), ("J3", ("examiner_contract.json",))):
         s = approval_shelf(tool)
         quiet_main(s.A, ["propose"], now=T_PROPOSED)
         quiet_main(s.A, ["record", PR], get=lambda path: said(line), now=T_NOW)
@@ -1258,7 +1269,7 @@ NOT_STORED = [('if stored(self.folder, name, ".json") is None:', 'if False:'),
 
 def sabotage():
     """The librarian names evidence that it never stored."""
-    s, made = real_shelf(edited(read(LIB, "librarian.py"), NOT_STORED))
+    s, made = real_shelf(edited(source("librarian.py"), NOT_STORED))
     rows, code, _ = s.examine(new_examiner())
     t = tally(rows)
     print("SABOTAGE names without evidence: %s; exit %d" % (canon(t), code))
@@ -1351,7 +1362,7 @@ def tried(fn):
 def mutants():
     killed = 0
     for name, where, edits in MUTANTS:
-        src = edited(read(LIB, where + ".py"), edits)
+        src = edited(source(where + ".py"), edits)
         X = from_source(src, "examiner") if where == "examiner" else new_examiner()
         lib = src if where == "librarian" else None
         if where == "approve":

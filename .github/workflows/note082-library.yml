@@ -1,9 +1,9 @@
 name: note082-library
 on:
   push:
-    paths: ['library/**', 'scripts/note082_*', 'scripts/note088_*', 'results/note082/**', 'results/note088/**', 'library.html', '.github/workflows/note082-library.yml']
+    paths: ['library/**', 'scripts/note082_*', 'scripts/note088_*', 'scripts/note089_*', 'results/note082/**', 'results/note088/**', 'results/note089/**', 'library.html', '.github/workflows/note082-library.yml']
   pull_request:
-    paths: ['library/**', 'scripts/note082_*', 'scripts/note088_*', 'results/note082/**', 'results/note088/**', 'library.html', '.github/workflows/note082-library.yml']
+    paths: ['library/**', 'scripts/note082_*', 'scripts/note088_*', 'scripts/note089_*', 'results/note082/**', 'results/note088/**', 'results/note089/**', 'library.html', '.github/workflows/note082-library.yml']
 jobs:
   replay:
     runs-on: ubuntu-latest
@@ -148,6 +148,11 @@ jobs:
           python scripts/note088_reference.py
           python scripts/note088_reference.py --mutants
           set +e; python scripts/note088_reference.py --sabotage; test "$?" -eq 1 || exit 1
+      - name: note 089 (librarian 1.15, examiner 7) as registered, note 088's predictions on this code included; planted defects caught; --sabotage must exit 1
+        run: |
+          python scripts/note089_reference.py
+          python scripts/note089_reference.py --mutants
+          set +e; python scripts/note089_reference.py --sabotage; test "$?" -eq 1 || exit 1
       - name: note 088 - once a rule is in force, the examiner must rebuild every decision on the committed ledger
         run: |
           if [ ! -s library/policy_log.jsonl ]; then echo "no rule in force yet: the librarian decides nothing"; exit 0; fi

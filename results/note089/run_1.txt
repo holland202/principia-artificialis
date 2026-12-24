@@ -1,0 +1,56 @@
+P1 librarian 1.14 on 179 papers: {"FAIL":6,"PASS":173}
+P1 librarian 1.15 on 179 papers: {"PASS":173,"RENAMED":6}; 210 questions, 209 waits
+   examiner 7: {"RECONSTRUCTED":179}; exit 0
+P1 HELD
+P2 the next one's title                 31 wrong entries: {"FAIL":31}; examiner 7: {"RECONSTRUCTED":31}; exit 0
+P2 today's title without its last word  31 wrong entries: {"FAIL":31}; examiner 7: {"RECONSTRUCTED":31}; exit 0
+P2 HELD
+P3 re-check  examiner 7: {"RECONSTRUCTED":18}; exit 0
+P3 door      examiner 7: {"RECONSTRUCTED":18}; exit 0
+P3 R0   re-check PASS         door ADMIT                librarian 1.14: PASS  as registered
+P3 R1   re-check RENAMED      door REJECT_CHECK_FAILED  librarian 1.14: FAIL  as registered
+P3 R2   re-check PASS         door ADMIT                librarian 1.14: PASS  as registered
+P3 R3   re-check RENAMED      door REJECT_CHECK_FAILED  librarian 1.14: FAIL  as registered
+P3 R4   re-check PASS         door ADMIT                librarian 1.14: PASS  as registered
+P3 R5   re-check FAIL         door REJECT_CHECK_FAILED  librarian 1.14: FAIL  as registered
+P3 R6   re-check FAIL         door REJECT_CHECK_FAILED  librarian 1.14: FAIL  as registered
+P3 R7   re-check RENAMED      door REJECT_CHECK_FAILED  librarian 1.14: FAIL  as registered
+P3 R8   re-check RENAMED      door REJECT_CHECK_FAILED  librarian 1.14: FAIL  as registered
+P3 R9   re-check RENAMED      door REJECT_CHECK_FAILED  librarian 1.14: FAIL  as registered
+P3 R10  re-check FAIL         door REJECT_CHECK_FAILED  librarian 1.14: FAIL  as registered
+P3 R11  re-check RENAMED      door REJECT_CHECK_FAILED  librarian 1.14: FAIL  as registered
+P3 R12  re-check UNREACHABLE  door UNREACHABLE          librarian 1.14: FAIL  as registered
+P3 R13  re-check UNREACHABLE  door UNREACHABLE          librarian 1.14: PASS  as registered
+P3 R14  re-check UNREACHABLE  door UNREACHABLE          librarian 1.14: FAIL  as registered
+P3 R15  re-check UNREACHABLE  door UNREACHABLE          librarian 1.14: FAIL  as registered
+P3 R16  re-check UNREACHABLE  door UNREACHABLE          librarian 1.14: FAIL  as registered
+P3 R17  re-check FAIL         door REJECT_CHECK_FAILED  librarian 1.14: FAIL  as registered
+P3 HELD
+P4 renamed    state RENAMED, last passing check 2026-12-05T01:00:00Z as before, counted {"RENAMED":1}, found by a search: True                                       as registered
+P4 back       the old title returns: FRESH, last passing check 2026-12-24T02:00:00Z                                                                                  as registered
+P4 waits      an empty answer: UNREACHABLE, the candidate stays UNREACHABLE; asked again: ADMIT                                                                      as registered
+P4 door       today's titles: {"ADMIT":179}; the six old titles: {"REJECT_CHECK_FAILED":6}                                                                           as registered
+P4 HELD
+P5 runs of P1 to P4 that examiner 7 rebuilds in full: 9 of 9
+P5 V1   FAIL       with that evidence: DIVERGENT     exit 1; its honest twin RENAMED: RECONSTRUCTED exit 0   as registered
+P5 V2   RENAMED    with that evidence: MALFORMED     exit 1; its honest twin RENAMED: RECONSTRUCTED exit 0   as registered
+P5 V3   PASS       with that evidence: MALFORMED     exit 1; its honest twin PASS: RECONSTRUCTED exit 0   as registered
+P5 V4   PASS       with that evidence: DIVERGENT     exit 1; its honest twin PASS: RECONSTRUCTED exit 0   as registered
+P5 V5   FAIL       with that evidence: DIVERGENT     exit 1; its honest twin RENAMED: RECONSTRUCTED exit 0   as registered
+P5 V6   RENAMED    with that evidence: DIVERGENT     exit 1; its honest twin FAIL: RECONSTRUCTED exit 0   as registered
+P5 V7   RENAMED    with that evidence: DIVERGENT     exit 1; its honest twin PASS: RECONSTRUCTED exit 0   as registered
+P5 V8   FAIL       with that evidence: DIVERGENT     exit 1; its honest twin PASS: RECONSTRUCTED exit 0   as registered
+P5 V9   RENAMED    with that evidence: MALFORMED     exit 1; its honest twin RENAMED: RECONSTRUCTED exit 0   as registered
+P5 V10  ADMIT      with that evidence: DIVERGENT     exit 1; its honest twin REJECT_CHECK_FAILED: RECONSTRUCTED exit 0   as registered
+P5 V11  PASS       with that evidence: DIVERGENT     exit 1; its honest twin PASS: RECONSTRUCTED exit 0   as registered
+P5 VR   FAIL       with that evidence: RECONSTRUCTED exit 0; its honest twin RENAMED: RECONSTRUCTED exit 0   as registered
+P5 HELD
+P6 A an older version exists    right on 6 of 6 renamed,  0 of 31 with another's title,  0 of 31 with a word missing
+P6 B the titles look alike      right on 5 of 6 renamed, 31 of 31 with another's title,  0 of 31 with a word missing
+P6 D2 an older title is equal   right on 6 of 6 renamed, 31 of 31 with another's title, 31 of 31 with a word missing
+P6 HELD
+P7 note 088's script on its own code (bae7e1b) prints results/note088/run.txt: True
+P7 note 088's predictions on the code as it stands: 17 of 17 hold
+P7 field table 4 without the form paper is field table 3: True; the examiner names table 4: True
+P7 HELD
+VERDICT 7 of 7 as registered (P7's older digests: --older; P8 is the live run; P9 and P10 NOT RUN)

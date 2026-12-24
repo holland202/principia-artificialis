@@ -1,4 +1,4 @@
-"""The Veritas Library examiner (note082 Amendment 10, P16; examiner 6, note 088).
+"""The Veritas Library examiner (note082 Amendment 10, P16; examiner 7, note 089).
 
 Reconstructs, for every decision in a library ledger, which policy, declarations, code and observation allowed it,
 from the ledger, the content-addressed policy store, the policy log and the observation store only. It never imports
@@ -20,6 +20,8 @@ Examiner 5 (ed42637) is kept in history. Examiner 6 reads what the librarian saw
 table library/schema/note082_fields_3.json (note 088 D4 and K1, 131f7fe: PROPOSED until Chad Holland approves it): an observation
 is exactly one of seven forms, the entry's check decides which are allowed, and one that says nobody looked cannot carry a
 decision for which the rule looks.
+Examiner 6 (bae7e1b) is kept in history. Examiner 7 knows an eighth form, the titles of all versions of an arXiv paper, under field
+table library/schema/note082_fields_4.json (note 089 D5, K2 and K3: PROPOSED until Chad Holland approves it).
 
   python library/examiner.py CONTRACT.json [--sabotage | --rival] [--json]
 
@@ -39,8 +41,8 @@ import types
 from datetime import datetime
 from urllib.parse import urlsplit
 
-VERSION = "examiner 6"
-TABLE_SHA256 = "2da1fec501efa0caf7f9d14c47995c408445a770d40cedc66fdba38d821a6205"  # note082-fields/3, transcribed below
+VERSION = "examiner 7"
+TABLE_SHA256 = "e86f6e49981b3ddbd5ee240cf07dd02ca307f696716334917e3c7581f5a6dd09"  # note082-fields/4, transcribed below
 DECISIONS = ("ADMIT", "REJECT", "CHECK", "SUPERSEDE", "RESOLVE")
 EVENTS = ("QUARANTINE",) + DECISIONS
 PINS = {"ADMIT": ("policy", "plog", "obs"), "REJECT": ("policy", "plog", "obs"), "CHECK": ("policy", "plog", "obs"),
@@ -256,10 +258,12 @@ OBS_FORMS = {  # the table's observation section: each form's keys beside "key",
     "unreachable": {"unreachable": is_str},
     "skipped": {"skipped": is_str},
 }
+OBS_FORMS["paper"] = dict(OBS_FORMS["field"], value=is_text, format=lambda v: v == "atom", field=lambda v: v == "entry/title",  # note 089 D5
+                          version=lambda v: is_int(v) and v >= 1, older=lambda v: isinstance(v, list) and all(is_text(x) for x in v))  # K3.1
 OBS_ALLOWED = {
     "reproduce": ("run", "unreachable", "skipped"),
     "file_contains": ("file", "no_file", "unreachable", "skipped"),
-    "api_field": ("field", "gone", "unreachable", "skipped"),
+    "api_field": ("field", "paper", "gone", "unreachable", "skipped"),
     "exists": ("skipped",),
 }
 
@@ -269,11 +273,11 @@ def obs_form(o):
     if not (isinstance(o, dict) and is_str(o.get("key"))):
         return None
     rest = {k: v for k, v in o.items() if k != "key"}
-    if "value" in rest and is_str(rest.get("parse_error")):  # the one optional key, in the field form only
+    if "value" in rest and "older" not in rest and is_str(rest.get("parse_error")):  # the one optional key, in the field form only
         del rest["parse_error"]
     for form, rules in OBS_FORMS.items():
         if set(rest) == set(rules) and all(rule(rest[k]) for k, rule in rules.items()):
-            return form
+            return form if form != "paper" or len(rest["older"]) == rest["version"] - 1 else None
     return None
 
 
@@ -694,6 +698,9 @@ class Examiner:
             return "DIVERGENT"
         if ob is not None and "field" in ob and (ob["format"], ob["field"]) != (chk.get("format", "json"), chk.get("field")):
             return "DIVERGENT"  # another field of the right page (K1.1)
+        paper = hasattr(M, "paper_of") and M.paper_of(chk)  # a librarian from before note 089 knows no papers
+        if ob is not None and obs_form(ob) in (("field", "gone") if paper else ("paper",)):
+            return "DIVERGENT"  # nothing is said about a paper without all its titles (note 089 D5)
         if k == "RESOLVE":
             if not s["held"] or rec["review"] != s["review"]:
                 return "INVALID_RESOLVE"
