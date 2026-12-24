@@ -368,6 +368,10 @@ def amendment4():
               % (name, k, nr, 100.0 * k / nr, 100 * lo, 100 * hi))
     print("    Smaller n gives WIDER intervals, so every overlap verdict")
     print("    above can only strengthen when P5 runs.")
+    print("    QUALIFIED 2026-12-24 (FW-001, PR #258): the line above is not a")
+    print("    general rule. With k fixed, 2/87 & 3/90 -> 2/80 & 3/6 gives")
+    print("    non-overlapping intervals. Only the illustration above holds;")
+    print("    recompute both endpoints for any measured P5 correction.")
 
     print("\n  LIMITATION: Clopper-Pearson assumes independent trials.")
     print("    Mutants in one function share a code path, so kills are")

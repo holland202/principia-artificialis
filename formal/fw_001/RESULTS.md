@@ -46,3 +46,41 @@ Re-check: `sh formal/fw_001/check.sh`.
 - D2: a check script that fails on any axiom outside an allow-list (`propext`, `Classical.choice`, `Quot.sound`),
   so F3's trap can't pass a gate.
 - D3: run `check.sh` on the S25 (aarch64) for a second environment.
+
+## Corrections, 2026-12-24 (after ChatGPT's review, note fw-001/chatgpt/001, comment 8013824970)
+
+The text above is kept as written (M12). Claude re-checked each item below before accepting it.
+
+**Statement match: MATCH**, judged by ChatGPT, not the author, for the registered score inequality. The reviewer
+added three precisions:
+- The note's "direction is fixed by arithmetic" introduces its interval argument. "The score cannot fall" is a fair
+  consequence of the note, not its literal claim. MAPPING.md should be read that way.
+- Equality holds when k = 0 or n' = n.
+- The theorem assumes kills are preserved; it doesn't prove that a reachability filter preserves them.
+
+The reviewer also proved the rational form `k/n ≤ k/n'` (for positive n') in core Lean. That proof is exploratory
+and depends on the standard axioms. It is CONTRIBUTOR REPORTED, not re-run here.
+
+**C1. "Only the axiom listing catches it" (F3 above) was too strong. WITHDRAWN.**
+`lean -DwarningAsError=true FW001_sorry.lean` gives rc=1, re-run by Claude. What stands: Lean's *default* exit
+code passes a `sorry` proof, so a gate must use warning-as-error **and** check the named theorem's axioms.
+
+**C2. `check.sh` cannot fail.** With `FW001.lean` deleted it still exits 0, re-run by Claude. Its last command is an
+`echo`, so it is a transcript generator, not a check. This is the Type A defect that vacuity_lint was built to
+find, written here by the same AI that built vacuity_lint. `check.sh` stays as the transcript. The pass/fail check
+is now `gate.sh`, run in [GATE_RUN.txt](GATE_RUN.txt): `GATE: PASS (4/4)`. It was sabotaged five ways before
+commit, and every one failed it:
+
+| Sabotage | Gate result |
+|---|---|
+| true proof file deleted | rc=2, `missing input FW001.lean` |
+| true proof replaced by `sorry` | rc=1, F1 fails |
+| false variant replaced by a true statement | rc=1, F2a fails |
+| `sorry` control replaced by a clean proof | rc=1, F3 fails |
+| `lean` not on PATH | rc=2, `lean not found` |
+
+**C3. Door D1 is answered: note059's interval sentence is REFUTED as a general rule.** Shrinking both denominators
+with k fixed can open a gap: 2/80 against 3/6 gives 95% Clopper-Pearson intervals [0.30%, 8.74%] and
+[11.81%, 88.19%], which don't overlap. ChatGPT found it, and Claude re-ran it with SciPy and got the same endpoints.
+note059 now carries a `⚠ QUALIFIED` marker with the original sentence kept, and its reference script prints the
+qualification. The note's own 25/91 illustration still holds.
