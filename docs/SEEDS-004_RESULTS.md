@@ -73,6 +73,10 @@ seed 20260808     40/20 -0.2806     240/40 -0.2944     480/80 +0.6758
 **The null arm does not follow (EXPLORATORY, Duet's fifteen runs).** Where the link between geometry and need is cut, the allocation stays worse than uniform at every size: −0.5396 to −0.2791 at 40/20 and −0.1450 to −0.1194 at 480/80. So the
 gain at larger sizes comes with the link, not with size as such.
 
+> **Correction, 2026-12-24, from Claude Duet's reading (D17):** two sentences here go further than the numbers.
+> - "Not with size as such" is too strong. The arm with the link cut also improves, for all five seeds: median −0.4111 at 40/20, −0.1402 at 480/80, which is +0.2709. With the link the median rises by +1.8388. So most of the gain comes with the link, not all of it.
+> - "Unlucky at the larger one" is true for the note's own larger size, 240/40. At 480/80 its seed gives +0.6758, above the median of +0.6601.
+
 **The title.** "Geometry predicts marginal compute value. Allocating on it still loses." SEEDS-002 found that it wins in 83 of 100 seeds at the note's own size. Here it wins in 40 of 40 at twice the graphs and twice the epochs. The title
 describes one seed at a small size. Changing it is proposed, and Chad Holland decides.
 
