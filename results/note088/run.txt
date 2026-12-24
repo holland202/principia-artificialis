@@ -132,4 +132,13 @@ P23 V13 exit 1  A rules; cecb59ef... VERIFIED; a line that names no policy NOT A
 P23 V14 exit 1  A does not rule; cecb59ef... VERIFIED; d4825f1e... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                                                                                                as required
 P23 V15 exit 1  A does not rule; 218d4f0b... NOT AN APPROVAL: the owner approved something else; 1 policy in the log                                                                                                                    as required
 P23 HELD
-VERDICT 16 of 16 as registered (P8: --older; P9: --activated; planted defects: --mutants; P14 and P15 NOT RUN)
+P24 V16 check, history: 0, 1                     3 version(s) of the policy log in this branch's past, 1 of them not continued                                                                          as registered
+P24 V17 check, history: 0, 1                     3 version(s) of the policy log in this branch's past, 1 of them not continued                                                                          as registered
+P24 V18 check, history: 0, 1                     2 version(s) of the policy log in this branch's past, 1 of them not continued                                                                          as registered
+P24 V19 check, history: 0, 1                     3 version(s) of the policy log in this branch's past, 1 of them not continued                                                                          as registered
+P24 V20 check, history: 0, 0                     2 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered
+P24 V21 check, history: 0, 0 0, 0 0, 0           2 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered
+P24 V22 check, history: 0, 2                     CANNOT TELL: git: this clone does not hold the whole history                                                                                           as registered
+P24 V23 check, history: 0, 0                     1 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered
+P24 HELD
+VERDICT 17 of 17 as registered (P8: --older; P9: --activated; planted defects: --mutants; P14 and P15 NOT RUN)

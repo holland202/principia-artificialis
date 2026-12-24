@@ -25,7 +25,9 @@ jobs:
       - name: the approvals still stand (the owner withdraws one by deleting or editing his comment)
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python library/approve.py check
+        run: |
+          python library/approve.py history
+          python library/approve.py check
       - name: crawl, admit, re-check, fold
         run: |
           python library/librarian.py crawl all

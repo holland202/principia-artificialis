@@ -4,9 +4,11 @@
   python library/approve.py propose       say in plain words what would be allowed, and print the sentence that allows it
   python library/approve.py record URL    read the owner's comment at URL; if it holds the sentence, put the rule in force
   python library/approve.py check         read the comment behind every policy in the log again, and judge it again
+  python library/approve.py history       compare the policy log with all its earlier versions in git: it may only have grown
 
 exit 0: done | 1: refused, with the reason (check: a policy has no approval behind it, the comment was changed or is gone, or the
-examiner, the field table or the contract in use is not the approved one) | 2: GitHub could not be read
+examiner, the field table or the contract in use is not the approved one; history: an earlier line was changed or cut off)
+| 2: GitHub or git could not tell
 
 A proposal is a file that names the rule, the code of the librarian and the examiner, the field table, the drift fields, who may
 settle a review, and the contract with its boundary. Its own SHA-256 is its name. If anything it names changes, its name no
@@ -21,6 +23,7 @@ Written by Claude (Anthropic, Opus 5.6) at Chad Holland's direction. Self-tested
 import json
 import os
 import re
+import subprocess
 import sys
 import urllib.error
 import urllib.request
@@ -257,6 +260,29 @@ def check(get, now):
     return states
 
 
+def git(*args):
+    try:
+        p = subprocess.run(["git"] + list(args), cwd=HERE, capture_output=True)
+    except OSError as e:
+        raise Unreadable("git: %s" % e)
+    if p.returncode:
+        raise Unreadable("git %s: %s" % (args[0], p.stderr.decode("utf-8", "replace").strip()[:150]))
+    return p.stdout
+
+
+def history():
+    """(versions of the policy log that this branch has had, the commits whose version is not an exact beginning of the log as it
+    stands now). Of a merge only the first parent counts, the branch's own past (K7). A log only grows; a line cut off its end
+    leaves every other check content and an older rule in force."""
+    name = L.strict_json(read("examiner_contract.json"))["policy_log"]
+    if git("rev-parse", "--is-shallow-repository").strip() != b"false":
+        raise Unreadable("git: this clone does not hold the whole history")
+    log = read(name) if os.path.exists(os.path.join(HERE, name)) else b""
+    commits = git("log", "--first-parent", "--format=%H", "--", name).decode("ascii").split()
+    lost = [c for c in commits if git("ls-tree", "--name-only", c, "--", name) and not log.startswith(git("show", "%s:./%s" % (c, name)))]
+    return len(commits), lost
+
+
 def main(argv, get=github, now=None):
     now = now or L.iso(L.utc_now())
     try:
@@ -285,6 +311,16 @@ def main(argv, get=github, now=None):
         if other or any(s not in ("VERIFIED", "UNREACHABLE") for _, s in states):
             return 1
         return 2 if any(s == "UNREACHABLE" for _, s in states) else 0
+    if argv == ["history"]:
+        try:
+            versions, lost = history()
+        except Unreadable as e:
+            print("CANNOT TELL: %s" % e)
+            return 2
+        for c in lost:
+            print("%s holds a policy log that today's does not continue" % c)
+        print("%d version(s) of the policy log in this branch's past, %d of them not continued" % (versions, len(lost)))
+        return 1 if lost else 0
     print(__doc__)
     return 2
 

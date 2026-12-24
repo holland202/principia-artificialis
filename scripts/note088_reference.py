@@ -1,8 +1,8 @@
 """note088 reference code: does every decision of the Veritas Library name its rule, its evidence and its approval?
 
-  python scripts/note088_reference.py              P1 to P7, P10 to P13, P16, P19, P21, then VERDICT; exit 0 only if all hold
+  python scripts/note088_reference.py              P1 to P7, P10 to P13, P16, P19, P21 to P24, then VERDICT; exit 0 only if all hold
   python scripts/note088_reference.py --sabotage   the librarian names evidence it does not store; must exit 1
-  python scripts/note088_reference.py --mutants    the 34 planted defects; exit 0 only if all are caught
+  python scripts/note088_reference.py --mutants    the 41 planted defects; exit 0 only if all are caught
   python scripts/note088_reference.py --older      P8: every recorded digest of note082 again (minutes)
   python scripts/note088_reference.py --activated  P9: the library's CI steps in a clone with the rule turned on (minutes)
 
@@ -1330,6 +1330,10 @@ MUTANTS = [  # registered in note 088
     ("T15 does not ask the librarian's reader", "approve", [
         ('elif state in ("VERIFIED", "UNREACHABLE") and (seen is None or seen[1] != pid or seen[2] is None):', "elif False:")]),
     ("T14 records a comment that is not newer", "approve", [('if c["created_at"] <= last_approval(p["contract"]):', "if False:")]),
+    # K7
+    ("T16 compares the lengths only", "approve", [('not log.startswith(git("show", "%s:./%s" % (c, name)))', 'len(log) < len(git("show", "%s:./%s" % (c, name)))')]),
+    ("T17 trusts a clone of any depth", "approve", [('if git("rev-parse", "--is-shallow-repository").strip() != b"false":', "if False:")]),
+    ("T18 looks only at the newest version", "approve", [('"--", name).decode("ascii").split()', '"--", name).decode("ascii").split()[:1]')]),
 ]
 
 
@@ -1352,7 +1356,8 @@ def mutants():
         lib = src if where == "librarian" else None
         if where == "approve":
             runs = [("P10", lambda: p10(X, src, quiet=True)), ("P16", lambda: p16(X, None, src, quiet=True)), ("P21", lambda: p21(src, quiet=True)),
-                    ("P22", lambda: p22(src, quiet=True)), ("P23", lambda: p23(src, quiet=True))]
+                    ("P22", lambda: p22(src, quiet=True)), ("P23", lambda: p23(src, quiet=True)),
+                    ("P24", lambda: p24(src, quiet=True))]
         else:
             runs = [("P2", lambda: p2(X, lib, quiet=True)), ("P3", lambda: p3(X, lib, quiet=True)), ("P7", lambda: p7(X, lib, quiet=True))]
             if lib:

@@ -151,6 +151,7 @@ jobs:
       - name: note 088 - once a rule is in force, the examiner must rebuild every decision on the committed ledger
         run: |
           if [ ! -s library/policy_log.jsonl ]; then echo "no rule in force yet: the librarian decides nothing"; exit 0; fi
+          python library/approve.py history
           code=0
           python library/examiner.py library/examiner_contract.json > examiner.txt || code=$?
           tail -3 examiner.txt

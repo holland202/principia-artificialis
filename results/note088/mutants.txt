@@ -36,4 +36,7 @@ T12 keeps the link as it was typed                   caught by P22 (V10)
 T13 does not compare the dates on the lines          caught by P22 (V7)
 T15 does not ask the librarian's reader              caught by P23 (V12)
 T14 records a comment that is not newer              caught by P22 (V8)
-planted defects caught 38 of 38
+T16 compares the lengths only                        caught by P24 (V18, V19)
+T17 trusts a clone of any depth                      caught by P24 (V22)
+T18 looks only at the newest version                 caught by P24 (V16, V17, V18, V19)
+planted defects caught 41 of 41
