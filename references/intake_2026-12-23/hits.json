@@ -1,0 +1,1564 @@
+{
+ "retrieved_utc": "2026-12-23, 21:41 to 21:44",
+ "outside_control_date": "2026-11-16",
+ "queries": {
+  "Q1": [
+   {
+    "id": "2604.05485",
+    "date": "2026-08-13",
+    "title": "Auditable Agents"
+   },
+   {
+    "id": "2609.30266",
+    "date": "2026-09-24",
+    "title": "LLM Agents Can Easily Tamper With Their Own Traces"
+   },
+   {
+    "id": "2602.10133",
+    "date": "2026-02-07",
+    "title": "AgentTrace: A Structured Logging Framework for Agent System Observability"
+   },
+   {
+    "id": "2608.09476",
+    "date": "2026-08-10",
+    "title": "ActBench: Self-Evolving Benchmark of Behavioral Safety in Cowork Agents"
+   },
+   {
+    "id": "2607.20827",
+    "date": "2026-07-23",
+    "title": "Auditing Provenance Sensitivity in LLM Agent Action Selection"
+   },
+   {
+    "id": "2606.07054",
+    "date": "2026-06-05",
+    "title": "TRACE: Trajectory Reasoning through Adaptive Cross-Step Evidence Aggregation for LLM Agents"
+   },
+   {
+    "id": "2602.06443",
+    "date": "2026-02-06",
+    "title": "TrajAD: Trajectory Anomaly Detection for Trustworthy LLM Agents"
+   },
+   {
+    "id": "2502.17924",
+    "date": "2025-02-25",
+    "title": "FACT-AUDIT: An Adaptive Multi-Agent Framework for Dynamic Fact-Checking Evaluation of Large Language Models"
+   },
+   {
+    "id": "2609.28559",
+    "date": "2026-11-18",
+    "title": "Who Is Behind the Harness? Verifying Model Identity in Coding Agents through Behavioral Fingerprinting"
+   },
+   {
+    "id": "2606.16603",
+    "date": "2026-06-15",
+    "title": "VeriGraph: Towards Verifiable Data-Analytic Agents"
+   },
+   {
+    "id": "2608.23670",
+    "date": "2026-08-24",
+    "title": "Automata from Agent Traces: Failure and Next-Step Prediction"
+   },
+   {
+    "id": "2606.03031",
+    "date": "2026-06-02",
+    "title": "AUDITFLOW: Executable Symbolic Environments for Structured Financial Reporting Verification"
+   },
+   {
+    "id": "2607.09016",
+    "date": "2026-07-10",
+    "title": "SLBench: Evaluating How LLM Agents Follow Logical Relations in Skills"
+   },
+   {
+    "id": "2610.00972",
+    "date": "2026-10-01",
+    "title": "VeriHarness: Scaling Agentic Verification for Long-Horizon Tasks"
+   },
+   {
+    "id": "2507.14201",
+    "date": "2025-07-14",
+    "title": "ExCyTIn-Bench: Evaluating LLM agents on Cyber Threat Investigation"
+   },
+   {
+    "id": "2510.11977",
+    "date": "2025-10-13",
+    "title": "Holistic Agent Leaderboard: The Missing Infrastructure for AI Agent Evaluation"
+   },
+   {
+    "id": "2601.18827",
+    "date": "2026-01-25",
+    "title": "Automated structural testing of LLM-based agents: methods, framework, and case studies"
+   },
+   {
+    "id": "2610.12375",
+    "date": "2026-10-08",
+    "title": "OnTrack: Real-Time Monitoring and Intervention in LLM Agent Trajectories via Streaming Structure-Aware Optimal Transport"
+   },
+   {
+    "id": "2512.22322",
+    "date": "2025-12-26",
+    "title": "SmartSnap: Proactive Evidence Seeking for Self-Verifying Agents"
+   },
+   {
+    "id": "2605.27690",
+    "date": "2026-09-19",
+    "title": "TRACES: Proactive Safety Auditing for Multi-Turn LLM Agents via Trajectory-State Modeling"
+   },
+   {
+    "id": "2610.32285",
+    "date": "2026-10-23",
+    "title": "Trial by Trace: Benchmarking AI Agent Harnesses for Reliability and Failure Attribution"
+   },
+   {
+    "id": "2606.00152",
+    "date": "2026-08-06",
+    "title": "PrivacyPeek: Auditing What LLM-Based Agents Acquire, Not Just What They Say"
+   },
+   {
+    "id": "2601.03294",
+    "date": "2026-01-05",
+    "title": "AgentMark: Utility-Preserving Behavioral Watermarking for Agents"
+   },
+   {
+    "id": "2603.18096",
+    "date": "2026-03-18",
+    "title": "A Trace-Based Assurance Framework for Agentic AI Orchestration: Contracts, Testing, and Governance"
+   },
+   {
+    "id": "2508.02736",
+    "date": "2025-08-15",
+    "title": "AgentSight: System-Level Observability for AI Agents Using eBPF"
+   },
+   {
+    "id": "2504.03255",
+    "date": "2025-04-04",
+    "title": "Inherent and emergent liability issues in LLM-based agentic systems: a principal-agent perspective"
+   },
+   {
+    "id": "2601.17617",
+    "date": "2026-01-24",
+    "title": "Agentic Search in the Wild: Intents and Trajectory Dynamics from 14M+ Real Search Requests"
+   },
+   {
+    "id": "2605.12729",
+    "date": "2026-10-05",
+    "title": "Large Language Models for Agentic NetOps and AIOps: Architectures, Evaluation, and Safety"
+   },
+   {
+    "id": "2601.17915",
+    "date": "2026-01-29",
+    "title": "Think Locally, Explain Globally: Graph-Guided LLM Investigations via Local Reasoning and Belief Propagation"
+   },
+   {
+    "id": "2510.21524",
+    "date": "2025-10-24",
+    "title": "EU-Agent-Bench: Measuring Illegal Behavior of LLM Agents Under EU Law"
+   },
+   {
+    "id": "2610.16117",
+    "date": "2026-10-12",
+    "title": "Beyond Perfect Teammates: Multi-Agent Collaboration with Unreliable Colleagues"
+   },
+   {
+    "id": "2610.07753",
+    "date": "2026-10-06",
+    "title": "From Evidence to Action: How Tool-Using Agents Fail"
+   },
+   {
+    "id": "2610.39377",
+    "date": "2026-10-29",
+    "title": "AgentDecept: Benchmarking Deceptive Behavior in Tool-Using LLM Agents under Pressure"
+   },
+   {
+    "id": "2607.05391",
+    "date": "2026-07-06",
+    "title": "LLM-as-a-Verifier: A General-Purpose Verification Framework"
+   },
+   {
+    "id": "2505.00212",
+    "date": "2025-04-30",
+    "title": "Which Agent Causes Task Failures and When? On Automated Failure Attribution of LLM Multi-Agent Systems"
+   },
+   {
+    "id": "2609.18128",
+    "date": "2026-09-16",
+    "title": "Symbolic Temporal Supervision of LLM Agents Using Contracts"
+   },
+   {
+    "id": "2602.02475",
+    "date": "2026-02-02",
+    "title": "AgentRx: Diagnosing AI Agent Failures from Execution Trajectories"
+   },
+   {
+    "id": "2503.15547",
+    "date": "2025-03-17",
+    "title": "Prompt Flow Integrity to Prevent Privilege Escalation in LLM Agents"
+   },
+   {
+    "id": "2510.00311",
+    "date": "2025-09-30",
+    "title": "CORTEX: Collaborative LLM Agents for High-Stakes Alert Triage"
+   },
+   {
+    "id": "2512.23738",
+    "date": "2025-12-25",
+    "title": "Enforcing Temporal Constraints for LLM Agents"
+   },
+   {
+    "id": "2612.18102",
+    "date": "2026-12-11",
+    "title": "CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery"
+   },
+   {
+    "id": "2605.17467",
+    "date": "2026-05-17",
+    "title": "VerifyMAS: Hypothesis Verification for Failure Attribution in LLM Multi-Agent Systems"
+   },
+   {
+    "id": "2501.18160",
+    "date": "2025-01-30",
+    "title": "RepoAudit: An Autonomous LLM-Agent for Repository-Level Code Auditing"
+   },
+   {
+    "id": "2611.16493",
+    "date": "2026-11-12",
+    "title": "ReA-Bench: Benchmarking Responsible Agent Auditing"
+   },
+   {
+    "id": "2512.06749",
+    "date": "2025-12-07",
+    "title": "DoVer: Intervention-Driven Auto Debugging for LLM Multi-Agent Systems"
+   },
+   {
+    "id": "2607.13716",
+    "date": "2026-07-15",
+    "title": "CAVA: Canonical Action Verification and Attestation for Runtime Governance of Agentic AI Systems"
+   },
+   {
+    "id": "2407.12784",
+    "date": "2024-07-17",
+    "title": "AgentPoison: Red-teaming LLM Agents via Poisoning Memory or Knowledge Bases"
+   },
+   {
+    "id": "2402.09334",
+    "date": "2024-02-14",
+    "title": "AuditLLM: A Tool for Auditing Large Language Models Using Multiprobe Approach"
+   },
+   {
+    "id": "2612.11767",
+    "date": "2026-11-17",
+    "title": "Testing What Agents Do: An Open Checklist of 110 Test Designs and an Offline, Deterministic Runner for Tool-Using LLM Agents"
+   },
+   {
+    "id": "2601.09749",
+    "date": "2026-01-12",
+    "title": "R-LAM: Reproducibility-Constrained Large Action Models for Scientific Workflow Automation"
+   },
+   {
+    "id": "2604.16004",
+    "date": "2026-04-17",
+    "title": "AgentV-RL: Scaling Reward Modeling with Agentic Verifier"
+   },
+   {
+    "id": "2609.06972",
+    "date": "2026-09-07",
+    "title": "AgentDrift: A Step-Labeled Benchmark of Injection-Hijacked LLM Agent Trajectories"
+   },
+   {
+    "id": "2605.14271",
+    "date": "2026-05-14",
+    "title": "Auditing Agent Harness Safety"
+   },
+   {
+    "id": "2606.29193",
+    "date": "2026-06-28",
+    "title": "A Multi-Dataset Benchmark for Evaluating LLM Agents in Microservice Failure Diagnosis"
+   },
+   {
+    "id": "2408.13247",
+    "date": "2024-08-23",
+    "title": "An In-Depth Investigation of Data Collection in LLM App Ecosystems"
+   },
+   {
+    "id": "2505.08638",
+    "date": "2025-05-13",
+    "title": "TRAIL: Trace Reasoning and Agentic Issue Localization"
+   },
+   {
+    "id": "2607.10487",
+    "date": "2026-07-11",
+    "title": "Temporary Authority, Permanent Effects: Commit-Time Authorization for LLM Agents"
+   },
+   {
+    "id": "2607.08400",
+    "date": "2026-07-09",
+    "title": "TRACE: A Two-Channel Robust Attribution Watermark via Complementary Embeddings for LLM-Agent Trajectories"
+   },
+   {
+    "id": "2603.06365",
+    "date": "2026-03-06",
+    "title": "ESAA-Security: An Event-Sourced, Verifiable Architecture for Agent-Assisted Security Audits of AI-Generated Code"
+   },
+   {
+    "id": "2607.08028",
+    "date": "2026-07-09",
+    "title": "From Prompts to Contracts: Harness Engineering for Auditable Enterprise LLM Agents"
+   },
+   {
+    "id": "2407.01896",
+    "date": "2024-07-02",
+    "title": "LogEval: A Comprehensive Benchmark Suite for Large Language Models In Log Analysis"
+   },
+   {
+    "id": "2610.17724",
+    "date": "2026-10-13",
+    "title": "Evidence-First Agentic Verification"
+   },
+   {
+    "id": "2510.05156",
+    "date": "2025-10-03",
+    "title": "VeriGuard: Enhancing LLM Agent Safety via Verified Code Generation"
+   },
+   {
+    "id": "2505.12348",
+    "date": "2025-05-18",
+    "title": "Reasoning-CV: Fine-tuning Powerful Reasoning LLMs for Knowledge-Assisted Claim Verification"
+   },
+   {
+    "id": "2608.10669",
+    "date": "2026-08-11",
+    "title": "REDAgentBench: Executable Red Teaming and Faithful Measurement of LLM Agent Systems"
+   },
+   {
+    "id": "2502.00677",
+    "date": "2025-02-02",
+    "title": "LLM-based event log analysis techniques: A survey"
+   },
+   {
+    "id": "2601.14601",
+    "date": "2026-01-21",
+    "title": "Holmes: An Evidence-Grounded LLM Agent for Auditable DDoS Investigation in Cloud Networks"
+   },
+   {
+    "id": "2609.32616",
+    "date": "2026-09-26",
+    "title": "\"You're Right, Let Me Fix It\": How LLM Agents Damage Correct Work When Falsely Accused"
+   },
+   {
+    "id": "2610.06514",
+    "date": "2026-10-05",
+    "title": "ANT: A Multi-Granularity Network Traffic Dataset and Benchmark for Agents Behavior Auditing"
+   },
+   {
+    "id": "2609.32528",
+    "date": "2026-09-26",
+    "title": "Fail Loudly: An Auditable Runtime for Agentic Data Analysis"
+   },
+   {
+    "id": "2506.13342",
+    "date": "2025-06-16",
+    "title": "Verifying the Verifiers: Unveiling Pitfalls and Potentials in Fact Verifiers"
+   },
+   {
+    "id": "2605.29253",
+    "date": "2026-05-28",
+    "title": "OpenClawBench: Benchmarking Process-side Anomalies in Real-world Agent Execution Trajectories"
+   },
+   {
+    "id": "2508.06059",
+    "date": "2025-08-08",
+    "title": "Fact2Fiction: Targeted Poisoning Attack to Agentic Fact-checking System"
+   },
+   {
+    "id": "2609.18605",
+    "date": "2026-09-16",
+    "title": "PACT: Can Enterprise AI Assistants Be Trusted Under Pressure?"
+   },
+   {
+    "id": "2612.24947",
+    "date": "2026-12-15",
+    "title": "Adaptive Agents Under Layered Defenses: A Live Empirical Study of Cyber Attacks, Detection, and Investigation"
+   },
+   {
+    "id": "2503.01908",
+    "date": "2025-02-28",
+    "title": "UDora: A Unified Red Teaming Framework against LLM Agents by Dynamically Hijacking Their Own Reasoning"
+   },
+   {
+    "id": "2612.02513",
+    "date": "2026-11-30",
+    "title": "Forensic Visibility of Malicious Model Context Protocol (MCP) Servers: An Empirical Study Across Agent and Kernel Trust Boundaries"
+   },
+   {
+    "id": "2603.00468",
+    "date": "2026-08-22",
+    "title": "Cloud-OpsBench: A Reproducible Benchmark for Agentic Root Cause Analysis in Cloud Systems"
+   },
+   {
+    "id": "2607.01641",
+    "date": "2026-07-02",
+    "title": "When Agents Do Not Stop: Uncovering Infinite Agentic Loops in LLM Agents"
+   },
+   {
+    "id": "2608.11274",
+    "date": "2026-08-11",
+    "title": "Agent Safety Should Be a Runtime Contract"
+   },
+   {
+    "id": "2609.36138",
+    "date": "2026-09-28",
+    "title": "When Does Correction Become Repair? Mechanistic Auditing of Internal Interventions in Tool-Using LLMs"
+   },
+   {
+    "id": "2507.21504",
+    "date": "2025-07-29",
+    "title": "Evaluation and Benchmarking of LLM Agents: A Survey"
+   },
+   {
+    "id": "2603.02798",
+    "date": "2026-03-03",
+    "title": "Guideline-Grounded Evidence Accumulation for High-Stakes Agent Verification"
+   },
+   {
+    "id": "2412.04494",
+    "date": "2024-11-28",
+    "title": "MAG-V: A Multi-Agent Framework for Synthetic Data Generation and Verification"
+   },
+   {
+    "id": "2601.05755",
+    "date": "2026-01-14",
+    "title": "VIGIL: Defending LLM Agents Against Tool Stream Injection via Verify-Before-Commit"
+   },
+   {
+    "id": "2405.01593",
+    "date": "2024-04-30",
+    "title": "Large Language Model Agent for Fake News Detection"
+   },
+   {
+    "id": "2407.15847",
+    "date": "2025-02-10",
+    "title": "LLMmap: Fingerprinting For Large Language Models"
+   },
+   {
+    "id": "2607.02599",
+    "date": "2026-07-01",
+    "title": "AgentLTL: A Trace-Verification Framework for Measuring, Enforcing, and Training Procedural Compliance in Tool-Using LLM Agents"
+   },
+   {
+    "id": "2402.11208",
+    "date": "2024-02-17",
+    "title": "Watch Out for Your Agents! Investigating Backdoor Threats to LLM-Based Agents"
+   },
+   {
+    "id": "2610.06406",
+    "date": "2026-10-05",
+    "title": "What Did the Agent Actually Do? Evidence-Grounded Oversight for Long-Horizon Agents"
+   },
+   {
+    "id": "2504.11703",
+    "date": "2025-04-16",
+    "title": "Progent: Programmable Privilege Control for LLM Agents"
+   },
+   {
+    "id": "2606.00765",
+    "date": "2026-05-30",
+    "title": "FALAT: Tracing Failures in LLM Agent Trajectories via Dependency-Guided Search"
+   },
+   {
+    "id": "2412.18371",
+    "date": "2024-12-24",
+    "title": "Defining and Detecting the Defects of the Large Language Model-based Autonomous Agents"
+   },
+   {
+    "id": "2601.08012",
+    "date": "2026-01-12",
+    "title": "Towards Verifiably Safe Tool Use for LLM Agents"
+   },
+   {
+    "id": "2605.27922",
+    "date": "2026-05-27",
+    "title": "Harness-Bench: Measuring Harness Effects across Models in Realistic Agent Workflows"
+   },
+   {
+    "id": "2608.19901",
+    "date": "2026-08-20",
+    "title": "MaliciousSkillBench: A Comprehensive Benchmark for Malicious Agent Skill Detection"
+   },
+   {
+    "id": "2606.06523",
+    "date": "2026-06-02",
+    "title": "Lean4Agent: Formal Modeling and Verification for Agent Workflow and Trajectory"
+   },
+   {
+    "id": "2605.08545",
+    "date": "2026-05-08",
+    "title": "Log analysis is necessary for credible evaluation of AI agents"
+   },
+   {
+    "id": "2502.08586",
+    "date": "2025-02-12",
+    "title": "Commercial LLM Agents Are Already Vulnerable to Simple Yet Dangerous Attacks"
+   },
+   {
+    "id": "2609.00015",
+    "date": "2026-09-02",
+    "title": "OpenAgentFlow: Enabling System-Wide Safety Boundaries for Heterogeneous AI Agent Fleets"
+   }
+  ],
+  "Q2": [
+   {
+    "id": "2606.04329",
+    "date": "2026-06-18",
+    "title": "From Untrusted Input to Trusted Memory: A Systematic Study of Memory Poisoning Attacks in LLM Agents"
+   },
+   {
+    "id": "2601.05504",
+    "date": "2026-01-12",
+    "title": "Memory Poisoning Attack and Defense on Memory Based LLM-Agents"
+   },
+   {
+    "id": "2602.07398",
+    "date": "2026-02-07",
+    "title": "AgentSys: Secure and Dynamic LLM Agents Through Explicit Hierarchical Memory Management"
+   },
+   {
+    "id": "2503.03704",
+    "date": "2025-03-05",
+    "title": "A Practical Memory Injection Attack against LLM Agents"
+   },
+   {
+    "id": "2510.02373",
+    "date": "2025-09-29",
+    "title": "A-MemGuard: A Proactive Defense Framework for LLM-Based Agent Memory"
+   },
+   {
+    "id": "2610.13267",
+    "date": "2026-10-09",
+    "title": "Forgetting is Not Always Bad: A Neuro-Inspired Memory Repair Mechanism for Poisoned LLM Agents"
+   },
+   {
+    "id": "2410.02644",
+    "date": "2024-10-03",
+    "title": "Agent Security Bench (ASB): Formalizing and Benchmarking Attacks and Defenses in LLM-based Agents"
+   },
+   {
+    "id": "2407.12784",
+    "date": "2024-07-17",
+    "title": "AgentPoison: Red-teaming LLM Agents via Poisoning Memory or Knowledge Bases"
+   },
+   {
+    "id": "2602.15654",
+    "date": "2026-03-05",
+    "title": "Zombie Agents: Persistent Control of Self-Evolving LLM Agents via Self-Reinforcing Injections"
+   },
+   {
+    "id": "2607.12406",
+    "date": "2026-07-14",
+    "title": "Isolation as a First-Class Principle for LLM-Agent System Safety: Concepts, Taxonomy, Challenges and Future Directions"
+   },
+   {
+    "id": "2512.16962",
+    "date": "2025-12-18",
+    "title": "MemoryGraft: Persistent Compromise of LLM Agents via Poisoned Experience Retrieval"
+   },
+   {
+    "id": "2607.05029",
+    "date": "2026-07-06",
+    "title": "Your Agent's Memories Are Not Its Own: Forged Reasoning Attacks on LLM Agent Memory and Defenses"
+   },
+   {
+    "id": "2402.11208",
+    "date": "2024-02-17",
+    "title": "Watch Out for Your Agents! Investigating Backdoor Threats to LLM-Based Agents"
+   },
+   {
+    "id": "2612.06851",
+    "date": "2026-12-04",
+    "title": "Asynchronous Agentic Poisoning"
+   },
+   {
+    "id": "2607.22962",
+    "date": "2026-07-25",
+    "title": "ConsistencyGate: Preventing Memory Contamination in LLM Agents via Self-Consistency Admission Control"
+   },
+   {
+    "id": "2607.26791",
+    "date": "2026-07-29",
+    "title": "SecRespond: Benchmarking AI Agents for Real-World Post-Compromise Incident Response"
+   },
+   {
+    "id": "2605.24941",
+    "date": "2026-05-24",
+    "title": "Memory-Induced Tool-Drift in LLM Agents"
+   },
+   {
+    "id": "2609.30266",
+    "date": "2026-09-24",
+    "title": "LLM Agents Can Easily Tamper With Their Own Traces"
+   },
+   {
+    "id": "2506.00641",
+    "date": "2026-01-31",
+    "title": "AgentAuditor: Human-Level Safety and Security Evaluation for LLM Agents"
+   },
+   {
+    "id": "2610.22959",
+    "date": "2026-10-16",
+    "title": "SAFE-Mem: Secure Agentic Memory with Fine-Grained Authority and Governance-Aware Retrieval"
+   },
+   {
+    "id": "2607.06595",
+    "date": "2026-07-06",
+    "title": "When Agents Remember Too Much: Memory Poisoning Attacks on Large Language Model Agents"
+   },
+   {
+    "id": "2504.11703",
+    "date": "2025-04-16",
+    "title": "Progent: Programmable Privilege Control for LLM Agents"
+   },
+   {
+    "id": "2603.02240",
+    "date": "2026-02-17",
+    "title": "SuperLocalMemory: Privacy-Preserving Multi-Agent Memory with Bayesian Trust Defense Against Memory Poisoning"
+   },
+   {
+    "id": "2503.09648",
+    "date": "2025-03-12",
+    "title": "A Survey on Trustworthy LLM Agents: Threats and Countermeasures"
+   },
+   {
+    "id": "2606.25161",
+    "date": "2026-06-23",
+    "title": "TRUSTMEM: Learning Trustworthy Memory Consolidation for LLM Agents with Long-Term Memory"
+   },
+   {
+    "id": "2311.11855",
+    "date": "2023-11-20",
+    "title": "Evil Geniuses: Delving into the Safety of LLM-based Agents"
+   },
+   {
+    "id": "2601.07395",
+    "date": "2026-01-12",
+    "title": "MCP-ITP: An Automated Framework for Implicit Tool Poisoning in MCP"
+   },
+   {
+    "id": "2502.08586",
+    "date": "2025-02-12",
+    "title": "Commercial LLM Agents Are Already Vulnerable to Simple Yet Dangerous Attacks"
+   },
+   {
+    "id": "2407.07791",
+    "date": "2024-07-10",
+    "title": "Flooding Spread of Manipulated Knowledge in LLM-Based Multi-Agent Communities"
+   },
+   {
+    "id": "2608.23471",
+    "date": "2026-08-24",
+    "title": "InjecMEM: Memory Injection Attack on LLM Agent Memory Systems"
+   },
+   {
+    "id": "2603.11619",
+    "date": "2026-03-12",
+    "title": "Taming OpenClaw: Security Analysis and Mitigation of Autonomous LLM Agent Threats"
+   },
+   {
+    "id": "2505.12567",
+    "date": "2025-05-18",
+    "title": "A Survey of Attacks on Large Language Models"
+   },
+   {
+    "id": "2602.20156",
+    "date": "2026-02-23",
+    "title": "Skill-Inject: Measuring Agent Vulnerability to Skill File Attacks"
+   },
+   {
+    "id": "2607.05189",
+    "date": "2026-07-06",
+    "title": "When Claws Remember but Do Not Tell: Stealthy Memory Injection in Persistent Personal Agents"
+   },
+   {
+    "id": "2608.06811",
+    "date": "2026-08-07",
+    "title": "Coupling Planning with Episodic Memory in LLM Agents for Software Issue Resolution"
+   },
+   {
+    "id": "2605.25869",
+    "date": "2026-05-25",
+    "title": "Mitigating Provenance-Role Collapse in Long-Term Agents via Typed Memory Representation"
+   },
+   {
+    "id": "2609.01836",
+    "date": "2026-09-01",
+    "title": "Agent Memory Is a Surface for Endogenous Authorization Laundering"
+   },
+   {
+    "id": "2603.04549",
+    "date": "2026-03-04",
+    "title": "Adaptive Memory Admission Control for LLM Agents"
+   },
+   {
+    "id": "2508.14925",
+    "date": "2025-08-19",
+    "title": "MCPTox: A Benchmark for Tool Poisoning Attack on Real-World MCP Servers"
+   },
+   {
+    "id": "2410.07283",
+    "date": "2024-10-09",
+    "title": "Prompt Infection: LLM-to-LLM Prompt Injection within Multi-Agent Systems"
+   },
+   {
+    "id": "2611.01386",
+    "date": "2026-11-01",
+    "title": "Learning by Doing: Autonomously Compiling and Curating Agent Skills from Verified Traces"
+   },
+   {
+    "id": "2404.13501",
+    "date": "2024-04-21",
+    "title": "A Survey on the Memory Mechanism of Large Language Model based Agents"
+   },
+   {
+    "id": "2609.18128",
+    "date": "2026-09-16",
+    "title": "Symbolic Temporal Supervision of LLM Agents Using Contracts"
+   },
+   {
+    "id": "2511.02600",
+    "date": "2025-11-04",
+    "title": "On The Dangers of Poisoned LLMs In Security Automation"
+   },
+   {
+    "id": "2611.01700",
+    "date": "2026-11-01",
+    "title": "MemHarmBench: Evaluating Cross-Session Prompt Injection in Memory-Persistent AI Agents"
+   },
+   {
+    "id": "2605.31042",
+    "date": "2026-05-29",
+    "title": "From Prompt Injection to Persistent Control: Defending Agentic Harness Against Trojan Backdoors"
+   },
+   {
+    "id": "2504.03111",
+    "date": "2025-04-04",
+    "title": "Les Dissonances: Cross-Tool Harvesting and Polluting in Multi-Tool Empowered LLM Agents"
+   },
+   {
+    "id": "2503.17332",
+    "date": "2025-06-24",
+    "title": "CVE-Bench: A Benchmark for AI Agents' Ability to Exploit Real-World Web Application Vulnerabilities"
+   },
+   {
+    "id": "2608.10669",
+    "date": "2026-08-11",
+    "title": "REDAgentBench: Executable Red Teaming and Faithful Measurement of LLM Agent Systems"
+   },
+   {
+    "id": "2610.28810",
+    "date": "2026-10-20",
+    "title": "Combining Long-Term Memory and LLMs Comes at a High Cost: From Prompt Injection to Persistent Compromise"
+   },
+   {
+    "id": "2506.02546",
+    "date": "2026-04-14",
+    "title": "To trust or not to trust: Attention-based Trust Management for LLM Multi-Agent Systems"
+   },
+   {
+    "id": "2607.29254",
+    "date": "2026-07-31",
+    "title": "Tool Specifications Matter: Uncovering and Mitigating Safety Risks in AI Agents"
+   },
+   {
+    "id": "2503.15547",
+    "date": "2025-03-17",
+    "title": "Prompt Flow Integrity to Prevent Privilege Escalation in LLM Agents"
+   },
+   {
+    "id": "2608.11295",
+    "date": "2026-08-11",
+    "title": "Backdoor Decontamination Dynamics in LLM Agents"
+   },
+   {
+    "id": "2608.13574",
+    "date": "2026-07-04",
+    "title": "Agentao: A Governed Local-First Runtime for Tool-Using LLM Agents"
+   },
+   {
+    "id": "2607.09016",
+    "date": "2026-07-10",
+    "title": "SLBench: Evaluating How LLM Agents Follow Logical Relations in Skills"
+   },
+   {
+    "id": "2607.05318",
+    "date": "2026-07-06",
+    "title": "PiSAs: Benchmarking Contextual Integrity in Multi-User Agentic Systems"
+   },
+   {
+    "id": "2606.13174",
+    "date": "2026-06-11",
+    "title": "Getting Better at Working With You: Compiling User Corrections into Runtime Enforcement for Coding Agents"
+   },
+   {
+    "id": "2604.03081",
+    "date": "2026-04-03",
+    "title": "Supply-Chain Poisoning Attacks Against LLM Coding Agent Skill Ecosystems"
+   },
+   {
+    "id": "2603.27517",
+    "date": "2026-03-29",
+    "title": "A Systematic Taxonomy of Security Vulnerabilities in the OpenClaw AI Agent Framework"
+   },
+   {
+    "id": "2609.06972",
+    "date": "2026-09-07",
+    "title": "AgentDrift: A Step-Labeled Benchmark of Injection-Hijacked LLM Agent Trajectories"
+   },
+   {
+    "id": "2601.19174",
+    "date": "2026-01-27",
+    "title": "SHIELD: An Auto-Healing Agentic Defense Framework for LLM Resource Exhaustion Attacks"
+   },
+   {
+    "id": "2512.04668",
+    "date": "2026-06-03",
+    "title": "Topology Matters: Measuring Memory Leakage in Multi-Agent LLMs"
+   },
+   {
+    "id": "2607.21835",
+    "date": "2026-07-23",
+    "title": "ToolGuardian: Declarative Security for AI Agent-Tool Interactions"
+   },
+   {
+    "id": "2601.08012",
+    "date": "2026-01-12",
+    "title": "Towards Verifiably Safe Tool Use for LLM Agents"
+   },
+   {
+    "id": "2612.24625",
+    "date": "2026-12-15",
+    "title": "CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers"
+   },
+   {
+    "id": "2404.00486",
+    "date": "2024-03-30",
+    "title": "Dialectical Alignment: Resolving the Tension of 3H and Security Threats of LLMs"
+   },
+   {
+    "id": "2608.04574",
+    "date": "2026-08-05",
+    "title": "When Memory Lies: An Empirical Study of Spatial Memory Staleness in VLM Agents"
+   },
+   {
+    "id": "2603.15714",
+    "date": "2026-03-16",
+    "title": "How Vulnerable Are AI Agents to Indirect Prompt Injections? Insights from a Large-Scale Public Competition"
+   },
+   {
+    "id": "2510.26328",
+    "date": "2025-10-30",
+    "title": "Agent Skills Enable a New Class of Realistic and Trivially Simple Prompt Injections"
+   },
+   {
+    "id": "2508.08997",
+    "date": "2026-01-12",
+    "title": "Intrinsic Memory Agents: Heterogeneous Multi-Agent LLM Systems through Structured Contextual Memory"
+   },
+   {
+    "id": "2511.08487",
+    "date": "2025-11-11",
+    "title": "How Brittle is Agent Safety? Rethinking Agent Risk under Intent Concealment and Task Complexity"
+   },
+   {
+    "id": "2611.14320",
+    "date": "2026-11-10",
+    "title": "Don't Just Trust Your Memory: Evidence-Linked Memory Reduces Memory-Induced Degradation in LLM Agents"
+   },
+   {
+    "id": "2610.07657",
+    "date": "2026-10-11",
+    "title": "Where Rules End and Judges Begin: Measuring the Judgment Boundary in Multi-Agent Systems Security"
+   },
+   {
+    "id": "2602.10133",
+    "date": "2026-02-07",
+    "title": "AgentTrace: A Structured Logging Framework for Agent System Observability"
+   },
+   {
+    "id": "2601.10156",
+    "date": "2026-01-15",
+    "title": "ToolSafe: Enhancing Tool Invocation Safety of LLM-based agents via Proactive Step-level Guardrail and Feedback"
+   },
+   {
+    "id": "2604.17562",
+    "date": "2026-04-19",
+    "title": "SafeAgent: A Runtime Protection Architecture for Agentic Systems"
+   },
+   {
+    "id": "2607.18847",
+    "date": "2026-07-21",
+    "title": "Data Leakage Prevention in Agentic Applications via Preemptive Hardening"
+   },
+   {
+    "id": "2605.05704",
+    "date": "2026-05-07",
+    "title": "SafeHarbor: Hierarchical Memory-Augmented Guardrail for LLM Agent Safety"
+   },
+   {
+    "id": "2606.06448",
+    "date": "2026-06-04",
+    "title": "Agent Memory: Characterization and System Implications of Stateful Long-Horizon Workloads"
+   },
+   {
+    "id": "2606.06244",
+    "date": "2026-06-04",
+    "title": "Steering LLM Viewpoints through Fabricated Evidence Injection"
+   },
+   {
+    "id": "2605.10779",
+    "date": "2026-05-11",
+    "title": "LITMUS: Benchmarking Behavioral Jailbreaks of LLM Agents in Real OS Environments"
+   },
+   {
+    "id": "2606.13994",
+    "date": "2026-06-12",
+    "title": "Hidden in Plain Sight: Benchmarking Agent Safety Against Decomposition Attacks with DECOMPBENCH"
+   },
+   {
+    "id": "2402.01586",
+    "date": "2024-10-03",
+    "title": "TrustAgent: Towards Safe and Trustworthy LLM-based Agents"
+   },
+   {
+    "id": "2607.13594",
+    "date": "2026-07-15",
+    "title": "SAFETY SENTRY: Context-Aware Human Intervention via EXECUTE-ASK-REFUSE Routing"
+   },
+   {
+    "id": "2609.04875",
+    "date": "2026-09-04",
+    "title": "Forgetting Without Restarting: Execution-State Unlearning for Stateful LLM Agents"
+   },
+   {
+    "id": "2607.20121",
+    "date": "2026-07-22",
+    "title": "OpenSkillRisk: Benchmarking Agent Safety When Using Real-World Risky Third-Party Skills"
+   },
+   {
+    "id": "2610.07258",
+    "date": "2026-10-05",
+    "title": "Lineage-Aware Memory Governance: A Derivation-Gated Framework for Privacy-Preserving Column-Level Access Control in Enterprise AI Agents"
+   },
+   {
+    "id": "2410.15396",
+    "date": "2024-10-20",
+    "title": "The Best Defense is a Good Offense: Countering LLM-Powered Cyberattacks"
+   },
+   {
+    "id": "2608.19901",
+    "date": "2026-08-20",
+    "title": "MaliciousSkillBench: A Comprehensive Benchmark for Malicious Agent Skill Detection"
+   },
+   {
+    "id": "2410.13919",
+    "date": "2025-02-10",
+    "title": "LLM Agent Honeypot: Monitoring AI Hacking Agents in the Wild"
+   },
+   {
+    "id": "2406.12934",
+    "date": "2024-06-16",
+    "title": "Current state of LLM Risks and AI Guardrails"
+   },
+   {
+    "id": "2407.20859",
+    "date": "2024-07-30",
+    "title": "Breaking Agents: Compromising Autonomous LLM Agents Through Malfunction Amplification"
+   },
+   {
+    "id": "2602.16901",
+    "date": "2026-02-18",
+    "title": "AgentLAB: Benchmarking LLM Agents against Long-Horizon Attacks"
+   },
+   {
+    "id": "2604.17658",
+    "date": "2026-04-19",
+    "title": "Towards Self-Improving Error Diagnosis in Multi-Agent Systems"
+   },
+   {
+    "id": "2606.03197",
+    "date": "2026-06-02",
+    "title": "MemTrain: Self-Supervised Context Memory Training"
+   },
+   {
+    "id": "2505.23020",
+    "date": "2025-05-29",
+    "title": "AgentAlign: Navigating Safety Alignment in the Shift from Informative to Agentic Large Language Models"
+   },
+   {
+    "id": "2610.12375",
+    "date": "2026-10-08",
+    "title": "OnTrack: Real-Time Monitoring and Intervention in LLM Agent Trajectories via Streaming Structure-Aware Optimal Transport"
+   },
+   {
+    "id": "2608.07952",
+    "date": "2026-08-08",
+    "title": "Persistent Semantic Entities in Tool-Augmented LLM Systems"
+   },
+   {
+    "id": "2311.09433",
+    "date": "2023-11-15",
+    "title": "Backdoor Activation Attack: Attack Large Language Models using Activation Steering for Safety-Alignment"
+   }
+  ],
+  "Q3": [
+   {
+    "id": "2606.18237",
+    "date": "2026-06-16",
+    "title": "ReproRepo: Scaling Reproducibility Audits with GitHub Repository Issues"
+   },
+   {
+    "id": "2611.11216",
+    "date": "2026-11-08",
+    "title": "Replay Fidelity in LLM Agent Evaluation: Randomness, Hidden State, and Test Oracles in AppWorld"
+   },
+   {
+    "id": "2601.17087",
+    "date": "2026-01-28",
+    "title": "Lost in Simulation: LLM-Simulated Users are Unreliable Proxies for Human Users in Agentic Evaluations"
+   },
+   {
+    "id": "2610.23845",
+    "date": "2026-10-16",
+    "title": "AI-Driven Reproducibility and Analytical Robustness in Scientific Discovery"
+   },
+   {
+    "id": "2602.11619",
+    "date": "2026-02-12",
+    "title": "When Agents Disagree With Themselves: Measuring Behavioral Consistency in LLM-Based Agents"
+   },
+   {
+    "id": "2509.25302",
+    "date": "2025-09-29",
+    "title": "Dive into the Agent Matrix: A Realistic Evaluation of Self-Replication Risk in LLM Agents"
+   },
+   {
+    "id": "2602.07150",
+    "date": "2026-02-06",
+    "title": "On Randomness in Agentic Evals"
+   },
+   {
+    "id": "2609.36931",
+    "date": "2026-09-29",
+    "title": "Dating the Model: Hidden Dates in System Prompts Affect LLM Evaluation"
+   },
+   {
+    "id": "2610.01618",
+    "date": "2026-10-01",
+    "title": "Agents Are Systems, Not Models: Rethinking Agentic Evaluation"
+   },
+   {
+    "id": "2603.25764",
+    "date": "2026-03-26",
+    "title": "Consistency Amplifies: How Behavioral Variance Shapes Agent Accuracy"
+   },
+   {
+    "id": "2604.16706",
+    "date": "2026-04-17",
+    "title": "Evaluating Tool-Using Language Agents: Judge Reliability, Propagation Cascades, and Runtime Mitigation in AgentProp-Bench"
+   },
+   {
+    "id": "2606.00005",
+    "date": "2026-03-26",
+    "title": "Emergent Collaborative Deliberation in Multi-Model AI Systems: A BFT-Derived Protocol for Epistemic Synthesis"
+   },
+   {
+    "id": "2610.11678",
+    "date": "2026-10-08",
+    "title": "TRACE: Diagnosing Verifier Brittleness in Agentic Evaluation"
+   },
+   {
+    "id": "2607.03601",
+    "date": "2026-07-03",
+    "title": "ArchEval: Measuring AI Agents as Computer Architects"
+   },
+   {
+    "id": "2506.09501",
+    "date": "2025-06-11",
+    "title": "Give Me FP32 or Give Me Death? Challenges and Solutions for Reproducible Reasoning"
+   },
+   {
+    "id": "2609.30074",
+    "date": "2026-09-24",
+    "title": "How Reproducible Are Evaluation Conclusions? A Self-Audit of LLM-Inferred Prompt Structure"
+   },
+   {
+    "id": "2608.17029",
+    "date": "2026-08-17",
+    "title": "LadderTeam: Dual-Agent Laddering Elicitation Framework"
+   },
+   {
+    "id": "2409.14913",
+    "date": "2024-09-23",
+    "title": "Towards a Realistic Long-Term Benchmark for Open-Web Research Agents"
+   },
+   {
+    "id": "2612.22068",
+    "date": "2026-12-14",
+    "title": "QuantModelBench: Can AI Agents Build Financial Models That Generalize?"
+   },
+   {
+    "id": "2504.08942",
+    "date": "2025-04-11",
+    "title": "AgentRewardBench: Evaluating Automatic Evaluations of Web Agent Trajectories"
+   },
+   {
+    "id": "2609.40111",
+    "date": "2026-09-30",
+    "title": "Agent Error Dataset: Scaling 50,000 Error--Diagnosis Pairs for Failure Analysis and Error-Aware Post-Training"
+   },
+   {
+    "id": "2607.14336",
+    "date": "2026-07-15",
+    "title": "Copy-on-Write Scoring: Application-Specific Agent Evaluations"
+   },
+   {
+    "id": "2610.19589",
+    "date": "2026-11-23",
+    "title": "JockeyBench: The Racing Analyst's Last Exam"
+   },
+   {
+    "id": "2610.00972",
+    "date": "2026-10-01",
+    "title": "VeriHarness: Scaling Agentic Verification for Long-Horizon Tasks"
+   },
+   {
+    "id": "2408.08688",
+    "date": "2024-08-16",
+    "title": "The Fellowship of the LLMs: Multi-Agent Workflows for Synthetic Preference Optimization Dataset Generation"
+   },
+   {
+    "id": "2603.22767",
+    "date": "2026-03-24",
+    "title": "Can LLM Agents Generate Real-World Evidence? Evaluating Observational Studies in Medical Databases"
+   },
+   {
+    "id": "2312.17115",
+    "date": "2023-12-28",
+    "title": "How Far Are We from Believable AI Agents? A Framework for Evaluating the Believability of Human Behavior Simulation"
+   },
+   {
+    "id": "2502.06655",
+    "date": "2025-05-12",
+    "title": "Unbiased Evaluation of Large Language Models from a Causal Perspective"
+   },
+   {
+    "id": "2606.26978",
+    "date": "2026-06-25",
+    "title": "To Run or Not to Run: Analyzing the Cost-Effectiveness of Code Execution in LLM-Based Program Repair"
+   },
+   {
+    "id": "2610.00651",
+    "date": "2026-09-30",
+    "title": "Agent Evaluation Reliability: More Tasks Won't (Always) Fix An Agent Leaderboard"
+   },
+   {
+    "id": "2607.02577",
+    "date": "2026-06-30",
+    "title": "Benchmarking the Benchmarks: A Validity Audit of Tool-Calling Evaluation"
+   },
+   {
+    "id": "2311.07911",
+    "date": "2023-11-14",
+    "title": "Instruction-Following Evaluation for Large Language Models"
+   },
+   {
+    "id": "2602.11354",
+    "date": "2026-02-11",
+    "title": "ReplicatorBench: Benchmarking LLM Agents for Replicability in Social and Behavioral Sciences"
+   },
+   {
+    "id": "2608.07437",
+    "date": "2026-08-07",
+    "title": "Fisher-R1: Training LLM Agents for Reliable Hypothesis Testing"
+   },
+   {
+    "id": "2605.27898",
+    "date": "2026-07-02",
+    "title": "A Unified Framework for the Evaluation of LLM Agentic Capabilities"
+   },
+   {
+    "id": "2611.10611",
+    "date": "2026-11-07",
+    "title": "Detent: Batch-Invariant LLM Serving and RL Rollouts at Near-Stock Speed"
+   },
+   {
+    "id": "2610.36980",
+    "date": "2026-10-27",
+    "title": "AutoVend: Benchmarking LLM Agents on Long-Horizon Autonomous Vending Operations"
+   },
+   {
+    "id": "2512.07795",
+    "date": "2025-12-08",
+    "title": "ReasonBENCH: Benchmarking the (In)Stability of LLM Reasoning"
+   },
+   {
+    "id": "2406.10229",
+    "date": "2024-06-14",
+    "title": "Quantifying Variance in Evaluation Benchmarks"
+   },
+   {
+    "id": "2606.21627",
+    "date": "2026-06-19",
+    "title": "Counsel: A Meta-Evaluation Dataset for Agentic Tasks"
+   },
+   {
+    "id": "2607.02032",
+    "date": "2026-07-02",
+    "title": "PACE: A Proxy for Agentic Capability Evaluation"
+   },
+   {
+    "id": "2607.14167",
+    "date": "2026-07-15",
+    "title": "Structured Feedback Improves Repair in an LLM Agent Loop"
+   },
+   {
+    "id": "2411.04424",
+    "date": "2024-11-07",
+    "title": "Bayesian Calibration of Win Rate Estimation with LLM Evaluators"
+   },
+   {
+    "id": "2610.08106",
+    "date": "2026-12-03",
+    "title": "DRIC-Agent: Drift-Controlled Visual Benchmark Construction from Sparse Specifications"
+   },
+   {
+    "id": "2406.07275",
+    "date": "2024-06-11",
+    "title": "DCA-Bench: A Benchmark for Dataset Curation Agents"
+   },
+   {
+    "id": "2609.30604",
+    "date": "2026-09-24",
+    "title": "The Hard Part Comes After Search: Benchmarking Web Agents on Synthesizing, Organizing, and Displaying Knowledge"
+   },
+   {
+    "id": "2606.29920",
+    "date": "2026-06-29",
+    "title": "Can LLM-as-a-Judge Reliably Verify Rubrics in Agentic Scenarios?"
+   },
+   {
+    "id": "2507.21504",
+    "date": "2025-07-29",
+    "title": "Evaluation and Benchmarking of LLM Agents: A Survey"
+   },
+   {
+    "id": "2602.16733",
+    "date": "2026-02-17",
+    "title": "Scaling Reproducibility: An AI-Assisted Workflow for Large-Scale Reanalysis"
+   },
+   {
+    "id": "2605.07830",
+    "date": "2026-05-08",
+    "title": "CyBiasBench: Benchmarking Bias in LLM Agents for Cyber-Attack Scenarios"
+   },
+   {
+    "id": "1709.06560",
+    "date": "2019-01-30",
+    "title": "Deep Reinforcement Learning that Matters"
+   },
+   {
+    "id": "2602.16901",
+    "date": "2026-02-18",
+    "title": "AgentLAB: Benchmarking LLM Agents against Long-Horizon Attacks"
+   },
+   {
+    "id": "2606.16723",
+    "date": "2026-06-15",
+    "title": "AgentFairBench: Do LLM Agents Discriminate When They Act?"
+   },
+   {
+    "id": "2601.06112",
+    "date": "2026-01-03",
+    "title": "ReliabilityBench: Evaluating LLM Agent Reliability Under Production-Like Stress Conditions"
+   },
+   {
+    "id": "2606.06462",
+    "date": "2026-06-04",
+    "title": "Benchmark Everything Everywhere All at Once"
+   },
+   {
+    "id": "2509.20293",
+    "date": "2025-09-24",
+    "title": "When Judgment Becomes Noise: How Design Failures in LLM Judge Benchmarks Silently Undermine Validity"
+   },
+   {
+    "id": "2609.09218",
+    "date": "2026-09-06",
+    "title": "The Double Measurement Confound in Agent Benchmarks: De-Scaffolding, Ground-Truth Scoring, and Reliability Beyond the Mean"
+   },
+   {
+    "id": "2611.36888",
+    "date": "2026-11-27",
+    "title": "DSArena: Evaluating LLMs as Data Science Agents through Human Preferences"
+   },
+   {
+    "id": "2606.05558",
+    "date": "2026-07-20",
+    "title": "Autoregressive Diffusion World Models for Off-Policy Evaluation of LLM Agents"
+   },
+   {
+    "id": "2604.28139",
+    "date": "2026-04-30",
+    "title": "Claw-Eval-Live: A Live Agent Benchmark for Evolving Real-World Workflows"
+   },
+   {
+    "id": "2607.27294",
+    "date": "2026-07-29",
+    "title": "AgentS4D: Benchmarking Runtime Risks across the Execution Lifecycle of LLM-Based Workspace Agents"
+   },
+   {
+    "id": "2607.08522",
+    "date": "2026-07-09",
+    "title": "Stop Guessing When to Stop Testing: Efficient Model Evaluation with Just Enough Data"
+   },
+   {
+    "id": "2608.20438",
+    "date": "2026-08-20",
+    "title": "Peer-Voted LLM-Agent Stress Tests Find Feed-Induced Lexical Convergence but No Reliable Matched-Exposure Advantage for Distributed Sources"
+   },
+   {
+    "id": "2502.10709",
+    "date": "2025-02-15",
+    "title": "An Empirical Analysis of Uncertainty in Large Language Model Evaluations"
+   },
+   {
+    "id": "2602.16802",
+    "date": "2026-02-18",
+    "title": "References Improve LLM Alignment in Non-Verifiable Domains"
+   },
+   {
+    "id": "2602.05721",
+    "date": "2026-02-08",
+    "title": "A Dual-Loop Agent Framework for Automated Vulnerability Reproduction"
+   },
+   {
+    "id": "2611.11005",
+    "date": "2026-11-07",
+    "title": "GradReason: LLMs as Meta-Learners that Replace Training Epochs with Training-Data-Free Weight Updates"
+   },
+   {
+    "id": "2406.13439",
+    "date": "2024-06-19",
+    "title": "Finding Blind Spots in Evaluator LLMs with Interpretable Checklists"
+   },
+   {
+    "id": "2610.32285",
+    "date": "2026-10-23",
+    "title": "Trial by Trace: Benchmarking AI Agent Harnesses for Reliability and Failure Attribution"
+   },
+   {
+    "id": "2503.20749",
+    "date": "2025-03-26",
+    "title": "Can LLM Agents Simulate Multi-Turn Human Behavior? Evidence from Real Online Customer Behavior Data"
+   },
+   {
+    "id": "2611.17955",
+    "date": "2026-11-13",
+    "title": "WebArena-Pro: A Heterogeneous, Multimodal, Reproducible Benchmark for Web Agents"
+   },
+   {
+    "id": "2608.26623",
+    "date": "2026-08-27",
+    "title": "AgentJudgeBench: A Multi-Difficulty Benchmark for Evaluating LLM Judges on Agentic Tool-Calling"
+   },
+   {
+    "id": "2610.32441",
+    "date": "2026-10-23",
+    "title": "SCI-AGENT-EXAM: Benchmarking Agents on Scientific Research Tasks"
+   },
+   {
+    "id": "2501.16356",
+    "date": "2025-01-20",
+    "title": "Evaluating Binary Decision Biases in Large Language Models: Implications for Fair Agent-Based Financial Simulations"
+   },
+   {
+    "id": "2404.06003",
+    "date": "2024-04-09",
+    "title": "FreeEval: A Modular Framework for Trustworthy and Efficient Evaluation of Large Language Models"
+   },
+   {
+    "id": "2603.11245",
+    "date": "2026-03-11",
+    "title": "Mind the Sim2Real Gap in User Simulation for Agentic Tasks"
+   },
+   {
+    "id": "2611.30141",
+    "date": "2026-11-23",
+    "title": "Reading the Tea Leaves, Again: Can Large Language Models Predict Language Model Training Runs?"
+   },
+   {
+    "id": "2604.25135",
+    "date": "2026-04-28",
+    "title": "FAMA: Failure-Aware Meta-Agentic Framework for Open-Source LLMs in Interactive Tool Use Environments"
+   },
+   {
+    "id": "2609.35889",
+    "date": "2026-09-27",
+    "title": "SINGED: Correct Outputs Do Not Certify Safe Execution in LLM Agents"
+   },
+   {
+    "id": "2305.01210",
+    "date": "2023-05-02",
+    "title": "Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation"
+   },
+   {
+    "id": "2607.25886",
+    "date": "2026-07-28",
+    "title": "RSIBench-Data: Benchmarking Data-Centric Research for Recursive Self-Improvement"
+   },
+   {
+    "id": "2506.15741",
+    "date": "2025-06-17",
+    "title": "OAgents: An Empirical Study of Building Effective Agents"
+   },
+   {
+    "id": "2108.13264",
+    "date": "2021-08-30",
+    "title": "Deep Reinforcement Learning at the Edge of the Statistical Precipice"
+   },
+   {
+    "id": "2409.11363",
+    "date": "2024-09-17",
+    "title": "CORE-Bench: Fostering the Credibility of Published Research Through a Computational Reproducibility Agent Benchmark"
+   },
+   {
+    "id": "2510.01197",
+    "date": "2025-09-03",
+    "title": "Are LLMs ready to help non-expert users to make charts of official statistics data?"
+   },
+   {
+    "id": "2603.29231",
+    "date": "2026-03-31",
+    "title": "Beyond pass@1: A Reliability Science Framework for Long-Horizon LLM Agents"
+   },
+   {
+    "id": "2507.18901",
+    "date": "2025-07-25",
+    "title": "REPRO-Bench: Can Agentic AI Systems Assess the Reproducibility of Social Science Research?"
+   },
+   {
+    "id": "2603.21357",
+    "date": "2026-05-10",
+    "title": "AgentHER: Hindsight Experience Replay for LLM Agent Trajectory Relabeling"
+   },
+   {
+    "id": "2612.07445",
+    "date": "2026-12-04",
+    "title": "Repo2Reproduce: An Agentic System Guided by Skills and Tools for Reproducing ML Research on AMD ROCm"
+   },
+   {
+    "id": "2601.11903",
+    "date": "2026-01-17",
+    "title": "AEMA: Verifiable Evaluation Framework for Trustworthy and Controlled Agentic LLM Systems"
+   },
+   {
+    "id": "2609.13582",
+    "date": "2026-09-11",
+    "title": "Same Patient, Different Order: Action-Level Reliability of Clinical LLM Agents Under Repeated Runs"
+   },
+   {
+    "id": "2510.18560",
+    "date": "2025-10-21",
+    "title": "WebDevJudge: Evaluating (M)LLMs as Critiques for Web Development Quality"
+   },
+   {
+    "id": "2602.15112",
+    "date": "2026-02-16",
+    "title": "ResearchGym: Evaluating Language Model Agents on Real-World AI Research"
+   },
+   {
+    "id": "2608.14765",
+    "date": "2026-08-14",
+    "title": "Agentic Data Cleaning Without a Clean Reference: An Experimental Study of Capabilities and Trade-offs"
+   },
+   {
+    "id": "2602.08672",
+    "date": "2026-02-09",
+    "title": "Learning to Judge: LLMs Designing and Applying Evaluation Rubrics"
+   },
+   {
+    "id": "2610.32874",
+    "date": "2026-10-23",
+    "title": "Do \"True\" and \"False\" Add Up to One? Complement Consistency in LLM-Agent Opinion Simulations"
+   },
+   {
+    "id": "2504.00762",
+    "date": "2025-04-01",
+    "title": "Do We Truly Need So Many Samples? Multi-LLM Repeated Sampling Efficiently Scales Test-Time Compute"
+   },
+   {
+    "id": "2602.00685",
+    "date": "2026-01-31",
+    "title": "HumanStudy-Bench: Towards AI Agent Design for Participant Simulation"
+   },
+   {
+    "id": "2607.25572",
+    "date": "2026-07-28",
+    "title": "Mapping CVEs to MITRE ATT&CK Techniques: A Curated Gold-Set Classifier and the Limits of LLM-Assisted Label Expansion"
+   },
+   {
+    "id": "2605.19196",
+    "date": "2026-05-18",
+    "title": "Time to REFLECT: Can We Trust LLM Judges for Evidence-based Research Agents?"
+   }
+  ],
+  "Q4": [
+   {
+    "id": "2612.30670",
+    "date": null,
+    "title": "Learning to Resist Poisoned Memories: An Empirical Analysis"
+   },
+   {
+    "id": "2611.32194",
+    "date": null,
+    "title": "LLM Agent Authorization Across Context Compaction"
+   },
+   {
+    "id": "2607.05029",
+    "date": null,
+    "title": "Your Agent's Memories Are Not Its Own: Forged Reasoning Attacks on LLM Agent Memory and Defenses"
+   },
+   {
+    "id": "2612.13381",
+    "date": null,
+    "title": "One Bad Apple Spoils the Bunch: Tracing and Repairing Stealthily Poisoned Memory in LLM Agents"
+   },
+   {
+    "id": "S2:5c834ee3f6df1ec82c104ae6353f331d60068062",
+    "date": null,
+    "title": "Memory Poisoning Attack and Defense on Memory Based LLM-Agents"
+   },
+   {
+    "id": "2606.24322",
+    "date": null,
+    "title": "Securing LLM-Agent Long-Term Memory Against Poisoning: Non-Malleable, Origin-Bound Authority with Machine-Checked Guarantees"
+   },
+   {
+    "id": "2610.41056",
+    "date": null,
+    "title": "Accept Changes, Reject Attacks: Robust Memory Management for LLM Agents"
+   },
+   {
+    "id": "2608.21230",
+    "date": null,
+    "title": "Utility Under Attack: Agent Memory Poisoning and the Limits of Content Screening and Provenance Ranking"
+   },
+   {
+    "id": "2606.04329",
+    "date": null,
+    "title": "From Untrusted Input to Trusted Memory: A Systematic Study of Memory Poisoning Attacks in LLM Agents"
+   },
+   {
+    "id": "2611.36401",
+    "date": null,
+    "title": "Ask, Forget, Repair: What Provenance-Gated Agent Memory Costs Across Six Language Models"
+   }
+  ]
+ }
+}

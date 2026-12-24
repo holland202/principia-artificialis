@@ -1,0 +1,41 @@
+$ python screen.py
+Q1 returned 100 {'PASS': 3, 'OUT': 97, 'DEFER': 0}
+Q2 returned 100 {'PASS': 2, 'OUT': 98, 'DEFER': 0}
+Q3 returned 100 {'PASS': 6, 'OUT': 94, 'DEFER': 0}
+Q4 returned 10 {'PASS': 0, 'OUT': 0, 'DEFER': 10}
+inside control returned by a topic query: False []
+outside control returned by a topic query: False | rejected by the screen: True
+distinct 290 {'PASS': 11, 'DEFER': 8, 'OUT': 271}
+PASS 2026-11-23 2610.19589 Q3 | JockeyBench: The Racing Analyst's Last Exam
+PASS 2026-11-23 2611.30141 Q3 | Reading the Tea Leaves, Again: Can Large Language Models Predict Language Model Training Runs?
+PASS 2026-11-27 2611.36888 Q3 | DSArena: Evaluating LLMs as Data Science Agents through Human Preferences
+PASS 2026-11-30 2612.02513 Q1 | Forensic Visibility of Malicious Model Context Protocol (MCP) Servers: An Empirical Study Across Agent and Kernel Trust Boundaries
+PASS 2026-12-03 2610.08106 Q3 | DRIC-Agent: Drift-Controlled Visual Benchmark Construction from Sparse Specifications
+PASS 2026-12-04 2612.06851 Q2 | Asynchronous Agentic Poisoning
+PASS 2026-12-04 2612.07445 Q3 | Repo2Reproduce: An Agentic System Guided by Skills and Tools for Reproducing ML Research on AMD ROCm
+PASS 2026-12-11 2612.18102 Q1 | CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery
+PASS 2026-12-14 2612.22068 Q3 | QuantModelBench: Can AI Agents Build Financial Models That Generalize?
+PASS 2026-12-15 2612.24625 Q2 | CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers
+PASS 2026-12-15 2612.24947 Q1 | Adaptive Agents Under Layered Defenses: A Live Empirical Study of Cyber Attacks, Detection, and Investigation
+DEFER None 2606.24322 Q4 | Securing LLM-Agent Long-Term Memory Against Poisoning: Non-Malleable, Origin-Bound Authority with Machine-Checked Guarantees
+DEFER None 2608.21230 Q4 | Utility Under Attack: Agent Memory Poisoning and the Limits of Content Screening and Provenance Ranking
+DEFER None 2610.41056 Q4 | Accept Changes, Reject Attacks: Robust Memory Management for LLM Agents
+DEFER None 2611.32194 Q4 | LLM Agent Authorization Across Context Compaction
+DEFER None 2611.36401 Q4 | Ask, Forget, Repair: What Provenance-Gated Agent Memory Costs Across Six Language Models
+DEFER None 2612.13381 Q4 | One Bad Apple Spoils the Bunch: Tracing and Repairing Stealthily Poisoned Memory in LLM Agents
+DEFER None 2612.30670 Q4 | Learning to Resist Poisoned Memories: An Empirical Analysis
+DEFER None S2:5c834ee3f6df1ec82c104ae6353f331d60068062 Q4 | Memory Poisoning Attack and Defense on Memory Based LLM-Agents
+passed the screen although the arXiv number is from before November 2026: 2 ['2610.08106', '2610.19589']
+OUTCOME INSTRUMENT FAIL
+exit 1
+
+$ python screen.py --sabotage
+Q1 returned 100 {'PASS': 100, 'OUT': 0, 'DEFER': 0}
+Q2 returned 100 {'PASS': 100, 'OUT': 0, 'DEFER': 0}
+Q3 returned 100 {'PASS': 100, 'OUT': 0, 'DEFER': 0}
+Q4 returned 10 {'PASS': 0, 'OUT': 0, 'DEFER': 10}
+inside control returned by a topic query: False []
+outside control returned by a topic query: False | rejected by the screen: False
+distinct 290 {'PASS': 282, 'DEFER': 8, 'OUT': 0}
+OUTCOME INSTRUMENT FAIL
+exit 1
