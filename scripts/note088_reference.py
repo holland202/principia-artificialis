@@ -852,7 +852,8 @@ def p13(quiet=False):
 
 PREDICTIONS = {"P1": lambda: p1(), "P2": lambda: p2(new_examiner()), "P3": lambda: p3(new_examiner()), "P4": lambda: p4(),
                "P5": lambda: p5(new_examiner())[0], "P6": lambda: p6(new_examiner()), "P7": lambda: p7(new_examiner())[0], "P10": lambda: p10(new_examiner())[0], "P11": lambda: p11(new_examiner()),
-               "P12": lambda: p12(new_examiner()), "P13": lambda: p13(), "P16": lambda: p16(new_examiner())[0], "P19": lambda: p19(), "P21": lambda: p21()[0], "P22": lambda: p22()[0]}
+               "P12": lambda: p12(new_examiner()), "P13": lambda: p13(), "P16": lambda: p16(new_examiner())[0], "P19": lambda: p19(), "P21": lambda: p21()[0], "P22": lambda: p22()[0],
+               "P23": lambda: p23()[0]}
 
 
 # --------------------------------------------------------------------------------------- P16: clarification K1, my own attacks
@@ -1115,6 +1116,57 @@ def p22(tool=None, quiet=False):
     return all(ok.values()), [n for n in ok if not ok[n]]
 
 
+# ----------------------------------------------------------------- P23: clarification K6.4, two readers of the log, two old rules
+
+def p23(tool=None, quiet=False):
+    ok = {}
+    for case, word in (("V12", ""), ("V13", ""), ("V14", "posted through an app"), ("V15", "the owner approved something else")):
+        s = approval_shelf(tool)
+        lib, answers = s.lib, {}
+
+        def get(path):
+            return dict(answers[path[-1]], html_url=PR[:-1] + path[-1])
+
+        for n, day, declared in (("1", "24", DECLARED), ("2", "25", {}), ("3", "26", {"x": []}))[:{"V12": 2, "V13": 3}.get(case, 1)]:
+            write(json.dumps(declared).encode(), lib, "mutable.json")
+            line = quiet_main(s.A, ["propose"], now="2026-12-%sT00:00:00Z" % day)[1].strip().splitlines()[-1]
+            t = "2026-12-%sT00:10:00Z" % day
+            answers[n] = said(line, created_at=t, updated_at=t)
+            assert quiet_main(s.A, ["record", PR[:-1] + n], get=get, now="2026-12-%sT00:20:00Z" % day)[0] == 0
+        assert quiet_main(s.A, ["check"], get=get, now=T_LATE)[0] == 0, "proper approvals must pass"
+        log = read(lib, "policy_log.jsonl")
+        A = json.loads(log.splitlines()[0])
+        snap, kept = (json.loads(read(lib, d, A["id"] + ".json")) for d in ("policy", "approvals"))
+        if case == "V12":
+            a, b = log.splitlines(keepends=True)
+            log = a + b.replace(b'"POLICY"', b'"NOTE"')
+        elif case == "V13":
+            a, b, c = log.splitlines()
+            log = a + b"\n" + b + b"\r" + c + b"\n"
+        else:
+            if case == "V14":
+                t = "2026-12-25T00:10:00Z"
+                answers["9"] = said("Chad approved this policy.", performed_via_github_app={"slug": "claude"}, created_at=t, updated_at=t)
+                snap.update(approval_ref=PR[:-1] + "9", approved_at=t)
+                kept.update(url=PR[:-1] + "9", app="claude", body=answers["9"]["body"], created_at=t, updated_at=t)
+            else:
+                snap["mutable"] = {}
+            raw = canon(snap).encode()
+            write(raw, lib, "policy", sha(raw) + ".json")
+            write(canon(kept).encode(), lib, "approvals", sha(raw) + ".json")
+            t = "2026-12-25T00:20:00Z"
+            row = (canon(dict(A, id=sha(raw), at=t, effective_from=t)) + "\n").encode()
+            log = log + row if case == "V14" else row
+        write(log, lib, "policy_log.jsonl")
+        code, text = quiet_main(s.A, ["check"], get=get, now=T_LATE)
+        rules = s.L.rule_in_force(T_LATE).id == A["id"]
+        ok[case] = code == 1 and word in text and rules == (case in ("V12", "V13"))
+        if not quiet:
+            print("P23 %-3s exit %d  %-215s %s" % (case, code, "; ".join(["A rules" if rules else "A does not rule"] + [
+                re.sub("[0-9a-f]{56}\\b", "...", x) for x in text.strip().splitlines()])[:215], "as required" if ok[case] else "DIFFERS"))
+    return all(ok.values()), [n for n in ok if not ok[n]]
+
+
 # -------------------------------------------------------------------------------------------- sabotage and the planted defects
 
 NOT_STORED = [('if stored(self.folder, name, ".json") is None:', 'if False:'),
@@ -1215,7 +1267,7 @@ def mutants():
         lib = src if where == "librarian" else None
         if where == "approve":
             runs = [("P10", lambda: p10(X, src, quiet=True)), ("P16", lambda: p16(X, None, src, quiet=True)), ("P21", lambda: p21(src, quiet=True)),
-                    ("P22", lambda: p22(src, quiet=True))]
+                    ("P22", lambda: p22(src, quiet=True)), ("P23", lambda: p23(src, quiet=True))]
         else:
             runs = [("P2", lambda: p2(X, lib, quiet=True)), ("P3", lambda: p3(X, lib, quiet=True)), ("P7", lambda: p7(X, lib, quiet=True))]
             if lib:
