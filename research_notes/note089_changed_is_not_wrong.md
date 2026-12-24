@@ -285,3 +285,27 @@ responsibility: Chad Edward Holland. Review level: direction only.
 - Note 088 is on main since 2026-12-24, 11:02 UTC. Since then CI also compares what this note's script prints with a stored copy (`results/reference_outputs/note089.txt`).
 
 No rule, no prediction and no result changed. **Provenance (M13).** As above.
+
+## Clarification K3 — what a run that did not build this found (appended 2026-12-24; registered before any repair)
+
+Another Claude run wrote its own cases from this text up to K2 before it opened the code ([the cases](../docs/NOTE089_ATTACK_1.md), `597c832`), then ran them
+against `e37660d`. 51 of 55 came out as it expected (`results/note089_attack/run_1.txt`). The four others:
+
+1. **The examiner accepts a FAIL that rests on an empty title** (B8, B11). D1 says that an empty answer is `unreachable`. The librarian keeps to it, but the
+   examiner rebuilt such a decision as if it were in order. Now `value` and every title in `older` must hold more than spaces, in field table 4 too.
+   **V13:** FAIL on R1's paper, whose one older title is empty: MALFORMED. **V14:** FAIL on R0's paper, whose newest title is empty: MALFORMED.
+2. **The examiner accepts one more key than D5 allows,** `parse_error` (B12, a case added after the code was opened). Field table 4 never allowed it in the form
+   paper. **V15:** RENAMED on R1's evidence with that key: MALFORMED.
+3. **Markup inside a title cuts it off, and the paper is FAILED** (A16). Of `A <i>Study</i> of Things` the librarian reads `A`. No title like this has been seen
+   from arXiv, whose titles are plain text. Now such an answer is unreadable. **R19:** T with markup inside: UNREACHABLE, waits. Librarian 1.14: FAIL.
+4. **What the owner reads before he approves leaves two things out.** `approve.py propose` will also say that a paper is left alone when arXiv gives no clear
+   answer, and that an outdated title is still turned away at the door.
+
+Planted defects added: N13 markup is ignored. X12 an empty title is accepted. X13 the additional key is accepted. **Prediction:** P1 to P7, P11 and P12 hold with these
+cases, 21 of 21 planted defects are caught, and the attack's own cases all come out as expected. P8, the live run, is NOT repeated for this.
+
+**A limit, not repaired** (C2): the definition of a paper check is one exact address. A check that asks arXiv for the same title in another spelling (`http:`, one
+more argument) passes the door and is then judged by the old rule: FAILED after a new title. None of the ledger's 183 arXiv checks is one.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.6), a scheduled run that did not build this note, at Chad Edward Holland's direction → human validation: not
+performed → human responsibility: Chad Edward Holland. Review level: direction only. Same vendor and same model as the author: a second look, not P10.
