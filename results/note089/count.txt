@@ -1,0 +1,26 @@
+asked at 2026-12-24T07:56:15Z, 5 requests; 179 admitted papers, 179 answered
+newest version: {1: 148, 2: 29, 3: 2}
+with a comment that says withdrawn: 0
+with more than one version: 31; their older versions: 33, answered: 33
+title today is not the library's: 6
+  arXiv:2612.06014, v2 today; the library's title is that of v1
+     library: Cheap Date? Measuring The Cost of Agentic AI Romance Scam
+     today:   Cheap Date? Measuring The Cost of Agentic AI Romance Scams
+  arXiv:2612.06285, v2 today; the library's title is that of v1
+     library: FireAnt: Efficient on-device agentic phone control
+     today:   FireAnt: Frugal Inference and Resource-Efficient Agent for On-device Phone Control
+  arXiv:2612.07614, v2 today; the library's title is that of v1
+     library: Simple Training Data Modifications Improve AI Backdoor Persistence
+     today:   Simple Training Data Modifications improve AI Backdoor Persistence
+  arXiv:2612.07921, v2 today; the library's title is that of v1
+     library: Formatting Instructions For Workshop on Neural Network Artifacts as a New Data Modality
+     today:   When Verbalization Is Not Introspection: Causal Tests for Internal-State Reporting
+  arXiv:2612.07456, v2 today; the library's title is that of v1
+     library: Robot morphology bridges task intent and robot-native action for embodied intelligence
+     today:   EmbodiX: Robot morphology bridges task intent and robot-native action for embodied intelligence
+  arXiv:2612.07725, v2 today; the library's title is that of v1
+     library: ProtoFlowTS: Retrieval-Grounded Residual Flow for Text-Conditioned Time Series Generation
+     today:   ProtoFlowTS: Retrieval-Grounded Residual Flow for Text-Conditioned Time-Series Generation
+today's title is the library's, but a version before it had another: 0
+turned away, not planted: arXiv:2612.22140, v1 today; the library's title is that of v1
+     library: GPU-Accelerated Differentiable Wake Modeling and Reinforcement Learning-Guided Multi-Objective Layout Optimization for Floating Offshore Wind Farms

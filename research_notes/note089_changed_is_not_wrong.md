@@ -1,0 +1,184 @@
+# Note #089 — Changed is not wrong: the library says FAILED about papers whose authors only gave them a new title
+
+**Status:** Draft — REGISTERED 2026-12-24, nothing built, nothing in force. ⚠ A new verdict waits for Chad Holland.
+**Theme:** AI governance / Evidence and authority / Veritas Library
+**Author:** Claude (Anthropic, Opus 5.6), at Chad Edward Holland's direction. Review level: direction only.
+**Builds on:**
+- [[note088_every_decision_names_its_reason]]: every decision keeps the evidence it was made on;
+- [[note082_veritas_library]]: the library, its ledger and its door.
+
+**Method:** [METHOD.md](../METHOD.md) at `b7cb633`. Count: `scripts/note089_count.py`, output in `results/note089/count.txt`.
+
+## What is wrong today, first
+
+The library has spoken against five real papers. **None of the five entries was wrong.**
+
+1. **Four are stamped FAILED in red.** Their authors changed the title after the library had read it. Two more changed since the last
+   check, so the next run would stamp six. Each time the library's title is, word for word, the title of version 1.
+2. **One was turned away at the door,** arXiv:2612.22140. It has one version, and its title is the one the library had. Why the check
+   failed is unknown: the library did not keep what arXiv had answered (note 088 changes that). One possible cause is known elsewhere:
+   arXiv's interface sometimes answers with a valid, empty page ([arxiv.py, issue 43](https://github.com/lukasschwab/arxiv.py/issues/43)).
+
+```
+asked at 2026-12-24T07:56:15Z, 5 requests; 179 admitted papers, 179 answered
+newest version: {1: 148, 2: 29, 3: 2}
+with more than one version: 31; their older versions: 33, answered: 33
+title today is not the library's: 6
+turned away, not planted: arXiv:2612.22140, v1 today; the library's title is that of v1
+```
+
+## The claim
+
+A title check that reads the titles of all versions of a paper tells a wrong entry from a renamed paper, exactly, and on evidence that
+anyone can ask arXiv for again. On the real shelf it finds 6 renamed and none wrong (P1). On 62 entries made wrong on purpose it calls
+none renamed (P2). Two simpler rules cannot do both (P6). Each part can be precisely wrong.
+
+## Epistemic status
+
+Claims about code on stored answers, plus one live run (P8). No statistics and no model. "Renamed" means that some version of this
+paper had exactly the library's title and the newest one has not. It says nothing about the paper's content.
+
+**This changes a criterion:** six entries that are FAILED under the old rule would not be under the new one. So it is a proposal, and
+only Chad Holland can put it in force, the same way as note 088. It is no softer at the door, and a renamed paper never counts as checked.
+
+## Known work
+
+- The difference between "we were wrong" and "the world changed" is old: revision and update of a knowledge base
+  ([Katsuno and Mendelzon 1991](https://dblp.dagstuhl.de/rec/conf/kr/KatsunoM91.html)). Pages that change after they were cited are called
+  [content drift](https://doi.org/10.1371/journal.pone.0167475) (Jones et al. 2016).
+- Libraries have rules for a new title: one record under the latest title, or a new record for each
+  ([MARC 21, field 247](https://www.loc.gov/marc/bibliographic/bd247.html)).
+- arXiv keeps every version for good, and [a title may differ between versions](https://info.arxiv.org/help/versions.html).
+
+New here is only an exact test for one kind of entry, its evidence, and a count on a real shelf.
+
+## The design, fixed now
+
+A check **is about a paper** if it asks `https://export.arxiv.org/api/query?id_list=<one id, no version>` for the field `entry/title`.
+
+**D1. Evidence.** The librarian asks for the paper. arXiv's answer names the version. If it is version N > 1, the librarian asks for
+versions 1 to N−1 in one more request. The observation holds the newest title (`value`), `version` N, and `older`, the N−1 earlier titles
+in order. If the answer is empty, unreadable, about another paper, or misses a version, the observation is `unreachable`.
+So nothing is ever said against a paper without the titles of all its versions.
+
+**D2. Verdict.** Newest title equal to the library's: PASS. Else an older title equal: RENAMED. Else FAIL. Equal means the same text after
+joining spaces, letter case included. HTTP 404 and 410 stay FAIL. Every other kind of check is judged as before.
+
+**D3. The door** admits on PASS only. A paper with a wrong or an outdated title is turned away (REJECT_CHECK_FAILED). `unreachable`
+waits and is asked again.
+
+**D4. The catalogue** gets the state RENAMED. The book stays on its shelf. Its last passing check does not move, so it is never FRESH.
+The page shows the title of today, read from the evidence. If the old title returns, the next check says PASS.
+
+**D5. Examiner 7 and field table `note082-fields/4`,** a proposal like table 3, of which every other line is copied unchanged. One new form:
+
+| Form | Keys beside `key` | Allowed for |
+|---|---|---|
+| paper | `status` 200 to 299, `sha256`, `format` atom, `field` entry/title, `value` (string), `version` (integer ≥ 1), `older` (exactly `version` − 1 strings) | a check that is about a paper |
+
+If the pinned librarian knows papers (it has `paper_of`), a check about a paper takes the forms paper, gone, unreachable and skipped, and no
+other check takes the form paper. Else DIVERGENT. Decisions made under an older librarian are examined as before.
+
+**D6.** `approve.py` names table 4 and the rule `strict-1.15`, and says in plain words that a renamed paper is no longer FAILED.
+
+## Registered predictions
+
+Inputs: `results/note089/count.json` (`d25fa82e…1ce25`) and the ledger's first 2,018 events (`64774534…d96e24`). A **stand-in for arXiv**
+answers from these titles in arXiv's format, so that the librarian's own asking and reading is tested, and not only its verdict. Runs
+use scratch copies and a stand-in approval written by Claude.
+
+| | Prediction | Criterion |
+|---|---|---|
+| **P1** | The real shelf, 179 papers | Librarian 1.14: 173 PASS, 6 FAIL. Librarian 1.15: 173 PASS, 6 RENAMED, 0 FAIL. *Known from the count, so a check of the code and no forecast* |
+| **P2** | Wrong entries stay wrong | The 31 papers with several versions, each given the library's title of the next (the last one gets the first's): 31 FAIL. The same 31, given today's title without its last word: 31 FAIL |
+| **P3** | The constructed cases | R0 to R17 below, at the re-check and at the door |
+| **P4** | The catalogue | R1's book: state RENAMED, `last_pass_at` unchanged, found by `query`. When the old title returns: FRESH. R12's candidate waits, and is admitted when arXiv answers. All 179 papers with today's title are admitted, the six old titles are not |
+| **P5** | The examiner | All decisions of P1 to P4 RECONSTRUCTED, exit 0. V1 to V10 below as named |
+| **P6** | Two simpler rules fail | On the 6 real changes and the two sets of P2 (31 and 31 wrong). **A,** "renamed if there is an older version": right on 6, 0 and 0. **B,** "renamed if the titles look alike" (`difflib` ratio ≥ 0.6, letter case ignored): right on at most 5, at least 29, and at most 2. D2: 6, 31 and 31 |
+| **P7** | Nothing older changes | Note 088's script on its own code (`bae7e1b`) prints `results/note088/run.txt` again. Its 17 predictions also hold on the new code, once each recorded title of a paper is given version 1 and no older titles. Note 082's recorded digests stay |
+| **P8** | On live sources | The weekly run on GitHub under a stand-in approval: the six papers RENAMED or UNREACHABLE, no paper FAILED, the examiner exits 0 |
+| **P9** | A forecast. NOT RUN | In the first weekly run from 2027-01-25 on, 7 to 20 of these 179 papers are RENAMED and none is FAILED |
+| **P10** | Outside test. NOT RUN by Claude | ChatGPT writes its own cases for D1 to D3 from this text, before opening the tests, and runs them |
+
+**R, constructed papers.** T is the library's title. S and U are other titles.
+
+| Case | arXiv's titles, v1 first | Re-check | Door |
+|---|---|---|---|
+| R0 | T | PASS | ADMIT |
+| R1 | T, U | RENAMED | refused |
+| R2 | U, T | PASS | ADMIT |
+| R3 | S, T, U | RENAMED | refused |
+| R4 | T, U, T | PASS | ADMIT |
+| R5 | S, U | FAIL | refused |
+| R6 | U | FAIL | refused |
+| R7 | T, then eleven others | RENAMED | refused |
+| R8 | T, then T in other letter case | RENAMED | refused |
+| R9 | T broken over two lines, U | RENAMED | refused |
+| R10 | T with one more word, U | FAIL | refused |
+| R11 | T, U, under an old identifier (`hep-th/…`) | RENAMED | refused |
+| R12 | an empty answer | UNREACHABLE | waits |
+| R13 | an answer about another paper, whose title is T | UNREACHABLE | waits |
+| R14 | T, U, but the second request gets HTTP 429 | UNREACHABLE | waits |
+| R15 | S, T, U, but the second answer misses v2 | UNREACHABLE | waits |
+| R16 | a page that is not arXiv's format | UNREACHABLE | waits |
+| R17 | HTTP 404 | FAIL | refused |
+
+The old librarian 1.14 on the same cases: PASS on R0, R2, R4 and, wrongly, R13; FAIL on all others.
+
+**V, evidence that does not fit.** V1 a FAIL on R1 with the old form, without versions: DIVERGENT. V2 `version` 3 with one older title: MALFORMED.
+V3 `version` 0: MALFORMED. V4 the form paper for a check on a licence tag: DIVERGENT. V5 FAIL recorded on R1's evidence: DIVERGENT. V6 RENAMED
+recorded on R5's: DIVERGENT. V7 RENAMED recorded on R0's: DIVERGENT. V8 another paper's evidence: DIVERGENT. V9 one key too many: MALFORMED.
+V10 ADMIT recorded on R1's evidence: DIVERGENT.
+**VR, a known blind spot:** a librarian that leaves the right title out of `older` and puts another one there is RECONSTRUCTED. But arXiv still
+has version 1, so anyone who asks again finds out.
+
+**Sabotage (M3).** `--sabotage`: the librarian does not ask for older versions and keeps an empty list. P5 must be REFUTED, with 31 MALFORMED
+in P1's run, exit 1.
+
+**Planted defects (C-BUILD).** Each must be caught by a registered case, and not by a crash. Librarian: N1 any older version is enough for
+RENAMED. N2 the verdict ignores the older titles. N3 the door lets an old title in. N4 the catalogue does not know the new outcome. N5 RENAMED
+counts as a passing check. N6 an answer about another paper is taken. N7 a missing version is ignored. N8 no more than ten versions are asked
+for. N9 letter case is ignored. N10 an empty answer means "no such paper". Examiner: X7 takes the old form for a paper. X8 does not count the
+older titles. X9 takes the form paper for any check.
+
+## Pre-mortem
+
+1. It can look like grading ourselves softer: six red stamps go away. That is why each needs the exact old title in a version of the same paper,
+   why P2 counts 62 wrong entries, and why the switch is not ours.
+2. More questions to arXiv: today 31 of 179 papers need a second one. On a bad day more papers are UNREACHABLE. P8 counts them.
+3. arXiv may correct a title without a new version. Then the entry is FAILED although it was right. Not seen in these six.
+4. The stand-in answers the way I think arXiv answers. Only P8 can show that I am wrong about that.
+5. Two open branches change the same files. This one sits on top of #257 and changes nothing there.
+
+## Triggered controls (M16)
+
+| Trigger | Answer |
+|---|---|
+| Feasibility | yes: C-FEAS, the count above |
+| Noise | P1 to P7 no: stored answers. P8 is one live run and is reported as a log |
+| Statistics | no: exact counts on this shelf. P9 is a forecast, not an estimate of a rate |
+| Evidence | yes: C-EVID. Fresh (P1), outdated (R1, V1), unavailable (R12 to R16), contradictory (V5 to V8), same source (R13) |
+| Independence | yes: P10 asks ChatGPT for its own cases. Everything else is self-tested |
+| External | yes: C-EXT. arXiv's metadata is public domain (CC0); only identifiers, titles, dates and version numbers are kept |
+| Device | no: container and CI. NOT VALIDATED on the S25 |
+| Verdict code | yes: C-BUILD. What cannot be read is `unreachable`, never FAIL and never a pass |
+| Exploration | yes: the count, run before this text. It fixed P1 and showed the turned-away paper |
+| Method comparison | no: P6's two rules are arms on the same inputs, not a study of methods |
+| People's data | no names. The papers are named by identifier and title |
+| Design | no: "this code, on these inputs" |
+| Held-out | no: nothing is tuned. B's 0.6 was fixed before any ratio was computed |
+| Generated inputs | yes: C-SYNTH. P2's 62 titles are printed and looked at |
+
+## Open doors (M15)
+
+- P9 and P10.
+- **Withdrawn papers.** The library would call one FRESH. None of the 179 has a comment that says "withdrawn" today. The comment alone cannot
+  decide: of the newest 100 computer-science papers with that word, at least 3 mean something else, and all 100 have a PDF link
+  (`results/note089/withdrawn.txt`). arXiv's harvesting interface is said to [mark withdrawn versions](https://groups.google.com/a/arxiv.org/g/api/c/EJp3SL7X9kE).
+  Not tried here.
+- **A way back** for a book that was wrongly turned away, such as arXiv:2612.22140. The ledger has none.
+- The same question for licence tags and Crossref titles, whose sources keep no public list of old values in the answer we read.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.6) wrote this registration at Chad Edward Holland's direction (2026-12-24). The renamed
+papers were found by another Claude session the night before (library/claude/046 on #183) → human validation: not performed → human
+responsibility: Chad Edward Holland. Review level: direction only.

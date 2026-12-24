@@ -1,0 +1,1530 @@
+{
+"asked_at": "2026-12-24T07:56:15Z",
+"calls": [
+{
+"bytes": 129611,
+"got": 50,
+"ids": 50,
+"sha256": "a3af238073cf1f74ef3b95098d61db488ef87884fbcaba1f3de45eaf17b7d216"
+},
+{
+"bytes": 127481,
+"got": 50,
+"ids": 50,
+"sha256": "3185705460938c02c50fdf3f92c6d56a4d95e1d4ee13037f65fe70a474a2a51a"
+},
+{
+"bytes": 125098,
+"got": 50,
+"ids": 50,
+"sha256": "e0d4050dff2a4eee243eac2037e7eaee2a140063dcf5fb406706d34108ac72ab"
+},
+{
+"bytes": 78586,
+"got": 30,
+"ids": 30,
+"sha256": "0545b98de055b14602c6cb8618cad214f84daef3351c88ba55bc395464992d96"
+},
+{
+"bytes": 88673,
+"got": 33,
+"ids": 33,
+"sha256": "4ee543c97873ef908f0955558a18bf2b70ff6d08dce30c0d906af7a17f0efd4d"
+}
+],
+"newest": [
+{
+"at": "2026-12-03T18:24:04Z",
+"id": "2612.06215",
+"says_withdrawn": false,
+"title": "On the use and limitations of large language models in historical scholarship",
+"v": 1
+},
+{
+"at": "2026-12-03T18:12:36Z",
+"id": "2612.06192",
+"says_withdrawn": false,
+"title": "Fast Training, Faster Inference: Mask-Driven Multi-Token Prediction for Speech LLMs",
+"v": 1
+},
+{
+"at": "2026-12-03T17:03:40Z",
+"id": "2612.06078",
+"says_withdrawn": false,
+"title": "HealthOpsBench: Administrative Work in Outpatient Neurology",
+"v": 1
+},
+{
+"at": "2026-12-03T16:42:35Z",
+"id": "2612.06041",
+"says_withdrawn": false,
+"title": "Algorithmic Amplification on X before National Elections in Europe",
+"v": 1
+},
+{
+"at": "2026-12-03T16:26:33Z",
+"id": "2612.06015",
+"says_withdrawn": false,
+"title": "CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows",
+"v": 1
+},
+{
+"at": "2026-12-03T14:41:45Z",
+"id": "2612.05829",
+"says_withdrawn": false,
+"title": "HyFi-Flow: Dependency-Preserving Latent Generation for Hybrid Financial Data Synthesis",
+"v": 1
+},
+{
+"at": "2026-12-03T18:59:23Z",
+"id": "2612.06312",
+"says_withdrawn": false,
+"title": "Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours",
+"v": 1
+},
+{
+"at": "2026-12-09T22:11:30Z",
+"id": "2612.05874",
+"says_withdrawn": false,
+"title": "Cutivis: Multimodal Decision Making for Dermatological Disease Recognition and Diagnostic Support",
+"v": 2
+},
+{
+"at": "2026-12-03T18:57:03Z",
+"id": "2612.06297",
+"says_withdrawn": false,
+"title": "RoboLINE: Learning Interaction-Aware Navigation from Egocentric Human Videos",
+"v": 1
+},
+{
+"at": "2026-12-03T18:46:26Z",
+"id": "2612.06259",
+"says_withdrawn": false,
+"title": "Language to Co-Design (L2D): Towards Self Evolving Robots",
+"v": 1
+},
+{
+"at": "2026-12-03T18:00:42Z",
+"id": "2612.06172",
+"says_withdrawn": false,
+"title": "Style or Signature? Emoji Fingerprints of AI Coding Agents in Pull Requests",
+"v": 1
+},
+{
+"at": "2026-12-03T15:26:29Z",
+"id": "2612.05904",
+"says_withdrawn": false,
+"title": "Where Did This Come From, and Why? Giving Agents the Computation and Intent Behind Every Output with marimo-lens",
+"v": 1
+},
+{
+"at": "2026-12-03T16:36:51Z",
+"id": "2612.06029",
+"says_withdrawn": false,
+"title": "Multi-Hop Attention Graph Sampling for Masked Diffusion LLMs",
+"v": 1
+},
+{
+"at": "2026-12-03T16:33:14Z",
+"id": "2612.06025",
+"says_withdrawn": false,
+"title": "A Two-Stage LLM-Driven Generalized Framework for Joint Order-Rack Optimization in RMFS",
+"v": 1
+},
+{
+"at": "2026-12-03T16:04:02Z",
+"id": "2612.05985",
+"says_withdrawn": false,
+"title": "Tokenized Avatar Composition in a USD-ECS Runtime for Mixed Reality",
+"v": 1
+},
+{
+"at": "2026-12-03T15:51:09Z",
+"id": "2612.05963",
+"says_withdrawn": false,
+"title": "Tracepiler: Reasoning Traces as Programs: A Language and Checked Verdicts for Natural-Language Reasoning",
+"v": 1
+},
+{
+"at": "2026-12-03T14:44:30Z",
+"id": "2612.05832",
+"says_withdrawn": false,
+"title": "The State of RL4SE: A Task-Oriented Review of Research on Reinforcement Learning for Software Engineering",
+"v": 1
+},
+{
+"at": "2026-12-03T16:57:15Z",
+"id": "2612.06067",
+"says_withdrawn": false,
+"title": "Scaling Neural Network Verification with Distributed $αβ$-CROWN",
+"v": 1
+},
+{
+"at": "2026-12-09T07:39:20Z",
+"id": "2612.06014",
+"says_withdrawn": false,
+"title": "Cheap Date? Measuring The Cost of Agentic AI Romance Scams",
+"v": 2
+},
+{
+"at": "2026-12-03T17:35:14Z",
+"id": "2612.06133",
+"says_withdrawn": false,
+"title": "S$^2$Mem: From Sparse Cues to Decision-Relevant Memory in Vision-Language-Action Models",
+"v": 1
+},
+{
+"at": "2026-12-03T16:20:39Z",
+"id": "2612.06007",
+"says_withdrawn": false,
+"title": "DriveZip: Geometry- and Semantics-Guided Visual Token Compression for Driving Vision-Language-Action Models",
+"v": 1
+},
+{
+"at": "2026-12-03T15:45:46Z",
+"id": "2612.05952",
+"says_withdrawn": false,
+"title": "Meta-IMSC: Implicit Masking-enhanced Fast-adaptation OFDM Semantic Communication System with Meta-learning",
+"v": 1
+},
+{
+"at": "2026-12-03T15:44:45Z",
+"id": "2612.05946",
+"says_withdrawn": false,
+"title": "From Static Portfolios to Online Switching: Robust MaxSAT Stochastic Local Search with Trajectory-Aware Selection",
+"v": 1
+},
+{
+"at": "2026-12-03T18:59:57Z",
+"id": "2612.06322",
+"says_withdrawn": false,
+"title": "Agentic Geometric Perception",
+"v": 1
+},
+{
+"at": "2026-12-03T18:59:00Z",
+"id": "2612.06304",
+"says_withdrawn": false,
+"title": "MINDI: The Missing Instance Dimension in Visual Foundation Models",
+"v": 1
+},
+{
+"at": "2026-12-03T15:57:12Z",
+"id": "2612.05973",
+"says_withdrawn": false,
+"title": "Curriculum Learning-Based Agent for Approximate Quantum State Preparation",
+"v": 1
+},
+{
+"at": "2026-12-07T20:30:30Z",
+"id": "2612.06285",
+"says_withdrawn": false,
+"title": "FireAnt: Frugal Inference and Resource-Efficient Agent for On-device Phone Control",
+"v": 2
+},
+{
+"at": "2026-12-17T18:56:11Z",
+"id": "2612.05996",
+"says_withdrawn": false,
+"title": "SAFE-IR: Evidence-Constrained Authorization for Agentic Incident Recovery",
+"v": 2
+},
+{
+"at": "2026-12-04T18:07:42Z",
+"id": "2612.06223",
+"says_withdrawn": false,
+"title": "Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning",
+"v": 2
+},
+{
+"at": "2026-12-08T10:23:01Z",
+"id": "2612.06002",
+"says_withdrawn": false,
+"title": "RLVR Makes Agents Win More, but Not Necessarily Reason More Reliably",
+"v": 2
+},
+{
+"at": "2026-12-04T09:31:06Z",
+"id": "2612.05986",
+"says_withdrawn": false,
+"title": "ABot-World-0.5: Reliable Physical Intelligence via Scaling",
+"v": 2
+},
+{
+"at": "2026-12-03T18:03:52Z",
+"id": "2612.06175",
+"says_withdrawn": false,
+"title": "A Mixed-Integer Optimization Approach for Finite 2D Tiling Problems",
+"v": 1
+},
+{
+"at": "2026-12-03T15:11:23Z",
+"id": "2612.05882",
+"says_withdrawn": false,
+"title": "Who Stole My Gravity? Probing Frontier Models Beyond Conventional Play",
+"v": 1
+},
+{
+"at": "2026-12-03T16:33:29Z",
+"id": "2612.06026",
+"says_withdrawn": false,
+"title": "A Pareto Front of Control Targets for the Learning Dynamics of Recurrent Neural Networks",
+"v": 1
+},
+{
+"at": "2026-12-03T15:45:50Z",
+"id": "2612.05953",
+"says_withdrawn": false,
+"title": "TraceMetis: Towards Agent Comprehensibility",
+"v": 1
+},
+{
+"at": "2026-12-11T09:43:07Z",
+"id": "2612.06141",
+"says_withdrawn": false,
+"title": "USC AIHub: Design and Empirical Characterization of Shared Generative AI Infrastructure for Higher Education",
+"v": 3
+},
+{
+"at": "2026-12-03T17:44:48Z",
+"id": "2612.06157",
+"says_withdrawn": false,
+"title": "MedLean: A Modest Step Toward Reviving Formal Medical Verification as a Safety World Model in the Era of MLLMs",
+"v": 1
+},
+{
+"at": "2026-12-03T17:38:23Z",
+"id": "2612.06137",
+"says_withdrawn": false,
+"title": "Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents",
+"v": 1
+},
+{
+"at": "2026-12-03T17:21:00Z",
+"id": "2612.06101",
+"says_withdrawn": false,
+"title": "Decodable, Not Transferable: Latent Actions Across Worlds",
+"v": 1
+},
+{
+"at": "2026-12-03T16:57:02Z",
+"id": "2612.06066",
+"says_withdrawn": false,
+"title": "EVA-Reason: Learning Adaptive Evidence Acquisition for Neuroimaging Reasoning",
+"v": 1
+},
+{
+"at": "2026-12-03T16:27:57Z",
+"id": "2612.06017",
+"says_withdrawn": false,
+"title": "Point Clustering Encoders",
+"v": 1
+},
+{
+"at": "2026-12-03T15:29:59Z",
+"id": "2612.05914",
+"says_withdrawn": false,
+"title": "Beyond Eigenfunctions: Divergence Principal Functions for Representation Learning",
+"v": 1
+},
+{
+"at": "2026-12-03T15:29:09Z",
+"id": "2612.05912",
+"says_withdrawn": false,
+"title": "The Price of Decoupling Recommendation and Exploration in Hybrid Policy Identification",
+"v": 1
+},
+{
+"at": "2026-12-03T14:54:22Z",
+"id": "2612.05852",
+"says_withdrawn": false,
+"title": "Using Decision Trees and Neural Networks to assess risk factors towards mediation of IP-related disputes",
+"v": 1
+},
+{
+"at": "2026-12-03T18:59:52Z",
+"id": "2612.06318",
+"says_withdrawn": false,
+"title": "LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration",
+"v": 1
+},
+{
+"at": "2026-12-03T18:56:49Z",
+"id": "2612.06293",
+"says_withdrawn": false,
+"title": "Not All Tokens Are Worth Seeing: The Role of Background Tokens in Object-Centric Video Reasoning",
+"v": 1
+},
+{
+"at": "2026-12-03T17:58:15Z",
+"id": "2612.06170",
+"says_withdrawn": false,
+"title": "Numerical Replay and Majority Voting in Language-Model Review of Structural Calculation Reports",
+"v": 1
+},
+{
+"at": "2026-12-03T17:55:15Z",
+"id": "2612.06167",
+"says_withdrawn": false,
+"title": "Waiting for Gödel: Do Self-Improving Agents Improve at Improving?",
+"v": 1
+},
+{
+"at": "2026-12-09T20:55:11Z",
+"id": "2612.05919",
+"says_withdrawn": false,
+"title": "On the role of Learning Rate in a Mixture-of-Experts ResNets",
+"v": 2
+},
+{
+"at": "2026-12-03T14:47:05Z",
+"id": "2612.05836",
+"says_withdrawn": false,
+"title": "Beyond Motion Execution: Benchmarking Embodied Agents on Wet-Lab Operations and Procedures",
+"v": 1
+},
+{
+"at": "2026-12-07T03:36:41Z",
+"id": "2612.07456",
+"says_withdrawn": false,
+"title": "EmbodiX: Robot morphology bridges task intent and robot-native action for embodied intelligence",
+"v": 2
+},
+{
+"at": "2026-12-03T14:52:54Z",
+"id": "2612.05848",
+"says_withdrawn": false,
+"title": "Large Language Models for Computational Social Science",
+"v": 1
+},
+{
+"at": "2026-12-04T13:44:06Z",
+"id": "2612.07479",
+"says_withdrawn": false,
+"title": "Jev-Medical: Evaluating a System-One Model on Medical Multiple-Choice Questions",
+"v": 1
+},
+{
+"at": "2026-12-04T16:55:49Z",
+"id": "2612.07806",
+"says_withdrawn": false,
+"title": "Verifiable Task Lifecycles for Autonomous Economic Agents Using Distributed Ledgers",
+"v": 1
+},
+{
+"at": "2026-12-04T16:32:18Z",
+"id": "2612.07765",
+"says_withdrawn": false,
+"title": "Physics-Informed Neural Operator Surrogate for FeNAND Retention Prediction",
+"v": 1
+},
+{
+"at": "2026-12-09T14:15:06Z",
+"id": "2612.07555",
+"says_withdrawn": false,
+"title": "Private in Isolation, Revealing in Sequence: Privacy Games for Multi-Turn LLM Prompts",
+"v": 2
+},
+{
+"at": "2026-12-04T16:02:37Z",
+"id": "2612.07719",
+"says_withdrawn": false,
+"title": "Sensing Downstream Uncertainty via Spectral-Adaptive Conformal Prediction",
+"v": 1
+},
+{
+"at": "2026-12-03T18:59:09Z",
+"id": "2612.06308",
+"says_withdrawn": false,
+"title": "Introspective Features for Failure Prediction in Vision-Language-Action Models",
+"v": 1
+},
+{
+"at": "2026-12-04T13:38:14Z",
+"id": "2612.07472",
+"says_withdrawn": false,
+"title": "CausalNarrative: Benchmarking Counterfactual Reasoning in Large Language Models with Corresponding Rules and Narratives",
+"v": 1
+},
+{
+"at": "2026-12-04T13:34:56Z",
+"id": "2612.07467",
+"says_withdrawn": false,
+"title": "Lean-Blockchain Agentic Coding: Certifying Existing Python in Lean 4",
+"v": 1
+},
+{
+"at": "2026-12-04T13:23:12Z",
+"id": "2612.07453",
+"says_withdrawn": false,
+"title": "CM-FTL: Federated Transfer Learning for Cross-Metric Trajectory Similarity Computation in Road Networks",
+"v": 1
+},
+{
+"at": "2026-12-03T17:38:49Z",
+"id": "2612.06139",
+"says_withdrawn": false,
+"title": "Deviant Machines 2.0: Merton's Adaptations from Conformity to Rebellion in AI Agents",
+"v": 1
+},
+{
+"at": "2026-12-04T17:43:30Z",
+"id": "2612.07869",
+"says_withdrawn": false,
+"title": "PathoVERA: Learning and Using Visual Evidence for Generalizable Pathology Reasoning",
+"v": 1
+},
+{
+"at": "2026-12-04T16:06:12Z",
+"id": "2612.07730",
+"says_withdrawn": false,
+"title": "Beyond Synthetic Priors: Context-Aware Learning Curve Extrapolation for Data Collection",
+"v": 1
+},
+{
+"at": "2026-12-04T15:44:26Z",
+"id": "2612.07680",
+"says_withdrawn": false,
+"title": "Rider: Effective Acceleration of Rollback-Capable Diffusion Language Models",
+"v": 1
+},
+{
+"at": "2026-12-04T15:24:16Z",
+"id": "2612.07642",
+"says_withdrawn": false,
+"title": "Logarithmic Interventions Suffice for Nonlinear Causal Representation Learning",
+"v": 1
+},
+{
+"at": "2026-12-04T14:55:25Z",
+"id": "2612.07598",
+"says_withdrawn": false,
+"title": "Out of Book: Predicting Human Chess Moves When Opening Theory Disappears",
+"v": 1
+},
+{
+"at": "2026-12-04T14:50:31Z",
+"id": "2612.07583",
+"says_withdrawn": false,
+"title": "Self-Adaptive Online Continual Learning with Certified Timeliness on Embedded GPUs",
+"v": 1
+},
+{
+"at": "2026-12-07T15:02:55Z",
+"id": "2612.07921",
+"says_withdrawn": false,
+"title": "When Verbalization Is Not Introspection: Causal Tests for Internal-State Reporting",
+"v": 2
+},
+{
+"at": "2026-12-03T17:36:07Z",
+"id": "2612.06134",
+"says_withdrawn": false,
+"title": "StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement for Agentic Vulnerability Discovery",
+"v": 1
+},
+{
+"at": "2026-12-04T16:41:37Z",
+"id": "2612.07780",
+"says_withdrawn": false,
+"title": "When AI Agents Fall Short: Evaluating Computer-Use Agents for Nonvisual Interaction",
+"v": 1
+},
+{
+"at": "2026-12-15T14:32:00Z",
+"id": "2612.07614",
+"says_withdrawn": false,
+"title": "Simple Training Data Modifications improve AI Backdoor Persistence",
+"v": 2
+},
+{
+"at": "2026-12-04T16:10:25Z",
+"id": "2612.07734",
+"says_withdrawn": false,
+"title": "LiteVA: A Compact Task-Conditioned Vision-Action Policy for Real-Time Industrial Manipulation",
+"v": 1
+},
+{
+"at": "2026-12-04T14:39:25Z",
+"id": "2612.07564",
+"says_withdrawn": false,
+"title": "Dual Encoder Vision Language Model for Transductive Zero-shot Land Usage Classification",
+"v": 1
+},
+{
+"at": "2026-12-04T14:30:03Z",
+"id": "2612.07552",
+"says_withdrawn": false,
+"title": "When Can You Trust a Jev Probability? Typed Decision Models as Measurements",
+"v": 1
+},
+{
+"at": "2026-12-04T17:48:34Z",
+"id": "2612.07874",
+"says_withdrawn": false,
+"title": "General-purpose language models predict variant effects across molecular systems",
+"v": 1
+},
+{
+"at": "2026-12-04T17:12:05Z",
+"id": "2612.07827",
+"says_withdrawn": false,
+"title": "Misconceptions in CS Students' Mental Models of AI Code Completion Tools",
+"v": 1
+},
+{
+"at": "2026-12-04T17:17:02Z",
+"id": "2612.07837",
+"says_withdrawn": false,
+"title": "Beyond Pixels: Grounding Video World Models with State-Centric Information",
+"v": 1
+},
+{
+"at": "2026-12-08T06:52:26Z",
+"id": "2612.07857",
+"says_withdrawn": false,
+"title": "Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents",
+"v": 2
+},
+{
+"at": "2026-12-03T18:39:41Z",
+"id": "2612.06243",
+"says_withdrawn": false,
+"title": "Take It with a Grain of Salt: When Watermarking Undermines Uncertainty Quantification for LLMs",
+"v": 1
+},
+{
+"at": "2026-12-03T18:58:47Z",
+"id": "2612.06302",
+"says_withdrawn": false,
+"title": "Self-Reinforcing Creativity in Diffusion Generative Models",
+"v": 1
+},
+{
+"at": "2026-12-03T15:42:09Z",
+"id": "2612.05939",
+"says_withdrawn": false,
+"title": "ESTA-Mem: Compiling Multi-Agent Trajectories into Auditable Memory for High-Resolution Visual Reasoning",
+"v": 1
+},
+{
+"at": "2026-12-04T18:01:50Z",
+"id": "2612.07894",
+"says_withdrawn": false,
+"title": "Context-Aware Generative Imputation for Robust Multimodal Learning in Missing Modality Scenarios",
+"v": 1
+},
+{
+"at": "2026-12-04T17:10:24Z",
+"id": "2612.07822",
+"says_withdrawn": false,
+"title": "A Successor-Measure-Based Framework for Unsupervised RL",
+"v": 1
+},
+{
+"at": "2026-12-04T16:37:01Z",
+"id": "2612.07771",
+"says_withdrawn": false,
+"title": "Agent One Technical Report",
+"v": 1
+},
+{
+"at": "2026-12-09T06:26:44Z",
+"id": "2612.07766",
+"says_withdrawn": false,
+"title": "Which Facts Deserve a Second Look? Certificate-Guided Evidence Reinspection for Neuro-Symbolic LLM Reasoning",
+"v": 2
+},
+{
+"at": "2026-12-04T13:57:53Z",
+"id": "2612.07510",
+"says_withdrawn": false,
+"title": "InterLat: Editable and Composable Reasoning Workspaces with Dependency-Driven Local Re-execution",
+"v": 1
+},
+{
+"at": "2026-12-04T13:54:47Z",
+"id": "2612.07500",
+"says_withdrawn": false,
+"title": "Three Types of Cost-Aware LLM Routing",
+"v": 1
+},
+{
+"at": "2026-12-04T13:54:03Z",
+"id": "2612.07498",
+"says_withdrawn": false,
+"title": "JoyTwin: Acting While Thinking in Real-Time 3D Games",
+"v": 1
+},
+{
+"at": "2026-12-04T16:04:18Z",
+"id": "2612.07723",
+"says_withdrawn": false,
+"title": "Separating Rate from Signal in Per-Token Masking Schedules in Diffusion Language Models",
+"v": 1
+},
+{
+"at": "2026-12-04T14:58:07Z",
+"id": "2612.07604",
+"says_withdrawn": false,
+"title": "Language-driven quantification of tumor-infiltrating lymphocytes in breast cancer whole-slide images",
+"v": 1
+},
+{
+"at": "2026-12-03T15:17:55Z",
+"id": "2612.05893",
+"says_withdrawn": false,
+"title": "Diagnosing State Validity in Agent-Generated Code",
+"v": 1
+},
+{
+"at": "2026-12-04T13:23:52Z",
+"id": "2612.07455",
+"says_withdrawn": false,
+"title": "Verified Experience and Shared Skills for Safe, Speedy, Self-Evolving Coding Agents",
+"v": 1
+},
+{
+"at": "2026-12-03T18:30:10Z",
+"id": "2612.06225",
+"says_withdrawn": false,
+"title": "GLANCE: Global-Local Alignment of Neural and Contextual Embeddings for Brain-Language Sentence Retrieval",
+"v": 1
+},
+{
+"at": "2026-12-04T15:57:00Z",
+"id": "2612.07712",
+"says_withdrawn": false,
+"title": "When Teachers Follow Student Errors: Restoring Action-Level Self-Distillation",
+"v": 1
+},
+{
+"at": "2026-12-04T14:53:33Z",
+"id": "2612.07594",
+"says_withdrawn": false,
+"title": "Surface Similarity Alone Is Insufficient for Simulation Fidelity: Stable Factor Alignment for Mental Health User Simulation",
+"v": 1
+},
+{
+"at": "2026-12-03T16:51:35Z",
+"id": "2612.06059",
+"says_withdrawn": false,
+"title": "Diffusion Adaptation Under Distribution Shifts via Distributionally Robust Optimization",
+"v": 1
+},
+{
+"at": "2026-12-09T22:54:13Z",
+"id": "2612.07885",
+"says_withdrawn": false,
+"title": "No Silver Bullets for Top-Ranked ARC-AGI-2 & 3 Agents",
+"v": 2
+},
+{
+"at": "2026-12-18T14:07:57Z",
+"id": "2612.07943",
+"says_withdrawn": false,
+"title": "PANAME: An Open-Source Library for Evaluating the Privacy of AI Models",
+"v": 2
+},
+{
+"at": "2026-12-18T15:43:56Z",
+"id": "2612.07725",
+"says_withdrawn": false,
+"title": "ProtoFlowTS: Retrieval-Grounded Residual Flow for Text-Conditioned Time-Series Generation",
+"v": 2
+},
+{
+"at": "2026-12-09T12:20:53Z",
+"id": "2612.07676",
+"says_withdrawn": false,
+"title": "Minimalist Recursive Self-Improvement: Autonomous Strategy Evolution and Its Stability Limits",
+"v": 2
+},
+{
+"at": "2026-12-04T14:34:52Z",
+"id": "2612.07560",
+"says_withdrawn": false,
+"title": "Learning an Independent Repair Agent from Counterfactual Rollouts",
+"v": 1
+},
+{
+"at": "2026-12-14T11:07:36Z",
+"id": "2612.21991",
+"says_withdrawn": false,
+"title": "Quantitative causal inference in terms of information flow through significance test",
+"v": 1
+},
+{
+"at": "2026-12-14T09:49:36Z",
+"id": "2612.21854",
+"says_withdrawn": false,
+"title": "One, Two, Too Many: Evaluating Spatial Object Counts in Recent Text-to-Image Diffusion Models",
+"v": 1
+},
+{
+"at": "2026-12-14T08:55:32Z",
+"id": "2612.21786",
+"says_withdrawn": false,
+"title": "What Should Agents Disclose? A Controlled Study of Cost-Aware Multi-Agent LLM Coordination",
+"v": 1
+},
+{
+"at": "2026-12-21T19:40:08Z",
+"id": "2612.22033",
+"says_withdrawn": false,
+"title": "ExperienceCompiler: Grounding Agent Experience in Verified Instances",
+"v": 2
+},
+{
+"at": "2026-12-04T18:11:45Z",
+"id": "2612.07908",
+"says_withdrawn": false,
+"title": "AI Agents Can Self-Govern",
+"v": 1
+},
+{
+"at": "2026-12-04T14:13:15Z",
+"id": "2612.07530",
+"says_withdrawn": false,
+"title": "UrbanAtlas: An Agentic Vision-Language Model for Spatio-Temporal Reasoning in Dynamic Urban Sensing",
+"v": 1
+},
+{
+"at": "2026-12-04T15:52:10Z",
+"id": "2612.07701",
+"says_withdrawn": false,
+"title": "STORM: Simplicial Topological Recurrent Models",
+"v": 1
+},
+{
+"at": "2026-12-14T12:53:19Z",
+"id": "2612.22166",
+"says_withdrawn": false,
+"title": "A Specification-Driven Framework for AI-Assisted Legacy Software Modernization: Understand, Modernize, Validate",
+"v": 1
+},
+{
+"at": "2026-12-14T10:40:25Z",
+"id": "2612.21946",
+"says_withdrawn": false,
+"title": "SWE-Quant: Benchmarking Coding Agents on Real-World Quantitative Finance Tasks",
+"v": 1
+},
+{
+"at": "2026-12-14T10:06:24Z",
+"id": "2612.21883",
+"says_withdrawn": false,
+"title": "Importance is not influence: separating what matters from what is favourable in explainable AI",
+"v": 1
+},
+{
+"at": "2026-12-07T19:20:48Z",
+"id": "2612.07926",
+"says_withdrawn": false,
+"title": "UnderPar: A Budget-Capped LLM Agent Harness for Lean Proof Optimization",
+"v": 2
+},
+{
+"at": "2026-12-14T10:55:01Z",
+"id": "2612.21967",
+"says_withdrawn": false,
+"title": "A Hybrid Approach for Mining Causal Dependencies within the ATTICA Cohort Study",
+"v": 1
+},
+{
+"at": "2026-12-14T11:17:19Z",
+"id": "2612.22008",
+"says_withdrawn": false,
+"title": "Novelty and Correctness: Task-Aligned Uncertainty Estimation in Vision-Language Models",
+"v": 1
+},
+{
+"at": "2026-12-04T15:55:24Z",
+"id": "2612.07709",
+"says_withdrawn": false,
+"title": "Spiking neural network initialization for scale-invariant stabilization at any spike rate",
+"v": 1
+},
+{
+"at": "2026-12-21T07:36:35Z",
+"id": "2612.21999",
+"says_withdrawn": false,
+"title": "A Second Opinion for Memory: Label-Free Error Stratification and Selective Repair for Long-Term Conversational Agents",
+"v": 2
+},
+{
+"at": "2026-12-04T14:55:50Z",
+"id": "2612.07599",
+"says_withdrawn": false,
+"title": "Solving Undiscounted Robust MDPs with General Uncertainty Sets",
+"v": 1
+},
+{
+"at": "2026-12-14T08:23:39Z",
+"id": "2612.21740",
+"says_withdrawn": false,
+"title": "ConceptAttack: Concept-Wise Optimization for Black-Box Adversarial Attacks on Large Vision-Language Models",
+"v": 1
+},
+{
+"at": "2026-12-14T07:57:10Z",
+"id": "2612.21699",
+"says_withdrawn": false,
+"title": "PhaseFormer+: A Unified Phase-Aligned View of Periodicity and Trend for Efficient Time-Series Forecasting",
+"v": 1
+},
+{
+"at": "2026-12-14T07:37:15Z",
+"id": "2612.21671",
+"says_withdrawn": false,
+"title": "M$^2$-Merge: Modality-Compatible Expert Merging for Multimodal Mixture-of-Experts Models",
+"v": 1
+},
+{
+"at": "2026-12-14T07:34:12Z",
+"id": "2612.21668",
+"says_withdrawn": false,
+"title": "Feature Space Decoupling and Calibration Re-weighting for Cold-Start Exemplar-Free Class-Incremental Learning",
+"v": 1
+},
+{
+"at": "2026-12-14T11:25:43Z",
+"id": "2612.22019",
+"says_withdrawn": false,
+"title": "Operational UAV Wildfire Monitoring System over Cellular Networks: Deployment, Evaluation, and Evolution",
+"v": 1
+},
+{
+"at": "2026-12-14T11:14:05Z",
+"id": "2612.22002",
+"says_withdrawn": false,
+"title": "dMRI-Agent: An LLM-Driven Intelligent Agent for Automating Computational Diffusion MRI Workflows",
+"v": 1
+},
+{
+"at": "2026-12-04T14:43:15Z",
+"id": "2612.07574",
+"says_withdrawn": false,
+"title": "Contradictions Live in Cohomology",
+"v": 1
+},
+{
+"at": "2026-12-04T18:41:07Z",
+"id": "2612.07941",
+"says_withdrawn": false,
+"title": "Denoising Predictive Coding: End-to-End Generative World Models",
+"v": 1
+},
+{
+"at": "2026-12-04T16:43:06Z",
+"id": "2612.07782",
+"says_withdrawn": false,
+"title": "EMG: Towards Expressive and Open-World Multimodal Scene Graph Generation",
+"v": 1
+},
+{
+"at": "2026-12-10T09:28:02Z",
+"id": "2612.07618",
+"says_withdrawn": false,
+"title": "Transition-Regularized Unit Attention: Goal-Conditioned Selection for Multi-Step Reasoning over Text",
+"v": 2
+},
+{
+"at": "2026-12-14T10:31:59Z",
+"id": "2612.21927",
+"says_withdrawn": false,
+"title": "Explainability-Guided Diversity for Unsupervised Anomaly Detection Ensembles",
+"v": 1
+},
+{
+"at": "2026-12-08T18:05:27Z",
+"id": "2612.07814",
+"says_withdrawn": false,
+"title": "Feynman-0 Flash: First Steps Toward Scalable RL on Science Tasks",
+"v": 3
+},
+{
+"at": "2026-12-04T18:02:32Z",
+"id": "2612.07896",
+"says_withdrawn": false,
+"title": "Sparse Autoencoder Features Causally Influence Active-Site Token Predictions",
+"v": 1
+},
+{
+"at": "2026-12-04T16:52:51Z",
+"id": "2612.07802",
+"says_withdrawn": false,
+"title": "Beyond Query Resampling: Reference-Pool Intervals for System Differences under LLM Relevance Judgments",
+"v": 1
+},
+{
+"at": "2026-12-04T13:55:13Z",
+"id": "2612.07503",
+"says_withdrawn": false,
+"title": "CORE-MAS: Counterfactual, Task-Aware Recoverable Memory for Collaborative LLM Agents",
+"v": 1
+},
+{
+"at": "2026-12-14T09:54:03Z",
+"id": "2612.21862",
+"says_withdrawn": false,
+"title": "Learning What to Remember: Generative Memory Alignment via Downstream Verifiable Rewards",
+"v": 1
+},
+{
+"at": "2026-12-14T09:02:08Z",
+"id": "2612.21793",
+"says_withdrawn": false,
+"title": "Optuna GPSampler: Fast yet High-Performing Gaussian Process-Based Bayesian Optimization",
+"v": 1
+},
+{
+"at": "2026-12-14T08:33:31Z",
+"id": "2612.21760",
+"says_withdrawn": false,
+"title": "Bridging Generation and Ranking in Graph-Edit Retrosynthesis",
+"v": 1
+},
+{
+"at": "2026-12-14T08:29:30Z",
+"id": "2612.21750",
+"says_withdrawn": false,
+"title": "CLOVER: Verifying Recursive Self-Improvement in Open-Ended Question Answering",
+"v": 1
+},
+{
+"at": "2026-12-14T12:24:32Z",
+"id": "2612.22117",
+"says_withdrawn": false,
+"title": "Language Models Reject Claims Made in Their Own Explanations",
+"v": 1
+},
+{
+"at": "2026-12-04T14:57:26Z",
+"id": "2612.07602",
+"says_withdrawn": false,
+"title": "RuleCast: Translating Language-Model Judgments of Real-World Rules into Time Series Foundation Models",
+"v": 1
+},
+{
+"at": "2026-12-04T18:59:39Z",
+"id": "2612.07980",
+"says_withdrawn": false,
+"title": "AOPSI: Assisted On-Policy Self-Improvement for World Action Models",
+"v": 1
+},
+{
+"at": "2026-12-10T07:41:42Z",
+"id": "2612.07644",
+"says_withdrawn": false,
+"title": "How Much Usable Scientific Knowledge Do Zero-Shot LLMs Bring? A Controlled Evaluation Protocol Applied to Tropical Cyclones",
+"v": 2
+},
+{
+"at": "2026-12-14T10:09:06Z",
+"id": "2612.21888",
+"says_withdrawn": false,
+"title": "What Repeats Is Heritable: Finding Latent Phenotypes in Image Embeddings of Replicated Field Trials",
+"v": 1
+},
+{
+"at": "2026-12-16T01:54:25Z",
+"id": "2612.22051",
+"says_withdrawn": false,
+"title": "Encode to Decode: Scalable Knowledge Graph Foundation Models from Embedding Models",
+"v": 2
+},
+{
+"at": "2026-12-04T17:32:43Z",
+"id": "2612.07853",
+"says_withdrawn": false,
+"title": "Unifying Reasoning and Planning through Energy Minimization",
+"v": 1
+},
+{
+"at": "2026-12-14T13:15:23Z",
+"id": "2612.22215",
+"says_withdrawn": false,
+"title": "The Round Complexity of Exact Sampling with Interval Weights",
+"v": 1
+},
+{
+"at": "2026-12-14T10:20:43Z",
+"id": "2612.21907",
+"says_withdrawn": false,
+"title": "Language models use both proactive and retroactive mechanisms to make compositional inferences",
+"v": 1
+},
+{
+"at": "2026-12-14T08:55:12Z",
+"id": "2612.21785",
+"says_withdrawn": false,
+"title": "Mining Sparse Intent Prototypes from Desktop Activity for Proactive Agent Intervention",
+"v": 1
+},
+{
+"at": "2026-12-14T08:49:58Z",
+"id": "2612.21776",
+"says_withdrawn": false,
+"title": "Slurmtainer: Safer Agentic Supercomputer Use in Userland",
+"v": 1
+},
+{
+"at": "2026-12-17T14:31:32Z",
+"id": "2612.22175",
+"says_withdrawn": false,
+"title": "Who Guards the Guard? Measuring and Enforcing Execution Integrity of AI Coding-Agent Security Controls",
+"v": 2
+},
+{
+"at": "2026-12-23T07:45:33Z",
+"id": "2612.22073",
+"says_withdrawn": false,
+"title": "AgentMerge: Topology-Agnostic Role Merging for Token-Efficient LLM-based Multi-Agent Systems",
+"v": 2
+},
+{
+"at": "2026-12-14T13:16:45Z",
+"id": "2612.22220",
+"says_withdrawn": false,
+"title": "Endless-Harness: Parallel Context Management and On-Demand Skill Routing for Long-Horizon Agents",
+"v": 1
+},
+{
+"at": "2026-12-14T13:16:44Z",
+"id": "2612.22219",
+"says_withdrawn": false,
+"title": "When Can Patient Models Support Virtual Control Arms? A World Model and a Clinical Language Model on 72 Oncology Trials",
+"v": 1
+},
+{
+"at": "2026-12-14T11:52:35Z",
+"id": "2612.22059",
+"says_withdrawn": false,
+"title": "A Lifecycle Assurance Framework for Agentic Software with a Formally Analysed Decommissioning Phase",
+"v": 1
+},
+{
+"at": "2026-12-14T11:28:51Z",
+"id": "2612.22025",
+"says_withdrawn": false,
+"title": "Nanbeige4.3-3B: Effective On-Policy Distillation for Strong Compact Agents",
+"v": 1
+},
+{
+"at": "2026-12-14T08:01:38Z",
+"id": "2612.21706",
+"says_withdrawn": false,
+"title": "CEDAR: CUDA-Enabled Decision-Tree Algorithm for Regression",
+"v": 1
+},
+{
+"at": "2026-12-14T10:02:52Z",
+"id": "2612.21876",
+"says_withdrawn": false,
+"title": "WETAP: Width-Entropy-Aware Token Tree with Probability-Depth Pruning for LLM Speculative Decoding",
+"v": 1
+},
+{
+"at": "2026-12-15T08:27:34Z",
+"id": "2612.22203",
+"says_withdrawn": false,
+"title": "STREAM: Sentiment-Enhanced Dynamic Policy Optimization for Multimodal Early Depression Detection in Social Media Streams",
+"v": 2
+},
+{
+"at": "2026-12-14T12:38:21Z",
+"id": "2612.22140",
+"says_withdrawn": false,
+"title": "GPU-Accelerated Differentiable Wake Modeling and Reinforcement Learning-Guided Multi-Objective Layout Optimization for Floating Offshore Wind Farms",
+"v": 1
+},
+{
+"at": "2026-12-14T11:40:49Z",
+"id": "2612.22039",
+"says_withdrawn": false,
+"title": "When to Remember: Working-Set Scheduling for Agentic RL Rollouts",
+"v": 1
+},
+{
+"at": "2026-12-14T11:31:00Z",
+"id": "2612.22026",
+"says_withdrawn": false,
+"title": "The role of failure and tacit knowledge in scientific research",
+"v": 1
+},
+{
+"at": "2026-12-14T10:03:05Z",
+"id": "2612.21877",
+"says_withdrawn": false,
+"title": "Beyond Concatenation: Cross-Modal Attention with Gated Fusion and Transformer Encoders for Urdu Multimodal Hate Speech Detection",
+"v": 1
+},
+{
+"at": "2026-12-14T09:28:12Z",
+"id": "2612.21833",
+"says_withdrawn": false,
+"title": "TRACS: Combining LLM-Generated Plan Trajectories with Classical Search for Numeric Planning",
+"v": 1
+},
+{
+"at": "2026-12-14T09:04:25Z",
+"id": "2612.21797",
+"says_withdrawn": false,
+"title": "From Retrieval to Prompt Construction: Diagnosing Information Loss in Single-Pass Bug Fixing",
+"v": 1
+},
+{
+"at": "2026-12-14T08:54:23Z",
+"id": "2612.21782",
+"says_withdrawn": false,
+"title": "Routine colonoscopy images reveal a mucosal ageing phenotype associated with subsequent colorectal risk",
+"v": 1
+},
+{
+"at": "2026-12-14T08:45:36Z",
+"id": "2612.21771",
+"says_withdrawn": false,
+"title": "RSI-Drift: Do Recursively Self-Improving Agents Evolve in the Right Direction When the World Changes?",
+"v": 1
+},
+{
+"at": "2026-12-14T08:32:16Z",
+"id": "2612.21758",
+"says_withdrawn": false,
+"title": "TFM as Policy: Learning to Act in Context with Tabular Foundation Models",
+"v": 1
+},
+{
+"at": "2026-12-14T07:49:23Z",
+"id": "2612.21689",
+"says_withdrawn": false,
+"title": "Eidolon: Accelerating OS Agent Serving with Speculative Action Execution",
+"v": 1
+},
+{
+"at": "2026-12-14T12:49:08Z",
+"id": "2612.22157",
+"says_withdrawn": false,
+"title": "COHPB: Blocking Hallucination Propagation via Counterfactual-Guided Attention Interventions in Multimodal Large Language Models",
+"v": 1
+},
+{
+"at": "2026-12-15T16:09:44Z",
+"id": "2612.21769",
+"says_withdrawn": false,
+"title": "Pull-Push Vector Quantization: Learning Every Code without Auxiliary Losses",
+"v": 2
+},
+{
+"at": "2026-12-14T10:00:52Z",
+"id": "2612.21875",
+"says_withdrawn": false,
+"title": "IterSim: Rethinking Training Simulation in the Agent Era",
+"v": 1
+},
+{
+"at": "2026-12-14T12:35:23Z",
+"id": "2612.22133",
+"says_withdrawn": false,
+"title": "FakeFlickr: A Paired Benchmark for AI-Generated Image Detection with Recursive Generative Inpainting",
+"v": 1
+},
+{
+"at": "2026-12-14T10:24:38Z",
+"id": "2612.21914",
+"says_withdrawn": false,
+"title": "When Seeing Overrides Hearing: Mitigating Visual Dominance and Cross-Modal Hallucination in Audio-Visual LLMs",
+"v": 1
+},
+{
+"at": "2026-12-14T11:15:59Z",
+"id": "2612.22006",
+"says_withdrawn": false,
+"title": "A World-modelling Account of Long-term Theory of Mind in Humans and Machines",
+"v": 1
+},
+{
+"at": "2026-12-14T11:34:24Z",
+"id": "2612.22030",
+"says_withdrawn": false,
+"title": "Beyond Pooled AUC: Diagnosing Label Circularity, Background Dilution, and Low-FPR Calibration Collapse in LOTL Telemetry",
+"v": 1
+},
+{
+"at": "2026-12-14T11:10:04Z",
+"id": "2612.21995",
+"says_withdrawn": false,
+"title": "From OWL to Wikibase: Remodelling, Migration and Rule-Based Validation of a Knowledge Graph for Mathematical Models",
+"v": 1
+},
+{
+"at": "2026-12-14T11:26:56Z",
+"id": "2612.22023",
+"says_withdrawn": false,
+"title": "Hierarchical Sim-GraphRAG for LLM-Assisted Conceptual Design of a Dual-Arm Space Robot Capturing Tumbling Targets",
+"v": 1
+},
+{
+"at": "2026-12-14T11:00:11Z",
+"id": "2612.21976",
+"says_withdrawn": false,
+"title": "Possibilities and Challenges for Artificial Intelligence in Military Applications",
+"v": 1
+},
+{
+"at": "2026-12-14T09:46:54Z",
+"id": "2612.21852",
+"says_withdrawn": false,
+"title": "Retrieve, Read, or Reason? Dynamic Action Trajectory Optimization for Multimodal Document Understanding",
+"v": 1
+},
+{
+"at": "2026-12-14T08:55:46Z",
+"id": "2612.21787",
+"says_withdrawn": false,
+"title": "Personalized Visual Representation Alignment for Generative Multimodal Recommendation",
+"v": 1
+},
+{
+"at": "2026-12-21T07:36:51Z",
+"id": "2612.22000",
+"says_withdrawn": false,
+"title": "Rescuing Zero-Gradient Groups in Agent Reinforcement Learning through Execution-Certified Hindsight Relabeling",
+"v": 2
+}
+],
+"older": [
+{
+"at": "2026-12-14T08:42:22Z",
+"id": "2612.21769",
+"says_withdrawn": false,
+"title": "Pull-Push Vector Quantization: Learning Every Code without Auxiliary Losses",
+"v": 1
+},
+{
+"at": "2026-12-04T16:32:18Z",
+"id": "2612.07766",
+"says_withdrawn": false,
+"title": "Which Facts Deserve a Second Look? Certificate-Guided Evidence Reinspection for Neuro-Symbolic LLM Reasoning",
+"v": 1
+},
+{
+"at": "2026-12-04T15:24:39Z",
+"id": "2612.07644",
+"says_withdrawn": false,
+"title": "How Much Usable Scientific Knowledge Do Zero-Shot LLMs Bring? A Controlled Evaluation Protocol Applied to Tropical Cyclones",
+"v": 1
+},
+{
+"at": "2026-12-04T17:55:23Z",
+"id": "2612.07885",
+"says_withdrawn": false,
+"title": "No Silver Bullets for Top-Ranked ARC-AGI-2 & 3 Agents",
+"v": 1
+},
+{
+"at": "2026-12-03T16:17:18Z",
+"id": "2612.06002",
+"says_withdrawn": false,
+"title": "RLVR Makes Agents Win More, but Not Necessarily Reason More Reliably",
+"v": 1
+},
+{
+"at": "2026-12-03T16:04:50Z",
+"id": "2612.05986",
+"says_withdrawn": false,
+"title": "ABot-World-0.5: Reliable Physical Intelligence via Scaling",
+"v": 1
+},
+{
+"at": "2026-12-03T17:39:34Z",
+"id": "2612.06141",
+"says_withdrawn": false,
+"title": "USC AIHub: Design and Empirical Characterization of Shared Generative AI Infrastructure for Higher Education",
+"v": 1
+},
+{
+"at": "2026-12-04T21:57:38Z",
+"id": "2612.06141",
+"says_withdrawn": false,
+"title": "USC AIHub: Design and Empirical Characterization of Shared Generative AI Infrastructure for Higher Education",
+"v": 2
+},
+{
+"at": "2026-12-03T18:54:57Z",
+"id": "2612.06285",
+"says_withdrawn": false,
+"title": "FireAnt: Efficient on-device agentic phone control",
+"v": 1
+},
+{
+"at": "2026-12-14T11:13:48Z",
+"id": "2612.21999",
+"says_withdrawn": false,
+"title": "A Second Opinion for Memory: Label-Free Error Stratification and Selective Repair for Long-Term Conversational Agents",
+"v": 1
+},
+{
+"at": "2026-12-04T18:41:24Z",
+"id": "2612.07943",
+"says_withdrawn": false,
+"title": "PANAME: An Open-Source Library for Evaluating the Privacy of AI Models",
+"v": 1
+},
+{
+"at": "2026-12-03T18:29:31Z",
+"id": "2612.06223",
+"says_withdrawn": false,
+"title": "Scaling Laws for End-to-End LeVJEPA Pretraining: Compute- and Data-Efficient Representation Learning",
+"v": 1
+},
+{
+"at": "2026-12-04T14:31:28Z",
+"id": "2612.07555",
+"says_withdrawn": false,
+"title": "Private in Isolation, Revealing in Sequence: Privacy Games for Multi-Turn LLM Prompts",
+"v": 1
+},
+{
+"at": "2026-12-03T15:30:52Z",
+"id": "2612.05919",
+"says_withdrawn": false,
+"title": "On the role of Learning Rate in a Mixture-of-Experts ResNets",
+"v": 1
+},
+{
+"at": "2026-12-14T12:56:41Z",
+"id": "2612.22175",
+"says_withdrawn": false,
+"title": "Who Guards the Guard? Measuring and Enforcing Execution Integrity of AI Coding-Agent Security Controls",
+"v": 1
+},
+{
+"at": "2026-12-14T12:00:43Z",
+"id": "2612.22073",
+"says_withdrawn": false,
+"title": "AgentMerge: Topology-Agnostic Role Merging for Token-Efficient LLM-based Multi-Agent Systems",
+"v": 1
+},
+{
+"at": "2026-12-07T05:38:07Z",
+"id": "2612.07814",
+"says_withdrawn": false,
+"title": "Feynman-0 Flash: First Steps Toward Scalable RL on Science Tasks",
+"v": 2
+},
+{
+"at": "2026-12-03T16:26:04Z",
+"id": "2612.06014",
+"says_withdrawn": false,
+"title": "Cheap Date? Measuring The Cost of Agentic AI Romance Scam",
+"v": 1
+},
+{
+"at": "2026-12-14T13:10:32Z",
+"id": "2612.22203",
+"says_withdrawn": false,
+"title": "STREAM: Sentiment-Enhanced Dynamic Policy Optimization for Multimodal Early Depression Detection in Social Media Streams",
+"v": 1
+},
+{
+"at": "2026-12-04T15:06:59Z",
+"id": "2612.07614",
+"says_withdrawn": false,
+"title": "Simple Training Data Modifications Improve AI Backdoor Persistence",
+"v": 1
+},
+{
+"at": "2026-12-03T15:09:29Z",
+"id": "2612.05874",
+"says_withdrawn": false,
+"title": "Cutivis: Multimodal Decision Making for Dermatological Disease Recognition and Diagnostic Support",
+"v": 1
+},
+{
+"at": "2026-12-04T18:31:24Z",
+"id": "2612.07926",
+"says_withdrawn": false,
+"title": "UnderPar: A Budget-Capped LLM Agent Harness for Lean Proof Optimization",
+"v": 1
+},
+{
+"at": "2026-12-04T15:41:47Z",
+"id": "2612.07676",
+"says_withdrawn": false,
+"title": "Minimalist Recursive Self-Improvement: Autonomous Strategy Evolution and Its Stability Limits",
+"v": 1
+},
+{
+"at": "2026-12-04T16:05:15Z",
+"id": "2612.07725",
+"says_withdrawn": false,
+"title": "ProtoFlowTS: Retrieval-Grounded Residual Flow for Text-Conditioned Time Series Generation",
+"v": 1
+},
+{
+"at": "2026-12-14T11:14:01Z",
+"id": "2612.22000",
+"says_withdrawn": false,
+"title": "Rescuing Zero-Gradient Groups in Agent Reinforcement Learning through Execution-Certified Hindsight Relabeling",
+"v": 1
+},
+{
+"at": "2026-12-04T13:23:52Z",
+"id": "2612.07456",
+"says_withdrawn": false,
+"title": "Robot morphology bridges task intent and robot-native action for embodied intelligence",
+"v": 1
+},
+{
+"at": "2026-12-14T11:48:20Z",
+"id": "2612.22051",
+"says_withdrawn": false,
+"title": "Encode to Decode: Scalable Knowledge Graph Foundation Models from Embedding Models",
+"v": 1
+},
+{
+"at": "2026-12-03T16:10:45Z",
+"id": "2612.05996",
+"says_withdrawn": false,
+"title": "SAFE-IR: Evidence-Constrained Authorization for Agentic Incident Recovery",
+"v": 1
+},
+{
+"at": "2026-12-04T17:36:43Z",
+"id": "2612.07857",
+"says_withdrawn": false,
+"title": "Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents",
+"v": 1
+},
+{
+"at": "2026-12-04T15:10:08Z",
+"id": "2612.07618",
+"says_withdrawn": false,
+"title": "Transition-Regularized Unit Attention: Goal-Conditioned Selection for Multi-Step Reasoning over Text",
+"v": 1
+},
+{
+"at": "2026-12-04T17:00:55Z",
+"id": "2612.07814",
+"says_withdrawn": false,
+"title": "Feynman-0 Flash: First Steps Toward Scalable RL on Science Tasks",
+"v": 1
+},
+{
+"at": "2026-12-04T18:24:57Z",
+"id": "2612.07921",
+"says_withdrawn": false,
+"title": "Formatting Instructions For Workshop on Neural Network Artifacts as a New Data Modality",
+"v": 1
+},
+{
+"at": "2026-12-14T11:36:17Z",
+"id": "2612.22033",
+"says_withdrawn": false,
+"title": "ExperienceCompiler: Grounding Agent Experience in Verified Instances",
+"v": 1
+}
+]
+}
