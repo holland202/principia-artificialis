@@ -459,3 +459,20 @@ The simplest rival is to do nothing, because a person reviews each change to the
 
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.6), another session than the one that wrote `approve.py`, which does not make it independent (M10) → human validation: not performed → human responsibility: Chad Edward Holland.
 Review level: direction only.
+
+### K6.4 — two survivors, and a line that only `check` can read (appended 2026-12-24, after the first repair; registered before it is run)
+
+**The first repair missed its own bar:** 35 of 37 planted defects were caught (`k6_mutants_1.txt`). T9 and T10 survived. The comments in V1 and V2 are as old as the proper one, so the new order rule stops both cases before the older
+rules are asked. The older rules are still needed; their cases no longer show it. P21 stays as registered, and two cases are added that only the older rules can stop.
+
+Reading on, I found one more way. `check` and the librarian read the log with different code. A line that the librarian skips can still look proper to `check`.
+
+| Case | What is done after the owner approved policy A and then policy B | With the first repair I expect | Required |
+|---|---|---|---|
+| V12 | the word `POLICY` on B's line is changed to `NOTE`: the librarian skips the line | `check` exit 0, A rules again | exit 1 |
+| V13 | the owner approved A, B and C. The line break between B and C is changed to a carriage return: the librarian sees one unreadable line | `check` exit 0, A rules again | exit 1 |
+| V14 | V1 again (an AI's comment "Chad approved this policy"), with that comment posted later than the proper one. No B | exit 1, posted through an app | the same |
+| V15 | V2 again (another rule resting on the owner's real approval), standing in place of the proper line, not after it. No B | exit 1, the owner approved something else | the same |
+
+- **K6.4** `check` splits the log as the librarian does and asks the librarian's own reader about each line. A line it does not read as an activation of exactly that policy, with its snapshot stored, is not an approval.
+- **P23.** V12 to V15 behave as the table says, before and after. T9 is then caught by V14 and T10 by V15. **T15**, new: `check` does not ask the librarian's reader; caught by V12 or V13. All 38 are caught, and P21 and P22 stay as they are.
