@@ -92,3 +92,30 @@ Zen) gave the same bytes. The oldest (Nehalem, no AVX) differed in three scripts
 numbers, and the last place of `0.0e+00` is 0.1. So an error that went from `0.0e+00` to `9.0e-02` would have passed. A new self-test case
 ("small, but not noise") failed and showed it. The finer of the two last places counts now. The first list of 19 broken copies was worthless for the same
 reason: the honest script failed its own self-test, so every copy was "caught". That list now refuses to start unless the honest script passes.
+
+## Deviation D2, registered 2026-12-24 before the change it describes: the last allowance goes
+
+**The check let a real change pass on its first day.** #257 brought a new librarian, so note 082 now prints `librarian 1.14`. Its record says `1.13`. On main
+(run 51571178294, commit `ff63a38`) the check reported note 088, which had no record, and said nothing about note 082:
+
+```
+note082 | replay of the recorded run [run1] | python 3.13.18 | librarian 1.13 | crawled 2026-12-05T01:00:47Z     <- record
+note082 | replay of the recorded run [run1] | python 3.11.18 | librarian 1.14 | crawled 2026-12-05T01:00:47Z     <- main
+38 of 39 match their records (34 byte for byte)
+```
+
+The reason is the rule "one unit in the last printed place". It reads a version as a number, and it is worst where few digits are printed. Tried by hand, none of these is
+reported: `0.05` and `0.06`, `0.4` and `0.5`, `AUC 0.9` and `AUC 1.0`. My self-test called this rule benign.
+
+**It is not needed either.** In the eight sets of outputs made for this study no script uses it: with note055, rounding noise and the printed Python version set aside,
+every number is equal. GitHub's three runs agree: 34 of 38 were equal byte for byte, and the other four are note055 and the three that print the Python version.
+
+**The change.** The allowance is removed. Two numbers must be equal, unless both are below 1e-12 in size, or the script is note055 (2%, as in D1).
+
+- **P9:** with the new rule and the old records, exactly one script is reported: note 082. After its record is renewed, GitHub's runner matches 39 of 39 on the first try.
+- **P10:** the self-test reports a last digit that moved by one, a version that moved by 0.01, and `0.05` that became `0.06`; everything else in it stays as it was. A broken copy that
+  brings the allowance back is caught.
+
+The planted faults are not run again: a stricter comparison can only report more, and D1's run had no fault that was tolerated.
+
+**The price.** On a kind of processor nobody has tried, a last digit may differ although nothing is wrong. Then a person looks. That is cheaper than a result that changes unseen.
