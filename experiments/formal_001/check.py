@@ -35,7 +35,8 @@ VARIANTS = {
     "FalseUpper": ("hU", "U ≤ q", "q ≤ U"),
 }
 CAN_HOLD = "∃ p s q U L : Rat, q = s * p ∧ 0 < p ∧ 0 < L ∧ L ≤ s ∧ q ≤ U ∧ p ≤ U / L"
-RECORDED = None  # (outcomes, digest), pinned in a later commit
+RECORDED = (["P1 HELD", "P2 HELD", "P3 HELD", "P4 HELD", "P5 HELD", "R1 HELD", "D2-3 HELD"],
+            "e0f3c2562227d423fc4be045952b4ac43872a0b8206cb539612e30e28ceb9426")
 
 # The closed list. None stands for "the tool did not answer in a known way".
 ACCEPTED, WITH_SORRY = "accepted", "accepted with sorry"
