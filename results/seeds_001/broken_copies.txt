@@ -1,0 +1,13 @@
+  caught   default_rng is not moved
+  caught   RandomState is not moved
+  caught   numpy.random.seed is not moved
+  caught   random.seed is not moved
+  caught   random.Random is not moved
+  caught   a list of numbers is not moved
+  caught   a text is not moved
+  caught   the seed moves by one too many
+  caught   a crash is not noticed
+  caught   a changed verdict is not noticed
+  caught   every other number counts as a changed verdict
+  caught   a changed number counts as not random
+12 of 12 broken copies caught

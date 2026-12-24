@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""SEEDS-001: broken copies of new_seeds.py, each written to a scratch folder; its self-test must catch every one. Exit 0 all caught, 1 any survives."""
+import os
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = open(os.path.join(HERE, "new_seeds.py"), encoding="utf-8").read()
+ROOT_LINE = "ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))"
+COPIES = [
+    ("default_rng is not moved", "np.random.default_rng = lambda seed=None: rng(shifted(seed, n))", "pass"),
+    ("RandomState is not moved", "np.random.RandomState = MovedState", "pass"),
+    ("numpy.random.seed is not moved", "np.random.seed = lambda seed=None: seed_np(shifted(seed, n))", "pass"),
+    ("random.seed is not moved", "random.seed = lambda a=None, *rest: seed_py(shifted(a, n), *rest)", "pass"),
+    ("random.Random is not moved", "random.Random = MovedRandom", "pass"),
+    ("a list of numbers is not moved", "[shifted(seed[0], n)] + list(seed[1:])", "list(seed)"),
+    ("a text is not moved", 'return "%s/%d" % (seed, n)', "return seed"),
+    ("the seed moves by one too many", "return seed.__index__() + n", "return seed.__index__() + n + 1"),
+    ("a crash is not noticed", "    if stopped:\n", "    if False:\n"),
+    ("a changed verdict is not noticed", 'return "VERDICT CHANGED", "record:', 'return "SAME VERDICTS", "record:'),
+    ("every other number counts as a changed verdict", "if [w for _, w in a] == [w for _, w in b]:", "if text == record:"),
+    ("a changed number counts as not random", "if C.compare(record, text, C.LOOSE.get(name, 0)) is None:", "if words(record) == words(text):"),
+]
+
+
+def caught(source, folder, i):
+    path = os.path.join(folder, "copy%d.py" % i)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(source.replace(ROOT_LINE, "ROOT = %r" % os.path.dirname(os.path.dirname(HERE))))
+    p = subprocess.run([sys.executable, path, "--selftest"], capture_output=True, encoding="utf-8")
+    return p.returncode != 0, "SELFTEST" in p.stdout
+
+
+def main():
+    assert SRC.count(ROOT_LINE) == 1
+    folder, alive = tempfile.mkdtemp(prefix="seeds_copies_"), []
+    if caught(SRC, folder, 0) != (False, True):
+        print("the honest tool fails its own self-test, so nothing below would mean anything")
+        return 1
+    for i, (what, old, new) in enumerate(COPIES, 1):
+        assert SRC.count(old) == 1, what
+        bad, finished = caught(SRC.replace(old, new), folder, i)
+        good = bad and finished  # a copy that only crashes the self-test is not caught by it
+        print("  %s %s" % ("caught  " if good else "SURVIVES", what))
+        alive += [] if good else [what]
+    print("%d of %d broken copies caught" % (len(COPIES) - len(alive), len(COPIES)))
+    return 1 if alive else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,44 @@
+
+=== shift 0 (39 programs, 93 s)
+note022  NOT RANDOM      exit 0
+note038  NOT RANDOM      exit 0
+note039  NOT RANDOM      exit 0
+note040  NOT RANDOM      exit 0
+note041  NOT RANDOM      exit 0
+note042  NOT RANDOM      exit 0
+note043  NOT RANDOM      exit 0
+note044  NOT RANDOM      exit 0
+note045  NOT RANDOM      exit 0
+note046  NOT RANDOM      exit 0
+note047  NOT RANDOM      exit 0
+note048  NOT RANDOM      exit 0
+note050  NOT RANDOM      exit 0
+note051  NOT RANDOM      exit 0
+note052  NOT RANDOM      exit 0
+note053  NOT RANDOM      exit 0
+note054  NOT RANDOM      exit 0
+note055  NOT RANDOM      exit 0
+note056  NOT RANDOM      exit 0
+note057  NOT RANDOM      exit 0
+note059  NOT RANDOM      exit 0
+note060  NOT RANDOM      exit 0
+note061  NOT RANDOM      exit 0
+note063  NOT RANDOM      exit 0
+note064  NOT RANDOM      exit 0
+note065  NOT RANDOM      exit 0
+note066  NOT RANDOM      exit 0
+note067  NOT RANDOM      exit 0
+note077  NOT RANDOM      exit 0
+note078  NOT RANDOM      exit 0
+note079  NOT RANDOM      exit 0
+note080  NOT RANDOM      exit 0
+note081  NOT RANDOM      exit 0
+note082  NOT RANDOM      exit 0
+note083  NOT RANDOM      exit 0
+note084  NOT RANDOM      exit 0
+note085  NOT RANDOM      exit 0
+note086  NOT RANDOM      exit 0
+note088  NOT RANDOM      exit 0
+
+Control, shift 0: every program printed its record
+exit 0

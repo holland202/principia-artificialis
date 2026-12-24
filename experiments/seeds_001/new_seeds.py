@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""SEEDS-001: do the notes' verdicts survive other random numbers? Registered in docs/SEEDS-001_PREREG.md.
+
+  python experiments/seeds_001/new_seeds.py --shift 0                 the control: every program must print its record
+  python experiments/seeds_001/new_seeds.py --shift 1234 5678         the same programs with every seed moved by 1234, then by 5678
+  python experiments/seeds_001/new_seeds.py --shift 1234 --only 053   one program
+  python experiments/seeds_001/new_seeds.py --selftest                made-up programs whose answer is known
+
+Each program runs in a process of its own. Programs that a program starts by itself are not reached.
+Exit: 0 ran (with shift 0: every program printed its record) | 1 shift 0 did not reproduce a record, or the self-test failed | 2 wrong usage.
+Needs numpy, scipy and matplotlib. Written by Claude (Anthropic, Opus 5.6) at Chad Holland's direction. SELF-TESTED only.
+"""
+import argparse
+import concurrent.futures as cf
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+WORDS = re.compile(r"\b(True|False|HELD|REFUTED|CONFIRMED|PASS|FAIL)\b")
+SKIP_LINE = re.compile(r"digest|recorded", re.I)
+LIMIT = 600
+
+
+def shifted(seed, n):
+    """The seed moved by n: a whole number, the first of a list, or a text."""
+    if seed is None or n == 0 or isinstance(seed, bool):
+        return seed
+    if isinstance(seed, str):
+        return "%s/%d" % (seed, n)
+    if isinstance(seed, (list, tuple)):
+        return type(seed)([shifted(seed[0], n)] + list(seed[1:])) if seed else seed
+    if hasattr(seed, "__index__"):
+        return seed.__index__() + n
+    return seed
+
+
+def child(n, path, args):
+    """Runs one program with every seed moved by n."""
+    import random
+    import runpy
+    import numpy as np
+    rng, state, seed_np, seed_py, Random = np.random.default_rng, np.random.RandomState, np.random.seed, random.seed, random.Random
+
+    class MovedRandom(Random):
+        def seed(self, a=None, *rest):  # called by __init__ too, so this one place is enough
+            Random.seed(self, shifted(a, n), *rest)
+
+    class MovedState(state):
+        def __init__(self, seed=None, *rest):
+            state.__init__(self, shifted(seed, n), *rest)
+
+    np.random.default_rng = lambda seed=None: rng(shifted(seed, n))
+    np.random.RandomState = MovedState
+    np.random.seed = lambda seed=None: seed_np(shifted(seed, n))
+    random.seed = lambda a=None, *rest: seed_py(shifted(a, n), *rest)
+    random.Random = MovedRandom
+    sys.argv = [path] + args
+    sys.path[0] = os.path.dirname(os.path.abspath(path))
+    runpy.run_path(path, run_name="__main__")
+
+
+def run(n, path, args, cwd, limit=LIMIT):
+    env = dict(os.environ, MPLBACKEND="Agg", PYTHONIOENCODING="utf-8", PYTHONDONTWRITEBYTECODE="1")
+    try:
+        p = subprocess.run([sys.executable, os.path.abspath(__file__), "--child", str(n), path] + args, cwd=cwd, env=env,
+                           capture_output=True, encoding="utf-8", errors="replace", timeout=limit)
+        return p.returncode, p.stdout, "Traceback" in p.stderr, p.stderr
+    except subprocess.TimeoutExpired:
+        return "timeout", "", True, ""
+
+
+def words(text):
+    return [(line.strip(), WORDS.findall(line)) for line in text.splitlines() if not SKIP_LINE.search(line) and WORDS.search(line)]
+
+
+def classify(name, record, code, text, stopped):
+    """(class, what to show)"""
+    import check_reference_outputs as C
+    if stopped:
+        return "STOPPED", "exit %s" % code
+    if C.compare(record, text, C.LOOSE.get(name, 0)) is None:
+        return "NOT RANDOM", ""
+    a, b = words(record), words(text)
+    if [w for _, w in a] == [w for _, w in b]:
+        return "SAME VERDICTS", ""
+    for (x, u), (y, v) in zip(a, b):
+        if u != v:
+            return "VERDICT CHANGED", "record: %s\n%sshifted: %s" % (x[:150], " " * 10, y[:150])
+    return "VERDICT CHANGED", "%d lines with a verdict in the record, %d now" % (len(a), len(b))
+
+
+def programs(only):
+    import check_reference_outputs as C
+    records = C.load(os.path.join(ROOT, "results", "reference_outputs"))
+    names = [n for n in C.names(ROOT) if n not in C.SKIP and (not only or n[4:] in only)]
+    return [(n, os.path.join("scripts", n + "_reference.py"), C.ARGS.get(n, []), records.get(n, "")) for n in names]
+
+
+def study(shifts, only, jobs):
+    todo, table, good = programs(only), {}, True
+    if not todo:
+        print("no such program")
+        return 2
+    for n in shifts:
+        t = time.time()
+        with cf.ThreadPoolExecutor(jobs) as ex:
+            got = list(ex.map(lambda p: run(n, p[1], p[2], ROOT), todo))
+        print("\n=== shift %d (%d programs, %.0f s)" % (n, len(todo), time.time() - t))
+        for (name, _, _, record), (code, text, stopped, _) in zip(todo, got):
+            kind, show = classify(name, record, code, text, stopped)
+            table.setdefault(name, []).append(kind)
+            print("%s  %-15s exit %s%s" % (name, kind, code, "\n          " + show if show else ""))
+            good &= n != 0 or kind == "NOT RANDOM"
+        sys.stdout.flush()
+    if 0 in shifts:
+        print("\nControl, shift 0: %s" % ("every program printed its record" if good else "NOT every program printed its record. The rest means nothing until that is explained"))
+    real = [i for i, n in enumerate(shifts) if n != 0]
+    if real:
+        moved = [n for n, k in table.items() if any(k[i] != "NOT RANDOM" for i in real)]
+        changed = {n: sum(k[i] == "VERDICT CHANGED" for i in real) for n, k in table.items()}
+        print("\nOver %d shift(s): %d of %d programs print something else; a verdict changed in %d: %s" % (
+            len(real), len(moved), len(table), sum(c > 0 for c in changed.values()),
+            ", ".join("%s (%d of %d)" % (n, c, len(real)) for n, c in changed.items() if c) or "none"))
+        print("never changed: %s" % " ".join(n[4:] for n in table if n not in moved))
+    return 0 if good else 1
+
+
+MADE_UP = {
+    "a coin toss": "import numpy as np\nprint('P1 ->', bool(np.random.default_rng(5).random() < 0.5))\n",
+    "a wide margin": "import numpy as np\nx = np.random.default_rng(5).normal(size=1000).mean()\nprint('mean %.6f' % x)\nprint('P1 ->', bool(abs(x) < 1))\n",
+    "no random numbers": "print('P1 -> True')\n",
+    "a crash": "import numpy as np\nr = np.random.default_rng(5)\nprint('P1 -> True')\nif r.bit_generator.state['state']['state'] != 0x%x: raise ValueError('other seed')\n",
+    "numpy.random.default_rng": "import numpy as np\nprint('%.9f' % np.random.default_rng(5).random())\n",
+    "from numpy.random import default_rng": "from numpy.random import default_rng\nprint('%.9f' % default_rng([5, 3]).random())\n",
+    "numpy.random.seed": "import numpy as np\nnp.random.seed(5)\nprint('%.9f' % np.random.rand())\n",
+    "numpy.random.RandomState": "import numpy as np\nprint('%.9f' % np.random.RandomState(5).rand())\n",
+    "random.seed": "import random\nrandom.seed(5)\nprint('%.9f' % random.random())\n",
+    "random.Random": "import random\nprint('%.9f' % random.Random('five').random())\n",
+}
+
+
+def selftest(shifts=range(1, 21)):
+    import numpy as np
+    wrong, folder = [], tempfile.mkdtemp(prefix="seeds_")
+    for i, (what, source) in enumerate(MADE_UP.items()):
+        path = os.path.join(folder, "p%d.py" % i)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(source.replace("0x%x", hex(np.random.default_rng(5).bit_generator.state["state"]["state"])))
+        plain = subprocess.run([sys.executable, path], capture_output=True, encoding="utf-8")
+        zero = run(0, path, [], folder)
+        kinds = [classify("made up", plain.stdout, *run(n, path, [], folder)[:3])[0] for n in shifts]
+        first = {"a coin toss": "VERDICT CHANGED" in kinds and "SAME VERDICTS" not in kinds, "a wide margin": set(kinds) == {"SAME VERDICTS"},
+                 "no random numbers": set(kinds) == {"NOT RANDOM"}, "a crash": set(kinds) == {"STOPPED"}}.get(what, set(kinds) == {"SAME VERDICTS"})
+        good = first and zero[:2] == (0, plain.stdout) and plain.returncode == 0
+        print("  %s %s: %s" % ("ok   " if good else "WRONG", what, ", ".join("%s %d" % (k, kinds.count(k)) for k in sorted(set(kinds)))))
+        wrong += [] if good else [what]
+    # a shift of 7 must do exactly what a seed 7 higher does
+    pair = [os.path.join(folder, "seed%d.py" % seed) for seed in (5, 12)]
+    for path, seed in zip(pair, (5, 12)):
+        with open(path, "w", encoding="utf-8") as f:
+            f.write("import random\nimport numpy as np\nprint(random.Random(%d).random(), np.random.default_rng([%d, 3]).random())\n" % (seed, seed))
+    exact = run(7, pair[0], [], folder)[1] == run(0, pair[1], [], folder)[1] != run(0, pair[0], [], folder)[1]
+    print("  %s seed 5 with shift 7 is seed 12" % ("ok   " if exact else "WRONG"))
+    wrong += [] if exact else ["the size of the shift"]
+    total = len(MADE_UP) + 1
+    print("SELFTEST %s: %d of %d" % ("FAIL" if wrong else "PASS", total - len(wrong), total))
+    return 1 if wrong else 0
+
+
+def main(argv):
+    if argv[:1] == ["--child"]:
+        child(int(argv[1]), argv[2], argv[3:])
+        return 0
+    if argv == ["--selftest"]:
+        return selftest()
+    ap = argparse.ArgumentParser(description="SEEDS-001")
+    ap.add_argument("--shift", type=int, nargs="+", required=True)
+    ap.add_argument("--only", nargs="+", default=[])
+    ap.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
+    a = ap.parse_args(argv)
+    if min(a.shift) < 0:
+        ap.error("a shift is 0 or more: a seed cannot be negative")
+    return study(a.shift, a.only, a.jobs)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
