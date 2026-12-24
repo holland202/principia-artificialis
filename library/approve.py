@@ -89,6 +89,7 @@ def in_words(p):
         "- Numbers that may move without a person looking: %s." % (drift or "none"),
         "- Only %s settles a review." % " or ".join(p["resolvers"]),
         "- A paper whose authors gave it a new title is marked RENAMED, and no longer FAILED, if one of its older versions on arXiv has exactly the library's title.",
+        "- If arXiv gives no clear answer, nothing is said against a paper. At the door, a paper with an outdated title is still turned away.",
         "- The %d decisions in the first %d ledger lines name no reason. They stay as they are, marked UNPINNED for good." % (bare, len(lines)),
         "- The examiner that checks all this, and what it accepts as evidence (field table 4).",
         "It allows nothing else. If the librarian, the examiner, the table or the ledger changes first, the sentence no longer fits.",

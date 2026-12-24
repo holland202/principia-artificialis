@@ -231,13 +231,13 @@ def paper_of(check):
 
 
 def titles(raw):
-    """arXiv's answer as {id with its version: title}. A version without a title, or listed twice, is an error."""
+    """arXiv's answer as {id with its version: title}. A version without a plain title, or listed twice, is an error."""
     out = {}
     for e in ET.fromstring(raw).findall(ATOM + "entry"):
-        name, title = e.find(ATOM + "id").text.strip().rsplit("/abs/", 1)[-1], e.find(ATOM + "title").text
-        if not _text(title) or name in out:
-            raise ValueError("arXiv's answer has no title for %s, or two" % name)
-        out[name] = norm(title)
+        name, title = e.find(ATOM + "id").text.strip().rsplit("/abs/", 1)[-1], e.find(ATOM + "title")
+        if not _text(title.text) or len(title) or name in out:  # len: markup inside, of which .text is only the start (note089 K3.3)
+            raise ValueError("arXiv's answer has no plain title for %s, or two" % name)
+        out[name] = norm(title.text)
     return out
 
 

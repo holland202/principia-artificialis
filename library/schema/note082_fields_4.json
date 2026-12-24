@@ -298,7 +298,7 @@
      "equals": "atom"
     },
     "older": {
-     "items": "string",
+     "items": "text",
      "length": "version - 1",
      "order": "version 1 first",
      "type": "list"
@@ -312,7 +312,7 @@
      "type": "int"
     },
     "value": {
-     "type": "string"
+     "type": "text"
     },
     "version": {
      "from": 1,

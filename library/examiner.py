@@ -21,7 +21,7 @@ table library/schema/note082_fields_3.json (note 088 D4 and K1, 131f7fe: PROPOSE
 is exactly one of seven forms, the entry's check decides which are allowed, and one that says nobody looked cannot carry a
 decision for which the rule looks.
 Examiner 6 (bae7e1b) is kept in history. Examiner 7 knows an eighth form, the titles of all versions of an arXiv paper, under field
-table library/schema/note082_fields_4.json (note 089 D5 and K2: PROPOSED until Chad Holland approves it).
+table library/schema/note082_fields_4.json (note 089 D5, K2 and K3: PROPOSED until Chad Holland approves it).
 
   python library/examiner.py CONTRACT.json [--sabotage | --rival] [--json]
 
@@ -42,7 +42,7 @@ from datetime import datetime
 from urllib.parse import urlsplit
 
 VERSION = "examiner 7"
-TABLE_SHA256 = "983787296ae70a3f3e051694d4586b0468b25b13b5dfd4a325d1cf361b7bd048"  # note082-fields/4, transcribed below
+TABLE_SHA256 = "e86f6e49981b3ddbd5ee240cf07dd02ca307f696716334917e3c7581f5a6dd09"  # note082-fields/4, transcribed below
 DECISIONS = ("ADMIT", "REJECT", "CHECK", "SUPERSEDE", "RESOLVE")
 EVENTS = ("QUARANTINE",) + DECISIONS
 PINS = {"ADMIT": ("policy", "plog", "obs"), "REJECT": ("policy", "plog", "obs"), "CHECK": ("policy", "plog", "obs"),
@@ -258,8 +258,8 @@ OBS_FORMS = {  # the table's observation section: each form's keys beside "key",
     "unreachable": {"unreachable": is_str},
     "skipped": {"skipped": is_str},
 }
-OBS_FORMS["paper"] = dict(OBS_FORMS["field"], value=is_str, format=lambda v: v == "atom", field=lambda v: v == "entry/title",  # note 089 D5
-                          version=lambda v: is_int(v) and v >= 1, older=lambda v: isinstance(v, list) and all(is_str(x) for x in v))
+OBS_FORMS["paper"] = dict(OBS_FORMS["field"], value=is_text, format=lambda v: v == "atom", field=lambda v: v == "entry/title",  # note 089 D5
+                          version=lambda v: is_int(v) and v >= 1, older=lambda v: isinstance(v, list) and all(is_text(x) for x in v))  # K3.1
 OBS_ALLOWED = {
     "reproduce": ("run", "unreachable", "skipped"),
     "file_contains": ("file", "no_file", "unreachable", "skipped"),
@@ -273,7 +273,7 @@ def obs_form(o):
     if not (isinstance(o, dict) and is_str(o.get("key"))):
         return None
     rest = {k: v for k, v in o.items() if k != "key"}
-    if "value" in rest and is_str(rest.get("parse_error")):  # the one optional key, in the field form only
+    if "value" in rest and "older" not in rest and is_str(rest.get("parse_error")):  # the one optional key, in the field form only
         del rest["parse_error"]
     for form, rules in OBS_FORMS.items():
         if set(rest) == set(rules) and all(rule(rest[k]) for k, rule in rules.items()):

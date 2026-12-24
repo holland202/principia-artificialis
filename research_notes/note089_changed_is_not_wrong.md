@@ -309,3 +309,26 @@ more argument) passes the door and is then judged by the old rule: FAILED after 
 
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.6), a scheduled run that did not build this note, at Chad Edward Holland's direction → human validation: not
 performed → human responsibility: Chad Edward Holland. Review level: direction only. Same vendor and same model as the author: a second look, not P10.
+
+### K3, results (appended 2026-12-24)
+
+**Before the repair** the attack printed `51 of 55 as expected; DIFFERS: A16, B8, B11, B12 (later)`. After it:
+
+```
+VERDICT 9 of 9 as registered (P7's older digests: --older; P8 is the live run; P9 and P10 NOT RUN)
+planted defects caught 21 of 21
+55 of 55 as expected
+```
+
+The prediction HELD. Note 088's 41 planted defects are still caught, and note 082's older digests stay (`mutants088.txt` and `older.txt` came out unchanged).
+
+- **What the two checks for empty titles rest on:** X12 plants the defect for older titles only (V13). For the newest title there is V14 and no planted defect.
+- **What broke while I worked:** a merge conflict left the repairs out of the first run of `--mutants088` and `--older`. Both were run again on the repaired code; only
+  that second run counts.
+- **P8 is not repeated.** The live run was made with the code before K3. On stored answers the 179 real papers come out as before (P1).
+- **Between two approvals the library stands still.** If note 088 is approved first and this code is merged after it, `approve.py check` exits 1 and the librarian decides
+  nothing until this rule is approved, too. Tried on the real ledger (F1). After the second approval 764 decisions under both rules were rebuilt (F2).
+- **What I tried without breaking it:** wrong identifiers, missing versions, error entries, redirects, time-outs, two entries in one answer, sixty versions, titles with
+  entities or odd spaces, evidence of a wrong type, and going back to the older rule. The full list is in `results/note089_attack/run_2.txt`.
+
+**Provenance (M13).** As for K3. The run that found these four also repaired them, so the repair itself has had no second reader.

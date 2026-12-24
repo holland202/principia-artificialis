@@ -2,7 +2,7 @@
 
   python scripts/note089_reference.py             P1 to P7, P11 and P12, then VERDICT; exit 0 only if all hold (about a minute; P11 needs node)
   python scripts/note089_reference.py --sabotage   the librarian does not ask for older versions; must exit 1
-  python scripts/note089_reference.py --mutants    the 18 planted defects; exit 0 only if all are caught
+  python scripts/note089_reference.py --mutants    the 21 planted defects; exit 0 only if all are caught
   python scripts/note089_reference.py --older      the rest of P7: every recorded digest of note 082 again (minutes)
   python scripts/note089_reference.py --mutants088 are note 088's 41 planted defects caught in the code as it stands? (minutes)
 
@@ -230,6 +230,7 @@ CASES = {  # name -> (arXiv's titles, what is spoilt, at the re-check, at the do
     "R16": ([T], {1: b"<html>Please come back later"}, "UNREACHABLE", "UNREACHABLE", "FAIL"),
     "R17": ([T], {1: 404}, "UNREACHABLE", "UNREACHABLE", "FAIL"),  # registered as FAIL, corrected by K2.1
     "R18": ([T], {1: "twice"}, "UNREACHABLE", "UNREACHABLE", "PASS"),
+    "R19": ([T], {1: "markup"}, "UNREACHABLE", "UNREACHABLE", "FAIL"),  # K3
 }
 ID = {name: "hep-th/9901001" if name == "R11" else "9999.%05d" % (n + 1) for n, name in enumerate(CASES)}
 
@@ -238,7 +239,8 @@ def constructed():
     papers, spoilt = {ID[c]: CASES[c][0] for c in CASES}, {}
     for c, (titles, bad, _, _, _) in CASES.items():
         for n, what in bad.items():
-            spoilt[ID[c], n] = {"without v2": feed([(ID[c] + "v1", titles[0])]), "twice": feed([(ID[c] + "v1", T), (ID[c] + "v1", U)])}.get(what, what)
+            spoilt[ID[c], n] = {"without v2": feed([(ID[c] + "v1", titles[0])]), "twice": feed([(ID[c] + "v1", T), (ID[c] + "v1", U)]),
+                               "markup": feed([(ID[c] + "v1", T)]).replace(b"A Study", b"A <i>Study</i>")}.get(what, what)
     return Arxiv(papers, spoilt)
 
 
@@ -343,6 +345,9 @@ def v_cases():
         "V10": ("R1 waiting", "ADMIT", one, "DIVERGENT", ("REJECT_CHECK_FAILED", one)),
         "V11": ("fixed", "PASS", evidence([T], "9999.00100v1"), "DIVERGENT", ("PASS", fixed)),
         "V12": ("R0", "FAIL", {"key": "api_field:" + API + r0, "status": 404}, "DIVERGENT", ("PASS", evidence([T], r0))),
+        "V13": ("R1", "FAIL", dict(one, older=[" "]), "MALFORMED", ("RENAMED", one)),  # V13 to V15: K3
+        "V14": ("R0", "FAIL", evidence([""], r0), "MALFORMED", ("PASS", evidence([T], r0))),
+        "V15": ("R1", "RENAMED", dict(one, parse_error="x"), "MALFORMED", ("RENAMED", one)),
         "VR": ("R1", "FAIL", dict(one, older=[S]), "RECONSTRUCTED", ("RENAMED", one)),
     }
 
@@ -492,12 +497,15 @@ MUTANTS = [
     ("N9 letter case is ignored", "librarian", [("        if v is not None and norm(v) == norm(expected):", "        if v is not None and norm(v).lower() == norm(expected).lower():")]),
     ("N10 an empty answer means no such paper", "librarian", [("        if not m:  # nothing,", "        if not new:\n            return dict(obs, value=None)\n        if not m:  # nothing,")]),
     ("N11 a 404 counts against a paper", "librarian", [('return {"unreachable": "HTTP %d" % got["status"]} if paper and "status" in got else got', "return got")]),
-    ("N12 the last of two titles wins", "librarian", [("if not _text(title) or name in out:", "if not _text(title):")]),
+    ("N12 the last of two titles wins", "librarian", [("if not _text(title.text) or len(title) or name in out:", "if not _text(title.text) or len(title):")]),
+    ("N13 markup in a title is ignored", "librarian", [("if not _text(title.text) or len(title) or name in out:", "if not _text(title.text) or name in out:")]),
     ("X7 takes the old form for a paper", "examiner", [('(("field", "gone") if paper else ("paper",))', '(("gone",) if paper else ("paper",))')]),
     ("X8 does not count the older titles", "examiner", [('return form if form != "paper" or len(rest["older"]) == rest["version"] - 1 else None', "return form")]),
     ("X9 takes the form paper for any check", "examiner", [('(("field", "gone") if paper else ("paper",))', '(("field", "gone") if paper else ())')]),
     ("X10 takes the form gone for a paper", "examiner", [('(("field", "gone") if paper else ("paper",))', '(("field",) if paper else ("paper",))')]),
     ("X11 asks an older librarian for it, too", "examiner", [('hasattr(M, "paper_of") and M.paper_of(chk)', 'chk.get("field") == "entry/title"')]),
+    ("X12 accepts an empty title", "examiner", [('all(is_text(x) for x in v))  # K3.1', 'all(is_str(x) for x in v))')]),
+    ("X13 accepts one key too many", "examiner", [('"value" in rest and "older" not in rest and', '"value" in rest and')]),
     ("Z1 the page works out the state by itself", "page", [('if (!["FRESH", "AGING", "STALE"].includes(e.state)) return [e.state, null];', 'if (e.last_outcome === "FAIL") return ["FAILED", null];')]),
 ]
 
