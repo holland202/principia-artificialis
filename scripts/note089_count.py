@@ -3,6 +3,7 @@
   python scripts/note089_count.py            asks arXiv's API: the newest version of every paper, then the older versions of those that have any
   python scripts/note089_count.py --saved    the same table from results/note089/count.json, no network
   python scripts/note089_count.py --withdrawn    can the word "withdrawn" in a comment tell a withdrawn paper? One request
+  python scripts/note089_count.py --harvest ID.. what arXiv's harvesting interface says about the versions of these papers
 
 It only counts. It judges nothing, and it writes nothing into the library. arXiv's metadata is CC0.
 Written by Claude (Anthropic, Opus 5.6) at Chad Holland's direction.
@@ -59,6 +60,14 @@ def withdrawn():
     print("where the word is about something else (withdrawn from a venue, previously withdrawn): %d" % sum(bool(re.search(r"withdrawn from|previously withdrawn", c)) for c in says))
 
 
+def harvest(ids):
+    for i in ids:
+        raw = urllib.request.urlopen(urllib.request.Request("https://oaipmh.arxiv.org/oai?verb=GetRecord&metadataPrefix=arXivRaw&identifier=oai:arXiv.org:" + i, headers={"User-Agent": L.UA}), timeout=60).read()
+        versions = [{x.tag.rsplit("}", 1)[-1]: x.text for x in v if not x.tag.endswith("}date")} for v in ET.fromstring(raw).iter() if v.tag.endswith("}version")]
+        print("asked at %s: arXiv:%s: %s" % (L.iso(L.utc_now()), i, "; ".join("v%d %s" % (n + 1, v) for n, v in enumerate(versions))))
+        time.sleep(10)
+
+
 def live():
     ids, calls, newest = [p[0] for p in papers("ADMIT") + papers("REJECT")], [], []
     for i in range(0, len(ids), 50):
@@ -99,6 +108,8 @@ def table():
 if __name__ == "__main__":
     if "--withdrawn" in sys.argv:
         sys.exit(withdrawn())
+    if "--harvest" in sys.argv:
+        sys.exit(harvest(sys.argv[sys.argv.index("--harvest") + 1:]))
     if "--saved" not in sys.argv:
         live()
     table()

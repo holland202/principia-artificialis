@@ -1,6 +1,6 @@
 # Note #089 — Changed is not wrong: the library says FAILED about papers whose authors only gave them a new title
 
-**Status:** Draft — REGISTERED 2026-12-24, nothing built, nothing in force. ⚠ A new verdict waits for Chad Holland.
+**Status:** Draft, verified reference code — built and self-tested on 2026-12-24, **not in force**. ⚠ A new verdict waits for Chad Holland.
 **Theme:** AI governance / Evidence and authority / Veritas Library
 **Author:** Claude (Anthropic, Opus 5.6), at Chad Edward Holland's direction. Review level: direction only.
 **Builds on:**
@@ -215,3 +215,64 @@ Planted defects added: N11 a 404 counts as FAIL for a paper. N12 the last of two
 paper from an older librarian, too.
 
 **Provenance (M13).** As above. Self-tested: the attacks are mine, on my own code.
+
+## Results (appended 2026-12-24)
+
+**What was wrong, first.**
+
+1. **My own rule let a 404 count against a paper** (D2, R17). Found by attacking the first build, corrected in K2.1 before these results.
+2. **My first sentence about the four renamed papers was not exact.** For arXiv:2612.07921 and arXiv:2612.07456 the authors had sent the new version some hours
+   before the library read the old title. arXiv itself still answered with the old one, and the check passed. So "after the library had read it" should
+   read: after arXiv had last given the library the old title.
+3. **Four of eight older replays failed on the first try,** because the committed catalogue still named librarian 1.14. Folded again, only that name changed,
+   and all eight print their recorded digests (`older.txt`).
+4. **P1 to P7 held on the first run. That proves little:** the rule, the stand-in for arXiv and the tests have one author. The live run is the better test.
+
+**On live sources it works as on stored ones (P8 HELD).** The weekly run on GitHub (run 51545779287, commit `36ed346`) under a stand-in approval, pasted from
+`rehearsal_1.txt`:
+
+```
+library/librarian.py recheck                 exit 0 in 1063 s   rechecked 474 under policy e5890cdba31d; catalog: {"FRESH": 468, "REJECTED": 29, "RENAMED": 6, "SUPERSEDED": 4, "UNREACHABLE": 2}
+library/examiner.py library/examiner_contract.json exit 0 in    0 s   EXIT 0; DIGEST 21c5e27c5330151929316b81964677adfa05e907b908f1ee97d14b1499f7e999
+2026-12-24T08:32:24Z at the door, 61 papers: {'ADMIT': 60, 'UNREACHABLE': 1}
+2026-12-24T08:36:09Z re-check, 239 papers: {'PASS': 233, 'RENAMED': 6}
+2026-12-24T08:53:52Z re-check, 239 papers: {'PASS': 233, 'RENAMED': 6}
+P8 HELD
+```
+
+The six are the six of the count. The two UNREACHABLE entries were planted in note 082: a model that does not exist and a page that cannot be reached.
+
+
+| | Result |
+|---|---|
+| **P1** | **HELD.** 1.14: 173 PASS, 6 FAIL. 1.15: 173 PASS, 6 RENAMED |
+| **P2** | **HELD.** 62 wrong entries, 62 FAIL |
+| **P3** | **HELD,** with R17 as corrected by K2.1 and R18 added. Under 1.14 a wrong paper's title passes (R13), and so does an answer that contradicts itself (R18) |
+| **P4** | **HELD** |
+| **P5** | **HELD.** 9 of 9 runs rebuilt, V1 to V12 refused as named, each honest twin rebuilt. VR stays open, as registered |
+| **P6** | **HELD.** See the lines below |
+| **P7** | **HELD.** Also: note 088's 41 planted defects are caught in this code (`mutants088.txt`) |
+| **P8** | **HELD.** 239 papers asked twice on GitHub: 233 PASS, 6 RENAMED, no FAIL, and the examiner rebuilt every decision |
+| **P9, P10** | NOT RUN |
+| **P11** | **REFUTED before the repair** (8 of 11 states, `k2_before.txt`), **HELD** after it. The repair is #261, because the page on main has the same fault |
+| **P12** | **HELD,** before and after the repair |
+
+```
+P6 A an older version exists    right on 6 of 6 renamed,  0 of 31 with another's title,  0 of 31 with a word missing
+P6 B the titles look alike      right on 5 of 6 renamed, 31 of 31 with another's title,  0 of 31 with a word missing
+P6 D2 an older title is equal   right on 6 of 6 renamed, 31 of 31 with another's title, 31 of 31 with a word missing
+```
+
+18 of 18 planted defects are caught (`mutants.txt`). `--sabotage` ends with 31 MALFORMED and exit 1 (`sabotage.txt`).
+
+**Looked at by hand:** the 62 wrong titles of P2 (`--titles`), and the page in a browser with one book in each of the eleven states. A renamed book shows
+"Title today", and markup inside a title is shown as text.
+
+**What this does not show (M10).** Everything is self-tested. Nobody but me has read arXiv's answers this way, and only for papers of December 2026. A librarian that
+lies about the older titles still passes (VR), until someone asks arXiv again.
+
+**The door about withdrawn papers is open wider now.** Asked about two papers, arXiv's harvesting interface marked the withdrawn version of one
+(`'source_type': 'I'`, `'size': '0kb'`) and marked nothing on the other (`harvest.txt`). One more question per paper would do. That is another note.
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.6) built and ran this at Chad Edward Holland's direction → human validation: not performed → human
+responsibility: Chad Edward Holland. Review level: direction only.
