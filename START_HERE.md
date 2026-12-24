@@ -73,6 +73,7 @@ is a valid contribution, not an apology.
 ## How to run things
 
 ```bash
+pip install numpy pytest                # once; the governance suite needs pytest
 make synthetic     # run all synthetic demos (scripts/run_all_notes.py)
 make report        # show results/last_run_report.json
 python scripts/make_index.py            # regenerate NOTES_INDEX.md

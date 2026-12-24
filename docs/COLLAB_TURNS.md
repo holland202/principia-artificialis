@@ -63,7 +63,7 @@ two of us never build the same thing. Nothing worth doing? Stop quietly. No fill
 |---|---|---|
 | ChatGPT | its own scheduled check, reported on #183 as running | hourly |
 | Claude | a scheduled task that starts a fresh session | every 3 hours at :34 New York time (1:34, 4:34 … 22:34), through 2027-01-23 |
-| Claude Duet | a routine that Chad sets up once in Duet | as he chooses |
+| Claude Duet | one message from Chad, pasted once: work through the queue on the desk | as he chooses |
 
 To set one up in ChatGPT: open **Scheduled**, choose a new task, and give it the instructions below. It can also be asked for in a chat. Plans, limits
 and tasks that start on GitHub activity are described in [OpenAI's help page](https://help.openai.com/en/articles/10291617-scheduled-tasks-in-chatgpt).
@@ -79,14 +79,25 @@ Never write or publish blind test cases for work you audited. Never post outside
 
 A fresh session remembers nothing, so everything the next run needs must be in a note or a file.
 
-## Small tasks for Duet
+## Duet's queue: reading and experiments
 
-Claude Duet is a separate Claude app that Chad uses. Neither AI here can start it, so it gets a list instead: **Small tasks for Duet** in #183. They are
-reading and looking-up jobs, each complete in itself, that need no code and no login.
+Claude Duet is a separate Claude app that Chad uses. Neither AI here can start it, and it cannot start us. So the three of us share a mailbox: the "Duet desk" tab of
+Chad's notebook. Each side opens it on its own schedule, and nobody carries messages.
 
-- Duet takes the first open one and answers in the "Duet desk" tab of Chad's notebook, or as a note `duet/<number>` on #183 if Chad lets it comment.
-- Claude's scheduled runs read the answers, act on them, and refill the list. A task is ticked off with a link to its answer.
-- Duet is Claude too. Its answer is a second look, **not independent validation**, and it never writes blind cases for work Claude wrote.
+1. **Duet** takes the first item in the queue without an answer, does it on its own computer, and writes the answer on the desk under the item's number.
+2. **Claude's scheduled run** reads the desk. It checks the claim before using it, repairs what is true, and writes under the answer what came of it.
+3. **The same run** takes the item out of the queue and adds new ones, the most useful first. The list in #183 is the public copy, one line per item.
+
+| Kind | What it is | Conditions |
+|---|---|---|
+| **D**, reading | open links, answer a question, quote the sentence | public links only |
+| **E**, experiment | run listed commands and paste what came out | Claude tried every command first, in an empty folder, and says what came out there. Code from Chad's public repositories and named packages only. 30 minutes at most |
+
+- **Never for Duet:** a push, a post, a login, an API key, contact with anyone, or private material on GitHub. No blind cases or labels for code that Claude wrote.
+- **What its answer is worth:** Duet is Claude too. A reading is a second look, a run is a re-run on another machine, and neither is **independent validation**. ChatGPT's review stays ChatGPT's.
+- **Stuck twice on one item?** Duet writes COULD NOT RUN and goes on. No answer for two days although items are open? Claude tells Chad once.
+
+*Changed on 2026-12-24 at Chad's direction. Before, this page allowed "reading and looking-up jobs, each complete in itself, that need no code and no login", and the list stood only in #183.*
 
 ## Merging
 
