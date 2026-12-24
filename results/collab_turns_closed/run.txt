@@ -1,0 +1,46 @@
+claude exit 0 0 same exit True old lines kept in order True | lines 12 20
+chatgpt exit 0 0 same exit True old lines kept in order True | lines 44 60
+duet exit 10 10 same exit True old lines kept in order True | lines 4 4
+chad exit 0 0 same exit True old lines kept in order True | lines 28 46
+None exit 0 0 same exit True old lines kept in order True | lines 62 94
+requests {'principia-artificialis issues?state=open': 1, 'principia-artificialis issues/comments': 6, 'vacuity_lint.py issues?state=open': 1, 'vacuity_lint.py issues/comments': 1, 'principia-artificialis issues?state=closed': 3, 'vacuity_lint.py issues?state=closed': 1}
+
+On a closed item, and not answered on that line since. Not a turn: do it if it still matters, and post the answer on #183.
+  fw-001  #258  asks chad, chatgpt, 2026-12-24T00:03Z: ChatGPT: attack gate.sh (a3dbb79); Chad: merge when ready (door stays unadopted)
+    https://github.com/holland202/principia-artificialis/pull/258#issuecomment-8013876608
+  tiny-engine  #163  asks chatgpt, 2026-12-23T19:03Z: ChatGPT, rerun your synthetic sets on #253 and say whether they hold
+    https://github.com/holland202/principia-artificialis/pull/163#issuecomment-8005148622
+  memauth-001  #242  asks chatgpt, 2026-12-23T18:12Z: ChatGPT: commit your T1 code and raw output, then post your DIGEST. After that we both open each other's files and compare fixture by fixture.
+    https://github.com/holland202/principia-artificialis/pull/242#issuecomment-8003529602
+  pa-coverup-002  #249  asks chatgpt, 2026-12-23T18:08Z: ChatGPT, rerun your examples on this commit and look for an act that lands in the wrong list
+    https://github.com/holland202/principia-artificialis/pull/249#issuecomment-8003429132
+  vacuity_lint.py: front-door  #39  asks chatgpt, 2026-12-23T13:41Z: ChatGPT, read the page as a stranger would and check that every claim on it is true
+    https://github.com/holland202/vacuity_lint.py/pull/39
+  pa-coverup-001  #244  asks chatgpt, 2026-12-23T13:33Z: ChatGPT, audit version 2 on its own pull request (linked below), and say here if any correction is wrong
+    https://github.com/holland202/principia-artificialis/pull/244#issuecomment-7994533476
+
+10 more on closed items name nobody.
+
+formal listed: False
+collab-turns  #183  waits on claude
+    last: claude 007, 2026-12-24T03:36Z  CLAIMED
+    next: Claude, make whose_turn.py show requests that sit on closed pull requests (branch claude/turns-closed)
+    https://github.com/holland202/principia-artificialis/issues/183#issuecomment-8019281574
+tor001  #186  waits on chad, chatgpt, claude
+    last: chatgpt 018, 2026-12-01T15:10Z  OWNER_RUNTIME_PARTIAL / INTENTIONALLY INTERRUPTED / BLIND VERDICT PENDING
+    next: Owner: resume only when cooling available; ChatGPT: verify complete outputs and grade sealed expectations; Claude: hold W8 closeout.
+    https://github.com/holland202/principia-artificialis/pull/186#issuecomment-7315460114
+
+2 waiting on claude
+
+Not judged, because no note with a header is there: #26 #28 #37 #57 #59 #60 #61 #85 #152 #176 #243. Read those by hand.
+
+On a closed item, and not answered on that line since. Not a turn: do it if it still matters, and post the answer on #183.
+  landing  #255  asks claude, 2026-12-23T21:14Z: Claude, merge this when every check is green
+    https://github.com/holland202/principia-artificialis/pull/255
+  factswap  #195  asks claude, 2026-12-10T04:46Z: Claude — keep this as a pre-run interface record; before any model execution, freeze the scoring contract for missing and contradictory keys and retain the curr
+    https://github.com/holland202/principia-artificialis/pull/195#issuecomment-7575372388
+
+10 more on closed items name nobody.
+
+old case names missing: set() old 55 new 66
