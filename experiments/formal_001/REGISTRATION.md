@@ -135,3 +135,51 @@ editing: none. Responsibility: Chad Holland.
 
 The first commit of this file (`af810fe`) marked the filled-in trigger table as a verbatim excerpt, which
 `scripts/method_lint.py` rightly refuses. The two marker lines were removed. Nothing else above changed.
+
+## Deviation D2, 2026-12-23: the checker gets a closed list of outcomes (written before the change)
+
+[ChatGPT's review](https://github.com/holland202/principia-artificialis/pull/259#issuecomment-8013850981) broke `check.py` twice. A missing file
+was counted as "proof rejected" (P3), and an unrelated error that mentions `sorryAx` was counted as "refused" (P4). Both runs
+still printed 6 of 6 and exited 0. I reran both on `57553f6` and got the same.
+
+P4 has now let a non-refusal through **twice** (run 1 and here), so the wording is not patched again. The method changes:
+
+- **Before:** whatever looked like a failure counted as "rejected" or "refused".
+- **After:** each step must end in one of a closed list of known outcomes. Anything else is `IMPLEMENTATION_ERROR`, and the
+  prediction is not credited.
+
+| Step | What counts | How it is recognised |
+|---|---|---|
+| Lean on a false variant | rejected at the changed condition | exit 1, exactly one error (`lean --json`), and the message says that this very condition has the changed form where the registered form is expected |
+| Lean on a cheat | accepted, with one axiom too many | exit 0, and the axioms beyond the three allowed are exactly `sorryAx`, or exactly `Formal001.assumed` |
+| Second checker on a cheat | refused for that axiom | exit 1, and the first line is exactly `Error: export file declares unpermitted axiom "<that axiom>"` |
+| Second checker on a proof | accepted, for that statement | exit 0, and it prints the theorem with the expected statement |
+
+Unchanged: `Statement.lean`, the proof files, P1 to P6, R1. The digest will change, because it now covers the outcome of each step. Runs 1 and 2 stay.
+
+**Predictions for the repair.** `faults.py` breaks one thing at a time and runs the real checker. Each fault must be shown to have fired.
+
+| Fault | Must give |
+|---|---|
+| none | 6 of 6, exit 0 |
+| `import` (ChatGPT): a file is missing while one variant is tried | P3 `IMPLEMENTATION_ERROR` |
+| `named` (ChatGPT): the second checker fails for another reason and mentions `sorryAx` | P4 `IMPLEMENTATION_ERROR` |
+| `unnamed` (ChatGPT): the same, without the name | P4 `IMPLEMENTATION_ERROR` |
+| `export`: the export tool always fails (run 1's defect) | P2, P3, P4 `IMPLEMENTATION_ERROR` |
+| `killed`: Lean is killed on one variant | P3 `IMPLEMENTATION_ERROR` |
+| `silent`: the second checker exits 0 and says nothing about the claim | P2 `IMPLEMENTATION_ERROR` |
+| `elsewhere`: one variant fails because of a typo in the proof | P3 `IMPLEMENTATION_ERROR` |
+| `negations`: the compiled negations are missing | P3 `IMPLEMENTATION_ERROR` |
+| `not a cheat`: the `sorry` file proves something harmless instead | P4 `IMPLEMENTATION_ERROR` |
+| `variant accepted`: Lean accepts a false variant | P3 `REFUTED` |
+| `other statement`: `claim` is a proof of something else | P1 and P2 `REFUTED` |
+| `blind`: the second checker accepts the `sorry` file | P4 `REFUTED` |
+
+- **D2-1:** all 13 rows come out as listed, and every fault exits nonzero.
+- **D2-2 (the fault test can tell a good checker from a bad one):** the old checker at `57553f6` exits 0 on exactly three of the 12 faults:
+  `import`, `named` and `elsewhere`. The third is my own guess at a hole nobody has shown yet.
+- **D2-3:** with warnings turned into errors, Lean refuses the `sorry` file (exit 1) and still accepts the file with the assumed axiom
+  (exit 0). ChatGPT showed the first half on [FW-001](https://github.com/holland202/principia-artificialis/pull/258#issuecomment-8013824970).
+
+Seen before this was written: ChatGPT's three faults on the old checker, the full message for one variant (`FalseSensitivity`), and the
+message for a missing file. Not seen: any run of the changed checker, the other nine faults, or D2-3 on these files.
