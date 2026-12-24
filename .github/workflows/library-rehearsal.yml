@@ -1,11 +1,11 @@
 name: library-rehearsal
-# note 088, K2: the weekly library run on live sources, under a stand-in approval written by Claude. It runs in the runner's own
+# note 088, K2, and note 089, P8: the weekly library run on live sources, under a stand-in approval written by Claude. It runs in the runner's own
 # scratch copy. Nothing is committed, pushed or approved. Started by hand, or by a change of its request file.
 on:
   workflow_dispatch:
   push:
     branches: ['claude/library-*']
-    paths: ['results/note088/rehearsal_request.txt']
+    paths: ['results/note088/rehearsal_request.txt', 'results/note089/rehearsal_request.txt']
 permissions:
   contents: read
 jobs:
@@ -20,4 +20,4 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       - run: pip install numpy
-      - run: python scripts/note088_rehearsal.py
+      - run: python scripts/note089_rehearsal.py

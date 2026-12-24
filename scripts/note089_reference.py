@@ -1,9 +1,10 @@
 """note089 reference code: can the library tell a paper that got a new title from an entry that was wrong?
 
-  python scripts/note089_reference.py             P1 to P7, then VERDICT; exit 0 only if all hold (about a minute)
+  python scripts/note089_reference.py             P1 to P7, P11 and P12, then VERDICT; exit 0 only if all hold (about a minute; P11 needs node)
   python scripts/note089_reference.py --sabotage   the librarian does not ask for older versions; must exit 1
-  python scripts/note089_reference.py --mutants    the 13 planted defects; exit 0 only if all are caught
+  python scripts/note089_reference.py --mutants    the 18 planted defects; exit 0 only if all are caught
   python scripts/note089_reference.py --older      the rest of P7: every recorded digest of note 082 again (minutes)
+  python scripts/note089_reference.py --mutants088 are note 088's 41 planted defects caught in the code as it stands? (minutes)
 
 No network. The titles are arXiv's own, stored in results/note089/count.json. A stand-in for arXiv answers from them, written after arXiv's manual
 and answers seen on 2026-12-24. Every approval here is a stand-in written by Claude; none of them is an approval. Scratch copies only.
@@ -488,9 +489,14 @@ MUTANTS = [
     ("N8 no more than ten versions are asked for", "librarian", [('query?max_results=%d&id_list=%s" % (n, ",".join(ids))', 'query?id_list=%s" % ",".join(ids)')]),
     ("N9 letter case is ignored", "librarian", [("        if v is not None and norm(v) == norm(expected):", "        if v is not None and norm(v).lower() == norm(expected).lower():")]),
     ("N10 an empty answer means no such paper", "librarian", [("        if not m:  # nothing,", "        if not new:\n            return dict(obs, value=None)\n        if not m:  # nothing,")]),
-    ("X7 takes the old form for a paper", "examiner", [('("field" if paper else "paper")', '("" if paper else "paper")')]),
+    ("N11 a 404 counts against a paper", "librarian", [('return {"unreachable": "HTTP %d" % got["status"]} if paper and "status" in got else got', "return got")]),
+    ("N12 the last of two titles wins", "librarian", [("if not _text(title) or name in out:", "if not _text(title):")]),
+    ("X7 takes the old form for a paper", "examiner", [('(("field", "gone") if paper else ("paper",))', '(("gone",) if paper else ("paper",))')]),
     ("X8 does not count the older titles", "examiner", [('return form if form != "paper" or len(rest["older"]) == rest["version"] - 1 else None', "return form")]),
-    ("X9 takes the form paper for any check", "examiner", [('("field" if paper else "paper")', '("field" if paper else "")')]),
+    ("X9 takes the form paper for any check", "examiner", [('(("field", "gone") if paper else ("paper",))', '(("field", "gone") if paper else ())')]),
+    ("X10 takes the form gone for a paper", "examiner", [('(("field", "gone") if paper else ("paper",))', '(("field",) if paper else ("paper",))')]),
+    ("X11 asks an older librarian for it, too", "examiner", [('hasattr(M, "paper_of") and M.paper_of(chk)', 'chk.get("field") == "entry/title"')]),
+    ("Z1 the page works out the state by itself", "page", [('if (!["FRESH", "AGING", "STALE"].includes(e.state)) return [e.state, null];', 'if (e.last_outcome === "FAIL") return ["FAILED", null];')]),
 ]
 
 
@@ -508,9 +514,10 @@ def sabotage():
 def mutants():
     killed = 0
     for name, where, edits in MUTANTS:
-        src = R.edited(R.source(where + ".py"), edits)
+        src = R.edited(R.read(R.ROOT, "library.html") if where == "page" else R.source(where + ".py"), edits)
         X, lib = (R.from_source(src, "examiner"), None) if where == "examiner" else (new_examiner(), src)
-        runs = [(p, R.tried(lambda fn=fn: fn(X, lib, quiet=True))) for p, fn in (("P1", p1), ("P2", p2), ("P3", p3), ("P4", p4), ("P5", p5))]
+        tests = (("P1", p1), ("P2", p2), ("P3", p3), ("P4", p4), ("P5", p5), ("P12", p12))
+        runs = [("P11", R.tried(lambda: p11(X, None, True, src)))] if where == "page" else [(p, R.tried(lambda fn=fn: fn(X, lib, quiet=True))) for p, fn in tests]
         caught = [(p, w) for p, w in runs if w and not w.startswith("crash")]
         crashed = [(p, w) for p, w in runs if w.startswith("crash")]
         killed += bool(caught)
@@ -520,8 +527,14 @@ def mutants():
     return 0 if killed == len(MUTANTS) else 1
 
 
+def mutants088():
+    recorded = R.recorded_answers
+    R.recorded_answers = lambda: with_versions(recorded())
+    return R.mutants()
+
+
 def main(argv):
-    for flag, go in (("--sabotage", sabotage), ("--mutants", mutants), ("--older", R.older)):
+    for flag, go in (("--sabotage", sabotage), ("--mutants", mutants), ("--mutants088", mutants088), ("--older", R.older)):
         if flag in argv:
             return go()
     X = new_examiner()

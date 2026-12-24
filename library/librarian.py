@@ -184,13 +184,13 @@ class Observer:
             return {"unreachable": "%s: %s" % (type(e).__name__, str(e)[:160])}
 
     def _fetch(self, check):
-        got = self._ask(check["url"])
-        if isinstance(got, dict):
-            return got
+        got, paper = self._ask(check["url"]), paper_of(check)
+        if isinstance(got, dict):  # for an unknown paper arXiv has an empty page, not a 404 (note089 K2.1)
+            return {"unreachable": "HTTP %d" % got["status"]} if paper and "status" in got else got
         status, raw = got
         obs = {"status": status, "sha256": hashlib.sha256(raw).hexdigest()}
-        if paper_of(check):
-            return self._versions(paper_of(check), raw, obs)
+        if paper:
+            return self._versions(paper, raw, obs)
         if check["type"] == "api_field":
             try:
                 obs["value"] = extract(raw, check.get("format", "json"), check["field"])
@@ -231,13 +231,13 @@ def paper_of(check):
 
 
 def titles(raw):
-    """arXiv's answer as {id with its version: title}. A version without a title is an error, not an empty title."""
+    """arXiv's answer as {id with its version: title}. A version without a title, or listed twice, is an error."""
     out = {}
     for e in ET.fromstring(raw).findall(ATOM + "entry"):
-        title = e.find(ATOM + "title").text
-        if not _text(title):
-            raise ValueError("a version without a title")
-        out[e.find(ATOM + "id").text.strip().rsplit("/abs/", 1)[-1]] = norm(title)
+        name, title = e.find(ATOM + "id").text.strip().rsplit("/abs/", 1)[-1], e.find(ATOM + "title").text
+        if not _text(title) or name in out:
+            raise ValueError("arXiv's answer has no title for %s, or two" % name)
+        out[name] = norm(title)
     return out
 
 

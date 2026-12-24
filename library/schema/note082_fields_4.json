@@ -345,7 +345,7 @@
   "rules": {
    "field": "semantic: an answer whose format or field is not the check's (format json if the check names none) is DIVERGENT (K1.1)",
    "form_and_check": "semantic: a form the entry's check does not allow is DIVERGENT",
-   "paper": "semantic: if the pinned librarian has paper_of and it names an id for the check, the form field is DIVERGENT; for every other check the form paper is DIVERGENT (note 089, D5)",
+   "paper": "semantic: if the pinned librarian has paper_of and it names an id for the check, the forms field and gone are DIVERGENT; for every other check the form paper is DIVERGENT (note 089, D5 and K2.1)",
    "shape": "not exactly one of the forms: MALFORMED",
    "skipped": "semantic: DIVERGENT if the pinned rule asks for the observation",
    "time": "an observation carries no time: naming an old one again is not detected (note 088, ER)"
