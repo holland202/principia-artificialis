@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """SEEDS-001: broken copies of new_seeds.py, each written to a scratch folder; its self-test must catch every one. Exit 0 all caught, 1 any survives."""
+import concurrent.futures as cf
 import os
 import subprocess
 import sys
@@ -20,6 +21,10 @@ COPIES = [
     ("a crash is not noticed", "    if stopped:\n", "    if False:\n"),
     ("a changed verdict is not noticed", 'return "VERDICT CHANGED", "record:', 'return "SAME VERDICTS", "record:'),
     ("every other number counts as a changed verdict", "if [w for _, w in a] == [w for _, w in b]:", "if text == record:"),
+    ("the words of notes 064 and 065 are not known", "NOT AS REGISTERED|NOT as registered|AS REGISTERED|as registered|", ""),
+    ("NOT AS REGISTERED is read as AS REGISTERED", "NOT AS REGISTERED|NOT as registered|", ""),
+    ("the count of verdicts is not read", "|(?<=VERDICT  )\\d+ of \\d+", ""),
+    ("no verdict counts as the same verdict", 'return "NO VERDICT", ""', 'return "SAME VERDICTS", ""'),
     ("a changed number counts as not random", "if C.compare(record, text, C.LOOSE.get(name, 0)) is None:", "if words(record) == words(text):"),
 ]
 
@@ -38,9 +43,11 @@ def main():
     if caught(SRC, folder, 0) != (False, True):
         print("the honest tool fails its own self-test, so nothing below would mean anything")
         return 1
-    for i, (what, old, new) in enumerate(COPIES, 1):
+    for what, old, _ in COPIES:
         assert SRC.count(old) == 1, what
-        bad, finished = caught(SRC.replace(old, new), folder, i)
+    with cf.ThreadPoolExecutor(os.cpu_count() or 1) as ex:
+        got = list(ex.map(lambda c: caught(SRC.replace(c[1][1], c[1][2]), folder, c[0]), enumerate(COPIES, 1)))
+    for (what, _, _), (bad, finished) in zip(COPIES, got):
         good = bad and finished  # a copy that only crashes the self-test is not caught by it
         print("  %s %s" % ("caught  " if good else "SURVIVES", what))
         alive += [] if good else [what]

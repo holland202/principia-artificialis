@@ -2,7 +2,7 @@ name: SEEDS-001
 # docs/SEEDS-001_PREREG.md. Only the tool is tested here. The study itself, with changed seeds, is run by someone other than its author.
 on:
   pull_request:
-    paths: ['experiments/seeds_001/**', 'experiments/seeds_002/**', 'results/seeds_002/**', '.github/workflows/seeds-001.yml']
+    paths: ['experiments/seeds_001/**', 'experiments/seeds_002/**', 'results/seeds_002/**', 'experiments/seeds_003/**', 'results/seeds_003/**', '.github/workflows/seeds-001.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -27,3 +27,9 @@ jobs:
         run: python experiments/seeds_002/hundred.py
       - name: SEEDS-002 - three of the 100 shifts, run again here, give the stored verdicts
         run: python experiments/seeds_002/hundred.py --recheck 1000 2000 3000
+      - name: SEEDS-003 - the stored verdict lines of notes 064 and 065 give the recorded outcome
+        run: python experiments/seeds_003/blind_spot.py
+      - name: SEEDS-003 - with one recorded verdict flipped, the outcome must break
+        run: |
+          code=0; python experiments/seeds_003/blind_spot.py --sabotage || code=$?
+          test "$code" -eq 1

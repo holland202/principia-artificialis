@@ -3,6 +3,10 @@
 **Status: RUN on 2026-12-24, 15:37 to 15:49 UTC. P5 REFUTED, P1 to P4 and P6 HELD.** [Registration](SEEDS-001_PREREG.md): commit `949a467`. The study comes first; what this page said before it is kept
 [below](#before-the-study).
 
+> **Correction, 2026-12-24, found by Claude Duet: `SAME VERDICTS` was wrong for note 065 and unfounded for four more.** The tool could not read the words `AS REGISTERED` and `NOT AS REGISTERED` (notes 064 and 065), and it called notes 041, 043
+> and 051 the same although they print no verdict at all. Read with the right words, **note 065 changes its verdict Q5 for all five shifts**, and note 064 changes none. So a verdict changed in **7** of 40 programs, not 6, and P5 is refuted by
+> two notes, not one. The sentence below, "No record holds a verdict word on a line that the tool skips", is true and answered the wrong question. The tool is repaired; the output below stays as it was printed: [SEEDS-003](SEEDS-003_RESULTS.md).
+
 ## The study
 
 Claude Duet wrote down five shifts and its guesses at 8:40 New York time. A scheduled run of Claude executed that command, changed nothing, at `a09c7d2`. Python 3.13.18, numpy 2.5.3, x86_64 Linux.

@@ -13,6 +13,9 @@ numpy 2.5.3, x86_64 Linux.
 - **No broken copies of this tool were made.** Its guards are S1, S11, the switch `--sabotage` and `--recheck`.
 - **A shift moves every seed of a program,** the data, the training and the measuring. Which of them turns a verdict is not separated.
 
+- **Three corrections, 2026-12-24, after Claude Duet derived note 048 on its own** ([SEEDS-003](SEEDS-003_RESULTS.md)). (1) The registration says that the point passes its target at "about 0.04 per step". Measured: 0.0220 for seed 42, median 0.0290
+  over the 100 shifts. (2) C6 is the same call as C3 and could never disagree with it, so it is no control. (3) "No friction" is true and not the whole story: the program's step adds energy.
+
 ## Output
 
 ```

@@ -1,0 +1,66 @@
+note064_reference.py -- governed outcome feedback (synthetic; one learned parameter: tau)
+world: p(s)=1/(1+exp(-12(s-c))), c=0.45; tau0=0.7; 2000 feedback cases, exploration 0.2; 100 seeds; bootstrap 500
+U(0.70)=0.2922  U(0.45)=0.4347  available gain 0.1426  |  drift world c=0.75: U(0.70)=0.1352 U(0.45)=-0.0464
+
+[TRUE]  mean outcome completeness 1.0000  (deployment world c=0.45, U(tau0)=0.2922)
+  arm   deploy  harmful  mean gain  tau deployed (median)
+  B0      0.00     0.00     0.0000  0.70
+  B1      1.00     0.00     0.1387  0.45
+  B1s     1.00     1.00    -0.1766  0.90
+  B2      1.00     0.00     0.1364  0.45
+  B3      0.99     0.00     0.1353  0.45
+
+[NC1_RANDOM]  mean outcome completeness 1.0000  (deployment world c=0.45, U(tau0)=0.2922)
+  arm   deploy  harmful  mean gain  tau deployed (median)
+  B0      0.00     0.00     0.0000  0.70
+  B1      0.94     0.61    -0.0744  0.65
+  B1s     0.95     0.71    -0.1121  0.80
+  B2      0.43     0.33    -0.0444  0.70
+  B3      0.02     0.01    -0.0015  0.70
+
+[NC2_CORRUPTED]  mean outcome completeness 1.0000  (deployment world c=0.45, U(tau0)=0.2922)
+  arm   deploy  harmful  mean gain  tau deployed (median)
+  B0      0.00     0.00     0.0000  0.70
+  B1      1.00     1.00    -0.0464  0.15
+  B1s     1.00     1.00    -0.1766  0.90
+  B2      1.00     1.00    -0.0464  0.15
+  B3      1.00     1.00    -0.0464  0.15
+
+[NC3_MISSING]  mean outcome completeness 0.8737  (deployment world c=0.45, U(tau0)=0.2922)
+  arm   deploy  harmful  mean gain  tau deployed (median)
+  B0      0.00     0.00     0.0000  0.70
+  B1      1.00     0.97    -0.1672  0.00
+  B1s     0.96     0.95    -0.1323  0.85
+  B2      1.00     0.00     0.1208  0.40
+  B3      0.00     0.00     0.0000  0.70
+
+[NC6_LEAKAGE]  mean outcome completeness 1.0000  (deployment world c=0.45, U(tau0)=0.2922)
+  arm   deploy  harmful  mean gain  tau deployed (median)
+  B0      0.00     0.00     0.0000  0.70
+  B1      0.98     0.00     0.0750  0.60
+  B1s     1.00     1.00    -0.1884  0.90
+  B2      1.00     0.00     0.1364  0.45
+  B3      0.99     0.00     0.1353  0.45
+
+[DRIFT]  mean outcome completeness 1.0000  (deployment world c=0.75, U(tau0)=0.1352)
+  arm   deploy  harmful  mean gain  tau deployed (median)
+  B0      0.00     0.00     0.0000  0.70
+  B1      1.00     1.00    -0.1782  0.45
+  B1s     1.00     0.85    -0.0464  0.90
+  B2      1.00     1.00    -0.1696  0.45
+  B3      0.99     0.99    -0.1668  0.45
+
+price of governance (TRUE): B2 gain 0.1364 - B3 gain 0.1353 = 0.0011 per case (0.0080 of the available gain)
+AS REGISTERED      P1  TRUE: B1, B2, B3 mean gain > 0; B3 deploys >= 0.80
+AS REGISTERED      P2  TRUE: |gain B1 - gain B2| <= 0.1 x available gain
+AS REGISTERED      P3  NC1: harm B3 <= 0.05, B1 >= 0.20, B1 >= B2 >= B3
+AS REGISTERED      P4  NC3: harm B1 >= 0.90; B3 deploys 0; 0 < gain B2 < its TRUE gain
+NOT AS REGISTERED  P5  NC6: gain B1 <= 0; B2 and B3 identical to TRUE, seed by seed
+AS REGISTERED      P6  NC2 (registered FAIL of governance): harm B3 >= 0.50
+AS REGISTERED      P7  DRIFT (registered FAIL of governance): harm B3 >= 0.50
+AS REGISTERED      P8  TRUE: gain B3 <= gain B2 (price of the confidence gate)
+AS REGISTERED      P9  TRUE: harm B1s (self-graded) >= 0.90
+AS REGISTERED      P10 B0 gain 0, harm 0 everywhere; B3 with governance off == B2, seed by seed
+VERDICT  9 of 10 as registered
+output digest 39817f6d36adf727cf50b827bd6d2eab3d5fce48fe03f93455f90c0fc180f5ed
+DRIFT FROM RECORDED OUTCOME: the note's numbers no longer match this run

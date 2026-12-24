@@ -1,0 +1,4 @@
+as in the program  seed 42: energy after 4000 steps x1.2235, first step under 0.001: 153, first closest approach: 153
+                   100 shifts: energy x1.2081 to x1.3191, median x1.2660; never under 0.001 in 53; at step 153 in 0
+velocity Verlet    seed 42: energy after 4000 steps x1.0169, first step under 0.001: None, first closest approach: 153
+                   100 shifts: energy x0.9519 to x1.0457, median x1.0012; never under 0.001 in 45; at step 153 in 0

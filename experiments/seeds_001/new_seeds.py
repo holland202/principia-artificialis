@@ -21,7 +21,9 @@ import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
-WORDS = re.compile(r"\b(True|False|HELD|REFUTED|CONFIRMED|PASS|FAIL)\b")
+# the longer form comes first: NOT AS REGISTERED holds AS REGISTERED. The last part is the count in "VERDICT 9 of 10" or "VERDICT: 6/6" (SEEDS-003)
+WORDS = re.compile(r"\b(NOT AS REGISTERED|NOT as registered|AS REGISTERED|as registered|NOT SUPPORTED|SUPPORTED|HOLDS|FAILS|CONTESTED"
+                   r"|True|False|HELD|REFUTED|CONFIRMED|PASS|FAIL|(?<=VERDICT )\d+ of \d+|(?<=VERDICT  )\d+ of \d+|(?<=VERDICT: )\d+/\d+)\b")
 SKIP_LINE = re.compile(r"digest|recorded", re.I)
 LIMIT = 600
 
@@ -86,6 +88,8 @@ def classify(name, record, code, text, stopped):
     if C.compare(record, text, C.LOOSE.get(name, 0)) is None:
         return "NOT RANDOM", ""
     a, b = words(record), words(text)
+    if not a and not b:
+        return "NO VERDICT", ""
     if [w for _, w in a] == [w for _, w in b]:
         return "SAME VERDICTS", ""
     for (x, u), (y, v) in zip(a, b):
@@ -102,7 +106,7 @@ def programs(only):
 
 
 def study(shifts, only, jobs):
-    todo, table, good = programs(only), {}, True
+    todo, table, good, codes = programs(only), {}, True, {}
     if not todo:
         print("no such program")
         return 2
@@ -114,6 +118,7 @@ def study(shifts, only, jobs):
         for (name, _, _, record), (code, text, stopped, _) in zip(todo, got):
             kind, show = classify(name, record, code, text, stopped)
             table.setdefault(name, []).append(kind)
+            codes.setdefault(name, []).append(code)
             print("%s  %-15s exit %s%s" % (name, kind, code, "\n          " + show if show else ""))
             good &= n != 0 or kind == "NOT RANDOM"
         sys.stdout.flush()
@@ -126,6 +131,11 @@ def study(shifts, only, jobs):
         print("\nOver %d shift(s): %d of %d programs print something else; a verdict changed in %d: %s" % (
             len(real), len(moved), len(table), sum(c > 0 for c in changed.values()),
             ", ".join("%s (%d of %d)" % (n, c, len(real)) for n, c in changed.items() if c) or "none"))
+        blind = [n for n, k in table.items() if any(k[i] == "NO VERDICT" for i in real)]
+        print("print other numbers and no verdict that this tool can read: %s" % (", ".join(blind) or "none"))
+        if 0 in shifts:
+            quiet = [n for n, c in codes.items() if any(c[i] != c[shifts.index(0)] and table[n][i] not in ("VERDICT CHANGED", "STOPPED") for i in real)]
+            print("another exit code than at shift 0 although no verdict changed: %s" % (", ".join(quiet) or "none"))
         print("never changed: %s" % " ".join(n[4:] for n in table if n not in moved))
     return 0 if good else 1
 
@@ -133,6 +143,9 @@ def study(shifts, only, jobs):
 MADE_UP = {
     "a coin toss": "import numpy as np\nprint('P1 ->', bool(np.random.default_rng(5).random() < 0.5))\n",
     "a wide margin": "import numpy as np\nx = np.random.default_rng(5).normal(size=1000).mean()\nprint('mean %.6f' % x)\nprint('P1 ->', bool(abs(x) < 1))\n",
+    "a coin toss in the words of notes 064 and 065": "import numpy as np\nprint('AS REGISTERED' if np.random.default_rng(5).random() < 0.5 else 'NOT AS REGISTERED', ' P1')\n",
+    "a coin toss that only the count shows": "import numpy as np\nprint('VERDICT  %d of 10 as registered' % (9 + int(np.random.default_rng(5).random() < 0.5)))\n",
+    "a verdict that stays while a number moves": "import numpy as np\nprint('P1 -> True, %.9f' % np.random.default_rng(5).random())\n",
     "no random numbers": "print('P1 -> True')\n",
     "a crash": "import numpy as np\nr = np.random.default_rng(5)\nprint('P1 -> True')\nif r.bit_generator.state['state']['state'] != 0x%x: raise ValueError('other seed')\n",
     "numpy.random.default_rng": "import numpy as np\nprint('%.9f' % np.random.default_rng(5).random())\n",
@@ -155,7 +168,9 @@ def selftest(shifts=range(1, 21)):
         zero = run(0, path, [], folder)
         kinds = [classify("made up", plain.stdout, *run(n, path, [], folder)[:3])[0] for n in shifts]
         first = {"a coin toss": "VERDICT CHANGED" in kinds and "SAME VERDICTS" not in kinds, "a wide margin": set(kinds) == {"SAME VERDICTS"},
-                 "no random numbers": set(kinds) == {"NOT RANDOM"}, "a crash": set(kinds) == {"STOPPED"}}.get(what, set(kinds) == {"SAME VERDICTS"})
+                 "a coin toss in the words of notes 064 and 065": "VERDICT CHANGED" in kinds, "a coin toss that only the count shows": "VERDICT CHANGED" in kinds,
+                 "a verdict that stays while a number moves": set(kinds) == {"SAME VERDICTS"},
+                 "no random numbers": set(kinds) == {"NOT RANDOM"}, "a crash": set(kinds) == {"STOPPED"}}.get(what, set(kinds) == {"NO VERDICT"})
         good = first and zero[:2] == (0, plain.stdout) and plain.returncode == 0
         print("  %s %s: %s" % ("ok   " if good else "WRONG", what, ", ".join("%s %d" % (k, kinds.count(k)) for k in sorted(set(kinds)))))
         wrong += [] if good else [what]
