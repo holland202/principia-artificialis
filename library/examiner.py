@@ -1,4 +1,4 @@
-"""The Veritas Library examiner (note082 Amendment 10, P16; examiner 5).
+"""The Veritas Library examiner (note082 Amendment 10, P16; examiner 6, note 088).
 
 Reconstructs, for every decision in a library ledger, which policy, declarations, code and observation allowed it,
 from the ledger, the content-addressed policy store, the policy log and the observation store only. It never imports
@@ -16,6 +16,10 @@ are applied as registered. Every run ends with canonical rows and an exit code, 
 Examiner 4 (25bcd0a) is kept in history. Examiner 5 is the repair under C9-C9.5: the contract's boundary must lie
 inside the ledger (R8), a second QUARANTINE that gives an id a different entry is IDENTITY_CONFLICT (R9'), and a
 decision cannot rest on a policy-log row written after it (G14), nor can such a prefix raise the count (R10, C9.5 b).
+Examiner 5 (ed42637) is kept in history. Examiner 6 reads what the librarian saw in files and web answers too, under field
+table library/schema/note082_fields_3.json (note 088 D4 and K1, 131f7fe: PROPOSED until Chad Holland approves it): an observation
+is exactly one of seven forms, the entry's check decides which are allowed, and one that says nobody looked cannot carry a
+decision for which the rule looks.
 
   python library/examiner.py CONTRACT.json [--sabotage | --rival] [--json]
 
@@ -35,8 +39,8 @@ import types
 from datetime import datetime
 from urllib.parse import urlsplit
 
-VERSION = "examiner 5"
-TABLE_SHA256 = "8298b3e4dc272c4c88d55f371cd11317d5bbe2bcc150eebcbcae489997d97c50"  # note082-fields/2, transcribed below
+VERSION = "examiner 6"
+TABLE_SHA256 = "2da1fec501efa0caf7f9d14c47995c408445a770d40cedc66fdba38d821a6205"  # note082-fields/3, transcribed below
 DECISIONS = ("ADMIT", "REJECT", "CHECK", "SUPERSEDE", "RESOLVE")
 EVENTS = ("QUARANTINE",) + DECISIONS
 PINS = {"ADMIT": ("policy", "plog", "obs"), "REJECT": ("policy", "plog", "obs"), "CHECK": ("policy", "plog", "obs"),
@@ -242,9 +246,35 @@ def snapshot_shape(s):
     return True
 
 
-def obs_shape(o):
-    return (isinstance(o, dict) and is_str(o.get("key")) and is_int(o.get("rc")) and isinstance(o.get("lines"), list)
-            and all(is_str(x) for x in o["lines"]))
+OBS_FORMS = {  # the table's observation section: each form's keys beside "key", no others
+    "run": {"rc": is_int, "lines": lambda v: isinstance(v, list) and all(is_str(x) for x in v)},
+    "file": {"text": is_str},
+    "no_file": {"missing": lambda v: v is True},
+    "field": {"status": lambda v: is_int(v) and 200 <= v <= 299, "sha256": is_hex64, "value": lambda v: True,
+              "format": lambda v: is_str(v) and v in ("json", "atom"), "field": is_str},
+    "gone": {"status": lambda v: is_int(v) and v in (404, 410)},
+    "unreachable": {"unreachable": is_str},
+    "skipped": {"skipped": is_str},
+}
+OBS_ALLOWED = {
+    "reproduce": ("run", "unreachable", "skipped"),
+    "file_contains": ("file", "no_file", "unreachable", "skipped"),
+    "api_field": ("field", "gone", "unreachable", "skipped"),
+    "exists": ("skipped",),
+}
+
+
+def obs_form(o):
+    """The one form of the table an observation has, or None (MALFORMED)."""
+    if not (isinstance(o, dict) and is_str(o.get("key"))):
+        return None
+    rest = {k: v for k, v in o.items() if k != "key"}
+    if "value" in rest and is_str(rest.get("parse_error")):  # the one optional key, in the field form only
+        del rest["parse_error"]
+    for form, rules in OBS_FORMS.items():
+        if set(rest) == set(rules) and all(rule(rest[k]) for k, rule in rules.items()):
+            return form
+    return None
 
 
 def row_shape(r):
@@ -343,7 +373,7 @@ class Store:
         err, o = self._json("obs_dir", oid)
         if err:
             return err, None
-        return (None, o) if obs_shape(o) else ("MALFORMED", None)
+        return (None, o) if obs_form(o) else ("MALFORMED", None)
 
     def code_bytes(self, csha):
         """Integrity only: the bytes are read and hashed, never executed here."""
@@ -409,11 +439,17 @@ def names(rec):
     return [x for x in out if isinstance(x, str)]
 
 
+class NotLooked(Exception):
+    pass
+
+
 class Replay:
     def __init__(self, obs):
         self.o = obs
 
     def observe(self, check):
+        if "skipped" in self.o:  # the rule asks what was seen, and the record says that nobody looked (note 088 D4)
+            raise NotLooked()
         return {k: v for k, v in self.o.items() if k != "key"}
 
 
@@ -624,7 +660,10 @@ class Examiner:
         if code is None:
             return "MISSING"
         mod = self.store.load(csha, code)
-        return self.reexecute(rec, idx, snap, mod, ob)
+        try:
+            return self.reexecute(rec, idx, snap, mod, ob)
+        except NotLooked:
+            return "DIVERGENT"
 
     def _current(self, rows):
         """Sabotage and rival: the last activation in the whole log, ignoring time and the bound prefix."""
@@ -651,6 +690,10 @@ class Examiner:
         chk = e.get("check", {})
         if k != "SUPERSEDE" and ob is not None and ob.get("key") != M.Observer.key(chk):
             return "DIVERGENT"
+        if ob is not None and obs_form(ob) not in OBS_ALLOWED.get(chk.get("type"), ()):  # a SUPERSEDE's two entries share a check type
+            return "DIVERGENT"
+        if ob is not None and "field" in ob and (ob["format"], ob["field"]) != (chk.get("format", "json"), chk.get("field")):
+            return "DIVERGENT"  # another field of the right page (K1.1)
         if k == "RESOLVE":
             if not s["held"] or rec["review"] != s["review"]:
                 return "INVALID_RESOLVE"

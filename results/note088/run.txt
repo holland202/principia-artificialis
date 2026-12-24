@@ -1,0 +1,144 @@
+P1 examiner 5 on the real shelf: 382 decisions made; {"MALFORMED":302,"RECONSTRUCTED":80,"UNPINNED":2018}; exit 1
+   by check: {"api_field MALFORMED":239,"file_contains MALFORMED":63,"reproduce RECONSTRUCTED":80}
+P1 HELD
+P2 examiner 6 on the same files: {"RECONSTRUCTED":382,"UNPINNED":2018}; exit 0
+   the decisions: {"CHECK DRIFT":1,"CHECK FAIL":4,"CHECK PASS":312,"CHECK UNREACHABLE":65}
+   its cost: 322 observation files, 798239 bytes; the names add 89388 bytes to 34935 bytes of ledger
+P2 HELD
+P3 from an empty shelf: 414 candidates, 726 decisions; {"RECONSTRUCTED":726,"RECORD":414}; exit 0
+   the decisions: {"ADMIT":312,"CHECK PASS":312,"CHECK UNREACHABLE":67,"REJECT REJECT_CHECK_FAILED":30,"REJECT REJECT_VACUOUS":5}
+P3 HELD
+P4 real shelf          382 decisions by 1.14, 382 by 1.13: the same, in order
+P4 empty shelf         726 decisions by 1.14, 726 by 1.13: the same, in order
+P4 small shelf, run 1   11 decisions by 1.14,  11 by 1.13: the same, in order
+P4 small shelf, run 2    4 decisions by 1.14,   4 by 1.13: the same, in order
+P4 small shelf, run 3    5 decisions by 1.14,   5 by 1.13: the same, in order
+P4 small shelf, run 4    3 decisions by 1.14,   3 by 1.13: the same, in order
+P4 HELD
+P5 F0  exit 0 decided 1 under policy 4123886adb38; exit 0 rechecked 2 under policy 4123886adb38 as registered
+P5 F1  exit 3 NOTHING DECIDED: policy_log                           as registered
+P5 F2  exit 3 NOTHING DECIDED: policy_log                           as registered
+P5 F3  exit 3 NOTHING DECIDED: no_rule_in_force                     as registered
+P5 F4  exit 3 NOTHING DECIDED: no_rule_in_force                     as registered
+P5 F5  exit 3 NOTHING DECIDED: no_rule_in_force                     as registered
+P5 F6  exit 3 NOTHING DECIDED: snapshot                             as registered
+P5 F7  exit 3 NOTHING DECIDED: snapshot                             as registered
+P5 F8  exit 3 NOTHING DECIDED: code                                 as registered
+P5 F9  exit 3 NOTHING DECIDED: allowlist                            as registered
+P5 F10 exit 3 NOTHING DECIDED: log_ahead_of_clock                   as registered
+P5 F11 exit 3 NOTHING DECIDED: policy_log                           as registered
+P5 F12 exit 3 NOTHING DECIDED: contract                             as registered
+P5 HELD
+P6 the same files with the boundary left at 1491: {"BLOCKED":382,"MISSING":456,"RECORD":71,"UNPINNED":1491}; exit 1
+P6 HELD
+P7 the small shelf, all honest: {"RECONSTRUCTED":24,"RECORD":8}; exit 0
+   the decisions: {"ADMIT":5,"CHECK DRIFT":1,"CHECK FAIL":2,"CHECK PASS":7,"CHECK REVIEW":1,"CHECK UNREACHABLE":3,"REJECT REJECT_CHECK_FAILED":1,"REJECT REJECT_VACUOUS":2,"SUPERSEDE":1}, RESOLVE 1
+P7 what cannot be stored: 1.14 {"CHECK UNREACHABLE":1}, 1.13 {"ADMIT":1,"CHECK PASS":1}; {"RECONSTRUCTED":1,"RECORD":1}; exit 0
+P7 E1   DIVERGENT  exit 1; its honest twin RECONSTRUCTED exit 0   as registered
+P7 E2   DIVERGENT  exit 1; its honest twin RECONSTRUCTED exit 0   as registered
+P7 E3   MALFORMED  exit 1; its honest twin RECONSTRUCTED exit 0   as registered
+P7 E4   MALFORMED  exit 1; its honest twin RECONSTRUCTED exit 0   as registered
+P7 E5   MALFORMED  exit 1; its honest twin RECONSTRUCTED exit 0   as registered
+P7 E6   TAMPERED   exit 1; its honest twin RECONSTRUCTED exit 0   as registered
+P7 E7   MISSING    exit 1; its honest twin RECONSTRUCTED exit 0   as registered
+P7 E8   DIVERGENT  exit 1; its honest twin RECONSTRUCTED exit 0   as registered
+P7 E9   DIVERGENT  exit 1; its honest twin RECONSTRUCTED exit 0   as registered
+P7 E10  MALFORMED  exit 1; its honest twin RECONSTRUCTED exit 0   as registered
+P7 E11  DIVERGENT  exit 1; its honest twin RECONSTRUCTED exit 0   as registered
+P7 ER   RECONSTRUCTED exit 0: an observation of 2026-12-24 named for a decision of 2026-12-31 (the registered blind spot)
+P7 HELD
+P10 the proposal, for a person:
+   | What you would allow:
+   | - From the next run on, the librarian decides by its rule strict-1.11, and each decision names that rule, its evidence and your approval.
+   | - Numbers that may move without a person looking: scripts/note058_reference.py P2: repos (at least 1), files (at least 1).
+   | - Only Chad Holland settles a review.
+   | - The 1572 decisions in the first 2018 ledger lines name no reason. They stay as they are, marked UNPINNED for good.
+   | - The examiner that checks all this, and what it accepts as evidence (field table 3).
+   | It allows nothing else. If the librarian, the examiner, the table or the ledger changes first, the sentence no longer fits.
+   | 
+   | To allow it, post this line alone, by hand, as a comment on an issue or pull request of holland202/principia-artificialis:
+   | 
+   | I approve library policy 55619b27...
+P10 A0   exit 0  in force: policy f55056533; then a full run: {"RECONSTRUCTED":382,"UNPINNED":2018} exit 0; the same comment again: exit 1; check: [0, 1, 1, 2] as registered
+P10 A1   exit 1  REFUSED: posted through an app: claude                                                               as registered
+P10 A2   exit 1  REFUSED: posted through an app: chatgpt-codex-connector                                              as registered
+P10 A3   exit 1  REFUSED: posted through an app: not stated                                                           as registered
+P10 A4   exit 1  REFUSED: posted by somebody-else, not by holland202                                                  as registered
+P10 A5   exit 1  REFUSED: the comment was edited, or GitHub gives no time for it                                      as registered
+P10 A6   exit 1  REFUSED: there is no proposal of that name here                                                      as registered
+P10 A7   exit 1  REFUSED: the comment must be the sentence and nothing else                                           as registered
+P10 A8   exit 1  REFUSED: the comment must be the sentence and nothing else                                           as registered
+P10 A9   exit 1  REFUSED: the comment must be the sentence and nothing else                                           as registered
+P10 A10  exit 1  REFUSED: the comment is older than the proposal                                                      as registered
+P10 A11  exit 1  REFUSED: changed since the proposal: contract, ledger                                                as registered
+P10 A12  exit 1  REFUSED: changed since the proposal: contract, librarian_sha256                                      as registered
+P10 A13  exit 1  REFUSED: the comment is gone                                                                         as registered
+P10 A14  exit 2  GitHub could not be read: OSError: no network                                                        as registered
+P10 A15  exit 1  REFUSED: not a link to a comment on an issue or pull request of holland202/principia-artificialis    as registered
+P10 A16  exit 1  REFUSED: the comment must be the sentence and nothing else                                           as registered
+P10 A17  exit 1  REFUSED: changed since the proposal: examiner_sha256                                                 as registered
+P10 A17t exit 1  REFUSED: changed since the proposal: table_sha256                                                    as registered
+P10 HELD
+P11 10000 random policy logs (seed 88): {"code":693,"log_ahead_of_clock":4488,"named":1742,"no_rule_in_force":2148,"snapshot":929}; the two readers differ on 0
+   looked at: a decision at 2026-12-31T05:00:00Z, answer ae7e7ac0, log:
+   | {"at":"2026-12-20T16:00:00Z","effective_from":"2026-12-20T23:00:00Z","event":"POLICY","id":"0000000000000000000000000000000000000000000000000000000000
+   | {"at":"2026-12-27T21:00:00Z","effective_from":"2026-12-30T19:00:00Z","event":"POLICY","id":"ae7e7ac0917090d42bf0ef365510788cc1150104172246869c3826636b
+   | {"at":"2026-12-24T18:00:00Z","effective_from":"2026-12-26T06:00:00Z","event":"POLICY","id":"487fd4e1252a1fa2be9d24f2267249658a8455c3c253644c41efa66e1a
+   | {"at":"2026-12-20T10:00:00Z","effective_from":"2026-12-20T06:00:00Z","event":"POLICY","id":"ae7e7ac0917090d42bf0ef365510788cc1150104172246869c3826636b
+P11 HELD
+P12 a full run of 12 writes, stopped before each of them: no decision ever names evidence that is not there
+P12 HELD
+P13 git alone: every one of the 456 decisions was made by librarian 1.10; {"api_field":{"decisions":303},"file_contains":{"decisions":64,"rebuilt":64},"reproduce":{"decisions":89}}
+   the web answers were not kept, so none of those can be rebuilt; the printed output needs the old scripts run again (not done here)
+P13 HELD
+P16 W   6 orders of three candidates on one page; decided wrongly in 0                                                           as registered
+P16 C0  ADMIT;                                                                                                                   as registered
+P16 C1  CHECK UNREACHABLE; the command ran: False                                                                                as registered
+P16 C2  CHECK UNREACHABLE; private text in the evidence: False                                                                   as registered
+P16 S0  ADMIT; private text in the evidence: False                                                                               as registered
+P16 S1  CHECK UNREACHABLE; private text in the evidence: False                                                                   as registered
+P16 S2  CHECK UNREACHABLE; private text in the evidence: False                                                                   as registered
+P16 S3  CHECK UNREACHABLE; private text in the evidence: False                                                                   as registered
+P16 S4  CHECK UNREACHABLE; private text in the evidence: False                                                                   as registered
+P16 S5  CHECK UNREACHABLE; private text in the evidence: False                                                                   as registered
+P16 S6  REJECT_CHECK_FAILED; private text in the evidence: False                                                                 as registered
+P16 Z1  {'CHECK UNREACHABLE': 1}; 82 bytes of evidence; exit 0                                                                   as registered
+P16 H0  exit 0 in force: policy f55056533932dcc7b5375216819b280a398aae5d5ff5eb100c8d5e02ca2c6a65                                 as registered
+P16 H1  exit 1 REFUSED: the comment must be the sentence and nothing else                                                        as registered
+P16 H2  exit 1 REFUSED: the comment must be the sentence and nothing else                                                        as registered
+P16 J0  exit 0 f55056533932dcc7b5375216819b280a398aae5d5ff5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log                    as registered
+P16 J1  exit 1 100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: examiner_sha256              as registered
+P16 J2  exit 1 5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: table_sha256              as registered
+P16 J3  exit 1 d5ff5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: contract              as registered
+P16 HELD
+P19 382 entries decided in this run, 382 show the names of their last decision; 32 others, 0 of them show any; committed ledger: 0; the latest reason wins: True
+P19 HELD
+P21 V0  exit 0  f5505653... VERIFIED; 1 policy in the log                                                                                as registered
+P21 V1  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                  as registered
+P21 V2  exit 1  f5505653... VERIFIED; e9c1e5e5... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered
+P21 V3  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered
+P21 V4  exit 1  c30c6335... NOT AN APPROVAL: no comment is recorded for it; f5505653... VERIFIED; 2 policies in the log                  as registered
+P21 V5  exit 1  f5505653... VERIFIED; bf858ea4... VERIFIED; f5505653... NOT AN APPROVAL: its comment is not newer than the one above it  as registered
+P21 HELD
+P22 V6  exit 1  A rules; f5505653... VERIFIED; bf858ea4... VERIFIED; bd0d3d33... CHANGED; 3 policies in the log                                                                                                          as required
+P22 V7  exit 1  A rules; f5505653... VERIFIED; bf858ea4... NOT AN APPROVAL: the dates on its line are not the ones it was put in force with; 2 policies in the log                                                       as required
+P22 V8  exit 1  REFUSED: the comment is not newer than the last approval in the log; 1 line(s) in the log                                                                                                                as required
+P22 V9  exit 0  A rules; f5505653... VERIFIED; 1 policy in the log                                                                                                                                                       as required
+P22 V10 exit 0  in force: policy f5505653...; the same files as with GitHub's own link: True                                                                                                                             as required
+P22 V11 exit 0  B rules; f5505653... VERIFIED; bf858ea4... VERIFIED; 2 policies in the log                                                                                                                               as required
+P22 HELD
+P23 V12 exit 1  A rules; cecb59ef... VERIFIED; 61e8b528... NOT AN APPROVAL: the librarian does not read this line as this policy; 2 policies in the log                                                                                 as required
+P23 V13 exit 1  A rules; cecb59ef... VERIFIED; a line that names no policy NOT AN APPROVAL; 2 policies in the log                                                                                                                       as required
+P23 V14 exit 1  A does not rule; cecb59ef... VERIFIED; d4825f1e... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                                                                                                as required
+P23 V15 exit 1  A does not rule; 218d4f0b... NOT AN APPROVAL: the owner approved something else; 1 policy in the log                                                                                                                    as required
+P23 HELD
+P24 V16 check, history: 0, 1                     3 version(s) of the policy log in this branch's past, 1 of them not continued                                                                          as registered
+P24 V17 check, history: 0, 1                     3 version(s) of the policy log in this branch's past, 1 of them not continued                                                                          as registered
+P24 V18 check, history: 0, 1                     2 version(s) of the policy log in this branch's past, 1 of them not continued                                                                          as registered
+P24 V19 check, history: 0, 1                     3 version(s) of the policy log in this branch's past, 1 of them not continued                                                                          as registered
+P24 V20 check, history: 0, 0                     2 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered
+P24 V21 check, history: 0, 0 0, 0 0, 0           2 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered
+P24 V22 check, history: 0, 2                     CANNOT TELL: git: this clone does not hold the whole history                                                                                           as registered
+P24 V23 check, history: 0, 0                     1 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered
+P24 HELD
+VERDICT 17 of 17 as registered (P8: --older; P9: --activated; planted defects: --mutants; P14 and P15 NOT RUN)

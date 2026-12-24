@@ -1,0 +1,15 @@
+P21 V0  exit 0  f5505653... VERIFIED; 1 recorded approval(s)                                                                             as registered
+P21 V1  exit 0  4911f704... VERIFIED; f5505653... VERIFIED; 2 recorded approval(s)                                                       DIFFERS
+P21 V2  exit 0  e9c1e5e5... VERIFIED; f5505653... VERIFIED; 2 recorded approval(s)                                                       DIFFERS
+P21 V3  exit 0  4911f704... VERIFIED; f5505653... VERIFIED; 2 recorded approval(s)                                                       DIFFERS
+P21 V4  exit 0  f5505653... VERIFIED; 1 recorded approval(s)                                                                             DIFFERS
+P21 REFUTED
+VERDICT 0 of 1 as registered (P8: --older; P9: --activated; planted defects: --mutants; P14 and P15 NOT RUN)
+P21 V0  exit 0  f5505653... VERIFIED; 1 policy in the log                                                                                as registered
+P21 V1  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                  as registered
+P21 V2  exit 1  f5505653... VERIFIED; e9c1e5e5... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered
+P21 V3  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered
+P21 V4  exit 1  c30c6335... NOT AN APPROVAL: no comment is recorded for it; f5505653... VERIFIED; 2 policies in the log                  as registered
+P21 V5  exit 0  f5505653... VERIFIED; bf858ea4... VERIFIED; 2 policies in the log                                                        DIFFERS
+P21 REFUTED
+VERDICT 0 of 1 as registered (P8: --older; P9: --activated; planted defects: --mutants; P14 and P15 NOT RUN)

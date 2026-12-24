@@ -1,0 +1,15 @@
+P21 V0  exit 0  f5505653... VERIFIED; 1 policy in the log                                                                                as registered
+P21 V1  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                  as registered
+P21 V2  exit 1  f5505653... VERIFIED; e9c1e5e5... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered
+P21 V3  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered
+P21 V4  exit 1  c30c6335... NOT AN APPROVAL: no comment is recorded for it; f5505653... VERIFIED; 2 policies in the log                  as registered
+P21 V5  exit 1  f5505653... NOT AN APPROVAL: one sentence puts a rule in force once, and it stands in the log again; bf858ea4... VERIFIE as registered
+P21 HELD
+P22 V6  exit 0  A rules; f5505653... VERIFIED; bf858ea4... VERIFIED; bd0d3d33... VERIFIED; 3 policies in the log                                                                                                         DIFFERS
+P22 V7  exit 0  A rules; f5505653... VERIFIED; bf858ea4... VERIFIED; 2 policies in the log                                                                                                                               DIFFERS
+P22 V8  exit 0  in force: policy f5505653...; 2 line(s) in the log                                                                                                                                                       DIFFERS
+P22 V9  exit 0  A rules; f5505653... VERIFIED; 1 policy in the log                                                                                                                                                       as required
+P22 V10 exit 0  in force: policy bd0d3d33...; the same files as with GitHub's own link: False                                                                                                                            DIFFERS
+P22 V11 exit 0  B rules; f5505653... VERIFIED; bf858ea4... VERIFIED; 2 policies in the log                                                                                                                               as required
+P22 REFUTED
+VERDICT 1 of 2 as registered (P8: --older; P9: --activated; planted defects: --mutants; P14 and P15 NOT RUN)

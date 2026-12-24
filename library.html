@@ -54,9 +54,10 @@ h1{font-size:clamp(34px,5vw,52px);font-weight:800}
 @media(max-width:860px){.slip{position:static}}
 .slip h4{font:800 13px/1.2 Archivo,sans-serif;letter-spacing:.04em;margin:0 0 10px;color:#5f5a52}
 .slip .claim{font:600 17px/1.4 Inter,sans-serif;margin:0 0 14px}
-.slip .row{display:flex;gap:8px;align-items:baseline;margin:3px 0}.slip .row span{white-space:nowrap;color:#5f5a52}.slip .row i{flex:1;border-bottom:1px dotted #a7a196;transform:translateY(-4px)}.slip .row b{text-align:right;font-weight:600}
+.slip .row{display:flex;gap:8px;align-items:baseline;margin:3px 0}.slip .row span{white-space:nowrap;color:#5f5a52;flex:none}.slip .row i{flex:1;border-bottom:1px dotted #a7a196;transform:translateY(-4px)}.slip .row b{text-align:right;font-weight:600}
 .slip .meter{height:10px;border:1px solid #1b1a18;margin:10px 0 4px;position:relative}.slip .meter div{position:absolute;inset:0 auto 0 0;background:#1b1a18}
 .slip ol{padding-left:1.2em;margin:8px 0 0;font-size:12.5px}
+.slip .why a{display:block;margin:3px 0 0}
 .stamp{display:inline-block;padding:4px 10px;border:3px solid currentColor;border-radius:6px;font:800 16px/1.1 Archivo,sans-serif;transform:rotate(-2deg);margin:0 0 12px}
 .FRESH{color:var(--blue)}.AGING{color:#8a6a12}.STALE{color:#6d675d}.FAILED,.REJECTED{color:var(--red)}.UNREACHABLE{color:#6d675d}
 .muted{color:var(--soft);font-size:14px}
@@ -198,9 +199,24 @@ function slip(e) {
     file_contains: "reads " + e.check.path + " and needs the exact title",
     api_field: "re-fetches the source's own API and needs the same " + (e.check.field === "tags" ? "licence tag" : "title")}[e.check.type] || "";
   add("p", "", "The check " + what + ".").style.margin = "12px 0 6px";
+  why(e, el, row, add);
   const a = add("a", ""); a.href = e.source.url; a.textContent = "Open the source →"; a.rel = "noopener";
   const ol = add("ol");
   for (const h of e.history) { const li = document.createElement("li"); li.textContent = h.at.slice(0, 16).replace("T", " ") + " " + h.event + (h.outcome ? " · " + h.outcome : ""); ol.appendChild(li); }
+}
+
+const POLICIES = {};  // policy id -> its file, read once
+function why(e, el, row, add) {  // the rule, the evidence and the approval behind the latest decision (note 088)
+  const b = e.because;
+  if (!b) { row("Reason", "not recorded"); add("p", "muted", "This was decided before the library wrote down its reasons."); return; }
+  const p = add("p", "why", "Why it was decided this way:"), link = (href, text) => { const x = document.createElement("a"); x.href = href; x.textContent = text; x.rel = "noopener"; p.append(x); };
+  if (b.obs) link("library/observations/" + b.obs + ".json", "The evidence, as it was seen →");
+  link("library/policy/" + b.policy + ".json", "The rule in force →");
+  POLICIES[b.policy] = POLICIES[b.policy] || fetch("library/policy/" + b.policy + ".json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  POLICIES[b.policy].then((s) => {
+    if (!s || sel !== e.id || !/^https:\/\//.test(s.approval_ref)) return;
+    link(b.approval_ref && /^https:\/\//.test(b.approval_ref) ? b.approval_ref : s.approval_ref, "Approved by " + s.approved_by + ", " + s.approved_at.slice(0, 10) + " →");
+  });
 }
 
 function door() {

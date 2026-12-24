@@ -1,0 +1,6 @@
+P23 V12 exit 0  A rules; cecb59ef... VERIFIED; 61e8b528... VERIFIED; 2 policies in the log                                                                                                                                              DIFFERS
+P23 V13 exit 0  A rules; cecb59ef... VERIFIED; 61e8b528... VERIFIED; eaaf382b... VERIFIED; 3 policies in the log                                                                                                                        DIFFERS
+P23 V14 exit 1  A does not rule; cecb59ef... VERIFIED; d4825f1e... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                                                                                                as required
+P23 V15 exit 1  A does not rule; 218d4f0b... NOT AN APPROVAL: the owner approved something else; 1 policy in the log                                                                                                                    as required
+P23 REFUTED
+VERDICT 0 of 1 as registered (P8: --older; P9: --activated; planted defects: --mutants; P14 and P15 NOT RUN)
