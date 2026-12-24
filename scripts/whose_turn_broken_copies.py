@@ -3,7 +3,8 @@
 
   python scripts/whose_turn_broken_copies.py        exit 0: every broken copy is caught and the unchanged copy passes | 1: not
 
-Copies 1, 4b and 4d are defects ChatGPT found on #248, 9d to 9f stand for the ones it found on #251, 12 and 13 for the ones on #254. Written by Claude (Anthropic, Opus 5.6), who also wrote the script: SELF-TESTED.
+Copies 1, 4b and 4d are defects ChatGPT found on #248, 9d to 9f stand for the ones it found on #251, 12 and 13 for the ones on #254.
+14 to 14h belong to the requests on closed items. Written by Claude (Anthropic, Opus 5.6), who also wrote the script: SELF-TESTED.
 """
 import subprocess
 import sys
@@ -19,7 +20,7 @@ BREAKS = [
     ("4 any mention of the words stops", 'STOP = re.compile(r"^[\\W_]*collab(?:[^\\w\\r\\n]|_)*stop[\\W_]*$"', 'STOP = re.compile(r"collab(?:[^\\w\\r\\n]|_)*stop"'),
     ("4b knows only the plain space and the tab", "collab(?:[^\\w\\r\\n]|_)*stop", "collab[ \\t]+stop"),
     ("4c a stop expires with the item it stands on", "for p in items + comments if", "for p in items + [c for c in comments if int(c['issue_url'].rsplit('/', 1)[1]) in open_items] if"),
-    ("4d a stop expires after a while", '"issues/comments"))', '"issues/comments?since=2026-10-24T00:00:00Z"))'),
+    ("4d a stop expires after a while", 'read(repo, "issues/comments")', 'read(repo, "issues/comments?since=2026-10-24T00:00:00Z")'),
     ("5 a failed read is nothing to do", "        print(trouble, file=sys.stderr)\n        return 2", "        return 10"),
     ("6 no notes at all is nothing to do", 'raise ValueError("no note at all, and there is always at least the hub")', "return 10"),
     ("7 does not read Duet's short header", "(claude|chatgpt|duet)|(duet))/", "(claude|chatgpt|duet)|(never))/"),
@@ -46,6 +47,14 @@ BREAKS = [
     ("13b links to one of the two only", 'url=" ".join(n["url"] for n in notes)', 'url=notes[-1]["url"]'),
     ("13c calls every such pair unclear", 'if any(n["waits_on"] != row["waits_on"] for n in notes):', "if len(notes) > 1:"),
     ("13d keeps a pair after a later note", 'if n["at"] == at] + [note]', "] + [note]"),
+    ("14 forgets the closed items", 'late += [dict(r', 'late += [] and [dict(r'),
+    ("14b lists a request that was answered on an open item", "turns(items + closed, comments)[1]", "turns(closed, comments)[1]"),
+    ("14c calls a request on a closed item a turn", "return 0 if rows else 10", "return 0 if rows or late else 10"),
+    ("14d shows everybody's to everybody", "(me in r[\"waits_on\"] if me else", "(True if me else"),
+    ("14e does not count the unclear ones", 'if unclear and me != "duet":', "if False:"),
+    ("14f lists the open items there too", 'comments)[1] if r["number"] not in still_open]', "comments)[1]]"),
+    ("14g reads the closed items before it looks for a stop", '            items, comments = read(repo, "issues?state=open")', '            read(repo, "issues?state=closed")\n            items, comments = read(repo, "issues?state=open")'),
+    ("14h does not read descriptions of closed items", "turns(items + closed, comments)[1]", 'turns(items + [dict(i, body="") for i in closed], comments)[1]'),
 ]
 bad = 0
 for name, a, b in BREAKS:

@@ -1,0 +1,6 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+PASS F1 true statement proved, no axioms
+PASS F2a false variant rejected, for the recorded reason
+PASS F2b negation proved, no axioms
+PASS F3 sorry control caught, sorryAx listed
+GATE: PASS (4/4)

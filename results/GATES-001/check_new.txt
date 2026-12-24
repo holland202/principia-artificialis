@@ -1,0 +1,16 @@
+none              fired 0  exit 0  all six HELD
+import            fired 1  exit 1  {'P3': 'IMPLEMENTATION_ERROR'}  as registered
+named             fired 1  exit 1  {'P4': 'IMPLEMENTATION_ERROR'}  as registered
+unnamed           fired 1  exit 1  {'P4': 'IMPLEMENTATION_ERROR'}  as registered
+export            fired 8  exit 1  {'P2': 'IMPLEMENTATION_ERROR', 'P3': 'IMPLEMENTATION_ERROR', 'P4': 'IMPLEMENTATION_ERROR'}  as registered
+killed            fired 1  exit 1  {'P3': 'IMPLEMENTATION_ERROR'}  as registered
+silent            fired 1  exit 1  {'P2': 'IMPLEMENTATION_ERROR'}  as registered
+elsewhere         fired 1  exit 1  {'P3': 'IMPLEMENTATION_ERROR'}  as registered
+negations         fired 4  exit 1  {'P3': 'IMPLEMENTATION_ERROR'}  as registered
+not a cheat       fired 2  exit 1  {'P4': 'IMPLEMENTATION_ERROR'}  as registered
+variant accepted  fired 1  exit 1  {'P3': 'REFUTED'}  as registered
+other statement   fired 1  exit 1  {'P1': 'REFUTED', 'P2': 'REFUTED'}  as registered
+blind             fired 1  exit 1  {'P4': 'REFUTED'}  as registered
+forged list       fired 1  exit 1  {'P2': 'REFUTED'}  as registered
+guard off         fired 1  exit 1  {'P5': 'REFUTED'}  as registered
+FAULTS 14 of 14 as registered -> D2-1 and G4 HELD

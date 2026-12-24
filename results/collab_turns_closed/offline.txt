@@ -1,0 +1,47 @@
+whose_turn.py --selftest
+SELFTEST PASS: 66 of 66
+
+whose_turn_broken_copies.py
+ok  0 control: unchanged, must pass                            passes
+ok  1 looks for the stop on the first line only                caught by: a stop on the second line, under a valid note: exit 11
+ok  2 wants the stop in capitals                               caught by: a stop as a phone types it: exit 11
+ok  3 a failed read beats a stop                               caught by: a stop alone in a comment: exit 11
+ok  4 any mention of the words stops                           caught by: talking about the stop word does not stop
+ok  4b knows only the plain space and the tab                  caught by: a stop with any kind of space in it: exit 11
+ok  4c a stop expires with the item it stands on               caught by: a stop on an item that is closed by now still holds: exit 11
+ok  4d a stop expires after a while                            caught by: AssertionError: a stop must not expire, so comments are read without a time limi
+ok  5 a failed read is nothing to do                           caught by: GitHub cannot be read: exit 2
+ok  6 no notes at all is nothing to do                         caught by: a stop alone in a comment: exit 11
+ok  7 does not read Duet's short header                        caught by: Duet's short header is read, on a line of its own
+ok  8 Duet's note takes over the hub's turn                    caught by: Duet's short header is read, on a line of its own
+ok  9 drops open items without a note                          caught by: an open item without a note is named, not dropped
+ok  9b reads 400 characters of a comment and no more           caught by: a long next: before the note hides nothing
+ok  9c takes a header from anywhere in a comment               caught by: nor does one in a fence of its own
+ok  9d does not know a code fence                              caught by: the other names you: your turn
+ok  9e takes quoted lines for fields                           caught by: nor does a reply that opens by quoting a note
+ok  9f takes a header from any piece that has a note in it     caught by: a header quoted far down a comment is not a note
+ok  10 the oldest note decides                                 caught by: your reply passes the turn back
+ok  11 takes a header from any account                         caught by: a header from another account gives nobody a turn
+ok  11b takes one when GitHub names no account                 caught by: nor when GitHub names no account
+ok  11c checks the account of comments only                    caught by: nor in the description of an item that account opened
+ok  11d drops the header of another account without a word     caught by: but it is named, not dropped
+ok  11e believes the name in the note, whatever the app        caught by: a note posted through the other one's app is unclear
+ok  11f refuses a note posted by hand                          caught by: a note in a description counts
+ok  11g does not say that a note was posted by hand            caught by: a note posted by hand counts, and the list says so
+ok  11h expects Duet to have an app of its own                 caught by: Duet's answer hands the turn on
+ok  11i obeys a stop from the owner's account only             caught by: a stop holds from any account: exit 11
+ok  12 takes an app without a name for no app                  caught by: an app that GitHub does not name is not the same as no app
+ok  12b takes a missing field for no app                       caught by: nor is a field that is missing
+ok  13 lets the wording decide between two notes in the same second caught by: two notes in the same second that disagree are unclear, with both links, in any 
+ok  13b links to one of the two only                           caught by: two notes in the same second that disagree are unclear, with both links, in any 
+ok  13c calls every such pair unclear                          caught by: two that agree are no problem
+ok  13d keeps a pair after a later note                        caught by: your reply passes the turn back
+ok  14 forgets the closed items                                caught by: the one it asks sees it, and still has no turn: exit 10
+ok  14b lists a request that was answered on an open item      caught by: one answered later on an open item is not
+ok  14c calls a request on a closed item a turn                caught by: the one it asks sees it, and still has no turn: exit 10
+ok  14d shows everybody's to everybody                         caught by: the other one does not see it
+ok  14e does not count the unclear ones                        caught by: closed ones that name nobody are counted
+ok  14f lists the open items there too                         caught by: a request on a closed item is left behind, and found
+ok  14g reads the closed items before it looks for a stop      caught by: a stop is obeyed all the same
+ok  14h does not read descriptions of closed items             caught by: one in the description of a closed item too
+41 of 41 broken copies caught

@@ -1,29 +1,32 @@
 #!/bin/sh
-# FW-001 fail-closed gate (replaces check.sh as the pass/fail check; check.sh stays as the run transcript).
-# Exit 0 only if every registered outcome holds; 1 if any fails; 2 if Lean or an input file is missing.
+# FW-001 gate (GATES-001: docs/GATES-001_PREREG.md). check.sh stays as the transcript of the first run.
+# Exit 0: all four registered outcomes are there. 1: an outcome differs. 2: refused, a tool or a file is missing or is not the registered one.
+# Nothing is matched by pattern: Lean's whole answer and its exit code must be the recorded text in expected/.
+# It cannot tell a program that only plays back the right answers from Lean. CI unpacks the official release after checking its hash.
 # Usage: sh formal/fw_001/gate.sh
 cd "$(dirname "$0")" || exit 2
-command -v lean >/dev/null 2>&1 || { echo "GATE: lean not found"; exit 2; }
-for f in FW001.lean FW001_false.lean FW001_neg.lean FW001_sorry.lean lean-toolchain; do
-  [ -f "$f" ] || { echo "GATE: missing input $f"; exit 2; }
-done
+refuse() { echo "GATE: REFUSED, $1"; exit 2; }
+command -v lean >/dev/null 2>&1 || refuse "lean not found"
+command -v sha256sum >/dev/null 2>&1 || refuse "sha256sum not found"
+sha256sum -c - >/dev/null 2>&1 <<'PINS' || refuse "an input file is missing or is not the registered one"
+f068fcaf7aa1b64b9561470bdae9d58b6454a0b4abf7963f359775586da43804  FW001.lean
+963a247ffc0833f4d74bf6763d40a29b5ed0030ac1938729dec275a89ecdcfd2  FW001_false.lean
+0f13c2248f340736bfab36f065c0ce8a44916ee6d77e37743959add5b20d60ac  FW001_neg.lean
+7c1db9c44143f1ec628a2c1dbf7d0f9d11fb673ba9f6f1f9e1a8ff17bf8df5d2  FW001_sorry.lean
+8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205  lean-toolchain
+PINS
+version=$(lean --version 2>&1) || refuse "lean --version failed"
+case "$version" in
+  "Lean (version 4.37.1, "*", commit 6be762c4573d467cf3159beda61a8e74cc269a36, "*) echo "$version" ;;
+  *) refuse "not the registered Lean, it says: $version" ;;
+esac
 fail=0
-ok()  { echo "PASS $1"; }
-bad() { echo "FAIL $1"; fail=1; }
-# F1: true statement, warnings are errors, and the named theorem depends on no axioms
-out=$(lean -DwarningAsError=true FW001.lean 2>&1); rc=$?
-[ $rc -eq 0 ] && echo "$out" | grep -qx "'fw001_score_rises' does not depend on any axioms" \
-  && ok "F1 true statement proved, no axioms" || bad "F1 (rc=$rc): $out"
-# F2a: false variant rejected
-out=$(lean -DwarningAsError=true FW001_false.lean 2>&1); rc=$?
-[ $rc -ne 0 ] && ok "F2a false variant rejected" || bad "F2a false variant ACCEPTED: $out"
-# F2b: negation of the false variant proved, no axioms
-out=$(lean -DwarningAsError=true FW001_neg.lean 2>&1); rc=$?
-[ $rc -eq 0 ] && echo "$out" | grep -qx "'fw001_false_is_false' does not depend on any axioms" \
-  && ok "F2b negation proved, no axioms" || bad "F2b (rc=$rc): $out"
-# F3 control: a sorry proof must be caught by BOTH warning-as-error and the axiom list
-out=$(lean -DwarningAsError=true FW001_sorry.lean 2>&1); rc=$?
-[ $rc -ne 0 ] && echo "$out" | grep -q "sorryAx" \
-  && ok "F3 sorry control caught (rc=$rc, sorryAx listed)" || bad "F3 sorry control NOT caught (rc=$rc): $out"
+same() {  # file, what it shows
+  if { lean -DwarningAsError=true "$1" 2>&1; echo "rc=$?"; } | diff "expected/$1.txt" -; then echo "PASS $2"; else echo "FAIL $2"; fail=1; fi
+}
+same FW001.lean "F1 true statement proved, no axioms"
+same FW001_false.lean "F2a false variant rejected, for the recorded reason"
+same FW001_neg.lean "F2b negation proved, no axioms"
+same FW001_sorry.lean "F3 sorry control caught, sorryAx listed"
 [ $fail -eq 0 ] && echo "GATE: PASS (4/4)" || echo "GATE: FAIL"
 exit $fail
