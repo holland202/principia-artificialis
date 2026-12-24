@@ -92,7 +92,8 @@ still loses") and the status of note 048 ("Verified").
 
 ## Guards
 
-`--sabotage` (the shift switched off): still running when this was committed; its output is added below in a later commit.
+`--sabotage` (the shift switched off): all 26 verdicts come out as recorded in 100 of 100, S2 is REFUTED and the exit code is 1 ([output](../results/seeds_002/sabotage.txt)). This is the last part of S11, and it was run
+after the study.
 
 CI recounts the stored verdicts, compares the digest, and runs three of the 100 shifts again.
 
