@@ -476,3 +476,37 @@ Reading on, I found one more way. `check` and the librarian read the log with di
 
 - **K6.4** `check` splits the log as the librarian does and asks the librarian's own reader about each line. A line it does not read as an activation of exactly that policy, with its snapshot stored, is not an approval.
 - **P23.** V12 to V15 behave as the table says, before and after. T9 is then caught by V14 and T10 by V15. **T15**, new: `check` does not ask the librarian's reader; caught by V12 or V13. All 38 are caught, and P21 and P22 stay as they are.
+
+### K6 and K6.4 results (appended 2026-12-24)
+
+**What went wrong, first.**
+
+- **The holes were real.** V6, V7 and V8 passed as expected (`k6_before.txt`), and so did V12 and V13 after the first repair (`k6_4_before.txt`). In V6, V7, V12 and V13 an old rule was back in force and `check` called every line VERIFIED.
+  So K5.1's sentence "`record` never writes a policy twice" was false when it was written.
+- **P22 is REFUTED in one part.** It said that all 37 planted defects are caught. The first count was 35 of 37 (`k6_mutants_1.txt`): my new rule hid two older ones from their own cases. The six cases of P22 themselves came out as required.
+- **In V6 to V13 the old rule still rules in the librarian** after the repair. The repair makes `check` say so, and the weekly run stops there. It does not stop a run that somebody starts by hand without `check`.
+
+After both repairs, pasted from `run.txt` (spaces shortened):
+
+```
+P22 V6  exit 1  A rules; f5505653... VERIFIED; bf858ea4... VERIFIED; bd0d3d33... CHANGED; 3 policies in the log
+P22 V7  exit 1  A rules; f5505653... VERIFIED; bf858ea4... NOT AN APPROVAL: the dates on its line are not the ones it was put in force with; 2 policies in the log
+P22 V8  exit 1  REFUSED: the comment is not newer than the last approval in the log; 1 line(s) in the log
+P22 V9  exit 0  A rules; f5505653... VERIFIED; 1 policy in the log
+P22 V10 exit 0  in force: policy f5505653...; the same files as with GitHub's own link: True
+P22 V11 exit 0  B rules; f5505653... VERIFIED; bf858ea4... VERIFIED; 2 policies in the log
+P23 V12 exit 1  A rules; cecb59ef... VERIFIED; 61e8b528... NOT AN APPROVAL: the librarian does not read this line as this policy; 2 policies in the log
+P23 V13 exit 1  A rules; cecb59ef... VERIFIED; a line that names no policy NOT AN APPROVAL; 2 policies in the log
+P23 V14 exit 1  A does not rule; cecb59ef... VERIFIED; d4825f1e... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log
+P23 V15 exit 1  A does not rule; 218d4f0b... NOT AN APPROVAL: the owner approved something else; 1 policy in the log
+```
+
+**P23 HELD.** `VERDICT 16 of 16 as registered`, `planted defects caught 38 of 38` (`mutants.txt`), P8 as recorded, P9 HELD (`activated.txt`). In V7 `check` names B's line, not A's, which was the one changed: it sees that the order is
+wrong, not who made it so. GitHub's own link was also read for two real comments: a typed `/issues/1#issuecomment-8023724874` came back as `/pull/257#issuecomment-8023724874`.
+
+**What this does not show.** Everything here is constructed, on Linux, and by the author's own kind: self-tested. **V9 stays open**: a log whose last approval was cut off, before any decision was made under it, passes. A person who reviews each
+change to `library/policy_log.jsonl` is what stands against it.
+
+**The next unrun test (M15).** After a decision under B, cut B's line off and run the examiner: does it notice that the decision names a longer log?
+
+**Provenance (M13).** Claude (Anthropic, Claude Opus 5.6) found, registered, repaired and tested this in a scheduled run → human validation: not performed → human responsibility: Chad Edward Holland. Review level: direction only.

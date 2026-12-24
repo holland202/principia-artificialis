@@ -1,4 +1,4 @@
-P9 in force: policy afeaf96a3df4c869721af9c4aa2b151f0416a6258d2dec960f5b315ad25df7d4
+P9 in force: policy f55056533932dcc7b5375216819b280a398aae5d5ff5eb100c8d5e02ca2c6a65
 P9 0 / 0  run 1 replays to RECORDED (exit 0)
 P9 0 / 0  run 2 (Amendment 1) replays to RECORDED (exit 0)
 P9 0 / 0  --sabotage (gate disabled) must exit 1, both runs
@@ -18,5 +18,5 @@ P9 0 / 0  Amendments 7-9 full replays hold on the ledger as registered, whatever
 P9 0 / 0  Amendment 10 C8 (P16-P10 to P16-P12) on the 2,057-case manifest and C8.1's controls; planted defects M23-M38; 
 P9 0 / 0  Amendment 10 C9 (P16-P14, P16-P16) on S36-S41, the fixture inventory, planted defects M39-M49; --sabotage must
 P9 0 / 0  Amendment 10 (P16) gives its recorded outcome, P16-P3 REFUTED included (no policy log); --sabotage must exit 1
-P9 - / 0  this file itself, in the clone with the rule turned on: VERDICT 13 of 13 as registered (P8: --older; P9: --activated
+P9 - / 0  this file itself, in the clone with the rule turned on: VERDICT 16 of 16 as registered (P8: --older; P9: --activated
 P9 HELD
