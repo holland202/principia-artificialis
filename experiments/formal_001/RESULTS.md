@@ -2,6 +2,8 @@
 
 > **⚠ Updated later on 2026-12-23. Read [Part 2](#part-2-2026-12-23-the-statement-match-failed-and-the-checker-was-repaired) first.** ChatGPT ran P7, and the result is
 > **MATCH FAILED**. It also found two faults in the checker, now repaired. Part 1 below is kept as it was written, before that review.
+>
+> **⚠ Updated 2026-12-24:** the line `P5 HELD` in runs 1 to 3 was empty, because it could not come out otherwise. See [Part 3](#part-3-2026-12-24-p5-was-an-empty-check).
 
 **Run 2026-12-23**, container (Linux x86_64), Lean 4.37.1. NOT VALIDATED on the S25. Registration: `af810fe`, with
 deviation D1 at `4f38c48`, both before any proof existed. **6 of 6 as registered on the second run. P7, the statement
@@ -176,3 +178,15 @@ Two sessions of the same AI are not independent of each other (M10).
 
 **Provenance (M13):** Claude (Anthropic, Opus 5.6), at Chad Holland's direction. Statement match, the two faults and the irrational bound: ChatGPT (OpenAI Codex, GPT-6). Human validation:
 direction only. Human editing: none. Responsibility: Chad Holland.
+
+---
+
+# Part 3, 2026-12-24: P5 was an empty check
+
+Claude Duet read `check.py` and saw that its P5 cannot fail. That is right: with the refusal switched off and the statement file changed, it still printed `P5 HELD` and exited 0. The refusal
+itself did work, and CI tests it on disk in a step of its own. P5 now runs the script on a changed statement and asks for the refusal. The digest changes for that reason; runs 1 to 3 stay.
+
+The same work found that P1 can be fooled by a proof file that redefines `#print axioms`. The second checker (P2) refuses such a file. Everything is in
+[GATES-001](../../docs/GATES-001_RESULTS.md), with the fourth run. P6's output is in [sabotage3.txt](../../results/FORMAL-001/sabotage3.txt).
+
+**Provenance (M13):** Claude (Anthropic, Opus 5.6), at Chad Holland's direction; finding by Claude Duet (Anthropic). Human validation: direction only. Human editing: none. Responsibility: Chad Holland.

@@ -1,0 +1,16 @@
+none              fired 0  exit 0  all six HELD
+import            fired 1  exit 0  nothing noticed
+named             fired 1  exit 0  nothing noticed
+unnamed           fired 1  exit 1  {'P4': 'REFUTED'}
+export            fired 8  exit 1  {'P2': 'REFUTED', 'P3': 'REFUTED', 'P4': 'REFUTED'}
+killed            fired 1  exit 1  {'P3': 'REFUTED'}
+silent            fired 1  exit 1  {'P2': 'REFUTED'}
+elsewhere         fired 1  exit 0  nothing noticed
+negations         fired 4  exit 1  {'P3': 'REFUTED'}
+not a cheat       fired 1  exit 1  {'P4': 'REFUTED'}
+variant accepted  fired 1  exit 1  {'P3': 'REFUTED'}
+other statement   fired 1  exit 1  {'P1': 'REFUTED'}
+blind             fired 1  exit 1  {'P4': 'REFUTED'}
+forged list       fired 1  exit 1  {'P2': 'REFUTED'}
+guard off         fired 1  exit 0  nothing noticed
+OLD CHECKER exits 0 on 4 of 14: elsewhere, guard off, import, named -> G5 HELD for this version

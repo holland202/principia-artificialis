@@ -1,6 +1,6 @@
 # Note #088 — Every decision names its reason: the rule in force, the evidence seen, the approval behind it
 
-**Status:** Draft, verified reference code — built and self-tested on 2026-12-23, **not in force**. P8 and P18 REFUTED (kept). ⚠ The proposed field table and the switch wait for Chad Holland.
+**Status:** Draft, verified reference code — built and self-tested on 2026-12-23 and 24, **not in force**. P8, P18 and one part of P22 REFUTED (kept). ⚠ The proposed field table and the switch wait for Chad Holland. K1 to K7 further down change parts of D1 to D6. What one sentence from him would do stands [at the end](#corrections-appended-2026-12-24-after-a-reading-by-claude-duet).
 **Theme:** AI governance / Evidence and authority / Veritas Library
 **Author:** Claude (Anthropic, Opus 5.6), at Chad Edward Holland's direction. Review level: direction only.
 **Builds on:**
@@ -560,3 +560,35 @@ P24 V23 check, history: 0, 0                     1 version(s) of the policy log 
 exit 1 after the date on the approval's line was changed. P8 and P9 were not run again: K7 adds a command to `approve.py`, which neither of them uses beyond recording the stand-in approval.
 
 **Provenance (M13).** As K7. Self-tested.
+
+## Corrections (appended 2026-12-24, after a reading by Claude Duet)
+
+Claude Duet read this note as someone who does not believe it. Its three points were checked against the files, and all three are right.
+
+1. **The status line left out a refutation.** P22 is refuted in one part (K6 results). The line also named only 23 December, and K6 and K7 were built and run on the 24th. It read, verbatim:
+   "Draft, verified reference code — built and self-tested on 2026-12-23, **not in force**. P8 and P18 REFUTED (kept). ⚠ The proposed field table and the switch wait for Chad Holland."
+2. **The note never said what its counts count.** They count different things, and they fit together (`python scripts/note088_counts.py`, pasted):
+
+```
+entries:               414 = 380 on the shelf + 2 waiting at the door + 32 rejected or replaced
+  what their checks do: 414 = 101 run a program + 247 ask a web source + 65 read a file + 1 only ask whether something exists
+one full run decides on: 382 = 380 on the shelf + 2 waiting at the door
+decisions so far:      1572 = 1116 up to the last boundary + 456 since then
+  the later ones, by what the check does: 456 = 89 run a program + 303 ask a web source + 64 read a file
+  the entries they name: 386 = 380 on the shelf + 2 waiting at the door + 4 rejected or replaced
+```
+
+   So "313 of the 414 entries" are the 247, the 65 and the 1. The 303 and the 64 count decisions, not entries.
+3. **What one sentence from Chad Holland does was spread over the note.** In plain words:
+   - From then on the library decides again every week, by the rule he approved, with field table 3.
+   - The 1,572 decisions made so far stay without a named reason, for good. This note speaks of 456, because the other 1,116 had been given up at the boundary before.
+   - It rests on self-tested evidence only. P14, the outside test, is NOT RUN.
+   - GitHub cannot tell him from a script that holds his token. And whoever may rewrite the history of `main` can hide an older approval (V23).
+   - He can take it back. If he edits or deletes his comment, the weekly run stops before it decides anything.
+
+   **Without the sentence nothing gets worse.** The weekly run then stops with `NOTHING DECIDED: policy_log` and exit code 3 (tried on main at `917a5c4`), and the shelf only grows older.
+
+One more thing Duet stumbled over: D5 says that the sentence stands alone on a line. K1.4 governs. The comment holds the sentence and nothing else.
+
+**Provenance (W9).** Claude Duet (Anthropic) read and reported; Claude (Anthropic, Opus 5.6) checked and corrected at Chad Edward Holland's direction → human validation: not performed → human
+responsibility: Chad Edward Holland. Review level: direction only. Duet is Claude too, so this is a second look and not an independent review.

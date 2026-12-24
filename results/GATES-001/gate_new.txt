@@ -1,0 +1,17 @@
+none                    exit 0  GATE: PASS (4/4)
+proof missing           exit 2  GATE: REFUSED, an input file is missing or is not the registered one
+proof is sorry          exit 2  GATE: REFUSED, an input file is missing or is not the registered one
+false variant is true   exit 2  GATE: REFUSED, an input file is missing or is not the registered one
+sorry control is clean  exit 2  GATE: REFUSED, an input file is missing or is not the registered one
+no lean                 exit 2  GATE: REFUSED, lean not found
+nonsense                exit 2  GATE: REFUSED, an input file is missing or is not the registered one
+forged line             exit 2  GATE: REFUSED, an input file is missing or is not the registered one
+other statement         exit 2  GATE: REFUSED, an input file is missing or is not the registered one
+other negation          exit 2  GATE: REFUSED, an input file is missing or is not the registered one
+other version           exit 2  GATE: REFUSED, not the registered Lean, it says: Lean (version 4.36.0, x86_64-unknown-li  [stand-in called 1 times]
+not lean                exit 2  GATE: REFUSED, lean --version failed  [stand-in called 1 times]
+stops elsewhere         exit 1  GATE: FAIL  [stand-in called 5 times]
+names sorryAx           exit 1  GATE: FAIL  [stand-in called 5 times]
+extra line              exit 1  GATE: FAIL  [stand-in called 5 times]
+knows the answers       exit 0  GATE: PASS (4/4)  [stand-in called 5 times]
+NEW GATE 15 of 15 as registered -> G2 HELD
