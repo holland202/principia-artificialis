@@ -1,0 +1,338 @@
+{
+ "1212.5611 experiments/rmt_037/REGISTRATION.md": {
+  "reason": "names all four authors and the subject, the spacing ratio",
+  "verdict": "RIGHT"
+ },
+ "1911.02549 research/external_ml_evidence_catalog_2026-10-21.md": {
+  "reason": "MLPerf Inference, called by its subject",
+  "verdict": "RIGHT"
+ },
+ "2105.02314 docs/PA_QM_OBS_001_AUDIT_2026-10-22.md": {
+  "reason": "both authors",
+  "verdict": "RIGHT"
+ },
+ "2107.13296 docs/NOVELTY_AUDIT_2026-11-10.md": {
+  "reason": "'patch-correctness prediction' is the subject of the paper",
+  "verdict": "RIGHT"
+ },
+ "2111.13490 docs/PA_QM_OBS_001_AUDIT_2026-10-22.md": {
+  "reason": "first author, and the journal data of the published version",
+  "verdict": "RIGHT"
+ },
+ "2305.01210 docs/FINALE-001_PROPOSAL.md": {
+  "reason": "EvalPlus is the framework this paper introduces; first author right",
+  "verdict": "RIGHT"
+ },
+ "2309.13826 docs/PA_QM_OBS_001_AUDIT_2026-10-22.md": {
+  "reason": "all three authors; the subject fits",
+  "verdict": "RIGHT"
+ },
+ "2404.08608 results/NUMBER_CHECK.md": {
+  "reason": "a line of the number check's own output, no statement about the paper",
+  "verdict": "BARE"
+ },
+ "2404.13076 METHOD_SWAY_AMENDMENT_5.md": {
+  "reason": "all three authors, and the finding fits the abstract",
+  "verdict": "RIGHT"
+ },
+ "2408.08435 experiments/pa_mass_001/PA-MASS-001_Research_Dossier_2026-10-15.md": {
+  "reason": "ADAS and Meta Agent Search are this paper's names",
+  "verdict": "RIGHT"
+ },
+ "2411.13512 experiments/rmt_ih_001/REGISTRATION.md": {
+  "reason": "Dyson Brownian motion of weight matrices during learning, the subject",
+  "verdict": "RIGHT"
+ },
+ "2412.11459 docs/external/tiny_engine_review_20261117/model_card.md": {
+  "reason": "induction heads with relative positions: in the introduction of the text (read there)",
+  "verdict": "RIGHT"
+ },
+ "2412.11459 experiments/tiny_engine/REGISTRATION.md": {
+  "reason": "as in the other text",
+  "verdict": "RIGHT"
+ },
+ "2501.09166 references/intake_2026-11-13_ai_memory_growth_decay.md": {
+  "reason": "one row of numbers that the intake itself calls unchecked; no word about the paper",
+  "verdict": "BARE"
+ },
+ "2501.18795 experiments/tiny_engine/REGISTRATION_003.md": {
+  "reason": "first author; a hybrid of rotary and no position is the subject",
+  "verdict": "RIGHT"
+ },
+ "2501.18795 experiments/tiny_engine/RESULTS_002.md": {
+  "reason": "mixing rotary and no-position layers is the subject",
+  "verdict": "RIGHT"
+ },
+ "2504.06407 references/intake_2026-11-13_ai_memory_growth_decay.md": {
+  "reason": "one row of numbers that the intake itself calls unchecked; no word about the paper",
+  "verdict": "BARE"
+ },
+ "2506.02954 docs/FINALE-001_PROPOSAL.md": {
+  "reason": "all four authors; MutGen is this paper's tool",
+  "verdict": "RIGHT"
+ },
+ "2507.05257 references/intake_2026-11-13_ai_memory_growth_decay.md": {
+  "reason": "MemoryAgentBench is this paper's benchmark",
+  "verdict": "RIGHT"
+ },
+ "2507.06457 references/intake_2026-11-13_ai_memory_growth_decay.md": {
+  "reason": "one row of numbers that the intake itself calls unchecked; no word about the paper",
+  "verdict": "BARE"
+ },
+ "2509.08713 METHOD_SWAY_AMENDMENT_5.md": {
+  "reason": "all three authors, and the subject fits",
+  "verdict": "RIGHT"
+ },
+ "2511.00222 experiments/ccc_001/QUALIFICATION_PREREG.md": {
+  "reason": "persona consistency over a dialogue is the subject; the direction and the model were not checked",
+  "verdict": "RIGHT"
+ },
+ "2511.16858 research_notes/note073_repair_verification_intake.md": {
+  "reason": "the title of version 1. Today it is called 'Investigating Test Overfitting on SWE-bench'",
+  "verdict": "RIGHT"
+ },
+ "2511.16893 experiments/rmt_ih_001/REGISTRATION.md": {
+  "reason": "two of the three authors, and the subject fits",
+  "verdict": "RIGHT"
+ },
+ "2512.12856 docs/proposals/MEM-DECAY-001_PROPOSAL_2026-11-13.md": {
+  "reason": "MaRS is this paper's design",
+  "verdict": "RIGHT"
+ },
+ "2512.13564 references/intake_2026-11-13_ai_memory_growth_decay.md": {
+  "reason": "a survey of memory in agents, called 'survey'",
+  "verdict": "RIGHT"
+ },
+ "2601.07978 references/intake_2026-11-13_ai_memory_growth_decay.md": {
+  "reason": "one row of numbers that the intake itself calls unchecked; no word about the paper",
+  "verdict": "BARE"
+ },
+ "2602.02139 references/intake_2026-11-13_ai_memory_growth_decay.md": {
+  "reason": "one row of numbers that the intake itself calls unchecked; no word about the paper",
+  "verdict": "BARE"
+ },
+ "2603.20324 research_notes/note080_shared_wiki_search.md": {
+  "reason": "first author, and the finding fits the abstract",
+  "verdict": "RIGHT"
+ },
+ "2603.21692 docs/PA-COVERUP-001_PREREG.md": {
+  "reason": "the text describes a check of an agent's own record against intercepted tool calls (read there)",
+  "verdict": "RIGHT"
+ },
+ "2604.06996 METHOD_SWAY_AMENDMENT_6.md": {
+  "reason": "self-preference among judges of one model family is the subject",
+  "verdict": "RIGHT"
+ },
+ "2604.06996 docs/external/sway_a6_sources_2026-12-12.md": {
+  "reason": "the subject is the paper's title in part",
+  "verdict": "RIGHT"
+ },
+ "2604.11364 research_notes/note082_veritas_library.md": {
+  "reason": "the only author, and the argument fits the abstract",
+  "verdict": "RIGHT"
+ },
+ "2604.11482 docs/PA_QM_OBS_001_AUDIT_2026-10-22.md": {
+  "reason": "first author",
+  "verdict": "RIGHT"
+ },
+ "2604.13860 docs/MEMAUTH-001_PREREG.md": {
+  "reason": "title right, authors wrong: Yang et al. instead of Nicholls et al.",
+  "verdict": "WRONG"
+ },
+ "2604.13860 research_notes/note087_memory_without_a_source.md": {
+  "reason": "our text says Yang et al.; the authors are Nicholls, Hutto, Soto, Morrin, Pollak, Korpan and Carmichael. The description fits the paper",
+  "verdict": "WRONG"
+ },
+ "2605.24059 experiments/rmt_ih_001/HF_MODEL_CARD.md": {
+  "reason": "a spectral signal of attention heads around induction, the subject",
+  "verdict": "RIGHT"
+ },
+ "2605.24059 experiments/rmt_ih_001/REGISTRATION_B.md": {
+  "reason": "the only author, and the subject fits",
+  "verdict": "RIGHT"
+ },
+ "2605.24059 experiments/rmt_ih_001/RESULTS.md": {
+  "reason": "the only author, and the subject fits",
+  "verdict": "RIGHT"
+ },
+ "2605.24059 experiments/rmt_ih_001/RESULTS_B.md": {
+  "reason": "the only author, and the subject fits",
+  "verdict": "RIGHT"
+ },
+ "2606.10616 experiments/mem_decay_003/PROTOCOL_DRAFT.md": {
+  "reason": "OSL-MR, tested on LoCoMo and LongMemEval: both in the abstract (read there)",
+  "verdict": "RIGHT"
+ },
+ "2606.19404 experiments/rmt_037/REGISTRATION.md": {
+  "reason": "Wigner-Dyson for correct and Poisson for hallucinated answers: last lines of the abstract (read there)",
+  "verdict": "RIGHT"
+ },
+ "2606.19404 experiments/rmt_037/RESULTS.md": {
+  "reason": "as in the other text",
+  "verdict": "RIGHT"
+ },
+ "2606.24322 references/intake_2026-12-23/INTAKE_2.md": {
+  "reason": "the only author, and the second half of the title",
+  "verdict": "RIGHT"
+ },
+ "2606.24322 research_notes/note088_every_decision_names_its_reason.md": {
+  "reason": "authority tied to origin is the subject",
+  "verdict": "RIGHT"
+ },
+ "2606.26511 experiments/mem_decay_003/PROTOCOL_REV1.md": {
+  "reason": "a deterministic rule that retires stale facts in a ledger (read there)",
+  "verdict": "RIGHT"
+ },
+ "2606.29178 experiments/mem_decay_003/PROTOCOL_DRAFT.md": {
+  "reason": "TraceRetain is this paper's framework",
+  "verdict": "RIGHT"
+ },
+ "2607.02808 docs/DISCOVERY_SHORTLIST_2026-11-15.md": {
+  "reason": "all four authors; the link text is the end of the title",
+  "verdict": "RIGHT"
+ },
+ "2607.11020 references/intake_2026-11-13_ai_memory_growth_decay.md": {
+  "reason": "first author, and the subject fits",
+  "verdict": "RIGHT"
+ },
+ "2607.14250 research_notes/note087_memory_without_a_source.md": {
+  "reason": "memory suppresses 'unknown-awareness' (read there)",
+  "verdict": "RIGHT"
+ },
+ "2607.16072 docs/TINY_ENGINE_REVIEW_AND_IMPROVEMENTS_2026-11-17.md": {
+  "reason": "first author, and the subject fits",
+  "verdict": "RIGHT"
+ },
+ "2607.16072 experiments/tiny_engine/REGISTRATION.md": {
+  "reason": "copying is the subject",
+  "verdict": "RIGHT"
+ },
+ "2607.16072 experiments/tiny_engine/RESULTS.md": {
+  "reason": "copying with positions in two dimensions is the subject",
+  "verdict": "RIGHT"
+ },
+ "2607.22880 research_notes/note073_repair_verification_intake.md": {
+  "reason": "the title without its addition '(Replicability Study)'",
+  "verdict": "RIGHT"
+ },
+ "2608.09997 docs/NOVELTY_AUDIT_2026-11-10.md": {
+  "reason": "our link says 'attention/context memory'; the paper follows the shape of token representations through the layers of a Vision Transformer, and the part read (20,000 characters) does not mention attention or context memory",
+  "verdict": "WRONG"
+ },
+ "2608.14905 METHOD_SWAY_AMENDMENT_5.md": {
+  "reason": "first author, and the subject fits",
+  "verdict": "RIGHT"
+ },
+ "2608.14905 METHOD_SWAY_AMENDMENT_5_RESULTS.md": {
+  "reason": "the subject fits",
+  "verdict": "RIGHT"
+ },
+ "2609.08258 docs/proposals/MEM-DECAY-001_PROPOSAL_2026-11-13.md": {
+  "reason": "revocation in memory stores is the subject",
+  "verdict": "RIGHT"
+ },
+ "2609.08258 experiments/mem_decay_001/REGISTRATION.md": {
+  "reason": "soft revocation is the subject",
+  "verdict": "RIGHT"
+ },
+ "2609.10657 references/intake_2026-11-13_ai_memory_growth_decay.md": {
+  "reason": "'grokking scaling' is the subject",
+  "verdict": "RIGHT"
+ },
+ "2609.32341 references/intake_2026-11-13_ai_memory_growth_decay.md": {
+  "reason": "one row of numbers that the intake itself calls unchecked; no word about the paper",
+  "verdict": "BARE"
+ },
+ "2609.33334 references/intake_2026-11-13_ai_memory_growth_decay.md": {
+  "reason": "DGE is Draft-Guided Eviction",
+  "verdict": "RIGHT"
+ },
+ "2610.05872 references/intake_2026-11-13_ai_memory_growth_decay.md": {
+  "reason": "one row of numbers that the intake itself calls unchecked; no word about the paper",
+  "verdict": "BARE"
+ },
+ "2610.06192 docs/DISCOVERY_SHORTLIST_2026-11-15.md": {
+  "reason": "first author, and the start of the title as link text",
+  "verdict": "RIGHT"
+ },
+ "2610.06192 experiments/cst_001/SOURCE_TRACE_RESULTS.md": {
+  "reason": "first author",
+  "verdict": "RIGHT"
+ },
+ "2610.08106 references/intake_2026-12-23/INTAKE.md": {
+  "reason": "a number given for its date only",
+  "verdict": "BARE"
+ },
+ "2610.11188 research_notes/note087_memory_without_a_source.md": {
+  "reason": "admission and presentation of memory is the title",
+  "verdict": "RIGHT"
+ },
+ "2610.12176 experiments/pa_mass_001/PA-MASS-001_Experimental_Protocol_DRAFT.md": {
+  "reason": "first author and year",
+  "verdict": "RIGHT"
+ },
+ "2610.12788 experiments/cst_001/SOURCE_TRACE_RESULTS.md": {
+  "reason": "first author, and the sentence before it fits the subject",
+  "verdict": "RIGHT"
+ },
+ "2610.13008 experiments/cst_001/SOURCE_TRACE_RESULTS.md": {
+  "reason": "first author",
+  "verdict": "RIGHT"
+ },
+ "2610.19589 references/intake_2026-12-23/INTAKE.md": {
+  "reason": "a number given for its date only",
+  "verdict": "BARE"
+ },
+ "2610.26722 docs/TINY_ENGINE_REVIEW_AND_IMPROVEMENTS_2026-11-17.md": {
+  "reason": "first author, and the subject fits",
+  "verdict": "RIGHT"
+ },
+ "2611.05866 references/intake_2026-11-13_ai_memory_growth_decay.md": {
+  "reason": "one row of numbers that the intake itself calls unchecked; no word about the paper",
+  "verdict": "BARE"
+ },
+ "2611.23346 references/intake_2026-12-23/INTAKE_2.md": {
+  "reason": "output of a search trial",
+  "verdict": "BARE"
+ },
+ "2611.31266 references/intake_2026-12-23/INTAKE_2.md": {
+  "reason": "output of a search trial",
+  "verdict": "BARE"
+ },
+ "2611.32088 references/intake_2026-11-25/INTAKE.md": {
+  "reason": "BiDE-Mem is this paper's system; the two numbers stand in the abstract",
+  "verdict": "RIGHT"
+ },
+ "2611.32088 references/intake_2026-12-23/INTAKE.md": {
+  "reason": "BiDE-Mem is this paper's system",
+  "verdict": "RIGHT"
+ },
+ "2611.32088 references/intake_2026-12-23/REGISTRATION.md": {
+  "reason": "BiDE-Mem is this paper's system",
+  "verdict": "RIGHT"
+ },
+ "2611.32088 references/intake_2026-12-23/REGISTRATION_2.md": {
+  "reason": "BiDE-Mem is this paper's system",
+  "verdict": "RIGHT"
+ },
+ "2611.32194 references/intake_2026-12-23/REGISTRATION_2.md": {
+  "reason": "only says that it was read",
+  "verdict": "BARE"
+ },
+ "2611.32194 research_notes/note088_every_decision_names_its_reason.md": {
+  "reason": "only says what idea came from reading it",
+  "verdict": "BARE"
+ },
+ "2611.34132 references/intake_2026-12-23/INTAKE_2.md": {
+  "reason": "output of a search trial",
+  "verdict": "BARE"
+ },
+ "cond-mat/9808147 docs/NOVELTY_AUDIT_2026-11-10.md": {
+  "reason": "both authors, and the subject fits",
+  "verdict": "RIGHT"
+ },
+ "physics/0312102 docs/external/sway_a6_sources_2026-12-12.md": {
+  "reason": "the only author",
+  "verdict": "RIGHT"
+ }
+}

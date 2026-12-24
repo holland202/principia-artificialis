@@ -1,0 +1,21 @@
+  caught   a number in a DOI is missed
+  caught   a number without the word arXiv is missed
+  caught   any decimal number counts
+  caught   the whole file is the place
+  caught   only the line is the place
+  caught   a table row takes its neighbours in
+  caught   capital letters count
+  caught   one ordinary word stands for the paper
+  caught   the name before the colon is ignored
+  caught   older titles are ignored
+  caught   an older title counts as today's
+  caught   an author counts as a title
+  caught   authors are ignored
+  caught   no answer counts against the paper
+  caught   a missing paper is only looked at
+  caught   everything has the right title
+  caught   the first version decides about a withdrawal
+  caught   the source type is ignored
+  caught   an empty version is ignored
+  caught   lines without a number are not listed
+20 of 20 broken copies caught

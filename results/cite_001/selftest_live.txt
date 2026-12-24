@@ -1,0 +1,35 @@
+  ok    right title: TITLE
+  ok    title broken over two lines: TITLE
+  ok    only the name before the colon: TITLE
+  ok    title of an earlier version: OLD TITLE
+  ok    author only: AUTHOR
+  ok    another paper's title and authors: LOOK
+  ok    right title, but in the next list item: LOOK
+  ok    right title, but in another table row: LOOK
+  ok    one ordinary word before the colon is no name: LOOK
+  ok    no such paper: NOT THERE
+  ok    arXiv did not answer: UNREACHABLE
+  ok    finds in 'see https://arxiv.org/abs/2611.32085v2.': ['2611.32085']
+  ok    finds in '[x](https://arxiv.org/pdf/2611.32085)': ['2611.32085']
+  ok    finds in 'arXiv:2611.32085, arXiv 2605.22175': ['2611.32085', '2605.22175']
+  ok    finds in 'arXiv preprint arXiv:1212.5611': ['1212.5611']
+  ok    finds in 'arXiv:cond-mat/9808147': ['cond-mat/9808147']
+  ok    finds in 'https://arxiv.org/abs/physics/0312102': ['physics/0312102']
+  ok    finds in '**arXiv:** 2611.32085': ['2611.32085']
+  ok    finds in 'https://doi.org/10.48550/arXiv.2611.32085': ['2611.32085']
+  ok    finds in '(arXiv\n2611.32085) says': ['2611.32085']
+  ok    finds in 'Preprints: 2611.32085; 2605.22175v2 (#1)': ['2611.32085', '2605.22175']
+  ok    finds in 'arXiv has 2026.12 papers': []
+  ok    finds in 'mean 1504.1234, 12611.320851, 2613.32085': []
+  ok    a line that says arXiv without a number is listed: [(1, 'on arXiv, 2026')]
+  ok    withdrawn by source type: True
+  ok    withdrawn by size: True
+  ok    two ordinary versions: False
+  ok    an old empty version does not count: False
+  ok    live: a number that does not exist: NOT THERE
+  ok    live: a real paper under its title: TITLE
+  ok    live: the same under another title: LOOK
+  ok    live: a withdrawn paper: True
+  ok    live: a paper with two ordinary versions: False
+SELFTEST PASS: 33 of 33
+exit 0

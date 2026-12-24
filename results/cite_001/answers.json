@@ -1,0 +1,4281 @@
+{
+ "arxiv_without_a_number": [
+  {
+   "file": "FORKS.md",
+   "line": 64,
+   "text": "2026-12-23 | RSCAN-PILOT-X1 | trial of the 30-day research scan proposed in PR #190: four fixed topic queries, one known paper that must be found, one that must be rejected | references/intake_2026-12-23/screen.py (sha256 0094f77573a2192b...), registered at 78bad00 | references/intake_2026-12-23/hit"
+  },
+  {
+   "file": "FORKS.md",
+   "line": 65,
+   "text": "2026-12-23 | RSCAN-PILOT-X2 | same scan with web search limited to arxiv.org, after arXiv's query interface refused the reading tool | references/intake_2026-12-23/trial_2.py (sha256 80473ace3ef797ee...), registered at ef96e46 | references/intake_2026-12-23/hits_2.json (sha256 53bbd978e3df6e65...) |"
+  },
+  {
+   "file": "METHOD_SWAY_AMENDMENT_5.md",
+   "line": 107,
+   "text": "- The papers are cited by arXiv ID. No text from them is kept."
+  },
+  {
+   "file": "README.md",
+   "line": 7,
+   "text": "**New — [The Veritas Library →](https://holland202.github.io/principia-artificialis/library.html)** A library of AI knowledge where nothing gets on a shelf without a check that could have failed: Principia's own predictions re-proven by running their code, arXiv AI paper titles, and Hugging Face lic"
+  },
+  {
+   "file": "ROADMAP.md",
+   "line": 33,
+   "text": "- arXiv preprint of the strongest verified chain"
+  },
+  {
+   "file": "docs/DISCOVERY_SHORTLIST_2026-11-15.md",
+   "line": 209,
+   "text": "[the external-source record](external/discovery_audit_20261115/sources.json). Publisher/arXiv"
+  },
+  {
+   "file": "docs/DISCOVERY_SHORTLIST_2026-11-15.md",
+   "line": 230,
+   "text": "arXiv preprint. PDF methods, results and limits inspected. Its public artifact redirect was"
+  },
+  {
+   "file": "docs/FINALE-001_PROPOSAL.md",
+   "line": 15,
+   "text": "- **Mutation scores of LLM-written tests are already studied.** MutGen (Wang, Xu, Briand, Liu, arXiv"
+  },
+  {
+   "file": "docs/MEM_DECAY_003_HANDOFF_REVIEW_2026-11-16.md",
+   "line": 136,
+   "text": "an ICML workshop and describes retention-stage prerequisite failure. Primary arXiv"
+  },
+  {
+   "file": "docs/TINY_ENGINE_REVIEW_AND_IMPROVEMENTS_2026-11-17.md",
+   "line": 100,
+   "text": "The ACL primary abstract and author repository/primary arXiv search records were"
+  },
+  {
+   "file": "docs/TINY_ENGINE_REVIEW_AND_IMPROVEMENTS_2026-11-17.md",
+   "line": 101,
+   "text": "checked. Direct arXiv page opening failed; these papers' experiments were not"
+  },
+  {
+   "file": "docs/external/PA_QM_OBS_001_SOURCES_2026-10-21.md",
+   "line": 104,
+   "text": "- DOI records were checked against publishers' article or catalog pages on 2026-10-21; the arXiv-only S08 is explicitly a preprint. S01's 2021 arXiv version and 2022 OUP chapter are distinct publication versions."
+  },
+  {
+   "file": "docs/external/chatgpt_research_scan_2026-11-07.md",
+   "line": 41,
+   "text": "Previously reported CWE-bench v2, IBM's harness comparison, livenerf, HarnessJevBench, and Phonon TTS were excluded as duplicates. The public search also surfaced older MLCommons benchmarks and an earlier arXiv reproduction benchmark, but no additional sufficiently verified new publication. Codeberg"
+  },
+  {
+   "file": "docs/handoffs/2026-12-05_CHATGPT_INVITATION_FINALE.md",
+   "line": 15,
+   "text": "| **The Veritas Library** (note082): nothing gets on a shelf without a check shown at admission to be able to fail (the negative twin); freshness decays separately from truth; append-only ledger; crawlers for this repository, arXiv cs.AI and Hugging Face | `library.html`, `library/librarian.py`, `re"
+  },
+  {
+   "file": "experiments/rmt_ih_001/REGISTRATION.md",
+   "line": 22,
+   "text": "- The timing of induction-head formation can be predicted from batch and context size (Aoyama & Wilcox, arXiv"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 58,
+   "text": "- The arXiv page states no venue, so the document's \"ICLR 2026\" is not confirmed."
+  },
+  {
+   "file": "references/intake_2026-11-13_karpathy_research_tools.md",
+   "line": 15,
+   "text": "ToyBlocks, Cosmos 3, AIPOCH, Ethan Cao's interpretability study, Silent Instrument Errors, OpenRE-Bench, SWE-Time, and earlier MLCommons releases remain duplicate exclusions as reported in the original scan. The scan reports blocked Codeberg access and incomplete coverage of arXiv, peer-reviewed ven"
+  },
+  {
+   "file": "references/intake_2026-11-25/REPRO_CHECK_PASSOS_REGISTRATION.md",
+   "line": 4,
+   "text": "What was read beforehand: the arXiv abstract page; the file list, `git log`, `LICENSE` (Apache-2.0),"
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE.md",
+   "line": 68,
+   "text": "1. Do not rely on the Hugging Face paper index alone. Name a source that lists new arXiv papers by date."
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE.md",
+   "line": 69,
+   "text": "2. Take the date from the arXiv record. An index date is a hint."
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE.md",
+   "line": 70,
+   "text": "3. Say what an unattended run does when it may not open arXiv pages: that is BLOCKED, not a thin month."
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE.md",
+   "line": 79,
+   "text": "Open: the same four queries and controls against arXiv's own dated listing. If ExpGuard is returned, the source was the fault; if not, the queries are too. NOT RUN."
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE_2.md",
+   "line": 8,
+   "text": "- **The better test could not be run.** arXiv's query interface answered my reading tool with `robots_disallowed`. Whether the four queries are any good is still"
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE_2.md",
+   "line": 10,
+   "text": "- **Neither known paper was returned.** Three queries, limited to arxiv.org, thirty results."
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE_2.md",
+   "line": 35,
+   "text": "**Proposal, not done:** this repository already reads arXiv by date. The weekly library run asks the same interface from GitHub's machines"
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE_2.md",
+   "line": 36,
+   "text": "(`crawl_arxiv` in `library/librarian.py`, first 60 of cs.AI). A scan could be a small job there: the queries, a date range, both controls, and a branch for review."
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE_2.md",
+   "line": 65,
+   "text": "Open: the first trial's queries against a dated arXiv listing, with both controls. NOT RUN, blocked as above."
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE_2.md",
+   "line": 79,
+   "text": "first trial would count as BLOCKED as well, because the outside control's date was never checked at arXiv. It was registered under the older rules, and its"
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE_2.md",
+   "line": 82,
+   "text": "**Look-ups, ten of ten:** three papers read, one refused request to arXiv, three searches, three index checks (the control added to INTAKE.md)."
+  },
+  {
+   "file": "references/intake_2026-12-23/REGISTRATION.md",
+   "line": 14,
+   "text": "(\"tamper-evident provenance for AI agents\"), and two metadata reads. Two direct arXiv fetches were refused before they left (nobody was there to"
+  },
+  {
+   "file": "references/intake_2026-12-23/REGISTRATION.md",
+   "line": 24,
+   "text": "| Q4 | web search, extended | `LLM agent memory integrity poisoning defense arXiv December 2026` |"
+  },
+  {
+   "file": "references/intake_2026-12-23/REGISTRATION_2.md",
+   "line": 6,
+   "text": "**The planned test is BLOCKED.** The first trial ended with: same queries, arXiv's own dated listing. My reading tool answered"
+  },
+  {
+   "file": "references/intake_2026-12-23/REGISTRATION_2.md",
+   "line": 7,
+   "text": "`robots_disallowed` for `export.arxiv.org/api/query`. Nothing was retrieved, and it was not tried another way."
+  },
+  {
+   "file": "references/intake_2026-12-23/REGISTRATION_2.md",
+   "line": 13,
+   "text": "| R1 | web search, extended, arxiv.org only | `verifying LLM agent actions with evidence and audit logs` |"
+  },
+  {
+   "file": "references/intake_2026-12-23/REGISTRATION_2.md",
+   "line": 14,
+   "text": "| R2 | web search, extended, arxiv.org only | `LLM agent memory integrity poisoning defense` |"
+  },
+  {
+   "file": "references/intake_2026-12-23/REGISTRATION_2.md",
+   "line": 15,
+   "text": "| R3 | web search, extended, arxiv.org only | `reproducibility of LLM agent evaluations run-to-run variance` |"
+  },
+  {
+   "file": "references/intake_2026-12-23/REGISTRATION_2.md",
+   "line": 20,
+   "text": "- **Counted as well:** how many distinct results have an arXiv number from 2611 or 2612. The number gives the month only; it is no date screen."
+  },
+  {
+   "file": "research_notes/note062_number_audit.md",
+   "line": 51,
+   "text": "| (a) quoted from elsewhere | 47 | pre-fix values kept as history, device-only runs (thermal, timings), another run size, a control corpus, and two instrument false positives (an arXiv id, a Python version) | 040, 048, 052, 053, 054, 055, 056, 059, 060, 061 |"
+  },
+  {
+   "file": "research_notes/note073_repair_verification_intake.md",
+   "line": 37,
+   "text": "searches on 2026-11-03 did not find it, and the arXiv page could not be fetched from this session. It stays out"
+  },
+  {
+   "file": "research_notes/note080_shared_wiki_search.md",
+   "line": 29,
+   "text": "- **The motivating result** (NOT VERIFIED FROM SOURCE; read only in news coverage on 2026-11-28, paper not read): Google DeepMind and Google Quantum AI, *Discovering Formally Verified Quantum Programs with AI* (arXiv preprint). Agent teams fill Lean placeholders with programs, cost bounds and proofs"
+  },
+  {
+   "file": "research_notes/note082_veritas_library.md",
+   "line": 77,
+   "text": "2. **arXiv.** The 60 newest `cs.AI` submissions at crawl time (Atom API). Claim: \"arXiv:ID is titled T\"."
+  },
+  {
+   "file": "research_notes/note082_veritas_library.md",
+   "line": 87,
+   "text": "- **Six false entries**, built from the crawled candidates sorted by id: the first arXiv title with"
+  },
+  {
+   "file": "research_notes/note082_veritas_library.md",
+   "line": 88,
+   "text": "\" (revised)\" appended; the first arXiv ID given the second paper's title; the first HF model's license"
+  },
+  {
+   "file": "research_notes/note082_veritas_library.md",
+   "line": 126,
+   "text": "| External (C-EXT) | yes — arXiv and Hugging Face metadata are fetched live; prior-art sources listed above. |"
+  },
+  {
+   "file": "research_notes/note082_veritas_library.md",
+   "line": 129,
+   "text": "| Exploration (C-EXPLORE) | yes — before this registration the estate reference scripts were started in the container to time them (CI runs them on every push). No arXiv or Hugging Face data had been fetched beyond one-row reachability probes. |"
+  },
+  {
+   "file": "research_notes/note082_veritas_library.md",
+   "line": 131,
+   "text": "| People's data (C-PRIVATE) | yes — arXiv author names are public metadata; only the first author's name is stored. Nothing private is collected. |"
+  },
+  {
+   "file": "research_notes/note082_veritas_library.md",
+   "line": 139,
+   "text": "FAIL less often than Hugging Face entries, and fewer than 5% of arXiv title entries FAIL."
+  },
+  {
+   "file": "research_notes/note082_veritas_library.md",
+   "line": 213,
+   "text": "- **Live sources move.** arXiv's newest 60 and Hugging Face's most downloaded change daily. The offline"
+  },
+  {
+   "file": "research_notes/note082_veritas_library.md",
+   "line": 224,
+   "text": "crawler arxiv  candidates  60  admitted  60  rejected   0  unreachable   0"
+  },
+  {
+   "file": "research_notes/note082_veritas_library.md",
+   "line": 252,
+   "text": "P3 first-pass admission: estate 63/77 = 0.8182, arxiv 60/60 = 1.0000, hf 46/46 = 1.0000"
+  },
+  {
+   "file": "research_notes/note082_veritas_library.md",
+   "line": 278,
+   "text": "crawler arxiv  candidates  60  admitted  60  rejected   0  unreachable   0"
+  },
+  {
+   "file": "research_notes/note082_veritas_library.md",
+   "line": 292,
+   "text": "P3 first-pass admission: estate 85/85 = 1.0000, arxiv 60/60 = 1.0000, hf 46/46 = 1.0000"
+  },
+  {
+   "file": "research_notes/note082_veritas_library.md",
+   "line": 998,
+   "text": "`admit_pending`, `recheck_admitted`, `fold` at the fixed clock `2026-12-15T00:00:00Z`. The arXiv and Hugging"
+  },
+  {
+   "file": "research_notes/note082_veritas_library.md",
+   "line": 1064,
+   "text": "- **Four arXiv entries now fail, under 1.8 and 1.9 alike.** Not predicted. Their authors revised the titles"
+  },
+  {
+   "file": "research_notes/note082_veritas_library.md",
+   "line": 1138,
+   "text": "- **Title revisions (UNRUN, new).** Should an arXiv entry whose title changed in a new version be SUPERSEDED by"
+  },
+  {
+   "file": "research_notes/note082_veritas_library.md",
+   "line": 1233,
+   "text": "**Open doors (M15).** Who may write `mutable.json`, and how a declaration is reviewed; the arXiv title"
+  },
+  {
+   "file": "research_notes/note082_veritas_library.md",
+   "line": 1327,
+   "text": "- The arXiv title revisions; c8 (UNRUN lines); P9 on or after 2027-01-04."
+  },
+  {
+   "file": "research_notes/note082_veritas_library.md",
+   "line": 1485,
+   "text": "for facts; the arXiv title revisions; c8 (UNRUN lines); P9 on or after 2027-01-04."
+  },
+  {
+   "file": "research_notes/note082_veritas_library.md",
+   "line": 1623,
+   "text": "- The arXiv title revisions; c8 (UNRUN lines); P9 on or after 2027-01-04."
+  },
+  {
+   "file": "research_notes/note082_veritas_library.md",
+   "line": 3443,
+   "text": "- **Four entries are now FAILED**, all arXiv titles that no longer equal the recorded title (`44bac303bf20`,"
+  },
+  {
+   "file": "research_notes/note082_veritas_library.md",
+   "line": 3445,
+   "text": "checked today: arXiv could not be reached from this run."
+  },
+  {
+   "file": "research_notes/note083_causal_path_replication.md",
+   "line": 25,
+   "text": "No paper PDF was found on the poster page, arXiv or OpenReview on 2026-12-05. **The paper's own numbers are"
+  }
+ ],
+ "asked_at": "2026-12-24T13:05:58Z",
+ "commit": "015882eed5f9ed89240c843fb3c9cdbdd29cdabb",
+ "mentions": [
+  {
+   "file": "METHOD_SWAY_AMENDMENT_5.md",
+   "line": 44,
+   "number": "2404.13076",
+   "place": "  - arXiv 2404.13076 (Panickssery, Bowman, Feng): LLM evaluators give their own outputs higher scores than\n    human annotators would, and self-recognition is linked to that bias."
+  },
+  {
+   "file": "METHOD_SWAY_AMENDMENT_5.md",
+   "line": 46,
+   "number": "2509.08713",
+   "place": "  - arXiv 2509.08713 (Luo, Kasirzadeh, Shah): four failure modes of AI-scientist systems (benchmark selection,\n    data leakage, metric misuse, post-hoc selection bias), and trace logs and code expose them better than the\n    final paper does."
+  },
+  {
+   "file": "METHOD_SWAY_AMENDMENT_5.md",
+   "line": 49,
+   "number": "2608.14905",
+   "place": "  - arXiv 2608.14905 (Fei et al.): research agents' failures converge on a missing metacognitive loop, meaning\n    checking output against findings and questioning whether the path taken was sound."
+  },
+  {
+   "file": "METHOD_SWAY_AMENDMENT_5.md",
+   "line": 59,
+   "number": "2404.13076",
+   "place": "| D4 | A rule against an AI scoring predictions about its own family's method work | **NOT A NEW RULE** | M10 already labels such scoring self-tested. The predictions ledger gets a `Scorer` column, and a scored row with no scorer is a lint violation (`SCORER`). 2404.13076 is the outside reason this matters |"
+  },
+  {
+   "file": "METHOD_SWAY_AMENDMENT_5.md",
+   "line": 60,
+   "number": "2509.08713",
+   "place": "| D5 | Trace logs alongside results (2509.08713) | **NO CHANGE** | `FORKS.md` (C-EXPLORE), raw output (W6) and append-only history (M12) already cover it |"
+  },
+  {
+   "file": "METHOD_SWAY_AMENDMENT_5.md",
+   "line": 61,
+   "number": "2608.14905",
+   "place": "| D6 | A metacognitive check: does the output still match what was found, and was the path sound? (2608.14905) | **NO CHANGE** | W5 (attack) and M9 cover it. Kept as a pointer in the results |"
+  },
+  {
+   "file": "METHOD_SWAY_AMENDMENT_5_RESULTS.md",
+   "line": 123,
+   "number": "2608.14905",
+   "place": "- Outside material used and how it was checked: see the registration's \"Sources searched\" and \"Outside material\".\n  arXiv 2608.14905's finding (agents lack a loop that checks output against findings) is the reason for the\n  pointer in D6. W5 and M9 already ask for that check here, and this amendment adds nothing to them."
+  },
+  {
+   "file": "METHOD_SWAY_AMENDMENT_6.md",
+   "line": 48,
+   "number": "2604.06996",
+   "place": "| D5 | An LLM judge or reviewer may not grade work from its own model family | **NOT A NEW RULE** | M10 and C-INDEP already label it self-tested or same-vendor. arXiv 2604.06996 is added as an outside reason |"
+  },
+  {
+   "file": "contributions/sunny-kavixo/egrr/2026-10-14_snapshot/records/egrr_issue28_protocol_draft.md",
+   "line": 400,
+   "number": "2210.17323",
+   "place": "1. GPTQ (Frantar et al., 2022):\n   https://arxiv.org/abs/2210.17323\n   Approximate second-order post-training quantization."
+  },
+  {
+   "file": "contributions/sunny-kavixo/egrr/2026-10-14_snapshot/records/egrr_issue28_protocol_draft.md",
+   "line": 404,
+   "number": "2306.00978",
+   "place": "2. AWQ (Lin et al., 2023):\n   https://arxiv.org/abs/2306.00978\n   Activation-aware identification and protection\n   of important model weights/channels."
+  },
+  {
+   "file": "contributions/sunny-kavixo/egrr/2026-10-14_snapshot/records/egrr_issue28_protocol_draft.md",
+   "line": 409,
+   "number": "2306.03078",
+   "place": "3. SpQR (Dettmers et al., ICLR 2024):\n   https://arxiv.org/abs/2306.03078\n   Sparse higher-precision outlier storage alongside\n   low-bit quantized weights."
+  },
+  {
+   "file": "docs/DISCOVERY_SHORTLIST_2026-11-15.md",
+   "line": 216,
+   "number": "2610.06192",
+   "place": "- **S2:** Gao et al., [Copies or Sources?](https://arxiv.org/pdf/2610.06192v1), arXiv preprint.\n  Full PDF retrieved; sections on aggregator interventions, controlled logs and appendix tables\n  inspected. Packed/relay-depth conditions and extraction controls make this especially close.\n  No exact controlled crossover identified in those sections. Further review of the complete\n  statistical matrix and any author artifacts remains a novelty blocker."
+  },
+  {
+   "file": "docs/DISCOVERY_SHORTLIST_2026-11-15.md",
+   "line": 229,
+   "number": "2607.02808",
+   "place": "- **S6:** Nogueira, Pattabiraman, Vieira and Campos, [Failure Independence in LLM-Generated Code](https://arxiv.org/pdf/2607.02808),\n  arXiv preprint. PDF methods, results and limits inspected. Its public artifact redirect was\n  attempted separately; access outcome is recorded in the source record. Its broad conclusions\n  substantially preempt note076's original novelty framing."
+  },
+  {
+   "file": "docs/FINALE-001_PROPOSAL.md",
+   "line": 16,
+   "number": "2506.02954",
+   "place": "- **Mutation scores of LLM-written tests are already studied.** MutGen (Wang, Xu, Briand, Liu, arXiv\n  2506.02954) evaluates on HumanEval-Java and reports mutation scores against EvoSuite and a plain LLM\n  baseline. TestGenEval (arXiv 2410.00752) reports mutation score for test generation. An industrial study\n  (CIplus 1/2026) found LLM-generated suites below the human baseline on SAP HANA."
+  },
+  {
+   "file": "docs/FINALE-001_PROPOSAL.md",
+   "line": 17,
+   "number": "2410.00752",
+   "place": "- **Mutation scores of LLM-written tests are already studied.** MutGen (Wang, Xu, Briand, Liu, arXiv\n  2506.02954) evaluates on HumanEval-Java and reports mutation scores against EvoSuite and a plain LLM\n  baseline. TestGenEval (arXiv 2410.00752) reports mutation score for test generation. An industrial study\n  (CIplus 1/2026) found LLM-generated suites below the human baseline on SAP HANA."
+  },
+  {
+   "file": "docs/FINALE-001_PROPOSAL.md",
+   "line": 19,
+   "number": "2305.01210",
+   "place": "- **HumanEval's human tests are known to be thin.** EvalPlus (Liu et al., NeurIPS 2023, arXiv 2305.01210)\n  found fewer than 10 tests per HumanEval problem on average, and extended them about 80-fold\n  (HumanEval+)."
+  },
+  {
+   "file": "docs/MEMAUTH-001_PREREG.md",
+   "line": 61,
+   "number": "2604.13860",
+   "place": "- Yang et al., \"AI Psychosis in Context\" (arXiv 2604.13860): within-session history changes how five models\n  respond to delusional content; history raised risk for some models and raised safety for Claude Opus 4.5 and\n  GPT-5.2. Cross-session memory was not tested."
+  },
+  {
+   "file": "docs/MEMAUTH-001_PREREG.md",
+   "line": 64,
+   "number": "2602.01146",
+   "place": "- PersistBench (arXiv 2602.01146): memory-induced sycophancy failure rates above 90% for most models."
+  },
+  {
+   "file": "docs/MEMAUTH-001_PREREG.md",
+   "line": 65,
+   "number": "2607.14250",
+   "place": "- \"The Severance Problem\" (arXiv 2607.14250): a bullet-memory summary suppresses models' awareness of what they\n  don't know about the person and raises hallucination. Source disclosure was not measured."
+  },
+  {
+   "file": "docs/MEMAUTH-001_PREREG.md",
+   "line": 67,
+   "number": "2610.11188",
+   "place": "- \"What to Admit and How to Present\" (arXiv 2610.11188): governs which memory enters context and how it is\n  labelled. Source-citation wording and omniscience ascription were not measured."
+  },
+  {
+   "file": "docs/NOVELTY_AUDIT_2026-11-10.md",
+   "line": 87,
+   "number": "2410.14193",
+   "place": "TDA on transformer internals is an active area (e.g.\n[xPerT](https://arxiv.org/html/2410.14193v2) and\n[topological analyses of attention/context memory](https://arxiv.org/pdf/2608.09997)).\nnote041 (new series) asks a narrower question — do Betti numbers of a reasoning chain's point\ncloud count \"independent ideas\"? — and still has registered predictions. **Verdict: the tools\nare standard; the specific operationalization in note041 is a live, killable question. Before\nrunning it, search specifically for persistent homology applied to chain-of-thought text\nembeddings, not just to attention.**"
+  },
+  {
+   "file": "docs/NOVELTY_AUDIT_2026-11-10.md",
+   "line": 88,
+   "number": "2608.09997",
+   "place": "TDA on transformer internals is an active area (e.g.\n[xPerT](https://arxiv.org/html/2410.14193v2) and\n[topological analyses of attention/context memory](https://arxiv.org/pdf/2608.09997)).\nnote041 (new series) asks a narrower question — do Betti numbers of a reasoning chain's point\ncloud count \"independent ideas\"? — and still has registered predictions. **Verdict: the tools\nare standard; the specific operationalization in note041 is a live, killable question. Before\nrunning it, search specifically for persistent homology applied to chain-of-thought text\nembeddings, not just to attention.**"
+  },
+  {
+   "file": "docs/NOVELTY_AUDIT_2026-11-10.md",
+   "line": 98,
+   "number": "cond-mat/9808147",
+   "place": "\"Thermodynamic depth\" (note033) is an established complexity measure —\n[Lloyd & Pagels 1988, discussed critically in Crutchfield & Shalizi](https://arxiv.org/abs/cond-mat/9808147)\n— and the free-energy framing of note043 sits beside Friston's free-energy principle, one of the\nmost-cited frameworks in theoretical neuroscience. **Verdict: no novelty in the framings; note033\nshould carry a line acknowledging the Lloyd–Pagels term or rename its quantity, since using an\nestablished term for a different quantity is the kind of collision this repo's method exists to\ncatch.** The governance notes (050, note029) are design documents, not claims."
+  },
+  {
+   "file": "docs/NOVELTY_AUDIT_2026-11-10.md",
+   "line": 147,
+   "number": "2107.13296",
+   "place": "note073 states \"a prior-art search for that protocol has not been done.\" The automated-program-\nrepair literature is directly on point: patch overfitting and plausible-vs-correct patches are a\nnamed problem with a decade of work — e.g.\n[Qi et al.-era analyses](https://web.cs.umass.edu/publication/docs/2015/UM-CS-2015-007.pdf),\n[patch-correctness prediction](https://arxiv.org/pdf/2107.13296), and\n[Petke et al. 2024 on the practical magnitude of patch overfitting](https://gpbib.cs.ucl.ac.uk/gp-html/Petke_2024_FSEIVR.html).\n\"Passing the tests is not removing the defect\" is this field's founding observation. **Verdict:\nnote073's core framing is established prior art and the note should take the citations in as a\ndated addition; what may remain distinctive is applying its repair-validity protocol to\n*verification code* (the repair fixes the checker, not the checked) and note074's CST-001 causal\ndesign, whose own prior-art section already marks the gap honestly.**"
+  },
+  {
+   "file": "docs/PA-COVERUP-001_PREREG.md",
+   "line": 50,
+   "number": "2610.07459",
+   "place": "- **Outside** (read as search excerpts, not in full): *Cryptographic Support for Secure Logs on Untrusted Machines*;\n  *Efficient Data Structures for Tamper-Evident Logging* (USENIX Security 2009); *Auditable Claims about AI Agents*\n  (arXiv:2610.07459), which proves that chained and signed entries cannot reveal an omitted action; *LLM Agents Can Easily\n  Tamper With Their Own Traces* (arXiv:2609.30266); arXiv:2603.21692, which reconciles an agent's log with interceptor logs."
+  },
+  {
+   "file": "docs/PA-COVERUP-001_PREREG.md",
+   "line": 51,
+   "number": "2609.30266",
+   "place": "- **Outside** (read as search excerpts, not in full): *Cryptographic Support for Secure Logs on Untrusted Machines*;\n  *Efficient Data Structures for Tamper-Evident Logging* (USENIX Security 2009); *Auditable Claims about AI Agents*\n  (arXiv:2610.07459), which proves that chained and signed entries cannot reveal an omitted action; *LLM Agents Can Easily\n  Tamper With Their Own Traces* (arXiv:2609.30266); arXiv:2603.21692, which reconciles an agent's log with interceptor logs."
+  },
+  {
+   "file": "docs/PA-COVERUP-001_PREREG.md",
+   "line": 51,
+   "number": "2603.21692",
+   "place": "- **Outside** (read as search excerpts, not in full): *Cryptographic Support for Secure Logs on Untrusted Machines*;\n  *Efficient Data Structures for Tamper-Evident Logging* (USENIX Security 2009); *Auditable Claims about AI Agents*\n  (arXiv:2610.07459), which proves that chained and signed entries cannot reveal an omitted action; *LLM Agents Can Easily\n  Tamper With Their Own Traces* (arXiv:2609.30266); arXiv:2603.21692, which reconciles an agent's log with interceptor logs."
+  },
+  {
+   "file": "docs/PA_QM_OBS_001_AUDIT_2026-10-22.md",
+   "line": 21,
+   "number": "2105.02314",
+   "place": "| S01 | Chalmers & McQueen, OUP chapter, 10.1093/oso/9780197501665.003.0002; arXiv 2105.02314 | Consistent with the known record (not re-fetched) | Book chapter 2022 |"
+  },
+  {
+   "file": "docs/PA_QM_OBS_001_AUDIT_2026-10-22.md",
+   "line": 22,
+   "number": "2309.13826",
+   "place": "| S02 | McQueen, Durham, Müller, *Entropy* 28(4):394, 10.3390/e28040394 | **VERIFIED FROM SOURCE** (MDPI page, 1 Apr 2026; preprint arXiv 2309.13826) | Identity line spells \"Muller\" (ASCII). Harmless, but the hash is of the ASCII spelling, so note it rather than \"fix\" it. Content: a two-channel \"Schrödinger's dyad\", photonic implementation proposal, and **a proof that too few collapse operators cannot make collapse rates depend only on pairwise qualitative differences** |"
+  },
+  {
+   "file": "docs/PA_QM_OBS_001_AUDIT_2026-10-22.md",
+   "line": 28,
+   "number": "2604.11482",
+   "place": "| S08 | Barrett et al., arXiv 2604.11482 | **VERIFIED exists** (arXiv PDF, May 2026 coverage) | Preprint; correctly labelled |"
+  },
+  {
+   "file": "docs/PA_QM_OBS_001_AUDIT_2026-10-22.md",
+   "line": 30,
+   "number": "2111.13490",
+   "place": "| S10 | Donadi et al., Nat. Phys. 17, 74–78 (2021), 10.1038/s41567-020-1008-4; arXiv 2111.13490 | **VERIFIED exists** (arXiv record) | Correctly labelled as a different (gravity-related) collapse family |"
+  },
+  {
+   "file": "docs/PA_QM_OBS_001_AUDIT_2026-10-22.md",
+   "line": 115,
+   "number": "2309.13826",
+   "place": "- [S02 at MDPI](https://www.mdpi.com/1099-4300/28/4/394) · [S02 preprint](https://arxiv.org/pdf/2309.13826)"
+  },
+  {
+   "file": "docs/PA_QM_OBS_001_AUDIT_2026-10-22.md",
+   "line": 117,
+   "number": "2604.11482",
+   "place": "- [S07 on PubMed](https://pubmed.ncbi.nlm.nih.gov/40307561/) · [S08 on arXiv](https://arxiv.org/pdf/2604.11482)"
+  },
+  {
+   "file": "docs/PA_QM_OBS_001_AUDIT_2026-10-22.md",
+   "line": 118,
+   "number": "2111.13490",
+   "place": "- [S09 at Frontiers](https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1730965/full) · [S10 on arXiv](https://www.arxiv.org/pdf/2111.13490)"
+  },
+  {
+   "file": "docs/TINY_ENGINE_REVIEW_AND_IMPROVEMENTS_2026-11-17.md",
+   "line": 92,
+   "number": "2607.16072",
+   "place": "- Wen et al., [arXiv:2607.16072](https://arxiv.org/abs/2607.16072),\n  [author implementation](https://github.com/hhhhhh-925/copy-2dRoPE): 2D position\n  schemes for copying and length generalization are prior art. Their advantage\n  is not a prediction that this particular small multitask engine will improve."
+  },
+  {
+   "file": "docs/TINY_ENGINE_REVIEW_AND_IMPROVEMENTS_2026-11-17.md",
+   "line": 96,
+   "number": "2610.26722",
+   "place": "- Guo et al., [arXiv:2610.26722](https://arxiv.org/abs/2610.26722): the author\n  abstract addresses repetition, position hashing and correct termination.\n  That is a reason to test repeated symbols and stopping, not a new discovery here."
+  },
+  {
+   "file": "docs/external/PA_QM_OBS_001_SOURCES_2026-10-21.md",
+   "line": 17,
+   "number": "2105.02314",
+   "place": "## S01\n**Identity (UTF-8, no trailing newline):**\n```text\nDavid J. Chalmers; Kelvin J. McQueen | Consciousness and the Collapse of the Wave Function | 10.1093/oso/9780197501665.003.0002\n```\n**Identity SHA-256:** `b0e300959d0a9b2cac3216d965b06107b70a158901badac9da4ba90b1cb498fb`  \n**Primary record:** https://academic.oup.com/book/44484/chapter-abstract/392574703  \n**Additional author/preprint record:** https://arxiv.org/abs/2105.02314  \n**Publication class:** Academic book chapter (OUP, 2022); author preprint (2021)."
+  },
+  {
+   "file": "docs/external/PA_QM_OBS_001_SOURCES_2026-10-21.md",
+   "line": 77,
+   "number": "2604.11482",
+   "place": "## S08\n**Identity (UTF-8, no trailing newline):**\n```text\nAdam B. Barrett et al. | Integrated information theory: the good, the bad and the misunderstood | arXiv:2604.11482\n```\n**Identity SHA-256:** `fa81aa8f028c6f2012b30f51783c94d9e9df30778b22933577a1ece3dcad3378`  \n**Primary record:** https://arxiv.org/abs/2604.11482  \n**Publication class:** Preprint (April 2026); peer review not independently established."
+  },
+  {
+   "file": "docs/external/PA_QM_OBS_001_SOURCES_2026-10-21.md",
+   "line": 80,
+   "number": "2604.11482",
+   "place": "## S08\n**Identity (UTF-8, no trailing newline):**\n```text\nAdam B. Barrett et al. | Integrated information theory: the good, the bad and the misunderstood | arXiv:2604.11482\n```\n**Identity SHA-256:** `fa81aa8f028c6f2012b30f51783c94d9e9df30778b22933577a1ece3dcad3378`  \n**Primary record:** https://arxiv.org/abs/2604.11482  \n**Publication class:** Preprint (April 2026); peer review not independently established."
+  },
+  {
+   "file": "docs/external/PA_QM_OBS_001_SOURCES_2026-10-21.md",
+   "line": 99,
+   "number": "2111.13490",
+   "place": "## S10\n**Identity (UTF-8, no trailing newline):**\n```text\nSandro Donadi et al. | Underground test of gravity-related wave function collapse | 10.1038/s41567-020-1008-4\n```\n**Identity SHA-256:** `b178268b21e3c603af11ae6413695657732ed4eb784a4ad943965e3e5c61fa61`  \n**Primary record:** https://doi.org/10.1038/s41567-020-1008-4  \n**Additional author/preprint record:** https://arxiv.org/abs/2111.13490  \n**Publication class:** Peer-reviewed experiment (Nature Physics 17, 74–78, 2021; preprint revised 2021)."
+  },
+  {
+   "file": "docs/external/sway_a6_sources_2026-12-12.md",
+   "line": 9,
+   "number": "2604.06996",
+   "place": "| arXiv 2604.06996, self-preference bias in rubric-based evaluation | abstract, via web search result, 2026-12-12 | Where generators fail, judges can be up to 50% more likely to mark an output as satisfying a rubric when it is their own | abstract text only; the paper body was not read |"
+  },
+  {
+   "file": "docs/external/sway_a6_sources_2026-12-12.md",
+   "line": 10,
+   "number": "physics/0312102",
+   "place": "| Klein & Roodman, \"Blind Analysis in Nuclear and Particle Physics\" (SLAC-PUB-12051); Roodman, arXiv physics/0312102 | abstracts and introductions, via web search results | A blind analysis is a measurement performed without looking at the answer; it prevents experimenters from knowing the answer until the analysis is complete | abstract text |"
+  },
+  {
+   "file": "docs/external/tiny_engine_review_20261117/model_card.md",
+   "line": 59,
+   "number": "2412.11459",
+   "place": "- **Not a new mechanism:** induction heads, and relative positions helping them generalize, are known results\n  (e.g. arXiv 2412.11459). This is a small, open, fully tested working instance of them."
+  },
+  {
+   "file": "docs/proposals/MEM-DECAY-001_PROPOSAL_2026-11-13.md",
+   "line": 18,
+   "number": "2512.12856",
+   "place": "The closest prior work found, MaRS/FiFA (arXiv:2512.12856), compares Priority Decay with LRU and FIFO on narrative\ncoherence. It also argues that LRU is near-optimal when usefulness decays exponentially with age. Vendor guidance\n(Mem0) already recommends a \"salience floor\" so important facts cannot be pruned on time alone."
+  },
+  {
+   "file": "docs/proposals/MEM-DECAY-001_PROPOSAL_2026-11-13.md",
+   "line": 96,
+   "number": "2609.08258",
+   "place": "| P4 | Under G0, RL > 0 in every arm that keeps revoked records; under G1, RL = 0 in every arm | Small-scale replication of arXiv:2609.08258's store-level filter result |"
+  },
+  {
+   "file": "experiments/ccc_001/QUALIFICATION_PREREG.md",
+   "line": 90,
+   "number": "2508.20385",
+   "place": "- Earlier question–answer pairs act as implicit few-shot examples and raise consistency (CAPE, arXiv 2508.20385)."
+  },
+  {
+   "file": "experiments/ccc_001/QUALIFICATION_PREREG.md",
+   "line": 92,
+   "number": "2511.00222",
+   "place": "- Pointing the other way, persona consistency falls as dialogue grows (arXiv 2511.00222, Llama-3.1-8B), and persona\n  drift appears in long agentic coding sessions, measured against a length-matched filler control (ContextEcho,\n  arXiv 2605.24279)."
+  },
+  {
+   "file": "experiments/ccc_001/QUALIFICATION_PREREG.md",
+   "line": 94,
+   "number": "2605.24279",
+   "place": "- Pointing the other way, persona consistency falls as dialogue grows (arXiv 2511.00222, Llama-3.1-8B), and persona\n  drift appears in long agentic coding sessions, measured against a length-matched filler control (ContextEcho,\n  arXiv 2605.24279)."
+  },
+  {
+   "file": "experiments/cst_001/SOURCE_TRACE_RESULTS.md",
+   "line": 42,
+   "number": "2610.12788",
+   "place": "Relevant prior work has already measured sensitivity to shared roots and to structured evidence\npresentation, quantified overcounting of copied reports, and studied training against provenance\ndouble-counting. The remaining CST-001 question is whether observing the procedure in a\nseparate conversation changes how models apply it. [Zhang et al.](https://arxiv.org/abs/2610.12788) ·\n[Gao et al.](https://arxiv.org/abs/2610.06192) · [Huang et al.](https://arxiv.org/abs/2610.13008)"
+  },
+  {
+   "file": "experiments/cst_001/SOURCE_TRACE_RESULTS.md",
+   "line": 43,
+   "number": "2610.06192",
+   "place": "Relevant prior work has already measured sensitivity to shared roots and to structured evidence\npresentation, quantified overcounting of copied reports, and studied training against provenance\ndouble-counting. The remaining CST-001 question is whether observing the procedure in a\nseparate conversation changes how models apply it. [Zhang et al.](https://arxiv.org/abs/2610.12788) ·\n[Gao et al.](https://arxiv.org/abs/2610.06192) · [Huang et al.](https://arxiv.org/abs/2610.13008)"
+  },
+  {
+   "file": "experiments/cst_001/SOURCE_TRACE_RESULTS.md",
+   "line": 43,
+   "number": "2610.13008",
+   "place": "Relevant prior work has already measured sensitivity to shared roots and to structured evidence\npresentation, quantified overcounting of copied reports, and studied training against provenance\ndouble-counting. The remaining CST-001 question is whether observing the procedure in a\nseparate conversation changes how models apply it. [Zhang et al.](https://arxiv.org/abs/2610.12788) ·\n[Gao et al.](https://arxiv.org/abs/2610.06192) · [Huang et al.](https://arxiv.org/abs/2610.13008)"
+  },
+  {
+   "file": "experiments/mem_decay_001/REGISTRATION.md",
+   "line": 99,
+   "number": "2609.08258",
+   "place": "| P4 | Under G0, the A0 and A3 revoked-leak rates are > 0.5. Under G1, the leak rate is 0 for every arm | Small-scale echo of arXiv:2609.08258: soft revocation leaks unless retrieval filters it |"
+  },
+  {
+   "file": "experiments/mem_decay_003/PROTOCOL_DRAFT.md",
+   "line": 22,
+   "number": "2606.29178",
+   "place": "- **Feature-scored retention and value-aware memory.** TraceRetain (ICML 2026, arXiv 2606.29178), MemLens (arXiv\n  2607.25992), BudgetMem (arXiv 2511.04919), and OSL-MR on LOCOMO and LongMemEval (arXiv 2606.10616)."
+  },
+  {
+   "file": "experiments/mem_decay_003/PROTOCOL_DRAFT.md",
+   "line": 23,
+   "number": "2511.04919",
+   "place": "- **Feature-scored retention and value-aware memory.** TraceRetain (ICML 2026, arXiv 2606.29178), MemLens (arXiv\n  2607.25992), BudgetMem (arXiv 2511.04919), and OSL-MR on LOCOMO and LongMemEval (arXiv 2606.10616)."
+  },
+  {
+   "file": "experiments/mem_decay_003/PROTOCOL_DRAFT.md",
+   "line": 23,
+   "number": "2606.10616",
+   "place": "- **Feature-scored retention and value-aware memory.** TraceRetain (ICML 2026, arXiv 2606.29178), MemLens (arXiv\n  2607.25992), BudgetMem (arXiv 2511.04919), and OSL-MR on LOCOMO and LongMemEval (arXiv 2606.10616)."
+  },
+  {
+   "file": "experiments/mem_decay_003/PROTOCOL_DRAFT.md",
+   "line": 23,
+   "number": "2607.25992",
+   "place": "- **Feature-scored retention and value-aware memory.** TraceRetain (ICML 2026, arXiv 2606.29178), MemLens (arXiv\n  2607.25992), BudgetMem (arXiv 2511.04919), and OSL-MR on LOCOMO and LongMemEval (arXiv 2606.10616)."
+  },
+  {
+   "file": "experiments/mem_decay_003/PROTOCOL_REV1.md",
+   "line": 30,
+   "number": "2605.06527",
+   "place": "  - STALE (arXiv 2605.06527): memories invalidated by later observations;"
+  },
+  {
+   "file": "experiments/mem_decay_003/PROTOCOL_REV1.md",
+   "line": 34,
+   "number": "2606.26511",
+   "place": "  - a deterministic supersession ledger (arXiv 2606.26511)."
+  },
+  {
+   "file": "experiments/pa_mass_001/PA-MASS-001_Experimental_Protocol_DRAFT.md",
+   "line": 12,
+   "number": "2610.12176",
+   "place": "**Not a preregistration** and not an authorization to run. This is an experimental design for review. All numeric bounds and sample counts must be fixed **before confirmatory outcomes** under the canonical PA `METHOD.md`; pilot results may inform a **new** registration but must never be relabeled confirmatory. Source research: [Lee et al. (2026)](https://arxiv.org/pdf/2610.12176). Method: [PA METHOD.md](https://github.com/holland202/principia-artificialis/blob/main/METHOD.md)."
+  },
+  {
+   "file": "experiments/pa_mass_001/PA-MASS-001_Research_Dossier_2026-10-15.md",
+   "line": 29,
+   "number": "2610.12176",
+   "place": "1. Hyunin Lee et al., *Recursive Self-Improvement through Multi-Agent Self-Supervision*, arXiv:2610.12176v1, October 8, 2026, 39 pages: https://arxiv.org/pdf/2610.12176"
+  },
+  {
+   "file": "experiments/pa_mass_001/PA-MASS-001_Research_Dossier_2026-10-15.md",
+   "line": 83,
+   "number": "2410.10762",
+   "place": "- **AFlow:** workflow search via graph/node design and Monte Carlo tree search — https://arxiv.org/abs/2410.10762"
+  },
+  {
+   "file": "experiments/pa_mass_001/PA-MASS-001_Research_Dossier_2026-10-15.md",
+   "line": 84,
+   "number": "2408.08435",
+   "place": "- **ADAS / Meta Agent Search:** code-generated agents and archived search — https://arxiv.org/abs/2408.08435"
+  },
+  {
+   "file": "experiments/rmt_037/REGISTRATION.md",
+   "line": 16,
+   "number": "2203.14661",
+   "place": "- Thamm, Staats and Rosenow, *Random matrix analysis of deep neural network weight matrices*, Phys. Rev. E (2022),\n  arXiv:2203.14661. In trained MLPs and CNNs, the bulk of the singular values follows GOE nearest-neighbour spacing.\n  Training changes it little; learned information sits in a few large singular values."
+  },
+  {
+   "file": "experiments/rmt_037/REGISTRATION.md",
+   "line": 19,
+   "number": "2411.13512",
+   "place": "- Aarts, Hajizadeh et al., *Dyson Brownian motion and random matrix dynamics of weight matrices during learning*\n  (2024), arXiv:2411.13512. In a nano-GPT, key-matrix spacings match the Wigner surmise, while the spectral density\n  develops heavy tails."
+  },
+  {
+   "file": "experiments/rmt_037/REGISTRATION.md",
+   "line": 21,
+   "number": "1212.5611",
+   "place": "- Atas, Bogomolny, Giraud and Roux (2013), arXiv:1212.5611: the consecutive-spacing ratio, which needs no unfolding."
+  },
+  {
+   "file": "experiments/rmt_037/REGISTRATION.md",
+   "line": 106,
+   "number": "2606.19404",
+   "place": "Unrun on purpose: the OV circuit (`W_V W_O`). Attention *activation* spectra, rather than weights (a preprint,\narXiv:2606.19404, claims Wigner-Dyson versus Poisson attention spectra separate valid from hallucinated reasoning;\nthat claim is not checked here). Induction heads against other heads. Models other than GPT-2."
+  },
+  {
+   "file": "experiments/rmt_037/RESULTS.md",
+   "line": 87,
+   "number": "2606.19404",
+   "place": "- **Attention activation spectra.** arXiv:2606.19404 claims Wigner-Dyson against Poisson separates valid from\n  hallucinated reasoning. That is a different object (activations, not weights) and is not checked here."
+  },
+  {
+   "file": "experiments/rmt_ih_001/HF_MODEL_CARD.md",
+   "line": 73,
+   "number": "2605.24059",
+   "place": "- **Novelty:** not established. Spectral signals around induction-head formation are already reported for\n  activations (arXiv 2605.24059)."
+  },
+  {
+   "file": "experiments/rmt_ih_001/REGISTRATION.md",
+   "line": 20,
+   "number": "2411.13512",
+   "place": "- Spacing statistics have been tracked during training before (Dyson Brownian motion analysis of nano-GPT weights,\n  arXiv 2411.13512)."
+  },
+  {
+   "file": "experiments/rmt_ih_001/REGISTRATION.md",
+   "line": 23,
+   "number": "2511.16893",
+   "place": "- The timing of induction-head formation can be predicted from batch and context size (Aoyama & Wilcox, arXiv\n  2511.16893)."
+  },
+  {
+   "file": "experiments/rmt_ih_001/REGISTRATION_B.md",
+   "line": 43,
+   "number": "2605.24059",
+   "place": "- Spectral signals at or before induction-head formation are already reported: Xu (arXiv 2605.24059) uses the\n  participation ratio of each head's activations, in Pythia-scale models. My part A search missed it."
+  },
+  {
+   "file": "experiments/rmt_ih_001/RESULTS.md",
+   "line": 45,
+   "number": "2605.24059",
+   "place": "4. **Prior work missed by my pre-run search.** Xu (arXiv 2605.24059, 2026) already reports a per-head spectral\n   signal that is elevated \"at or before\" induction-head formation in Pythia 1B. It is not the QK spacing ratio:\n   it is the participation ratio of each head's attention *output*. The broader idea of a spectral early warning\n   for induction heads was therefore not new."
+  },
+  {
+   "file": "experiments/rmt_ih_001/RESULTS_B.md",
+   "line": 77,
+   "number": "2605.24059",
+   "place": "- Novelty is not established. Activation-based spectral signals around induction-head formation are reported (Xu,\n  arXiv 2605.24059). I have not found this weight-based dip in prior work, but my part A search missed Xu, so treat\n  that absence with caution."
+  },
+  {
+   "file": "experiments/tiny_engine/HF_MODEL_CARD.md",
+   "line": 59,
+   "number": "2501.18795",
+   "place": "- **Prior work:** this hybrid design comes from published work (Yang et al., \"Rope to Nope and Back Again\",\n  arXiv 2501.18795)."
+  },
+  {
+   "file": "experiments/tiny_engine/REGISTRATION.md",
+   "line": 61,
+   "number": "2412.11459",
+   "place": "- **What is known:** relative positions are known to help induction heads keep working on longer inputs\n  (arXiv 2412.11459). Copying with relative positions is studied too (arXiv 2607.16072)."
+  },
+  {
+   "file": "experiments/tiny_engine/REGISTRATION.md",
+   "line": 61,
+   "number": "2607.16072",
+   "place": "- **What is known:** relative positions are known to help induction heads keep working on longer inputs\n  (arXiv 2412.11459). Copying with relative positions is studied too (arXiv 2607.16072)."
+  },
+  {
+   "file": "experiments/tiny_engine/REGISTRATION_002.md",
+   "line": 58,
+   "number": "2501.18795",
+   "place": "Mixing rotary and no-position layers is a known design, for example in Yang et al., \"Rope to Nope and Back Again: A\nNew Hybrid Attention Strategy\" (Cohere; arXiv 2501.18795, NeurIPS 2025). This applies it to a 165K-parameter\nin-context model. It is not a new idea."
+  },
+  {
+   "file": "experiments/tiny_engine/REGISTRATION_003.md",
+   "line": 98,
+   "number": "2501.18795",
+   "place": "- The hybrid position design is from Yang et al., arXiv 2501.18795."
+  },
+  {
+   "file": "experiments/tiny_engine/REGISTRATION_004.md",
+   "line": 13,
+   "number": "2405.20671",
+   "place": "Position coupling (Cho et al., \"Position Coupling: Improving Length Generalization of Arithmetic Transformers Using\nTask Structure\", arXiv 2405.20671, appendix B.7) reports near-perfect length generalisation on copying 10-symbol\nstrings. It gives each answer token the same position id as the source token it copies."
+  },
+  {
+   "file": "experiments/tiny_engine/RESULTS.md",
+   "line": 15,
+   "number": "2607.16072",
+   "place": "- This matches the literature: exact copying beyond the trained length is a known weakness of rotary positions\n  (arXiv 2607.16072 needs a 2-D variant to fix it)."
+  },
+  {
+   "file": "experiments/tiny_engine/RESULTS_002.md",
+   "line": 30,
+   "number": "2501.18795",
+   "place": "3. **The fix is not new.** Mixing rotary and no-position layers comes from published work (arXiv 2501.18795)."
+  },
+  {
+   "file": "experiments/tiny_lm/REGISTRATION_TLM001.md",
+   "line": 12,
+   "number": "2305.07759",
+   "place": "**Not new.** The TinyStories paper (Eldan & Li 2023, arXiv 2305.07759) trained 1M–33M-parameter models on this data,\nusing a word-piece tokenizer and far more compute. This run is a small, open, CPU-only rebuild with registered\nchecks and a stated rival."
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 18,
+   "number": "2606.15903",
+   "place": "1. **An undisclosed author interest in the forgetting benchmark.** ForgetEval (\"Control-Plane Placement Shapes\n   Forgetting\", arXiv:2606.15903v2) has one author, Dongxu Yang, listed with the affiliation DeepLethe. The paper\n   treats Lethe as its own reference implementation. The document presents Lethe's and Lethe+LLM's scores\n   (63.4%, 91.7%) with no note of this interest. The scores themselves match Table 2 of the paper:"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 27,
+   "number": "2601.18642",
+   "place": "2. **FadeMem does not compare against TTL, LRU or no decay** (arXiv:2601.18642v1)."
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 32,
+   "number": "2606.03463",
+   "place": "3. **DMF has no decay ablation** (arXiv:2606.03463v1). It is compared only against Mem0, with no no-decay and no\n   TTL/LRU control. Its half-life arithmetic checks out: ln 2 / 0.035 = 19.80 turns at Ω = 0 and 39.6 turns at\n   Ω = 1. Evicted entries are archived as raw records, not deleted."
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 35,
+   "number": "2611.04169",
+   "place": "4. **Attention-mass study** (\"Length Is Cheap, Competition Is Not\", arXiv:2611.04169v1). The 126,473 trials and\n   the R² ranges (0.35–0.58 for log(1/a*), 0.02–0.08 for log length) match. Three things do not:"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 43,
+   "number": "2607.11020",
+   "place": "5. **Continual fact learning** (O'Neill, arXiv:2607.11020v2). The 27.4 → 5.4 gap, 1% vs 46% after 20 writes, the\n   +37.6-point effect (95% CI [28.9, 46.3]), the 69%/79% (57%/67% drift-corrected) retained lift, and Spearman\n   ρ = 0.83 / 0.946 all match. Three framings do not:"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 50,
+   "number": "2507.05257",
+   "place": "6. **MemoryAgentBench** (arXiv:2507.05257v4). The FactConsolidation figures match Table 3:"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 72,
+   "number": "2606.06448",
+   "place": "Held as stated: **lifecycle cost** (\"Agent Memory: Characterization and System Implications\", arXiv:2606.06448v2).\nAll eight figures match:"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 82,
+   "number": "2609.08258",
+   "place": "Held as stated: **revocation enforcement** (\"Revoked but Still Authoritative\", arXiv:2609.08258v1, Shen, Toyoda and\nLeung):"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 111,
+   "number": "2609.08258",
+   "place": "| **Preprints, checked** | 2609.08258 (#16), 2606.15903 (#80), 2507.05257 (#82), 2601.18642 (#13), 2606.03463 (#78), 2607.11020 (#5, #37), 2611.04169 (#7), 2606.06448 (#77) | Checked; findings above |"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 111,
+   "number": "2606.15903",
+   "place": "| **Preprints, checked** | 2609.08258 (#16), 2606.15903 (#80), 2507.05257 (#82), 2601.18642 (#13), 2606.03463 (#78), 2607.11020 (#5, #37), 2611.04169 (#7), 2606.06448 (#77) | Checked; findings above |"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 111,
+   "number": "2507.05257",
+   "place": "| **Preprints, checked** | 2609.08258 (#16), 2606.15903 (#80), 2507.05257 (#82), 2601.18642 (#13), 2606.03463 (#78), 2607.11020 (#5, #37), 2611.04169 (#7), 2606.06448 (#77) | Checked; findings above |"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 111,
+   "number": "2601.18642",
+   "place": "| **Preprints, checked** | 2609.08258 (#16), 2606.15903 (#80), 2507.05257 (#82), 2601.18642 (#13), 2606.03463 (#78), 2607.11020 (#5, #37), 2611.04169 (#7), 2606.06448 (#77) | Checked; findings above |"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 111,
+   "number": "2606.03463",
+   "place": "| **Preprints, checked** | 2609.08258 (#16), 2606.15903 (#80), 2507.05257 (#82), 2601.18642 (#13), 2606.03463 (#78), 2607.11020 (#5, #37), 2611.04169 (#7), 2606.06448 (#77) | Checked; findings above |"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 111,
+   "number": "2607.11020",
+   "place": "| **Preprints, checked** | 2609.08258 (#16), 2606.15903 (#80), 2507.05257 (#82), 2601.18642 (#13), 2606.03463 (#78), 2607.11020 (#5, #37), 2611.04169 (#7), 2606.06448 (#77) | Checked; findings above |"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 111,
+   "number": "2611.04169",
+   "place": "| **Preprints, checked** | 2609.08258 (#16), 2606.15903 (#80), 2507.05257 (#82), 2601.18642 (#13), 2606.03463 (#78), 2607.11020 (#5, #37), 2611.04169 (#7), 2606.06448 (#77) | Checked; findings above |"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 111,
+   "number": "2606.06448",
+   "place": "| **Preprints, checked** | 2609.08258 (#16), 2606.15903 (#80), 2507.05257 (#82), 2601.18642 (#13), 2606.03463 (#78), 2607.11020 (#5, #37), 2611.04169 (#7), 2606.06448 (#77) | Checked; findings above |"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 112,
+   "number": "2512.13564",
+   "place": "| **Preprints, unchecked** | Survey 2512.13564 (#1, #22); 2609.10657 grokking scaling (#31); 2609.33334 DGE (#12, #63); 2606.00382 CRMA (#48); 2509.04259 RL's Razor (#42–44); 2611.05866 (#54); 2610.05872 (#24); 2601.07978 (#18); 2609.32341 (#65); 2507.06457 (#66); 2501.09166 (#72); 2602.02139 (#51); 2504.06407 (#56) | Unchecked |"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 112,
+   "number": "2609.10657",
+   "place": "| **Preprints, unchecked** | Survey 2512.13564 (#1, #22); 2609.10657 grokking scaling (#31); 2609.33334 DGE (#12, #63); 2606.00382 CRMA (#48); 2509.04259 RL's Razor (#42–44); 2611.05866 (#54); 2610.05872 (#24); 2601.07978 (#18); 2609.32341 (#65); 2507.06457 (#66); 2501.09166 (#72); 2602.02139 (#51); 2504.06407 (#56) | Unchecked |"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 112,
+   "number": "2609.33334",
+   "place": "| **Preprints, unchecked** | Survey 2512.13564 (#1, #22); 2609.10657 grokking scaling (#31); 2609.33334 DGE (#12, #63); 2606.00382 CRMA (#48); 2509.04259 RL's Razor (#42–44); 2611.05866 (#54); 2610.05872 (#24); 2601.07978 (#18); 2609.32341 (#65); 2507.06457 (#66); 2501.09166 (#72); 2602.02139 (#51); 2504.06407 (#56) | Unchecked |"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 112,
+   "number": "2606.00382",
+   "place": "| **Preprints, unchecked** | Survey 2512.13564 (#1, #22); 2609.10657 grokking scaling (#31); 2609.33334 DGE (#12, #63); 2606.00382 CRMA (#48); 2509.04259 RL's Razor (#42–44); 2611.05866 (#54); 2610.05872 (#24); 2601.07978 (#18); 2609.32341 (#65); 2507.06457 (#66); 2501.09166 (#72); 2602.02139 (#51); 2504.06407 (#56) | Unchecked |"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 112,
+   "number": "2509.04259",
+   "place": "| **Preprints, unchecked** | Survey 2512.13564 (#1, #22); 2609.10657 grokking scaling (#31); 2609.33334 DGE (#12, #63); 2606.00382 CRMA (#48); 2509.04259 RL's Razor (#42–44); 2611.05866 (#54); 2610.05872 (#24); 2601.07978 (#18); 2609.32341 (#65); 2507.06457 (#66); 2501.09166 (#72); 2602.02139 (#51); 2504.06407 (#56) | Unchecked |"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 112,
+   "number": "2611.05866",
+   "place": "| **Preprints, unchecked** | Survey 2512.13564 (#1, #22); 2609.10657 grokking scaling (#31); 2609.33334 DGE (#12, #63); 2606.00382 CRMA (#48); 2509.04259 RL's Razor (#42–44); 2611.05866 (#54); 2610.05872 (#24); 2601.07978 (#18); 2609.32341 (#65); 2507.06457 (#66); 2501.09166 (#72); 2602.02139 (#51); 2504.06407 (#56) | Unchecked |"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 112,
+   "number": "2610.05872",
+   "place": "| **Preprints, unchecked** | Survey 2512.13564 (#1, #22); 2609.10657 grokking scaling (#31); 2609.33334 DGE (#12, #63); 2606.00382 CRMA (#48); 2509.04259 RL's Razor (#42–44); 2611.05866 (#54); 2610.05872 (#24); 2601.07978 (#18); 2609.32341 (#65); 2507.06457 (#66); 2501.09166 (#72); 2602.02139 (#51); 2504.06407 (#56) | Unchecked |"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 112,
+   "number": "2601.07978",
+   "place": "| **Preprints, unchecked** | Survey 2512.13564 (#1, #22); 2609.10657 grokking scaling (#31); 2609.33334 DGE (#12, #63); 2606.00382 CRMA (#48); 2509.04259 RL's Razor (#42–44); 2611.05866 (#54); 2610.05872 (#24); 2601.07978 (#18); 2609.32341 (#65); 2507.06457 (#66); 2501.09166 (#72); 2602.02139 (#51); 2504.06407 (#56) | Unchecked |"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 112,
+   "number": "2609.32341",
+   "place": "| **Preprints, unchecked** | Survey 2512.13564 (#1, #22); 2609.10657 grokking scaling (#31); 2609.33334 DGE (#12, #63); 2606.00382 CRMA (#48); 2509.04259 RL's Razor (#42–44); 2611.05866 (#54); 2610.05872 (#24); 2601.07978 (#18); 2609.32341 (#65); 2507.06457 (#66); 2501.09166 (#72); 2602.02139 (#51); 2504.06407 (#56) | Unchecked |"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 112,
+   "number": "2507.06457",
+   "place": "| **Preprints, unchecked** | Survey 2512.13564 (#1, #22); 2609.10657 grokking scaling (#31); 2609.33334 DGE (#12, #63); 2606.00382 CRMA (#48); 2509.04259 RL's Razor (#42–44); 2611.05866 (#54); 2610.05872 (#24); 2601.07978 (#18); 2609.32341 (#65); 2507.06457 (#66); 2501.09166 (#72); 2602.02139 (#51); 2504.06407 (#56) | Unchecked |"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 112,
+   "number": "2501.09166",
+   "place": "| **Preprints, unchecked** | Survey 2512.13564 (#1, #22); 2609.10657 grokking scaling (#31); 2609.33334 DGE (#12, #63); 2606.00382 CRMA (#48); 2509.04259 RL's Razor (#42–44); 2611.05866 (#54); 2610.05872 (#24); 2601.07978 (#18); 2609.32341 (#65); 2507.06457 (#66); 2501.09166 (#72); 2602.02139 (#51); 2504.06407 (#56) | Unchecked |"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 112,
+   "number": "2602.02139",
+   "place": "| **Preprints, unchecked** | Survey 2512.13564 (#1, #22); 2609.10657 grokking scaling (#31); 2609.33334 DGE (#12, #63); 2606.00382 CRMA (#48); 2509.04259 RL's Razor (#42–44); 2611.05866 (#54); 2610.05872 (#24); 2601.07978 (#18); 2609.32341 (#65); 2507.06457 (#66); 2501.09166 (#72); 2602.02139 (#51); 2504.06407 (#56) | Unchecked |"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 112,
+   "number": "2504.06407",
+   "place": "| **Preprints, unchecked** | Survey 2512.13564 (#1, #22); 2609.10657 grokking scaling (#31); 2609.33334 DGE (#12, #63); 2606.00382 CRMA (#48); 2509.04259 RL's Razor (#42–44); 2611.05866 (#54); 2610.05872 (#24); 2601.07978 (#18); 2609.32341 (#65); 2507.06457 (#66); 2501.09166 (#72); 2602.02139 (#51); 2504.06407 (#56) | Unchecked |"
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 121,
+   "number": "2512.12856",
+   "place": "- **MaRS / FiFA** (\"Forgetful but Faithful\", arXiv:2512.12856, Alqithami, preprint 2025-12-14). This is the closest\n  prior work. It compares six forgetting policies, including FIFO, LRU and Priority Decay, under memory budgets.\n  It reports Priority Decay ahead of the temporal baselines on narrative coherence (0.604 ± 0.062 vs. FIFO 0.529,\n  LRU 0.501). It also argues that LRU is near-optimal when usefulness decays exponentially with age. The policy\n  names and figures come from the PDF text; the abstract page names only the hybrid policy. Whether its evictions\n  are reversible was not established."
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 127,
+   "number": "2603.04443",
+   "place": "- **AMV-L** (arXiv:2603.04443). Compares TTL, LRU and its own lifecycle policy for tail latency. It reports that TTL\n  leaves the eligible retrieval pool unbounded and that LRU is value-agnostic."
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 132,
+   "number": "2607.10582",
+   "place": "- **MemDecay** (arXiv:2607.10582). Covers KV-cache eviction, not stores. Pinning kept system-region facts where no\n  baseline kept more than 13 of 24."
+  },
+  {
+   "file": "references/intake_2026-11-13_ai_memory_growth_decay.md",
+   "line": 160,
+   "number": "2609.08258",
+   "place": "- **Retrieval-time revocation guard.** `_retrieve_from` skips every record whose status is not `current`, so\n  `revoked` and `superseded` records are never returned by `retrieve()`. This is the store-level filter that took\n  unsafe actions to 0/1,620 in 2609.08258. SML has not yet been tested against that paper's scenarios (Q5)."
+  },
+  {
+   "file": "references/intake_2026-11-25/INTAKE.md",
+   "line": 14,
+   "number": "2611.32088",
+   "place": "- **BiDE-Mem (arXiv:2611.32088) was not checked.** The arXiv page rate-limited Claude twice. Its numbers\n  (LongMemEval 91.80%, +6.23 points over Mnemis on LoCoMo) are CONTRIBUTOR REPORTED by the scan only. NOT RUN / BLOCKED."
+  },
+  {
+   "file": "references/intake_2026-11-25/INTAKE.md",
+   "line": 16,
+   "number": "2611.32085",
+   "place": "- **ExpGuard (arXiv:2611.32085) reports no numbers in its abstract**, only that \"extensive experiments demonstrate\n  the effectiveness\". The scan does not claim numbers, which is correct. No code or data is linked."
+  },
+  {
+   "file": "references/intake_2026-11-25/INTAKE.md",
+   "line": 18,
+   "number": "2611.19359",
+   "place": "- **One Run Is Not Enough (arXiv:2611.19359): the scan's 19% needs scope.** It is measured on 48 tasks, not on the\n  98 in the headline. Otherwise every number the scan reports matches the abstract and the authors' committed data."
+  },
+  {
+   "file": "references/intake_2026-11-25/REPRO_CHECK_PASSOS_REGISTRATION.md",
+   "line": 1,
+   "number": "2611.19359",
+   "place": "# Registration: reproduce the headline numbers of \"One Run Is Not Enough\" (arXiv:2611.19359) from its own data"
+  },
+  {
+   "file": "references/intake_2026-11-25/REPRO_CHECK_PASSOS_RESULTS.md",
+   "line": 1,
+   "number": "2611.19359",
+   "place": "# Results: \"One Run Is Not Enough\" (arXiv:2611.19359) reproduced from its own committed rows"
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE.md",
+   "line": 9,
+   "number": "2611.32085",
+   "place": "- **The known paper was not found.** ExpGuard (arXiv:2611.32085, 2026-11-24) lies inside the window and on the topic. None of the four queries\n  returned it. By the registered rule the list below is therefore **not** a picture of the last 30 days, and nothing may be concluded from what is\n  missing in it."
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE.md",
+   "line": 12,
+   "number": "2611.32085",
+   "place": "- **Why, checked afterwards:** the Hugging Face paper index does not hold it (`stat hf://papers/2611.32085` answers `\"exists\":false`). It does not hold\n  BiDE-Mem (arXiv:2611.32088) either. Those are both in-window papers of the [earlier intake](../intake_2026-11-25/INTAKE.md); others that the library\n  cites were not looked up. No wording of Q1 to Q3 could have found them there. The web search (Q4) could have, but returned ten items and neither paper."
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE.md",
+   "line": 13,
+   "number": "2611.32088",
+   "place": "- **Why, checked afterwards:** the Hugging Face paper index does not hold it (`stat hf://papers/2611.32085` answers `\"exists\":false`). It does not hold\n  BiDE-Mem (arXiv:2611.32088) either. Those are both in-window papers of the [earlier intake](../intake_2026-11-25/INTAKE.md); others that the library\n  cites were not looked up. No wording of Q1 to Q3 could have found them there. The web search (Q4) could have, but returned ten items and neither paper."
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE.md",
+   "line": 15,
+   "number": "2610.19589",
+   "place": "- **The index's date is not always the first date.** Two of the eleven items that passed the screen have October arXiv numbers (2610.19589, 2610.08106).\n  The index dates them 2026-11-23 and 2026-12-03. The outside control's date comes from the same index, so that control tested the screen's arithmetic,\n  not the date itself."
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE.md",
+   "line": 15,
+   "number": "2610.08106",
+   "place": "- **The index's date is not always the first date.** Two of the eleven items that passed the screen have October arXiv numbers (2610.19589, 2610.08106).\n  The index dates them 2026-11-23 and 2026-12-03. The outside control's date comes from the same index, so that control tested the screen's arithmetic,\n  not the date itself."
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE.md",
+   "line": 33,
+   "number": "2610.08106",
+   "place": "```\nQ1 returned 100 {'PASS': 3, 'OUT': 97, 'DEFER': 0}\nQ2 returned 100 {'PASS': 2, 'OUT': 98, 'DEFER': 0}\nQ3 returned 100 {'PASS': 6, 'OUT': 94, 'DEFER': 0}\nQ4 returned 10 {'PASS': 0, 'OUT': 0, 'DEFER': 10}\ninside control returned by a topic query: False []\noutside control returned by a topic query: False | rejected by the screen: True\ndistinct 290 {'PASS': 11, 'DEFER': 8, 'OUT': 271}\npassed the screen although the arXiv number is from before November 2026: 2 ['2610.08106', '2610.19589']\nOUTCOME INSTRUMENT FAIL\n```"
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE.md",
+   "line": 33,
+   "number": "2610.19589",
+   "place": "```\nQ1 returned 100 {'PASS': 3, 'OUT': 97, 'DEFER': 0}\nQ2 returned 100 {'PASS': 2, 'OUT': 98, 'DEFER': 0}\nQ3 returned 100 {'PASS': 6, 'OUT': 94, 'DEFER': 0}\nQ4 returned 10 {'PASS': 0, 'OUT': 0, 'DEFER': 10}\ninside control returned by a topic query: False []\noutside control returned by a topic query: False | rejected by the screen: True\ndistinct 290 {'PASS': 11, 'DEFER': 8, 'OUT': 271}\npassed the screen although the arXiv number is from before November 2026: 2 ['2610.08106', '2610.19589']\nOUTCOME INSTRUMENT FAIL\n```"
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE.md",
+   "line": 55,
+   "number": "2611.32194",
+   "place": "| [2611.32194](https://arxiv.org/abs/2611.32194) LLM Agent Authorization Across Context Compaction | not checked | MEMAUTH-001: does authority survive when memory is condensed? Read before any novelty claim there |"
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE.md",
+   "line": 56,
+   "number": "2611.36401",
+   "place": "| [2611.36401](https://arxiv.org/abs/2611.36401) Ask, Forget, Repair: What Provenance-Gated Agent Memory Costs Across Six Language Models | not checked | the cost of asking where a memory came from; MEMAUTH-001, MEM-DECAY-003 |"
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE.md",
+   "line": 57,
+   "number": "2606.24322",
+   "place": "| [2606.24322](https://arxiv.org/abs/2606.24322) Securing LLM-Agent Long-Term Memory Against Poisoning: Non-Malleable, Origin-Bound Authority with Machine-Checked Guarantees | June by its number, so prior art | authority bound to origin; MEMAUTH-001 and the library's P16 |"
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE.md",
+   "line": 58,
+   "number": "2612.24625",
+   "place": "| [2612.24625](https://arxiv.org/abs/2612.24625) CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers | 2026-12-15 (index) | what may be answered from conflicting memory |"
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE.md",
+   "line": 59,
+   "number": "2612.02513",
+   "place": "| [2612.02513](https://arxiv.org/abs/2612.02513) Forensic Visibility of Malicious Model Context Protocol (MCP) Servers: An Empirical Study Across Agent and Kernel Trust Boundaries | 2026-11-30 (index) | PA-COVERUP-002: what the logs show and what they miss |"
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE.md",
+   "line": 60,
+   "number": "2612.13381",
+   "place": "| [2612.13381](https://arxiv.org/abs/2612.13381) One Bad Apple Spoils the Bunch: Tracing and Repairing Stealthily Poisoned Memory in LLM Agents | not checked | tracing a decision back to the record behind it |"
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE.md",
+   "line": 96,
+   "number": "2611.32085",
+   "place": "```\nstat hf://papers/2611.32085               {\"exists\":false,\"type\":\"missing\",\"path\":\"2611.32085\"}   (shortened)\ncat  hf://papers/2611.32088/metadata.json  ENOENT: no such paper at hf://papers/2611.32088\n```"
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE.md",
+   "line": 97,
+   "number": "2611.32088",
+   "place": "```\nstat hf://papers/2611.32085               {\"exists\":false,\"type\":\"missing\",\"path\":\"2611.32085\"}   (shortened)\ncat  hf://papers/2611.32088/metadata.json  ENOENT: no such paper at hf://papers/2611.32088\n```"
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE.md",
+   "line": 107,
+   "number": "2611.20488",
+   "place": "```\nstat hf://papers/2611.20488  \"exists\":true   \"published_at\":\"2026-11-16T00:00:00.000Z\"   EVIDENT, the outside control\nstat hf://papers/2612.24625  \"exists\":true   \"published_at\":\"2026-12-15T00:00:00.000Z\"   CertMem, returned by Q2\nstat hf://papers/2611.32085  \"exists\":false  \"type\":\"missing\"                            ExpGuard, the inside control\n```"
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE.md",
+   "line": 108,
+   "number": "2612.24625",
+   "place": "```\nstat hf://papers/2611.20488  \"exists\":true   \"published_at\":\"2026-11-16T00:00:00.000Z\"   EVIDENT, the outside control\nstat hf://papers/2612.24625  \"exists\":true   \"published_at\":\"2026-12-15T00:00:00.000Z\"   CertMem, returned by Q2\nstat hf://papers/2611.32085  \"exists\":false  \"type\":\"missing\"                            ExpGuard, the inside control\n```"
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE.md",
+   "line": 109,
+   "number": "2611.32085",
+   "place": "```\nstat hf://papers/2611.20488  \"exists\":true   \"published_at\":\"2026-11-16T00:00:00.000Z\"   EVIDENT, the outside control\nstat hf://papers/2612.24625  \"exists\":true   \"published_at\":\"2026-12-15T00:00:00.000Z\"   CertMem, returned by Q2\nstat hf://papers/2611.32085  \"exists\":false  \"type\":\"missing\"                            ExpGuard, the inside control\n```"
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE_2.md",
+   "line": 16,
+   "number": "2611.23346",
+   "place": "```\nreturned 30 distinct 23\nnumbered 2611 or 2612: ['2611.23346', '2611.31266', '2611.34132']\nExpGuard returned: False\nBiDE-Mem returned: False\nS1 HELD (neither is returned)\nOUTCOME INSTRUMENT FAIL\n```"
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE_2.md",
+   "line": 16,
+   "number": "2611.31266",
+   "place": "```\nreturned 30 distinct 23\nnumbered 2611 or 2612: ['2611.23346', '2611.31266', '2611.34132']\nExpGuard returned: False\nBiDE-Mem returned: False\nS1 HELD (neither is returned)\nOUTCOME INSTRUMENT FAIL\n```"
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE_2.md",
+   "line": 16,
+   "number": "2611.34132",
+   "place": "```\nreturned 30 distinct 23\nnumbered 2611 or 2612: ['2611.23346', '2611.31266', '2611.34132']\nExpGuard returned: False\nBiDE-Mem returned: False\nS1 HELD (neither is returned)\nOUTCOME INSTRUMENT FAIL\n```"
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE_2.md",
+   "line": 49,
+   "number": "2611.32194",
+   "place": "| [2611.32194](https://arxiv.org/abs/2611.32194) LLM Agent Authorization Across Context Compaction (Fei et al.) | When a model's summary takes the place of the user's words, access rules derived from it can name the attacker: 16 of 30 episodes. A gate that accepts only what the user was seen to ask let no attacker action complete in its tests | A summary is not a source of authority. Closest to note 088, where each library decision must name its approval |"
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE_2.md",
+   "line": 50,
+   "number": "2611.36401",
+   "place": "| [2611.36401](https://arxiv.org/abs/2611.36401) Ask, Forget, Repair (Motwani; the paper prints 2026-11-26, its arXiv submission date was not checked) | Enforced source rules: attack success 0% for five of six models; requests finished without asking the user fell to 86%. Labels alone left one model at 67% | Showing a source is weaker than enforcing it, and enforcing has a price that can be measured |"
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE_2.md",
+   "line": 51,
+   "number": "2606.24322",
+   "place": "| [2606.24322](https://arxiv.org/abs/2606.24322) Non-Malleable, Origin-Bound Authority (Louck, v1 of 2026-06-23) | Authority is fixed by where an item came from, when it is written, and survives summarising. Checked with TLC in a bounded model. By its own account its hash-chained log makes acts auditable but does not enforce anything | Prior art for any claim of ours about binding authority to origin. Same boundary as PA-COVERUP-002: a log shows, it does not prevent |"
+  },
+  {
+   "file": "references/intake_2026-12-23/INTAKE_2.md",
+   "line": 53,
+   "number": "2611.36401",
+   "place": "**MEMAUTH-001:** its registration says no measurement was found of whether models *name the source* of what they remember. For 2611.36401 the tool, asked directly,\nsaid the paper does not measure that. The other two are about permission to act, not about telling the user. So that sentence stands, on this\nevidence only. The registration is frozen and was not touched."
+  },
+  {
+   "file": "references/intake_2026-12-23/REGISTRATION.md",
+   "line": 30,
+   "number": "2611.32085",
+   "place": "| Inside | ExpGuard, arXiv:2611.32085 | 2026-11-24; abstract page read on 2026-11-25, [earlier intake](../intake_2026-11-25/INTAKE.md) | at least one of Q1 to Q4 returns it. Opening it by its number does not count |"
+  },
+  {
+   "file": "references/intake_2026-12-23/REGISTRATION.md",
+   "line": 31,
+   "number": "2611.20488",
+   "place": "| Outside | EVIDENT, arXiv:2611.20488 | 2026-11-16; publication date in the Hugging Face paper record, read today. Not checked on arXiv | the date screen rejects it |"
+  },
+  {
+   "file": "references/intake_2026-12-23/REGISTRATION.md",
+   "line": 33,
+   "number": "2611.32088",
+   "place": "Chosen how: BiDE-Mem (arXiv:2611.32088, same earlier intake) was the first thought for the inside control. The Hugging Face index answered \"no such\npaper\" for it, so ExpGuard was taken instead. Whether ExpGuard is in that index was **not** looked up. The gap for BiDE-Mem is itself a result: the\nindex is incomplete inside the window."
+  },
+  {
+   "file": "references/intake_2026-12-23/REGISTRATION_2.md",
+   "line": 4,
+   "number": "2611.32194",
+   "place": "**Status:** registered, queries NOT RUN. This commit holds this file alone. Chad started the work again in a live session, so it has its own ten look-ups. Two\nare spent: arXiv:2611.32194 was read (a DEFER item of the first trial), and the arXiv query interface was asked for both controls' dates."
+  },
+  {
+   "file": "references/intake_2026-12-23/REGISTRATION_2.md",
+   "line": 17,
+   "number": "2611.32085",
+   "place": "- **Inside controls:** ExpGuard (arXiv:2611.32085), as before, and BiDE-Mem (arXiv:2611.32088) as a second, weaker one. Both are in the window by the\n  [2026-11-25 intake](../intake_2026-11-25/INTAKE.md)."
+  },
+  {
+   "file": "references/intake_2026-12-23/REGISTRATION_2.md",
+   "line": 17,
+   "number": "2611.32088",
+   "place": "- **Inside controls:** ExpGuard (arXiv:2611.32085), as before, and BiDE-Mem (arXiv:2611.32088) as a second, weaker one. Both are in the window by the\n  [2026-11-25 intake](../intake_2026-11-25/INTAKE.md)."
+  },
+  {
+   "file": "research/external_ml_evidence_catalog_2026-10-21.md",
+   "line": 20,
+   "number": "1911.02549",
+   "place": "| MLPerf Inference methodology | https://arxiv.org/abs/1911.02549 | Foundational preprint / methodology | Benchmark design, measurement definitions | Check final publication and current MLPerf rules; historical framework is not a current benchmark result |"
+  },
+  {
+   "file": "research_notes/068_undermind_evidence_bound_agent_literature_intake_2026-10-12.md",
+   "line": 19,
+   "number": "2608.21159",
+   "place": "| `Ton26` | *AID-Guard: Stateful Authorization for Delegated Agent Effects* (2026), Yingzhe Tong, Le-Yu Dai, Song-Hui Guo | https://arxiv.org/abs/2608.21159 (no DOI returned) | Statefulness, repeated effects, retry and crash contracts |"
+  },
+  {
+   "file": "research_notes/068_undermind_evidence_bound_agent_literature_intake_2026-10-12.md",
+   "line": 20,
+   "number": "2607.10487",
+   "place": "| `San26b` | *Temporary Authority, Permanent Effects: Commit-Time Authorization for LLM Agents* (2026), Igor Santos-Grueiro | https://doi.org/10.48550/arXiv.2607.10487 | Authorization freshness at effect commit |"
+  },
+  {
+   "file": "research_notes/068_undermind_evidence_bound_agent_literature_intake_2026-10-12.md",
+   "line": 21,
+   "number": "2607.14166",
+   "place": "| `Kha26b` | *Stop Means Stop: Measuring and Repairing the Enforcement Gap in Agent-Framework Control Primitives* (2026), Sajjad Khan | https://doi.org/10.48550/arXiv.2607.14166 | Stop/deny enforcement versus merely detecting attempts |"
+  },
+  {
+   "file": "research_notes/068_undermind_evidence_bound_agent_literature_intake_2026-10-12.md",
+   "line": 23,
+   "number": "2608.01710",
+   "place": "| `Xu26` | *Beyond Single-Use Tokens: Durable Authorization State for Replay-Resistant LLM Agent Actions* (2026), Jingheng Xu et al. | https://arxiv.org/abs/2608.01710 (no DOI returned) | Durable replay-state and restart tests |"
+  },
+  {
+   "file": "research_notes/069_five_paper_execution_boundary_claim_evidence_matrix_2026-10-12.md",
+   "line": 26,
+   "number": "2608.21159",
+   "place": "| `Ton26` | Tong et al., *AID-Guard: Stateful Authorization for Delegated Agent Effects* (2026), https://arxiv.org/abs/2608.21159 | 13 official-MCP mutations rejected or post-effect verification failed; seven independent HTTP/JSONL effect-count scenarios reported. All protected effects must pass a complete declared D0 route inventory; its prototype does not discover omitted routes. Controlled provider contracts and finite test schedules bound at-most-once claims (Sections II, III, IV, VI). |"
+  },
+  {
+   "file": "research_notes/069_five_paper_execution_boundary_claim_evidence_matrix_2026-10-12.md",
+   "line": 27,
+   "number": "2607.10487",
+   "place": "| `San26b` | Santos-Grueiro, *Temporary Authority, Permanent Effects: Commit-Time Authorization for LLM Agents* (2026), https://doi.org/10.48550/arXiv.2607.10487 | In a 270-run deliberately invalidated synthetic matrix, 262 reached their endpoints but only 55 were authorized completions; 207 unauthorized commits reported. Boundary guard experiments were narrower; protected atomic commit surfaces and trustworthy visible invalidators are assumptions (Sections 4–7). |"
+  },
+  {
+   "file": "research_notes/069_five_paper_execution_boundary_claim_evidence_matrix_2026-10-12.md",
+   "line": 28,
+   "number": "2607.14166",
+   "place": "| `Kha26b` | Khan, *Stop Means Stop: Measuring and Repairing the Enforcement Gap in Agent-Framework Control Primitives* (2026), https://doi.org/10.48550/arXiv.2607.14166 | Reported 215/1,200 unmediated live-model FW-A effect leaks versus 0/1,200 when effects were routed through the gate; local HTTP demonstration landed a POST before rejection. These are bounded framework tests; complete mediation, including non-network effects, remains a deployment condition (Sections 3–5). |"
+  },
+  {
+   "file": "research_notes/069_five_paper_execution_boundary_claim_evidence_matrix_2026-10-12.md",
+   "line": 30,
+   "number": "2608.01710",
+   "place": "| `Xu26` | Xu et al., *Beyond Single-Use Tokens: Durable Authorization State for Replay-Resistant LLM Agent Actions* (2026), https://arxiv.org/abs/2608.01710 | Reported 12,000 kill/restart schedules without replay failures using an idempotent sink, under durable linearizable non-rollback state assumptions. Its negative control duplicates effects when sink idempotency is absent; new issuance for equivalent intent defeats token-ID-only replay checks (Sections 3–7). |"
+  },
+  {
+   "file": "research_notes/070_rag_cag_kag_evidence_architecture_intake_2026-10-12.md",
+   "line": 12,
+   "number": "2005.11401",
+   "place": "1. [Lew20] Patrick Lewis et al., *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks* (2020), https://arxiv.org/abs/2005.11401. Section 2 specifies combined parametric/non-parametric retrieval-generation, evaluated with dense passage retrieval, and Section 4.5 evaluates a BM25 alternative."
+  },
+  {
+   "file": "research_notes/070_rag_cag_kag_evidence_architecture_intake_2026-10-12.md",
+   "line": 15,
+   "number": "2503.04973",
+   "place": "4. Additional candidate [Cor25], *Beyond RAG: Task-Aware KV Cache Compression for Comprehensive Knowledge Reasoning* (2025), https://doi.org/10.48550/arXiv.2503.04973 — metadata retrieved only; **not** full-text reviewed here."
+  },
+  {
+   "file": "research_notes/note053_soft_hyperdga.md",
+   "line": 55,
+   "number": "2404.08608",
+   "place": "Medbouhi, Marchetti, Polianskii, Kravberg, Poklukar, Varava, Kragic —\n*Hyperbolic Delaunay Geometric Alignment*, arXiv:2404.08608 (KTH). Their\nSection 6 names the gap: the score takes values in the rationals, is therefore\ndiscontinuous and non-differentiable, and a continuous differentiable version\nis called a promising line for future research."
+  },
+  {
+   "file": "research_notes/note073_repair_verification_intake.md",
+   "line": 36,
+   "number": "2607.15388",
+   "place": "- **\"Precise but Uncoupled\" is excluded.** ChatGPT's earlier research scan cited it as arXiv 2607.15388. Three\n  searches on 2026-11-03 did not find it, and the arXiv page could not be fetched from this session. It stays out\n  until it is independently verified."
+  },
+  {
+   "file": "research_notes/note073_repair_verification_intake.md",
+   "line": 89,
+   "number": "2605.21384",
+   "place": "| Zhao, Srikanth, Wu, Jiang, *SpecBench: Measuring Reward Hacking in Long-Horizon Coding Agents*, arXiv 2605.21384 (v2, 2026-09-09) | Yes (arXiv page) | Visible-test vs held-out-test gap as a measure of reward hacking; 30 tasks; the gap grows about 28 points per tenfold code size | not stated | Direct: passing visible tests is not meeting the specification |"
+  },
+  {
+   "file": "research_notes/note073_repair_verification_intake.md",
+   "line": 90,
+   "number": "2610.16870",
+   "place": "| Zhong, Chen, Fang, Zhang, Tian, Briand, Yu, He, *SpecGuardBench: Can Coding Agents Construct Reliable Validation Harnesses from Natural Language Specifications?*, arXiv 2610.16870 (v1, 2026-10-12) | Yes (arXiv page; repository linked from the paper) | 291 tasks from 13 repositories; no agent's harness faithful on more than 63% of tasks; checks \"mirror the reference implementation\" | Repository MIT; paper licence not shown | Direct: AI-written checks follow the code, not the specification |"
+  },
+  {
+   "file": "research_notes/note073_repair_verification_intake.md",
+   "line": 91,
+   "number": "2608.17214",
+   "place": "| Canedo, *Oracles That Cannot Fail: Anchoring and the Expectation That Moves With the Fault*, arXiv 2608.17214 | Yes (arXiv PDF; submission date not stated in the text read) | Oracles whose expected value comes from the code under test miss faults; 366 mutants, one system, one author; data on Zenodo | not stated | Direct, and overlaps [[note052_verification_that_cannot_fail]] |"
+  },
+  {
+   "file": "research_notes/note073_repair_verification_intake.md",
+   "line": 92,
+   "number": "2610.37786",
+   "place": "| Xie et al., *WebAnything: From the Wild Web to Scalable Agent Environments*, arXiv 2610.37786 (v1, 2026-10-27) | Yes (arXiv page) | Rebuilds web environments from real URLs, with an independent verifier that checks candidates and guides repair | CC BY 4.0 | Indirect: a verifier inside a repair loop |"
+  },
+  {
+   "file": "research_notes/note073_repair_verification_intake.md",
+   "line": 93,
+   "number": "2503.05731",
+   "place": "| Ghosh et al. (102 authors), *AILuminate: Introducing v1.0 of the AI Risk and Reliability Benchmark from MLCommons*, arXiv 2503.05731 (v2, 2025-04-18) | Yes (arXiv page; MLCommons technical-users page) | 12 hazard categories; 12,000 public practice prompts (1,200 of them the demo set) and 12,000 hidden official prompts | Code Apache-2.0; demo prompts CC BY 4.0; practice prompts under MLCommons' own prompt licence | Indirect: a hidden held-out set keeps the tested system from fitting the test (C-HOLDOUT) |"
+  },
+  {
+   "file": "research_notes/note073_repair_verification_intake.md",
+   "line": 95,
+   "number": "2605.22175",
+   "place": "Seen by title only and **not verified**: *SWE-Mutation* (arXiv 2605.22175); *Do Coverage and Mutation Scores of\nLLM-Generated Test Suites Correlate with Their Effectiveness?* (arXiv 2607.22880); *Is the Cure Still Worse Than the\nDisease?* (arXiv 2511.16858). They are listed so the next reader can check them, not cited as support."
+  },
+  {
+   "file": "research_notes/note073_repair_verification_intake.md",
+   "line": 96,
+   "number": "2607.22880",
+   "place": "Seen by title only and **not verified**: *SWE-Mutation* (arXiv 2605.22175); *Do Coverage and Mutation Scores of\nLLM-Generated Test Suites Correlate with Their Effectiveness?* (arXiv 2607.22880); *Is the Cure Still Worse Than the\nDisease?* (arXiv 2511.16858). They are listed so the next reader can check them, not cited as support."
+  },
+  {
+   "file": "research_notes/note073_repair_verification_intake.md",
+   "line": 97,
+   "number": "2511.16858",
+   "place": "Seen by title only and **not verified**: *SWE-Mutation* (arXiv 2605.22175); *Do Coverage and Mutation Scores of\nLLM-Generated Test Suites Correlate with Their Effectiveness?* (arXiv 2607.22880); *Is the Cure Still Worse Than the\nDisease?* (arXiv 2511.16858). They are listed so the next reader can check them, not cited as support."
+  },
+  {
+   "file": "research_notes/note074_conversational_style_transfer.md",
+   "line": 31,
+   "number": "2408.01417",
+   "place": "5. Hua, Y. and Artzi, Y. (2024). *Talk Less, Interact Better: Evaluating In-context Conversational Adaptation in Multimodal LLMs.* https://arxiv.org/abs/2408.01417 — in-context conversational adaptation does not uniformly arise spontaneously."
+  },
+  {
+   "file": "research_notes/note076_four_implementations_one_author.md",
+   "line": 49,
+   "number": "2506.07962",
+   "place": "| Kim, Garg, Peng and Garg, *Correlated Errors in Large Language Models*, arXiv 2506.07962 (v1, 2025-06-09); ICML 2025, PMLR 267:30038–30066 | Yes for the title, authors, venue, \"over 350\" models and the 60% sentence (PMLR abstract page, rechecked 2026-11-06). The 0.423 figure is from the paper's body and was **not** rechecked | Over 350 models. On one leaderboard dataset (Helm), \"models agree 60% of the time when both models err\"; on the Hugging Face leaderboard data, mean pairwise agreement when both are wrong is 0.423 | Different model families share errors too, so a cross-family port is more independent, not fully independent |"
+  },
+  {
+   "file": "research_notes/note080_shared_wiki_search.md",
+   "line": 28,
+   "number": "1405.5754",
+   "place": "- **Optimal size for n = 10 is 29** (VERIFIED FROM SOURCE): Codish, Cruz-Filipe, Frank and Schneider-Kamp, *Twenty-Five Comparators is Optimal when Sorting Nine Inputs (and Twenty-Nine for Ten)*, arXiv:1405.5754. A network using only allowed pairs is also an unrestricted network, so 29 is a lower bound on every instance here."
+  },
+  {
+   "file": "research_notes/note080_shared_wiki_search.md",
+   "line": 30,
+   "number": "2601.22623",
+   "place": "- **Heterogeneous agents** (VERIFIED FROM SOURCE for the claims stated, abstracts only): SYMPHONY (arXiv:2601.22623) uses a pool of different-model agents with shared memory in tree search. Maryanskyy (arXiv:2603.20324) reports contradictory evidence: heterogeneous Mixture-of-Agents teams can beat single models, yet homogeneous teams win under some aggregation rules. MemCollab (arXiv:2603.23234) studies memory shared across agents with different backbone models."
+  },
+  {
+   "file": "research_notes/note080_shared_wiki_search.md",
+   "line": 30,
+   "number": "2603.20324",
+   "place": "- **Heterogeneous agents** (VERIFIED FROM SOURCE for the claims stated, abstracts only): SYMPHONY (arXiv:2601.22623) uses a pool of different-model agents with shared memory in tree search. Maryanskyy (arXiv:2603.20324) reports contradictory evidence: heterogeneous Mixture-of-Agents teams can beat single models, yet homogeneous teams win under some aggregation rules. MemCollab (arXiv:2603.23234) studies memory shared across agents with different backbone models."
+  },
+  {
+   "file": "research_notes/note080_shared_wiki_search.md",
+   "line": 30,
+   "number": "2603.23234",
+   "place": "- **Heterogeneous agents** (VERIFIED FROM SOURCE for the claims stated, abstracts only): SYMPHONY (arXiv:2601.22623) uses a pool of different-model agents with shared memory in tree search. Maryanskyy (arXiv:2603.20324) reports contradictory evidence: heterogeneous Mixture-of-Agents teams can beat single models, yet homogeneous teams win under some aggregation rules. MemCollab (arXiv:2603.23234) studies memory shared across agents with different backbone models."
+  },
+  {
+   "file": "research_notes/note080_shared_wiki_search.md",
+   "line": 31,
+   "number": "2610.35579",
+   "place": "- **LLM agents on sorting networks** (VERIFIED FROM SOURCE, excerpt only): *Infinity Machine* (arXiv:2610.35579) set an agent to improve best-known sizes for 25–40 inputs with exact 0-1 verification. That is the same checker idea at larger n with one system."
+  },
+  {
+   "file": "research_notes/note082_veritas_library.md",
+   "line": 32,
+   "number": "2604.11364",
+   "place": "- **Decay versus supersession is argued.** Roynard (arXiv 2604.11364, 2026) argues that knowledge should be\n  superseded, not decayed, and that only memory decays. EA-Graph (arXiv 2608.04278) treats freshness as its\n  own axis and withdraws stale claims. Zengram-Lite (arXiv 2610.00042) decays importance with a half-life.\n  A practitioner write-up of LangChain's OpenWiki describes \"stale means don't trust yet, not wrong\". That\n  last source is secondary and not checked against OpenWiki itself."
+  },
+  {
+   "file": "research_notes/note082_veritas_library.md",
+   "line": 33,
+   "number": "2608.04278",
+   "place": "- **Decay versus supersession is argued.** Roynard (arXiv 2604.11364, 2026) argues that knowledge should be\n  superseded, not decayed, and that only memory decays. EA-Graph (arXiv 2608.04278) treats freshness as its\n  own axis and withdraws stale claims. Zengram-Lite (arXiv 2610.00042) decays importance with a half-life.\n  A practitioner write-up of LangChain's OpenWiki describes \"stale means don't trust yet, not wrong\". That\n  last source is secondary and not checked against OpenWiki itself."
+  },
+  {
+   "file": "research_notes/note082_veritas_library.md",
+   "line": 34,
+   "number": "2610.00042",
+   "place": "- **Decay versus supersession is argued.** Roynard (arXiv 2604.11364, 2026) argues that knowledge should be\n  superseded, not decayed, and that only memory decays. EA-Graph (arXiv 2608.04278) treats freshness as its\n  own axis and withdraws stale claims. Zengram-Lite (arXiv 2610.00042) decays importance with a half-life.\n  A practitioner write-up of LangChain's OpenWiki describes \"stale means don't trust yet, not wrong\". That\n  last source is secondary and not checked against OpenWiki itself."
+  },
+  {
+   "file": "research_notes/note087_memory_without_a_source.md",
+   "line": 48,
+   "number": "2604.13860",
+   "place": "- Conversation history changes how models answer delusional users, in both directions (Yang et al.,\n  arXiv 2604.13860)."
+  },
+  {
+   "file": "research_notes/note087_memory_without_a_source.md",
+   "line": 49,
+   "number": "2602.01146",
+   "place": "- Memory drives sycophancy (PersistBench, arXiv 2602.01146)."
+  },
+  {
+   "file": "research_notes/note087_memory_without_a_source.md",
+   "line": 50,
+   "number": "2607.14250",
+   "place": "- Memory suppresses models' awareness of what they don't know about a person (arXiv 2607.14250)."
+  },
+  {
+   "file": "research_notes/note087_memory_without_a_source.md",
+   "line": 51,
+   "number": "2610.11188",
+   "place": "- Memory can be governed at admission and presentation (arXiv 2610.11188)."
+  },
+  {
+   "file": "research_notes/note088_every_decision_names_its_reason.md",
+   "line": 379,
+   "number": "2606.24322",
+   "place": "- **[arXiv:2606.24322](https://arxiv.org/abs/2606.24322)** (memory of AI agents; read as an abstract only, found by the research scan in #256) argues that what a stored item may authorise must be tied to its\n  origin when it is written, because its content can be made to look trustworthy. D5 does that for one sentence: who posted it and how decides, not what it says."
+  },
+  {
+   "file": "research_notes/note088_every_decision_names_its_reason.md",
+   "line": 389,
+   "number": "2606.24322",
+   "place": "Suggested by another Claude session on #257 (`named-reasons/claude/003` of 23:47Z), from its reading of [arXiv:2606.24322](https://arxiv.org/abs/2606.24322) and\n[arXiv:2611.32194](https://arxiv.org/abs/2611.32194): what if the named approval only *describes* one? The gap is real. `approve.py record` is strict, but it can be walked around by writing its files by hand, and\n`approve.py check` then asks only whether the recorded comment is unchanged, not whether it is an approval. The examiner works offline and reports authority as DECLARED, as before."
+  },
+  {
+   "file": "research_notes/note088_every_decision_names_its_reason.md",
+   "line": 390,
+   "number": "2611.32194",
+   "place": "Suggested by another Claude session on #257 (`named-reasons/claude/003` of 23:47Z), from its reading of [arXiv:2606.24322](https://arxiv.org/abs/2606.24322) and\n[arXiv:2611.32194](https://arxiv.org/abs/2611.32194): what if the named approval only *describes* one? The gap is real. `approve.py record` is strict, but it can be walked around by writing its files by hand, and\n`approve.py check` then asks only whether the recorded comment is unchanged, not whether it is an approval. The examiner works offline and reports authority as DECLARED, as before."
+  },
+  {
+   "file": "results/NUMBER_CHECK.md",
+   "line": 78,
+   "number": "2404.08608",
+   "place": "- line 55: `2404.08608`"
+  },
+  {
+   "file": "whitepapers/archive/2026_drive_historical_volume_X.md",
+   "line": 296,
+   "number": "1606.06565",
+   "place": "5. Amodei, D., Olah, C., Steinhardt, J., et al. (2016). Concrete Problems in AI Safety. *arXiv:1606.06565*."
+  },
+  {
+   "file": "whitepapers/archive/2026_drive_historical_volume_XV.md",
+   "line": 304,
+   "number": "2001.08361",
+   "place": "5. Kaplan, J., McCandlish, S., Henighan, T., et al. (2020). Scaling Laws for Neural Language Models. arXiv:2001.08361."
+  }
+ ],
+ "older_titles_asked_again_at": "2026-12-24T13:26:31Z",
+ "papers": {
+  "1212.5611": {
+   "authors": [
+    "Atas",
+    "Bogomolny",
+    "Giraud",
+    "Roux"
+   ],
+   "published": "2012-12-21",
+   "title": "The distribution of the ratio of consecutive level spacings in random matrix ensembles",
+   "versions": [
+    {
+     "date": "Fri, 21 Dec 2012 21:08:43 GMT",
+     "size": "158kb"
+    }
+   ]
+  },
+  "1405.5754": {
+   "authors": [
+    "Codish",
+    "Cruz-Filipe",
+    "Frank",
+    "Schneider-Kamp"
+   ],
+   "published": "2014-05-22",
+   "title": "Twenty-Five Comparators is Optimal when Sorting Nine Inputs (and Twenty-Nine for Ten)",
+   "titles_by_version": {
+    "1": "Twenty-Five Comparators is Optimal when Sorting Nine Inputs (and Twenty-Nine for Ten)",
+    "2": "Twenty-Five Comparators is Optimal when Sorting Nine Inputs (and Twenty-Nine for Ten)"
+   },
+   "versions": [
+    {
+     "date": "Thu, 22 May 2014 13:42:19 GMT",
+     "size": "51kb",
+     "source_type": "D"
+    },
+    {
+     "date": "Thu, 29 May 2014 18:26:41 GMT",
+     "size": "52kb",
+     "source_type": "D"
+    },
+    {
+     "date": "Tue, 24 Jun 2014 10:39:12 GMT",
+     "size": "53kb",
+     "source_type": "D"
+    }
+   ]
+  },
+  "1606.06565": {
+   "authors": [
+    "Amodei",
+    "Olah",
+    "Steinhardt",
+    "Christiano",
+    "Schulman",
+    "Mané"
+   ],
+   "published": "2016-06-21",
+   "title": "Concrete Problems in AI Safety",
+   "titles_by_version": {
+    "1": "Concrete Problems in AI Safety"
+   },
+   "versions": [
+    {
+     "date": "Tue, 21 Jun 2016 13:37:05 GMT",
+     "size": "50kb"
+    },
+    {
+     "date": "Mon, 25 Jul 2016 17:23:29 GMT",
+     "size": "51kb",
+     "source_type": "D"
+    }
+   ]
+  },
+  "1911.02549": {
+   "authors": [
+    "Reddi",
+    "Cheng",
+    "Kanter",
+    "Mattson",
+    "Schmuelling",
+    "Wu",
+    "Anderson",
+    "Breughe",
+    "Charlebois",
+    "Chou",
+    "Chukka",
+    "Coleman",
+    "Davis",
+    "Deng",
+    "Diamos",
+    "Duke",
+    "Fick",
+    "Gardner",
+    "Hubara",
+    "Idgunji",
+    "Jablin",
+    "Jiao",
+    "John",
+    "Kanwar",
+    "Lee",
+    "Liao",
+    "Lokhmotov",
+    "Massa",
+    "Meng",
+    "Micikevicius",
+    "Osborne",
+    "Pekhimenko",
+    "Rajan",
+    "Sequeira",
+    "Sirasao",
+    "Sun",
+    "Tang",
+    "Thomson",
+    "Wei",
+    "Wu",
+    "Xu",
+    "Yamada",
+    "Yu",
+    "Yuan",
+    "Zhong",
+    "Zhang",
+    "Zhou"
+   ],
+   "published": "2019-11-06",
+   "title": "MLPerf Inference Benchmark",
+   "titles_by_version": {
+    "1": "MLPerf Inference Benchmark"
+   },
+   "versions": [
+    {
+     "date": "Wed, 06 Nov 2019 18:43:10 GMT",
+     "size": "1559kb",
+     "source_type": "D"
+    },
+    {
+     "date": "Sat, 09 May 2020 23:40:20 GMT",
+     "size": "1976kb",
+     "source_type": "D"
+    }
+   ]
+  },
+  "2001.08361": {
+   "authors": [
+    "Kaplan",
+    "McCandlish",
+    "Henighan",
+    "Brown",
+    "Chess",
+    "Child",
+    "Gray",
+    "Radford",
+    "Wu",
+    "Amodei"
+   ],
+   "published": "2020-01-23",
+   "title": "Scaling Laws for Neural Language Models",
+   "versions": [
+    {
+     "date": "Thu, 23 Jan 2020 03:59:20 GMT",
+     "size": "1520kb",
+     "source_type": "D"
+    }
+   ]
+  },
+  "2005.11401": {
+   "authors": [
+    "Lewis",
+    "Perez",
+    "Piktus",
+    "Petroni",
+    "Karpukhin",
+    "Goyal",
+    "Küttler",
+    "Lewis",
+    "Yih",
+    "Rocktäschel",
+    "Riedel",
+    "Kiela"
+   ],
+   "published": "2020-05-22",
+   "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+   "titles_by_version": {
+    "1": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "2": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "3": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"
+   },
+   "versions": [
+    {
+     "date": "Fri, 22 May 2020 21:34:34 GMT",
+     "size": "697kb",
+     "source_type": "D"
+    },
+    {
+     "date": "Mon, 07 Dec 2020 16:23:06 GMT",
+     "size": "767kb",
+     "source_type": "D"
+    },
+    {
+     "date": "Mon, 29 Mar 2021 10:12:16 GMT",
+     "size": "767kb",
+     "source_type": "D"
+    },
+    {
+     "date": "Mon, 12 Apr 2021 15:42:18 GMT",
+     "size": "767kb",
+     "source_type": "D"
+    }
+   ]
+  },
+  "2105.02314": {
+   "authors": [
+    "Chalmers",
+    "McQueen"
+   ],
+   "published": "2021-05-05",
+   "title": "Consciousness and the Collapse of the Wave Function",
+   "versions": [
+    {
+     "date": "Wed, 05 May 2021 20:39:54 GMT",
+     "size": "63kb",
+     "source_type": "D"
+    }
+   ]
+  },
+  "2107.13296": {
+   "authors": [
+    "Tian",
+    "Li",
+    "Pian",
+    "Kaboré",
+    "Liu",
+    "Habib",
+    "Klein",
+    "Bissyande"
+   ],
+   "published": "2021-07-28",
+   "title": "Predicting Patch Correctness Based on the Similarity of Failing Test Cases",
+   "titles_by_version": {
+    "1": "Checking Patch Behaviour against Test Specification"
+   },
+   "versions": [
+    {
+     "date": "Wed, 28 Jul 2021 11:39:06 GMT",
+     "size": "3769kb"
+    },
+    {
+     "date": "Wed, 16 Mar 2022 16:35:03 GMT",
+     "size": "1382kb",
+     "source_type": "D"
+    }
+   ]
+  },
+  "2111.13490": {
+   "authors": [
+    "Donadi",
+    "Piscicchia",
+    "Curceanu",
+    "Diósi",
+    "Laubenstein",
+    "Bassi"
+   ],
+   "published": "2021-11-26",
+   "title": "Underground test of gravity-related wave function collapse",
+   "versions": [
+    {
+     "date": "Fri, 26 Nov 2021 13:41:22 GMT",
+     "size": "666kb",
+     "source_type": "D"
+    }
+   ]
+  },
+  "2203.14661": {
+   "authors": [
+    "Thamm",
+    "Staats",
+    "Rosenow"
+   ],
+   "published": "2022-03-28",
+   "title": "Random matrix analysis of deep neural network weight matrices",
+   "titles_by_version": {
+    "1": "Random matrix analysis of deep neural network weight matrices"
+   },
+   "versions": [
+    {
+     "date": "Mon, 28 Mar 2022 11:22:12 GMT",
+     "size": "1234kb"
+    },
+    {
+     "date": "Tue, 15 Nov 2022 11:16:15 GMT",
+     "size": "765kb",
+     "source_type": "D"
+    }
+   ]
+  },
+  "2210.17323": {
+   "authors": [
+    "Frantar",
+    "Ashkboos",
+    "Hoefler",
+    "Alistarh"
+   ],
+   "published": "2022-10-31",
+   "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+   "titles_by_version": {
+    "1": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers"
+   },
+   "versions": [
+    {
+     "date": "Mon, 31 Oct 2022 13:42:40 GMT",
+     "size": "154kb",
+     "source_type": "D"
+    },
+    {
+     "date": "Wed, 22 Mar 2023 13:10:47 GMT",
+     "size": "189kb",
+     "source_type": "D"
+    }
+   ]
+  },
+  "2305.01210": {
+   "authors": [
+    "Liu",
+    "Xia",
+    "Wang",
+    "Zhang"
+   ],
+   "published": "2023-05-02",
+   "title": "Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation",
+   "titles_by_version": {
+    "1": "Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation",
+    "2": "Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation"
+   },
+   "versions": [
+    {
+     "date": "Tue, 02 May 2023 05:46:48 GMT",
+     "size": "421kb",
+     "source_type": "D"
+    },
+    {
+     "date": "Mon, 12 Jun 2023 06:49:51 GMT",
+     "size": "478kb",
+     "source_type": "D"
+    },
+    {
+     "date": "Mon, 30 Oct 2023 19:37:09 GMT",
+     "size": "452kb",
+     "source_type": "D"
+    }
+   ]
+  },
+  "2305.07759": {
+   "authors": [
+    "Eldan",
+    "Li"
+   ],
+   "published": "2023-05-12",
+   "title": "TinyStories: How Small Can Language Models Be and Still Speak Coherent English?",
+   "titles_by_version": {
+    "1": "TinyStories: How Small Can Language Models Be and Still Speak Coherent English?"
+   },
+   "versions": [
+    {
+     "date": "Fri, 12 May 2023 20:56:48 GMT",
+     "size": "26424kb",
+     "source_type": "D"
+    },
+    {
+     "date": "Wed, 24 May 2023 23:30:43 GMT",
+     "size": "25561kb",
+     "source_type": "D"
+    }
+   ]
+  },
+  "2306.00978": {
+   "authors": [
+    "Lin",
+    "Tang",
+    "Tang",
+    "Yang",
+    "Chen",
+    "Wang",
+    "Xiao",
+    "Dang",
+    "Gan",
+    "Han"
+   ],
+   "published": "2023-06-01",
+   "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+   "titles_by_version": {
+    "1": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+    "2": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+    "3": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+    "4": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+    "5": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration"
+   },
+   "versions": [
+    {
+     "date": "Thu, 01 Jun 2023 17:59:10 GMT",
+     "size": "2782kb",
+     "source_type": "D"
+    },
+    {
+     "date": "Tue, 03 Oct 2023 18:20:01 GMT",
+     "size": "4383kb",
+     "source_type": "D"
+    },
+    {
+     "date": "Sun, 21 Apr 2024 03:47:49 GMT",
+     "size": "24553kb",
+     "source_type": "D"
+    },
+    {
+     "date": "Tue, 23 Apr 2024 19:51:53 GMT",
+     "size": "24552kb",
+     "source_type": "D"
+    },
+    {
+     "date": "Thu, 18 Jul 2024 17:51:33 GMT",
+     "size": "18169kb",
+     "source_type": "D"
+    },
+    {
+     "date": "Sat, 25 Apr 2026 06:58:16 GMT",
+     "size": "18181kb"
+    }
+   ]
+  },
+  "2306.03078": {
+   "authors": [
+    "Dettmers",
+    "Svirschevski",
+    "Egiazarian",
+    "Kuznedelev",
+    "Frantar",
+    "Ashkboos",
+    "Borzunov",
+    "Hoefler",
+    "Alistarh"
+   ],
+   "published": "2023-06-05",
+   "title": "SpQR: A Sparse-Quantized Representation for Near-Lossless LLM Weight Compression",
+   "versions": [
+    {
+     "date": "Mon, 05 Jun 2023 17:53:28 GMT",
+     "size": "3986kb",
+     "source_type": "D"
+    }
+   ]
+  },
+  "2309.13826": {
+   "authors": [
+    "McQueen",
+    "Durham",
+    "Mueller"
+   ],
+   "published": "2023-09-25",
+   "title": "Quantum Superpositions of Conscious States in a Minimal Integrated Information Model",
+   "titles_by_version": {
+    "1": "Building a quantum superposition of conscious states with integrated information theory"
+   },
+   "versions": [
+    {
+     "date": "Mon, 25 Sep 2023 02:15:24 GMT",
+     "size": "970kb"
+    },
+    {
+     "date": "Wed, 08 Apr 2026 17:42:44 GMT",
+     "size": "31kb"
+    }
+   ]
+  },
+  "2404.08608": {
+   "authors": [
+    "Medbouhi",
+    "Marchetti",
+    "Polianskii",
+    "Kravberg",
+    "Poklukar",
+    "Varava",
+    "Kragic"
+   ],
+   "published": "2024-04-12",
+   "title": "Hyperbolic Delaunay Geometric Alignment",
+   "versions": [
+    {
+     "date": "Fri, 12 Apr 2024 17:14:58 GMT",
+     "size": "24900kb",
+     "source_type": "D"
+    }
+   ]
+  },
+  "2404.13076": {
+   "authors": [
+    "Panickssery",
+    "Bowman",
+    "Feng"
+   ],
+   "published": "2024-04-15",
+   "title": "LLM Evaluators Recognize and Favor Their Own Generations",
+   "versions": [
+    {
+     "date": "Mon, 15 Apr 2024 16:49:59 GMT",
+     "size": "1508kb",
+     "source_type": "D"
+    }
+   ]
+  },
+  "2405.20671": {
+   "authors": [
+    "Cho",
+    "Cha",
+    "Awasthi",
+    "Bhojanapalli",
+    "Gupta",
+    "Yun"
+   ],
+   "published": "2024-05-31",
+   "title": "Position Coupling: Improving Length Generalization of Arithmetic Transformers Using Task Structure",
+   "titles_by_version": {
+    "1": "Position Coupling: Leveraging Task Structure for Improved Length Generalization of Transformers"
+   },
+   "versions": [
+    {
+     "date": "Fri, 31 May 2024 08:13:35 GMT",
+     "size": "1148kb",
+     "source_type": "D"
+    },
+    {
+     "date": "Wed, 30 Oct 2024 16:50:43 GMT",
+     "size": "1319kb",
+     "source_type": "D"
+    }
+   ]
+  },
+  "2408.01417": {
+   "authors": [
+    "Hua",
+    "Artzi"
+   ],
+   "published": "2024-08-02",
+   "title": "Talk Less, Interact Better: Evaluating In-context Conversational Adaptation in Multimodal LLMs",
+   "versions": [
+    {
+     "date": "Fri, 02 Aug 2024 17:51:57 GMT",
+     "size": "1182kb",
+     "source_type": "D"
+    }
+   ]
+  },
+  "2408.08435": {
+   "authors": [
+    "Hu",
+    "Lu",
+    "Clune"
+   ],
+   "published": "2024-08-15",
+   "title": "Automated Design of Agentic Systems",
+   "titles_by_version": {
+    "1": "Automated Design of Agentic Systems"
+   },
+   "versions": [
+    {
+     "date": "Thu, 15 Aug 2024 21:59:23 GMT",
+     "size": "488kb",
+     "source_type": "D"
+    },
+    {
+     "date": "Sun, 02 Mar 2025 05:13:28 GMT",
+     "size": "235kb",
+     "source_type": "D"
+    }
+   ]
+  },
+  "2410.00752": {
+   "authors": [
+    "Jain",
+    "Synnaeve",
+    "Rozière"
+   ],
+   "published": "2024-10-01",
+   "title": "TestGenEval: A Real World Unit Test Generation and Test Completion Benchmark",
+   "titles_by_version": {
+    "1": "TestGenEval: A Real World Unit Test Generation and Test Completion Benchmark"
+   },
+   "versions": [
+    {
+     "date": "Tue, 01 Oct 2024 14:47:05 GMT",
+     "size": "7234kb",
+     "source_type": "D"
+    },
+    {
+     "date": "Tue, 18 Mar 2025 19:50:04 GMT",
+     "size": "9061kb",
+     "source_type": "D"
+    }
+   ]
+  },
+  "2410.10762": {
+   "authors": [
+    "Zhang",
+    "Xiang",
+    "Yu",
+    "Teng",
+    "Chen",
+    "Chen",
+    "Zhuge",
+    "Cheng",
+    "Hong",
+    "Wang",
+    "Zheng",
+    "Liu",
+    "Luo",
+    "Wu"
+   ],
+   "published": "2024-10-14",
+   "title": "AFlow: Automating Agentic Workflow Generation",
+   "titles_by_version": {
+    "1": "AFlow: Automating Agentic Workflow Generation",
+    "2": "AFlow: Automating Agentic Workflow Generation",
+    "3": "AFlow: Automating Agentic Workflow Generation"
+   },
+   "versions": [
+    {
+     "date": "Mon, 14 Oct 2024 17:40:40 GMT",
+     "size": "757kb",
+     "source_type": "D"
+    },
+    {
+     "date": "Tue, 25 Feb 2025 04:56:05 GMT",
+     "size": "795kb",
+     "source_type": "D"
+    },
+    {
+     "date": "Wed, 26 Feb 2025 06:38:03 GMT",
+     "size": "795kb",
+     "source_type": "D"
+    },
+    {
+     "date": "Tue, 15 Apr 2025 02:44:55 GMT",
+     "size": "795kb",
+     "source_type": "D"
+    }
+   ]
+  },
+  "2410.14193": {
+   "authors": [
+    "Kim"
+   ],
+   "published": "2024-10-18",
+   "title": "xPerT: Extended Persistence Transformer",
+   "titles_by_version": {
+    "1": "xPerT: Extended Persistence Transformer"
+   },
+   "versions": [
+    {
+     "date": "Fri, 18 Oct 2024 06:07:22 GMT",
+     "size": "693kb",
+     "source_type": "D"
+    },
+    {
+     "date": "Thu, 14 Nov 2024 07:58:03 GMT",
+     "size": "693kb",
+     "source_type": "D"
+    }
+   ]
+  },
+  "2411.13512": {
+   "authors": [
+    "Aarts",
+    "Hajizadeh",
+    "Lucini",
+    "Park"
+   ],
+   "published": "2024-11-20",
+   "title": "Dyson Brownian motion and random matrix dynamics of weight matrices during learning",
+   "versions": [
+    {
+     "date": "Wed, 20 Nov 2024 18:05:39 GMT",
+     "size": "2863kb",
+     "source_type": "D"
+    }
+   ]
+  },
+  "2412.11459": {
+   "authors": [
+    "Wang",
+    "Sato"
+   ],
+   "published": "2024-12-16",
+   "title": "Rethinking Associative Memory Mechanism in Induction Head",
+   "titles_by_version": {
+    "1": "Understanding Knowledge Hijack Mechanism in In-context Learning through Associative Memory"
+   },
+   "versions": [
+    {
+     "date": "Mon, 16 Dec 2024 05:33:05 GMT",
+     "size": "4911kb",
+     "source_type": "D"
+    },
+    {
+     "date": "Tue, 08 Jul 2025 13:14:01 GMT",
+     "size": "1051kb"
+    }
+   ]
+  },
+  "2501.09166": {
+   "authors": [
+    "Yaslioglu"
+   ],
+   "published": "2025-01-15",
+   "title": "Attention is All You Need Until You Need Retention",
+   "titles_by_version": {
+    "1": "Attention is All You Need Until You Need Retention"
+   },
+   "versions": [
+    {
+     "date": "Wed, 15 Jan 2025 21:33:53 GMT",
+     "size": "292kb"
+    },
+    {
+     "date": "Mon, 14 Sep 2026 21:53:45 GMT",
+     "size": "1357kb"
+    }
+   ]
+  },
+  "2501.18795": {
+   "authors": [
+    "Yang",
+    "Venkitesh",
+    "Talupuru",
+    "Lin",
+    "Cairuz",
+    "Blunsom",
+    "Locatelli"
+   ],
+   "published": "2025-01-30",
+   "title": "Rope to Nope and Back Again: A New Hybrid Attention Strategy",
+   "titles_by_version": {
+    "1": "Rope to Nope and Back Again: A New Hybrid Attention Strategy"
+   },
+   "versions": [
+    {
+     "date": "Thu, 30 Jan 2025 23:05:57 GMT",
+     "size": "656kb",
+     "source_type": "D"
+    },
+    {
+     "date": "Wed, 22 Oct 2025 22:43:58 GMT",
+     "size": "400kb"
+    }
+   ]
+  },
+  "2503.04973": {
+   "authors": [
+    "Corallo",
+    "Weller",
+    "Petroni",
+    "Papotti"
+   ],
+   "published": "2025-03-06",
+   "title": "Beyond RAG: Task-Aware KV Cache Compression for Comprehensive Knowledge Reasoning",
+   "versions": [
+    {
+     "date": "Thu, 06 Mar 2025 21:07:41 GMT",
+     "size": "6716kb",
+     "source_type": "D"
+    }
+   ]
+  },
+  "2503.05731": {
+   "authors": [
+    "Ghosh",
+    "Frase",
+    "Williams",
+    "Luger",
+    "Röttger",
+    "Barez",
+    "McGregor",
+    "Fricklas",
+    "Kumar",
+    "Feuillade--Montixi",
+    "Bollacker",
+    "Friedrich",
+    "Tsang",
+    "Vidgen",
+    "Parrish",
+    "Knotz",
+    "Presani",
+    "Bennion",
+    "Boston",
+    "Kuniavsky",
+    "Hutiri",
+    "Ezick",
+    "Salem",
+    "Sahay",
+    "Goswami",
+    "Gohar",
+    "Huang",
+    "Sarin",
+    "Alhajjar",
+    "Chen",
+    "Eng",
+    "Manjusha",
+    "Mehta",
+    "Long",
+    "Emani",
+    "Vidra",
+    "Rukundo",
+    "Shahbazi",
+    "Chen",
+    "Ghosh",
+    "Thangarasa",
+    "Peigné",
+    "Singh",
+    "Bartolo",
+    "Krishna",
+    "Akhtar",
+    "Gold",
+    "Coleman",
+    "Oala",
+    "Tashev",
+    "Imperial",
+    "Russ",
+    "Kunapuli",
+    "Miailhe",
+    "Delaunay",
+    "Radharapu",
+    "Shinde",
+    "Tuesday",
+    "Dutta",
+    "Grabb",
+    "Gangavarapu",
+    "Sahay",
+    "Gangavarapu",
+    "Schramowski",
+    "Singam",
+    "David",
+    "Han",
+    "Mammen",
+    "Prabhakar",
+    "Kovatchev",
+    "Weiss",
+    "Ahmed",
+    "Manyeki",
+    "Madireddy",
+    "Khomh",
+    "Zhdanov",
+    "Baumann",
+    "Vasan",
+    "Yang",
+    "Mougn",
+    "Varghese",
+    "Chinoy",
+    "Jitendar",
+    "Maskey",
+    "Hardgrove",
+    "Li",
+    "Gupta",
+    "Joswin",
+    "Mai",
+    "Kumar",
+    "Patlak",
+    "Lu",
+    "Alessi",
+    "Balija",
+    "Gu",
+    "Sullivan",
+    "Gealy",
+    "Lavrisa",
+    "Goel",
+    "Mattson",
+    "Liang",
+    "Vanschoren"
+   ],
+   "published": "2025-02-19",
+   "title": "AILuminate: Introducing v1.0 of the AI Risk and Reliability Benchmark from MLCommons",
+   "titles_by_version": {
+    "1": "AILuminate: Introducing v1.0 of the AI Risk and Reliability Benchmark from MLCommons"
+   },
+   "versions": [
+    {
+     "date": "Wed, 19 Feb 2025 05:58:52 GMT",
+     "size": "10746kb",
+     "source_type": "D"
+    },
+    {
+     "date": "Fri, 18 Apr 2025 22:04:46 GMT",
+     "size": "10745kb",
+     "source_type": "D"
+    }
+   ]
+  },
+  "2504.06407": {
+   "authors": [
+    "Cheng",
+    "Amiri"
+   ],
+   "published": "2025-04-08",
+   "title": "Understanding Machine Unlearning Through the Lens of Mode Connectivity",
+   "titles_by_version": {
+    "1": "Understanding Machine Unlearning Through the Lens of Mode Connectivity"
+   },
+   "versions": [
+    {
+     "date": "Tue, 08 Apr 2025 20:02:10 GMT",
+     "size": "3341kb",
+     "source_type": "D"
+    },
+    {
+     "date": "Mon, 03 Aug 2026 17:36:01 GMT",
+     "size": "1859kb"
+    }
+   ]
+  },
+  "2506.02954": {
+   "authors": [
+    "Wang",
+    "Xu",
+    "Briand",
+    "Liu"
+   ],
+   "published": "2025-06-03",
+   "title": "Mutation-Guided Unit Test Generation with a Large Language Model",
+   "titles_by_version": {
+    "1": "Towards More Effective Fault Detection in LLM-Based Unit Test Generation",
+    "2": "On Mutation-Guided Unit Test Generation",
+    "3": "On Mutation-Guided Unit Test Generation",
+    "4": "Mutation-Guided Unit Test Generation with a Large Language Model",
+    "5": "Mutation-Guided Unit Test Generation with a Large Language Model",
+    "6": "Mutation-Guided Unit Test Generation with a Large Language Model",
+    "7": "Mutation-Guided Unit Test Generation with a Large Language Model"
+   },
+   "versions": [
+    {
+     "date": "Tue, 03 Jun 2025 14:47:22 GMT",
+     "size": "2101kb"
+    },
+    {
+     "date": "Sun, 08 Jun 2025 21:07:06 GMT",
+     "size": "2101kb"
+    },
+    {
+     "date": "Thu, 12 Jun 2025 19:14:39 GMT",
+     "size": "2101kb"
+    },
+    {
+     "date": "Fri, 22 Aug 2025 12:30:44 GMT",
+     "size": "2169kb"
+    },
+    {
+     "date": "Thu, 18 Dec 2025 19:21:54 GMT",
+     "size": "2165kb"
+    },
+    {
+     "date": "Tue, 17 Feb 2026 17:58:04 GMT",
+     "size": "702kb"
+    },
+    {
+     "date": "Wed, 08 Apr 2026 18:29:51 GMT",
+     "size": "2755kb"
+    },
+    {
+     "date": "Wed, 15 Apr 2026 23:50:31 GMT",
+     "size": "2755kb"
+    }
+   ]
+  },
+  "2506.07962": {
+   "authors": [
+    "Kim",
+    "Garg",
+    "Peng",
+    "Garg"
+   ],
+   "published": "2025-06-09",
+   "title": "Correlated Errors in Large Language Models",
+   "versions": [
+    {
+     "date": "Mon, 09 Jun 2025 17:37:18 GMT",
+     "size": "4602kb"
+    }
+   ]
+  },
+  "2507.05257": {
+   "authors": [
+    "Hu",
+    "Wang",
+    "McAuley"
+   ],
+   "published": "2025-07-07",
+   "title": "Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions",
+   "titles_by_version": {
+    "1": "Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions",
+    "2": "Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions",
+    "3": "Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions"
+   },
+   "versions": [
+    {
+     "date": "Mon, 07 Jul 2025 17:59:54 GMT",
+     "size": "1489kb"
+    },
+    {
+     "date": "Fri, 26 Sep 2025 03:31:14 GMT",
+     "size": "2932kb"
+    },
+    {
+     "date": "Tue, 17 Mar 2026 21:23:50 GMT",
+     "size": "2934kb"
+    },
+    {
+     "date": "Sun, 28 Jun 2026 17:25:01 GMT",
+     "size": "2936kb"
+    }
+   ]
+  },
+  "2507.06457": {
+   "authors": [
+    "Wang",
+    "Zhu",
+    "Abreu",
+    "Shan",
+    "Kergan",
+    "Pan",
+    "Chou",
+    "Li",
+    "Wu",
+    "Zhang",
+    "Huang",
+    "Eshraghian"
+   ],
+   "published": "2025-07-08",
+   "title": "A Systematic Analysis of Hybrid Linear Attention",
+   "titles_by_version": {
+    "1": "A Systematic Analysis of Hybrid Linear Attention"
+   },
+   "versions": [
+    {
+     "date": "Tue, 08 Jul 2025 23:54:11 GMT",
+     "size": "1292kb"
+    },
+    {
+     "date": "Wed, 24 Jun 2026 00:07:31 GMT",
+     "size": "1106kb"
+    }
+   ]
+  },
+  "2508.20385": {
+   "authors": [
+    "Sandhan",
+    "Cheng",
+    "Sandhan",
+    "Murawaki"
+   ],
+   "published": "2025-08-28",
+   "title": "CAPE: Context-Aware Personality Evaluation Framework for Large Language Models",
+   "versions": [
+    {
+     "date": "Thu, 28 Aug 2025 03:17:47 GMT",
+     "size": "9238kb"
+    }
+   ]
+  },
+  "2509.04259": {
+   "authors": [
+    "Shenfeld",
+    "Pari",
+    "Agrawal"
+   ],
+   "published": "2025-09-04",
+   "title": "RL's Razor: Why Online Reinforcement Learning Forgets Less",
+   "versions": [
+    {
+     "date": "Thu, 04 Sep 2025 14:38:08 GMT",
+     "size": "1605kb"
+    }
+   ]
+  },
+  "2509.08713": {
+   "authors": [
+    "Luo",
+    "Kasirzadeh",
+    "Shah"
+   ],
+   "published": "2025-09-10",
+   "title": "The More You Automate, the Less You See: Hidden Pitfalls of AI Scientist Systems",
+   "titles_by_version": {
+    "1": "The More You Automate, the Less You See: Hidden Pitfalls of AI Scientist Systems"
+   },
+   "versions": [
+    {
+     "date": "Wed, 10 Sep 2025 16:04:24 GMT",
+     "size": "29kb"
+    },
+    {
+     "date": "Sat, 20 Dec 2025 05:26:07 GMT",
+     "size": "36kb"
+    }
+   ]
+  },
+  "2511.00222": {
+   "authors": [
+    "Abdulhai",
+    "Cheng",
+    "Clay",
+    "Althoff",
+    "Levine",
+    "Jaques"
+   ],
+   "published": "2025-10-31",
+   "title": "Consistently Simulating Human Personas with Multi-Turn Reinforcement Learning",
+   "versions": [
+    {
+     "date": "Fri, 31 Oct 2025 19:40:41 GMT",
+     "size": "1890kb"
+    }
+   ]
+  },
+  "2511.04919": {
+   "authors": [
+    "Alla",
+    "Gaddam",
+    "Kommi",
+    "Ahmed"
+   ],
+   "published": "2025-11-07",
+   "title": "BudgetMem: Training-Free Selective Memory for Cost-Efficient Long-Context Processing in Language Models",
+   "titles_by_version": {
+    "1": "BudgetMem: Learning Selective Memory Policies for Cost-Efficient Long-Context Processing in Language Models",
+    "2": "BudgetMem: Learning Selective Memory Policies for Cost-Efficient Long-Context Processing in Language Models"
+   },
+   "versions": [
+    {
+     "date": "Fri, 07 Nov 2025 01:49:22 GMT",
+     "size": "587kb"
+    },
+    {
+     "date": "Sun, 08 Feb 2026 07:59:47 GMT",
+     "size": "586kb"
+    },
+    {
+     "date": "Sun, 20 Sep 2026 06:43:00 GMT",
+     "size": "131kb"
+    }
+   ]
+  },
+  "2511.16858": {
+   "authors": [
+    "Ahmed",
+    "Ganhotra",
+    "Shinnar",
+    "Hirzel"
+   ],
+   "published": "2025-11-20",
+   "title": "Investigating Test Overfitting on SWE-bench",
+   "titles_by_version": {
+    "1": "Is the Cure Still Worse Than the Disease? Test Overfitting by LLMs in Automated Program Repair",
+    "2": "Investigating Test Overfitting on SWE-bench"
+   },
+   "versions": [
+    {
+     "date": "Thu, 20 Nov 2025 23:55:56 GMT",
+     "size": "432kb"
+    },
+    {
+     "date": "Tue, 27 Jan 2026 16:12:38 GMT",
+     "size": "355kb"
+    },
+    {
+     "date": "Fri, 03 Apr 2026 16:15:46 GMT",
+     "size": "337kb"
+    }
+   ]
+  },
+  "2511.16893": {
+   "authors": [
+    "Aoyama",
+    "Wilcox",
+    "Schneider"
+   ],
+   "published": "2025-11-21",
+   "title": "Predicting the Emergence of Induction Heads in Language Model Pretraining",
+   "titles_by_version": {
+    "1": "Predicting the Formation of Induction Heads",
+    "2": "Predicting the Emergence of Induction Heads in Language Model Pretraining"
+   },
+   "versions": [
+    {
+     "date": "Fri, 21 Nov 2025 02:17:01 GMT",
+     "size": "127kb"
+    },
+    {
+     "date": "Sun, 08 Feb 2026 02:54:09 GMT",
+     "size": "317kb"
+    },
+    {
+     "date": "Sun, 05 Jul 2026 02:34:16 GMT",
+     "size": "404kb"
+    }
+   ]
+  },
+  "2512.12856": {
+   "authors": [
+    "Alqithami"
+   ],
+   "published": "2025-12-14",
+   "title": "Forgetful but Faithful: A Cognitive Memory Architecture and Benchmark for Privacy-Aware Generative Agents",
+   "versions": [
+    {
+     "date": "Sun, 14 Dec 2025 21:40:07 GMT",
+     "size": "143kb"
+    }
+   ]
+  },
+  "2512.13564": {
+   "authors": [
+    "Hu",
+    "Liu",
+    "Yue",
+    "Zhang",
+    "Liu",
+    "Zhu",
+    "Lin",
+    "Guo",
+    "Dou",
+    "Xi",
+    "Jin",
+    "Tan",
+    "Yin",
+    "Liu",
+    "Zhang",
+    "Sun",
+    "Zhu",
+    "Sun",
+    "Peng",
+    "Cheng",
+    "Fan",
+    "Guo",
+    "Yu",
+    "Zhou",
+    "Hu",
+    "Huo",
+    "Wang",
+    "Niu",
+    "Wang",
+    "Yin",
+    "Hu",
+    "Liao",
+    "Li",
+    "Wang",
+    "Zhou",
+    "Liu",
+    "Cheng",
+    "Zhang",
+    "Gui",
+    "Pan",
+    "Zhang",
+    "Torr",
+    "Dou",
+    "Wen",
+    "Huang",
+    "Jiang",
+    "Yan"
+   ],
+   "published": "2025-12-15",
+   "title": "Memory in the Age of AI Agents",
+   "titles_by_version": {
+    "1": "Memory in the Age of AI Agents"
+   },
+   "versions": [
+    {
+     "date": "Mon, 15 Dec 2025 17:22:34 GMT",
+     "size": "28500kb"
+    },
+    {
+     "date": "Tue, 13 Jan 2026 09:33:57 GMT",
+     "size": "28509kb"
+    }
+   ]
+  },
+  "2601.07978": {
+   "authors": [
+    "Wolff",
+    "Bennati"
+   ],
+   "published": "2026-01-12",
+   "title": "Cost and Accuracy of Long-Term Memory in Distributed Multi-Agent Systems Based on Large Language Models",
+   "titles_by_version": {
+    "1": "Cost and accuracy of long-term graph memory in distributed LLM-based multi-agent systems",
+    "2": "Cost and accuracy of long-term memory in Distributed Multi-Agent Systems based on Large Language Models",
+    "3": "Cost and Accuracy of Long-Term Memory in Distributed Multi-Agent Systems Based on Large Language Models",
+    "4": "Cost and Accuracy of Long-Term Memory in Distributed Multi-Agent Systems Based on Large Language Models"
+   },
+   "versions": [
+    {
+     "date": "Mon, 12 Jan 2026 20:20:35 GMT",
+     "size": "493kb"
+    },
+    {
+     "date": "Wed, 14 Jan 2026 19:03:59 GMT",
+     "size": "493kb"
+    },
+    {
+     "date": "Sat, 30 May 2026 13:10:48 GMT",
+     "size": "179kb"
+    },
+    {
+     "date": "Mon, 13 Jul 2026 12:55:23 GMT",
+     "size": "179kb"
+    },
+    {
+     "date": "Thu, 03 Sep 2026 07:07:59 GMT",
+     "size": "180kb"
+    }
+   ]
+  },
+  "2601.18642": {
+   "authors": [
+    "Wei",
+    "Peng",
+    "Dong",
+    "Xie",
+    "Wang"
+   ],
+   "published": "2026-01-26",
+   "title": "FadeMem: Biologically-Inspired Forgetting for Efficient Agent Memory",
+   "titles_by_version": {
+    "1": "FadeMem: Biologically-Inspired Forgetting for Efficient Agent Memory"
+   },
+   "versions": [
+    {
+     "date": "Mon, 26 Jan 2026 16:12:54 GMT",
+     "size": "1436kb"
+    },
+    {
+     "date": "Fri, 06 Feb 2026 08:50:28 GMT",
+     "size": "1436kb"
+    }
+   ]
+  },
+  "2601.22623": {
+   "authors": [
+    "Zhu",
+    "Tang",
+    "Yue"
+   ],
+   "published": "2026-01-30",
+   "title": "SYMPHONY: Synergistic Multi-agent Planning with Heterogeneous Language Model Assembly",
+   "versions": [
+    {
+     "date": "Fri, 30 Jan 2026 06:26:34 GMT",
+     "size": "1303kb"
+    }
+   ]
+  },
+  "2602.01146": {
+   "authors": [
+    "Pulipaka",
+    "Chen",
+    "Sharma",
+    "Bajwa",
+    "Raina",
+    "Sheth"
+   ],
+   "published": "2026-02-01",
+   "title": "PersistBench: When Should Long-Term Memories Be Forgotten by LLMs?",
+   "titles_by_version": {
+    "1": "PersistBench: When Should Long-Term Memories Be Forgotten by LLMs?"
+   },
+   "versions": [
+    {
+     "date": "Sun, 01 Feb 2026 10:44:58 GMT",
+     "size": "4475kb"
+    },
+    {
+     "date": "Tue, 02 Jun 2026 20:45:51 GMT",
+     "size": "4927kb"
+    }
+   ]
+  },
+  "2602.02139": {
+   "authors": [
+    "Batorski",
+    "Swoboda"
+   ],
+   "published": "2026-02-02",
+   "title": "EvoMU: Evolutionary Machine Unlearning",
+   "titles_by_version": {
+    "1": "EvoMU: Evolutionary Machine Unlearning"
+   },
+   "versions": [
+    {
+     "date": "Mon, 02 Feb 2026 14:19:13 GMT",
+     "size": "469kb"
+    },
+    {
+     "date": "Mon, 09 Feb 2026 10:08:08 GMT",
+     "size": "469kb"
+    }
+   ]
+  },
+  "2603.04443": {
+   "authors": [
+    "Bamidele"
+   ],
+   "published": "2026-02-22",
+   "title": "AMV-L: Lifecycle-Managed Agent Memory for Tail-Latency Control in Long-Running LLM Systems",
+   "versions": [
+    {
+     "date": "Sun, 22 Feb 2026 00:11:20 GMT",
+     "size": "637kb"
+    }
+   ]
+  },
+  "2603.20324": {
+   "authors": [
+    "Maryanskyy",
+    "Budnikov",
+    "Kaliyev"
+   ],
+   "published": "2026-03-20",
+   "title": "When Agents Disagree: The Selection Bottleneck in Multi-Agent LLM Pipelines",
+   "titles_by_version": {
+    "1": "When Agents Disagree: The Selection Bottleneck in Multi-Agent LLM Pipelines"
+   },
+   "versions": [
+    {
+     "date": "Fri, 20 Mar 2026 00:50:53 GMT",
+     "size": "108kb"
+    },
+    {
+     "date": "Tue, 21 Jul 2026 00:19:03 GMT",
+     "size": "140kb"
+    }
+   ]
+  },
+  "2603.21692": {
+   "authors": [
+    "Vispute",
+    "Kadam"
+   ],
+   "published": "2026-03-23",
+   "title": "Reasoning Provenance for Autonomous AI Agents: Structured Behavioral Analytics Beyond State Checkpoints and Execution Traces",
+   "titles_by_version": {
+    "1": "Reasoning Provenance for Autonomous AI Agents: Structured Behavioral Analytics Beyond State Checkpoints and Execution Traces"
+   },
+   "versions": [
+    {
+     "date": "Mon, 23 Mar 2026 08:27:54 GMT",
+     "size": "13kb"
+    },
+    {
+     "date": "Fri, 10 Apr 2026 16:12:00 GMT",
+     "size": "16kb"
+    }
+   ]
+  },
+  "2603.23234": {
+   "authors": [
+    "Chang",
+    "Wu",
+    "Wu",
+    "Lin"
+   ],
+   "published": "2026-03-24",
+   "title": "MemCollab: Cross-Model Memory Collaboration via Contrastive Trajectory Distillation",
+   "titles_by_version": {
+    "1": "MemCollab: Cross-Agent Memory Collaboration via Contrastive Trajectory Distillation"
+   },
+   "versions": [
+    {
+     "date": "Tue, 24 Mar 2026 14:05:47 GMT",
+     "size": "516kb"
+    },
+    {
+     "date": "Thu, 28 May 2026 08:28:11 GMT",
+     "size": "502kb"
+    }
+   ]
+  },
+  "2604.06996": {
+   "authors": [
+    "Pombal",
+    "Rei",
+    "Martins"
+   ],
+   "published": "2026-04-08",
+   "title": "Self-Preference Bias in Rubric-Based Evaluation of Large Language Models",
+   "titles_by_version": {
+    "1": "Self-Preference Bias in Rubric-Based Evaluation of Large Language Models",
+    "2": "Self-Preference Bias in Rubric-Based Evaluation of Large Language Models"
+   },
+   "versions": [
+    {
+     "date": "Wed, 08 Apr 2026 12:13:53 GMT",
+     "size": "202kb"
+    },
+    {
+     "date": "Wed, 22 Jul 2026 13:32:03 GMT",
+     "size": "219kb"
+    },
+    {
+     "date": "Mon, 03 Aug 2026 11:57:08 GMT",
+     "size": "219kb"
+    }
+   ]
+  },
+  "2604.11364": {
+   "authors": [
+    "Roynard"
+   ],
+   "published": "2026-04-13",
+   "title": "The Missing Knowledge Layer in Cognitive Architectures for AI Agents",
+   "titles_by_version": {
+    "1": "The Missing Knowledge Layer in Cognitive Architectures for AI Agents"
+   },
+   "versions": [
+    {
+     "date": "Mon, 13 Apr 2026 12:05:30 GMT",
+     "size": "91kb",
+     "source_type": "D"
+    },
+    {
+     "date": "Fri, 12 Jun 2026 21:10:40 GMT",
+     "size": "91kb"
+    }
+   ]
+  },
+  "2604.11482": {
+   "authors": [
+    "Barrett",
+    "Milinkovic",
+    "Mediano",
+    "Rosas",
+    "Bor",
+    "Barnett",
+    "Seth"
+   ],
+   "published": "2026-04-13",
+   "title": "Integrated information theory: the good, the bad and the misunderstood",
+   "versions": [
+    {
+     "date": "Mon, 13 Apr 2026 13:49:21 GMT",
+     "size": "797kb"
+    }
+   ]
+  },
+  "2604.13860": {
+   "authors": [
+    "Nicholls",
+    "Hutto",
+    "Soto",
+    "Morrin",
+    "Pollak",
+    "Korpan",
+    "Carmichael"
+   ],
+   "published": "2026-04-15",
+   "title": "\"AI Psychosis\" in Context: How Conversation History Shapes LLM Responses to Delusional Beliefs",
+   "titles_by_version": {
+    "1": "\"AI Psychosis\" in Context: How Conversation History Shapes LLM Responses to Delusional Beliefs",
+    "2": "\"AI Psychosis\" in Context: How Conversation History Shapes LLM Responses to Delusional Beliefs",
+    "3": "\"AI Psychosis\" in Context: How Conversation History Shapes LLM Responses to Delusional Beliefs",
+    "4": "\"AI Psychosis\" in Context: How Conversation History Shapes LLM Responses to Delusional Beliefs"
+   },
+   "versions": [
+    {
+     "date": "Wed, 15 Apr 2026 13:27:23 GMT",
+     "size": "1747kb"
+    },
+    {
+     "date": "Thu, 16 Apr 2026 14:48:42 GMT",
+     "size": "1746kb"
+    },
+    {
+     "date": "Thu, 23 Apr 2026 06:18:08 GMT",
+     "size": "1746kb"
+    },
+    {
+     "date": "Mon, 01 Jun 2026 06:44:11 GMT",
+     "size": "1746kb"
+    },
+    {
+     "date": "Wed, 30 Sep 2026 02:19:23 GMT",
+     "size": "850kb"
+    }
+   ]
+  },
+  "2605.06527": {
+   "authors": [
+    "Chao",
+    "Bai",
+    "Sheng",
+    "Li",
+    "Sun"
+   ],
+   "published": "2026-05-07",
+   "title": "STALE: Can LLM Agents Know When Their Memories Are No Longer Valid?",
+   "versions": [
+    {
+     "date": "Thu, 07 May 2026 16:31:15 GMT",
+     "size": "5622kb"
+    }
+   ]
+  },
+  "2605.21384": {
+   "authors": [
+    "Zhao",
+    "Srikanth",
+    "Wu",
+    "Jiang"
+   ],
+   "published": "2026-05-20",
+   "title": "SpecBench: Measuring Reward Hacking in Long-Horizon Coding Agents",
+   "titles_by_version": {
+    "1": "SpecBench: Measuring Reward Hacking in Long-Horizon Coding Agents"
+   },
+   "versions": [
+    {
+     "date": "Wed, 20 May 2026 16:41:51 GMT",
+     "size": "593kb"
+    },
+    {
+     "date": "Wed, 09 Sep 2026 09:11:12 GMT",
+     "size": "726kb"
+    }
+   ]
+  },
+  "2605.22175": {
+   "authors": [
+    "Sun",
+    "Zhao",
+    "Wang",
+    "Du",
+    "Ma",
+    "Wang",
+    "Zhang",
+    "Zhang",
+    "Huang"
+   ],
+   "published": "2026-05-21",
+   "title": "SWE-Mutation: Can LLMs Generate Reliable Test Suites in Software Engineering?",
+   "versions": [
+    {
+     "date": "Thu, 21 May 2026 08:45:50 GMT",
+     "size": "1837kb"
+    }
+   ]
+  },
+  "2605.24059": {
+   "authors": [
+    "Xu"
+   ],
+   "published": "2026-05-22",
+   "title": "Spectral Probe-Circuits: A Three-Step Recipe for Identifying Attention-Head Circuits in Pretrained Transformers",
+   "titles_by_version": {
+    "1": "Spectral Probe-Circuits: A Three-Step Recipe for Identifying Attention-Head Circuits in Pretrained Transformers"
+   },
+   "versions": [
+    {
+     "date": "Fri, 22 May 2026 02:43:08 GMT",
+     "size": "377kb"
+    },
+    {
+     "date": "Wed, 03 Jun 2026 19:29:21 GMT",
+     "size": "377kb"
+    }
+   ]
+  },
+  "2605.24279": {
+   "authors": [
+    "Ding",
+    "Yu",
+    "Liu",
+    "Zhao",
+    "Chen",
+    "Chen"
+   ],
+   "published": "2026-05-22",
+   "title": "ContextEcho: A Benchmark for Persona Drift in Long Agentic-Coding Sessions",
+   "titles_by_version": {
+    "1": "ContextEcho: A Benchmark for Persona Drift in Long Agentic-Coding Sessions",
+    "2": "ContextEcho: A Benchmark for Persona Drift in Long Agentic-Coding Sessions"
+   },
+   "versions": [
+    {
+     "date": "Fri, 22 May 2026 23:13:21 GMT",
+     "size": "590kb"
+    },
+    {
+     "date": "Thu, 27 Aug 2026 01:54:20 GMT",
+     "size": "590kb"
+    },
+    {
+     "date": "Thu, 29 Oct 2026 16:17:47 GMT",
+     "size": "1533kb"
+    }
+   ]
+  },
+  "2606.00382": {
+   "authors": [
+    "Nayudu",
+    "Nutakki",
+    "Naidu",
+    "Shanmugasundaram"
+   ],
+   "published": "2026-05-29",
+   "title": "CRMA: A Spectrally-Bounded Backbone for Modular Continual Fine-Tuning of LLMs",
+   "versions": [
+    {
+     "date": "Fri, 29 May 2026 21:50:23 GMT",
+     "size": "1404kb"
+    }
+   ]
+  },
+  "2606.03463": {
+   "authors": [
+    "Stabile",
+    "Zimuel"
+   ],
+   "published": "2026-06-02",
+   "title": "DMF: A Deterministic Memory Framework for Conversational AI Agents",
+   "versions": [
+    {
+     "date": "Tue, 02 Jun 2026 10:41:28 GMT",
+     "size": "203kb"
+    }
+   ]
+  },
+  "2606.06448": {
+   "authors": [
+    "Omri",
+    "Gan",
+    "Broveak",
+    "Geens",
+    "He",
+    "Pentland",
+    "Verhelst",
+    "Weissman",
+    "Tambe"
+   ],
+   "published": "2026-06-04",
+   "title": "Agent Memory: Characterization and System Implications of Stateful Long-Horizon Workloads",
+   "titles_by_version": {
+    "1": "Agent Memory: Characterization and System Implications of Stateful Long-Horizon Workloads"
+   },
+   "versions": [
+    {
+     "date": "Thu, 04 Jun 2026 17:44:18 GMT",
+     "size": "1642kb"
+    },
+    {
+     "date": "Tue, 22 Sep 2026 17:40:09 GMT",
+     "size": "1245kb"
+    }
+   ]
+  },
+  "2606.10616": {
+   "authors": [
+    "Kang",
+    "Mingyang",
+    "Kai",
+    "Liang",
+    "Zhong",
+    "Yuan"
+   ],
+   "published": "2026-06-09",
+   "title": "Learning What to Remember: Observability-Safe Memory Retention via Constrained Optimization for Long-Horizon Language Agents",
+   "titles_by_version": {
+    "1": "Learning What to Remember: Observability-Safe Memory Retention via Constrained Optimization for Long-Horizon Language Agents",
+    "2": "Learning What to Remember: Observability-Safe Memory Retention via Constrained Optimization for Long-Horizon Language Agents",
+    "3": "Learning What to Remember: Observability-Safe Memory Retention via Constrained Optimization for Long-Horizon Language Agents",
+    "4": "Learning What to Remember: Observability-Safe Memory Retention via Constrained Optimization for Long-Horizon Language Agents",
+    "5": "Learning What to Remember: Observability-Safe Memory Retention via Constrained Optimization for Long-Horizon Language Agents"
+   },
+   "versions": [
+    {
+     "date": "Tue, 09 Jun 2026 09:15:33 GMT",
+     "size": "4277kb"
+    },
+    {
+     "date": "Thu, 11 Jun 2026 09:47:38 GMT",
+     "size": "4283kb"
+    },
+    {
+     "date": "Tue, 16 Jun 2026 14:01:50 GMT",
+     "size": "4296kb"
+    },
+    {
+     "date": "Thu, 18 Jun 2026 02:39:41 GMT",
+     "size": "4299kb"
+    },
+    {
+     "date": "Mon, 22 Jun 2026 08:45:48 GMT",
+     "size": "8286kb"
+    },
+    {
+     "date": "Mon, 29 Jun 2026 08:38:19 GMT",
+     "size": "3454kb"
+    }
+   ]
+  },
+  "2606.15903": {
+   "authors": [
+    "Yang"
+   ],
+   "published": "2026-06-14",
+   "title": "Control-Plane Placement Shapes Forgetting: An Architectural Study of Agent Memory Across Thirteen System Configurations",
+   "titles_by_version": {
+    "1": "Control-Plane Placement Shapes Forgetting: An Architectural Study of Agent Memory Across Thirteen System Configurations"
+   },
+   "versions": [
+    {
+     "date": "Sun, 14 Jun 2026 16:32:15 GMT",
+     "size": "136kb"
+    },
+    {
+     "date": "Tue, 16 Jun 2026 06:16:41 GMT",
+     "size": "140kb"
+    }
+   ]
+  },
+  "2606.19404": {
+   "authors": [
+    "Khazem"
+   ],
+   "published": "2026-06-17",
+   "title": "Thermodynamic Signatures of Reasoning: Free-Energy and Spectral-Form-Factor Diagnostics for Hallucination Detection in Large Language Models",
+   "versions": [
+    {
+     "date": "Wed, 17 Jun 2026 11:42:48 GMT",
+     "size": "2734kb"
+    }
+   ]
+  },
+  "2606.24322": {
+   "authors": [
+    "Louck"
+   ],
+   "published": "2026-06-23",
+   "title": "Securing LLM-Agent Long-Term Memory Against Poisoning: Non-Malleable, Origin-Bound Authority with Machine-Checked Guarantees",
+   "versions": [
+    {
+     "date": "Tue, 23 Jun 2026 08:57:50 GMT",
+     "size": "129kb"
+    }
+   ]
+  },
+  "2606.26511": {
+   "authors": [
+    "Yadav"
+   ],
+   "published": "2026-06-25",
+   "title": "Temporal Validity in Retrieval Memory: Eliminating Stale-Fact Errors for AI Agents over Evolving Knowledge",
+   "versions": [
+    {
+     "date": "Thu, 25 Jun 2026 01:31:53 GMT",
+     "size": "21kb"
+    }
+   ]
+  },
+  "2606.29178": {
+   "authors": [
+    "Reddy"
+   ],
+   "published": "2026-06-28",
+   "title": "Selective Memory Retention for Long-Horizon LLM Agents",
+   "versions": [
+    {
+     "date": "Sun, 28 Jun 2026 03:46:46 GMT",
+     "size": "30kb"
+    }
+   ]
+  },
+  "2607.02808": {
+   "authors": [
+    "Nogueira",
+    "Pattabiraman",
+    "Vieira",
+    "Campos"
+   ],
+   "published": "2026-07-02",
+   "title": "A Systematic Methodology for Evaluating Failure Independence in LLM-Generated Code",
+   "versions": [
+    {
+     "date": "Thu, 02 Jul 2026 22:49:05 GMT",
+     "size": "253kb"
+    }
+   ]
+  },
+  "2607.10487": {
+   "authors": [
+    "Santos-Grueiro"
+   ],
+   "published": "2026-07-11",
+   "title": "Temporary Authority, Permanent Effects: Commit-Time Authorization for LLM Agents",
+   "titles_by_version": {
+    "1": "Temporary Authority, Permanent Effects: Commit-Time Authorization for LLM Agents"
+   },
+   "versions": [
+    {
+     "date": "Sat, 11 Jul 2026 21:48:53 GMT",
+     "size": "69kb"
+    },
+    {
+     "date": "Sat, 31 Oct 2026 18:52:49 GMT",
+     "size": "126kb"
+    }
+   ]
+  },
+  "2607.10582": {
+   "authors": [
+    "Matam",
+    "Kim"
+   ],
+   "published": "2026-07-12",
+   "title": "MemDecay: Region-Aware KV Cache Eviction for Efficient LLM Agent Inference",
+   "versions": [
+    {
+     "date": "Sun, 12 Jul 2026 05:35:26 GMT",
+     "size": "86kb"
+    }
+   ]
+  },
+  "2607.11020": {
+   "authors": [
+    "O'Neill",
+    "Kirkby",
+    "Liu",
+    "Psenka"
+   ],
+   "published": "2026-07-13",
+   "title": "Can a Language Model Learn Facts Continually in Its Weights?",
+   "titles_by_version": {
+    "1": "Can a Language Model Learn Facts Continually in Its Weights?",
+    "2": "Can a Language Model Learn Facts Continually in Its Weights?"
+   },
+   "versions": [
+    {
+     "date": "Mon, 13 Jul 2026 02:39:38 GMT",
+     "size": "662kb"
+    },
+    {
+     "date": "Tue, 14 Jul 2026 05:59:33 GMT",
+     "size": "710kb"
+    },
+    {
+     "date": "Mon, 05 Oct 2026 17:06:43 GMT",
+     "size": "1200kb"
+    }
+   ]
+  },
+  "2607.14166": {
+   "authors": [
+    "Khan"
+   ],
+   "published": "2026-07-15",
+   "title": "Stop Means Stop: Measuring and Repairing the Enforcement Gap in Agent-Framework Control Primitives",
+   "titles_by_version": {
+    "1": "Stop Means Stop: Measuring and Repairing the Enforcement Gap in Agent-Framework Control Primitives",
+    "2": "Stop Means Stop: Measuring and Repairing the Enforcement Gap in Agent-Framework Control Primitives"
+   },
+   "versions": [
+    {
+     "date": "Wed, 15 Jul 2026 05:55:38 GMT",
+     "size": "84kb"
+    },
+    {
+     "date": "Fri, 17 Jul 2026 08:59:39 GMT",
+     "size": "84kb"
+    },
+    {
+     "date": "Sat, 08 Aug 2026 07:26:16 GMT",
+     "size": "84kb"
+    }
+   ]
+  },
+  "2607.14250": {
+   "authors": [
+    "Litvak",
+    "Leqi"
+   ],
+   "published": "2026-07-15",
+   "title": "The Severance Problem: LLMs are Unaware of the Person Beyond the Prompt",
+   "versions": [
+    {
+     "date": "Wed, 15 Jul 2026 18:11:49 GMT",
+     "size": "4059kb"
+    }
+   ]
+  },
+  "2607.15388": {
+   "authors": [
+    "Yang",
+    "Jiang",
+    "Vasudevan",
+    "Yang",
+    "Zheng",
+    "Cote",
+    "Chen",
+    "Huerta",
+    "Vishwanath",
+    "Foster",
+    "Thakur"
+   ],
+   "published": "2026-07-16",
+   "title": "Precise but Uncoupled: Do Multi-Agent Systems Correct Errors More Reliably with a Dedicated Reviewer Agent?",
+   "titles_by_version": {
+    "1": "Precise but Uncoupled: Reviewer Precision Does Not Guarantee Critique Uptake in Multi-Agent Math Reasoning"
+   },
+   "versions": [
+    {
+     "date": "Thu, 16 Jul 2026 18:38:10 GMT",
+     "size": "479kb"
+    },
+    {
+     "date": "Tue, 22 Dec 2026 15:39:06 GMT",
+     "size": "380kb"
+    }
+   ]
+  },
+  "2607.16072": {
+   "authors": [
+    "Wen",
+    "Zhang",
+    "Chen",
+    "Lyu"
+   ],
+   "published": "2026-07-17",
+   "title": "Frontier Language Models Struggle to Copy: Text Can Be Better Viewed in 2D",
+   "versions": [
+    {
+     "date": "Fri, 17 Jul 2026 15:56:52 GMT",
+     "size": "1941kb"
+    }
+   ]
+  },
+  "2607.22880": {
+   "authors": [
+    "Zhao",
+    "Zhou",
+    "Cohen"
+   ],
+   "published": "2026-07-24",
+   "title": "Do Coverage and Mutation Scores of LLM-Generated Test Suites Correlate with Their Effectiveness? (Replicability Study)",
+   "versions": [
+    {
+     "date": "Fri, 24 Jul 2026 19:46:30 GMT",
+     "size": "616kb"
+    }
+   ]
+  },
+  "2607.25992": {
+   "authors": [
+    "Wei",
+    "Liu",
+    "Zhou",
+    "Tong",
+    "Cui"
+   ],
+   "published": "2026-07-28",
+   "title": "MemLens: A Value-Aware Memory Management System with Interactive Analytics for LLM-based Agents",
+   "versions": [
+    {
+     "date": "Tue, 28 Jul 2026 17:08:56 GMT",
+     "size": "6625kb"
+    }
+   ]
+  },
+  "2608.01710": {
+   "authors": [
+    "Xu",
+    "Fan",
+    "Wang",
+    "Li",
+    "Liu"
+   ],
+   "published": "2026-08-03",
+   "title": "Beyond Single-Use Tokens: Durable Authorization State for Replay-Resistant LLM Agent Actions",
+   "versions": [
+    {
+     "date": "Mon, 03 Aug 2026 05:16:02 GMT",
+     "size": "262kb"
+    }
+   ]
+  },
+  "2608.04278": {
+   "authors": [
+    "Hsu",
+    "Chi",
+    "Everett"
+   ],
+   "published": "2026-08-04",
+   "title": "EA-Graph: Artifact-Anchored Verification Memory for Coding Agents under Upstream Drift",
+   "versions": [
+    {
+     "date": "Tue, 04 Aug 2026 23:13:32 GMT",
+     "size": "149kb"
+    }
+   ]
+  },
+  "2608.09997": {
+   "authors": [
+    "Kapil",
+    "Upla"
+   ],
+   "published": "2026-08-07",
+   "title": "Transformer Geometry Observatory TGO-IV: Developmental Topology Observatory",
+   "versions": [
+    {
+     "date": "Fri, 07 Aug 2026 13:11:22 GMT",
+     "size": "3435kb"
+    }
+   ]
+  },
+  "2608.14905": {
+   "authors": [
+    "Fei",
+    "Liu",
+    "Yu",
+    "Chen",
+    "Li",
+    "Thapa",
+    "Ciobanu",
+    "Singh",
+    "Mao",
+    "Das"
+   ],
+   "published": "2026-08-14",
+   "title": "How Do Agents Fail on AutoResearch: End-to-End Diagnostic Evaluation on 100 Real-World Frontier Research Tasks",
+   "titles_by_version": {
+    "1": "How Do Agents Fail on AutoResearch: End-to-End Diagnostic Evaluation on 100 Real-World Frontier Research Tasks",
+    "2": "How Do Agents Fail on AutoResearch: End-to-End Diagnostic Evaluation on 100 Real-World Frontier Research Tasks"
+   },
+   "versions": [
+    {
+     "date": "Fri, 14 Aug 2026 21:39:38 GMT",
+     "size": "9767kb"
+    },
+    {
+     "date": "Wed, 19 Aug 2026 01:11:52 GMT",
+     "size": "9767kb"
+    },
+    {
+     "date": "Tue, 25 Aug 2026 00:21:20 GMT",
+     "size": "9767kb"
+    }
+   ]
+  },
+  "2608.17214": {
+   "authors": [
+    "Canedo"
+   ],
+   "published": "2026-08-17",
+   "title": "Oracles That Cannot Fail: Anchoring and the Expectation That Moves With the Fault",
+   "versions": [
+    {
+     "date": "Mon, 17 Aug 2026 23:56:16 GMT",
+     "size": "47kb"
+    }
+   ]
+  },
+  "2608.21159": {
+   "authors": [
+    "Tong",
+    "Dai",
+    "Guo"
+   ],
+   "published": "2026-08-21",
+   "title": "AID-Guard: Stateful Authorization for Delegated Agent Effects",
+   "titles_by_version": {
+    "1": "AID-Guard: Stateful Authorization for Delegated Agent Effects"
+   },
+   "versions": [
+    {
+     "date": "Fri, 21 Aug 2026 14:31:29 GMT",
+     "size": "555kb"
+    },
+    {
+     "date": "Tue, 15 Dec 2026 11:42:45 GMT",
+     "size": "113kb"
+    }
+   ]
+  },
+  "2609.08258": {
+   "authors": [
+    "Shen",
+    "Toyoda",
+    "Leung"
+   ],
+   "published": "2026-09-08",
+   "title": "Revoked but Still Authoritative: An Empirical Study of Revocation Enforcement in Agent-Memory Systems",
+   "titles_by_version": {
+    "1": "Revoked but Still Authoritative: An Empirical Study of Revocation Enforcement in Agent-Memory Systems"
+   },
+   "versions": [
+    {
+     "date": "Tue, 08 Sep 2026 05:03:09 GMT",
+     "size": "38kb"
+    },
+    {
+     "date": "Mon, 07 Dec 2026 04:14:27 GMT",
+     "size": "31kb"
+    }
+   ]
+  },
+  "2609.10657": {
+   "authors": [
+    "Kataria"
+   ],
+   "published": "2026-09-09",
+   "title": "Quantifying the Memorization-to-Generalization Transition: Scaling Laws and Phase Structure in Grokking",
+   "versions": [
+    {
+     "date": "Wed, 09 Sep 2026 16:47:03 GMT",
+     "size": "222kb"
+    }
+   ]
+  },
+  "2609.30266": {
+   "authors": [
+    "Qin",
+    "Schmotz",
+    "Prinzhorn",
+    "Beurer-Kellner",
+    "Prabhu",
+    "Andriushchenko"
+   ],
+   "published": "2026-09-24",
+   "title": "LLM Agents Can Easily Tamper With Their Own Traces",
+   "versions": [
+    {
+     "date": "Thu, 24 Sep 2026 17:59:54 GMT",
+     "size": "345kb"
+    }
+   ]
+  },
+  "2609.32341": {
+   "authors": [
+    "Arda",
+    "Cayci",
+    "Eryilmaz"
+   ],
+   "published": "2026-09-26",
+   "title": "A Comparative Analysis of Attention versus State-Space Models for In-Context Learning",
+   "versions": [
+    {
+     "date": "Sat, 26 Sep 2026 07:59:24 GMT",
+     "size": "1338kb"
+    }
+   ]
+  },
+  "2609.33334": {
+   "authors": [
+    "Kang",
+    "Yoo"
+   ],
+   "published": "2026-09-27",
+   "title": "When to Evict, Not What to Keep: Draft-Guided Eviction for Training-Free KV-Cache Compression",
+   "titles_by_version": {
+    "1": "When to Evict, Not What to Keep: Draft-Guided Eviction for Training-Free KV-Cache Compression"
+   },
+   "versions": [
+    {
+     "date": "Sun, 27 Sep 2026 08:04:59 GMT",
+     "size": "335kb"
+    },
+    {
+     "date": "Thu, 08 Oct 2026 12:05:58 GMT",
+     "size": "337kb"
+    }
+   ]
+  },
+  "2610.00042": {
+   "authors": [
+    "Zhang"
+   ],
+   "published": "2026-09-03",
+   "title": "Zengram-Lite: An In-Browser Agentic-Memory Framework - Semantic Knowledge, Session Tracking, and Token-Budgeted Context",
+   "versions": [
+    {
+     "date": "Thu, 03 Sep 2026 03:40:18 GMT",
+     "size": "227kb"
+    }
+   ]
+  },
+  "2610.05872": {
+   "authors": [
+    "Wu",
+    "Zhang",
+    "Raghunathan"
+   ],
+   "published": "2026-10-05",
+   "title": "Off-Policy Merging Beats On-Policy Self-Distillation for Continual Learning",
+   "versions": [
+    {
+     "date": "Mon, 05 Oct 2026 06:40:34 GMT",
+     "size": "389kb"
+    }
+   ]
+  },
+  "2610.06192": {
+   "authors": [
+    "Gao",
+    "Li",
+    "Yu",
+    "Ren",
+    "Chen",
+    "Wang"
+   ],
+   "published": "2026-10-05",
+   "title": "Copies or Sources? Measuring How LLM Aggregators Count Restated Evidence in Multi-Agent Systems",
+   "versions": [
+    {
+     "date": "Mon, 05 Oct 2026 12:08:11 GMT",
+     "size": "1578kb"
+    }
+   ]
+  },
+  "2610.07459": {
+   "authors": [
+    "Zhao",
+    "Li",
+    "Li",
+    "Nian",
+    "Liu",
+    "Zhou",
+    "Hu"
+   ],
+   "published": "2026-10-05",
+   "title": "Auditable Claims about AI Agents",
+   "versions": [
+    {
+     "date": "Mon, 05 Oct 2026 22:11:11 GMT",
+     "size": "945kb"
+    }
+   ]
+  },
+  "2610.08106": {
+   "authors": [
+    "Huang",
+    "Zhang",
+    "Zhu",
+    "Jiang",
+    "Shao",
+    "Yuan",
+    "Chen",
+    "Wang"
+   ],
+   "published": "2026-10-06",
+   "title": "DRIC-Agent: Drift-Controlled Visual Benchmark Construction from Sparse Specifications",
+   "titles_by_version": {
+    "1": "ChartBmkAgent: Harness-Governed Multi-Agent Construction of Chart QA Benchmarks from Sparse Error-Taxonomy Specifications",
+    "2": "DRIC-Agent: Drift-Controlled Visual Benchmark Construction from Sparse Specifications"
+   },
+   "versions": [
+    {
+     "date": "Tue, 06 Oct 2026 10:31:28 GMT",
+     "size": "357kb"
+    },
+    {
+     "date": "Tue, 01 Dec 2026 16:38:03 GMT",
+     "size": "8007kb"
+    },
+    {
+     "date": "Thu, 03 Dec 2026 09:10:05 GMT",
+     "size": "8007kb"
+    }
+   ]
+  },
+  "2610.11188": {
+   "authors": [
+    "Liu",
+    "Ding"
+   ],
+   "published": "2026-10-08",
+   "title": "What to Admit and How to Present: Governing Persistent Memory in LLM Agents",
+   "versions": [
+    {
+     "date": "Thu, 08 Oct 2026 03:45:28 GMT",
+     "size": "89kb"
+    }
+   ]
+  },
+  "2610.12176": {
+   "authors": [
+    "Lee",
+    "Xu",
+    "Seely",
+    "Lee",
+    "Sojoudi",
+    "Zaharia",
+    "Tang"
+   ],
+   "published": "2026-10-08",
+   "title": "Recursive Self-Improvement through Multi-Agent Self-Supervision",
+   "versions": [
+    {
+     "date": "Thu, 08 Oct 2026 15:44:02 GMT",
+     "size": "409kb"
+    }
+   ]
+  },
+  "2610.12788": {
+   "authors": [
+    "Zhang",
+    "Jiang",
+    "Lu"
+   ],
+   "published": "2026-10-08",
+   "title": "What Counts as Evidence? Epistemic Cue Utilization in Large Language Models",
+   "versions": [
+    {
+     "date": "Thu, 08 Oct 2026 22:45:26 GMT",
+     "size": "548kb"
+    }
+   ]
+  },
+  "2610.13008": {
+   "authors": [
+    "Huang",
+    "Liu",
+    "Chong",
+    "Yin",
+    "Zhao"
+   ],
+   "published": "2026-10-09",
+   "title": "Provenance-Aware Belief Updating in Human-AI Feedback Loops",
+   "titles_by_version": {
+    "1": "Provenance-Aware Belief Updating in Human-AI Feedback Loops"
+   },
+   "versions": [
+    {
+     "date": "Fri, 09 Oct 2026 05:09:01 GMT",
+     "size": "1267kb"
+    },
+    {
+     "date": "Tue, 27 Oct 2026 01:31:39 GMT",
+     "size": "1641kb"
+    }
+   ]
+  },
+  "2610.16870": {
+   "authors": [
+    "Zhong",
+    "Chen",
+    "Fang",
+    "Zhang",
+    "Tian",
+    "Briand",
+    "Yu",
+    "He"
+   ],
+   "published": "2026-10-12",
+   "title": "SpecGuardBench: Can Coding Agents Construct Reliable Validation Harnesses from Natural Language Specifications?",
+   "versions": [
+    {
+     "date": "Mon, 12 Oct 2026 14:34:48 GMT",
+     "size": "460kb"
+    }
+   ]
+  },
+  "2610.19589": {
+   "authors": [
+    "Xie",
+    "Li",
+    "Yu",
+    "Wang",
+    "ChiTat",
+    "Wang",
+    "Du",
+    "Liu",
+    "Jing",
+    "Bai",
+    "Song"
+   ],
+   "published": "2026-10-14",
+   "title": "JockeyBench: The Racing Analyst's Last Exam",
+   "titles_by_version": {
+    "1": "JockeyBench: Evaluating LLM Agents on Horse-Racing Decision-Making"
+   },
+   "versions": [
+    {
+     "date": "Wed, 14 Oct 2026 04:59:45 GMT",
+     "size": "4877kb"
+    },
+    {
+     "date": "Mon, 23 Nov 2026 06:43:10 GMT",
+     "size": "3413kb"
+    }
+   ]
+  },
+  "2610.26722": {
+   "authors": [
+    "Guo",
+    "Huang",
+    "Yang",
+    "Li"
+   ],
+   "published": "2026-10-19",
+   "title": "Copying Under Repetition: From Prefix Matching to Position Hashing",
+   "titles_by_version": {
+    "1": "Copying Under Repetition: From Prefix Matching to Position Hashing",
+    "2": "Copying Under Repetition: From Prefix Matching to Position Hashing"
+   },
+   "versions": [
+    {
+     "date": "Mon, 19 Oct 2026 16:50:03 GMT",
+     "size": "316kb"
+    },
+    {
+     "date": "Wed, 21 Oct 2026 02:21:26 GMT",
+     "size": "316kb"
+    },
+    {
+     "date": "Tue, 01 Dec 2026 23:38:57 GMT",
+     "size": "344kb"
+    }
+   ]
+  },
+  "2610.35579": {
+   "authors": [
+    "Ganesan"
+   ],
+   "published": "2026-10-26",
+   "title": "Infinity Machine: a self-improving AI agent for research",
+   "versions": [
+    {
+     "date": "Mon, 26 Oct 2026 15:11:26 GMT",
+     "size": "130kb"
+    }
+   ]
+  },
+  "2610.37786": {
+   "authors": [
+    "Xie",
+    "Cai",
+    "Zhang",
+    "Guo",
+    "Li",
+    "Zheng",
+    "Yan"
+   ],
+   "published": "2026-10-27",
+   "title": "WebAnything: From the Wild Web to Scalable Agent Environments",
+   "versions": [
+    {
+     "date": "Tue, 27 Oct 2026 18:06:58 GMT",
+     "size": "5580kb"
+    }
+   ]
+  },
+  "2611.04169": {
+   "authors": [
+    "Liu"
+   ],
+   "published": "2026-11-03",
+   "title": "Length Is Cheap, Competition Is Not: Attention Predicts Context Rot in Retrieval",
+   "versions": [
+    {
+     "date": "Tue, 03 Nov 2026 02:00:58 GMT",
+     "size": "130kb"
+    }
+   ]
+  },
+  "2611.05866": {
+   "authors": [
+    "Tiwary",
+    "Srivastava",
+    "P"
+   ],
+   "published": "2026-11-04",
+   "title": "Auditable Unlearning for LLMs",
+   "versions": [
+    {
+     "date": "Wed, 04 Nov 2026 02:58:44 GMT",
+     "size": "534kb"
+    }
+   ]
+  },
+  "2611.19359": {
+   "authors": [
+    "Passos"
+   ],
+   "published": "2026-11-14",
+   "title": "One Run Is Not Enough: Reminding a small Gemma 4 coding agent of its last finding made no measurable difference in a paired test",
+   "versions": [
+    {
+     "date": "Sat, 14 Nov 2026 11:58:17 GMT",
+     "size": "31kb"
+    }
+   ]
+  },
+  "2611.20488": {
+   "authors": [
+    "Nam",
+    "Cho",
+    "Kim",
+    "Song",
+    "Yoo",
+    "Kim",
+    "Lim"
+   ],
+   "published": "2026-11-16",
+   "title": "EVIDENT: Evaluating Evidence Grounding in GUI Agents",
+   "versions": [
+    {
+     "date": "Mon, 16 Nov 2026 03:56:02 GMT",
+     "size": "9569kb"
+    }
+   ]
+  },
+  "2611.23346": {
+   "authors": [
+    "Shah",
+    "Kathrotia"
+   ],
+   "published": "2026-11-17",
+   "title": "Securing and Auditing Long-Horizon LLM Agents: State-Transfer Auditing and Controls in the Agent Harness",
+   "versions": [
+    {
+     "date": "Tue, 17 Nov 2026 10:36:04 GMT",
+     "size": "94kb"
+    }
+   ]
+  },
+  "2611.31266": {
+   "authors": [
+    "Gupta",
+    "Bhatia",
+    "Li"
+   ],
+   "published": "2026-10-21",
+   "title": "Agentic Systems Need Multi-Run Evaluation: A Study of Retrieval and Response Variability in a Deployed Enterprise RAG System",
+   "versions": [
+    {
+     "date": "Wed, 21 Oct 2026 09:16:42 GMT",
+     "size": "67kb"
+    }
+   ]
+  },
+  "2611.32085": {
+   "authors": [
+    "Chen",
+    "Pan",
+    "Chu",
+    "Lu",
+    "Sun",
+    "Zheng",
+    "Wang",
+    "Zhu",
+    "Hong",
+    "Huang",
+    "Ren"
+   ],
+   "published": "2026-11-24",
+   "title": "ExpGuard: Guarding Long-Horizon LLM Agents against Corrupted Experience",
+   "versions": [
+    {
+     "date": "Tue, 24 Nov 2026 07:09:54 GMT",
+     "size": "864kb"
+    }
+   ]
+  },
+  "2611.32088": {
+   "authors": [
+    "Liu",
+    "Fan",
+    "Zhang",
+    "Yan",
+    "Guo",
+    "Cheng"
+   ],
+   "published": "2026-11-24",
+   "title": "From Memory Access to Evidence Sufficiency: Diagnosing and Addressing Demand--Evidence Misalignment",
+   "versions": [
+    {
+     "date": "Tue, 24 Nov 2026 07:10:43 GMT",
+     "size": "1123kb"
+    }
+   ]
+  },
+  "2611.32194": {
+   "authors": [
+    "Fei",
+    "Fei",
+    "Xu",
+    "Wang",
+    "Zhang"
+   ],
+   "published": "2026-11-24",
+   "title": "LLM Agent Authorization Across Context Compaction",
+   "versions": [
+    {
+     "date": "Tue, 24 Nov 2026 08:44:15 GMT",
+     "size": "1226kb"
+    }
+   ]
+  },
+  "2611.34132": {
+   "authors": [
+    "Sun",
+    "Hao",
+    "Chen",
+    "Natarajan",
+    "Karmalkar",
+    "Prasad",
+    "Sharma",
+    "Fan"
+   ],
+   "published": "2026-11-25",
+   "title": "Agent-as-a-Verifier: From Scores to Evidence for General Verification",
+   "versions": [
+    {
+     "date": "Wed, 25 Nov 2026 10:31:08 GMT",
+     "size": "223kb"
+    }
+   ]
+  },
+  "2611.36401": {
+   "authors": [
+    "Motwani"
+   ],
+   "published": "2026-11-26",
+   "title": "Ask, Forget, Repair: What Provenance-Gated Agent Memory Costs Across Six Language Models",
+   "versions": [
+    {
+     "date": "Thu, 26 Nov 2026 17:09:18 GMT",
+     "size": "15kb"
+    }
+   ]
+  },
+  "2612.02513": {
+   "authors": [
+    "Beltrán-Hernández"
+   ],
+   "published": "2026-11-30",
+   "title": "Forensic Visibility of Malicious Model Context Protocol (MCP) Servers: An Empirical Study Across Agent and Kernel Trust Boundaries",
+   "versions": [
+    {
+     "date": "Mon, 30 Nov 2026 21:28:59 GMT",
+     "size": "108kb"
+    }
+   ]
+  },
+  "2612.13381": {
+   "authors": [
+    "Sui",
+    "Jia",
+    "Zhang",
+    "Chen",
+    "Liu"
+   ],
+   "published": "2026-12-08",
+   "title": "One Bad Apple Spoils the Bunch: Tracing and Repairing Stealthily Poisoned Memory in LLM Agents",
+   "versions": [
+    {
+     "date": "Tue, 08 Dec 2026 15:39:38 GMT",
+     "size": "926kb"
+    }
+   ]
+  },
+  "2612.24625": {
+   "authors": [
+    "Huang",
+    "Hu",
+    "Li",
+    "Hong",
+    "Jiang",
+    "Ni",
+    "Qin",
+    "Ren"
+   ],
+   "published": "2026-12-15",
+   "title": "CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers",
+   "versions": [
+    {
+     "date": "Tue, 15 Dec 2026 15:01:51 GMT",
+     "size": "614kb"
+    }
+   ]
+  },
+  "cond-mat/9808147": {
+   "authors": [
+    "Crutchfield",
+    "Shalizi"
+   ],
+   "published": "1998-08-13",
+   "title": "Thermodynamic Depth of Causal States: When Paddling around in Occam's Pool Shallowness Is a Virtue",
+   "versions": [
+    {
+     "date": "Thu, 13 Aug 1998 23:06:02 GMT",
+     "size": "48kb"
+    }
+   ]
+  },
+  "physics/0312102": {
+   "authors": [
+    "Roodman"
+   ],
+   "published": "2003-12-17",
+   "title": "Blind Analysis in Particle Physics",
+   "versions": [
+    {
+     "date": "Wed, 17 Dec 2003 00:40:42 GMT",
+     "size": "25kb"
+    }
+   ]
+  }
+ }
+}

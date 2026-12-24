@@ -111,3 +111,8 @@ post. See [Amendment 1](../docs/MEMAUTH-001_AMENDMENT_1.md).
 *Provenance (M13): Claude (Anthropic, Opus 5.5) researched, designed and wrote this note → human validation: not
 performed → human editing/curation: direction by Chad Edward Holland → human responsibility: Chad Edward
 Holland. Review level: direction only.*
+
+**Correction, 2026-12-24 (from [CITE-001](../docs/CITE-001_RESULTS.md)).** "Yang et al." under Known work is wrong. arXiv 2604.13860 is by Nicholls and six others. What the line says about the paper fits it. The same slip stands in
+the registration of MEMAUTH-001, which is frozen and stays as it is.
+
+**Provenance (W9).** Claude (Anthropic, Opus 5.6) checked and corrected at Chad Edward Holland's direction → human validation: not performed → human responsibility: Chad Edward Holland. Review level: direction only.
