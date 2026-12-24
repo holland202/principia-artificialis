@@ -2,7 +2,7 @@ name: SEEDS-001
 # docs/SEEDS-001_PREREG.md. Only the tool is tested here. The study itself, with changed seeds, is run by someone other than its author.
 on:
   pull_request:
-    paths: ['experiments/seeds_001/**', 'experiments/seeds_002/**', 'results/seeds_002/**', 'experiments/seeds_003/**', 'results/seeds_003/**', '.github/workflows/seeds-001.yml']
+    paths: ['experiments/seeds_001/**', 'experiments/seeds_002/**', 'results/seeds_002/**', 'experiments/seeds_003/**', 'results/seeds_003/**', 'experiments/seeds_006/**', 'results/seeds_006/**', 'experiments/seeds_007/**', '.github/workflows/seeds-001.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,4 +32,16 @@ jobs:
       - name: SEEDS-003 - with one recorded verdict flipped, the outcome must break
         run: |
           code=0; python experiments/seeds_003/blind_spot.py --sabotage || code=$?
+          test "$code" -eq 1
+      - name: SEEDS-006 - the stored lines whose words moved give the recorded outcome
+        run: python experiments/seeds_006/words.py
+      - name: SEEDS-006 - with the comparison of words off, the outcome must break
+        run: |
+          code=0; python experiments/seeds_006/words.py --sabotage || code=$?
+          test "$code" -eq 1
+      - name: SEEDS-007 - the three closest calls, run again here
+        run: python experiments/seeds_007/close_calls.py
+      - name: SEEDS-007 - with one arm swapped, the outcome must break
+        run: |
+          code=0; python experiments/seeds_007/close_calls.py --sabotage || code=$?
           test "$code" -eq 1

@@ -1,0 +1,2 @@
+note 088: 127 lines outside the example log; the same words in the same order at 10 of 10 shifts
+note 053, 100 shifts: P1 False (as recorded) in 89; |soft(0.01) - hard| min 0.0008, median 0.0802, max 0.1724; bar 0.05

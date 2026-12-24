@@ -26,6 +26,12 @@ COPIES = [
     ("the count of verdicts is not read", "|(?<=VERDICT  )\\d+ of \\d+", ""),
     ("no verdict counts as the same verdict", 'return "NO VERDICT", ""', 'return "SAME VERDICTS", ""'),
     ("a changed number counts as not random", "if C.compare(record, text, C.LOOSE.get(name, 0)) is None:", "if words(record) == words(text):"),
+    ("words that moved are not noticed", "    if lines:\n", "    if False:\n"),
+    ("words that moved are noticed only without a known verdict", 'if kind in ("SAME VERDICTS", "NO VERDICT") else []', 'if kind == "NO VERDICT" else []'),
+    ("words that moved are noticed only beside a known verdict", 'if kind in ("SAME VERDICTS", "NO VERDICT") else []', 'if kind == "SAME VERDICTS" else []'),
+    ("a number that moved counts as a word", '" ".join(NUMBER.sub(" # ", line).split())', "line"),
+    ("a line that is gone is not noticed", ' + [(x, "(no such line)") for x, _ in a[len(b):]]', ""),
+    ("a new line is not noticed", ' + [("(no such line)", y) for y, _ in b[len(a):]]', ""),
 ]
 
 

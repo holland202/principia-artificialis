@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 WORDS = re.compile(r"\b(NOT AS REGISTERED|NOT as registered|AS REGISTERED|as registered|NOT SUPPORTED|SUPPORTED|HOLDS|FAILS|CONTESTED"
                    r"|True|False|HELD|REFUTED|CONFIRMED|PASS|FAIL|(?<=VERDICT )\d+ of \d+|(?<=VERDICT  )\d+ of \d+|(?<=VERDICT: )\d+/\d+)\b")
 SKIP_LINE = re.compile(r"digest|recorded", re.I)
+NUMBER = re.compile(r"[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
 LIMIT = 600
 
 
@@ -98,6 +99,28 @@ def classify(name, record, code, text, stopped):
     return "VERDICT CHANGED", "%d lines with a verdict in the record, %d now" % (len(a), len(b))
 
 
+def plain(text):
+    """The lines without their numbers: (line, what is left of it)"""
+    return [(line.strip(), " ".join(NUMBER.sub(" # ", line).split())) for line in text.splitlines() if not SKIP_LINE.search(line)]
+
+
+def moved(record, text):
+    """Every line whose words differ from the record, as (record, now). No list of words is used (SEEDS-006)."""
+    a, b = plain(record), plain(text)
+    out = [(x, y) for (x, u), (y, v) in zip(a, b) if u != v]
+    return out + [(x, "(no such line)") for x, _ in a[len(b):]] + [("(no such line)", y) for y, _ in b[len(a):]]
+
+
+def judge(name, record, code, text, stopped):
+    """classify(), but words that moved are never called the same or no verdict: this tool may not know them as a verdict."""
+    kind, show = classify(name, record, code, text, stopped)
+    lines = moved(record, text) if kind in ("SAME VERDICTS", "NO VERDICT") else []
+    if lines:
+        return "WORDS MOVED", "record: %s\n%sshifted: %s\n%s%d such line(s). Read them: is one of them a verdict?" % (
+            lines[0][0][:150], " " * 10, lines[0][1][:150], " " * 10, len(lines))
+    return kind, show
+
+
 def programs(only):
     import check_reference_outputs as C
     records = C.load(os.path.join(ROOT, "results", "reference_outputs"))
@@ -116,7 +139,7 @@ def study(shifts, only, jobs):
             got = list(ex.map(lambda p: run(n, p[1], p[2], ROOT), todo))
         print("\n=== shift %d (%d programs, %.0f s)" % (n, len(todo), time.time() - t))
         for (name, _, _, record), (code, text, stopped, _) in zip(todo, got):
-            kind, show = classify(name, record, code, text, stopped)
+            kind, show = judge(name, record, code, text, stopped)
             table.setdefault(name, []).append(kind)
             codes.setdefault(name, []).append(code)
             print("%s  %-15s exit %s%s" % (name, kind, code, "\n          " + show if show else ""))
@@ -133,6 +156,8 @@ def study(shifts, only, jobs):
             ", ".join("%s (%d of %d)" % (n, c, len(real)) for n, c in changed.items() if c) or "none"))
         blind = [n for n, k in table.items() if any(k[i] == "NO VERDICT" for i in real)]
         print("print other numbers and no verdict that this tool can read: %s" % (", ".join(blind) or "none"))
+        unsure = [n for n, k in table.items() if any(k[i] == "WORDS MOVED" for i in real)]
+        print("words moved that this tool does not know as a verdict, read them: %s" % (", ".join(unsure) or "none"))
         if 0 in shifts:
             quiet = [n for n, c in codes.items() if any(c[i] != c[shifts.index(0)] and table[n][i] not in ("VERDICT CHANGED", "STOPPED") for i in real)]
             print("another exit code than at shift 0 although no verdict changed: %s" % (", ".join(quiet) or "none"))
@@ -145,6 +170,10 @@ MADE_UP = {
     "a wide margin": "import numpy as np\nx = np.random.default_rng(5).normal(size=1000).mean()\nprint('mean %.6f' % x)\nprint('P1 ->', bool(abs(x) < 1))\n",
     "a coin toss in the words of notes 064 and 065": "import numpy as np\nprint('AS REGISTERED' if np.random.default_rng(5).random() < 0.5 else 'NOT AS REGISTERED', ' P1')\n",
     "a coin toss that only the count shows": "import numpy as np\nprint('VERDICT  %d of 10 as registered' % (9 + int(np.random.default_rng(5).random() < 0.5)))\n",
+    "a known verdict that stays and one in unknown words": "import numpy as np\nprint('P1 True')\nprint('P2', 'yes' if np.random.default_rng(5).random() < 0.5 else 'no')\n",
+    "only a verdict in unknown words": "import numpy as np\nprint('P2', 'yes' if np.random.default_rng(5).random() < 0.5 else 'no')\n",
+    "a line that comes": "import numpy as np\nx = np.random.default_rng(5).random()\nprint('P1 True %.9f' % x)\nif x < 0.5: print('warning')\n",
+    "a line that goes": "import numpy as np\nx = np.random.default_rng(5).random()\nprint('P1 True %.9f' % x)\nif x >= 0.5: print('warning')\n",
     "a verdict that stays while a number moves": "import numpy as np\nprint('P1 -> True, %.9f' % np.random.default_rng(5).random())\n",
     "no random numbers": "print('P1 -> True')\n",
     "a crash": "import numpy as np\nr = np.random.default_rng(5)\nprint('P1 -> True')\nif r.bit_generator.state['state']['state'] != 0x%x: raise ValueError('other seed')\n",
@@ -166,10 +195,13 @@ def selftest(shifts=range(1, 21)):
             f.write(source.replace("0x%x", hex(np.random.default_rng(5).bit_generator.state["state"]["state"])))
         plain = subprocess.run([sys.executable, path], capture_output=True, encoding="utf-8")
         zero = run(0, path, [], folder)
-        kinds = [classify("made up", plain.stdout, *run(n, path, [], folder)[:3])[0] for n in shifts]
+        kinds = [judge("made up", plain.stdout, *run(n, path, [], folder)[:3])[0] for n in shifts]
         first = {"a coin toss": "VERDICT CHANGED" in kinds and "SAME VERDICTS" not in kinds, "a wide margin": set(kinds) == {"SAME VERDICTS"},
                  "a coin toss in the words of notes 064 and 065": "VERDICT CHANGED" in kinds, "a coin toss that only the count shows": "VERDICT CHANGED" in kinds,
                  "a verdict that stays while a number moves": set(kinds) == {"SAME VERDICTS"},
+                 "a known verdict that stays and one in unknown words": set(kinds) == {"WORDS MOVED", "NOT RANDOM"},
+                 "only a verdict in unknown words": set(kinds) == {"WORDS MOVED", "NOT RANDOM"},
+                 "a line that comes": set(kinds) == {"WORDS MOVED", "SAME VERDICTS"}, "a line that goes": set(kinds) == {"WORDS MOVED", "SAME VERDICTS"},
                  "no random numbers": set(kinds) == {"NOT RANDOM"}, "a crash": set(kinds) == {"STOPPED"}}.get(what, set(kinds) == {"NO VERDICT"})
         good = first and zero[:2] == (0, plain.stdout) and plain.returncode == 0
         print("  %s %s: %s" % ("ok   " if good else "WRONG", what, ", ".join("%s %d" % (k, kinds.count(k)) for k in sorted(set(kinds)))))
