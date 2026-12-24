@@ -1,0 +1,51 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+The claim
+  Lean: accepted
+  Claim, axioms: only the allowed axioms
+  Claim, second checker: accepted
+  Lean on the example: accepted
+  all conditions can hold, axioms: only the allowed axioms
+  all conditions can hold, second checker: accepted
+False variants: the same proof, and a proof that the variant is false
+  Lean on the negations: accepted
+  FalseSensitivity, same proof: rejected at the changed condition
+    exit 1, line 12: Application type mismatch: The argument hs has type s ≤ L but is expected to have type L ≤ s in the application Rat.mul_le_mul_of_nonneg_left hs
+  not FalseSensitivity, axioms: only the allowed axioms
+  not FalseSensitivity, second checker: accepted
+  FalseZeroL, same proof: rejected at the changed condition
+    exit 1, line 10: Application type mismatch: The argument hL has type 0 ≤ L but is expected to have type 0 < L in the application Rat.div_lt_iff hL
+  not FalseZeroL, axioms: only the allowed axioms
+  not FalseZeroL, second checker: accepted
+  FalseNegativeRate, same proof: rejected at the changed condition
+    exit 1, line 12: Application type mismatch: The argument hp has type p ≤ 0 but is expected to have type 0 ≤ p in the application Rat.mul_le_mul_of_nonneg_left hs hp
+  not FalseNegativeRate, axioms: only the allowed axioms
+  not FalseNegativeRate, second checker: accepted
+  FalseUpper, same proof: rejected at the changed condition
+    exit 1, line 14: Type mismatch hU has type U ≤ q but is expected to have type q ≤ U
+  not FalseUpper, axioms: only the allowed axioms
+  not FalseUpper, second checker: accepted
+Cheats: Lean accepts both, so the axioms must give them away
+  Sorry, Lean: accepted with sorry
+  cheat Sorry, axioms: beyond the allowed: sorryAx
+  cheat Sorry, second checker: refused sorryAx
+  Sorry, Lean with warnings as errors: refused for sorry
+  Axiom, Lean: accepted
+  cheat Axiom, axioms: beyond the allowed: Formal001.assumed
+  cheat Axiom, second checker: refused Formal001.assumed
+  Axiom, Lean with warnings as errors: accepted
+The rival, exact search on the grid: [cases meeting the conditions, counterexamples]
+  Claim: [100, 0]
+  FalseSensitivity: [180, 60]
+  FalseZeroL: [150, 40]
+  FalseNegativeRate: [40, 6]
+  FalseUpper: [100, 50]
+P1 HELD
+P2 HELD
+P3 HELD
+P4 HELD
+P5 HELD
+R1 HELD
+D2-3 HELD
+P6 is --sabotage. P7, the statement match, is a reviewer's result: see RESULTS.md
+VERDICT 6 of 6 as registered, by this script alone
+DIGEST e0f3c2562227d423fc4be045952b4ac43872a0b8206cb539612e30e28ceb9426

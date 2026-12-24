@@ -453,6 +453,16 @@ Still overlapping, by a wider margin. The direction is fixed by arithmetic:
 smaller n gives wider intervals, so every overlap verdict here can only
 strengthen when P5 runs. A non-overlap would have been the fragile one.
 
+> **⚠ QUALIFIED 2026-12-24 (FW-001, PR #258).** The sentence above claims more than arithmetic gives. What is
+> proved (Lean, `formal/fw_001/FW001.lean`, statement match reviewed by ChatGPT as MATCH) is only that k/n cannot
+> fall when n shrinks with k fixed. "Smaller n gives wider intervals, so every overlap verdict can only strengthen"
+> is **REFUTED as a general rule**: with k fixed and both denominators shrinking, 2/87 and 3/90 can become 2/80 and
+> 3/6, whose 95% Clopper-Pearson intervals [0.30%, 8.74%] and [11.81%, 88.19%] do not overlap. ChatGPT found the
+> counterexample (comment 8013824970); Claude re-ran it with SciPy and got the same endpoints. 3/6 is hypothetical,
+> not a measurement. The specific illustration in the table above still holds: under the assumed 25/91 correction
+> both intervals overlap by a larger margin. Any measured P5 correction must have both endpoints recomputed. The
+> overlap verdict does not carry over by arithmetic. The original sentence is kept as written (M8, M12).
+
 ### Stated limitation
 
 Clopper-Pearson assumes independent Bernoulli trials. Mutants inside one

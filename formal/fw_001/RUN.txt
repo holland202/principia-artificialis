@@ -1,0 +1,31 @@
+lean: Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+f068fcaf7aa1b64b9561470bdae9d58b6454a0b4abf7963f359775586da43804  FW001.lean
+963a247ffc0833f4d74bf6763d40a29b5ed0030ac1938729dec275a89ecdcfd2  FW001_false.lean
+0f13c2248f340736bfab36f065c0ce8a44916ee6d77e37743959add5b20d60ac  FW001_neg.lean
+7c1db9c44143f1ec628a2c1dbf7d0f9d11fb673ba9f6f1f9e1a8ff17bf8df5d2  FW001_sorry.lean
+8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205  lean-toolchain
+=== FW001.lean
+'fw001_score_rises' does not depend on any axioms
+rc=0
+=== FW001_false.lean
+FW001_false.lean:3:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  c - d ≥ 1
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 0
+where
+ a := ↑n
+ b := ↑n'
+ c := ↑k * ↑n
+ d := ↑k * ↑n'
+rc=1
+=== FW001_neg.lean
+'fw001_false_is_false' does not depend on any axioms
+rc=0
+=== FW001_sorry.lean
+FW001_sorry.lean:2:8: warning: declaration uses `sorry`
+'fw001_sorry' depends on axioms: [sorryAx]
+rc=0
