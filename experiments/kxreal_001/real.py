@@ -27,7 +27,9 @@ SEEDS = range(10)
 STEPS = 36000
 NOISE = (0.1, 0.03, 0.3)      # the first one is judged
 WAYS = (("PL", "FR"), ("FR", "PL"))
-RECORDED = None
+RECORDED = ([True, True, {"K1": False, "K2": False, "K3": True, "K4": False, "K5": False,
+                          "K7": True, "K8": False}],
+            "deac0c95d216455cd30c8af0c969d65f23cd50879597a7f1da87bebc29c7d452")
 
 
 def spread(Z):
@@ -224,8 +226,6 @@ def main():
     print("DIGEST", digest)
     if sab:
         return 0 if any(outcome[2].values()) else 1
-    if RECORDED is None:
-        print("not pinned yet"); return 0
     return 0 if (outcome, digest) == RECORDED else 1
 
 
