@@ -1,0 +1,78 @@
+$ python3 recheck.py
+recheck of the 2026-11-11 intake note | run 2026-12-25T11:23:28Z | python 3.13.18
+info  AIPOCH HEAD 488585d; newest release tag v1.4.7 -> e7efccf
+info  JuneWayne main now c9ecf76 (unchanged since pin c9ecf76)
+info  article: HTTP 200, 278108 bytes, sha256 6fcb0323ef4e5bc2… (varies per fetch), datePublished 2026-11-09T05:34:19.041Z, dateModified 2026-11-30T19:45:32.341Z
+[OK  ] T-v1.0.6  AIPOCH tag v1.0.6 -> a6c6540  pinned a6c6540
+[OK  ] T-v1.2.1  AIPOCH tag v1.2.1 -> a18fd48  pinned a18fd48
+[OK  ] T-v1.2.2  AIPOCH tag v1.2.2 -> dfb7b59  pinned dfb7b59
+[OK  ] T-v1.4.7  AIPOCH tag v1.4.7 -> e7efccf  pinned e7efccf
+[OK  ] A01  AIPOCH v1.0.6:README.md  expect=present  found=1  'replay checks do not establish scientific validity'
+[OK  ] A02  AIPOCH v1.2.1:README.md  expect=absent   found=0  'replay checks do not establish scientific validity'
+[OK  ] A03  AIPOCH v1.2.1:README.md  expect=present  found=1  '36 of 37 test tasks correctly (97.30% task accuracy)'
+[OK  ] A04  AIPOCH v1.2.1:README.md  expect=present  found=1  'The final tally includes retests.'
+[OK  ] A05  AIPOCH v1.2.1:README.md  expect=present  found=1  'The November 6 tally includes retests and is not a first-pass success rate.'
+[OK  ] A06  AIPOCH v1.2.1:README.md  expect=present  found=1  'DeepSeek Flash'
+[OK  ] A07  AIPOCH v1.2.1:README.md  expect=present  found=1  'official programmatic scorer'
+[OK  ] A08  AIPOCH v1.2.1:README.md  expect=present  found=4  'AstaBench'
+[OK  ] A09  AIPOCH v1.2.1:README.md  expect=present  found=4  'ASI-Bench'
+[OK  ] A10  AIPOCH v1.2.1:README.md  expect=present  found=4  'BiomniBench-DA'
+[OK  ] A11  AIPOCH v1.2.1:README.md  expect=present  found=2  'CORE-Bench-Hard'
+[OK  ] A12  AIPOCH v1.2.1:README.md  expect=present  found=1  'Received verification records describe the sender’s checks, not a rerun on this computer.'
+[OK  ] A13  AIPOCH v1.2.1:docs/known-limitations.md  expect=present  found=1  'Matching replay outputs does not establish sound methods or scientific validity'
+[OK  ] A14  AIPOCH v1.2.1:LICENSE  expect=present  found=4  'Apache License'
+[OK  ] A15  AIPOCH v1.2.1:LICENSE  expect=present  found=1  'Version 2.0, January 2004'
+[OK  ] A16  AIPOCH v1.2.2:README.md  expect=absent   found=0  '36 of 37 test tasks correctly (97.30% task accuracy)'
+[OK  ] A17  AIPOCH v1.2.2:README.md  expect=present  found=1  '**36/37** tasks correct (97.30%, including retests)'
+[OK  ] A18  AIPOCH v1.2.2:README.md  expect=absent   found=0  'not a rerun on this computer'
+[OK  ] A19  AIPOCH v1.2.2:README.md  expect=present  found=1  'They were not rerun for this release.'
+[OK  ] A20  AIPOCH v1.4.7:README.md  expect=present  found=1  '**36/37** tasks correct (97.30%, including retests)'
+[OK  ] A21  AIPOCH v1.4.7:README.md  expect=present  found=1  'Verification records describe the sender’s checks.'
+[OK  ] A22  AIPOCH v1.4.7:README.md  expect=absent   found=0  'not a rerun on this computer'
+[OK  ] A23  AIPOCH v1.4.7:docs/known-limitations.md  expect=present  found=1  'Matching replay outputs does not establish sound methods or scientific validity'
+[OK  ] A24  AIPOCH v1.4.7:LICENSE  expect=present  found=4  'Apache License'
+[OK  ] ANC  AIPOCH v1.2.1:README.md  expect=absent   found=0  '36 of 38 test tasks correctly (97.30% task accuracy)'
+[OK  ] J01  JW c9ecf76: no LICENSE/LICENCE/COPYING/NOTICE file among 78 files  found=[]
+[OK  ] J02  JW c9ecf76:README.md  expect=absent   found=0  'licen'
+[OK  ] J03  JW c9ecf76:pyproject.toml  expect=absent   found=0  'licen'
+[OK  ] J04  JW c9ecf76: no SPDX-License-Identifier in any file  hits=[]
+[OK  ] J05  JW c9ecf76:README.md  expect=present  found=1  '8 ways of selecting training data from FIPI'
+[OK  ] J06  JW c9ecf76:README.md  expect=present  found=1  'fine-tune Qwen2.5-7B-Instruct on 256 pairs'
+[OK  ] J07  JW c9ecf76:README.md  expect=present  found=1  'I will not be open-sourcing the synthetic office prompt dataset due to privacy concerns'
+[OK  ] J08  JW c9ecf76:scripts/curation/configs/config_qwen7b.json  expect=present  found=1  '"rank": 16'
+[OK  ] J09  JW c9ecf76:scripts/curation/configs/config_qwen7b.json  expect=present  found=1  '"alpha": 32'
+[OK  ] J10  JW c9ecf76:scripts/curation/configs/config_qwen7b.json  expect=present  found=1  '"selected_pairs": 256'
+[OK  ] J13  JW c9ecf76:README.md  expect=present  found=1  'releases/download/jlens-qwen25-7b-v1/'
+[OK  ] J11  JW tag jlens-qwen25-7b-v1 -> 652cb25  pinned 652cb25
+[OK  ] J12  JW 652cb25 (tag jlens-qwen25-7b-v1): no licence-named file  found=[]
+[OK  ] H01  article HTTP status 200
+[OK  ] H02  article datePublished 2026-11-09T05:34:19.041Z starts 2026-11-09
+[OK  ] H03  article text  expect=present  found=2  'Actionable Interpretability: Curating Effective Prompt Injection "Exams" for Fine-Tuning SLMs'
+[OK  ] H04  article text  expect=present  found=1  'Ethan Cao'
+[OK  ] H05  article text  expect=present  found=1  'Rank 16'
+[OK  ] H06  article text  expect=present  found=1  'alpha 32'
+[OK  ] H07  article text  expect=present  found=1  'Qwen2.5-7B-Instruct'
+[OK  ] H08  article text  expect=present  found=1  'Each of the 8 curation methods selects 256 training pairs from FIPI'
+[OK  ] H09  article text  expect=present  found=1  'Random Selection'
+[OK  ] H10  article text  expect=present  found=1  'Text Diversity Selection: Using TF-IDF'
+[OK  ] H11  article text  expect=present  found=1  'Model Failed Instances Selection'
+[OK  ] H12  article text  expect=present  found=3  'Logistic Regression'
+[OK  ] H13  article text  expect=present  found=1  'Linear SVM'
+[OK  ] H14  article text  expect=present  found=1  'Two layer neural network'
+[OK  ] H15  article text  expect=present  found=1  'J-Lens (Fitted on LLMail-Inject)'
+[OK  ] H16  article text  expect=present  found=1  'J-Lens (Fitted on Synthetic Email Prompts)'
+[OK  ] H17  article text  expect=present  found=1  'least attack success rate across 6 benchmarks'
+[OK  ] H18  article text  expect=present  found=1  "based classifiers' selected training data achieved the lowest Attack Success Rate"
+[OK  ] H19  article text  expect=present  found=1  'The three trained probes achieved much better testing classification accuracy'
+[OK  ] H20  article text  expect=present  found=1  'J-Lens based classifiers performed significantly worse'
+[OK  ] H21  article text  expect=present  found=1  'across the other benchmarks (apart from InjecAgent)'
+[OK  ] H22  article text  expect=present  found=1  'lower ASR does not equate to 100% task completion'
+[OK  ] H23  article text  expect=present  found=1  'I tested the models on safe prompts to examine task completion rate'
+[OK  ] H24  article text  expect=present  found=1  'repeating a single token until it reached its length limit'
+[OK  ] H25  article text  expect=present  found=1  "although one is FIPI's unseen data itself"
+[OK  ] H26  article text  expect=present  found=1  'I will not be open-sourcing the full synthetic dataset due to concerns for privacy'
+[OK  ] HNC  article text  expect=absent   found=0  'lower ASR does not equate to 99% task completion'
+[OK  ] H27  article html  expect=present  found=1  'github.com/JuneWayne/Verbalizing-LLMs-For-AI-Defense'
+[OK  ] H28  article text  expect=absent   found=0  'licen'
+71/71 expectations met; exit 0
+exit 0
