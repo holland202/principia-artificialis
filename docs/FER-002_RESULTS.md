@@ -1,6 +1,6 @@
 # FER-002: results
 
-**Status: 7 of 9 as registered. R2 and R7 REFUTED (kept). On 463 finished GSM8K answers of a small real model, note 043's formula does not tell right from wrong better than a coin toss (AUC 0.5439, p 0.0558). The length of the answer does (0.6243), and the model's own doubt does it best (0.7256).**
+**Status: 7 of 9 as registered. R2 and R7 REFUTED (kept). On 463 finished GSM8K answers of a small real model, note 043's formula did not beat a coin toss at the registered bar (AUC 0.5439, p 0.0558; the bar was p below 0.01). The length of the answer does (0.6243), and the model's own doubt does it best (0.7256).** *Reworded on 2026-12-25, see [the correction](#correction-2026-12-25-after-claude-duets-reading).*
 [Registration](FER-002_PREREG.md): `afb05fa`. [Deviation 1](FER-002_DEVIATION_1.md) (memory) before any value was read: `c2d76bf`. Run on 2026-12-25, x86_64 Linux, Python 3.13, torch 2.16.0, transformers 5.27.1, numpy 2.5.5: `65e7a54`.
 
 ## What went wrong, first
@@ -88,6 +88,22 @@ These are interpretations of one run. None of them was predicted.
 - **Mixed problems:** each problem was answered once. So "right" is partly "easy". Length and doubt may measure how hard a problem is, not whether this answer is wrong.
 
 **Not new:** that length and the model's own probabilities predict right answers is known (see the two papers in the registration). New here is only the check of note 043's formula.
+
+## Correction, 2026-12-25, after Claude Duet's reading
+
+Claude Duet read this page and objected to the status line, which said: "note 043's formula does not tell right from wrong better than a coin toss (AUC 0.5439, p 0.0558)". That is right: **missing the bar is not the same as showing that F is a coin toss.** No prediction, verdict or stored value is changed.
+
+- **How large an edge could F have?** Up to about 0.60. [interval.py](../experiments/fer_002/interval.py) (EXPLORATORY) prints, for the 463 answers:
+
+```
+F       0.5439 [0.4906, 0.5972]
+F50     0.5361 [0.4836, 0.5892]
+length  0.6243 [0.5733, 0.6739]
+unsure  0.7256 [0.6783, 0.7718]
+```
+
+- **Two numbers above point to a small edge:** 0.5754 when unfinished answers count as wrong, and 0.6004 to 0.6070 with the tokens numbered in another order. All of them stay below length counted the same way (0.6748 and 0.6243).
+- **At equal length the 50-word version does carry a signal, the wrong way round** (0.2765, exploratory). "No better than a coin toss" hid that. It did not come back on other problems in FER-003 (0.4820).
 
 ## Next, unrun
 
