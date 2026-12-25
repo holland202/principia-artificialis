@@ -1,0 +1,27 @@
+1. the four parts of F for the note's two paths, no noise
+  curvature           right -0.9775  wrong -1.1015  wrong minus right -0.1240
+  entropy production  right +0.0655  wrong +0.0828  wrong minus right +0.0173
+  persistence         right -0.1111  wrong -0.1127  wrong minus right -0.0015
+  gaps                right +0.0000  wrong +0.4994  wrong minus right +0.4994
+  F                   right -1.0232  wrong -0.6320  wrong minus right +0.3912
+
+2. the note's own benchmark (N) with less and less noise: AUC of F, of F without the gaps, and median gaps part
+  noise 0.3    F 0.2714   without gaps 0.3908   gaps: right +1.4804 wrong +1.4149
+  noise 0.1    F 0.2690   without gaps 0.2725   gaps: right +0.4974 wrong +0.4964
+  noise 0.03   F 0.0607   without gaps 0.0008   gaps: right +0.4997 wrong +0.4991
+  noise 0.01   F 1.0000   without gaps 0.0000   gaps: right +0.0000 wrong +0.4994
+  noise 0.001  F 1.0000   without gaps 0.0000   gaps: right +0.0000 wrong +0.4994
+  noise 0.0001 F 1.0000   without gaps 0.0000   gaps: right +0.0000 wrong +0.4994
+  noise 1e-05  F 1.0000   without gaps 0.0000   gaps: right +0.0000 wrong +0.4994
+  noise 1e-06  F 1.0000   without gaps 0.0000   gaps: right +0.0000 wrong +0.4994
+  noise 0      F 1.0000   without gaps 0.0000   gaps: right +0.0000 wrong +0.4994
+
+3. AUC of each part alone, and of F without it, noise 0.1
+  N alone  curvature 0.225  entropy production 0.653  persistence 0.021  gaps 0.313
+    without curvature 0.619  entropy production 0.218  persistence 0.273  gaps 0.273 
+  A alone  curvature 0.689  entropy production 1.000  persistence 0.621  gaps 1.000
+    without curvature 1.000  entropy production 0.736  persistence 0.853  gaps 0.821 
+  C alone  curvature 0.558  entropy production 0.004  persistence 1.000  gaps 0.986
+    without curvature 0.985  entropy production 0.850  persistence 0.824  gaps 0.530 
+  E alone  curvature 0.309  entropy production 0.000  persistence 0.401  gaps 0.000
+    without curvature 0.000  entropy production 0.261  persistence 0.143  gaps 0.177 

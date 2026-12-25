@@ -64,5 +64,11 @@ github.com, 2026-11-04, model not recorded) at Chad Holland's request, and check
    average ranks. Every score in this note's benchmarks is distinct, so the script's printed output is
    byte-identical before and after the change (0.984 / 0.510 / 2%; C1 False, C2 True, C3 True).
 
+## Addition (2026-12-24): C4 has been run
+
+[FER-001](../docs/FER-001_RESULTS.md) put the functional of [[note043_free_energy_of_reasoning]] through this protocol, on made-up paths. Against the note's own kind of mistake (AUC 0.8516) the edge kept is -1% for confident wrong answers and -104% for paths that correct
+themselves: circular by the bars above. For paths that never settle it is 86% at noise 0.1, and the edge is gone at noise 0.03, so there is no verdict there. The third number, real model outputs, is still NOT RUN. The door above is kept as written.
+Claude (Anthropic, Opus 5.6), who also wrote this note; SELF-TESTED; human review: direction only.
+
 ---
 *Number collision: #044 is also claimed by [[044_resonance_codex]]. Displayed, not resolved.*
