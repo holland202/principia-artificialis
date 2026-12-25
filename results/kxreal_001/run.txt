@@ -1,0 +1,105 @@
+done 0.1 PL FR
+done 0.1 FR PL
+done 0.03 PL FR
+done 0.03 FR PL
+done 0.3 PL FR
+done 0.3 FR PL
+done planted PL FR
+done planted FR PL
+
+0.1 PL->FR   gain over uniform: median [lowest, highest]
+    oracle    +0.8209
+    hop       +0.0000
+    size      -0.5118
+    pred      +0.0681  [-0.2203, +0.3109]
+    clipped   +0.0140  [-0.2986, +0.2898]
+    synthetic -0.0906  [-0.4288, +0.0781]
+    shuffled  -0.0846  [-0.1144, -0.0747]
+
+0.1 FR->PL   gain over uniform: median [lowest, highest]
+    oracle    +0.8065
+    hop       -0.3780
+    size      +0.1113
+    pred      -0.0486  [-0.2197, +0.0191]
+    clipped   -0.0003  [-0.1414, +0.1838]
+    synthetic +0.0902  [-0.0523, +0.1580]
+    shuffled  -0.0595  [-0.1527, +0.0043]
+
+0.03 PL->FR   gain over uniform: median [lowest, highest]
+    oracle    +0.9482
+    hop       -0.0477
+    size      -0.8884
+    pred      +0.3064  [-0.0928, +0.6032]
+    clipped   +0.2657  [-0.2068, +0.6702]
+    synthetic -0.2509  [-0.7832, -0.0118]
+    shuffled  -0.0192  [-0.0535, +0.1213]
+
+0.03 FR->PL   gain over uniform: median [lowest, highest]
+    oracle    +0.9322
+    hop       -0.7504
+    size      +0.0648
+    pred      -0.0432  [-0.2822, +0.1542]
+    clipped   -0.0488  [-0.1206, +0.3187]
+    synthetic +0.0595  [-0.2480, +0.1816]
+    shuffled  -0.0030  [-0.0346, +0.0683]
+
+0.3 PL->FR   gain over uniform: median [lowest, highest]
+    oracle    +0.5407
+    hop       +0.0000
+    size      -0.4470
+    pred      -0.3400  [-0.4957, -0.1147]
+    clipped   -0.3798  [-0.4720, -0.1929]
+    synthetic -0.2628  [-0.4351, -0.0225]
+    shuffled  -0.2256  [-0.3038, -0.1933]
+
+0.3 FR->PL   gain over uniform: median [lowest, highest]
+    oracle    +0.5417
+    hop       -0.1872
+    size      +0.1257
+    pred      -0.0969  [-0.2245, +0.0049]
+    clipped   -0.0751  [-0.1513, -0.0153]
+    synthetic -0.0251  [-0.1205, +0.0356]
+    shuffled  -0.0432  [-0.0908, -0.0239]
+
+planted PL->FR   gain over uniform: median [lowest, highest]
+    oracle    +1.0000
+    hop       +0.0000
+    pred      +0.7295  [+0.6455, +0.8042]
+    shuffled  -0.4982  [-0.5554, -0.4574]
+
+planted FR->PL   gain over uniform: median [lowest, highest]
+    oracle    +1.0000
+    hop       +0.0000
+    pred      +0.9545  [+0.9356, +0.9743]
+    shuffled  -0.1660  [-0.1906, -0.1330]
+
+G0 oracle wins, shuffled does not   PASS
+G1 a planted need is found          PASS
+
+pred, median per grid
+    case1888rte -0.0461
+    case1951rte +0.0861
+    case2848rte +0.1213
+    case2868rte +0.1317
+    case6468rte +0.0739
+    case6470rte +0.0481
+    case6495rte +0.0272
+    case6515rte -0.0372
+    case2383wp  -0.2992
+    case2736sp  -0.0627
+    case2737sop -0.0953
+    case2746wop -0.1958
+    case2746wp  -0.0207
+    case3012wp  -0.2444
+    case3375wp  +0.2103
+
+K1  REFUTED
+K2  REFUTED
+K3  HELD
+K4  REFUTED
+K5  REFUTED
+K7  HELD
+K8  REFUTED
+VERDICT 2 of 7 as registered (K6 and K9: --sabotage)
+DIGEST deac0c95d216455cd30c8af0c969d65f23cd50879597a7f1da87bebc29c7d452
+not pinned yet
