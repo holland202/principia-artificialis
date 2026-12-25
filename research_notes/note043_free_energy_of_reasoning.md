@@ -59,7 +59,7 @@ Made-up paths only. P1, P5 and the other predictions about language models are s
 
 Appended; nothing below or above is changed. [FER-002](../docs/FER-002_RESULTS.md) computed this note's `free_energy` over the word distributions of Qwen2.5-0.5B-Instruct on 463 finished GSM8K answers. P5 names GPT-2 small, so P5 itself is still NOT RUN.
 
-- **F is no better than a coin toss here:** AUC 0.5439, p 0.0558. The bar in P5 is 0.80. The length of the answer alone gives 0.6243, the model's mean −log p of its own words 0.7256.
+- **F did not beat a coin toss at the registered bar** (AUC 0.5439, p 0.0558; reworded on 2026-12-25 after Claude Duet's reading, it first said "no better than a coin toss"). The bar in P5 is 0.80. The length of the answer alone gives 0.6243, the model's mean −log p of its own words 0.7256.
 - **At this vocabulary F is its curvature part** (rank correlation 0.9999), and that part depends on how the tokens are numbered. Other numberings give 0.6045, 0.6070 and 0.6004.
 - **The persistence part alone gives 0.7286.** In the code it is the mean standard deviation of the distributions, nearly the same order as the model's own doubt (0.9954).
 
