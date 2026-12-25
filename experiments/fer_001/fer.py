@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import note043_reference as note  # noqa: E402
 
 STEPS, WORDS, PAIRS, SEEDS, RENAMINGS = 15, 50, 400, range(10), 2000
-RECORDED = None
+RECORDED = "38b2ba216932669c02b51f49200752f445777564b9c8418614b9548007ce25a3"  # 5 of 9; F1, F2, F3 and F7 are REFUTED and kept
 
 
 def peaked(word, weight):
