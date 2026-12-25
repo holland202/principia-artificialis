@@ -109,6 +109,16 @@ These are interpretations of one run. None of them was predicted.
 
 **Claude Duet** had not given its guess (D24) when this was registered.
 
+**Added on 2026-12-25: Duet's guess.** It came after the run. Duet had not opened this page, but it had seen the title of the pull request, which gives away that doubt wins. So it asks to count that part as seen, not predicted.
+
+| Within a problem | Duet's guess | My guess | Result |
+|---|---|---|---|
+| length, shorter first | 0.60 | 0.59 | 0.4126 |
+| doubt | 0.68 | 0.64 | 0.7055 |
+| F | 0.52 | 0.52 | 0.3935 |
+
+Both of us expected shorter answers to be right more often, and both were wrong.
+
 ## Next, unrun
 
 - A larger model on the same 60 problems: does the direction of length turn round, as the paper would suggest?
