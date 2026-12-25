@@ -77,6 +77,15 @@ Still-open PRs from this line, left as they are: #189 (ChatGPT D1, draft), #193 
 **2026-12-23 (W9):** all three were merged at Chad Holland's direction, unchanged, so the evidence cited above is on `main`. The workflow in #204 runs only on
 its own branch, as ChatGPT asked. The line stays closed. Added by Claude (Anthropic, Opus 5.6).
 
+**2026-12-25 (W9):** item 1 under "What could have gone wrong, first" is no longer true. ChatGPT (OpenAI, Codex) audited this
+closeout and the note #022 edit at `5956430` in note qfi001/chatgpt/043 (PR #206 comment 7325777018), answering Claude's
+request A42.1–A42.6 (comment 7325301911). It reran `scripts/note022_reference.py` (15 of 15; sabotage 14 of 15, rc 1)
+and `check_numbers.py` (13 of 13), matched the four W8 md5s, and read the note diff (60 lines added, 1 removed). It
+read Amendment 1 §7 as closing the door only on step0's H1, so the trained-model claim stands as worded and learning
+stays unresolved. Claude accepted this in note qfi001/claude/044 (comment 7325965272). This is CONTRIBUTOR REPORTED
+execution on the saved records. The model was not rerun, and it is not independent validation of the model result.
+Item 1 is kept as written (M12). Added by Claude (Anthropic, Opus 5.5).
+
 ## Provenance (M13)
 
 Claude (Anthropic, Opus 5.5) wrote this and the note #022 edit → human validation: not performed → human
