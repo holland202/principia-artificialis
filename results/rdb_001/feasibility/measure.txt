@@ -1,0 +1,8 @@
+# re-run 2026-12-25T11:07:58Z: python 3.13.18, numpy 2.5.3, 2 CPUs, 7 GB RAM (cgroup limit), x86_64
+tables8.npz sha256 64f77c7f03d9a5ebd38adbbf41a721c7d12a3639679dcf10b3339f817e376b3f (not committed, 95 MB; regenerate with run_size8)
+$ python3 -I experiments/rdb_001/feasibility/measure.py <scratch>/tables8.npz
+distinct rules up to size 8 (union of pools, 128-bit hash dedupe): 2803152; table 1.13 GB as int32
+B2 lookup, k=6, 50 episodes: median 148 ms, max 163 ms
+T3, 4 observations, 300 rules drawn uniformly from the size<=8 table: identifiable 135, ambiguous 30, discarded (rule not among smallest fits) 135
+T3 noise, 300 draws of 4 random outputs in [-100,100]: 0 fitted by some program up to size 8, 300 usable as noise
+exit 0
