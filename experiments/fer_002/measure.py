@@ -21,17 +21,28 @@ import note043_reference as note  # noqa: E402
 WEIGHTS = (0.1, 1.0, 1.0, 0.5)
 
 
+def pairs(P, part=64):
+    """Neighbouring rows, 64 steps at a time: a whole answer in float64 is half a gigabyte."""
+    for i in range(0, len(P) - 1, part):
+        n = min(part, len(P) - 1 - i)
+        yield P[i:i + n], P[i + 1:i + 1 + n]
+
+
+def curvature(P, order=None):
+    """Sum of W1 - 1 over the steps; `order` renumbers the words."""
+    d = (a / a.sum(1, keepdim=True) - b / b.sum(1, keepdim=True) for a, b in pairs(P))
+    return float(sum((torch.cumsum(x if order is None else x[:, order], 1).abs().sum(1) - 1).sum() for x in d))
+
+
 def parts(P):
     """The note's four parts, unweighted, for a steps x words matrix of probabilities (float64)."""
-    Q = P / P.sum(1, keepdim=True)
-    w1 = torch.cumsum(Q[:-1] - Q[1:], 1).abs().sum(1)
-    p, q = P[1:] + 1e-12, P[:-1] + 1e-12
-    entropy = (p * (p / q).log()).sum()
-    spread = P.std(1, correction=0).mean()
-    C = P - P.mean(0, keepdim=True)
-    gram = (C @ C.T / (len(P) - 1)).numpy()  # same non-zero eigenvalues as the words x words covariance
+    entropy = sum(((b + 1e-12) * ((b + 1e-12) / (a + 1e-12)).log()).sum() for a, b in pairs(P))
+    mean = P.mean(0)
+    # centred steps x steps matrix: same non-zero eigenvalues as the words x words covariance
+    cross = P @ mean
+    gram = (P @ P.T - cross[:, None] - cross[None] + mean @ mean).numpy() / (len(P) - 1)
     zeros = np.zeros(1 if P.shape[1] > len(P) else 0)  # the big matrix has more eigenvalues, all 0; one stands for all
-    return [float((w1 - 1).sum()), float(entropy), float(-spread), gaps(np.concatenate([np.linalg.eigvalsh(gram), zeros]))]
+    return [curvature(P), float(entropy), float(-P.std(1, correction=0).mean()), gaps(np.concatenate([np.linalg.eigvalsh(gram), zeros]))]
 
 
 def gaps(eigenvalues):
@@ -67,16 +78,17 @@ def main(argv):
     def one(a, shuffles=True):
         before = tok(g.prompt(tok, data[a["line"]]["question"]), add_special_tokens=False).input_ids
         with torch.no_grad():
-            logits = model(torch.tensor([before + a["ids"]]), logits_to_keep=len(a["ids"]) + 1).logits[0, :-1].double()
-        logp = torch.log_softmax(logits, 1)
-        P = logp.exp()
+            P = model(torch.tensor([before + a["ids"]]), logits_to_keep=len(a["ids"]) + 1).logits[0, :-1].double()
+        P -= P.logsumexp(1, keepdim=True)
+        chosen = P[torch.arange(len(P)), torch.tensor(a["ids"])]
+        P.exp_()
         x = {"line": a["line"], "length": len(a["ids"]), "parts": parts(P),
-             "unsure": float(-logp[torch.arange(len(P)), torch.tensor(a["ids"])].mean()),
-             "movement": float((P[1:] - P[:-1]).abs().sum())}
+             "unsure": float(-chosen.mean()),
+             "movement": float(sum((b - a).abs().sum() for a, b in pairs(P)))}
         top = P.mean(0).topk(49).indices
         x["parts50"] = parts(torch.cat([P[:, top], (1 - P[:, top].sum(1, keepdim=True)).clamp(min=0)], 1))
         if shuffles:
-            x["curvature_shuffled"] = [float((torch.cumsum((P[:-1] - P[1:])[:, o], 1).abs().sum(1) - 1).sum()) for o in orders]
+            x["curvature_shuffled"] = [curvature(P, o) for o in orders]
         return x
 
     if noise:
