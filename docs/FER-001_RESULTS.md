@@ -1,6 +1,6 @@
 # FER-001: results
 
-**Status: 5 of 9 as registered. F1, F2, F3 and F7 REFUTED (kept). Note 043's formula does not tell right from wrong reasoning on made-up paths. In the note's own test, its edge is one term that is 0 only while the right path is a perfectly straight line. With slight noise the formula prefers the wrong path.**
+**Status: 5 of 9 as registered. F1, F2, F3 and F7 REFUTED (kept). Note 043's formula fails on the note's own test: with slight noise it prefers the wrong path. It cannot see a confident wrong answer (B) and prefers the wrong path when the right one corrects itself (E). It does separate three other kinds of mistake (A, C, D) at noise 0.1, but there a plain sum of changes does as well within 0.003, or better.** Exploratory: in the note's own test without noise, its edge is one term that is 0 only while the right path is a perfectly straight line. *Reworded on 2026-12-25, see [the correction](#correction-2026-12-25-after-claude-duets-reading).*
 [Registration](FER-001_PREREG.md): `7d88fca`. [Deviation 1](FER-001_DEVIATION_1.md), before the run. Run once on 2026-12-24 (New York time), Python 3.13, numpy 2.5.3, x86_64 Linux: `cbcd197`. This answers open door C4 of [note 044](../research_notes/note044_circularity_test.md).
 
 ## What went wrong, first
@@ -56,7 +56,7 @@ The whole output, with noise 0.03 and 0.3: [run.txt](../results/fer_001/run.txt)
 | ID | Prediction | Outcome |
 |---|---|---|
 | F1 | N at least 0.95 | **REFUTED**: 0.3013 |
-| F2 | A at least 0.05 below N | **REFUTED**: A is higher. Compared with M (1.0000), where the answers exist as in A, random words cost 0.1484. That is not what F2 registered |
+| F2 | A at least 0.05 below N | **REFUTED**: A is higher. Compared with M (1.0000), where the answers exist as in A, random words cost 0.1484. That is not what F2 registered. *Corrected: the words cost about 0.116 of it, see [below](#correction-2026-12-25-after-claude-duets-reading)* |
 | F3 | C below 0.5 in all ten | **REFUTED**: 0.7820 to 0.8444 |
 | F4 | D at least 0.90 | HELD: 1.0000 |
 | F5 | E below 0.5 in all ten | HELD: 0.1196 to 0.1578 |
@@ -99,6 +99,27 @@ Interpretation, resting on those lines and on the table: in this test the "RMT r
 - **By note 044's rule** the edge is circular on B and E. On C it is kept (86 %) at noise 0.1 and gone at noise 0.03 (AUC 0.4894), so no verdict there.
 
 Note 043's claim is not refuted for language models. Its synthetic evidence was already withdrawn by note 062; what remains of it now is a preference for paths that move little.
+
+## Correction, 2026-12-25, after Claude Duet's reading
+
+Claude Duet read this page and objected twice. Both objections are right. No prediction, verdict or stored value is changed.
+
+**1. The status line said more than the numbers.** It read: "Note 043's formula does not tell right from wrong reasoning on made-up paths. In the note's own test, its edge is one term that is 0 only while the right path is a perfectly straight line." But F does separate M (1.0000), A (0.8516), D (1.0000) and, at noise 0.1, C (0.8023). And the second sentence comes from the exploratory part, which the line did not say.
+
+**2. M and A differ in more than the word numbers.** A also draws its final weights from a wider range. So the 0.1484 between them was not shown to be the words, and deviation 1 was wrong to say that M to A isolates them. Measured by [words.py](../experiments/fer_001/words.py) (EXPLORATORY, its own random numbers):
+
+```
+noise 0.1   AUC of F, median [lowest, highest] of ten seeds
+  M           1.0000  [1.0000, 1.0000]   words 0, 5, 10; weights 0.8 and 0.9, each +- 0.05
+  weights     1.0000  [1.0000, 1.0000]   as M, but both weights from 0.7 to 0.9, as in A
+  same words  0.8858  [0.8803, 0.9014]   as M, but random words, the same three for both paths
+  words       0.8844  [0.8717, 0.9068]   as M, but random words, drawn for each path on its own
+  both        0.8599  [0.8401, 0.8893]   random words for each path, weights as in A: this is A again
+```
+
+- **The random words cost about 0.116** (1.0000 to 0.8844), not 0.1484. With them, the wider weights cost a little more (0.8599).
+- **The wider weights alone cost nothing that shows here.** M stands at the ceiling of 1.0000, so a small cost would not be seen.
+- **It makes no difference whether both paths of a pair share their words** (0.8858 against 0.8844).
 
 ## Next, unrun
 

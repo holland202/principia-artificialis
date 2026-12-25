@@ -1,0 +1,6 @@
+noise 0.1   AUC of F, median [lowest, highest] of ten seeds
+  M           1.0000  [1.0000, 1.0000]   words 0, 5, 10; weights 0.8 and 0.9, each +- 0.05
+  weights     1.0000  [1.0000, 1.0000]   as M, but both weights from 0.7 to 0.9, as in A
+  same words  0.8858  [0.8803, 0.9014]   as M, but random words, the same three for both paths
+  words       0.8844  [0.8717, 0.9068]   as M, but random words, drawn for each path on its own
+  both        0.8599  [0.8401, 0.8893]   random words for each path, weights as in A: this is A again
