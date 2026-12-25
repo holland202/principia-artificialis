@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 STORE = os.path.join(ROOT, "results", "fer_002")
 WEIGHTS = np.array([0.1, 1.0, 1.0, 0.5])
 DRAWS = 10000
-RECORDED = None
+RECORDED = "31713a9f62d9318a9ee64f302b8093a76733640baf9a0e91cd120c7c86b9fe2f"  # 7 of 9; R2 and R7 are REFUTED and kept
 
 
 def last_number(text):

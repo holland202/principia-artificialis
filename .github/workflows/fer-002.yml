@@ -18,9 +18,5 @@ jobs:
         run: |
           python experiments/fer_002/judge.py > again.txt
           diff again.txt results/fer_002/run.txt
-      - name: with shuffled labels, or a formula that works by construction, the outcome must differ
-        run: |
-          for how in sabotage planted; do
-            code=0; python experiments/fer_002/judge.py --$how > /dev/null || code=$?
-            test "$code" -eq 1
-          done
+      - name: with shuffled labels no verdict, with a formula that works by construction another one, with a line missing exit 2
+        run: bash experiments/fer_002/refusals.sh
