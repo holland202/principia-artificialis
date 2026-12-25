@@ -1,0 +1,7 @@
+Q0 HELD
+Q1 HELD
+Q2 REFUTED
+Q3 HELD
+bpb {41: 0.8487, 42: 0.8578} | weights {41: '5620faf47154', 42: '0dcef510be8c'}
+PUBLISH
+rc=0
