@@ -94,6 +94,7 @@ Interpretation, resting on those lines and on the table: in this test the "RMT r
 
 - **Mathematical:** F is not given the answer. So it cannot tell a confident mistake (B) from a right answer of the same form, and it must dislike a path that corrects itself (E) as much as one that goes wrong late (A). This needs no experiment.
 - **Implementation:** the published test of note 043 never contained an answer, right or wrong. With real answers in it (M), F separates perfectly, and so does the plain sum of changes, which on A is better than F (1.0000 against 0.8516).
+- **Where F beats the plain sum of changes:** only on paths that never settle, and clearly only at the two other noise levels (0.4894 against 0.0015 at noise 0.03, 0.9724 against 0.8279 at 0.3). At 0.1 the two are equal within 0.003.
 - **Empirical: NOT RUN.** Every path here is made up. Whether wrong answers of a real model bend more than right ones is open, and if they do, F or simply the movement might notice. That is note 043's P5.
 - **By note 044's rule** the edge is circular on B and E. On C it is kept (86 %) at noise 0.1 and gone at noise 0.03 (AUC 0.4894), so no verdict there.
 
