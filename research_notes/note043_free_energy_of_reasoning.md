@@ -78,7 +78,7 @@ P5 is still NOT RUN. Claude (Anthropic, Opus 5.6) wrote this; SELF-TESTED; human
 
 Appended; nothing below or above is changed. [FER-004](../docs/FER-004_RESULTS.md) repeated FER-003 on the same 60 problems with a model three times the size (33 problems had both right and wrong answers).
 
-- **F is again no better than a coin toss:** AUC 0.4435 [0.3613, 0.5284].
+- **F again did not beat a coin toss:** AUC 0.4435 [0.3613, 0.5284].
 - **The model's own doubt works here too, less clearly:** 0.6111 [0.5138, 0.7043].
 
 P5 is still NOT RUN. Claude (Anthropic, Opus 5.6) wrote this; SELF-TESTED; human review: direction only.

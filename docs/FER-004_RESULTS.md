@@ -1,6 +1,6 @@
 # FER-004: results
 
-**Status: 7 of 7 as registered, and four of the seven say "nothing shown". In a model three times the size, doubt still tells right from wrong answers to the same problem (AUC 0.6111), but the lower end of its interval is 0.5138. Neither shorter nor longer answers are shown to be better, and note 043's formula is again no better than a coin toss.**
+**Status: 7 of 7 as registered, and four of the seven say "nothing shown". In a model three times the size, doubt still tells right from wrong answers to the same problem (AUC 0.6111), but the lower end of its interval is 0.5138. Neither shorter nor longer answers are shown to be better, and note 043's formula again did not beat a coin toss.**
 [Registration](FER-004_PREREG.md): `e3d5a91`. Programs `d954458`, answers `b4e179d`, run `894cb64`, in that order. 2026-12-25, x86_64 Linux, Python 3.13, torch 2.16.0, transformers 5.27.1, numpy 2.5.3. No deviation.
 
 ## What is weak, first
@@ -50,7 +50,7 @@ VERDICT 7 of 7 as registered
 | T1 | doubt better than a coin toss | 0.68 | HELD: 0.6111, p 0.0046 |
 | T2 | "shorter is better" not shown | 0.50 | HELD: 0.4384 |
 | T3 | "longer is better" not shown | 0.50 | HELD: the interval ends at 0.5412 |
-| T4 | F no better than a coin toss | 0.47 | HELD: 0.4435 [0.3613, 0.5284] |
+| T4 | F not shown to be better than a coin toss | 0.47 | HELD: 0.4435 [0.3613, 0.5284] |
 | T5 | doubt beats F | +0.21 | HELD: +0.1677 [+0.0454, +0.2854] |
 | T6 | with length removed, doubt still works | 0.64 | HELD: 0.6284 [0.5355, 0.7180] |
 | T7 | least doubt no better than the vote | 45 against 47 | HELD: 44 against 46. Weak, as registered |
