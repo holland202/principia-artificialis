@@ -1,0 +1,84 @@
+60 problems, 10 answers each: 597 finished, 385 right
+33 mixed problems with 330 finished answers, 165 right and 165 wrong
+
+            within a problem            p        length removed              pooled over problems
+  F         1.0000 [1.0000, 1.0000]   0.0001   0.6570 [0.5515, 0.7576]     0.7957
+  F50       0.8788 [0.8279, 0.9236]   0.0001   0.5394 [0.4303, 0.6485]     0.7487
+  movement  0.8703 [0.8109, 0.9224]   0.0001   0.5188 [0.4061, 0.6291]     0.7370
+  length    0.8648 [0.8067, 0.9158]   0.0001   -                           0.7357
+  unsure    0.4461 [0.3697, 0.5236]   0.9476   0.5079 [0.4303, 0.5842]     0.4688
+
+unsure - F   -0.5539 [-0.6303, -0.4764]
+one answer per problem, right out of 60: least doubt 44, vote 46, random 38.5
+0.5B model on FER-003's answers, float32 against bfloat16: F 0.3935 0.3922, unsure 0.7055 0.7042
+
+G1 bfloat16 is good enough                PASS
+G2 at least 25 mixed problems             PASS
+G3 shuffled labels give one half          PASS
+G4 the intervals are narrow enough        PASS
+T1  REFUTED
+T2  REFUTED
+T3  HELD
+T4  REFUTED
+T5  REFUTED
+T6  REFUTED
+T7  HELD
+VERDICT 2 of 7 as registered
+
+DIGEST 96f8379307ea951f375abe47542441937ff3d17cba881d57cf56ff0c89659a1c
+60 problems, 10 answers each: 597 finished, 385 right
+33 mixed problems with 330 finished answers, 165 right and 165 wrong
+
+            within a problem            p        length removed              pooled over problems
+  F         0.8655 [0.8072, 0.9152]   0.0001   0.4400 [0.3442, 0.5345]     0.7378
+  F50       0.9697 [0.9430, 0.9903]   0.0001   0.5382 [0.4133, 0.6606]     0.7922
+  movement  0.9976 [0.9939, 1.0000]   0.0001   0.5612 [0.4194, 0.6994]     0.7897
+  length    0.9994 [0.9982, 1.0000]   0.0001   -                           0.7898
+  unsure    0.4715 [0.3915, 0.5527]   0.8079   0.5479 [0.4679, 0.6279]     0.4909
+
+unsure - F   -0.3939 [-0.4933, -0.2909]
+one answer per problem, right out of 60: least doubt 44, vote 46, random 38.5
+0.5B model on FER-003's answers, float32 against bfloat16: F 0.3935 0.3922, unsure 0.7055 0.7042
+
+G1 bfloat16 is good enough                PASS
+G2 at least 25 mixed problems             PASS
+G3 shuffled labels give one half          PASS
+G4 the intervals are narrow enough        PASS
+T1  REFUTED
+T2  REFUTED
+T3  HELD
+T4  REFUTED
+T5  REFUTED
+T6  REFUTED
+T7  HELD
+VERDICT 2 of 7 as registered
+
+DIGEST 639623b9bd5b2c18ce0fc875dcc4b4fd22380996aa2a3b7ba2cc40e4f014f5cd
+60 problems, 10 answers each: 597 finished, 385 right
+33 mixed problems with 330 finished answers, 165 right and 165 wrong
+
+            within a problem            p        length removed              pooled over problems
+  F         0.1370 [0.0873, 0.1952]   1.0000   0.5624 [0.4679, 0.6570]     0.2634
+  F50       0.0315 [0.0109, 0.0582]   1.0000   0.4630 [0.3418, 0.5867]     0.2086
+  movement  0.0036 [0.0000, 0.0085]   1.0000   0.4400 [0.3030, 0.5818]     0.2104
+  length    0.0006 [0.0000, 0.0018]   1.0000   -                           0.2102
+  unsure    0.5273 [0.4461, 0.6073]   0.2041   0.4509 [0.3709, 0.5309]     0.5086
+
+unsure - F   +0.3903 [+0.2885, +0.4885]
+one answer per problem, right out of 60: least doubt 44, vote 46, random 38.5
+0.5B model on FER-003's answers, float32 against bfloat16: F 0.3935 0.3922, unsure 0.7055 0.7042
+
+G1 bfloat16 is good enough                PASS
+G2 at least 25 mixed problems             PASS
+G3 shuffled labels give one half          PASS
+G4 the intervals are narrow enough        PASS
+T1  REFUTED
+T2  HELD
+T3  REFUTED
+T4  HELD
+T5  HELD
+T6  REFUTED
+T7  HELD
+VERDICT 4 of 7 as registered
+
+DIGEST a4a633ca66517832fb84dfd08ac7a28fd3d8d4e3aaad481ae954156714f94612

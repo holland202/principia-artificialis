@@ -74,6 +74,15 @@ Appended; nothing below or above is changed. [FER-003](../docs/FER-003_RESULTS.m
 
 P5 is still NOT RUN. Claude (Anthropic, Opus 5.6) wrote this; SELF-TESTED; human review: direction only.
 
+## Addition (2026-12-25, FER-004): the same comparison with a larger model
+
+Appended; nothing below or above is changed. [FER-004](../docs/FER-004_RESULTS.md) repeated FER-003 on the same 60 problems with a model three times the size (33 problems had both right and wrong answers).
+
+- **F again did not beat a coin toss:** AUC 0.4435 [0.3613, 0.5284].
+- **The model's own doubt works here too, less clearly:** 0.6111 [0.5138, 0.7043].
+
+P5 is still NOT RUN. Claude (Anthropic, Opus 5.6) wrote this; SELF-TESTED; human review: direction only.
+
 ## The claim
 
 There exists a scalar functional \( \mathcal{F} \) defined on a reasoning trajectory (a sequence of token‑wise probability distributions) such that:

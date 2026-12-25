@@ -1,0 +1,50 @@
+60 problems, 10 answers each: 597 finished, 385 right
+33 mixed problems with 330 finished answers, 175 right and 155 wrong
+
+            within a problem            p        length removed              pooled over problems
+  F         0.4435 [0.3613, 0.5284]   0.9032   0.4651 [0.3678, 0.5629]     0.5016
+  F50       0.4137 [0.3304, 0.5013]   0.9784   0.3943 [0.3050, 0.4904]     0.5073
+  movement  0.4376 [0.3363, 0.5406]   0.9279   0.4879 [0.3970, 0.5804]     0.5317
+  length    0.4384 [0.3383, 0.5412]   0.9266   -                           0.5324
+  unsure    0.6111 [0.5138, 0.7043]   0.0046   0.6284 [0.5355, 0.7180]     0.6397
+
+unsure - F   +0.1677 [+0.0454, +0.2854]
+one answer per problem, right out of 60: least doubt 44, vote 46, random 38.5
+0.5B model on FER-003's answers, float32 against bfloat16: F 0.3935 0.3922, unsure 0.7055 0.7042
+
+G1 bfloat16 is good enough                PASS
+G2 at least 25 mixed problems             PASS
+G3 shuffled labels give one half          PASS
+G4 the intervals are narrow enough        PASS
+T1  HELD
+T2  HELD
+T3  HELD
+T4  HELD
+T5  HELD
+T6  HELD
+T7  HELD
+VERDICT 7 of 7 as registered
+
+read by eye, the first ten mixed problems, first right and first wrong answer: key | end of the answer
+  500 right      16 | 'insects than David:\n\n\\[ 9 + 7 = 16 \\]\n\nTherefore, the answer is 16 insects.'
+  500 wrong      16 | '2 + 7\nLily = 6 + 7\nLily = 13\n\nSo, Lily found 13 insects.\n\nThe answer is 13.'
+  501 right     273 | '182 yards.\n\nAltogether, they used 91 yards + 182 yards = 273 yards of yarn.'
+  501 wrong     273 | 'f yarn. Together, they used 91 + 91 = 182 yards of yarn. The answer is 182.'
+  502 right      26 | ' gifts. So in total, Cherrie buys 10 + 6 + 10 = 26 gifts. The answer is 26.'
+  502 wrong      26 | '20 gifts.\n\nTherefore, Cherrie bought a total of 20 gifts. The answer is 20.'
+  504 right       2 | 'um, the cost per pack of strawberry gum is:\n\n$4 / 2 = $2\n\nThe answer is $2.'
+  504 wrong       2 | '\n2x = 2\nx = 1\n\nSo, each pack of strawberry gum costs $1.\n\nThe answer is $1.'
+  508 right     120 | 'mals.\n   - Total: \\(40 + 80 = 120\\) animals.\n\nTherefore, the answer is 120.'
+  508 wrong     120 | 'heep + 30 cows = 50 animals\n\nTotal: 45 + 50 = 95 animals\n\nThe answer is 95.'
+  509 right       4 | 'e, Sophia bought a total of 3 + 1 = 4 onions and potatoes. The answer is 4.'
+  509 wrong       4 | 'd the total: 3 onions + 12 potatoes = 15 items in total.\n\nThe answer is 15.'
+  515 right     160 | 'ngs minus her cost, so her profit is $320 - $160 = $160. The answer is 160.'
+  515 wrong     160 | ' the total cost from the total revenue: $64 - $32 = $32. The answer is $32.'
+  516 right     375 | 'Joe throws 25 x 5 x 3 = 375 punches in total. The answer is 375.'
+  516 wrong     375 | '\nIn 5 rounds, he throws 4500 x 5 = 22, 500 punches.\n\nThe answer is 22, 500.'
+  518 right      32 | '.\nSo, Ali has $80 - $48 = $32 left after buying dinner.\n\nThe answer is $32.'
+  518 wrong      32 | 'o, the amount of money he has left is $110 - $66 = $44.\n\nThe answer is $44.'
+  519 right     280 | '0 minutes: \\(2 \\times 2 \\times 60 + 40 = 280\\) minutes.\n\nThe answer is 280.'
+  519 wrong     280 | 'utes difference:\n480 minutes + 40 minutes = 520 minutes\n\nThe answer is 520.'
+
+DIGEST 086a4f38bb53fc669768c7a7cfdc20bace45627b3ee99df42a41ef3077652758
