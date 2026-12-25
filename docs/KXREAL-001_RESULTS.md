@@ -6,7 +6,7 @@ before the run: `82c4ad7`. Run once on 2026-12-24, Python 3.13, numpy 2.5.3, x86
 ## What could have gone wrong, first
 
 - **The registration missed a rival.** A try on a made-up signal showed that beating the even split need not involve the graph. I added the arm `hop` before the run.
-- **K7 held, and it says less than it sounds.** Its bar, `hop`, turned out equal to the even split in one direction and worse in the other. From FR to PL the predictor "beats" it while losing to the even split, and it is no better than the same network with shuffled features (−0.0486 against −0.0595).
+- **K7 held, and it says less than it sounds.** Its bar, `hop`, turned out equal to the even split in one direction and worse in the other. From FR to PL the predictor "beats" it while losing to the even split, and it is hardly better than the same network with shuffled features (−0.0486 against −0.0595).
 - **The training seed decides much.** From PL to FR the ten seeds run from −0.2203 to +0.3109. A single run could have told either story.
 - **A few buses carry the loss** (EXPLORATORY): the worst 1% have 37.4% of it in PL and 23.6% in FR. So these gains rest on a few places in each grid.
 - **Two grids, many states of each.** 15 files are not 15 independent networks. The noise and the task are ours.
@@ -133,7 +133,7 @@ Reported without predictions, at two other noise levels:
 
 ## What it shows
 
-**The instrument can say "wins" on these grids.** With a need planted by us, the same code on the same grids gains +0.7295 and +0.9545. With the need that comes from the stored angles it does not. So it is not the real graphs that stop the method. It is the missing link between shape and need, which note 055's generator had supplied.
+**The instrument can say "wins" on these grids.** With a need planted by us, the same code on the same grids gains +0.7295 and +0.9545. With the need that comes from the stored angles it does not. So the real graphs alone do not stop the method. Interpretation: here the need follows from the shape only in part, and differently in the two countries, while note 055's generator had tied the two together. The planted need also lacks the few extreme buses of the real signal; which of the two matters more was not tested.
 
 **Shape is not empty, but what is learned stays at home (EXPLORATORY, after the run).** Trained and judged on the same buses, which proves nothing about new ones, the network gains about +0.4 in both countries:
 
