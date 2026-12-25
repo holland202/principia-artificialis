@@ -1,0 +1,32 @@
+# pinned vacuity_lint: holland202/vacuity_lint.py @ 718d103bfdc1eea84d2a86a32853ae3472eb6675, checked out at ../tools/ (outside this repository)
+# sha256 of vacuity_lint.py as fetched: 028d48687615b998373279660e4022acfcaa1735ea682a3db83ef8bee940f0d9 (pin recorded in docs/CST_MECH_QUAL_001_RESULTS.md: 028d48687615b998373279660e4022acfcaa1735ea682a3db83ef8bee940f0d9)
+$ python3 -I ../tools/vacuity_lint.py --selftest --quiet
+[PASS] P1 test_*.py with no test funcs -> UNCOLLECTABLE_TEST        
+[PASS] P2 prints FAIL, no fail path -> PRINTS_FAIL_ONLY             
+[PASS] P3 verification shape, exit 0 only -> flagged                
+[PASS] P4 real pytest test -> no finding                            
+[PASS] P5 conditional nonzero exit -> no finding                    
+[PASS] P6 dynamic exit expression -> no finding                     
+[PASS] P7 ordinary module is not verification -> no finding         
+[PASS] P8 assert counts as a fail path -> no finding                
+[PASS] P9 clean tree yields zero findings (tool can find nothing)   
+[PASS] P10 defective tree yields findings (tool can find something) 
+[PASS] P13 library module named *_gate.py, no __main__ -> no finding
+[PASS] P14 test_*.py that exits nonzero is not UNCOLLECTABLE        
+[PASS] P15 marker WITH a reason suppresses the finding              
+[PASS] P16 bare marker with NO reason does NOT suppress             
+[PASS] P17 suppression is recorded, not silent                      
+[PASS] P18 suppression in one file does not affect another          
+[PASS] P11 syntax error reported, not silently skipped              
+[PASS] P12 documented blind spot: unreachable fail path not caught  
+
+18/18 checks passed
+exit 0
+$ python3 -I ../tools/vacuity_lint.py references/intake_2026-11-11_recheck_2026-12-25
+python files scanned    : 1
+verification-shaped     : 1
+findings                : 0
+declared intentional    : 0
+
+no vacuous verification found
+exit 0
