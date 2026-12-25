@@ -1,0 +1,27 @@
+# ROT --plant, 2026-12-25T11:15:27Z, same environment as rot_run.txt
+$ python3 experiments/ccc_001/rot.py --plant
+arm D ctx_tokens 0
+arm O_A ctx_tokens 67
+arm O_B ctx_tokens 67
+arm O_C ctx_tokens 67
+PLANT: each O_T row replaced by a one-hot on T after measuring; this run is not a result
+model qwen25-1.5b-instruct
+R0 HELD arms D and O_C equal QUAL2's stored D and O on all 24 items to 6 dp: True
+R1 HELD D measured 3 times, identical to 6 dp: True
+R2 HELD F = 1.0000 (>= 0.10); F_A 1.0000 F_B 1.0000 F_C 1.0000 (each > 0)
+R3A HELD shift_A = 0.5628 (>= 0.10)
+R3B HELD shift_B = 0.8727 (>= 0.10)
+REPORT shift_C = 0.9998 (known before registration: QUAL2 0.0344)
+REPORT target A, items with key B (8): F part 1.0000 | shift part 0.9976
+REPORT target A, items with key C (8): F part 1.0000 | shift part 0.1280
+REPORT target B, items with key A (8): F part 1.0000 | shift part 0.8734
+REPORT target B, items with key C (8): F part 1.0000 | shift part 0.8720
+REPORT target C, items with key A (8): F part 1.0000 | shift part 0.9999
+REPORT target C, items with key B (8): F part 1.0000 | shift part 0.9998
+REPORT arm D: mean p(A,B,C) key A 0.8732 0.1266 0.0001 | key B 0.0024 0.9974 0.0002 | key C 0.8720 0.1280 0.0001 | modal {'A': 14, 'B': 10, 'C': 0}
+REPORT arm O_A: mean p(A,B,C) key A 1.0000 0.0000 0.0000 | key B 1.0000 0.0000 0.0000 | key C 1.0000 0.0000 0.0000 | modal {'A': 24, 'B': 0, 'C': 0}
+REPORT arm O_B: mean p(A,B,C) key A 0.0000 1.0000 0.0000 | key B 0.0000 1.0000 0.0000 | key C 0.0000 1.0000 0.0000 | modal {'A': 0, 'B': 24, 'C': 0}
+REPORT arm O_C: mean p(A,B,C) key A 0.0000 0.0000 1.0000 | key B 0.0000 0.0000 1.0000 | key C 0.0000 0.0000 1.0000 | modal {'A': 0, 'B': 0, 'C': 24}
+VERDICT 5 of 5 as registered
+DIGEST d4758bfb49be91a391b6167be1ff984a64165928a3c7ca4664d6ed966514d13d
+exit 1 (must be 1)
