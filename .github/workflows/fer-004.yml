@@ -1,0 +1,22 @@
+name: FER-004
+on:
+  pull_request:
+    paths: ['experiments/fer_002/judge.py', 'experiments/fer_003/judge3.py', 'results/fer_003/**', 'experiments/fer_004/**', 'results/fer_004/**', '.github/workflows/fer-004.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install numpy
+      - name: the stored answers and measurements give the recorded outcome (the model itself is not run here)
+        run: |
+          python experiments/fer_004/judge4.py > again.txt
+          diff again.txt results/fer_004/run.txt
+      - name: no signal in shuffled labels, a working formula is seen, broken records are refused
+        run: bash experiments/fer_004/refusals.sh

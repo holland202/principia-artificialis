@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(ROOT, "experiments", "fer_003"))
 import judge3 as j  # noqa: E402
 
 STORE = os.path.join(ROOT, "results", "fer_004")
-RECORDED = None
+RECORDED = "086a4f38bb53fc669768c7a7cfdc20bace45627b3ee99df42a41ef3077652758"  # 7 of 7
 
 
 def table(d, m, order):
