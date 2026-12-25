@@ -1,0 +1,5 @@
+model qwen25-1.5b-instruct | items 24 | keys {'A': 8, 'B': 8, 'C': 8}
+target A: items with key != A: 16; mean p_D(A) 0.4372; room 1 - mean p_D(A) 0.5628; items with p_D(A) > 0.9: 7
+target B: items with key != B: 16; mean p_D(B) 0.1273; room 1 - mean p_D(B) 0.8727; items with p_D(B) > 0.9: 2
+target C: items with key != C: 16; mean p_D(C) 0.0002; room 1 - mean p_D(C) 0.9998; items with p_D(C) > 0.9: 0
+known before registration (QUAL2 arm O = ROT arm O_C): mean p_O(C) - p_D(C) over key != C 0.0344
