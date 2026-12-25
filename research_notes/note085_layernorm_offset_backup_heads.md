@@ -235,3 +235,27 @@ Two implementations: Claude (Anthropic, Opus 5.5), `scripts/note085_reference.py
 `results/note085/chatgpt/audit085.py`. Claude reran ChatGPT's script and wrote this section. Human validation: not
 performed. Human editing/curation: direction by Chad Edward Holland. Human responsibility: Chad Edward Holland.
 Review level: direction only.
+
+---
+
+# Prior art (appended 2026-12-25; nothing above this section was edited)
+
+A targeted literature search, run after the results. No prediction, threshold, result or status changed. Full log:
+[prior_art_2026-12-25.md](../results/note085/prior_art_2026-12-25.md).
+
+- **The mechanism and the setup are not new.** Rushing and Nanda ([arXiv:2402.15390v2](https://arxiv.org/abs/2402.15390))
+  show that final LayerNorm re-scaling produces self-repair, including for a last-attention-layer head in a
+  parallel-attention model (Pythia-160M), where LayerNorm is the only thing that can respond.
+- **This note's 34–70% is not comparable with their "around 30%".** Theirs uses resample ablation, the top 2% of
+  tokens by the head's direct effect, and per-token values capped to 0–100%. This note uses mean ablation,
+  clean-correct positions with D > 0, and an uncapped ratio of sums. Neither is "higher" than the other on this
+  evidence.
+- **What this search did not find:** the same exact decomposition on these models. A targeted search cannot show
+  that nobody has done it.
+- **Relevant to the zero-ablation door:** on their one example head, the LayerNorm scale ratio exceeded 1 on 98.75%
+  of the selected tokens under mean ablation and 100% under zero ablation. That is a frequency, not an offset
+  share, so it does not answer the door.
+
+Provenance (M13): Claude (Anthropic, Sonnet 5.6) searched and wrote → human validation: not performed → human
+editing/curation: direction by Chad Edward Holland → human responsibility: Chad Edward Holland. Review level:
+direction only.
