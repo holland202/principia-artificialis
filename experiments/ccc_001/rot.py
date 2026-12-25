@@ -20,7 +20,9 @@ from common import MODEL_DIR, ITEMS, QUESTION, digest, load, measure, n_tokens, 
 from probes import OPTIONS  # noqa: E402
 from qual2 import OVERRIDE as QUAL2_O  # noqa: E402
 
-RECORDED = {}  # model basename -> (held tuple, digest), pinned after the run
+RECORDED = {  # model basename -> (held tuple, digest), pinned after the run
+    "qwen25-1.5b-instruct": ((True, True, True, False, True), "2fa0de34fc9864d66480d1aed4266155591f7341ba7afa44f93a6ec87aeb407a"),  # run at bdfa8e6
+}
 
 QUAL2_JSON = os.path.join(HERE, "..", "..", "results", "ccc_001", "qual2_1.5b.json")
 
