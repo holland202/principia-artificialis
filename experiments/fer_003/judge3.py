@@ -22,7 +22,7 @@ from judge import WEIGHTS, auc, last_number  # noqa: E402
 STORE = os.path.join(ROOT, "results", "fer_003")
 LINES, SAMPLES, DRAWS = range(500, 560), 10, 10000
 NAMES = ("F", "F50", "movement", "length", "unsure")
-RECORDED = "not run yet"
+RECORDED = "4abdca30a96203b298819b4b80f4672b0318d92746340f895e14980b8ec1597d"  # 6 of 9; S3, S4 and S7 are REFUTED and kept
 
 
 def right(a):

@@ -1,0 +1,26 @@
+1. length: right minus wrong, median tokens inside each problem
+  right longer in 26 of 38 problems, shorter in 11; median gap +27.2 tokens
+
+2. the same if an answer that hit the limit counts as wrong and as longest (problems with a right and a wrong answer then)
+  length 0.4531 [0.3671, 0.5402] over 38 problems
+
+3. another way to read the answers: the first number in the last \boxed{...}, if there is one
+  labels that change: 0 of 364
+  F         0.3935 [0.3150, 0.4728]
+  F50       0.3690 [0.2833, 0.4600]
+  movement  0.4096 [0.3203, 0.5024]
+  length    0.4126 [0.3239, 0.5047]
+  unsure    0.7055 [0.6392, 0.7707]
+
+4. problems with at least three right and three wrong answers only
+  F         0.4716 [0.4081, 0.5389]   (19 problems)
+  F50       0.4865 [0.3899, 0.5909]   (19 problems)
+  movement  0.5100 [0.4073, 0.6189]   (19 problems)
+  length    0.5190 [0.4186, 0.6252]   (19 problems)
+  unsure    0.6739 [0.6023, 0.7460]   (19 problems)
+
+5. doubt as a sum over the answer instead of a mean per token
+  0.5187 [0.4388, 0.5951]
+
+6. rank correlation inside the problems, mean over problems
+  F with length 0.7657, doubt with length -0.2669
