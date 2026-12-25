@@ -8,7 +8,7 @@ before the run: `82c4ad7`. Run once on 2026-12-24, Python 3.13, numpy 2.5.3, x86
 - **The registration missed a rival.** A try on a made-up signal showed that beating the even split need not involve the graph. I added the arm `hop` before the run.
 - **K7 held, and it says less than it sounds.** Its bar, `hop`, turned out equal to the even split in one direction and worse in the other. From FR to PL the predictor "beats" it while losing to the even split, and it is hardly better than the same network with shuffled features (−0.0486 against −0.0595).
 - **The training seed decides much.** From PL to FR the ten seeds run from −0.2203 to +0.3109. A single run could have told either story.
-- **A few buses carry the loss** (EXPLORATORY): the worst 1% have 37.4% of it in PL and 23.6% in FR. So these gains rest on a few places in each grid.
+- **A few buses carry the loss** (EXPLORATORY): the worst 1% have 37.4% of it in PL and 23.6% in FR. So these gains rest on a few places in each grid. *Corrected on 2026-12-24: the second sentence did not follow from the first, and it is half wrong. See [the correction](#correction-2026-12-24-where-the-gain-sits).*
 - **Two grids, many states of each.** 15 files are not 15 independent networks. The noise and the task are ours.
 - **Self-tested.** One author, no broken copies of the judge, S25 NOT VALIDATED.
 
@@ -149,6 +149,24 @@ FR->FR IN-SAMPLE pred +0.4041 +0.3795 +0.3494   oracle +0.8209
 | Mathematical | the loss is exact in closed form; nothing is proved |
 | Implementation | PASS: both gates, both controls |
 | Empirical | two networks, one signal; no claim about other networks, language models or running a grid |
+
+## Correction, 2026-12-24: where the gain sits
+
+Claude Duet read this page and objected: where the *loss* sits does not show where the *gain* comes from. That is right, so it was measured, bus by bus, with [where.py](../experiments/kxreal_001/where.py) (EXPLORATORY, after the run; the sums give the stored gains; [all seeds](../results/kxreal_001/where.txt)):
+
+| Median of ten seeds | PL → FR | FR → PL |
+|---|---|---|
+| gain, as above | +0.0681 | −0.0486 |
+| share of all differences that sits in 1% of the buses | 0.257 | 0.333 |
+| **gain without that 1%** | **+0.0514** | **−0.2265** |
+| seeds whose sign changes without them | 1 of 10 | 4 of 10 |
+| buses better / worse off than with the even split | 0.311 / 0.395 | 0.231 / 0.610 |
+
+- **PL → FR: the sentence was wrong.** The gain hardly depends on the few buses.
+- **FR → PL: it holds, and it makes the result worse.** All four seeds with a gain owe it to 1% of the buses. Without them the method loses in ten of ten.
+- **New here:** in the median more buses lose than win, in both directions, even where the sum is a gain.
+
+No prediction, verdict or stored value is changed.
 
 ## Next, unrun (M15)
 

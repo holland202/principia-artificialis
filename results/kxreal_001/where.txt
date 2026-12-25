@@ -1,0 +1,29 @@
+PL->FR, 35503 buses, the 1% (355) on which pred and the even split differ most
+  seed   gain   buses better  worse   share of all differences in that 1%   gain without that 1%
+  0    +0.2317   0.318       0.403   0.249                                 +0.1548
+  1    +0.0600   0.301       0.386   0.257                                 +0.0546
+  2    +0.0762   0.324       0.438   0.243                                 +0.0483
+  3    +0.3109   0.347       0.482   0.258                                 +0.2391
+  4    +0.1352   0.308       0.356   0.264                                 +0.1185
+  5    +0.1664   0.308       0.365   0.261                                 +0.1082
+  6    -0.1659   0.342       0.534   0.214                                 -0.1544
+  7    -0.2203   0.311       0.596   0.202                                 -0.2101
+  8    -0.0073   0.310       0.379   0.260                                 +0.0132
+  9    -0.0898   0.249       0.349   0.258                                 -0.0713
+  median +0.0681  0.311       0.395   0.257                                 +0.0514
+  the sign of the gain changes without them in 1 of 10 seeds
+
+FR->PL, 19734 buses, the 1% (197) on which pred and the even split differ most
+  seed   gain   buses better  worse   share of all differences in that 1%   gain without that 1%
+  0    -0.1657   0.217       0.639   0.334                                 -0.2720
+  1    -0.2197   0.194       0.760   0.309                                 -0.4822
+  2    +0.0046   0.234       0.631   0.355                                 -0.2424
+  3    -0.1259   0.225       0.693   0.312                                 -0.2695
+  4    +0.0191   0.228       0.527   0.375                                 -0.1660
+  5    +0.0142   0.236       0.487   0.382                                 -0.0782
+  6    +0.0112   0.236       0.520   0.371                                 -0.1186
+  7    -0.0524   0.222       0.699   0.331                                 -0.3558
+  8    -0.0574   0.239       0.590   0.328                                 -0.2106
+  9    -0.0447   0.243       0.566   0.332                                 -0.1125
+  median -0.0486  0.231       0.610   0.333                                 -0.2265
+  the sign of the gain changes without them in 4 of 10 seeds
