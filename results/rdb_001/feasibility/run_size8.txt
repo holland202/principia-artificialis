@@ -1,0 +1,11 @@
+# re-run 2026-12-25T11:07:58Z: python 3.13.18, numpy 2.5.3, 2 CPUs, 7 GB RAM (cgroup limit), x86_64
+$ python3 -I experiments/rdb_001/feasibility/g_enum.py 8 600 <scratch>/tables8.npz
+size 1: new nosplit 12, new split 0, cumulative distinct 12, elapsed 0.0s, peak RSS 0.03 GB
+size 2: new nosplit 14, new split 0, cumulative distinct 26, elapsed 0.0s, peak RSS 0.03 GB
+size 3: new nosplit 96, new split 0, cumulative distinct 122, elapsed 0.0s, peak RSS 0.04 GB
+size 4: new nosplit 485, new split 1409, cumulative distinct 2016, elapsed 0.0s, peak RSS 0.04 GB
+size 5: new nosplit 3321, new split 4398, cumulative distinct 9735, elapsed 0.0s, peak RSS 0.05 GB
+size 6: new nosplit 20356, new split 32036, cumulative distinct 62127, elapsed 0.3s, peak RSS 0.14 GB
+size 7: new nosplit 115529, new split 237430, cumulative distinct 415086, elapsed 2.0s, peak RSS 0.74 GB
+size 8: new nosplit 782303, new split 1612260, cumulative distinct 2809649, elapsed 17.1s, peak RSS 4.73 GB
+exit 0
