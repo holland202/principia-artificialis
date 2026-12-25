@@ -1,0 +1,51 @@
+60 problems, 10 answers each: 565 finished, 251 right
+38 mixed problems with 364 finished answers, 181 right and 183 wrong
+
+            within a problem            p        length removed              pooled over problems
+  F         0.3935 [0.3150, 0.4728]   0.9956   0.5007 [0.4173, 0.5832]     0.4388
+  F50       0.3690 [0.2833, 0.4600]   0.9995   0.4820 [0.3878, 0.5765]     0.4333
+  movement  0.4096 [0.3203, 0.5024]   0.9887   0.5258 [0.4240, 0.6265]     0.4729
+  length    0.4126 [0.3239, 0.5047]   0.9856   -                           0.4741
+  unsure    0.7055 [0.6392, 0.7707]   0.0001   0.6203 [0.5472, 0.6927]     0.6791
+
+unsure - F   +0.3120 [+0.1929, +0.4301]
+F - length   -0.0191 [-0.0648, +0.0280]
+one answer per problem, right out of 60: least doubt 31, vote 33, random 25.6
+
+G2 at least 30 mixed problems             PASS
+G3 shuffled labels give one half          PASS
+G4 F's interval is narrow enough          PASS
+S1  HELD
+S2  HELD
+S3  REFUTED
+S4  REFUTED
+S5  HELD
+S6  HELD
+S7  REFUTED
+S8  HELD
+S9  HELD
+VERDICT 6 of 9 as registered
+
+read by eye, the first ten mixed problems, first right and first wrong answer: key | end of the answer
+  500 right      16 | ' \\]\n\\[ L = 16 \\]\n\nSo, the number of insects Lily found is \\( \\boxed{16} \\).'
+  500 wrong      16 | ' 12 = 19\n\\]\n\nTherefore, the number of insects Lily found is \\(\\boxed{19}\\).'
+  501 right     273 | '{4} = \\frac{1092}{4} = 273\n\\]\n\nTherefore, the answer is:\n\n\\[\n\\boxed{273}\n\\]'
+  501 wrong     273 | 'ma is \\( \\frac{3}{4} \\) skein.\n\n### Final Answer:\n\\[\n\\boxed{\\frac{3}{4}}\n\\]'
+  502 right      26 | '   \\]\n\nTherefore, the total number of gifts Cherrie buys is \\(\\boxed{26}\\).'
+  502 wrong      26 | 'fts} + 10 \\text{ gifts} = 41 \\text{ gifts} \\)\n\nTherefore, the answer is 41.'
+  504 right       2 | ' \\text{ dollars per strawberry pack} \\]\n\nSo, the answer is:\n\\[ \\boxed{2} \\]'
+  504 wrong       2 | '\\]\n\nThus, the cost of each pack of strawberry gum is \\(\\boxed{8}\\) dollars.'
+  506 right     144 | '\n\nThe total cost for Mario to buy snowshoes for all of his dogs is $144.00.'
+  506 wrong     144 | 'otal cost for Mario to buy snowshoes for all of his dogs is \\(\\boxed{24}\\).'
+  507 right       2 | 'ng a weekly bus pass for $20 is $2.00.\n\nTherefore, the answer is \\boxed{2}.'
+  507 wrong       2 | ' would save $9.00 by buying a weekly bus pass for $20. The answer is $9.00.'
+  508 right     120 | 'he total number of animals on both the farm and the zoo is \\(\\boxed{120}\\).'
+  508 wrong     120 | ' on both locations: 45 (farm) + 30 (zoo) = 75\n\nTherefore, the answer is 75.'
+  509 right       4 | 'e total number of onions and potatoes Sophia bought at the market is **4**.'
+  509 wrong       4 | 'wer is \\( 7 \\).\n\nTherefore, Sophia bought a total of 7 onions and potatoes.'
+  512 right     120 | ' 60 \\text{ ml/km} = 120 \\text{ ml} \\]\n\nSo, the answer is:\n\\[ \\boxed{120} \\]'
+  512 wrong     120 | '000,000 \\text{ ml}\n   \\]\n\nSo, the answer is 2,000,000 milliliters of water.'
+  514 right   90000 | 'use} = 3 \\times 30,000 = 90,000 \\]\n\nSo, the answer is:\n\n\\[ \\boxed{90000} \\]'
+  514 wrong   90000 | '\n\n\\[ L = \\frac{\\$120,000}{4} \\]\n\n\\[ L = \\$30,000 \\]\n\nThe answer is $30,000.'
+
+DIGEST 4abdca30a96203b298819b4b80f4672b0318d92746340f895e14980b8ec1597d

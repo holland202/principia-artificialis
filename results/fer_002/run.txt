@@ -1,0 +1,58 @@
+test: 463 of 500 finished, 225 right and 238 wrong; training: 193 of 200 finished, 128 right
+length, median: right 220, wrong 253 tokens
+
+            AUC     p        within length groups   all 500, unfinished counted as wrong
+  F         0.5439  0.0558   0.4511                 0.5754
+  F50       0.5361  0.0921   0.2765                 0.5921
+  movement  0.6162  0.0001   0.4737                 0.6672
+  length    0.6243  0.0001   0.5075                 0.6748
+  unsure    0.7256  0.0001   0.7837                 0.7113
+  parts of F alone: curvature 0.5436, entropy production 0.5415, persistence 0.7286, gaps 0.5579
+  share of F's spread, sd of each weighted part: 1.002e+05, 1196, 6.727e-05, 3.656
+
+F - length          -0.0804 [-0.1258, -0.0357]
+unsure - F          +0.1817 [+0.1059, +0.2607]
+fitted F 0.7633, fitted rival 0.7741, difference -0.0109 [-0.0282, +0.0072]
+fitted weights (standardised; the note wants all four above 0): -0.180, +0.738, +0.797, +0.274; rival: +0.793, +0.742
+rank correlation of F with its curvature part 0.9999, with length 0.6403
+AUC of F with the token numbers shuffled: 0.6045, 0.6070, 0.6004
+
+G2 one of the rivals beats a coin toss    PASS
+G3 shuffled labels give one               PASS
+G4 at least 100 on each side              PASS
+R1  HELD
+R2  REFUTED
+R3  HELD
+R4  HELD
+R5  HELD
+R6  HELD
+R7  REFUTED
+R8  HELD
+R9  HELD
+VERDICT 7 of 9 as registered
+
+read by eye, the first ten marked right: key | end of the answer
+    1       3 | 's = 2 (blue) + 1 (white) = 3.\n\nThus, the total number of bolts needed is 3.'
+    3     540 | 'erefore, the total distance James runs in a week is \\(\\boxed{540}\\) meters.'
+    6     260 | 'al number of sheep in Toulouse, Charleston, and Seattle is \\(\\boxed{260}\\).'
+    9     460 | ' $60\n   - Total earnings: $400 + $60 = $460\n\nTherefore, the answer is $460.'
+   10     366 | 'us, the total number of downloads over the three months is \\(\\boxed{366}\\).'
+   14      60 | '( \\frac{12}{20} \\times 100 = 60\\% \\).\n\nTherefore, the answer is \\( 60\\% \\).'
+   18       7 | ' 12 eggs). So, \\(84 \\div 12 = 7\\).\n\nTherefore, the answer is \\(\\boxed{7}\\).'
+   20      15 | 'water: 6 liters + 9 liters = 15 liters\n\nTherefore, the answer is 15 liters.'
+   22       7 | '\\text{ DVDs} = 7 \\text{ DVDs}\n\\]\n\nTherefore, the answer is:\n\\[\n\\boxed{7}\n\\]'
+   31      80 | ' by 3:\n\\[ \\frac{240}{3} = 80 \\]\n\nTherefore, the answer is \\( \\boxed{80} \\).'
+
+read by eye, the first ten marked wrong: key | end of the answer
+    0      18 | '$2 \\text{ per egg} = \\$28\n   \\]\n\nTherefore, the answer is:\n\\[\n\\boxed{28}\n\\]'
+    2   70000 | '0 - 130,000 = 120,000\n   \\]\n\nTherefore, the answer is:\n\\[\n\\boxed{120000}\n\\]'
+    4      20 | 'en: 40 cups / 20 chickens = 2 cups per chicken\n\nTherefore, the answer is 2.'
+    5      64 | '16 \\times 3 = 48 \\text{ dollars}\n   \\]\n\nThus, the answer is \\(\\boxed{48}\\).'
+    7     160 | 'a takes to download the file is 120 minutes. The answer is \\(\\boxed{120}\\).'
+   11     694 | 'tries:\n\n\\[\n204 + 160 + 330 = 704\n\\]\n\nTherefore, the total cost is **$704**.'
+   12      13 | 'ars before Carlos starts earning money on the lemon tree. The answer is 12.'
+   13      18 | 'tarted with} = 5 + 6 = 11\n   \\]\n\nTherefore, the answer is:\n\\[\n\\boxed{11}\n\\]'
+   15     125 | 'by choosing between the jewelry and electronic gadgets. The answer is $221.'
+   16     230 | 's}} for the first train and \\boxed{160 \\text{ miles}} for the second train.'
+
+DIGEST 31713a9f62d9318a9ee64f302b8093a76733640baf9a0e91cd120c7c86b9fe2f

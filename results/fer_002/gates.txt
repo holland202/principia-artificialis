@@ -1,0 +1,2 @@
+C-NOISE ten answers, three times: largest relative difference of F 0.0e+00
+G1 largest difference to note.free_energy over 22 paths: 2.3e-13

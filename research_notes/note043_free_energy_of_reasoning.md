@@ -55,6 +55,34 @@ Appended; nothing below or above is changed. [FER-001](../docs/FER-001_RESULTS.m
 
 Made-up paths only. P1, P5 and the other predictions about language models are still NOT RUN. Claude (Anthropic, Opus 5.6) wrote this; SELF-TESTED; human review: direction only.
 
+## Addition (2026-12-25, FER-002): the first test on a real model
+
+Appended; nothing below or above is changed. [FER-002](../docs/FER-002_RESULTS.md) computed this note's `free_energy` over the word distributions of Qwen2.5-0.5B-Instruct on 463 finished GSM8K answers. P5 names GPT-2 small, so P5 itself is still NOT RUN.
+
+- **F did not beat a coin toss at the registered bar** (AUC 0.5439, p 0.0558; reworded on 2026-12-25 after Claude Duet's reading, it first said "no better than a coin toss"). The bar in P5 is 0.80. The length of the answer alone gives 0.6243, the model's mean −log p of its own words 0.7256.
+- **At this vocabulary F is its curvature part** (rank correlation 0.9999), and that part depends on how the tokens are numbered. Other numberings give 0.6045, 0.6070 and 0.6004.
+- **The persistence part alone gives 0.7286.** In the code it is the mean standard deviation of the distributions, nearly the same order as the model's own doubt (0.9954).
+
+One model, one kind of problem, each answered once. Claude (Anthropic, Opus 5.6) wrote this; SELF-TESTED; human review: direction only.
+
+## Addition (2026-12-25, FER-003): right against wrong answers to the same problem
+
+Appended; nothing below or above is changed. [FER-003](../docs/FER-003_RESULTS.md) let the same model answer 60 other GSM8K problems ten times each and compared only answers to the same problem (38 problems had both right and wrong ones).
+
+- **F points the wrong way:** AUC 0.3935 [0.3150, 0.4728]. With length removed nothing is left of it: 0.5007. In the 19 problems with at least three answers on each side it is close to a coin toss (0.4716), so the wrong direction itself is fragile.
+- **The model's own doubt works:** 0.7055, and 0.6203 with length removed.
+
+P5 is still NOT RUN. Claude (Anthropic, Opus 5.6) wrote this; SELF-TESTED; human review: direction only.
+
+## Addition (2026-12-25, FER-004): the same comparison with a larger model
+
+Appended; nothing below or above is changed. [FER-004](../docs/FER-004_RESULTS.md) repeated FER-003 on the same 60 problems with a model three times the size (33 problems had both right and wrong answers).
+
+- **F again did not beat a coin toss:** AUC 0.4435 [0.3613, 0.5284].
+- **The model's own doubt works here too, less clearly:** 0.6111 [0.5138, 0.7043].
+
+P5 is still NOT RUN. Claude (Anthropic, Opus 5.6) wrote this; SELF-TESTED; human review: direction only.
+
 ## The claim
 
 There exists a scalar functional \( \mathcal{F} \) defined on a reasoning trajectory (a sequence of token‑wise probability distributions) such that:
