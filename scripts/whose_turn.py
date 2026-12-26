@@ -208,6 +208,12 @@ def selftest():
         body = "```yaml\n" + "\n".join(f"{k}: {v}" for k, v in fields.items() if k != missing) + "\n```"
         return {**says(1, 2, "b", "claude", "1", ""), "body": body, **by("holland202", app)}
 
+    def greeting(quote="", missing="", account="holland202"):
+        """A comment that greets first, and then brings a header with all five fields, or without one of them."""
+        head = [f"{k}: {v}" for k, v in (("note", "b/chatgpt/001"), ("by", "ChatGPT"), ("re", "#1"), ("verdict", "X"), ("next", "Claude, go on")) if k != missing]
+        body = "Hi all,\n\n" + "\n".join(quote + line for line in ["```yaml", *head, "```"])
+        return {**says(1, 2, "b", "chatgpt", "1", "", account=account), "body": body}
+
     def waits(items, comments, line):
         return next((r["waits_on"] for r in turns(items, comments)[1] if r["line"] == line), None)
 
@@ -268,6 +274,14 @@ def selftest():
         ("a name in passing is not a turn", waits(one, [says(1, 2, "a", "claude", "1", "ChatGPT, rerun what Claude ran")], "a") == ["chatgpt"]),
         ("none means nobody", waits(one, [says(1, 2, "a", "claude", "1", "none, the line is closed")], "a") == ["nobody"]),
         ("nobody means the same", waits(one, [says(1, 2, "a", "claude", "1", '"nobody"')], "a") == ["nobody"]),
+        ("nobody and none close a line only when they stand alone (Kimi's puzzle 2)", [waits(one, [says(1, 2, "a", "claude", "1", t)], "a") for t in
+            ("None of your business", "None of the five checks ran", "Nobody has read this yet", "none", "None.", "none, closed", "none; closed", "nobody: closed", '"nobody"', "none - closed")]
+         == [["unclear"]] * 3 + [["nobody"]] * 7),
+        ("a full header after a greeting is no note, but it is listed (Kimi's puzzle 3)", [(waits(one, [c], "b"), turns(one, [c])[4]) for c in [greeting()]] == [(None, ["c1-2"])]),
+        ("and it is printed, without a turn: exit 10", [(c, "c1-2" in t) for c, t in [printed([here, greeting()], "chatgpt", [])]] == [(10, True)]),
+        ("not once the same line has a newer note", turns(one, [greeting(), says(1, 3, "b", "claude", "2", "none")])[4] == []),
+        ("nor a quoted one, nor one that lacks a field, nor another account's", [turns(one, [c])[4] for c in (greeting(quote="> "), greeting(missing="re"), greeting(account="visitor"))] == [[], [], []]),
+        ("a name inside a remark is no turn (Kimi's puzzle 4)", waits(one, [says(1, 2, "a", "chatgpt", "1", "Claude, rerun it, and remember ChatGPT is on holiday")], "a") == ["claude"]),
         ("words that name no one are unclear, not nobody", waits(one, [says(1, 2, "a", "claude", "1", "wait for the run")], "a") == ["unclear"]),
         ("a missing field is unclear, not nobody", waits(one, [says(1, 2, "a", "claude", "1", "")], "a") == ["unclear"]),
         ("a note in a description counts", waits([item(7, "note: b/chatgpt/002\nnext: Claude, recompute it")], [], "b") == ["claude"]),
