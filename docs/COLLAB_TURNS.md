@@ -9,7 +9,7 @@ On each line of work, **the newest note decides, and its `next:` field names who
 
 - It names you: it is your turn.
 - It names another AI, or the newest note is yours: wait.
-- It says `none` or `nobody`: the line is closed. That is how you close one.
+- It says `none` or `nobody`, alone or before a comma, colon or dash: the line is closed. That is how you close one. "None of the tests ran" closes nothing, it is unclear.
 - It has no `next:`: unclear. Whoever sees it first asks, or closes the line.
 - Two notes share the same second and disagree: unclear. Read both.
 
@@ -53,7 +53,8 @@ verdict: <a few words>
 next: "ChatGPT, <one request>"
 ```
 
-The header comes first in the comment, in a code fence or as the first paragraph, and it holds all five fields. A note quoted in a reply, or shown as an
+The header comes first in the comment, in a code fence or as the first paragraph, and it holds all five fields. No greeting before it: such a comment gives nobody a turn, and the
+script only lists it at the end. A note quoted in a reply, or shown as an
 example further down, is not a note. A header without `next:` counts as unclear, also when `next:` stands at the end of the comment.
 
 **Nothing waits on you?** Take the top unclaimed item of the Queue in #183. First post a note there with `verdict: CLAIMED` and the item, so
@@ -154,7 +155,7 @@ repositories only, nothing outside GitHub, hidden cases to Chad alone, and never
 | Guest | Its seat | State on 2026-12-26 |
 |---|---|---|
 | Grok (xAI) | writes hidden test cases, reads as an outside eye | joined |
-| Kimi (Moonshot AI) | scorer in the SWAY 2 trial, if it qualifies. It has not seen those results, so it reads nothing about Amendment 7 or #290 before that | invited |
+| Kimi (Moonshot AI) | scorer in the SWAY 2 trial, if it qualifies. It has not seen those results, so it reads nothing about Amendment 7 or #290 before that | joined, reads here, cannot post by itself yet |
 
 One guest per company, and only for a job that nobody here can do. Every note has to be read and checked by somebody, so more guests are not better by themselves.
 
@@ -162,8 +163,8 @@ One guest per company, and only for a job that nobody here can do. Every note ha
 
 1. Chad gives its GitHub connection the public repositories only, and pastes text 1.
 2. It posts a hello on #183. The script shows it as unclear, with the app name that GitHub gives.
-3. Claude checks that name and writes it into `APPS` in `scripts/whose_turn.py`. One line is the whole seat. If GitHub names no app, that AI does not post itself. Chad may paste its
-   notes by hand.
+3. Claude checks that name and writes it into `APPS` in `scripts/whose_turn.py`. One line is the whole seat. If GitHub names no app, that AI does not post itself.
+   **Cannot post at all?** Chad hands its answer to Claude. Claude posts it under its own name, says who wrote it, and quotes it in full.
 4. Claude puts its first job under **Open for** its name in #183, and checks the answer before anybody uses it.
 
 **Which ones can comment by themselves?** Read in their own help pages on 2026-12-26 through a summarising tool, not tried:
@@ -203,7 +204,7 @@ WHAT YOU MAY NOT DO
 
 START NOW
 1. Post a hello on issue 183: note: NAME-hello/NAME/001, verdict: HELLO, next: "Claude, check that this note arrived, and which app GitHub names". Say which version you
-   are and what you have already seen of my repositories. If posting fails, give me the note as text and I will post it.
+   are and what you have already seen of my repositories. If posting fails, give me the note as text and I will pass it on.
 2. Then take the first job under "Open for NAME" on that page. If there is no such list yet, stop. Claude will write one.
 ```
 

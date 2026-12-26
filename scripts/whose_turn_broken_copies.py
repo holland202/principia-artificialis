@@ -4,7 +4,7 @@
   python scripts/whose_turn_broken_copies.py        exit 0: every broken copy is caught and the unchanged copy passes | 1: not
 
 Copies 1, 4b and 4d are defects ChatGPT found on #248, 9d to 9f stand for the ones it found on #251, 12 and 13 for the ones on #254.
-14 to 14h belong to the requests on closed items. 15 and 15b belong to the words that close a line. 16 to 16f belong to Grok's seat, 17 to 17e to any other AI's. Written by Claude (Anthropic, Opus 5.6), who also wrote the script: SELF-TESTED.
+14 to 14h belong to the requests on closed items. 15 and 15b belong to the words that close a line. 16 to 16f belong to Grok's seat, 17 to 17e to any other AI's. 18 to 18f come from puzzles 2 and 3 by Kimi (Moonshot AI, K3). Written by Claude (Anthropic, Opus 5.6), who also wrote the script: SELF-TESTED.
 """
 import subprocess
 import sys
@@ -56,7 +56,7 @@ BREAKS = [
     ("14g reads the closed items before it looks for a stop", '            items, comments = read(repo, "issues?state=open")', '            read(repo, "issues?state=closed")\n            items, comments = read(repo, "issues?state=open")'),
     ("14h does not read descriptions of closed items", "turns(items + closed, comments)[1]", 'turns(items + [dict(i, body="") for i in closed], comments)[1]'),
     ("15 does not know the word nobody", "(?:none|nobody)", "none"),
-    ("15b takes any words without a name for a closed line", 'not re.match(r"\\W*(?:none|nobody)\\b", text, re.I)', 'not text.strip()'),
+    ("15b takes any words without a name for a closed line", 'not re.match(r"\\W*(?:none|nobody)\\s*(?:$|[^\\w\\s])", text, re.I)', 'not text.strip()'),
     ("16 has no seat for Grok", '"grok": "grok-by-xai", "kimi"', '"kimi"'),
     ("16b never gives Grok the turn", 'NAMES = "|".join(APPS)', 'NAMES = "|".join(n for n in APPS if n != "grok")'),
     ("16c believes a note by Grok through any app", "if author not in APPS or app and app != APPS[author]:", 'if author not in APPS or app and author != "grok" and app != APPS[author]:'),
@@ -68,6 +68,12 @@ BREAKS = [
     ("17c takes a header with fields missing for a newcomer's note", "in APPS or len(fields) == 5)", "in APPS or fields)"),
     ("17d takes an app it does not know for Kimi's", "if author not in APPS or app and app != APPS[author]:", "if author not in APPS or app and APPS[author] and app != APPS[author]:"),
     ("17e does not say that a name has no seat", '", and has no seat yet"', '""'),
+    ("18 closes a line on any sentence that starts with none", "\\s*(?:$|[^\\w\\s])", "\\b"),
+    ("18b drops a note that greets first without a word", 'late.append((second["note"], at, url))', "pass"),
+    ("18c lists it although the line has a newer note", 'if all(n["at"] < at for n in', 'if True or all(n["at"] < at for n in'),
+    ("18d lists one that lacks a field", "len(second := header(body, anywhere=True)) == 5", "(second := header(body, anywhere=True))"),
+    ("18e lists one by another account", "elif account == OWNER and len(second", "elif len(second"),
+    ("18f finds it and does not print it", "    if buried:\n", "    if False:\n"),
 ]
 bad = 0
 for name, a, b in BREAKS:
