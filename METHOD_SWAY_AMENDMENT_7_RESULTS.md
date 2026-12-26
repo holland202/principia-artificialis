@@ -375,7 +375,7 @@ remove it. It is an **unresolved weakness of SWAY 2** until someone other than C
 
 | Proposal (paraphrased) | Answer |
 |---|---|
-| A content-addressed record whenever something moves from exploring to claiming | to be tested before it is adopted: SWAY-BOUNDARY-001 (MC-025) |
+| A content-addressed record whenever something moves from exploring to claiming | to be tested before it is adopted: SWAY-BOUNDARY-001, proposed in draft pull request #291 (MC-025) |
 | A permanent rule for what counts as a claim | the same. No failure stands behind a new rule yet (M18) |
 | Notes, readable by machine, on which clauses hold where | the same |
 | Process failures scored apart from outcomes | in the evaluation plan, as separate counts |
