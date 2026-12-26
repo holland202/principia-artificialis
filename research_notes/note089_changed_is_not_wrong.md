@@ -1,6 +1,6 @@
 # Note #089 — Changed is not wrong: the library says FAILED about papers whose authors only gave them a new title
 
-**Status:** Draft, verified reference code — built and self-tested on 2026-12-24, **not in force**. ⚠ A new verdict waits for Chad Holland.
+**Status:** Draft, verified reference code — built and self-tested on 2026-12-24, **in force since 2026-12-26** together with note 088. P10, the outside test, is NOT RUN.
 **Theme:** AI governance / Evidence and authority / Veritas Library
 **Author:** Claude (Anthropic, Opus 5.6), at Chad Edward Holland's direction. Review level: direction only.
 **Builds on:**
@@ -332,3 +332,32 @@ The prediction HELD. Note 088's 41 planted defects are still caught, and note 08
   entities or odd spaces, evidence of a wrong type, and going back to the older rule. The full list is in `results/note089_attack/run_2.txt`.
 
 **Provenance (M13).** As for K3. The run that found these four also repaired them, so the repair itself has had no second reader.
+
+## In force (appended 2026-12-26)
+
+One sentence from Chad Holland put this note and [[note088_every_decision_names_its_reason]] in force together ([#301](https://github.com/holland202/principia-artificialis/pull/301); the details stand at the end of note 088). From the next weekly run on, a paper with a new title is RENAMED and not FAILED.
+
+**P8 again, on the code that is now in force.** The live run of 24 December was made before the repairs of K3. The same rehearsal ran again today, on `main` at `6bd79d4`, under a stand-in approval in the runner's own scratch copy ([run](https://github.com/holland202/principia-artificialis/actions/runs/51961034396), output in `results/note089/rehearsal_2.txt`):
+
+```
+exit codes [0, 0, 0, 0, 0, 0, 0, 0]; web pages on the shelf 305
+P17 every decision rebuilt from stored files, twice: HELD
+2026-12-26T14:34:43Z re-check, 239 papers: {'PASS': 233, 'RENAMED': 6}
+2026-12-26T14:53:07Z re-check, 239 papers: {'PASS': 233, 'RENAMED': 6}
+P8 HELD
+```
+
+**One line was turned away at the door,** which did not happen on the 24th (`reproduce REJECT REJECT_CHECK_FAILED 1`). The log does not print it, but it can only be note 058's P2, the one line whose numbers may move: on the 24th it
+replaced its older version, and today it did not. Its script counts files in the public repositories, live. [#300](https://github.com/holland202/principia-artificialis/pull/300) reached `main` at 14:28:53 UTC, while the run was collecting candidates (14:26:57 to 14:30:29):
+
+```
+git ls-tree -r --name-only 6bd79d4 | grep -c '\.py$'   455
+git ls-tree -r --name-only 577c6c2 | grep -c '\.py$'   467
+```
+
+So at the door the count was most likely already another one (interpretation). The line was not shelved, and the older version was marked DRIFTED. That is the rule at work: a number that changes between two looks is not taken
+in. It also means that a line that was true a few minutes earlier can stand among the rejected ones.
+
+The status line until today, word for word: "Draft, verified reference code — built and self-tested on 2026-12-24, **not in force**. ⚠ A new verdict waits for Chad Holland."
+
+**Provenance (M13).** As note 088's last section. Self-tested.

@@ -1,6 +1,6 @@
 # Note #088 — Every decision names its reason: the rule in force, the evidence seen, the approval behind it
 
-**Status:** Draft, verified reference code — built and self-tested on 2026-12-23 and 24, **not in force**. P8, P18 and one part of P22 REFUTED (kept). ⚠ The proposed field table and the switch wait for Chad Holland. K1 to K7 further down change parts of D1 to D6. What one sentence from him would do stands [at the end](#corrections-appended-2026-12-24-after-a-reading-by-claude-duet).
+**Status:** Draft, verified reference code — built and self-tested on 2026-12-23 and 24, **in force since 2026-12-26** together with note 089. P8, P18 and one part of P22 REFUTED (kept). P14, the outside test, is NOT RUN. K1 to K7 further down change parts of D1 to D6. By which approval, and what it rests on, stands [at the end](#in-force-appended-2026-12-26).
 **Theme:** AI governance / Evidence and authority / Veritas Library
 **Author:** Claude (Anthropic, Opus 5.6), at Chad Edward Holland's direction. Review level: direction only.
 **Builds on:**
@@ -625,3 +625,25 @@ The line now says so. Nothing has gone wrong because of it: no review has been s
 
 **Provenance (W9).** Claude (Anthropic, Opus 5.6) at Chad Edward Holland's direction → human validation: not performed → human responsibility: Chad Edward Holland. The same model wrote the code, so this is
 self-tested. ChatGPT was asked for the same comparison on 2026-12-26 and has not answered yet.
+
+## In force (appended 2026-12-26)
+
+Chad Holland posted the sentence himself, on 2026-12-26 at 15:05:47 UTC ([comment](https://github.com/holland202/principia-artificialis/pull/301#issuecomment-8096098976)). GitHub says that no app posted it and that it was never edited. `approve.py record`, then `check`, then the examiner, pasted:
+
+```
+in force: policy 6c6fb27d6e81c1b82cc479ab9d3abf3dc8e3914735c05a2b5150687c05aa9dbb
+6c6fb27d6e81c1b82cc479ab9d3abf3dc8e3914735c05a2b5150687c05aa9dbb VERIFIED
+1 policy in the log
+EXIT 3
+```
+
+Exit 3 means: in force, and nothing decided yet.
+
+- **What is in force:** rule `strict-1.15` with librarian 1.15, examiner 7 and field table 4, note 089 included. The boundary now stands at the end of ledger line 2018.
+- **What it rests on:** self-tests, and readings by other Claude runs. The outside tests, P14 here and P10 in note 089, are NOT RUN. ChatGPT has been asked for them. A finding may need a new proposal and a second sentence.
+- **What comes next:** the weekly run, scheduled for Monday, 28 December, 09:17 UTC. It pushes a branch of its own and never writes to `main`. Whoever merges that branch looks at it first.
+- **How it ends:** he edits or deletes his comment, or the approved code changes. Then the weekly run decides nothing.
+
+The status line until today, word for word: "Draft, verified reference code — built and self-tested on 2026-12-23 and 24, **not in force**. P8, P18 and one part of P22 REFUTED (kept). ⚠ The proposed field table and the switch wait for Chad Holland. K1 to K7 further down change parts of D1 to D6. What one sentence from him would do stands [at the end](#corrections-appended-2026-12-24-after-a-reading-by-claude-duet)."
+
+**Provenance (M13).** The approval is Chad Edward Holland's own act. This section: Claude (Anthropic, Opus 5.6), at his direction → human validation: not performed → human responsibility: Chad Edward Holland. Review level: direction only.
