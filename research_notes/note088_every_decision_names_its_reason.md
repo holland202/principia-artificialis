@@ -603,3 +603,25 @@ Two papers came before this note, and its three searches of 23 December did not 
   checked before the run, not at each decision. If the comment disappears during a run, that run still finishes.
 
 Nothing in this note was claimed as new, so no claim changes. **Provenance (M13).** Claude (Anthropic, Opus 5.6) at Chad Edward Holland's direction; no human has checked this section.
+
+## The words he reads, held against the code (appended 2026-12-26)
+
+Before Chad Holland is given the sentence, every line that `python library/approve.py propose` prints was compared with the code at `6bd79d4`. **One line said more than the code does.**
+
+| Line | Code read | Result |
+|---|---|---|
+| each decision names the rule, the evidence and the approval | `Reasons`, `policy_of` | right: a decision names the policy, and the policy names the rule and the approval |
+| numbers that may move | `strict_class`, `strict_equivalent`, `mutable.json` | right |
+| **only he settles a review** | `resolve`, and the examiner at `if k == "RESOLVE"` | **too strong.** Both ask for his name and for a link. Neither reads what the link shows |
+| RENAMED, no clear answer, the door | `judge`, `_fetch`, `_versions`, `admission` | right; extra spaces in a title do not count |
+| the old decisions | the ledger | right |
+| nothing else, and when the sentence stops fitting | `record` | right |
+| taking it back | `check`, called first by `library-grow.yml` | right for the weekly run. Somebody who starts the librarian by hand is not stopped |
+
+The line now says so. Nothing has gone wrong because of it: no review has been settled yet (`grep -c '"event": "RESOLVE"' library/ledger.jsonl` prints `0`).
+
+- **What the approval names has not changed.** The librarian, the examiner, the field table and the ledger are as they were. `approve.py` stands outside the proposal, so the sentence stays the same.
+- **Open door:** `approve.py check` could read the comment behind each settled review the way it reads the one behind each policy. That needs no second sentence from him.
+
+**Provenance (W9).** Claude (Anthropic, Opus 5.6) at Chad Edward Holland's direction → human validation: not performed → human responsibility: Chad Edward Holland. The same model wrote the code, so this is
+self-tested. ChatGPT was asked for the same comparison on 2026-12-26 and has not answered yet.
