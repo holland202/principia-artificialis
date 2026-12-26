@@ -1,0 +1,37 @@
+done 0.1 PL FR
+done 0.1 FR PL
+done planted PL FR
+done planted FR PL
+
+0.1 PL->FR   gain over uniform: median [lowest, highest]
+    oracle    +0.8209
+    hop       +0.0000
+    size      -0.5118
+    pred      +0.0000  [+0.0000, +0.0000]
+    shuffled  +0.0000  [+0.0000, +0.0000]
+
+0.1 FR->PL   gain over uniform: median [lowest, highest]
+    oracle    +0.8065
+    hop       -0.3780
+    size      +0.1113
+    pred      -0.3780  [-0.3780, -0.3780]
+    shuffled  -0.3780  [-0.3780, -0.3780]
+
+planted PL->FR   gain over uniform: median [lowest, highest]
+    oracle    +1.0000
+    hop       +0.0000
+    pred      +0.0000  [+0.0000, +0.0000]
+    shuffled  +0.0000  [+0.0000, +0.0000]
+
+planted FR->PL   gain over uniform: median [lowest, highest]
+    oracle    +1.0000
+    hop       +0.0000
+    pred      +0.0000  [+0.0000, +0.0000]
+    shuffled  +0.0000  [+0.0000, +0.0000]
+
+G0 oracle wins, shuffled does not   PASS
+G1 a planted need is found          FAIL
+
+K1  REFUTED
+K7  REFUTED
+DIGEST 1b1ea86f3bb2e09dd2d7cff13006fef54deb3823851e92893b31ff2310ec013f

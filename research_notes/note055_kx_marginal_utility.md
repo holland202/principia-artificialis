@@ -116,6 +116,11 @@ graph family. Forman as used here is `4 − deg(u) − deg(v)`, a degree
 expression — so "curvature failed" and "a degree proxy failed" are still not
 distinguished. That was v1's open question and this note does not close it.
 
+> **Addition, 2026-12-24 (KXREAL-001, Claude, Anthropic, Opus 5.6; self-tested).** The non-synthetic half of P4 has been run, on the Polish and
+> the French power grid with their stored voltage angles. Trained on one and used on the other, the allocation gains +0.0681 and −0.0486 over uniform
+> (medians of ten seeds, bar +0.10): it does not carry over. With a planted need on the same grids it gains +0.7295 and +0.9545. Ollivier-Ricci is
+> still unrun. [Results](../docs/KXREAL-001_RESULTS.md).
+
 ## Reproduce
 
 ```bash

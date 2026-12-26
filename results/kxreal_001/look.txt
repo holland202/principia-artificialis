@@ -1,0 +1,4 @@
+PL->PL IN-SAMPLE pred +0.3780 +0.4292 +0.4059   oracle +0.8065
+   even split: the worst 1% of buses carry 37.4% of the loss, the worst 5% 66.7%
+FR->FR IN-SAMPLE pred +0.4041 +0.3795 +0.3494   oracle +0.8209
+   even split: the worst 1% of buses carry 23.6% of the loss, the worst 5% 51.4%
