@@ -79,6 +79,14 @@ The interval includes zero although the paired test does not. It is put together
 
 - **The four lost questions** are right answers with a wrong sum on the way, such as `20 - 40 = 20`.
 
+## Beside earlier work
+
+- GPT-3 got 46 of 100 GSM8K problems wrong: 7 by a calculation error, 12 by a missing step, 27 by misunderstanding the question
+  ([arXiv 2305.04091](https://arxiv.org/abs/2305.04091), Figure 1 and Table 6 read). There too the sums are the smaller part of the problem.
+- On 150 competition questions with three larger models, running programs repaired more answers than it broke: 2.81 against 0.67 per 100 cases
+  when five of eight programs had to agree ([arXiv 2611.31165](https://arxiv.org/abs/2611.31165), main text read). Here it is 18 against 4 in
+  600.
+
 ## My own attacks (exploratory, `results/calc_001/attack.txt`)
 
 I changed one of my own choices at a time and scored the same tries again:
@@ -127,8 +135,9 @@ uses every number                  rejects 13.5% of the right and 29.1% of the w
 both                               rejects 14.0% of the right and 49.2% of the wrong tries; right answers 41.0% (vote 38.0%, placebo 35.8%); won 6, lost 0
 ```
 
-That is a hint, not a finding: few questions, and I had seen them before. It needs new questions, because lines 560 to 1159 are used up, and a
-search for earlier work comes first.
+That is a hint, not a finding: few questions, and I had seen them before. It needs new questions, because lines 560 to 1159 are used up. Asking
+a model to write down the numbers first is known (Plan-and-Solve, arXiv 2305.04091). Two searches on 2026-12-26 found no study that filters a
+vote by left-out numbers. That is no claim that none exists.
 
 **Forks (C-EXPLORE):** one before the registration (F-010), two after the scoring (F-011, F-012).
 
