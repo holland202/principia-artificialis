@@ -71,7 +71,7 @@ Outcomes as the program judged them, with G1 and G3 on the 40 × 40 field:
 | P8 | Follow beats Avoid on patches (open in SWARM-001) | HELD: by 6.73, 99% interval 4.58 to 8.87 |
 | P9 | the same order on a larger field, a guess | HELD: all four comparisons |
 
-**Could the test have shown the opposite?** With slips ignored, P2, P3, P5 and P9 are REFUTED and the exit code is 1 ([sabotage.txt](../results/swarm_plan_001/sabotage.txt)). Every bar is tried one target above and below (`--selftest`). A second engine in C by the same author gives the same two numbers for all 55,296 walks on the first field ([crosscheck.txt](../results/swarm_plan_001/crosscheck.txt)).
+**Could the test have shown the opposite?** With slips ignored, P2, P3, P5 and P9 are REFUTED and the exit code is 1 ([sabotage.txt](../results/swarm_plan_001/sabotage.txt)). Every bar is tried one target above and below (`--selftest`). A second engine in C by the same author gives the same two numbers for all 55,296 walks on the first field ([crosscheck.txt](../results/swarm_plan_001/crosscheck.txt)). *Added 2026-12-26 (W9):* and for all 9,216 on the larger field ([crosscheck_large.txt](../results/swarm_plan_001/crosscheck_large.txt)).
 
 ## What it means
 
@@ -99,6 +99,8 @@ None of this is new to the field. I read the first two only as abstracts and the
 ## Next, unrun (M15)
 
 **The nine predictions again, on new maps,** with every check spelled out for each field and the bar of G3 in standard errors, registered before the run. Only that can settle what the correction leaves open.
+
+*Added 2026-12-26 (W9):* done, in [SWARM-PLAN-002](SWARM-PLAN-002_RESULTS.md). 10 of 10 as registered on new maps, with G3 made on both fields. By the old bar of 10 points G3 would have failed there too. The 9 of 9 on this page stays withdrawn.
 
 At which slip rate do the marks overtake the plan on scattered maps? It lies between 2 and 5 in 100. `python experiments/swarm_plan_001/run.py --base N --maps 500 --slips 2.5 3 3.5 4`, with N, the rates and the guess from someone who has not seen the answer.
 
