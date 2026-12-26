@@ -1,0 +1,37 @@
+name: SWARM-PLAN-001 and SWARM-SHARE-001
+# docs/SWARM-PLAN-001_RESULTS.md, docs/SWARM-SHARE-001_RESULTS.md. Standard library only.
+on:
+  pull_request:
+    paths: ['experiments/swarm_001/**', 'experiments/swarm_plan_001/**', 'experiments/swarm_share_001/**', 'results/swarm_plan_001/**', 'results/swarm_share_001/**', '.github/workflows/swarm-plan-001.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        study: [swarm_plan_001, swarm_share_001]
+        python-version: ['3.11', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Every bar, one target above and below
+        run: python experiments/${{ matrix.study }}/run.py --selftest
+      - name: The registered run gives the recorded outcome
+        run: python experiments/${{ matrix.study }}/run.py
+      - name: The sabotaged run must be refused for the registered reasons
+        run: |
+          code=0
+          python experiments/${{ matrix.study }}/run.py --sabotage > "$RUNNER_TEMP/sabotage.txt" || code=$?
+          tail -15 "$RUNNER_TEMP/sabotage.txt"
+          test "$code" -eq 1
+          case ${{ matrix.study }} in
+            swarm_plan_001) must="P2 P3 P5" ;;
+            swarm_share_001) must="S2 S3 S4 S7 S8" ;;
+          esac
+          for q in $must; do grep -qx "$q REFUTED" "$RUNNER_TEMP/sabotage.txt"; done

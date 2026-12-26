@@ -1,0 +1,54 @@
+this engine gives 600 of 600 rows of SWARM-001 exactly
+
+Found in %, scattered / patches. Conditions: slips in 100 steps, or "lost": four of eight walkers stop after tick 80
+
+A. Why do slips help Team on patches? 4,000 maps of each kind
+  Combine                                       0: 49.23 / 69.16   5: 47.29 / 67.49
+  Team (chance .8, everywhere)                  0: 52.14 / 71.31   5: 51.67 / 75.16
+  straight on only while nothing smells         0: 53.36 / 80.10   5: 51.92 / 79.84
+  Team, 5% random steps that keep off marks     0: 52.56 / 73.41   5: 51.57 / 75.08
+  Team, 5% random steps that ignore marks       0: 51.84 / 74.09   5: 50.55 / 74.79
+  Combine, 5% random steps that ignore marks    0: 47.92 / 67.98   5: 46.26 / 65.83
+
+B. Straight on only while nothing smells: how often? 4,000 other maps of each kind
+  Plan                                          0: 76.99 / 77.23   1: 64.96 / 65.14   2: 58.66 / 58.91   5: 50.83 / 50.95   10: 47.24 / 47.45   lost: 57.43 / 57.55
+  Combine                                       0: 49.29 / 68.98   1: 48.86 / 68.66   2: 48.36 / 67.99   5: 47.29 / 67.40   10: 45.49 / 65.44   lost: 39.00 / 56.42
+  Team (chance .8, everywhere)                  0: 52.19 / 71.82   1: 51.99 / 72.94   2: 51.94 / 73.60   5: 51.64 / 75.23   10: 50.43 / 75.52   lost: 41.67 / 59.81
+  chance 0.5                                    0: 51.26 / 74.76   1: 50.94 / 74.92   2: 50.71 / 74.21   5: 49.63 / 73.76   10: 47.99 / 71.65   lost: 40.78 / 62.04
+  chance 0.7                                    0: 52.53 / 78.66   1: 52.49 / 78.70   2: 52.00 / 78.59   5: 51.02 / 77.67   10: 49.37 / 75.79   lost: 41.76 / 66.56
+  chance 0.8                                    0: 53.17 / 80.20   1: 53.06 / 80.22   2: 52.69 / 80.49   5: 51.85 / 79.77   10: 50.31 / 77.75   lost: 42.44 / 68.44
+  chance 0.9                                    0: 53.19 / 81.20   1: 53.16 / 81.36   2: 52.94 / 81.40   5: 52.47 / 81.36   10: 51.02 / 79.96   lost: 42.65 / 69.84
+  chance 0.95                                   0: 52.38 / 79.46   1: 52.55 / 80.04   2: 52.64 / 80.72   5: 52.38 / 81.38   10: 51.35 / 80.50   lost: 41.87 / 68.48
+  chance 1                                      0: 48.32 / 66.27   1: 50.00 / 72.23   2: 50.51 / 74.94   5: 51.73 / 78.96   10: 51.35 / 80.48   lost: 38.04 / 57.66
+
+C. What sharing adds, the same maps, chance .9
+  nothing shared                                0: 53.06 / 78.54   1: 53.04 / 78.58   2: 52.98 / 78.65   5: 52.60 / 78.18   10: 51.39 / 76.62   lost: 42.69 / 67.12
+  visits shared                                 0: 55.71 / 79.17   1: 55.80 / 78.97   2: 55.66 / 79.10   5: 55.32 / 78.64   10: 53.77 / 77.25   lost: 44.95 / 68.53
+  finds shared                                  0: 46.64 / 76.70   1: 46.64 / 76.48   2: 46.35 / 76.64   5: 45.62 / 76.09   10: 44.67 / 73.97   lost: 37.11 / 64.84
+  both shared                                   0: 53.19 / 81.20   1: 53.16 / 81.36   2: 52.94 / 81.40   5: 52.47 / 81.36   10: 51.02 / 79.96   lost: 42.65 / 69.84
+
+D. Differences on 8,192 further maps of each kind, in points; s.e. for 2,048 maps; the four quarters of the maps
+  slips 0 scattered nothing shared minus Combine          +3.74   s.e. 0.19   +3.84 +3.59 +3.75 +3.79
+  slips 0 scattered finds shared minus nothing shared     -6.31   s.e. 0.17   -6.20 -6.22 -6.52 -6.30
+  slips 0 scattered visits shared minus nothing shared    +2.80   s.e. 0.16   +2.85 +3.06 +2.57 +2.72
+  slips 0 scattered both shared minus nothing shared      +0.32   s.e. 0.17   +0.23 +0.44 +0.32 +0.29
+  slips 0 scattered both shared minus Plan               -23.83   s.e. 0.16   -23.96 -23.97 -23.68 -23.71
+  slips 0 scattered nothing shared minus Plan            -24.15   s.e. 0.16   -24.19 -24.41 -24.00 -24.00
+  slips 0 patches   nothing shared minus Combine          +9.76   s.e. 0.43   +9.24 +9.66 +9.58 +10.55
+  slips 0 patches   finds shared minus nothing shared     -2.05   s.e. 0.30   -2.12 -2.18 -1.99 -1.91
+  slips 0 patches   visits shared minus nothing shared    +0.57   s.e. 0.32   +0.95 +0.14 +0.72 +0.47
+  slips 0 patches   both shared minus nothing shared      +2.66   s.e. 0.33   +2.69 +2.67 +2.53 +2.74
+  slips 0 patches   both shared minus Plan                +3.62   s.e. 0.44   +3.12 +3.79 +3.41 +4.17
+  slips 0 patches   nothing shared minus Plan             +0.96   s.e. 0.42   +0.42 +1.12 +0.88 +1.43
+  slips 5 scattered nothing shared minus Combine          +5.27   s.e. 0.18   +5.15 +5.06 +5.55 +5.32
+  slips 5 scattered finds shared minus nothing shared     -6.75   s.e. 0.16   -6.73 -6.57 -6.92 -6.79
+  slips 5 scattered visits shared minus nothing shared    +2.51   s.e. 0.16   +2.55 +2.53 +2.42 +2.53
+  slips 5 scattered both shared minus nothing shared      -0.03   s.e. 0.17   -0.07 +0.36 -0.14 -0.27
+  slips 5 scattered both shared minus Plan                +1.61   s.e. 0.19   +1.56 +1.81 +1.55 +1.54
+  slips 5 scattered nothing shared minus Plan             +1.65   s.e. 0.19   +1.64 +1.45 +1.69 +1.81
+  slips 5 patches   nothing shared minus Combine         +10.77   s.e. 0.44   +10.73 +10.54 +10.75 +11.06
+  slips 5 patches   finds shared minus nothing shared     -2.41   s.e. 0.30   -2.23 -2.69 -2.42 -2.28
+  slips 5 patches   visits shared minus nothing shared    +0.24   s.e. 0.33   +0.67 -0.04 +0.17 +0.14
+  slips 5 patches   both shared minus nothing shared      +3.01   s.e. 0.34   +3.34 +2.91 +2.78 +3.02
+  slips 5 patches   both shared minus Plan               +30.09   s.e. 0.39   +30.17 +30.11 +29.90 +30.17
+  slips 5 patches   nothing shared minus Plan            +27.08   s.e. 0.38   +26.83 +27.20 +27.12 +27.15
