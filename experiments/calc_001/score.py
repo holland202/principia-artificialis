@@ -20,7 +20,7 @@ import arms as A
 
 DATA = Path(__file__).resolve().parent.parent.parent / "results" / "calc_001" / "tries.jsonl.gz"
 FIRST, LAST, TRIES, MARGIN = 560, 1159, 8, 0.03
-RECORDED = None
+RECORDED = ([True, True, True, False, False, True, True], "3b9b10f7798521ea6709b6a6722a61ed6855c572d4f020dc0493542888fddbc9")
 
 
 def cannot(why):
