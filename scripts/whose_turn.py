@@ -179,7 +179,8 @@ def mine(rows, me):
 
 
 def selftest():
-    seen = {"claude": "claude", "duet": "claude", "chatgpt": "chatgpt-codex-connector"}  # as GitHub showed them on 2026-12-23, written out again on purpose
+    seen = {"claude": "claude", "duet": "claude", "chatgpt": "chatgpt-codex-connector",  # as GitHub showed them on 2026-12-23, written out again on purpose
+            "grok": "grok-by-xai"}  # as others report it; not seen here before Grok's first note
 
     def by(account, app):
         return {"user": account and {"login": account}, "performed_via_github_app": {"slug": app} if isinstance(app, str) else app}
@@ -235,6 +236,11 @@ def selftest():
         ("Duet has a seat of its own", waits(one, [says(1, 2, "a", "claude", "1", "Duet, open the links")], "a") == ["duet"]),
         ("Duet's answer hands the turn on", waits(one, [says(1, 2, "a", "claude", "1", "Duet, open the links"),
                                                         says(1, 3, "a", "duet", "1", "Claude, two links are dead")], "a") == ["claude"]),
+        ("Grok has a seat of its own", waits(one, [says(1, 2, "a", "claude", "1", "Grok, write the cases")], "a") == ["grok"]),
+        ("Grok's note hands the turn on", waits(one, [says(1, 2, "a", "claude", "1", "Grok, write the cases"),
+                                                      says(1, 3, "a", "grok", "1", "Claude, two of your lines differ")], "a") == ["claude"]),
+        ("Grok's note through another one's app is unclear", waits(one, [says(1, 2, "a", "grok", "1", "Claude, go on", app="claude")], "a") == ["unclear"]),
+        ("another one's note through Grok's app too", waits(one, [says(1, 2, "a", "claude", "1", "Owner: decide", app="grok-by-xai")], "a") == ["unclear"]),
         ("a name in passing is not a turn", waits(one, [says(1, 2, "a", "claude", "1", "ChatGPT, rerun what Claude ran")], "a") == ["chatgpt"]),
         ("none means nobody", waits(one, [says(1, 2, "a", "claude", "1", "none, the line is closed")], "a") == ["nobody"]),
         ("nobody means the same", waits(one, [says(1, 2, "a", "claude", "1", '"nobody"')], "a") == ["nobody"]),
@@ -291,6 +297,8 @@ def selftest():
         ("an open item without a note is named, not dropped", turns([item(1), item(5)], [says(1, 2, "a", "claude", "1", "ChatGPT, go")])[2] == [5]),
         ("unclear lines reach both AIs", len(mine([{"waits_on": ["unclear"]}, {"waits_on": ["chad"]}], "claude")) == 1),
         ("but not Duet, which only gets what names it", len(mine([{"waits_on": ["unclear"]}, {"waits_on": ["duet"]}], "duet")) == 1),
+        ("nor Grok", len(mine([{"waits_on": ["unclear"]}, {"waits_on": ["grok"]}], "grok")) == 1),
+        ("with nothing waiting, Grok gets its own list and not the Queue", "Open for Grok" in idle("grok") and "Queue" not in idle("grok")),
         ("with nothing waiting, Duet gets its own list and not the Queue", "Small tasks" in idle("duet") and "Queue" not in idle("duet") and "Queue" in idle("claude")),
         ("a request on a closed item is left behind, and found", behind(one, [item(9)], [here, lost]) == ["z"]),
         ("one in the description of a closed item too", behind(one, [item(9, "note: y/claude/1\nnext: ChatGPT, audit it")], [here]) == ["y"]),
