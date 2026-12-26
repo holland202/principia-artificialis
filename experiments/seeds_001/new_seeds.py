@@ -156,12 +156,14 @@ def study(shifts, only, jobs):
         with cf.ThreadPoolExecutor(jobs) as ex:
             got = list(ex.map(lambda p: run(n, p[1], p[2], ROOT), todo))
         print("\n=== shift %d (%d programs, %.0f s)" % (n, len(todo), time.time() - t))
-        for (name, _, _, record), (code, text, stopped, _) in zip(todo, got):
+        for (name, _, _, record), (code, text, stopped, err) in zip(todo, got):
             kind, show = judge(name, record, code, text, stopped)
             table.setdefault(name, []).append(kind)
             codes.setdefault(name, []).append(code)
             print("%s  %-15s exit %s%s" % (name, kind, code, "\n          " + show if show else ""))
             good &= n != 0 or kind == "NOT RANDOM"
+            if n == 0 and kind != "NOT RANDOM" and err.strip():
+                print("          its error output: %s" % " / ".join(err.split("\n")[:3])[:300])
         sys.stdout.flush()
     if 0 in shifts:
         print("\nControl, shift 0: %s" % ("every program printed its record" if good else "NOT every program printed its record. The rest means nothing until that is explained"))
