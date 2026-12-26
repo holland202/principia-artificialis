@@ -1,0 +1,5 @@
+$ python experiments/sway_a7/stiffness.py
+registration files, as first committed: 76; words: shortest 218, median 1130, longest 4128; under 500 words: 9
+rules: 42; named as the answer to at least one of the 52 recorded failures: 28; to none: 14 (M6, M8, M11, C-DISCOVER, M1, M9, M15, M16, W1, W3, W4, W8, C-METHCOMP, W9)
+a rule that prevents a failure leaves no trace here, so 'none' is a question, not a verdict
+exit 0

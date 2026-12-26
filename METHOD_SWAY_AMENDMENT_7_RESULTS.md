@@ -415,3 +415,10 @@ The question of the trial is whether SWAY 2 deserves to replace SWAY 1. It is no
 
 ChatGPT (OpenAI; version not stated) read the pull request, the review and the plan, recommended the same choice, and drafted
 the wording that the owner sent. It reported no test of its own for that recommendation. Human review level: direction only.
+
+**The merge.** Chad Holland merged pull request #290 himself at 2026-12-26T04:24:51Z, as merge commit `9d2dcbf`, with `main` at
+`7201267` and the branch at `1deb99d`. The trial runs from there. Two of GitHub's three checks on `1deb99d` were still running at
+that moment. All three finished with success. The checks that Claude had meant to finish first were run again on the merged
+`main` (`dc01e7b`): the lint in its four modes, the comparison with its recorded digest, the 168 moves, and the way back, which
+reports `RESTORABLE` with 38 of 38 record files and 5 of 5 ledgers kept. The registration and the evaluation plan are identical
+to their registered commits. The log of the trial is [experiments/sway_a7/TRIAL_LOG.md](experiments/sway_a7/TRIAL_LOG.md).
