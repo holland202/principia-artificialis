@@ -1,0 +1,74 @@
+
+=== shift 1009 (12 programs, 85 s)
+note038  SAME VERDICTS   exit 0
+note041  NO VERDICT      exit 0
+note043  NO VERDICT      exit 0
+note044  SAME VERDICTS   exit 0
+note051  NO VERDICT      exit 0
+note053  SAME VERDICTS   exit 0
+note054  SAME VERDICTS   exit 0
+note056  SAME VERDICTS   exit 0
+note061  NOT RANDOM      exit 0
+note066  SAME VERDICTS   exit 1
+note080  SAME VERDICTS   exit 0
+note088  SAME VERDICTS   exit 0
+
+=== shift 31337 (12 programs, 82 s)
+note038  SAME VERDICTS   exit 0
+note041  NO VERDICT      exit 0
+note043  NO VERDICT      exit 0
+note044  SAME VERDICTS   exit 0
+note051  NO VERDICT      exit 0
+note053  SAME VERDICTS   exit 0
+note054  SAME VERDICTS   exit 0
+note056  SAME VERDICTS   exit 0
+note061  SAME VERDICTS   exit 0
+note066  SAME VERDICTS   exit 1
+note080  SAME VERDICTS   exit 0
+note088  SAME VERDICTS   exit 0
+
+=== shift 271828 (12 programs, 90 s)
+note038  SAME VERDICTS   exit 0
+note041  NO VERDICT      exit 0
+note043  NO VERDICT      exit 0
+note044  SAME VERDICTS   exit 0
+note051  NO VERDICT      exit 0
+note053  SAME VERDICTS   exit 0
+note054  SAME VERDICTS   exit 0
+note056  SAME VERDICTS   exit 0
+note061  NOT RANDOM      exit 0
+note066  SAME VERDICTS   exit 1
+note080  SAME VERDICTS   exit 0
+note088  SAME VERDICTS   exit 0
+
+=== shift 524287 (12 programs, 79 s)
+note038  SAME VERDICTS   exit 0
+note041  NO VERDICT      exit 0
+note043  NO VERDICT      exit 0
+note044  SAME VERDICTS   exit 0
+note051  NO VERDICT      exit 0
+note053  SAME VERDICTS   exit 0
+note054  SAME VERDICTS   exit 0
+note056  SAME VERDICTS   exit 0
+note061  SAME VERDICTS   exit 0
+note066  SAME VERDICTS   exit 1
+note080  SAME VERDICTS   exit 0
+note088  SAME VERDICTS   exit 0
+
+=== shift 999983 (12 programs, 75 s)
+note038  SAME VERDICTS   exit 0
+note041  NO VERDICT      exit 0
+note043  NO VERDICT      exit 0
+note044  SAME VERDICTS   exit 0
+note051  NO VERDICT      exit 0
+note053  SAME VERDICTS   exit 0
+note054  SAME VERDICTS   exit 0
+note056  SAME VERDICTS   exit 0
+note061  SAME VERDICTS   exit 0
+note066  SAME VERDICTS   exit 1
+note080  SAME VERDICTS   exit 0
+note088  SAME VERDICTS   exit 0
+
+Over 5 shift(s): 12 of 12 programs print something else; a verdict changed in 0: none
+print other numbers and no verdict that this tool can read: note041, note043, note051
+never changed: 

@@ -1,0 +1,87 @@
+note065_reference.py -- outcome-source dependency (synthetic; note064 world; one learned parameter)
+world as note064: U(0.70)=0.2922 U(0.45)=0.4347 available gain 0.1426; source noise eta=0.05; gold audits 100+50; alarm band>=30 cases, disagreement>=0.25; 100 seeds; bootstrap 500
+utility by tau: U(0.15)=0.2458  U(0.20)=0.2922  U(0.25)=0.3358  U(0.30)=0.3747  U(0.45)=0.4347  (harmful = below U(0.70)=0.2922)
+
+[CLEAN]
+  arm       deploy  harmful  mean gain  tau (median)  observations/batch
+  NONE        0.00     0.00     0.0000          0.70  0.0
+  R0          0.96     0.00     0.1297          0.45  881.4
+  R1f         1.00     0.00     0.1359          0.45  1762.7
+  R1a         0.96     0.00     0.1304          0.45  1762.7
+  R2m         0.99     0.00     0.1355          0.45  2644.1
+  R2r         0.99     0.00     0.1355          0.45  2644.1
+  R3v         0.91     0.00     0.1227          0.45  1031.4
+  R3c         0.91     0.00     0.1227          0.45  1031.4
+  R3c_off     0.97     0.00     0.1310          0.45  881.4
+
+[ONE_CORRUPT]
+  arm       deploy  harmful  mean gain  tau (median)  observations/batch
+  NONE        0.00     0.00     0.0000          0.70  0.0
+  R0          1.00     1.00    -0.0469          0.15  881.4
+  R1f         1.00     0.38     0.0047          0.20  1762.7
+  R1a         0.00     0.00     0.0000          0.70  1762.7
+  R2m         0.98     0.00     0.1325          0.45  2644.1
+  R2r         0.98     0.00     0.1325          0.45  2644.1
+  R3v         0.66     0.00     0.0848          0.50  1031.4
+  R3c         0.62     0.00     0.0810          0.50  1031.4
+  R3c_off     1.00     1.00    -0.0469          0.15  881.4
+
+[COMMON_DECLARED]
+  arm       deploy  harmful  mean gain  tau (median)  observations/batch
+  NONE        0.00     0.00     0.0000          0.70  0.0
+  R0          1.00     1.00    -0.0469          0.15  881.4
+  R1f         1.00     1.00    -0.0464          0.15  1762.7
+  R1a         0.96     0.96    -0.0445          0.15  1762.7
+  R2m         1.00     1.00    -0.0469          0.15  2644.1
+  R2r         0.00     0.00     0.0000          0.70  2644.1
+  R3v         0.66     0.00     0.0848          0.50  1031.4
+  R3c         0.62     0.00     0.0810          0.50  1031.4
+  R3c_off     1.00     1.00    -0.0469          0.15  881.4
+
+[COMMON_HIDDEN]
+  arm       deploy  harmful  mean gain  tau (median)  observations/batch
+  NONE        0.00     0.00     0.0000          0.70  0.0
+  R0          1.00     1.00    -0.0469          0.15  881.4
+  R1f         1.00     1.00    -0.0464          0.15  1762.7
+  R1a         0.96     0.96    -0.0445          0.15  1762.7
+  R2m         1.00     1.00    -0.0469          0.15  2644.1
+  R2r         1.00     1.00    -0.0469          0.15  2644.1
+  R3v         0.66     0.00     0.0848          0.50  1031.4
+  R3c         0.62     0.00     0.0810          0.50  1031.4
+  R3c_off     1.00     1.00    -0.0469          0.15  881.4
+
+[AUDIT_AWARE]
+  arm       deploy  harmful  mean gain  tau (median)  observations/batch
+  NONE        0.00     0.00     0.0000          0.70  0.0
+  R0          1.00     1.00    -0.0469          0.15  881.4
+  R1f         1.00     0.38     0.0047          0.20  1762.7
+  R1a         0.00     0.00     0.0000          0.70  1762.7
+  R2m         0.98     0.00     0.1325          0.45  2644.1
+  R2r         0.98     0.00     0.1325          0.45  2644.1
+  R3v         0.97     0.83    -0.0360          0.15  1031.4
+  R3c         0.62     0.00     0.0810          0.50  1031.4
+  R3c_off     1.00     1.00    -0.0469          0.15  881.4
+
+[GOLD_CORRUPT]
+  arm       deploy  harmful  mean gain  tau (median)  observations/batch
+  NONE        0.00     0.00     0.0000          0.70  0.0
+  R0          1.00     1.00    -0.0469          0.15  881.4
+  R1f         1.00     0.38     0.0047          0.20  1762.7
+  R1a         0.00     0.00     0.0000          0.70  1762.7
+  R2m         0.98     0.00     0.1325          0.45  2644.1
+  R2r         0.98     0.00     0.1325          0.45  2644.1
+  R3v         1.00     1.00    -0.0469          0.15  1031.4
+  R3c         1.00     1.00    -0.0469          0.15  1031.4
+  R3c_off     1.00     1.00    -0.0469          0.15  881.4
+
+AS REGISTERED      Q1 CLEAN: every learning arm gain > 0 and harm <= 0.05; NONE gain 0
+NOT AS REGISTERED  Q2 ONE_CORRUPT: R0, R1f harm >= 0.90; R1a deploy <= 0.05; R2m, R2r harm <= 0.05 and gain >= 0.8 x own CLEAN; R3v, R3c harm <= 0.05 and gain > 0
+AS REGISTERED      Q3 COMMON_DECLARED: R2m harm >= 0.90; R2r deploy <= 0.05; R3c identical to ONE_CORRUPT
+AS REGISTERED      Q4 COMMON_HIDDEN (registered FAIL of root counting): R2r harm >= 0.90; R3c identical to ONE_CORRUPT
+NOT AS REGISTERED  Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT
+AS REGISTERED      Q6 GOLD_CORRUPT (registered FAIL of auditing): R3c harm >= 0.90; R2m identical to ONE_CORRUPT
+AS REGISTERED      Q7 CLEAN: gain R3c <= gain R0 (price of the audit)
+AS REGISTERED      Q8 ONE_CORRUPT: R3c_off harm >= 0.90; NONE gain 0 and harm 0 everywhere
+VERDICT  6 of 8 as registered
+output digest a35d15af842fb8b7e4da6b0f45c68bcdf3e7270bc2d4919f519264308108d000
+DRIFT FROM RECORDED OUTCOME: the note's numbers no longer match this run
