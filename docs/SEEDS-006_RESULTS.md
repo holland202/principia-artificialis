@@ -3,6 +3,9 @@
 **Status: 5 of 6 as registered, and U7 held. U6 REFUTED (kept): the test was worded wrongly. The gap in the tool was real, and in these 40 programs it had hidden no verdict.** [Registration](SEEDS-006_PREREG.md): commit `d9e6137`. Run on 2026-12-24, Python 3.13.18,
 numpy 2.5.3, x86_64 Linux.
 
+> **Correction, 2026-12-26, after ChatGPT's review:** this page says that a later program cannot hide a verdict behind an unusual word. That was false. Two claims that swap their answers (`P2 yes, P3 no` and `P3 yes, P2 no`) still came out as the same. Repaired in
+> [SEEDS-008](SEEDS-008_RESULTS.md), with the limits named there. The numbers on this page stand: the repaired tool gives the same class in 400 of 400 cases.
+
 ## What could have gone wrong, first
 
 - **U6 REFUTED: I asked for something that cannot happen.** The old tool was to say `SAME VERDICTS` for all of 20 shifts. When the coin falls as in the record, the whole output is the record, and both tools say `NOT RANDOM`. That is so in 11 of 20. In the other 9 the old

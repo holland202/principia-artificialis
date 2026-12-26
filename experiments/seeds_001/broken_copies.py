@@ -29,9 +29,17 @@ COPIES = [
     ("words that moved are not noticed", "    if lines:\n", "    if False:\n"),
     ("words that moved are noticed only without a known verdict", 'if kind in ("SAME VERDICTS", "NO VERDICT") else []', 'if kind == "NO VERDICT" else []'),
     ("words that moved are noticed only beside a known verdict", 'if kind in ("SAME VERDICTS", "NO VERDICT") else []', 'if kind == "SAME VERDICTS" else []'),
-    ("a number that moved counts as a word", '" ".join(NUMBER.sub(" # ", line).split())', "line"),
-    ("a line that is gone is not noticed", ' + [(x, "(no such line)") for x, _ in a[len(b):]]', ""),
-    ("a new line is not noticed", ' + [("(no such line)", y) for y, _ in b[len(a):]]', ""),
+    ("a number that moved counts as a word", '" ".join(NUMBER.sub(lambda m: m["name"] or " # ", line).split())', "line"),
+    ("a line that is gone or new is not noticed", 'if kind != "equal":', 'if kind == "replace":'),
+    ("lines are not aligned", "in difflib.SequenceMatcher(None, [u for _, u in a], [v for _, v in b], autojunk=False).get_opcodes():", "in [('replace', 0, len(a), 0, len(b))]:"),
+    ("a claim's name loses its number", 'lambda m: m["name"] or " # "', '" # "'),
+    ("verdicts are not compared by name", "if claim in b and a[claim] != b[claim]:", "if False:"),
+    ("a name on two lines counts as one claim", "if m and names.count(m[0]) == 1}", "if m}"),
+    ("rows that only moved count as a change", 'if kind == "VERDICT CHANGED" and only_rows(record, text):', "if False:"),
+    ("every change counts as moved rows", 'if kind == "VERDICT CHANGED" and only_rows(record, text):', 'if kind == "VERDICT CHANGED":'),
+    ("rows without a name may move", "WORDS.search(x) and NAME.search(x) and NAME.search(x)[0] in names", "WORDS.search(x)"),
+    ("a name on two lines may move", "NAME.search(x) and NAME.search(x)[0] in names", "NAME.search(x)"),
+    ("the count is forgotten when rows move", "(u, WORDS.findall(x)) for x, u in side", "u for _, u in side"),
 ]
 
 

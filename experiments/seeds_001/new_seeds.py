@@ -12,6 +12,8 @@ Needs numpy, scipy and matplotlib. Written by Claude (Anthropic, Opus 5.6) at Ch
 """
 import argparse
 import concurrent.futures as cf
+import difflib
+import itertools
 import os
 import re
 import subprocess
@@ -25,7 +27,8 @@ sys.path.insert(0, os.path.join(ROOT, "scripts"))
 WORDS = re.compile(r"\b(NOT AS REGISTERED|NOT as registered|AS REGISTERED|as registered|NOT SUPPORTED|SUPPORTED|HOLDS|FAILS|CONTESTED"
                    r"|True|False|HELD|REFUTED|CONFIRMED|PASS|FAIL|(?<=VERDICT )\d+ of \d+|(?<=VERDICT  )\d+ of \d+|(?<=VERDICT: )\d+/\d+)\b")
 SKIP_LINE = re.compile(r"digest|recorded", re.I)
-NUMBER = re.compile(r"[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
+NAME = re.compile(r"(?<![A-Za-z0-9])[A-Z]{1,3}\d+")  # a claim: P2, NC1, U6 (SEEDS-008)
+NUMBER = re.compile(r"(?P<name>(?<![A-Za-z0-9])[A-Z]{1,3}\d+)|[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
 LIMIT = 600
 
 
@@ -100,20 +103,44 @@ def classify(name, record, code, text, stopped):
 
 
 def plain(text):
-    """The lines without their numbers: (line, what is left of it)"""
-    return [(line.strip(), " ".join(NUMBER.sub(" # ", line).split())) for line in text.splitlines() if not SKIP_LINE.search(line)]
+    """The lines without their numbers, but with the names of claims: (line, what is left of it)"""
+    return [(line.strip(), " ".join(NUMBER.sub(lambda m: m["name"] or " # ", line).split())) for line in text.splitlines() if not SKIP_LINE.search(line)]
 
 
 def moved(record, text):
     """Every line whose words differ from the record, as (record, now). No list of words is used (SEEDS-006)."""
-    a, b = plain(record), plain(text)
-    out = [(x, y) for (x, u), (y, v) in zip(a, b) if u != v]
-    return out + [(x, "(no such line)") for x, _ in a[len(b):]] + [("(no such line)", y) for y, _ in b[len(a):]]
+    a, b, out = plain(record), plain(text), []
+    for kind, i, j, k, m in difflib.SequenceMatcher(None, [u for _, u in a], [v for _, v in b], autojunk=False).get_opcodes():
+        if kind != "equal":
+            out += itertools.zip_longest([x for x, _ in a[i:j]], [y for y, _ in b[k:m]], fillvalue="(no such line)")
+    return [tuple(pair) for pair in out]
+
+
+def by_name(text):
+    """{a claim's name: its verdict words}, for names that stand on exactly one verdict line"""
+    found = [(NAME.search(line), w) for line, w in words(text)]
+    names = [m[0] for m, _ in found if m]
+    return {m[0]: w for m, w in found if m and names.count(m[0]) == 1}
+
+
+def only_rows(record, text):
+    """True if whole rows changed places and nothing else: each has a claim's name of its own and a verdict word that is known."""
+    a, b, names = plain(record), plain(text), by_name(record)
+    apart = [x for (x, u), (_, v) in zip(a, b) if u != v]
+    rows = [sorted((u, WORDS.findall(x)) for x, u in side) for side in (a, b)]  # the words too: the count in "VERDICT 9 of 10" is a number
+    return rows[0] == rows[1] and all(WORDS.search(x) and NAME.search(x) and NAME.search(x)[0] in names for x in apart)
 
 
 def judge(name, record, code, text, stopped):
     """classify(), but words that moved are never called the same or no verdict: this tool may not know them as a verdict."""
     kind, show = classify(name, record, code, text, stopped)
+    if kind == "SAME VERDICTS":
+        a, b = by_name(record), by_name(text)
+        for claim in a:
+            if claim in b and a[claim] != b[claim]:
+                return "VERDICT CHANGED", "%s: %s in the record, %s now, on another line" % (claim, " ".join(a[claim]), " ".join(b[claim]))
+    if kind == "VERDICT CHANGED" and only_rows(record, text):
+        return "SAME VERDICTS", "rows changed places"
     lines = moved(record, text) if kind in ("SAME VERDICTS", "NO VERDICT") else []
     if lines:
         return "WORDS MOVED", "record: %s\n%sshifted: %s\n%s%d such line(s). Read them: is one of them a verdict?" % (
@@ -186,6 +213,24 @@ MADE_UP = {
 }
 
 
+# (what, record, output, class). The first six are ChatGPT's (seeds/chatgpt/001 on #277), open, not blind
+PAIRS = [
+    ("yes/no, fixed flip", "P1 True\nP2 yes\nP3 no\n", "P1 True\nP2 no\nP3 yes\n", "WORDS MOVED"),
+    ("yes/no, names swapped", "P1 True\nP2 yes\nP3 no\n", "P1 True\nP3 yes\nP2 no\n", "WORDS MOVED"),
+    ("yes/no, rows only", "P1 True\nP2 yes\nP3 no\n", "P1 True\nP3 no\nP2 yes\n", "WORDS MOVED"),
+    ("PASS/FAIL, fixed flip", "P1 True\nP2 PASS\nP3 FAIL\n", "P1 True\nP2 FAIL\nP3 PASS\n", "VERDICT CHANGED"),
+    ("PASS/FAIL, names swapped", "P1 True\nP2 PASS\nP3 FAIL\n", "P1 True\nP3 PASS\nP2 FAIL\n", "VERDICT CHANGED"),
+    ("PASS/FAIL, rows only", "P1 True\nP2 PASS\nP3 FAIL\n", "P1 True\nP3 FAIL\nP2 PASS\n", "SAME VERDICTS"),
+    ("rows only, and one number moved", "P2 PASS 0.5\nP3 FAIL 0.7\n", "P3 FAIL 0.6\nP2 PASS 0.5\n", "SAME VERDICTS"),
+    ("the name on a line above its verdict", "P2\nPASS\nP3\nFAIL\n", "P3\nPASS\nP2\nFAIL\n", "WORDS MOVED"),
+    ("rows moved, and the count changed", "P2 PASS\nP3 FAIL\nVERDICT 1 of 2\n", "P3 FAIL\nP2 PASS\nVERDICT 2 of 2\n", "VERDICT CHANGED"),
+    ("rows without a name", "left PASS\nright FAIL\n", "right FAIL\nleft PASS\n", "VERDICT CHANGED"),
+    ("one name on two lines", "P2 a PASS\nP2 b FAIL\n", "P2 b FAIL\nP2 a PASS\n", "VERDICT CHANGED"),
+    ("rows moved, and an unknown word flipped", "P2 PASS\nP3 FAIL\nP4 yes\n", "P3 FAIL\nP2 PASS\nP4 no\n", "VERDICT CHANGED"),
+    ("two names on one line swapped", "P1 True 0.1\nP2 yes, P3 no\n", "P1 True 0.2\nP3 yes, P2 no\n", "WORDS MOVED"),
+]
+
+
 def selftest(shifts=range(1, 21)):
     import numpy as np
     wrong, folder = [], tempfile.mkdtemp(prefix="seeds_")
@@ -214,7 +259,15 @@ def selftest(shifts=range(1, 21)):
     exact = run(7, pair[0], [], folder)[1] == run(0, pair[1], [], folder)[1] != run(0, pair[0], [], folder)[1]
     print("  %s seed 5 with shift 7 is seed 12" % ("ok   " if exact else "WRONG"))
     wrong += [] if exact else ["the size of the shift"]
-    total = len(MADE_UP) + 1
+    for what, record, output, want in PAIRS:
+        got = judge("made up", record, 0, output, False)[0]
+        print("  %s %s: %s" % ("ok   " if got == want else "WRONG", what, got))
+        wrong += [] if got == want else [what]
+    long = "".join("line %s\n" % c for c in "abcdefgh")
+    aligned = moved(long, "new\n" + long) == [("(no such line)", "new")]
+    print("  %s one added line moves one line" % ("ok   " if aligned else "WRONG"))
+    wrong += [] if aligned else ["aligned lines"]
+    total = len(MADE_UP) + len(PAIRS) + 2
     print("SELFTEST %s: %d of %d" % ("FAIL" if wrong else "PASS", total - len(wrong), total))
     return 1 if wrong else 0
 
