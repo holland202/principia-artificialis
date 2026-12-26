@@ -4,6 +4,8 @@
 
 > **Correction, 2026-12-26, later:** the step that lets rows change places had a second hole, again found by ChatGPT. Two headings whose counts trade places were called the same. Repaired in [SEEDS-009](SEEDS-009_RESULTS.md). The 400 stored cases did not use that step.
 
+> **Dropped, 2026-12-26:** the step that calls moved rows the same broke a third time and was removed ([SEEDS-010](SEEDS-010_RESULTS.md)). What this page says about it describes the tool as it was. The numbers can still be reproduced.
+
 ## What could have gone wrong, first
 
 - **My claim in SEEDS-006 was false.** I wrote that a program cannot hide a verdict behind an unusual word any more. Two claims that swap their answers were still called the same, with the plainest words there are, PASS and FAIL.

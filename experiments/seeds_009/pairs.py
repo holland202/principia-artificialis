@@ -18,6 +18,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(ROOT, "experiments", "seeds_001"))
 import new_seeds as T  # noqa: E402
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import dropped_step as D  # noqa: E402  (the tool as it was then; the step is gone since SEEDS-010)
+
 RECORDED = "cf1eb36735d25bc0b55f40b3a460957066d282cb2f0d81d66f45fb9f97a849f7"
 SAME = ("SAME VERDICTS", "NOT RANDOM")
 COUNTS, BINARY = ["VERDICT %d of 2" % n for n in range(3)], ["PASS", "FAIL"]
@@ -57,7 +60,7 @@ def before(record, output):
 
 def notes():
     for name, path, args, record in T.programs(["043", "088"]):
-        kinds = [T.judge(name, record, *T.run(n, path, args, ROOT)[:3])[0] for n in (1009, 31337, 271828, 524287, 999983, 40001, 40002, 40003, 40004, 40005)]
+        kinds = [D.judge(name, record, *T.run(n, path, args, ROOT)[:3])[0] for n in (1009, 31337, 271828, 524287, 999983, 40001, 40002, 40003, 40004, 40005)]
         print("%s: %s" % (name, dict(collections.Counter(kinds))))
     return 0
 
@@ -69,10 +72,10 @@ def main(argv):
         print(__doc__)
         return 2
     if argv:
-        T.only_rows = before
+        D.only_rows = before
     seen, hidden, asked, first = collections.defaultdict(collections.Counter), 0, collections.Counter(), None
     for family, record, output, equal, moved in pairs():
-        kind = T.judge("made up", record, 0, output, False)[0]
+        kind = D.judge("made up", record, 0, output, False)[0]
         seen[family]["claims equal" if equal else "claims differ", kind] += 1
         if not equal and kind in SAME:
             hidden += 1

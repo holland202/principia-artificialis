@@ -18,6 +18,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(ROOT, "experiments", "seeds_001"))
 import new_seeds as T  # noqa: E402
 
+sys.path.insert(0, os.path.join(ROOT, "experiments", "seeds_009"))
+import dropped_step as D  # noqa: E402  (the tool as it was then; the step is gone since SEEDS-010)
+
 STORE, BEFORE = (os.path.join(ROOT, "results", *p) for p in (("seeds_008", "classes.json"), ("seeds_006", "moved.json")))
 SHIFTS = [1009, 31337, 271828, 524287, 999983, 40001, 40002, 40003, 40004, 40005]
 RECORDED = "5d6aa3f7ffde16460ba29d0d37840f350e45c84df8fcf2cc726f68fd18540811"
@@ -36,7 +39,7 @@ def measure(shifts):
         with cf.ThreadPoolExecutor(os.cpu_count() or 1) as ex:
             runs = list(ex.map(lambda p: T.run(n, p[1], p[2], ROOT), todo))
         for (name, _, _, record), (code, text, stopped, _) in zip(todo, runs):
-            kind, show = T.judge(name, record, code, text, stopped)
+            kind, show = D.judge(name, record, code, text, stopped)
             got.setdefault(name, {})[str(n)] = {"class": kind, "shown": show, "moved lines": len(T.moved(record, text)) if kind == "WORDS MOVED" else 0}
         with open(STORE, "w", encoding="utf-8") as f:
             json.dump(got, f, indent=1, sort_keys=True, ensure_ascii=False)
@@ -59,7 +62,8 @@ def main(argv):
         g = old[name][str(n)]
         return "WORDS MOVED" if g["moved"] and g["known words"] in ("SAME VERDICTS", "NO VERDICT") else g["known words"]
 
-    cases = [(what, want, T.judge("made up", a, 0, b, False)[0]) for what, a, b, want in T.PAIRS[:6]]
+    then_want = {"PASS/FAIL, rows only": "SAME VERDICTS"}  # what SEEDS-008 registered
+    cases = [(what, then_want.get(what, want), D.judge("made up", a, 0, b, False)[0]) for what, a, b, want in T.PAIRS[:6]]
     for what, want, got in cases:
         print("%-26s expected %-16s got %s" % (what, want, got))
     zero = sum(g["0"]["class"] == "NOT RANDOM" for g in new.values())

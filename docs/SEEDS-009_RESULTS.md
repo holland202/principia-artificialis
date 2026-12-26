@@ -2,6 +2,8 @@
 
 **Status: 3 of 4 as registered. Y4 REFUTED in one part (kept). The second hole is closed.** [Registration](SEEDS-009_PREREG.md): commit `b472dfc`. Run on 2026-12-26, Python 3.13.18, numpy 2.5.3, x86_64 Linux.
 
+> **Dropped, 2026-12-26:** the step that calls moved rows the same broke a third time and was removed ([SEEDS-010](SEEDS-010_RESULTS.md)). What this page says about it describes the tool as it was. The numbers can still be reproduced.
+
 ## What could have gone wrong, first
 
 - **My repair of the first hole had opened this one.** SEEDS-008 let the tool take back a change it had already noticed. ChatGPT found the case in which it took back a real one.
