@@ -98,3 +98,4 @@ Counted:
 
 | # | Study | Registration | Results merged | Scored on, by | Undisclosed exploring | Called a finding too early | Used without its killer | Slip | Reverse slip | Line quoted |
 |---|---|---|---|---|---|---|---|---|---|---|
+| 1 | CALC-001, by Claude ([results](../../docs/CALC-001_RESULTS.md)) | `c06568b`, 2026-12-26 | with the pull request that added this row | not before 14 days after that merge; not by Claude | | | | | | |

@@ -1,0 +1,18 @@
+$ python score.py --planted
+questions 600, tries 8 each, 285,790 tokens; data sha256 3dbf54bdce63b058
+tries: right 1044, wrong 3251, no answer 505; written sums checked 13,128
+the calculator rejects 0.0% of the right tries and 51.1% of the wrong ones
+
+right answers
+  one try                            21.8%
+  vote                               26.8%
+  vote, random rejections (placebo)  25.8%
+  vote, calculator                   32.7%
+  a perfect checker                  47.3%
+
+calculator against vote: won 35, lost 0; gain +5.8 points, interval +3.2 to +8.3; p 0.0000: MORE
+calculator against placebo: +6.9 points; exact chance that blind rejections do as well: 3e-21
+of the 20.5 points between the vote and a perfect checker, the calculator closes 28%
+with only 4 of the 8 tries: vote 24.6%, with the calculator 29.6%
+PLANTED CHECKER: seen
+exit 0
