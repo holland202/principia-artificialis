@@ -91,7 +91,8 @@ by the floors in [METHOD.md](METHOD.md).
   - It prints counts only: no content and no truth values.
   - **Headroom.** When a prediction needs a score to move by a set amount, the baseline arm is run first, and its
     score and the largest change still possible are committed with the registration. A target larger than that
-    change is registered as unreachable, not as a test.
+    change is registered as unreachable, not as a test. That run only sizes the target: the comparison uses a
+    baseline run after registration (M11).
 
   Example: veritas-companion `experiments/C006b_feasibility/feasibility.py`.
   *Source: Amendment 1 item 1 (C006: 0 of 2,200 HDFS blocks had ≥ 3 lines); Amendment 7 D6 (CCC-001: a gain of

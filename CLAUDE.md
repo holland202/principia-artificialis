@@ -32,8 +32,9 @@ The canonical method is [METHOD.md](METHOD.md), with [WORKFLOW.md](WORKFLOW.md) 
 Amendment 7 (2026-12-25). Read METHOD.md before any edit that registers, runs or claims something.
 
 **Exploring is free.** While you explore, the rules marked `always` hold, those marked `by material` hold when you handle
-that material, and C-DISCOVER says the rest is open. The `claiming` rules start when you state a result as true or call a
-build working.
+that material, and C-DISCOVER says the rest is open. The `claiming` rules start when work meant to confirm something
+begins, when you state a result as true, or when you call a build working or put it into use. Freedom to explore is not
+permission to act: running, spending, sending, deploying and deleting need their own authorization on every floor.
 
 The table below is a verbatim excerpt of METHOD.md's index, and `python scripts/method_lint.py` checks
 it. The definitions, their sources and the vocabulary map (status labels included) are in METHOD.md.

@@ -27,8 +27,8 @@ Structural checks (each violation prints one line with its code):
   CHALLENGE   a challenge row has a bad date, source class or disposition, or a DECLINED row gives no reason
   FLOOR       a rule has no floor, two floors, or a different floor in the index and the floors table, or the base is
               no longer the founding six, or the trigger table switches on a control that does not hold when claiming
-              or the rules that follow the material change unseen (Amendment 7 D8; the last two after ChatGPT's audits of
-              2026-12-26)
+              or a rule holds on another floor than the recorded decision (Amendment 7 D8, and its final review)
+  BEND        CONTROLS.md no longer says that no technique is required: the sentence lost in 2026-10 (Amendment 7 F1)
 
 Limits: it cannot see a rule restated in other words without its ID, and coverage sees list items and
 table rows only (prose is inventoried by hand).
@@ -67,9 +67,17 @@ SOURCES = {  # key: (kind, location)
 REF_KEYS = set(SOURCES) | {"A3", "A4", "A5", "A6", "A7"}  # rules introduced by the amendments themselves
 HOLDS = {"always", "by material", "exploring", "claiming", "upkeep"}  # the floors (Amendment 7 D1)
 FOUNDING_BASE = {"M6", "M7", "M8", "M10", "M11", "M12"}  # METHOD_SWAY.md's six invariants (Amendment 7 D2)
-# Rules whose own words carry a duty outside any claim (Amendment 7 D3; C-EXPLORE and C-DEVICE after ChatGPT's audits).
-# Changing this set widens or narrows a rule, so it is a decision, not a cleanup.
-BY_MATERIAL = {"M13", "C-EXT", "C-PRIVATE", "C-EXPLORE", "C-DEVICE"}
+# The floor of every rule, as decided in Amendment 7. Moving a rule widens or narrows it, so it is a decision (M18): change
+# this map in the same commit and say why. The founding six are checked separately, so changing the map cannot move them.
+DECIDED_FLOORS = {rid: floor for floor, ids in {
+    "always": "M6 M7 M8 M10 M11 M12",
+    "by material": "M13 C-EXT C-PRIVATE C-EXPLORE C-DEVICE",
+    "exploring": "C-DISCOVER",
+    "claiming": "M1 M2 M3 M4 M5 M9 M14 M15 M16 W1 W2 W3 W4 W5 W6 W7 W8 C-FEAS C-NOISE C-STAT C-EVID C-INDEP C-BUILD "
+                "C-METHCOMP C-DESIGN C-HOLDOUT C-SYNTH",
+    "upkeep": "M17 M18 W9",
+}.items() for rid in ids.split()}
+BENDS = "None is required, and none needs approval first."
 EXPECTED_COUNTS = {"SWAY": 61, "A1": 22, "A2": 37, "TEMPLATE": 3, "CLAUDE": 43, "EF": 14, "PRW": 52}
 
 DEF = re.compile(r"^\s*- \*\*([A-Z][A-Z0-9-]*\d*|C-[A-Z]+)\*\* · (MUST|SHOULD|MAY) · \*\*(.+?)\*\*")
@@ -223,10 +231,11 @@ def check_floors(text, defs):
     base = {rid for rid, floor in by_index.items() if floor == "always"}
     if base != FOUNDING_BASE:
         errs.append(f"FLOOR the base is {', '.join(sorted(base))}; the founding six are {', '.join(sorted(FOUNDING_BASE))}")
-    material = {rid for rid, floor in by_index.items() if floor == "by material"}
-    if material != BY_MATERIAL:
-        errs.append(f"FLOOR by material: the index has {', '.join(sorted(material))}; the recorded set is "
-                    f"{', '.join(sorted(BY_MATERIAL))}")
+    for rid, floor in by_index.items():
+        if DECIDED_FLOORS.get(rid) != floor:
+            errs.append(f"FLOOR {rid} moved: the recorded decision is {DECIDED_FLOORS.get(rid)}, the index says {floor}")
+    if BENDS not in norm(text["CONTROLS.md"]):
+        errs.append("BEND CONTROLS.md no longer says that no technique is required")
     return errs
 
 
@@ -482,7 +491,7 @@ def plant(text, raw, kind):
         t["METHOD.md"] = t["METHOD.md"].replace("| M8 | MUST | Failures lead and are kept | always |",
                                                 "| M8 | MUST | Failures lead and are kept | |")
     elif kind == "FLOOR_ROW":
-        t["METHOD.md"] = t["METHOD.md"].replace("| `claiming`: a result", "| `sometimes`: a result")
+        t["METHOD.md"] = t["METHOD.md"].replace("| `claiming`:", "| `sometimes`:")
     elif kind == "FLOOR_TWICE":
         t["METHOD.md"] = t["METHOD.md"].replace("| M17, M18, W9 |", "| M6, M17, M18, W9 |")
     elif kind == "FLOOR_MISMATCH":
@@ -508,6 +517,12 @@ def plant(text, raw, kind):
         t["METHOD.md"] = t["METHOD.md"].replace("| CI, commit and merge | claiming |",
                                                 "| CI, commit and merge | by material |").replace(
             "C-EXPLORE, C-DEVICE |", "C-EXPLORE, C-DEVICE, W7 |").replace("W6, W7, W8", "W6, W8")
+    elif kind == "FLOOR_LEFT_GATE":  # consistent in both places, so only the recorded decision can show it
+        t["METHOD.md"] = t["METHOD.md"].replace("| Register before observing | claiming |",
+                                                "| Register before observing | exploring |").replace(
+            "| M1, M2, M3,", "| M1, M3,").replace("| C-DISCOVER |\n", "| C-DISCOVER, M2 |\n")
+    elif kind == "NO_BEND":
+        t["CONTROLS.md"] = t["CONTROLS.md"].replace("None is required, and none needs", "Some are required, and each needs")
     elif kind == "NO_FLOORS":
         t["METHOD.md"] = t["METHOD.md"].replace("<!-- canonical:floors -->", "<!-- floors -->")
     elif kind == "A6_HOME":
@@ -534,8 +549,10 @@ CLASSES = [("DUP", "DUP"), ("PLACE", "PLACE"), ("INDEX", "INDEX"), ("TRIGGER", "
            ("FLOOR_BASE", "FLOOR the base is"), ("FLOOR_GROW", "FLOOR the base is"),
            ("FLOOR_TRIGGER", "FLOOR C-EXPLORE: the trigger table switches it on"),
            ("FLOOR_TRIGGER_UP", "FLOOR C-FEAS: the trigger table switches it on"),
-           ("FLOOR_NARROWED", "FLOOR by material: the index has"),
-           ("FLOOR_WIDENED", "FLOOR by material: the index has"),
+           ("FLOOR_NARROWED", "FLOOR C-DEVICE moved: the recorded decision is by material"),
+           ("FLOOR_WIDENED", "FLOOR W7 moved: the recorded decision is claiming"),
+           ("FLOOR_LEFT_GATE", "FLOOR M2 moved: the recorded decision is claiming"),
+           ("NO_BEND", "BEND"),
            ("NO_FLOORS", "MISSING METHOD.md floors block"),
            ("A6_HOME", "HOME A6-D1")]  # (planted defect, code that must report it)
 

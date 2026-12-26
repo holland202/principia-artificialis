@@ -18,15 +18,19 @@ that absorbs the motion. Every rule below holds on one of these floors.
 | **Base** | Never | `always`, exploring included | M6, M7, M8, M10, M11, M12 |
 | **By material** | Never | `by material`: wherever AI-made artifacts, outside text, people's data or earlier exploratory results are handled, or files move between machines | M13, C-EXT, C-PRIVATE, C-EXPLORE, C-DEVICE |
 | **Canopy** | Freely | `exploring`: anything may be tried | C-DISCOVER |
-| **Gate** | As each rule's force allows | `claiming`: a result is stated as true, or a build is called working | M1, M2, M3, M4, M5, M9, M14, M15, M16, W1, W2, W3, W4, W5, W6, W7, W8, C-FEAS, C-NOISE, C-STAT, C-EVID, C-INDEP, C-BUILD, C-METHCOMP, C-DESIGN, C-HOLDOUT, C-SYNTH |
+| **Gate** | As each rule's force allows | `claiming`: work meant to confirm something begins, a result is stated as true, or a build is called working or put into use | M1, M2, M3, M4, M5, M9, M14, M15, M16, W1, W2, W3, W4, W5, W6, W7, W8, C-FEAS, C-NOISE, C-STAT, C-EVID, C-INDEP, C-BUILD, C-METHCOMP, C-DESIGN, C-HOLDOUT, C-SYNTH |
 | **Upkeep** | Through M18 only | `upkeep`: the record or the method itself is edited | M17, M18, W9 |
 <!-- /canonical:floors -->
 
 - **To explore,** you need the base and C-DISCOVER. There is nothing to register and no table to fill in. If a move
   later feeds a claim, it gets one line in `FORKS.md` (C-EXPLORE, the damper).
-- **To claim,** go through the gate: W1–W8 in [WORKFLOW.md](WORKFLOW.md), with fresh evidence (M11).
+- **To claim,** go through the gate before the confirming work starts: W1–W8 in [WORKFLOW.md](WORKFLOW.md), with fresh
+  evidence (M11). The floors apply to each claim and each artifact, never to a whole project, so exploring and
+  confirming can run side by side.
 - **If a gate rule does not fit the problem,** do the work anyway and label it honestly (M7). A broken MUST blocks the
   promotion. It does not block the work.
+- **Freedom to explore is not permission to act.** SWAY decides what may be claimed. What may be run, spent, sent,
+  deployed or deleted is decided by the owner and by each system's own authorization, on every floor.
 
 ## This file and the others
 

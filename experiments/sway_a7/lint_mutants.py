@@ -21,23 +21,34 @@ M = [
  ("trigger table not compared", 'if len(row) >= 3 and by_index.get(row[2]) in ("exploring", "upkeep"):', 'if False:'),
  ("only exploring compared", 'in ("exploring", "upkeep"):', 'in ("exploring",):'),
  ("only upkeep compared", 'in ("exploring", "upkeep"):', 'in ("upkeep",):'),
- ("by-material set not compared", 'if material != BY_MATERIAL:', 'if False:'),
- ("by-material set may grow", 'if material != BY_MATERIAL:', 'if not material >= BY_MATERIAL:'),
- ("by-material set may shrink", 'if material != BY_MATERIAL:', 'if not material <= BY_MATERIAL:'),
+ ("recorded floors not compared", 'if DECIDED_FLOORS.get(rid) != floor:', 'if False:'),
+ ("moves out of the gate allowed", 'if DECIDED_FLOORS.get(rid) != floor:', 'if DECIDED_FLOORS.get(rid) != floor and DECIDED_FLOORS.get(rid) != "claiming":'),
+ ("moves into by material allowed", 'if DECIDED_FLOORS.get(rid) != floor:', 'if DECIDED_FLOORS.get(rid) != floor and floor != "by material":'),
+ ("bending sentence not checked", 'if BENDS not in norm(text["CONTROLS.md"]):', 'if False:'),
  ("check never called", '    errs += check_floors(text, defs)\n', ''),
  ("Amendment 6 rows skipped again", '"A5", "A6", "A7"}', '"A5", "A7"}'),
 ]
 killed = 0
-for name, a, b in M:
-    assert src.count(a) == 1, (name, src.count(a))
+
+
+def selftest_of(source):
     d = R/'scripts'/'_mutant_method_lint.py'
-    d.write_text(src.replace(a, b), encoding='utf-8')
+    d.write_text(source, encoding='utf-8')
     try:
         s = importlib.util.spec_from_file_location('mut', d); m = importlib.util.module_from_spec(s); s.loader.exec_module(m)
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf): rc = m.selftest()
     finally: d.unlink()
-    missed = [l.split()[1] for l in buf.getvalue().split('\n') if l.startswith('MISSED')]
+    return rc, [l.split()[1] for l in buf.getvalue().split('\n') if l.startswith('MISSED')]
+
+
+rc, missed = selftest_of(src)
+if rc:  # otherwise every mutant would look killed
+    print(f"COULD NOT RUN: the unmutated lint fails its own self-test (missed: {', '.join(missed) or '-'})")
+    sys.exit(2)
+for name, a, b in M:
+    assert src.count(a) == 1, (name, src.count(a))
+    rc, missed = selftest_of(src.replace(a, b))
     killed += rc != 0
     print(f"{'KILLED  ' if rc else 'SURVIVED'} {name:34s} missed: {', '.join(missed) or '-'}")
 print(f"mutants killed {killed} of {len(M)}")
