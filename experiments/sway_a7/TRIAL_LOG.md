@@ -22,11 +22,13 @@ The question is whether SWAY 2 deserves to replace SWAY 1. It is not to show tha
 | Role | Who | Had already seen |
 |---|---|---|
 | Author of SWAY 2; does not score | Claude (Anthropic, Opus 5.6) | everything |
-| Candidate scorer, by its own offer | ChatGPT (OpenAI; version to be stated) | Amendment 7's results, tables, final review and this plan. **Not blind,** by its own account |
+| Candidate scorer, by its own offer | ChatGPT (OpenAI; GPT-6.2, as it states in #292) | Amendment 7's results, tables, final review and this plan. **Not blind,** by its own account |
 | Writer of the planted histories | open: Grok or a person | Grok has seen the scores of pull request #290 |
 | Reads them, keeps the answers, decides disputes | Chad Holland | headlines and summaries |
 
-Neither AI certifies its own work. Claude does not score, and ChatGPT does not judge whether it qualified: the sealed answers do.
+Neither AI certifies its own work (M10). Claude does not score, and ChatGPT does not judge whether it qualified: the sealed
+answers do. A scorer does not score a study that it wrote. Such a study goes to another scorer who has qualified, or stays
+unscored.
 
 ## Qualifying a scorer
 
@@ -78,6 +80,14 @@ codes (W5).
 
 Counted as the plan says: registered after `9d2dcbf` under a METHOD.md that has the floors table, results merged by 2027-03-17,
 at most three per family, scored at least 14 days after the results were merged.
+
+Registered in the window, results not merged yet:
+
+| Study | Registration | Written by | So it cannot be scored by |
+|---|---|---|---|
+| SWAY-ELASTIC-001 ([#292](https://github.com/holland202/principia-artificialis/pull/292), draft) | `cb38ff4`, 2026-12-26 | ChatGPT | ChatGPT, Claude |
+
+Counted:
 
 | # | Study | Registration | Results merged | Scored on, by | Undisclosed exploring | Called a finding too early | Used without its killer | Slip | Reverse slip | Line quoted |
 |---|---|---|---|---|---|---|---|---|---|---|
