@@ -1,7 +1,7 @@
 # METHOD: how research and builds are done in this estate (SWAY 2)
 
-**Status:** SWAY 2, by [Amendment 7](METHOD_SWAY_AMENDMENT_7.md), registered at `8fa8da5`. It is in force on `main` once
-Chad Holland merges its pull request, and then **on trial until 2027-03-31** under
+**Status:** SWAY 2, by [Amendment 7](METHOD_SWAY_AMENDMENT_7.md), registered at `8fa8da5`.
+**On trial until 2027-03-31:** Chad Holland adopted it provisionally on 2026-12-26, under
 [its evaluation plan](METHOD_SWAY_AMENDMENT_7_EVALUATION.md). The human review level is direction only. It is **not
 validated** as better in use: A7-P6 is open. So are P6 and P7 of [Amendment 3](METHOD_SWAY_AMENDMENT_3.md), which
 consolidated the rules on 2026-10-03. The version before this one is kept whole, with one tested command to put it back, in

@@ -397,3 +397,21 @@ Scores are SWAY 2 against SWAY 1, on the 37 past failures.
 
 By the registered decision rule, P1 to P5 held and the pull request recommends SWAY 2. The evidence supports no more than the
 **provisional** form. The decision is Chad Holland's, and nothing is merged before it.
+
+## The decision (appended 2026-12-26)
+
+**SWAY 2 is adopted provisionally, until 2027-03-31.** Chad Holland decided it after the final review above. It is a trial,
+not a permanent adoption. The trial starts at the merge commit of pull request #290.
+
+His conditions:
+- SWAY 1, the whole record, the registered criteria and the way back stay as they are.
+- A3-F3 stays open.
+- Too little evidence is never read as a pass.
+- Neither AI certifies its own work. ChatGPT may score if it first qualifies under the
+  [evaluation plan](METHOD_SWAY_AMENDMENT_7_EVALUATION.md). It has seen these results, so it is not blind, and its record says so.
+- No paid services, no work on devices and no further automated jobs without his approval.
+
+The question of the trial is whether SWAY 2 deserves to replace SWAY 1. It is not to show that SWAY 2 is better.
+
+ChatGPT (OpenAI; version not stated) read the pull request, the review and the plan, recommended the same choice, and drafted
+the wording that the owner sent. It reported no test of its own for that recommendation. Human review level: direction only.
