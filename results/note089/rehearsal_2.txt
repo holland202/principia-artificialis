@@ -1,0 +1,65 @@
+stand-in approval at 2026-12-26T14:26:57Z: exit 0
+commit 6bd79d4, Python 3.11.18
+library/librarian.py crawl all               exit 0 in  212 s   hf items without a license tag (skipped): {'model': 1, 'dataset': 16}; candidates 277, new to quarantine 97
+library/librarian.py admit                   exit 0 in  253 s   decided 99 under policy 36b885287042; catalog: {"FAILED": 4, "FRESH": 472, "REJECTED": 30, "SUPERSEDED": 3, "UNREACHABLE": 2}
+library/librarian.py recheck                 exit 0 in 1104 s   rechecked 476 under policy 36b885287042; catalog: {"DRIFTED": 1, "FRESH": 469, "REJECTED": 30, "RENAMED": 6, "SUPERSEDED": 3, "UNREACHABLE": 2}
+library/librarian.py fold                    exit 0 in    0 s   catalog: {"DRIFTED": 1, "FRESH": 469, "REJECTED": 30, "RENAMED": 6, "SUPERSEDED": 3, "UNREACHABLE": 2}
+library/examiner.py library/examiner_contract.json exit 0 in    0 s   EXIT 0; DIGEST 2cccff4bc8ec6c35e0655687dc8bcd7229c44c212ef5b52ccc6c85793b66a1de
+evidence of one run: 393 files, 1148825 bytes, the largest 264155
+   api_field      ADMIT                          65
+   api_field      CHECK PASS                     296
+   api_field      CHECK RENAMED                  6
+   api_field      CHECK UNREACHABLE              2
+   file_contains  ADMIT                          3
+   file_contains  CHECK PASS                     66
+   reproduce      ADMIT                          28
+   reproduce      CHECK DRIFT                    1
+   reproduce      CHECK PASS                     107
+   reproduce      REJECT REJECT_CHECK_FAILED     1
+new candidates: {'file_contains': 3, 'reproduce': 29, 'api_field': 65}
+library/librarian.py recheck                 exit 0 in 1099 s   rechecked 476 under policy 36b885287042; catalog: {"DRIFTED": 1, "FRESH": 469, "REJECTED": 30, "RENAMED": 6, "SUPERSEDED": 3, "UNREACHABLE": 2}
+library/examiner.py library/examiner_contract.json exit 0 in    0 s   EXIT 0; DIGEST a3ff50c7d86a070633187b97afc1cf551cb27278c795701046185c6c23035362
+a second re-check added 14 files, 7615 bytes: {'api_field': 14}
+exit codes [0, 0, 0, 0, 0, 0, 0, 0]; web pages on the shelf 305
+P17 every decision rebuilt from stored files, twice: HELD
+2026-12-26T14:30:29Z at the door, 61 papers: {'ADMIT': 60, 'UNREACHABLE': 1}
+   UNREACHABLE 2612.06170: URLError: <urlopen error [Errno -2] Name or service not known>
+2026-12-26T14:34:43Z re-check, 239 papers: {'PASS': 233, 'RENAMED': 6}
+   RENAMED     arXiv:2612.07614, v2 today; the library's title is that of v1
+      library: Simple Training Data Modifications Improve AI Backdoor Persistence
+      today:   Simple Training Data Modifications improve AI Backdoor Persistence
+   RENAMED     arXiv:2612.06014, v2 today; the library's title is that of v1
+      library: Cheap Date? Measuring The Cost of Agentic AI Romance Scam
+      today:   Cheap Date? Measuring The Cost of Agentic AI Romance Scams
+   RENAMED     arXiv:2612.07921, v2 today; the library's title is that of v1
+      library: Formatting Instructions For Workshop on Neural Network Artifacts as a New Data Modality
+      today:   When Verbalization Is Not Introspection: Causal Tests for Internal-State Reporting
+   RENAMED     arXiv:2612.07456, v2 today; the library's title is that of v1
+      library: Robot morphology bridges task intent and robot-native action for embodied intelligence
+      today:   EmbodiX: Robot morphology bridges task intent and robot-native action for embodied intelligence
+   RENAMED     arXiv:2612.07725, v3 today; the library's title is that of v1
+      library: ProtoFlowTS: Retrieval-Grounded Residual Flow for Text-Conditioned Time Series Generation
+      today:   ProtoFlowTS: Retrieval-Grounded Residual Flow for Text-Conditioned Time-Series Generation
+   RENAMED     arXiv:2612.06285, v2 today; the library's title is that of v1
+      library: FireAnt: Efficient on-device agentic phone control
+      today:   FireAnt: Frugal Inference and Resource-Efficient Agent for On-device Phone Control
+2026-12-26T14:53:07Z re-check, 239 papers: {'PASS': 233, 'RENAMED': 6}
+   RENAMED     arXiv:2612.07614, v2 today; the library's title is that of v1
+      library: Simple Training Data Modifications Improve AI Backdoor Persistence
+      today:   Simple Training Data Modifications improve AI Backdoor Persistence
+   RENAMED     arXiv:2612.06014, v2 today; the library's title is that of v1
+      library: Cheap Date? Measuring The Cost of Agentic AI Romance Scam
+      today:   Cheap Date? Measuring The Cost of Agentic AI Romance Scams
+   RENAMED     arXiv:2612.07921, v2 today; the library's title is that of v1
+      library: Formatting Instructions For Workshop on Neural Network Artifacts as a New Data Modality
+      today:   When Verbalization Is Not Introspection: Causal Tests for Internal-State Reporting
+   RENAMED     arXiv:2612.07456, v2 today; the library's title is that of v1
+      library: Robot morphology bridges task intent and robot-native action for embodied intelligence
+      today:   EmbodiX: Robot morphology bridges task intent and robot-native action for embodied intelligence
+   RENAMED     arXiv:2612.07725, v3 today; the library's title is that of v1
+      library: ProtoFlowTS: Retrieval-Grounded Residual Flow for Text-Conditioned Time Series Generation
+      today:   ProtoFlowTS: Retrieval-Grounded Residual Flow for Text-Conditioned Time-Series Generation
+   RENAMED     arXiv:2612.06285, v2 today; the library's title is that of v1
+      library: FireAnt: Efficient on-device agentic phone control
+      today:   FireAnt: Frugal Inference and Resource-Efficient Agent for On-device Phone Control
+P8 HELD

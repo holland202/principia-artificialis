@@ -87,7 +87,7 @@ def in_words(p):
         "What you would allow:",
         "- From the next run on, the librarian decides by its rule %s, and each decision names that rule, its evidence and your approval." % p["rule"],
         "- Numbers that may move without a person looking: %s." % (drift or "none"),
-        "- Only %s settles a review." % " or ".join(p["resolvers"]),
+        "- Only %s settles a review. The code asks for that name and a link; whether the link shows a comment of his, nobody checks." % " or ".join(p["resolvers"]),
         "- A paper whose authors gave it a new title is marked RENAMED, and no longer FAILED, if one of its older versions on arXiv has exactly the library's title.",
         "- If arXiv gives no clear answer, nothing is said against a paper. At the door, a paper with an outdated title is still turned away.",
         "- The %d decisions in the first %d ledger lines name no reason. They stay as they are, marked UNPINNED for good." % (bare, len(lines)),
