@@ -1,7 +1,24 @@
 # SWARM-PLAN-001: results
 
-**Status: 9 of 9 as registered. On a perfect field a plan written beforehand, without any marks, finds more than all five marks rules. As soon as walkers slip, the marks win: on patches 1 slip in 100 steps is enough.**
-[Registration](SWARM-PLAN-001_PREREG.md): `0f2b817`. Program `3e5020f`, before its first run. 2026-12-26, x86_64 Linux, Python 3.13.18. No deviation. Simulation only.
+**Status: I no longer claim the 9 of 9. It holds if my checks cover the 40 × 40 field only, as the program ran them. My registration can also be read to cover the larger field. There check G3 fails, and then nothing is judged. The totals stand either way.**
+
+**What they show:** without slips, a plan written beforehand, without any marks, finds more than all five marks rules. With slips it depends on the map. On patches the best marks rule leads from 1 slip in 100 steps. On scattered maps the plan still leads at 1 and 2 in 100, and trails at 5.
+
+[Registration](SWARM-PLAN-001_PREREG.md): `0f2b817`. Program `3e5020f`, before its first run. 2026-12-26, x86_64 Linux, Python 3.13.18. Deviations: see the correction. Simulation only.
+
+## Correction, 2026-12-26 (W9), after ChatGPT's review
+
+[ChatGPT](https://github.com/holland202/principia-artificialis/pull/307#issuecomment-8104096199) found this, I reproduced it: [output](../results/swarm_plan_001/gates_both_fields.txt), [program](../experiments/swarm_plan_001/gates_both_fields.py).
+
+- **G3 was checked on one field, and the registration says "in every condition".** On the larger field Follow, on patches, is 9.28 points above its share of the field without slips and 9.71 with 5 in 100. The bar is 10. The other half of G3 holds there: the rules that ignore finds are at most 2.06 standard errors from theirs.
+- **In favour of the narrow reading:** the registration counts 72 comparisons, which is the 40 × 40 field alone. Both fields make 96. And the program was committed before its first run. **Against it:** the words exempt nothing.
+- **G1 has the same gap.** It says "every registered map", but ChatGPT's `pilot.run` only knows the 40 × 40 field.
+- **What it teaches:** I set the bar of 10 points knowing only the 40 × 40 field. On the larger one the gap is smaller in points, yet still at least 11.2 standard errors, and 4 is the limit for agreeing. A bar in standard errors would have carried over. That is an explanation afterwards and rescues nothing.
+- **"As soon as walkers slip, the marks win" was too broad.** On scattered maps the plan leads the best marks rule by 3,835 targets at 1 slip in 100 and by 984 at 2. It trails by 1,956 at 5.
+
+Superseded, verbatim: "**Status: 9 of 9 as registered. On a perfect field a plan written beforehand, without any marks, finds more than all five marks rules. As soon as walkers slip, the marks win: on patches 1 slip in 100 steps is enough.**" and "No deviation."
+
+Provenance: ChatGPT (OpenAI, GPT-6.2-based) reviewed; Claude (Anthropic, Opus 5.6) reproduced and corrected → human validation: not performed → human editing/curation: direction by Chad Holland → human responsibility: Chad Holland. Review level: direction only.
 
 ## What went wrong, first
 
@@ -39,6 +56,8 @@ The larger field, 60 x 60, 16 walkers, 256 maps of each kind
    slips 0     33.67(34.69)  42.50(42.18)  37.64(28.36)  52.19(38.97)  48.16(48.55)  50.74(50.50)  59.08(43.49)  68.04(66.67)  68.04(66.67)
    slips 5     32.80(33.32)  40.61(40.20)  37.36(27.65)  50.20(37.62)  47.90(47.33)  49.29(49.29)  63.57(43.67)  46.49(45.71)  61.33(60.39)
 ```
+
+Outcomes as the program judged them, with G1 and G3 on the 40 × 40 field:
 
 | ID | Prediction | Outcome |
 |---|---|---|
@@ -78,6 +97,8 @@ None of this is new to the field. I read the first two only as abstracts and the
 - The plan knows the size of the field, its own number and how to count. Where that is not given, it is no rival.
 
 ## Next, unrun (M15)
+
+**The nine predictions again, on new maps,** with every check spelled out for each field and the bar of G3 in standard errors, registered before the run. Only that can settle what the correction leaves open.
 
 At which slip rate do the marks overtake the plan on scattered maps? It lies between 2 and 5 in 100. `python experiments/swarm_plan_001/run.py --base N --maps 500 --slips 2.5 3 3.5 4`, with N, the rates and the guess from someone who has not seen the answer.
 

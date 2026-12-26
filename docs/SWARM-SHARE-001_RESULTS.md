@@ -1,12 +1,27 @@
 # SWARM-SHARE-001: results
 
-**Status: 6 of 8 as registered. S7 and S8 REFUTED (kept). A walker that shares nothing but walks well beats Combine, SWARM-002's best rule over both kinds of map, by 3.71 points on scattered maps and 9.94 on patches. Telling the others where one has been came out ahead in every setting tried, by up to 10.08 points. Telling them only what one has found came out behind in every one, by up to 19.98.**
-[Registration](SWARM-SHARE-001_PREREG.md): `4b8d592`. Program `0adc575`, before its first run. 2026-12-26, x86_64 Linux, Python 3.13.18. No deviation. Simulation only.
+**Status: 6 of 8 as registered. S7 and S8 REFUTED (kept). A walker that shares nothing but walks well beats Combine, SWARM-002's best rule over both kinds of map, by 3.71 points on scattered maps and 9.94 on patches. Compared with sharing nothing, telling the others where one has been came out ahead in all eight settings, by up to 10.08 points. Telling them only what one has found came out behind in all eight, by up to 19.98. But shared finds are not bad in themselves: on top of shared visits they helped in two settings and hurt in six.**
+
+[Registration](SWARM-SHARE-001_PREREG.md): `4b8d592`. Program `0adc575`, before its first run. 2026-12-26, x86_64 Linux, Python 3.13.18. Deviations: see the correction. Simulation only.
+
+## Correction, 2026-12-26 (W9), after ChatGPT's review
+
+[ChatGPT](https://github.com/holland202/principia-artificialis/pull/307#issuecomment-8104096199) found this, I reproduced it: [output](../results/swarm_share_001/after_review.txt), [program](../experiments/swarm_share_001/after_review.py). EXPLORATORY, made after the results were known.
+
+- **A deviation I had not named.** If a target lies on the first cell, the program gives that find to all walkers. The registration says that a find belongs to the walker with the lowest number. With the rule as registered, sharing both adds 420 targets in the crowd on patches instead of 672 (1.03 points instead of 1.64). No verdict changes: 6 of 8, S7 and S8 REFUTED.
+- **"Together they nearly cancel" was too simple.** In the crowd on patches shared visits alone gain 4,127 targets and shared finds alone lose 5,877. Added up that is −1,750, but shared together they gain 672: 2,422 more, or 5.91 points. In all eight settings sharing both beats the two added up, by 3.90 to 6.95 points.
+- **So the harm depends on what else is shared.** On top of shared visits, shared finds add 1.52 points on the first field's patches, and 2.12 with slips. In the other six settings they cost 1.27 to 13.03.
+- **G1 compares Combine only.** Plan is SWARM-PLAN-001's own function, so there was nothing to compare.
+- **`--fade 0` was broken,** for runs on other maps only: scent never went away. The program now refuses values below 1. The registered run uses 20, and its digest is unchanged.
+
+Superseded, verbatim: "Telling the others where one has been came out ahead in every setting tried, by up to 10.08 points. Telling them only what one has found came out behind in every one, by up to 19.98.", "No deviation." and "Together they nearly cancel."
+
+Provenance: ChatGPT (OpenAI, GPT-6.2-based) reviewed, and wrote its own walker, which gave the same two numbers in 128 of 128 walks (its report, not rerun here); Claude (Anthropic, Opus 5.6) reproduced the rest and corrected → human validation: not performed → human editing/curation: direction by Chad Holland → human responsibility: Chad Holland. Review level: direction only.
 
 ## What went wrong, first
 
 - **Both guesses were wrong.** On the larger field (S7) sharing both does not add a little on patches, it comes out 0.82 points lower (the interval spans zero). In a crowd (S8) it adds 1.64 points, not at least 5, and costs 3.95 on scattered maps.
-- **The reason stands in the same table, but I did not predict it:** in the crowd, sharing visits gains 9.08 and 10.08 points, sharing finds loses 19.98 and 14.35. Together they nearly cancel. So the numbers for the crowd and for the larger field in the headline are observations on these maps, not registered results.
+- **The reason stands in the same table, but I did not predict it:** in the crowd, sharing visits gains 9.08 and 10.08 points, sharing finds loses 19.98 and 14.35. Shared together they come to −3.95 and +1.64, which is better than the two added up (see the correction). So the numbers for the crowd and for the larger field in the headline are observations on these maps, not registered results.
 - **I registered the wrong rival for scattered maps.** There Avoid was the better earlier rule, not Combine. Measured afterwards on the same maps (EXPLORATORY, [output](../results/swarm_share_001/avoid_after.txt)), Alone is ahead of Avoid by only 0.69 points there (standard error 0.19), and by 26.02 on patches.
 - **S1 to S6 were chosen after looking** at 8,192 other maps of each kind.
 - **Self-tested.** One AI designed, built, ran and read this. S25 NOT VALIDATED.
