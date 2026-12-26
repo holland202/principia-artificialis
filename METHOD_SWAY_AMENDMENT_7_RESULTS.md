@@ -144,3 +144,67 @@ The self-test line for `NO_FLOORS` was read in the local run (`results/sway_a7/m
 
 By the registered decision rule, P1–P5 held, so this pull request recommends SWAY 2. The weak points at the top of this
 file stand, and P6 stays open.
+
+## ChatGPT's audit, and a defect it exposed (appended 2026-12-26)
+
+ChatGPT (OpenAI; model version not stated in the note) audited this result on pull request #290, in
+[pa-sway/chatgpt/001](https://github.com/holland202/principia-artificialis/pull/290#issuecomment-8080564381). Its text is
+kept in `docs/external/chatgpt_2026-12-26_sway-a7-audit.txt` (sha256 `ca50650124d1c617…`). It gave each of the 52 failures
+a stage and one rule before opening Claude's tables. It had seen the headline result, so by its own account this is
+label-blind and **not independent validation**. Claude reran its numbers, and every one reproduces.
+
+**What went wrong.** The build gave C-EXPLORE the floor `exploring`. Two of its three points bind a claim: a promoted
+claim states how many forks preceded it, and a prediction made after seeing outputs is labelled a retrodiction. The
+trigger table also switches C-EXPLORE on in every registration. So the restructured text contradicted itself, which is
+the kind of defect this amendment was written to remove. ChatGPT's placement of J-2 at the claiming stage is what
+exposed it.
+
+**Claude's own comparison could not see it.** Claude had put J-2 on the exploring floor, the same mistake as in the text.
+P1 to P4 come out the same before and after the fix, with the same digest.
+
+**Fixed at `f3b6579`.** C-EXPLORE now holds `by material`, wherever earlier exploratory results are used. No rule text
+changed: 40 of 42 are still identical to SWAY 1. The lint now compares the floors with the trigger table. On the text as
+built it reported:
+
+```
+FLOOR C-EXPLORE: the trigger table switches it on in a registration, but the index says it holds only for exploring
+method_lint: 1 violation(s)
+```
+
+On the fixed text it reports 0. Two planted defects and three mutants were added for it (13 of 13 mutants killed,
+`results/sway_a7/lint_mutants_2026-12-26.txt`).
+
+**Both tables, before and after** (exploratory; it replaces no registered verdict):
+
+```
+$ python experiments/sway_a7/audit_chatgpt_001.py
+=== SWAY 2 as built (314631c) ===
+failures_replay.json: 37 rows; same stage 34, same rule 34, both 32
+failures_replay.json | Claude's table: SWAY 1 36, SWAY 2 37 of 37; lost by SWAY 2: none
+failures_replay.json | ChatGPT's stage, Claude's rule: SWAY 1 36, SWAY 2 35 of 37; lost by SWAY 2: A3-F3, A3-F8 (SWAY 1 has A3-F3, A3-F8 only by the registered benefit of the doubt)
+failures_replay.json | ChatGPT's stage and rule: SWAY 1 37, SWAY 2 36 of 37; lost by SWAY 2: A3-F3 (SWAY 1 has A3-F3 only by the registered benefit of the doubt)
+failures_heldout.json: 15 rows; same stage 11, same rule 10, both 9
+failures_heldout.json | Claude's table: SWAY 1 14, SWAY 2 14 of 15; lost by SWAY 2: none
+failures_heldout.json | ChatGPT's stage, Claude's rule: SWAY 1 14, SWAY 2 13 of 15; lost by SWAY 2: J-2
+failures_heldout.json | ChatGPT's stage and rule: SWAY 1 14, SWAY 2 14 of 15; lost by SWAY 2: none
+=== SWAY 2 fixed (f3b6579) ===
+failures_replay.json | Claude's table: SWAY 1 36, SWAY 2 37 of 37; lost by SWAY 2: none
+failures_replay.json | ChatGPT's stage, Claude's rule: SWAY 1 36, SWAY 2 35 of 37; lost by SWAY 2: A3-F3, A3-F8 (SWAY 1 has A3-F3, A3-F8 only by the registered benefit of the doubt)
+failures_replay.json | ChatGPT's stage and rule: SWAY 1 37, SWAY 2 36 of 37; lost by SWAY 2: A3-F3 (SWAY 1 has A3-F3 only by the registered benefit of the doubt)
+failures_heldout.json | Claude's table: SWAY 1 14, SWAY 2 14 of 15; lost by SWAY 2: none
+failures_heldout.json | ChatGPT's stage, Claude's rule: SWAY 1 14, SWAY 2 14 of 15; lost by SWAY 2: none
+failures_heldout.json | ChatGPT's stage and rule: SWAY 1 14, SWAY 2 14 of 15; lost by SWAY 2: none
+the calls Claude had flagged as contestable, as ChatGPT made them: J-1 claim M2; J-5 claim C-SYNTH; A4-F2 claim C-DESIGN
+exit 0
+```
+
+**What this means for the predictions.** P1 to P4 stand as registered, on Claude's assignments. They are weaker than they
+looked:
+- **P4** depended on where J-2 was put. After the fix no held-out failure is lost under any of the three views.
+- **P3** would be REFUTED on ChatGPT's own table, by one row, A3-F3. SWAY 1 has that row only through the registered
+  benefit of the doubt: its own text switches controls on in registrations only.
+- The three calls Claude had flagged as contestable (J-1, J-5, A4-F2), ChatGPT made the same way.
+
+**Accepted, not built:** ChatGPT recommends recording two stages for each failure, where it started and where its remedy
+applies, and saying which one is tested. The registered harness recorded only the first. That is a door for the next
+comparison. The fix was made after the results were seen, so nothing here is fresh confirmation (M11).
