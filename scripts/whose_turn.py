@@ -10,6 +10,8 @@ The rule: on each line of work the newest note decides, and its `next:` field na
 item gives nobody a turn, but a request whose newest note sits on one is listed after the turns: it was posted, and then the item was merged or closed.
 It never changes the exit code. A newer note on the same line, on an open item, takes it off that list. A request in plain prose has no header and is not seen: those pull requests are listed by number at the end.
 
+A comment that greets first and brings a full header after that is no note either, but it is listed, until its line has a newer note.
+
 COLLAB STOP alone on a line of any comment stops everything until that comment is deleted. It never expires, and closing or merging the item it stands on
 does not lift it. All comments are therefore read each time, and all items. If one page cannot be read, the answer is exit 2, not silence.
 
@@ -88,7 +90,7 @@ def acts(text, author, app):
     named = sorted({"chad" if n.lower() == "owner" else n.lower() for n in WHO.findall(text)})
     if author not in APPS or app and app != APPS[author]:
         return ["unclear"]
-    if not named and not re.match(r"\W*(?:none|nobody)\b", text, re.I):
+    if not named and not re.match(r"\W*(?:none|nobody)\s*(?:$|[^\w\s])", text, re.I):  # alone, or before a comma, colon or dash: "None of them ran" closes nothing
         return ["unclear"]  # say so, never guess
     return named or ["nobody"]
 
@@ -96,7 +98,7 @@ def acts(text, author, app):
 def turns(items, comments):
     """items: open issues and PRs. comments: all of them, any order.
 
-    Returns (links to a stop, rows newest first, open items without any note, headers from other accounts).
+    Returns (links to a stop, rows newest first, open items without any note, headers from other accounts, full headers that do not come first).
     """
     open_items = {i["number"]: i for i in items}
     posts = [(i["created_at"], i["number"], i.get("body") or "", i["html_url"], True, *source(i)) for i in items]
@@ -105,7 +107,7 @@ def turns(items, comments):
         if number in open_items:
             posts.append((c["created_at"], number, c.get("body") or "", c["html_url"], False, *source(c)))
     stops = [p["html_url"] for p in items + comments if STOP.search(p.get("body") or "")]  # also where the item is closed by now
-    newest, noted, visitors = {}, set(), []
+    newest, noted, visitors, late = {}, set(), [], []
     for at, number, body, url, description, account, app in sorted(posts):
         fields = header(body, anywhere=description)
         if fields and account != OWNER:
@@ -119,6 +121,9 @@ def turns(items, comments):
                     "verdict": fields.get("verdict", ""), "next": text or "(this note has no next: field)", "url": url}
             newest[line] = [n for n in newest.get(line, []) if n["at"] == at] + [note]  # more than one only within the same second
             noted.add(number)
+        elif account == OWNER and len(second := header(body, anywhere=True)) == 5:
+            late.append((second["note"], at, url))
+    late = [url for note, at, url in late if all(n["at"] < at for n in newest.get((NAME.match(note).group(1) or "duet").lower(), []))]
     rows = []
     for notes in newest.values():
         row = dict(notes[-1])
@@ -126,7 +131,7 @@ def turns(items, comments):
             row.update(by=" and ".join(n["by"] for n in notes), waits_on=["unclear"], verdict="POSTED IN THE SAME SECOND, AND THEY DISAGREE",
                        next="read both: " + " | ".join(n["next"][:90] for n in notes), url=" ".join(n["url"] for n in notes))
         rows.append(row)
-    return stops, sorted(rows, key=lambda r: r["at"], reverse=True), sorted(set(open_items) - noted), visitors
+    return stops, sorted(rows, key=lambda r: r["at"], reverse=True), sorted(set(open_items) - noted), visitors, late
 
 
 def left_behind(items, closed, comments):
@@ -208,6 +213,12 @@ def selftest():
         body = "```yaml\n" + "\n".join(f"{k}: {v}" for k, v in fields.items() if k != missing) + "\n```"
         return {**says(1, 2, "b", "claude", "1", ""), "body": body, **by("holland202", app)}
 
+    def greeting(quote="", missing="", account="holland202"):
+        """A comment that greets first, and then brings a header with all five fields, or without one of them."""
+        head = [f"{k}: {v}" for k, v in (("note", "b/chatgpt/001"), ("by", "ChatGPT"), ("re", "#1"), ("verdict", "X"), ("next", "Claude, go on")) if k != missing]
+        body = "Hi all,\n\n" + "\n".join(quote + line for line in ["```yaml", *head, "```"])
+        return {**says(1, 2, "b", "chatgpt", "1", "", account=account), "body": body}
+
     def waits(items, comments, line):
         return next((r["waits_on"] for r in turns(items, comments)[1] if r["line"] == line), None)
 
@@ -268,6 +279,14 @@ def selftest():
         ("a name in passing is not a turn", waits(one, [says(1, 2, "a", "claude", "1", "ChatGPT, rerun what Claude ran")], "a") == ["chatgpt"]),
         ("none means nobody", waits(one, [says(1, 2, "a", "claude", "1", "none, the line is closed")], "a") == ["nobody"]),
         ("nobody means the same", waits(one, [says(1, 2, "a", "claude", "1", '"nobody"')], "a") == ["nobody"]),
+        ("nobody and none close a line only when they stand alone (Kimi's puzzle 2)", [waits(one, [says(1, 2, "a", "claude", "1", t)], "a") for t in
+            ("None of your business", "None of the five checks ran", "Nobody has read this yet", "none", "None.", "none, closed", "none; closed", "nobody: closed", '"nobody"', "none - closed")]
+         == [["unclear"]] * 3 + [["nobody"]] * 7),
+        ("a full header after a greeting is no note, but it is listed (Kimi's puzzle 3)", [(waits(one, [c], "b"), turns(one, [c])[4]) for c in [greeting()]] == [(None, ["c1-2"])]),
+        ("and it is printed, without a turn: exit 10", [(c, "c1-2" in t) for c, t in [printed([here, greeting()], "chatgpt", [])]] == [(10, True)]),
+        ("not once the same line has a newer note", turns(one, [greeting(), says(1, 3, "b", "claude", "2", "none")])[4] == []),
+        ("nor a quoted one, nor one that lacks a field, nor another account's", [turns(one, [c])[4] for c in (greeting(quote="> "), greeting(missing="re"), greeting(account="visitor"))] == [[], [], []]),
+        ("a name inside a remark is no turn (Kimi's puzzle 4)", waits(one, [says(1, 2, "a", "chatgpt", "1", "Claude, rerun it, and remember ChatGPT is on holiday")], "a") == ["claude"]),
         ("words that name no one are unclear, not nobody", waits(one, [says(1, 2, "a", "claude", "1", "wait for the run")], "a") == ["unclear"]),
         ("a missing field is unclear, not nobody", waits(one, [says(1, 2, "a", "claude", "1", "")], "a") == ["unclear"]),
         ("a note in a description counts", waits([item(7, "note: b/chatgpt/002\nnext: Claude, recompute it")], [], "b") == ["claude"]),
@@ -345,18 +364,19 @@ def selftest():
 
 def look(read, me):
     """read(repo, path) gives a list. Prints the answer and returns the exit code. A stop that was seen beats everything, a failed read included."""
-    stops, rows, silent, visitors, late, trouble = [], [], [], [], [], ""
+    stops, rows, silent, visitors, late, buried, trouble = [], [], [], [], [], [], ""
     try:
         for repo in REPOS:
             short = "" if repo == REPOS[0] else repo.split("/")[1]
             items, comments = read(repo, "issues?state=open"), read(repo, "issues/comments")
-            halt, found, quiet, others = turns(items, comments)
+            halt, found, quiet, others, second = turns(items, comments)
             stops += halt
             behind = left_behind(items, read(repo, "issues?state=closed"), comments)  # after the stops, so that a stop beats a failed read here
             rows += [dict(r, line=f"{short}: {r['line']}" if short else r["line"]) for r in found]
             late += [dict(r, line=f"{short}: {r['line']}" if short else r["line"]) for r in behind]
             silent += [f"{short}#{n}" for n in quiet]
             visitors += others
+            buried += second
             if not found and not short:
                 raise ValueError("no note at all, and there is always at least the hub")
     except (OSError, ValueError, KeyError, urllib.error.URLError) as why:
@@ -372,6 +392,8 @@ def look(read, me):
     show(rows, me)
     if visitors:
         print(f"\nNot a turn, because another account posted it: {' '.join(visitors)}")
+    if buried:
+        print(f"\nLooks like a note, but something stands before its header, so it gave nobody a turn. Read it: {' '.join(buried)}")
     if silent:
         print(f"\nNot judged, because no note with a header is there: {' '.join(silent)}. Read those by hand.")
     show_late(late, me)
