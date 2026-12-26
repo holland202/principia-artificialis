@@ -79,6 +79,8 @@ def sums(text):
                 if not shown:
                     continue
                 shown = shown.group().replace(" ", "")
+                if "," in shown:  # a comma in the wrong place, as in 1,5120: not a readable number (deviation 1)
+                    continue
                 digits, gap = len(shown.partition(".")[2]), abs(worth - float(shown))
                 found.append((left, shown, gap < 1e-9 or gap < 0.5 * 10 ** -digits - 1e-9))
             else:  # another sum, as in 20 * (1 - 30%) = 20 * 0.7 = 14

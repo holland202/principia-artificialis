@@ -68,7 +68,8 @@ for right, wrong in ((r, w) for r in range(4) for w in range(4)):
     text = "\n".join(rng.sample(["2 + 3 = 5"] * right + ["2 + 3 = 6"] * wrong, right + wrong))
     seen["one wrong sum rejects a try"] += 1
     bad += [] if A.accepts(text) == (wrong == 0) else [("one wrong sum rejects a try", text, A.accepts(text), wrong == 0)]
-for text in ("5 + 3y = 20", "2 * 3n = 12", "x + 5 = 30", "2x = 14", "Ann = 14", "12 apples", "", "= 5", "6 cartons = $6.00", "5 / 0 = 0"):
+for text in ("5 + 3y = 20", "2 * 3n = 12", "x + 5 = 30", "2x = 14", "Ann = 14", "12 apples", "", "= 5", "6 cartons = $6.00", "5 / 0 = 0",
+             "72 * 210 = 1,5120", "3 * 4 = 1,2"):
     expect("nothing to check", text, [])
 for _ in range(5000):
     n = rng.randint(1, 9)

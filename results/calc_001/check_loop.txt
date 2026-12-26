@@ -1,0 +1,2 @@
+identical greedy answers: 48 of 48
+exit 0
