@@ -9,11 +9,11 @@ all 4,800 tries: `ebb03f3`, pushed before anything was scored. 2026-12-26, x86_6
 
 ## What went wrong, first
 
-- **Throwing out tries blindly did almost no harm (P4).** I expected a loss of at least half a point. It was 0.4.
+- **Throwing out tries blindly did less harm than I said (P4).** I expected a loss of at least 0.50 points. It was 0.47.
 - **The gain does not shrink with more tries (P5).** I expected the vote to catch up. The calculator added 2.0 points to four tries and 2.3 to
   eight.
-- **P7 held by a hair.** The vote over eight tries got 26.8%, the calculator over four got 26.6%. That is a tie, not a win, and no test was
-  registered for it.
+- **P7 held by a hair.** The vote over eight tries got 26.8%, the calculator over four got 26.6%. The difference is 0.23 points. That is
+  a tie, not a win, and no test was registered for it.
 - **P1 leaned one way by construction,** as the registration says. The size of the gain and the placebo say more.
 - **The practice run misjudged the level.** The vote got 38.0% on training questions and 26.8% here. One possible reason is that the model has
   seen the training questions before. That was not tested.

@@ -49,3 +49,8 @@ print(f"\n5. How much the calculator reads: {sum(sum(q['sums']) for q in Q):,} s
 P, _ = S.load(S.DATA.parent / "practice.jsonl.gz", registered=False)
 a, b = sum(map(S.right, P)), sum(map(S.right, Q))
 print(f"\n6. The vote was right on {a} of {len(P)} practice questions ({a / len(P):.1%}) and on {b} of {n} test questions ({b / n:.1%})")
+
+blind, four = math.fsum(map(S.blind, Q)) / n, math.fsum(S.over(q, 4, True) for q in Q) / n
+print("\n7. Two close calls, in points before rounding")
+print(f"   P4: the vote minus the placebo: {100 * (base - blind):.2f} (the bar was 0.50)")
+print(f"   P7: the vote over 8 tries minus the calculator over 4: {100 * (base - four):.2f}")

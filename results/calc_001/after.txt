@@ -28,4 +28,8 @@ $ python after.py
 5. How much the calculator reads: 13,128 sums checked, against 13,845 that a loose search for 'sum = number' finds
 
 6. The vote was right on 76 of 200 practice questions (38.0%) and on 161 of 600 test questions (26.8%)
+
+7. Two close calls, in points before rounding
+   P4: the vote minus the placebo: 0.47 (the bar was 0.50)
+   P7: the vote over 8 tries minus the calculator over 4: 0.23
 exit 0
