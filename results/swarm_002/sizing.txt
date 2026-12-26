@@ -1,0 +1,4 @@
+evaluation: 2 layouts x 256 seeds x 5 policies = 2560 runs; 80 targets/map
+20480 target opportunities per policy/layout; 40960 pooled; 1280 moves/run
+uniform sizing seeds 500..519: avoid 833/1600; upward room 767/1600
+clustered sizing seeds 500..519: avoid 820/1600; upward room 780/1600

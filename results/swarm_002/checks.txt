@@ -1,0 +1,9 @@
+test_bad_panel (__main__.Panel.test_bad_panel) ... ok
+test_boundary (__main__.Panel.test_boundary) ... ok
+test_every_sample_move (__main__.Panel.test_every_sample_move) ... ok
+test_raw (__main__.Panel.test_raw) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.523s
+
+OK

@@ -1,0 +1,55 @@
+$ python3 experiments/swarm_plan_001/run.py --save    # first run, program 3e5020f, x86_64 Linux, Python 3.13.18, 2 min 7 s
+SWARM-PLAN-001. Maps 15906839000 + 0 to 511 and, on the larger field, + 600 to 855
+G1 as pilot.run on every map: checked while running. G2 exact on 2,300 small maps: True
+
+Targets found in % (cells visited in %), 40 x 40, 8 walkers, 512 maps of each kind; slips in 100 steps
+  scattered        Personal         Avoid        Follow       Combine         Loner        Spread          Team          Plan Plan+position
+   slips 0     47.30(47.08)  52.60(52.42)  39.25(38.76)  49.40(49.18)  54.75(54.58)  56.20(56.60)  52.26(51.93)  77.64(77.19)  77.64(77.19)
+   slips 1     47.21(47.00)  52.53(52.04)  38.82(38.34)  49.06(48.73)  54.40(54.30)  56.17(56.34)  52.68(52.06)  65.54(64.98)  76.12(75.69)
+   slips 2     47.04(46.56)  51.81(51.86)  38.41(38.31)  48.79(48.33)  54.13(54.30)  56.50(56.41)  52.40(52.01)  58.90(58.65)  74.57(74.18)
+   slips 5     46.68(46.05)  51.09(50.77)  37.66(37.32)  47.36(46.98)  53.68(53.75)  55.89(55.92)  51.44(51.42)  51.11(50.89)  70.11(69.82)
+   slips 10    45.28(44.92)  49.68(49.57)  37.17(36.87)  46.05(45.48)  52.88(52.56)  54.44(54.78)  49.87(50.36)  47.33(47.38)  63.71(63.30)
+   half lost   37.84(37.57)  42.39(42.18)  30.42(29.81)  39.43(38.93)  44.64(44.44)  45.68(46.00)  42.21(41.63)  57.81(57.59)  57.81(57.59)
+  patches          Personal         Avoid        Follow       Combine         Loner        Spread          Team          Plan Plan+position
+   slips 0     46.75(47.08)  51.53(52.42)  58.25(39.85)  69.21(49.28)  55.10(54.58)  57.01(56.60)  71.25(50.57)  77.92(77.19)  77.92(77.19)
+   slips 1     46.18(47.00)  51.41(52.04)  57.86(39.72)  67.78(49.15)  54.54(54.30)  57.07(56.34)  73.74(51.07)  65.99(64.98)  76.27(75.69)
+   slips 2     46.26(46.56)  51.89(51.86)  58.99(39.42)  67.60(48.92)  54.56(54.30)  56.08(56.41)  73.77(51.22)  59.17(58.65)  74.80(74.18)
+   slips 5     47.14(46.05)  51.18(50.77)  57.32(38.86)  67.29(48.25)  54.24(53.75)  55.09(55.92)  75.02(51.16)  51.55(50.89)  70.61(69.82)
+   slips 10    45.23(44.92)  49.61(49.57)  57.58(38.46)  65.82(46.64)  52.87(52.56)  54.26(54.78)  75.25(50.20)  47.41(47.38)  64.03(63.30)
+   half lost   36.74(37.57)  41.49(42.18)  45.63(31.52)  56.00(39.16)  44.75(44.44)  46.18(46.00)  58.78(40.48)  57.94(57.59)  57.94(57.59)
+
+The larger field, 60 x 60, 16 walkers, 256 maps of each kind
+  scattered        Personal         Avoid        Follow       Combine         Loner        Spread          Team          Plan Plan+position
+   slips 0     34.66(34.69)  42.25(42.18)  26.21(26.59)  38.61(38.49)  48.37(48.55)  50.33(50.50)  43.59(43.48)  66.72(66.67)  66.72(66.67)
+   slips 5     33.02(33.32)  40.05(40.20)  25.48(25.35)  36.00(36.16)  47.12(47.33)  49.30(49.29)  42.61(42.49)  45.49(45.71)  60.31(60.39)
+  patches          Personal         Avoid        Follow       Combine         Loner        Spread          Team          Plan Plan+position
+   slips 0     33.67(34.69)  42.50(42.18)  37.64(28.36)  52.19(38.97)  48.16(48.55)  50.74(50.50)  59.08(43.49)  68.04(66.67)  68.04(66.67)
+   slips 5     32.80(33.32)  40.61(40.20)  37.36(27.65)  50.20(37.62)  47.90(47.33)  49.29(49.29)  63.57(43.67)  46.49(45.71)  61.33(60.39)
+
+G3 holds: rules that ignore finds are at most 2.48 standard errors from their share of the field; Follow, Combine and Team on patches are at least 14.11 points above theirs
+
+Paired differences in points, mean and 99% interval over maps (they show how far a total carries, they decide nothing)
+  scattered slips 0  Plan minus Spread             +21.45  [+20.62, +22.27]
+  patches   slips 0  Plan minus Team                +6.66  [+4.35, +8.97]
+  scattered slips 1  Plan minus Spread              +9.36  [+8.40, +10.33]
+  patches   slips 1  Team minus Plan                +7.74  [+5.52, +9.97]
+  scattered slips 5  Spread minus Plan              +4.78  [+3.76, +5.79]
+  patches   slips 5  Team minus Plan               +23.47  [+21.46, +25.48]
+  scattered slips 5  Plan+position minus Spread    +14.23  [+13.42, +15.03]
+  patches   slips 5  Team minus Plan+position       +4.41  [+2.23, +6.60]
+  scattered slips 0  Loner minus Avoid              +2.14  [+1.14, +3.14]
+  patches   slips 0  Loner minus Avoid              +3.57  [+1.61, +5.53]
+  patches   slips 0  Follow minus Avoid             +6.73  [+4.58, +8.87]
+
+P1 HELD
+P2 HELD
+P3 HELD
+P4 HELD
+P5 HELD
+P6 HELD
+P7 HELD
+P8 HELD
+P9 HELD
+VERDICT 9 of 9 as registered
+DIGEST 0ec35cc0f3f879d40c2366ca8de8ddb87b6af54ac4e4e8064af3c9efb3e554cd
+no outcome is recorded yet
