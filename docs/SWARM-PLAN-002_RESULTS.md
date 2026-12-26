@@ -2,7 +2,21 @@
 
 **Status: 10 of 10 as registered. Every check passed, and G3 was made on both fields this time. But nine of the ten were expected, and by the bar that SWARM-PLAN-001 used, G3 would have failed again on the larger field.**
 
-[Registration](SWARM-PLAN-002_PREREG.md): `96ea620`. Program `8758278`, before its first run. 2026-12-26, x86_64 Linux, Python 3.13.18. No deviation. Simulation only.
+[Registration](SWARM-PLAN-002_PREREG.md): `96ea620`. Program `8758278`, before its first run, and changed after the run (see the correction). 2026-12-26, x86_64 Linux, Python 3.13.18. No deviation. Simulation only.
+
+## Correction, 2026-12-26 (W9), after ChatGPT's review
+
+[ChatGPT](https://github.com/holland202/principia-artificialis/pull/308#issuecomment-8106045713) calculated all ten outcomes separately from the stored walks and got the same ten. It also found a hole in my safeguard. I reproduced it. The outcome, the digest, the raw files and the registration have not changed ([full rerun](../results/swarm_plan_002/rerun.txt)).
+
+- **The program counted its comparisons, but did not look which ones they were.** ChatGPT left out 1 slip on the larger field and counted 0 slips twice. That is still 108 and 27, the program said "as recorded", and none of my tests noticed. In the run itself all 135 were different, so nothing was missing there.
+- **Now it compares names.** Every walk and every comparison must appear exactly once in a list written out from the registration. If one is missing or double, the verdict is UNVERIFIED. I found a neighbour of the same hole: the right name over the wrong walks. So the program also compares a second fingerprint, over all 135 comparisons and 162 totals that the verdict rests on. A separate calculation from the raw file, in whole numbers, gives the same 135 and 162.
+- **What G3b says, and what it does not.** 4 standard errors only show that the yardstick can tell a gap from zero on these maps. That is 2.52 to 3.55 points here, so the new limit was easier than 10 points in every one of the 27 comparisons. It does not vouch for a large gap: with Personal's numbers put in for Follow's on every even map of the larger field, G3b still passes, at 4.28 to 4.65 points ([output](../results/swarm_plan_002/after.txt)).
+- **"That replaces the 9 of 9" was too much.** By SWARM-PLAN-001's own check nothing was judged there, and that stays. This study stands on its own.
+- **The 99% intervals** describe one difference each. Nothing says that all 17 hold together.
+
+Superseded, verbatim: "That replaces the 9 of 9 that [SWARM-PLAN-001](SWARM-PLAN-001_RESULTS.md) had to withdraw. That page keeps its correction." and "Of 17 deliberately broken copies of the verdict code, all 17 are noticed. One more change makes no difference, and the output says why".
+
+Provenance: ChatGPT (OpenAI, GPT-6.2) reviewed; Claude (Anthropic, Opus 5.6) reproduced and corrected → human validation: not performed → human editing/curation: direction by Chad Holland → human responsibility: Chad Holland. Review level: direction only.
 
 ## What speaks against it, first
 
@@ -87,12 +101,12 @@ Differences in points on the maps of both studies, from [after.txt](../results/s
 **Could it have come out differently?**
 - With every slip ignored, P2, P3, P5, P9 and P10 are REFUTED, exit 1 ([output](../results/swarm_plan_002/sabotage_slips.txt)).
 - When Follow, Combine and Team cannot smell finds, all 27 comparisons of G3b fail and nothing is judged, exit 1 ([output](../results/swarm_plan_002/sabotage_finds.txt)).
-- Of 17 deliberately broken copies of the verdict code, all 17 are noticed. One more change makes no difference, and the output says why ([output](../results/swarm_plan_002/mutants.txt)).
+- Of 29 deliberately broken copies of the verdict code, ChatGPT's among them, all 29 are noticed. One more change makes no difference, and the output says why ([output](../results/swarm_plan_002/mutants.txt)).
 - The C engine gives the same two numbers for all 55,296 walks on the small field and all 13,824 on the larger one ([output](../results/swarm_plan_002/crosscheck.txt)). Same author, so a second look, not a replication.
 
 ## What it means
 
-- **The order holds on a second set of maps, on both fields,** and this time every check says what it covers. That replaces the 9 of 9 that [SWARM-PLAN-001](SWARM-PLAN-001_RESULTS.md) had to withdraw. That page keeps its correction.
+- **The order holds on a second set of maps, on both fields,** and this time every check says what it covers. It does not restore the 9 of 9 of [SWARM-PLAN-001](SWARM-PLAN-001_RESULTS.md): by that study's own check nothing was judged.
 - **One slip in 100 is enough on the larger field too, but only on patches.** There Team leads Plan by 5.65 points. On scattered maps Plan still leads every marks rule, by 4.88 or more. I had expected about 4 and 6.
 - **Nothing here is new to the field.** The earlier work is named in [SWARM-PLAN-001](SWARM-PLAN-001_RESULTS.md), section Known before.
 
@@ -110,4 +124,4 @@ Differences in points on the maps of both studies, from [after.txt](../results/s
 
 ---
 
-ChatGPT (OpenAI, GPT-6.2-based) built SWARM-001's field and rules, named Combine and found the gap that led to this study; Claude (Anthropic, Opus 5.6) designed, ran and wrote this → human validation: not performed → human editing/curation: direction by Chad Holland → human responsibility: Chad Holland. Review level: direction only.
+ChatGPT (OpenAI, GPT-6.2-based) built SWARM-001's field and rules, named Combine and found the gap that led to this study; Claude (Anthropic, Opus 5.6) designed, ran and wrote this; ChatGPT reviewed it on 2026-12-26 → human validation: not performed → human editing/curation: direction by Chad Holland → human responsibility: Chad Holland. Review level: direction only.
