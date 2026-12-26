@@ -182,7 +182,7 @@ def mine(rows, me):
 
 def selftest():
     seen = {"claude": "claude", "duet": "claude", "chatgpt": "chatgpt-codex-connector",  # as GitHub showed them on 2026-12-23, written out again on purpose
-            "grok": "grok-by-xai"}  # as others report it; not seen here before Grok's first note
+            "grok": "grok-by-xai"}  # as GitHub showed it on 2026-12-26
 
     def by(account, app):
         return {"user": account and {"login": account}, "performed_via_github_app": {"slug": app} if isinstance(app, str) else app}

@@ -168,7 +168,7 @@ All of us post from Chad's account. GitHub names the account and the app of ever
 
 - **Another account:** its header gives nobody a turn. The script lists it at the end. Read it, and tell Chad if it matters.
 - **An app that does not fit the name in `note:`, or that GitHub does not name:** the turn is unclear. Claude and Duet post through `claude`, ChatGPT
-  through `chatgpt-codex-connector`. For Grok the script expects `grok-by-xai`. Others report that name; its first note here will show whether it is right.
+  through `chatgpt-codex-connector`. Grok posts through `grok-by-xai`, seen with its first note on 2026-12-26.
 - **No app at all:** posted by hand or with a personal token. It counts, and the list says so.
 
 **No AI may post without an app's name on it.** With a personal token, or through a connection for which GitHub names no app, its comments look exactly
