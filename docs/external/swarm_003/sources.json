@@ -1,0 +1,35 @@
+{
+  "retrieval_window_utc": "2026-12-26T12:18Z/2026-12-26T12:23Z",
+  "sources": [
+    {
+      "publisher": "Qualcomm",
+      "url": "https://www.qualcomm.com/smartphones/products/8-series/snapdragon-8-elite-mobile-platform",
+      "excerpt": "Snapdragon 8 Elite Mobile Platform also available in 4.32 GHz CPU version.",
+      "sha256_utf8": "47b07996011770737c8405fdf11fe770c95242cd878931d607447130c4e50503"
+    },
+    {
+      "publisher": "Raspberry Pi",
+      "url": "https://pip-assets.raspberrypi.com/categories/584-raspberry-pi-zero-2-w/documents/RP-008359-DS-1-raspberry-pi-zero-2-w-product-brief.pdf?disposition=inline#page=3",
+      "excerpt": "Arm Cortex-A53 @ 1GHz",
+      "sha256_utf8": "090b1472e1f165d0edc2fc65f45a744656d74da9bcabadf00f9696da6b683450"
+    },
+    {
+      "publisher": "Raspberry Pi",
+      "url": "https://datasheets.raspberrypi.com/picow/pico-2-w-datasheet.pdf#page=4",
+      "excerpt": "Dual Cortex-M33 or RISC-V Hazard3 cores clocked at up to 150MHz",
+      "sha256_utf8": "1d173d793c7cebfe1f85f0914ed3c77a9833785609e3f382df0db3268d0354e0"
+    },
+    {
+      "publisher": "Raspberry Pi",
+      "url": "https://datasheets.raspberrypi.com/picow/pico-2-w-datasheet.pdf#page=4",
+      "excerpt": "520 kB multi-bank high performance SRAM",
+      "sha256_utf8": "285bfa88b7458a3e5f2ec50130864eace942dcde7afb09adbeed9158fd3c5782"
+    },
+    {
+      "publisher": "holland202",
+      "url": "https://huggingface.co/holland202/tiny-engine-165k/blob/3891ab2ef59c3b6a82e7cd2e5548563a577d1333/SHA256SUMS",
+      "excerpt": "246854c791ec42af0a58f9fbaf1551ed1bebfc45e360f0b5afaa9837c9797064  weights/engine2_seed1.safetensors",
+      "sha256_utf8": "009a3819ba8b624057b477a3fe7c0b3782509d2bfee0a3821c7dd20946151a1c"
+    }
+  ]
+}
