@@ -19,7 +19,7 @@ import pilot  # ChatGPT's SWARM-001: its maps, and its own three rules as a chec
 REGISTRATION = '0f2b81756ec5b54b5d9a8fbfc2378df3e36e0ef9'
 BASE = int(REGISTRATION[:7], 16) * 1000
 OUT = HERE.parents[1] / 'results' / 'swarm_plan_001'
-RECORDED = None
+RECORDED = (('P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P9'), '0ec35cc0f3f879d40c2366ca8de8ddb87b6af54ac4e4e8064af3c9efb3e554cd')
 
 FADE, KEEP, TICKS = 20, 0.8, 160
 KINDS = {'scattered': 'uniform', 'patches': 'clustered'}
