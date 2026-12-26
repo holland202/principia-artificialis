@@ -6,6 +6,7 @@
   python experiments/swarm_plan_002/run.py --selftest         every bar and every check, just met and just missed; a few seconds
 """
 import argparse, hashlib, importlib.util, sys
+from collections import Counter
 from math import sqrt
 from pathlib import Path
 from random import Random
@@ -17,39 +18,72 @@ one = importlib.util.module_from_spec(spec); spec.loader.exec_module(one)   # SW
 REGISTRATION = '96ea620cc9563928753eb3e141b1a8db8eb1a8d9'
 BASE = int(REGISTRATION[:7], 16) * 1000
 OUT = HERE.parents[1] / 'results' / 'swarm_plan_002'
-RECORDED = (('P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P9', 'P10'), 'e15f8f6b9360a9390d0d9652a9207eed4ee383606b99e3416c6a694391e712d5')
+RECORDED = (('P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P9', 'P10'), 'e15f8f6b9360a9390d0d9652a9207eed4ee383606b99e3416c6a694391e712d5')   # held, sha256 of the walks
+GROUND = 'd1e07a615145151029824c167f96284d0761434807e50159f02683990b5bf2bc'   # what was done with them, see ground(); added after the run, on 2026-12-26
 #         field, first map, maps of each kind, conditions: slips in 100 steps, or half of the walkers lost
 PANEL = {'small': (one.Field(40, 8, 80, 4), 0, 512, (0, 1, 2, 5, 10, one.LOST)), 'large': (one.Field(60, 16, 180, 9), 600, 256, (0, 1, 5))}
 COUNTS, LIMIT = {'G1': 1024, 'G3a': 108, 'G3b': 27}, 4                       # what the registration says must be counted; standard errors
 IGNORE, USE = one.BLIND, ('Follow', 'Combine', 'Team')
 NOSELESS = {'Follow': 'Personal', 'Combine': 'Avoid', 'Team': 'Spread'}      # --sabotage finds
 
+# The registration's tables a second time, written out by hand and not taken from PANEL or from any loop below. A count alone does not show which
+# comparisons were made (ChatGPT, 2026-12-26: 1 slip left out and 0 slips counted twice is also 108 and 27), so failures() compares the names.
+PLACES = [('small', kind, c) for kind in ('scattered', 'patches') for c in (0, 1, 2, 5, 10, 'lost')] + [('large', kind, c) for kind in ('scattered', 'patches') for c in (0, 1, 5)]
+NAMES = {'walks': [(f, kind, BASE + m, c) for f, kind, c in PLACES for m in (range(0, 512) if f == 'small' else range(600, 856))],
+         'G1': [(kind, BASE + m) for kind in ('scattered', 'patches') for m in range(0, 512)],
+         'G3a': [(*place, rule) for place in PLACES for rule in ('Personal', 'Avoid', 'Loner', 'Spread', 'Plan', 'Plan+position')],
+         'G3b': [(*place, rule) for place in PLACES if place[1] == 'patches' for rule in ('Follow', 'Combine', 'Team')]}
+
 
 # ------------------------------------------------------------------------------------------------ the checks
 def yardstick(rows):
-    """Targets found in % minus cells visited in %, in standard errors: (value, where) for every comparison of G3a and of G3b."""
-    a, b = [], []
-    for name, (f, _, _, conditions) in PANEL.items():
-        for kind in one.KINDS:
-            for c in conditions:
-                part = [v for n, k, _, x, v in rows if (n, k, x) == (name, kind, c)]
-                for rule in one.RULES:
-                    points, error = one.off([v[rule][:2] for v in part], f.targets, f.n ** 2)
-                    where = f'{rule}, {name} field, {kind}, {"half lost" if c == one.LOST else f"slips {c}"}'
-                    if rule in IGNORE:
-                        a.append((abs(points) / error, where))
-                    elif rule in USE and kind == 'patches':
-                        b.append((points / error, where))
+    """Targets found in % minus cells visited in %, in standard errors: (value, name) for every comparison of G3a and of G3b.
+    Each value comes from the walks that carry its name, so that a name cannot stand over other data."""
+    a, b, places = [], [], {}
+    for name, kind, _, c, v in rows:
+        places.setdefault((name, kind, c), []).append(v)
+    for (name, kind, c), part in places.items():
+        f = PANEL[name][0]
+        for rule in one.RULES:
+            points, error = one.off([v[rule][:2] for v in part], f.targets, f.n ** 2)
+            if rule in IGNORE:
+                a.append((abs(points) / error, (name, kind, c, rule)))
+            elif rule in USE and kind == 'patches':
+                b.append((points / error, (name, kind, c, rule)))
     return a, b
 
 
-def failures(g1, g2, a, b):
-    """Every reason not to judge. g1: one True or False per map; a, b: from yardstick()."""
+def words(name):
+    field, kind, c, rule = name
+    return f'{rule}, {field} field, {kind}, {"half lost" if c == one.LOST else f"slips {c}"}'
+
+
+def failures(rows, g1, g2, a, b):
+    """Every reason not to judge. rows: from study(); g1: ((kind, map), True or False) per map; a, b: from yardstick()."""
     out = [f'{q}: {len(x)} counted, {COUNTS[q]} registered' for q, x in (('G1', g1), ('G3a', a), ('G3b', b)) if len(x) != COUNTS[q]]
-    out += ['G1: a walk differs from pilot.run'] * (not all(g1)) + ['G2: not exact'] * (g2 is not True)
-    out += [f'G3a: {where} lies {x:.2f} standard errors from its share' for x, where in a if not x <= LIMIT]
-    out += [f'G3b: {where} lies only {x:.2f} standard errors above its share' for x, where in b if not x > LIMIT]
+    for q, made in (('walks', [r[:4] for r in rows]), ('G1', [name for name, _ in g1]), ('G3a', [name for _, name in a]), ('G3b', [name for _, name in b])):
+        for what, names in (('registered but left out', Counter(NAMES[q]) - Counter(made)), ('made twice or not registered', Counter(made) - Counter(NAMES[q]))):
+            if names:
+                out.append(f'{q}: {sum(names.values())} {what}, such as {next(iter(names))}')
+    out += ['G1: a walk differs from pilot.run'] * (not all(same for _, same in g1)) + ['G2: not exact'] * (g2 is not True)
+    out += [f'G3a: {words(name)} lies {x:.2f} standard errors from its share' for x, name in a if not x <= LIMIT]
+    out += [f'G3b: {words(name)} lies only {x:.2f} standard errors above its share' for x, name in b if not x > LIMIT]
     return out
+
+
+def totals(rows):
+    """Targets found, summed over the maps, by (field, kind, condition, rule): what judge() decides on."""
+    T = {}
+    for f, k, _, c, v in rows:
+        for r in one.RULES:
+            T[f, k, c, r] = T.get((f, k, c, r), 0) + v[r][0]
+    return T
+
+
+def ground(a, b, T):
+    """A fingerprint of everything the verdict rests on, by name: 135 comparisons and 162 totals. The DIGEST covers the walks, this covers what was done with them."""
+    lines = [f'{name} {x:.6f}' for x, name in a + b] + [f'{name} {x}' for name, x in T.items()]
+    return hashlib.sha256('\n'.join(sorted(lines)).encode()).hexdigest()
 
 
 def judge(T):
@@ -68,15 +102,26 @@ def selftest():
     checks['P10 holds at its bars'] = judge(t)['P10']
     for key in [('large', 'patches', 1, 'Plan')] + [('large', 'scattered', 1, m) for m in one.MARKS]:
         checks[f'P10 falls when {key} finds one more'] = not judge({**t, key: t[key] + 1})['P10']
-    g1, a, b = [True] * 1024, [(4.0, 'x')] * 108, [(4.0001, 'x')] * 27
-    checks['the checks pass at their limits'] = failures(g1, True, a, b) == []
-    for name, bad in {'G1: one walk differs': (g1[1:] + [False], True, a, b), 'G1: one map too few': (g1[1:], True, a, b), 'G1: one map too many': (g1 + [True], True, a, b),
-                      'G2 not exact': (g1, False, a, b), 'G2 missing': (g1, None, a, b),
-                      'G3a: just over the limit': (g1, True, a[1:] + [(4.0001, 'x')], b), 'G3a: not a number': (g1, True, a[1:] + [(float('nan'), 'x')], b),
-                      'G3a: one too few': (g1, True, a[1:], b), 'G3a: one too many': (g1, True, a + a[:1], b),
-                      'G3b: exactly the limit': (g1, True, a, b[1:] + [(4.0, 'x')]), 'G3b: far below its share': (g1, True, a, b[1:] + [(-9.0, 'x')]), 'G3b: not a number': (g1, True, a, b[1:] + [(float('nan'), 'x')]),
-                      'G3b: one too few': (g1, True, a, b[1:]), 'G3b: one too many': (g1, True, a, b + b[:1]), 'nothing ran': ([], True, [], [])}.items():
-        checks['refused, ' + name] = failures(*bad) != []
+    w, g1 = [(*name, None) for name in NAMES['walks']], [(name, True) for name in NAMES['G1']]
+    a, b = [(4.0, name) for name in NAMES['G3a']], [(4.0001, name) for name in NAMES['G3b']]
+    checks['1,024, 108 and 27 different names, 7,680 rows of walks'] = [len(set(NAMES[q])) for q in ('G1', 'G3a', 'G3b', 'walks')] == [*COUNTS.values(), 7680]
+    checks['the checks pass at their limits'] = failures(w, g1, True, a, b) == []
+    twice = lambda x: x[:-1] + x[:1]                                         # the first one twice, the last one left out: the count is right
+    out, two = ' registered but left out', ' made twice or not registered'
+    for name, (args, *reasons) in {
+            'G1: one walk differs': ((w, [(g1[0][0], False)] + g1[1:], True, a, b), 'G1: a walk differs from pilot.run'),
+            'G1: one map too few': ((w, g1[1:], True, a, b), 'G1: 1023 counted', 'G1: 1' + out), 'G1: one map too many': ((w, g1 + g1[:1], True, a, b), 'G1: 1025 counted', 'G1: 1' + two),
+            'G1: one map twice': ((w, twice(g1), True, a, b), 'G1: 1' + out, 'G1: 1' + two),
+            'G2: not exact': ((w, g1, False, a, b), 'G2: not exact'), 'G2: missing': ((w, g1, None, a, b), 'G2: not exact'),
+            'G3a: just over the limit': ((w, g1, True, [(4.0001, a[0][1])] + a[1:], b), 'G3a: Personal, small field, scattered, slips 0 lies'), 'G3a: not a number': ((w, g1, True, [(float('nan'), a[0][1])] + a[1:], b), 'G3a: Personal, small field, scattered, slips 0 lies nan'),
+            'G3a: one too few': ((w, g1, True, a[1:], b), 'G3a: 107 counted', 'G3a: 1' + out), 'G3a: one too many': ((w, g1, True, a + a[:1], b), 'G3a: 109 counted', 'G3a: 1' + two), 'G3a: one twice': ((w, g1, True, twice(a), b), 'G3a: 1' + out, 'G3a: 1' + two),
+            'G3b: exactly the limit': ((w, g1, True, a, [(4.0, b[0][1])] + b[1:]), 'G3b: Follow, small field, patches, slips 0 lies only 4.00'), 'G3b: far below its share': ((w, g1, True, a, [(-9.0, b[0][1])] + b[1:]), 'G3b: Follow, small field, patches, slips 0 lies only -9.00'),
+            'G3b: not a number': ((w, g1, True, a, [(float('nan'), b[0][1])] + b[1:]), 'G3b: Follow, small field, patches, slips 0 lies only nan'),
+            'G3b: one too few': ((w, g1, True, a, b[1:]), 'G3b: 26 counted', 'G3b: 1' + out), 'G3b: one too many': ((w, g1, True, a, b + b[:1]), 'G3b: 28 counted', 'G3b: 1' + two), 'G3b: one twice': ((w, g1, True, a, twice(b)), 'G3b: 1' + out, 'G3b: 1' + two),
+            'walks: one too few': ((w[1:], g1, True, a, b), 'walks: 1' + out), 'walks: one twice': ((twice(w), g1, True, a, b), 'walks: 1' + out, 'walks: 1' + two),
+            'nothing ran': (([], [], True, [], []), 'G1: 0 counted', 'G3a: 0 counted', 'G3b: 0 counted', 'walks: 7680' + out, 'G1: 1024' + out, 'G3a: 108' + out, 'G3b: 27' + out)}.items():
+        why = failures(*args)                                                # refused for exactly these reasons, no fewer and no others
+        checks['refused, ' + name] = len(why) == len(reasons) and all(x.startswith(y) for x, y in zip(why, reasons))
     wrong = [name for name, held in checks.items() if not held]
     print(f'selftest: {len(checks) - len(wrong)} of {len(checks)} further checks as expected', *wrong, sep='\n  ' if wrong else '')
     return ok and not wrong
@@ -93,7 +138,7 @@ def study(sabotage=None):
                 targets = f.world(m, kind); seen.add(frozenset(targets))
                 lot, table = one.lots(f, m), one.slip_lots(f, m)
                 if name == 'small':
-                    g1.append(one.gate1(f, m, kind, one.pilot.world(m, one.KINDS[kind]), lot))
+                    g1.append(((kind, m), one.gate1(f, m, kind, one.pilot.world(m, one.KINDS[kind]), lot)))
                 gone = Random(30000 + m).sample(range(f.k), f.k // 2)
                 for c in conditions:
                     slip = None if c == one.LOST or sabotage == 'slips' else one.slips_at(table, c)
@@ -139,29 +184,27 @@ def main():
     if a.save and not a.sabotage:
         OUT.mkdir(parents=True, exist_ok=True); (OUT / 'raw.csv').write_text(raw, newline='\n')
     print('Different maps:', ', '.join(f'{f} {k} {n}' for (f, k), n in different.items()))
-    for name, title in (('small', '40 x 40, 8 walkers, 512 maps of each kind'), ('large', '60 x 60, 16 walkers, 256 maps of each kind')):
-        f, _, _, conditions = PANEL[name]
-        print(f'\nTargets found in % (cells visited in %), {title}; slips in 100 steps'); one.show(rows, name, conditions, f.n ** 2, f.targets)
-
-    away, above = yardstick(rows); why = failures(g1, g2, away, above)
-    print(f'\nG1  {len(g1)} maps, small field: {"every walk as pilot.run" if g1 and all(g1) else "FAILED"}'); print(f'G2  exact on 2,300 small maps: {g2}')
-    print(f'G3a {len(away)} comparisons, at most {max(away)[0]:.2f} standard errors from the share of the field (limit {LIMIT}): {max(away)[1]}')
-    print(f'G3b {len(above)} comparisons, at least {min(above)[0]:.2f} standard errors above the share of the field (limit {LIMIT}): {min(above)[1]}')
+    away, above = yardstick(rows); why = failures(rows, g1, g2, away, above)
+    if Counter(r[:4] for r in rows) == Counter(NAMES['walks']):               # the tables need every walk; without them only the reasons are printed
+        for name, title in (('small', '40 x 40, 8 walkers, 512 maps of each kind'), ('large', '60 x 60, 16 walkers, 256 maps of each kind')):
+            f, _, _, conditions = PANEL[name]
+            print(f'\nTargets found in % (cells visited in %), {title}; slips in 100 steps'); one.show(rows, name, conditions, f.n ** 2, f.targets)
+        far, near = max(away, key=lambda x: x[0]), min(above, key=lambda x: x[0])
+        print(f'\nG1  {len(g1)} maps, small field: {"every walk as pilot.run" if g1 and all(same for _, same in g1) else "FAILED"}'); print(f'G2  exact on 2,300 small maps: {g2}')
+        print(f'G3a {len(away)} comparisons, at most {far[0]:.2f} standard errors from the share of the field (limit {LIMIT}): {words(far[1])}')
+        print(f'G3b {len(above)} comparisons, at least {near[0]:.2f} standard errors above the share of the field (limit {LIMIT}): {words(near[1])}')
     if why:
         print('A CHECK FAILED, nothing is judged:', *why[:6], *([f'and {len(why) - 6} more'] if len(why) > 6 else []), sep='\n  '); print('VERDICT UNVERIFIED'); return 1
 
-    T = {}
-    for f, k, _, c, v in rows:
-        for r in one.RULES:
-            T[f, k, c, r] = T.get((f, k, c, r), 0) + v[r][0]
     print('\nWhat each prediction hangs on, in points, with a 99% interval over the maps (this decides nothing)'); margins(rows)
-    outcome, digest = judge(T), hashlib.sha256(raw.encode()).hexdigest(); print()
+    T = totals(rows); outcome, digest = judge(T), hashlib.sha256(raw.encode()).hexdigest(); print()
     for q, held in outcome.items():
         print(q, 'HELD' if held else 'REFUTED')
-    got = (tuple(q for q, held in outcome.items() if held), digest)
-    print(f'VERDICT {len(got[0])} of {len(outcome)} as registered\nDIGEST {digest}')
-    print('as recorded' if got == RECORDED else 'NOT the recorded outcome' if RECORDED else 'no outcome is recorded yet')
-    return 0 if got == RECORDED else 1
+    got, stood_on = (tuple(q for q, held in outcome.items() if held), digest), ground(away, above, T)
+    same = got == RECORDED and stood_on == GROUND
+    print(f'VERDICT {len(got[0])} of {len(outcome)} as registered\nDIGEST {digest}\nGROUND {stood_on}')
+    print('as recorded' if same else 'NOT the recorded outcome')
+    return 0 if same else 1
 
 
 if __name__ == '__main__':

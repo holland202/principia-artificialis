@@ -23,3 +23,10 @@ With the old bar G3 would have failed again on both fields together; with the re
   P10 large scattered slips 1   Plan minus Spread             not run   +4.88   4   its 99% interval reaches below the bar
   P5  small patches   Team at 5 slips minus Team at 0           +3.77   +2.42   1   its 99% interval reaches below the bar
   P6  small, both kinds of map, slips 0, Loner minus Avoid      +2.86   +2.50   1
+
+3. In points, 4 standard errors are 2.52 to 3.55 here, so the new limit is lower than 10 points in every one of the 27 comparisons
+   24 of 27 gaps reach 10 points
+   Follow on the larger patches maps, with Personal's numbers put in on every even map, so that half of the walks ignore finds:
+     slips 0: 4.28 points = 5.1 standard errors, G3b still passes
+     slips 1: 4.65 points = 5.5 standard errors, G3b still passes
+     slips 5: 4.43 points = 5.3 standard errors, G3b still passes
