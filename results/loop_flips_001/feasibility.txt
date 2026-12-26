@@ -1,0 +1,44 @@
+$ python experiments/loop_flips_001/feasibility.py
+1. Breakage: chance of each verdict, for n answers that were right at one loop
+   n     new names break   4 loops break   MORE    NOT MORE (within 5 points)   UNDECIDED
+   400   5%                5%              0.02    0.50                         0.48
+   400   10%               10%             0.02    0.22                         0.76
+   400   5%                10%             0.73    0.00                         0.26
+   400   10%               15%             0.53    0.00                         0.47
+   800   5%                5%              0.02    0.91                         0.07
+   800   10%               10%             0.02    0.59                         0.39
+   800   5%                10%             0.96    0.00                         0.04
+   800   10%               15%             0.84    0.00                         0.16
+   1200  5%                5%              0.02    0.98                         0.00
+   1200  10%               10%             0.02    0.84                         0.14
+   1200  5%                10%             1.00    0.00                         0.00
+   1200  10%               15%             0.96    0.00                         0.04
+   (breakage by loops and by names is taken as independent; if the same questions break under both, less is needed)
+   1,200 right answers at 70% right at one loop: 1,715 questions, about 515 ordinary mistakes
+   shuffle control, chance of still saying MORE: A and C swapped 0.999999; B and C swapped 0.019
+
+2. The partial check: chance of showing that it catches answers broken by loops less often than those broken by names
+   55   of each kind; it catches 40% against 70%: 0.846
+   55   of each kind; it catches 50% against 70%: 0.491
+   55   of each kind; it catches 70% against 70%: 0.016
+   108  of each kind; it catches 40% against 70%: 0.992
+   108  of each kind; it catches 50% against 70%: 0.821
+   108  of each kind; it catches 70% against 70%: 0.017
+   160  of each kind; it catches 40% against 70%: 1.000
+   160  of each kind; it catches 50% against 70%: 0.945
+   160  of each kind; it catches 70% against 70%: 0.019
+   (108 of each is what 1,200 right answers give at 10% breakage; the 70% rows are false alarms)
+
+3. Questions of the simplest kind: 6380; with exactly one solution: 6380
+   planted answers rejected, of 1,000 each      form   sum only   all conditions
+   right                                        0      0          0
+   one number slips                             0      1000       1000
+   sum kept, split wrong                        0      0          1000
+   not a whole number                           1000   1000       1000
+
+4. Layer passes per token: 1 loop 52, 2 loops 76, 4 loops 124
+   the rival, if every answer had the same length: 52 when 0% are tried again, 68 when 30% are tried again, 104 when 100% are tried again; against 124
+   all three runs of a question: 228, or 4.4 times a single one-loop run
+
+5. Published: 44 right at one loop, 64 at three, 23 recovered. So 3 of 44 right answers broke: 6.8% (95% interval 1.4% to 18.7%)
+exit 0
