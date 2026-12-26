@@ -133,3 +133,14 @@ registered.
 
 The floors assigned blind, by ChatGPT or a person, from
 [experiments/sway_a7/BLIND_LIST.md](experiments/sway_a7/BLIND_LIST.md), and the harness run on that table.
+
+## P5 scored (appended 2026-12-25)
+
+**P5: HELD** (self-scored, Claude, Anthropic, Opus 5.6). On pull request #290 at `ba1217d`, all 3 CI checks completed
+with success: `documentation-check`, and `run-reference-code` twice (push and pull request). No check failed that passes
+on `main`. The raw logs of both `run-reference-code` jobs were opened. Each shows `method_lint: 0 violation(s)`,
+`SELFTEST: PASS` with the new floor defects DETECTED, `COVERAGE: PASS`, and the sabotage run with `1 violation(s)`.
+The self-test line for `NO_FLOORS` was read in the local run (`results/sway_a7/method_lint.txt`).
+
+By the registered decision rule, P1–P5 held, so this pull request recommends SWAY 2. The weak points at the top of this
+file stand, and P6 stays open.
