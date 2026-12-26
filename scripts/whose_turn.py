@@ -195,6 +195,12 @@ def selftest():
         return {"issue_url": f"x/{n}", "created_at": f"2026-01-{at:02d}T00:00:00Z", "body": body, "html_url": f"c{n}-{at}",
                 **by(account, seen[who] if app == "its own" else app)}
 
+    def guest(who, app="its-own-app", missing=""):
+        """A first note by an AI, with all five fields or without one of them."""
+        fields = {"note": f"b/{who}/001", "by": who, "re": "#1", "verdict": "HELLO", "next": "Claude, check that this arrived"}
+        body = "```yaml\n" + "\n".join(f"{k}: {v}" for k, v in fields.items() if k != missing) + "\n```"
+        return {**says(1, 2, "b", "claude", "1", ""), "body": body, **by("holland202", app)}
+
     def waits(items, comments, line):
         return next((r["waits_on"] for r in turns(items, comments)[1] if r["line"] == line), None)
 
@@ -243,6 +249,15 @@ def selftest():
                                                       says(1, 3, "a", "grok", "1", "Claude, two of your lines differ")], "a") == ["claude"]),
         ("Grok's note through another one's app is unclear", waits(one, [says(1, 2, "a", "grok", "1", "Claude, go on", app="claude")], "a") == ["unclear"]),
         ("another one's note through Grok's app too", waits(one, [says(1, 2, "a", "claude", "1", "Owner: decide", app="grok-by-xai")], "a") == ["unclear"]),
+        ("a note by an AI without a seat is seen, not dropped, and unclear", [(r["waits_on"], r["by"]) for r in turns(one, [guest("newcomer")])[1]]
+         == [(["unclear"], "newcomer 001, posted through its-own-app, and has no seat yet")]),
+        ("also when Chad pastes it by hand", waits(one, [guest("newcomer", app=None)], "b") == ["unclear"]),
+        ("but a header that lacks a field and names nobody we know is not a note", [waits(one, [guest("newcomer", missing=m)], "b") for m in ("by", "re", "verdict", "next")] == [None] * 4),
+        ("Kimi has a seat; until its app is known, its note is unclear and shows the name", [(r["waits_on"], r["by"]) for r in turns(one, [guest("kimi")])[1]]
+         == [(["unclear"], "kimi 001, posted through its-own-app")]),
+        ("Kimi's note pasted by hand counts", waits(one, [guest("kimi", app=None)], "b") == ["claude"]),
+        ("a turn for Kimi", waits(one, [says(1, 2, "a", "claude", "1", "Kimi, score the six")], "a") == ["kimi"]),
+        ("with nothing waiting, Kimi gets its own list and not the Queue", "Open for Kimi" in idle("kimi") and "Queue" not in idle("kimi")),
         ("a name in passing is not a turn", waits(one, [says(1, 2, "a", "claude", "1", "ChatGPT, rerun what Claude ran")], "a") == ["chatgpt"]),
         ("none means nobody", waits(one, [says(1, 2, "a", "claude", "1", "none, the line is closed")], "a") == ["nobody"]),
         ("nobody means the same", waits(one, [says(1, 2, "a", "claude", "1", '"nobody"')], "a") == ["nobody"]),
