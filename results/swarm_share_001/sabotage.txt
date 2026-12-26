@@ -1,0 +1,55 @@
+$ python3 experiments/swarm_share_001/run.py --sabotage
+SWARM-SHARE-001 SABOTAGED: nobody shares anything. Maps 79222162000 + 0 to 2047; larger field + 3000 to 3511; crowd + 4000 to 4511
+G1 Combine as in SWARM-PLAN-001 on every map: checked while running. G2 one walker, four versions, the same steps on 512 maps: True. G3 exact on 2,300 small maps: True
+
+Targets found in % (cells visited in %); slips in 100 steps
+40 x 40, 8 walkers, 160 ticks, 2,048 maps of each kind
+  slips 0  scattered           Alone 53.03(53.01)  Shares visits 53.03(53.01)   Shares finds 53.03(53.01)    Shares both 53.03(53.01)        Combine 49.31(49.34)           Plan 77.24(77.19)
+  slips 0  patches             Alone 78.80(51.61)  Shares visits 78.80(51.61)   Shares finds 78.80(51.61)    Shares both 78.80(51.61)        Combine 68.86(49.39)           Plan 76.88(77.19)
+  slips 5  scattered           Alone 52.58(52.55)  Shares visits 52.58(52.55)   Shares finds 52.58(52.55)    Shares both 52.58(52.55)        Combine 47.28(47.27)           Plan 51.21(51.06)
+  slips 5  patches             Alone 77.88(51.67)  Shares visits 77.88(51.67)   Shares finds 77.88(51.67)    Shares both 77.88(51.67)        Combine 68.03(48.20)           Plan 50.81(51.06)
+60 x 60, 16 walkers, 160 ticks, 512 maps of each kind
+  slips 0  scattered           Alone 47.51(47.32)  Shares visits 47.51(47.32)   Shares finds 47.51(47.32)    Shares both 47.51(47.32)        Combine 38.30(38.27)           Plan 66.76(66.67)
+  slips 0  patches             Alone 72.46(46.61)  Shares visits 72.46(46.61)   Shares finds 72.46(46.61)    Shares both 72.46(46.61)        Combine 52.60(38.86)           Plan 67.11(66.67)
+40 x 40, 32 walkers, 40 ticks, 512 maps of each kind
+  slips 0  scattered           Alone 41.49(41.60)  Shares visits 41.49(41.60)   Shares finds 41.49(41.60)    Shares both 41.49(41.60)        Combine 37.33(37.42)           Plan 66.29(65.94)
+  slips 0  patches             Alone 55.17(41.69)  Shares visits 55.17(41.69)   Shares finds 55.17(41.69)    Shares both 55.17(41.69)        Combine 45.41(38.05)           Plan 65.94(65.94)
+
+Paired differences in points, mean and 99% interval over maps (they show how far a total carries, they decide nothing)
+  first slips 0  scattered Alone minus Combine            +3.71  [+3.23, +4.20]
+  first slips 0  patches   Alone minus Combine            +9.94  [+8.80, +11.07]
+  first slips 0  scattered Shares finds minus Alone       +0.00  [+0.00, +0.00]
+  first slips 0  patches   Shares finds minus Alone       +0.00  [+0.00, +0.00]
+  first slips 0  scattered Shares visits minus Alone      +0.00  [+0.00, +0.00]
+  first slips 0  patches   Shares visits minus Alone      +0.00  [+0.00, +0.00]
+  first slips 0  scattered Shares both minus Alone        +0.00  [+0.00, +0.00]
+  first slips 0  patches   Shares both minus Alone        +0.00  [+0.00, +0.00]
+  first slips 0  scattered Shares both minus Plan        -24.22  [-24.64, -23.79]
+  first slips 0  patches   Shares both minus Plan         +1.91  [+0.79, +3.04]
+  first slips 5  scattered Alone minus Plan               +1.37  [+0.87, +1.87]
+  first slips 5  patches   Alone minus Plan              +27.07  [+26.09, +28.05]
+  first slips 5  scattered Shares both minus Alone        +0.00  [+0.00, +0.00]
+  first slips 5  patches   Shares both minus Alone        +0.00  [+0.00, +0.00]
+  large slips 0  scattered Alone minus Combine            +9.21  [+8.56, +9.87]
+  large slips 0  patches   Alone minus Combine           +19.85  [+18.19, +21.51]
+  large slips 0  scattered Shares both minus Alone        +0.00  [+0.00, +0.00]
+  large slips 0  patches   Shares both minus Alone        +0.00  [+0.00, +0.00]
+  crowd slips 0  scattered Shares visits minus Alone      +0.00  [+0.00, +0.00]
+  crowd slips 0  patches   Shares visits minus Alone      +0.00  [+0.00, +0.00]
+  crowd slips 0  scattered Shares finds minus Alone       +0.00  [+0.00, +0.00]
+  crowd slips 0  patches   Shares finds minus Alone       +0.00  [+0.00, +0.00]
+  crowd slips 0  scattered Shares both minus Alone        +0.00  [+0.00, +0.00]
+  crowd slips 0  patches   Shares both minus Alone        +0.00  [+0.00, +0.00]
+
+S1 HELD
+S2 REFUTED
+S3 REFUTED
+S4 REFUTED
+S5 HELD
+S6 HELD
+S7 REFUTED
+S8 REFUTED
+VERDICT 3 of 8 as registered
+DIGEST f1a7ace15e30c1a685aca8a89854e559393e59d93c841488c1cc85cee962b359
+no outcome is recorded yet
+exit 1
