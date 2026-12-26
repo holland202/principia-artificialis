@@ -1,6 +1,6 @@
 """SWARM-PLAN-002: SWARM-PLAN-001's nine predictions on new maps, every check spelled out. docs/SWARM-PLAN-002_PREREG.md. Standard library only.
 
-  python experiments/swarm_plan_002/run.py                    the registered run (about 3 minutes); exit 0 only on the recorded outcome
+  python experiments/swarm_plan_002/run.py                    the registered run (about 5 minutes); exit 0 only on the recorded outcome
   python experiments/swarm_plan_002/run.py --sabotage slips   every slip is ignored: P2, P3, P5, P9 and P10 must fall, exit 1
   python experiments/swarm_plan_002/run.py --sabotage finds   Follow, Combine and Team cannot smell finds: G3b must fail, nothing is judged, exit 1
   python experiments/swarm_plan_002/run.py --selftest         every bar and every check, just met and just missed; a few seconds
@@ -17,7 +17,7 @@ one = importlib.util.module_from_spec(spec); spec.loader.exec_module(one)   # SW
 REGISTRATION = '96ea620cc9563928753eb3e141b1a8db8eb1a8d9'
 BASE = int(REGISTRATION[:7], 16) * 1000
 OUT = HERE.parents[1] / 'results' / 'swarm_plan_002'
-RECORDED = None
+RECORDED = (('P1', 'P2', 'P3', 'P4', 'P5', 'P6', 'P7', 'P8', 'P9', 'P10'), 'e15f8f6b9360a9390d0d9652a9207eed4ee383606b99e3416c6a694391e712d5')
 #         field, first map, maps of each kind, conditions: slips in 100 steps, or half of the walkers lost
 PANEL = {'small': (one.Field(40, 8, 80, 4), 0, 512, (0, 1, 2, 5, 10, one.LOST)), 'large': (one.Field(60, 16, 180, 9), 600, 256, (0, 1, 5))}
 COUNTS, LIMIT = {'G1': 1024, 'G3a': 108, 'G3b': 27}, 4                       # what the registration says must be counted; standard errors
