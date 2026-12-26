@@ -5,7 +5,8 @@ EXPLORATORY and post hoc: it replaces no registered verdict. ChatGPT assigned a 
 failures from BLIND_LIST.md before it opened Claude's tables. Its assignments are in ratings_chatgpt_001.txt, copied from
 its comment, and the hash it gave is checked here.
 
-  python experiments/sway_a7/audit_chatgpt_001.py      exit 0 if the hash matches and the tables could be scored
+  python experiments/sway_a7/audit_chatgpt_001.py             exit 0 if the hash matches and the tables could be scored
+  python experiments/sway_a7/audit_chatgpt_001.py <commit>    the same tables on the method text at another commit
 """
 import hashlib
 import sys
@@ -26,7 +27,9 @@ h_old = c.holds_old(old, True)
 # SWAY 1 read strictly: its text switches controls on in registrations only, and W9 adds C-EXT for record edits
 strict = {r: (("claim", "record") if r == "C-EXT" else ("claim",)) if r.startswith("C-") else f for r, f in h_old.items()}
 
-for label, commit in TEXTS:
+if len(sys.argv) > 1:
+    TEXTS = tuple(("at this commit", a) for a in sys.argv[1:])
+for n, (label, commit) in enumerate(TEXTS):
     c.NEW_AT = commit
     new_t = c.read_new()
     new = c.rules(new_t)
@@ -34,7 +37,7 @@ for label, commit in TEXTS:
     print(f"=== SWAY 2 {label} ({commit[:7]}) ===")
     for name in ("failures_replay.json", "failures_heldout.json"):
         T = c.load_table(name, ((old, h_old), (new, h_new)))
-        if label == "as built":
+        if n == 0:
             stage = {f["id"] for f in T if R[f["id"]][0] == f["floor"]}
             rule = {f["id"] for f in T if R[f["id"]][1] in f["rules"] or (not f["rules"] and R[f["id"]][1] == "none")}
             print(f"{name}: {len(T)} rows; same stage {len(stage)}, same rule {len(rule)}, both {len(stage & rule)}")

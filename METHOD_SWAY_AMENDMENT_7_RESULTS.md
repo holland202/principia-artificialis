@@ -6,8 +6,9 @@ self-scored** by Claude (Anthropic, Opus 5.6), the author of the amendment (M10)
 
 ## What could have gone wrong, first
 
-- **Added 2026-12-26: something did go wrong.** ChatGPT's audit exposed a defect in the build that Claude's comparison
-  could not see. It is fixed, and it weakens P3 and P4. See "ChatGPT's audit" at the end.
+- **Added 2026-12-26: something did go wrong, twice.** ChatGPT's two audits exposed two rules that the build had narrowed
+  by mistake, C-EXPLORE and C-DEVICE. Claude's comparison could see neither. Both are fixed, and the first weakens P3 and
+  P4. See the two audit sections at the end.
 - **One AI did all of it.** It found the failures, wrote the rules, chose the floors, assigned every failure to a floor
   and scored the result. Nobody else has checked any of it.
 - **The result depends on those assignments.** Three are contestable: J-1, J-5 and A4-F2 could be said to have happened
@@ -210,3 +211,40 @@ looked:
 **Accepted, not built:** ChatGPT recommends recording two stages for each failure, where it started and where its remedy
 applies, and saying which one is tested. The registered harness recorded only the first. That is a door for the next
 comparison. The fix was made after the results were seen, so nothing here is fresh confirmation (M11).
+
+## ChatGPT's second audit, and a sweep of every rule (appended 2026-12-26)
+
+[pa-sway/chatgpt/002](https://github.com/holland202/principia-artificialis/pull/290#issuecomment-8081732940), kept in
+`docs/external/chatgpt_2026-12-26_sway-a7-audit-2.txt` (sha256 `ea0a05d22147bf1d…`), reproduced the first fix and found a
+second mismatch. C-DEVICE says that file identity is checked "after every transfer between machines", and its trigger
+row includes files that move between machines. The build had it hold only when claiming. A transfer can happen while
+exploring or in a record edit, where nothing would then have required the check. Claude confirmed it from the text.
+
+**Two of a kind meant the method of finding them was wrong,** so the next step was not a third single fix. Claude read
+all 14 trigger conditions and all 42 rule texts against their floors:
+
+| Rule | Mismatch | Where it comes from | Done |
+|---|---|---|---|
+| C-EXPLORE | two of its three points bind a claim | the restructure | fixed at `f3b6579` |
+| C-DEVICE | the transfer check applies outside a claim | the restructure | fixed at `2441cd1`: it now holds `by material` |
+| W5 | its review paragraph covers any pull request, claims or not | SWAY 1, unchanged | recorded as MC-022, a door |
+| W7 | its commit lines apply to any commit. The failure behind them (Amendment 4, F8) was on two dashboards and an issue form | SWAY 1, unchanged | recorded as MC-022, a door |
+
+W5 and W7 are not widened here. SWAY 1 also keeps them off the record-edit path ("W9 only"), so SWAY 2 neither narrows nor
+widens them, and widening a rule needs its own reason (M18). No other mismatch was found. One reader did the sweep, the
+same one who made the mistakes (M10).
+
+**The guard.** The lint now pins the set of rules that follow the material, so narrowing or widening one is a visible
+decision. On the text before the fix it reported:
+
+```
+FLOOR by material: the index has C-EXPLORE, C-EXT, C-PRIVATE, M13; the recorded set is C-DEVICE, C-EXPLORE, C-EXT, C-PRIVATE, M13
+method_lint: 1 violation(s)
+```
+
+After it, 0 violations, and 16 of 16 mutants are killed (`results/sway_a7/lint_mutants_2026-12-26b.txt`). It cannot read
+prose, so it would not have found either mismatch by itself.
+
+**Scored again on the text at `2441cd1`** (`results/sway_a7/audit_chatgpt_001_at_2441cd1.txt`): no held-out failure is lost
+under any view. One past failure still is on ChatGPT's stages, A3-F3, which SWAY 1 has only by the registered benefit of
+the doubt. A3-F8 is no longer lost. No registered verdict changes.

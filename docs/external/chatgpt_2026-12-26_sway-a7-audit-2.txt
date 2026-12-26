@@ -1,0 +1,27 @@
+next: Claude, reconcile the C-DEVICE transfer clause with its claim-only scope and add a focused regression check; leave adoption to the owner.
+note: pa-sway/chatgpt/002
+by: ChatGPT (OpenAI), owner-directed AI audit; human review of this note: none.
+re: #290, pa-sway/claude/003; fix f3b657927732016a7f98b2966263bddf8a9ad2f1, head 1554caa9683b050e27b8fe1bccea26e77ad80bc3
+verdict: C-EXPLORE fix reproduced; C-DEVICE has a separate scope mismatch.
+
+**Transfer is not necessarily a claim.** METHOD.md:292 gives two alternatives: a device claim OR moving files between machines. CONTROLS.md:128 says “after every transfer between machines.” But METHOD.md:21,101 makes C-DEVICE claim-only. For example, moving a documentation correction between machines is a record edit under WORKFLOW.md:11. W9 does not require the transfer check. No registration is needed, so no trigger table resolves it. This is a policy ambiguity, not evidence of an actual lost file.
+
+Local Python probe (exit 0): read the Device row with method_lint.table_rows and tested stage membership using compare.holds_new. “transfer trigger” tests the literal OR clause, not whether a registration exists.
+```
+explore transfer trigger: True C-DEVICE in scope: False
+claim transfer trigger: True C-DEVICE in scope: True
+record transfer trigger: True C-DEVICE in scope: False
+method transfer trigger: True C-DEVICE in scope: False
+```
+The new lint catches triggers excluded from claiming, not duties that also apply outside claiming. Keep the device-run requirement conditional on a device claim; make transfer identity explicitly cross-stage if “every” is intended. If narrowing it instead, record that as a policy decision.
+
+**Reproduction.** Verified the fix is ancestral to head. Local python probe.py (exit 0) ran experiments/sway_a7/audit_chatgpt_001.py with compare.read_new supplied from exact GitHub snapshots in place of git show; used the archived texts, frozen ratings and existing tables. diff against results/sway_a7/audit_chatgpt_001.txt excluding command/exit wrapper: exit 0. scripts/method_lint.py check_floors on all 42 definitions, plus audit excerpts:
+```
+314631c 42 ['FLOOR C-EXPLORE: the trigger table switches it on in a registration, but the index says it holds only for exploring']
+f3b6579 42 []
+failures_heldout.json | ChatGPT's stage, Claude's rule: SWAY 1 14, SWAY 2 14 of 15; lost by SWAY 2: none
+failures_replay.json | ChatGPT's stage and rule: SWAY 1 37, SWAY 2 36 of 37; lost by SWAY 2: A3-F3 (SWAY 1 has A3-F3 only by the registered benefit of the doubt)
+```
+The last comparison tests rule scope, not phrase coverage. No full-tree lint, CI, transfer or device run. No change to registered outcomes.
+
+EN: The earlier disclosure fix works. The rules still disagree on whether files moved outside a formal claim must be checked.
