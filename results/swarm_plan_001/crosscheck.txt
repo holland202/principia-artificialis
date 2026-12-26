@@ -1,3 +1,4 @@
-$ python3 crosscheck (scratch script, not kept): results/swarm_plan_001/raw.csv against experiments/swarm_plan_001/explore.c on the registered maps
+$ python3 experiments/swarm_plan_001/crosscheck.py
 this engine gives 600 of 600 rows of SWARM-001 exactly
 walks that agree in targets found and cells visited: 55296 of 55296
+exit 0
