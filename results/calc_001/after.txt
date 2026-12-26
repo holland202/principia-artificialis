@@ -32,4 +32,6 @@ $ python after.py
 7. Two close calls, in points before rounding
    P4: the vote minus the placebo: 0.47 (the bar was 0.50)
    P7: the vote over 8 tries minus the calculator over 4: 0.23
+
+8. Repeats: 3,930 of the 4,800 tries are different texts; in 321 of 600 questions the calculator rejects something
 exit 0

@@ -54,3 +54,6 @@ blind, four = math.fsum(map(S.blind, Q)) / n, math.fsum(S.over(q, 4, True) for q
 print("\n7. Two close calls, in points before rounding")
 print(f"   P4: the vote minus the placebo: {100 * (base - blind):.2f} (the bar was 0.50)")
 print(f"   P7: the vote over 8 tries minus the calculator over 4: {100 * (base - four):.2f}")
+
+texts = [t for q in Q for t in q["text"]]
+print(f"\n8. Repeats: {len(set(texts)):,} of the {len(texts):,} tries are different texts; in {sum(not all(q['ok']) for q in Q)} of {n} questions the calculator rejects something")
