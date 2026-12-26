@@ -21,6 +21,9 @@ M = [
  ("trigger table not compared", 'if len(row) >= 3 and by_index.get(row[2]) in ("exploring", "upkeep"):', 'if False:'),
  ("only exploring compared", 'in ("exploring", "upkeep"):', 'in ("exploring",):'),
  ("only upkeep compared", 'in ("exploring", "upkeep"):', 'in ("upkeep",):'),
+ ("by-material set not compared", 'if material != BY_MATERIAL:', 'if False:'),
+ ("by-material set may grow", 'if material != BY_MATERIAL:', 'if not material >= BY_MATERIAL:'),
+ ("by-material set may shrink", 'if material != BY_MATERIAL:', 'if not material <= BY_MATERIAL:'),
  ("check never called", '    errs += check_floors(text, defs)\n', ''),
  ("Amendment 6 rows skipped again", '"A5", "A6", "A7"}', '"A5", "A7"}'),
 ]

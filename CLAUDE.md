@@ -53,6 +53,7 @@ are M1, M2, M3, M8, M6, M15 and M8 there.
 | C-EXT | MUST | Outside material | by material |
 | C-PRIVATE | MUST | People's data and restricted material | by material |
 | C-EXPLORE | MUST | Exploration is disclosed | by material |
+| C-DEVICE | MUST | Device claims | by material |
 | C-DISCOVER | MAY | The discovery loop | exploring |
 | M1 | MUST | Claims can be precisely wrong | claiming |
 | M2 | MUST | Register before observing | claiming |
@@ -76,7 +77,6 @@ are M1, M2, M3, M8, M6, M15 and M8 there.
 | C-STAT | MUST | Error control that matches the stopping rule | claiming |
 | C-EVID | MUST | Evidence ladder | claiming |
 | C-INDEP | MUST | Independence and replication | claiming |
-| C-DEVICE | MUST | Device claims | claiming |
 | C-BUILD | MUST | Fail-closed verdict code | claiming |
 | C-METHCOMP | MUST | Methodology comparison protocol | claiming |
 | C-DESIGN | MUST | Design type and the claim it can carry | claiming |

@@ -74,6 +74,13 @@ by the floors in [METHOD.md](METHOD.md).
   Superseded by that recount, verbatim (2026-10-03): "**Ledger use since adoption:** 2 entries (F-001 and
   F-002), both for method amendments, none for a research claim." (Amendment 5 D7.)
   *Source: SWAY "Damper"; invariants 4 and 5.*
+- **C-DEVICE** · MUST · **Device claims.**
+  - A claim about a device or platform needs a run on it, with the output pasted verbatim.
+  - File identity is checked by md5 after every transfer between machines.
+  - On the S25 under Termux, `/tmp` is not writable (use `$HOME`), and `set +H` comes before pasting
+    text that contains `!`.
+
+  *Source: SWAY build elevator; CLAUDE.md environment note; Amendment 3 D4.*
 
 ## At the gate: when claiming
 
@@ -123,13 +130,6 @@ by the floors in [METHOD.md](METHOD.md).
   - A reviewer from the same vendor is labelled same-vendor.
 
   *Source: Amendment 1 item 8 (sovereign-veritas issue #4 B10); Amendment 2 item 12; M10.*
-- **C-DEVICE** · MUST · **Device claims.**
-  - A claim about a device or platform needs a run on it, with the output pasted verbatim.
-  - File identity is checked by md5 after every transfer between machines.
-  - On the S25 under Termux, `/tmp` is not writable (use `$HOME`), and `set +H` comes before pasting
-    text that contains `!`.
-
-  *Source: SWAY build elevator; CLAUDE.md environment note; Amendment 3 D4.*
 - **C-BUILD** · MUST · **Fail-closed verdict code.**
   - **Missing means deny.** Absent, empty, None or malformed input returns DENY or UNVERIFIED, never a
     skip. Validation runs eagerly: a check inside a generator does not run until the first iteration,

@@ -16,9 +16,9 @@ that absorbs the motion. Every rule below holds on one of these floors.
 | Floor | Bends? | Holds | Rules |
 |---|---|---|---|
 | **Base** | Never | `always`, exploring included | M6, M7, M8, M10, M11, M12 |
-| **By material** | Never | `by material`: wherever AI-made artifacts, outside text, people's data or earlier exploratory results are handled | M13, C-EXT, C-PRIVATE, C-EXPLORE |
+| **By material** | Never | `by material`: wherever AI-made artifacts, outside text, people's data or earlier exploratory results are handled, or files move between machines | M13, C-EXT, C-PRIVATE, C-EXPLORE, C-DEVICE |
 | **Canopy** | Freely | `exploring`: anything may be tried | C-DISCOVER |
-| **Gate** | As each rule's force allows | `claiming`: a result is stated as true, or a build is called working | M1, M2, M3, M4, M5, M9, M14, M15, M16, W1, W2, W3, W4, W5, W6, W7, W8, C-FEAS, C-NOISE, C-STAT, C-EVID, C-INDEP, C-DEVICE, C-BUILD, C-METHCOMP, C-DESIGN, C-HOLDOUT, C-SYNTH |
+| **Gate** | As each rule's force allows | `claiming`: a result is stated as true, or a build is called working | M1, M2, M3, M4, M5, M9, M14, M15, M16, W1, W2, W3, W4, W5, W6, W7, W8, C-FEAS, C-NOISE, C-STAT, C-EVID, C-INDEP, C-BUILD, C-METHCOMP, C-DESIGN, C-HOLDOUT, C-SYNTH |
 | **Upkeep** | Through M18 only | `upkeep`: the record or the method itself is edited | M17, M18, W9 |
 <!-- /canonical:floors -->
 
@@ -75,6 +75,7 @@ Every rule names its source: the incident or text that put it there.
 | C-EXT | MUST | Outside material | by material |
 | C-PRIVATE | MUST | People's data and restricted material | by material |
 | C-EXPLORE | MUST | Exploration is disclosed | by material |
+| C-DEVICE | MUST | Device claims | by material |
 | C-DISCOVER | MAY | The discovery loop | exploring |
 | M1 | MUST | Claims can be precisely wrong | claiming |
 | M2 | MUST | Register before observing | claiming |
@@ -98,7 +99,6 @@ Every rule names its source: the incident or text that put it there.
 | C-STAT | MUST | Error control that matches the stopping rule | claiming |
 | C-EVID | MUST | Evidence ladder | claiming |
 | C-INDEP | MUST | Independence and replication | claiming |
-| C-DEVICE | MUST | Device claims | claiming |
 | C-BUILD | MUST | Fail-closed verdict code | claiming |
 | C-METHCOMP | MUST | Methodology comparison protocol | claiming |
 | C-DESIGN | MUST | Design type and the claim it can carry | claiming |
@@ -278,7 +278,7 @@ are defined in WORKFLOW.md W1–W8. Record edits take the short path, W9.
 ## 3. Triggered controls
 
 Copy this table into every registration and fill in the last column (M16). The controls are defined
-in CONTROLS.md. C-EXT and C-PRIVATE also hold where there is no registration.
+in CONTROLS.md. The controls marked `by material` also hold where there is no registration.
 
 <!-- canonical:triggers -->
 | Trigger | Answer yes if … | Control | Answer (yes / no + reason) |

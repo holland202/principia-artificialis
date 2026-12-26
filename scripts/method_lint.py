@@ -27,7 +27,8 @@ Structural checks (each violation prints one line with its code):
   CHALLENGE   a challenge row has a bad date, source class or disposition, or a DECLINED row gives no reason
   FLOOR       a rule has no floor, two floors, or a different floor in the index and the floors table, or the base is
               no longer the founding six, or the trigger table switches on a control that does not hold when claiming
-              (Amendment 7 D8; the last one after ChatGPT's audit of 2026-12-26)
+              or the rules that follow the material change unseen (Amendment 7 D8; the last two after ChatGPT's audits of
+              2026-12-26)
 
 Limits: it cannot see a rule restated in other words without its ID, and coverage sees list items and
 table rows only (prose is inventoried by hand).
@@ -66,6 +67,9 @@ SOURCES = {  # key: (kind, location)
 REF_KEYS = set(SOURCES) | {"A3", "A4", "A5", "A6", "A7"}  # rules introduced by the amendments themselves
 HOLDS = {"always", "by material", "exploring", "claiming", "upkeep"}  # the floors (Amendment 7 D1)
 FOUNDING_BASE = {"M6", "M7", "M8", "M10", "M11", "M12"}  # METHOD_SWAY.md's six invariants (Amendment 7 D2)
+# Rules whose own words carry a duty outside any claim (Amendment 7 D3; C-EXPLORE and C-DEVICE after ChatGPT's audits).
+# Changing this set widens or narrows a rule, so it is a decision, not a cleanup.
+BY_MATERIAL = {"M13", "C-EXT", "C-PRIVATE", "C-EXPLORE", "C-DEVICE"}
 EXPECTED_COUNTS = {"SWAY": 61, "A1": 22, "A2": 37, "TEMPLATE": 3, "CLAUDE": 43, "EF": 14, "PRW": 52}
 
 DEF = re.compile(r"^\s*- \*\*([A-Z][A-Z0-9-]*\d*|C-[A-Z]+)\*\* · (MUST|SHOULD|MAY) · \*\*(.+?)\*\*")
@@ -219,6 +223,10 @@ def check_floors(text, defs):
     base = {rid for rid, floor in by_index.items() if floor == "always"}
     if base != FOUNDING_BASE:
         errs.append(f"FLOOR the base is {', '.join(sorted(base))}; the founding six are {', '.join(sorted(FOUNDING_BASE))}")
+    material = {rid for rid, floor in by_index.items() if floor == "by material"}
+    if material != BY_MATERIAL:
+        errs.append(f"FLOOR by material: the index has {', '.join(sorted(material))}; the recorded set is "
+                    f"{', '.join(sorted(BY_MATERIAL))}")
     return errs
 
 
@@ -489,10 +497,17 @@ def plant(text, raw, kind):
     elif kind == "FLOOR_TRIGGER":  # the 2026-12-25 build error, put back in both places
         t["METHOD.md"] = t["METHOD.md"].replace("| Exploration is disclosed | by material |",
                                                 "| Exploration is disclosed | exploring |").replace(
-            "C-PRIVATE, C-EXPLORE |", "C-PRIVATE |").replace("| C-DISCOVER |\n| **Gate**", "| C-DISCOVER, C-EXPLORE |\n| **Gate**")
+            "C-PRIVATE, C-EXPLORE, C-DEVICE |", "C-PRIVATE, C-DEVICE |").replace("| C-DISCOVER |\n| **Gate**", "| C-DISCOVER, C-EXPLORE |\n| **Gate**")
     elif kind == "FLOOR_TRIGGER_UP":
         t["METHOD.md"] = t["METHOD.md"].replace("| Feasibility counts | claiming |", "| Feasibility counts | upkeep |").replace(
             "W8, C-FEAS, C-NOISE", "W8, C-NOISE").replace("| M17, M18, W9 |", "| M17, M18, W9, C-FEAS |")
+    elif kind == "FLOOR_NARROWED":  # the second build error of 2026-12-25, put back in both places
+        t["METHOD.md"] = t["METHOD.md"].replace("| Device claims | by material |", "| Device claims | claiming |").replace(
+            "C-EXPLORE, C-DEVICE |", "C-EXPLORE |").replace("C-INDEP, C-BUILD", "C-INDEP, C-DEVICE, C-BUILD")
+    elif kind == "FLOOR_WIDENED":
+        t["METHOD.md"] = t["METHOD.md"].replace("| CI, commit and merge | claiming |",
+                                                "| CI, commit and merge | by material |").replace(
+            "C-EXPLORE, C-DEVICE |", "C-EXPLORE, C-DEVICE, W7 |").replace("W6, W7, W8", "W6, W8")
     elif kind == "NO_FLOORS":
         t["METHOD.md"] = t["METHOD.md"].replace("<!-- canonical:floors -->", "<!-- floors -->")
     elif kind == "A6_HOME":
@@ -519,6 +534,8 @@ CLASSES = [("DUP", "DUP"), ("PLACE", "PLACE"), ("INDEX", "INDEX"), ("TRIGGER", "
            ("FLOOR_BASE", "FLOOR the base is"), ("FLOOR_GROW", "FLOOR the base is"),
            ("FLOOR_TRIGGER", "FLOOR C-EXPLORE: the trigger table switches it on"),
            ("FLOOR_TRIGGER_UP", "FLOOR C-FEAS: the trigger table switches it on"),
+           ("FLOOR_NARROWED", "FLOOR by material: the index has"),
+           ("FLOOR_WIDENED", "FLOOR by material: the index has"),
            ("NO_FLOORS", "MISSING METHOD.md floors block"),
            ("A6_HOME", "HOME A6-D1")]  # (planted defect, code that must report it)
 
