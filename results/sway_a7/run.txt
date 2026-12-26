@@ -1,0 +1,21 @@
+$ python experiments/sway_a7/compare.py      # harness as committed at 314631c, tables at b7c0dfd
+P1 texts identical 40 of 42; trigger rows identical 13 of 14; problems: none
+P2 OLD   while exploring: founding invariants held 6 of 6, other M rules held 12 of 12
+P2 RIVAL while exploring: founding invariants held 0 of 6, other M rules held 0 of 12
+P2 NEW   while exploring: founding invariants held 6 of 6, other M rules held 1 of 12
+P3 OLD   answers 36 of 37; not answered: A7-F4
+P3 RIVAL answers 36 of 37; not answered: A7-F4
+P3 NEW   answers 37 of 37; not answered: none
+P3 registered counts NEW 37, OLD 36, RIVAL 36; got NEW 37, OLD 36, RIVAL 36
+P4 OLD   answers 14 of 15; not answered: H-END
+P4 RIVAL answers 14 of 15; not answered: H-END
+P4 NEW   answers 14 of 15; not answered: H-END
+P4 held-out deviations 15, of which known before: H-D4, L-D1; answered by OLD and not by NEW: none
+RIVAL matches NEW on P2, P3 and P4: no
+P1 HELD
+P2 HELD
+P3 HELD
+P4 HELD
+VERDICT 4 of 4 as registered
+DIGEST 98d59684b4a56690f3831fb30e1acab5017854aba166a8015461e7f9dea0208f
+exit 0

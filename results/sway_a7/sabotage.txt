@@ -1,0 +1,22 @@
+$ python experiments/sway_a7/compare.py --sabotage
+SABOTAGE: M8 removed, M7 moved out of the base, C-EXT made to hold only when claiming
+P1 texts identical 39 of 42; trigger rows identical 13 of 14; problems: ['M8: missing']
+P2 OLD   while exploring: founding invariants held 6 of 6, other M rules held 12 of 12
+P2 RIVAL while exploring: founding invariants held 0 of 6, other M rules held 0 of 12
+P2 NEW   while exploring: founding invariants held 4 of 6, other M rules held 1 of 12
+P3 OLD   answers 36 of 37; not answered: A7-F4
+P3 RIVAL answers 36 of 37; not answered: A7-F4
+P3 NEW   answers 33 of 37; not answered: A2-3, A2-5, A4-F4, A6-F3
+P3 registered counts NEW 37, OLD 36, RIVAL 36; got NEW 33, OLD 36, RIVAL 36
+P4 OLD   answers 14 of 15; not answered: H-END
+P4 RIVAL answers 14 of 15; not answered: H-END
+P4 NEW   answers 13 of 15; not answered: H-END, J-3
+P4 held-out deviations 15, of which known before: H-D4, L-D1; answered by OLD and not by NEW: J-3
+RIVAL matches NEW on P2, P3 and P4: no
+P1 REFUTED
+P2 REFUTED
+P3 REFUTED
+P4 REFUTED
+VERDICT 0 of 4 as registered
+DIGEST 626ad89b3d8a34785aa0d97930a1189450b01bf6355c42586b45652c94ce310c
+exit 1

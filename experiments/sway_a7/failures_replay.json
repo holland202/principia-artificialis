@@ -1,0 +1,378 @@
+{
+ "note": "Assigned by Claude (Anthropic, Opus 5.6), 2026-12-25, with the floors of Amendment 7 in view: in-sample. Self-tested. floor = where the failure happened: explore, claim (a build called working included), record, method.",
+ "failures": [
+  {
+   "id": "A1-1",
+   "source": "Amendment 1",
+   "what": "A registered design could not run: 0 of 2,200 blocks had 3 or more lines (C006)",
+   "floor": "claim",
+   "rules": [
+    "C-FEAS"
+   ],
+   "phrase": "how many units qualify"
+  },
+  {
+   "id": "A1-2",
+   "source": "Amendment 1",
+   "what": "A guard was registered that the system's own policy never lets fire (C006b P1)",
+   "floor": "claim",
+   "rules": [
+    "M3"
+   ],
+   "phrase": "states the path by which each guard can fire"
+  },
+  {
+   "id": "A1-3",
+   "source": "Amendment 1",
+   "what": "A prediction failed at exactly its bound because it was compared in floats (C006b P3)",
+   "floor": "claim",
+   "rules": [
+    "M5"
+   ],
+   "phrase": "are compared exactly"
+  },
+  {
+   "id": "A1-4",
+   "source": "Amendment 1",
+   "what": "Two bounds sat inside same-input noise that nobody had measured (C006b)",
+   "floor": "claim",
+   "rules": [
+    "C-NOISE"
+   ],
+   "phrase": "at least 3 times before choosing any bound"
+  },
+  {
+   "id": "A1-5",
+   "source": "Amendment 1",
+   "what": "A simpler rival matched the system (C002, Run 2, E002)",
+   "floor": "claim",
+   "rules": [
+    "M14"
+   ],
+   "phrase": "names the cheapest mundane explanation or method"
+  },
+  {
+   "id": "A1-6",
+   "source": "Amendment 1",
+   "what": "Conformance was read as validity (sovereign-veritas issue 4)",
+   "floor": "claim",
+   "rules": [
+    "M7"
+   ],
+   "phrase": "mathematical, implementation and empirical validity separately"
+  },
+  {
+   "id": "A1-7",
+   "source": "Amendment 1",
+   "what": "Two implementations by one author were counted as independent",
+   "floor": "claim",
+   "rules": [
+    "C-INDEP"
+   ],
+   "phrase": "Two implementations by one author are a re-run"
+  },
+  {
+   "id": "A2-1",
+   "source": "Amendment 2 draft",
+   "what": "Two sessions of one AI were first described as independent",
+   "floor": "claim",
+   "rules": [
+    "M10"
+   ],
+   "phrase": "Two sessions of the same AI are not independent"
+  },
+  {
+   "id": "A2-2",
+   "source": "Amendment 2 draft",
+   "what": "A reviewer was replaced by the same model attacking its own design (V14)",
+   "floor": "claim",
+   "rules": [
+    "M10"
+   ],
+   "phrase": "attack on its own work is **self-tested**"
+  },
+  {
+   "id": "A2-3",
+   "source": "Amendment 2 draft",
+   "what": "A text was credited to 'the author' without evidence of who drafted it",
+   "floor": "record",
+   "rules": [
+    "M13",
+    "C-EXT"
+   ],
+   "phrase": "Unknown authorship stays `INDETERMINATE`"
+  },
+  {
+   "id": "A2-4",
+   "source": "Amendment 2 draft",
+   "what": "A cross-check accepted stale, replayed and derived evidence (V12, V13, V15)",
+   "floor": "claim",
+   "rules": [
+    "C-EVID"
+   ],
+   "phrase": "derived from the same source"
+  },
+  {
+   "id": "A2-5",
+   "source": "Amendment 2 draft",
+   "what": "An outside AI's analysis was taken in with wrong figures about the repository",
+   "floor": "record",
+   "rules": [
+    "C-EXT",
+    "M4"
+   ],
+   "phrase": "factual claims are checked one by one"
+  },
+  {
+   "id": "A3-F1",
+   "source": "Amendment 3",
+   "what": "Two words were in use for one prediction outcome",
+   "floor": "method",
+   "rules": [
+    "M17"
+   ],
+   "phrase": "Each normative rule is defined once"
+  },
+  {
+   "id": "A3-F2",
+   "source": "Amendment 3",
+   "what": "One text required a status list that another had rejected",
+   "floor": "method",
+   "rules": [
+    "M17"
+   ],
+   "phrase": "Each normative rule is defined once"
+  },
+  {
+   "id": "A3-F3",
+   "source": "Amendment 3",
+   "what": "An e-value was required of deterministic claims and silently skipped",
+   "floor": "claim",
+   "rules": [
+    "C-STAT"
+   ],
+   "phrase": "is not a sample and gets no e-value"
+  },
+  {
+   "id": "A3-F4",
+   "source": "Amendment 3",
+   "what": "The same rules were written in up to seven texts",
+   "floor": "method",
+   "rules": [
+    "M17"
+   ],
+   "phrase": "Other texts cite the ID"
+  },
+  {
+   "id": "A3-F5",
+   "source": "Amendment 3",
+   "what": "Two skills restated one loop",
+   "floor": "method",
+   "rules": [
+    "M17"
+   ],
+   "phrase": "Other texts cite the ID"
+  },
+  {
+   "id": "A3-F8",
+   "source": "Amendment 3",
+   "what": "Texts disagreed on whether a device run is needed before a build is called working",
+   "floor": "claim",
+   "rules": [
+    "C-DEVICE",
+    "M7"
+   ],
+   "phrase": "needs a run on it"
+  },
+  {
+   "id": "A3-F9",
+   "source": "Amendment 3",
+   "what": "A registered prediction about the method expired unscored",
+   "floor": "method",
+   "rules": [
+    "M18"
+   ],
+   "phrase": "are scored when their window closes"
+  },
+  {
+   "id": "A4-F1",
+   "source": "Amendment 4",
+   "what": "Private paths and restricted notes reached material meant to be public",
+   "floor": "record",
+   "rules": [
+    "C-PRIVATE"
+   ],
+   "phrase": "never enters a public repository"
+  },
+  {
+   "id": "A4-F2",
+   "source": "Amendment 4",
+   "what": "A design that could not answer its question got as far as intake (PA-QM-OBS-001)",
+   "floor": "claim",
+   "rules": [
+    "C-DESIGN"
+   ],
+   "phrase": "strongest kind of claim it supports"
+  },
+  {
+   "id": "A4-F3",
+   "source": "Amendment 4",
+   "what": "The same data was used to select and to evaluate (EGRR)",
+   "floor": "claim",
+   "rules": [
+    "C-HOLDOUT"
+   ],
+   "phrase": "is separated, before running, from the data used to judge"
+  },
+  {
+   "id": "A4-F4",
+   "source": "Amendment 4",
+   "what": "AI summaries credited sources with claims they do not contain",
+   "floor": "explore",
+   "rules": [
+    "C-EXT"
+   ],
+   "phrase": "is checked against the source cited for that claim"
+  },
+  {
+   "id": "A4-F5",
+   "source": "Amendment 4",
+   "what": "Generated inputs almost never reached the paths under test (DIFF-001)",
+   "floor": "claim",
+   "rules": [
+    "C-SYNTH"
+   ],
+   "phrase": "how the cases fall across the outcome classes"
+  },
+  {
+   "id": "A4-F6",
+   "source": "Amendment 4",
+   "what": "A sensor recorded nothing, and nobody had asked whether it could",
+   "floor": "claim",
+   "rules": [
+    "W2"
+   ],
+   "phrase": "could record nothing, or the wrong thing"
+  },
+  {
+   "id": "A4-F7",
+   "source": "Amendment 4",
+   "what": "A conclusion was drawn from a summary of a failure instead of its log",
+   "floor": "claim",
+   "rules": [
+    "W6"
+   ],
+   "phrase": "is opened and read before the results are written"
+  },
+  {
+   "id": "A4-F8",
+   "source": "Amendment 4",
+   "what": "Commits were staged with -A",
+   "floor": "claim",
+   "rules": [
+    "W7"
+   ],
+   "phrase": "never with `-A`"
+  },
+  {
+   "id": "A5-F1",
+   "source": "Amendment 5",
+   "what": "Amendment 3's predictions lapsed unscored",
+   "floor": "method",
+   "rules": [
+    "M18"
+   ],
+   "phrase": "with a calendar date by which it closes"
+  },
+  {
+   "id": "A5-F2",
+   "source": "Amendment 5",
+   "what": "Amendment 4's predictions lapsed unscored",
+   "floor": "method",
+   "rules": [
+    "M18"
+   ],
+   "phrase": "with a calendar date by which it closes"
+  },
+  {
+   "id": "A5-F3",
+   "source": "Amendment 5",
+   "what": "A SECURITY_FAIL verdict was written down 21.9 days late (SEC-004)",
+   "floor": "claim",
+   "rules": [
+    "W6"
+   ],
+   "phrase": "within 7 days of the run"
+  },
+  {
+   "id": "A5-F4",
+   "source": "Amendment 5",
+   "what": "There was nowhere to record a challenge to the method itself",
+   "floor": "method",
+   "rules": [
+    "M18"
+   ],
+   "phrase": "Anyone may challenge a rule"
+  },
+  {
+   "id": "A6-F1",
+   "source": "Amendment 6",
+   "what": "Test sentences contained the detector's own trigger phrases",
+   "floor": "claim",
+   "rules": [
+    "C-HOLDOUT"
+   ],
+   "phrase": "written and labelled by someone who has not seen its rules or code"
+  },
+  {
+   "id": "A6-F2",
+   "source": "Amendment 6",
+   "what": "A gate that skipped its digest check passed every planted case",
+   "floor": "claim",
+   "rules": [
+    "C-BUILD"
+   ],
+   "phrase": "its own code is mutated"
+  },
+  {
+   "id": "A6-F3",
+   "source": "Amendment 6",
+   "what": "A live source changed between being recorded and being merged (PR 229)",
+   "floor": "record",
+   "rules": [
+    "C-EXT"
+   ],
+   "phrase": "more than 72 hours after retrieval"
+  },
+  {
+   "id": "A6-F4",
+   "source": "Amendment 6",
+   "what": "Reviews were posted that had opened nothing",
+   "floor": "claim",
+   "rules": [
+    "W5"
+   ],
+   "phrase": "A review that opened none of them is labelled `DESCRIPTION-ONLY`"
+  },
+  {
+   "id": "A6-F5",
+   "source": "Amendment 6",
+   "what": "Four predictions about the method were overdue",
+   "floor": "method",
+   "rules": [
+    "M18"
+   ],
+   "phrase": "or marked `OVERDUE since <date>` with its next step"
+  },
+  {
+   "id": "A7-F4",
+   "source": "Amendment 7",
+   "what": "A gate asked for a gain of 0.10 where 0.0529 was the most possible (CCC-001)",
+   "floor": "claim",
+   "rules": [
+    "C-FEAS"
+   ],
+   "phrase": "the largest change still possible"
+  }
+ ]
+}

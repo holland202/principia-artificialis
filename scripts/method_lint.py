@@ -25,6 +25,10 @@ Structural checks (each violation prints one line with its code):
   SCORER      a scored prediction about the method names no scorer (Amendment 5 D4)
   LEDGER      a prediction row has an outcome outside the vocabulary
   CHALLENGE   a challenge row has a bad date, source class or disposition, or a DECLINED row gives no reason
+  FLOOR       a rule has no floor, two floors, or a different floor in the index and the floors table, or the base is
+              no longer the founding six, or the trigger table switches on a control that does not hold when claiming
+              or a rule holds on another floor than the recorded decision (Amendment 7 D8, and its final review)
+  BEND        CONTROLS.md no longer says that no technique is required: the sentence lost in 2026-10 (Amendment 7 F1)
 
 Limits: it cannot see a rule restated in other words without its ID, and coverage sees list items and
 table rows only (prose is inventoried by hand).
@@ -60,7 +64,20 @@ SOURCES = {  # key: (kind, location)
     "EF": ("file", "methodology/record/skills/experiment-first.SKILL.md"),
     "PRW": ("file", "methodology/record/skills/prereg-research-workflow.SKILL.md"),
 }
-REF_KEYS = set(SOURCES) | {"A3", "A4", "A5"}  # rules introduced by Amendments 3, 4 and 5 themselves
+REF_KEYS = set(SOURCES) | {"A3", "A4", "A5", "A6", "A7"}  # rules introduced by the amendments themselves
+HOLDS = {"always", "by material", "exploring", "claiming", "upkeep"}  # the floors (Amendment 7 D1)
+FOUNDING_BASE = {"M6", "M7", "M8", "M10", "M11", "M12"}  # METHOD_SWAY.md's six invariants (Amendment 7 D2)
+# The floor of every rule, as decided in Amendment 7. Moving a rule widens or narrows it, so it is a decision (M18): change
+# this map in the same commit and say why. The founding six are checked separately, so changing the map cannot move them.
+DECIDED_FLOORS = {rid: floor for floor, ids in {
+    "always": "M6 M7 M8 M10 M11 M12",
+    "by material": "M13 C-EXT C-PRIVATE C-EXPLORE C-DEVICE",
+    "exploring": "C-DISCOVER",
+    "claiming": "M1 M2 M3 M4 M5 M9 M14 M15 M16 W1 W2 W3 W4 W5 W6 W7 W8 C-FEAS C-NOISE C-STAT C-EVID C-INDEP C-BUILD "
+                "C-METHCOMP C-DESIGN C-HOLDOUT C-SYNTH",
+    "upkeep": "M17 M18 W9",
+}.items() for rid in ids.split()}
+BENDS = "None is required, and none needs approval first."
 EXPECTED_COUNTS = {"SWAY": 61, "A1": 22, "A2": 37, "TEMPLATE": 3, "CLAUDE": 43, "EF": 14, "PRW": 52}
 
 DEF = re.compile(r"^\s*- \*\*([A-Z][A-Z0-9-]*\d*|C-[A-Z]+)\*\* · (MUST|SHOULD|MAY) · \*\*(.+?)\*\*")
@@ -184,6 +201,44 @@ def check_ledgers(text, today):
     return errs
 
 
+def check_floors(text, defs):
+    """Amendment 7 D8: every rule holds on exactly one floor, and the base cannot shrink or grow unseen."""
+    errs, by_index, by_table = [], {}, {}
+    for row in table_rows(block(text["METHOD.md"], "index") or ""):
+        if len(row) < 4 or row[3] not in HOLDS:
+            errs.append(f"FLOOR {row[0] if row else '?'}: the index names no valid floor")
+            continue
+        by_index[row[0]] = row[3]
+    rows = table_rows(block(text["METHOD.md"], "floors") or "")
+    if not rows:
+        errs.append("MISSING METHOD.md floors block")
+    for row in rows:
+        m = re.match(r"`([^`]+)`", row[2]) if len(row) >= 4 else None
+        if not m or m.group(1) not in HOLDS:
+            errs.append(f"FLOOR row '{row[0] if row else '?'}' names no valid floor")
+            continue
+        for rid in [x.strip() for x in row[3].split(",") if x.strip()]:
+            if rid in by_table:
+                errs.append(f"FLOOR {rid} is listed on two floors: {by_table[rid]} and {m.group(1)}")
+            by_table[rid] = m.group(1)
+    for rid in sorted(set(defs) | set(by_table)):
+        if by_table.get(rid) != by_index.get(rid):
+            errs.append(f"FLOOR {rid}: the floors table says {by_table.get(rid)}, the index says {by_index.get(rid)}")
+    for row in table_rows(block(text["METHOD.md"], "triggers") or ""):
+        if len(row) >= 3 and by_index.get(row[2]) in ("exploring", "upkeep"):
+            errs.append(f"FLOOR {row[2]}: the trigger table switches it on in a registration, but the index says it "
+                        f"holds only for {by_index[row[2]]}")
+    base = {rid for rid, floor in by_index.items() if floor == "always"}
+    if base != FOUNDING_BASE:
+        errs.append(f"FLOOR the base is {', '.join(sorted(base))}; the founding six are {', '.join(sorted(FOUNDING_BASE))}")
+    for rid, floor in by_index.items():
+        if DECIDED_FLOORS.get(rid) != floor:
+            errs.append(f"FLOOR {rid} moved: the recorded decision is {DECIDED_FLOORS.get(rid)}, the index says {floor}")
+    if BENDS not in norm(text["CONTROLS.md"]):
+        errs.append("BEND CONTROLS.md no longer says that no technique is required")
+    return errs
+
+
 def challenge_tally(text):
     body = block(text.get(CHALLENGES, ""), "challenges", kind="ledger") or ""
     tally = {c: 0 for c in sorted(SOURCE_CLASSES)}
@@ -238,6 +293,8 @@ def check(text, raw, today=None):
         for rid in defs:
             if rid not in seen:
                 errs.append(f"INDEX {rid} is defined but not indexed")
+
+    errs += check_floors(text, defs)
 
     trig = block(text["METHOD.md"], "triggers")
     if trig is None:
@@ -430,6 +487,46 @@ def plant(text, raw, kind):
     elif kind == "EMPTY_LEDGER":
         t[PREDICTIONS] = re.sub(r"(<!-- ledger:predictions -->\n).*?(\n<!-- /ledger:predictions -->)",
                                 r"\1| ID | x |\n|---|---|\2", t[PREDICTIONS], flags=re.S)
+    elif kind == "FLOOR_BLANK":
+        t["METHOD.md"] = t["METHOD.md"].replace("| M8 | MUST | Failures lead and are kept | always |",
+                                                "| M8 | MUST | Failures lead and are kept | |")
+    elif kind == "FLOOR_ROW":
+        t["METHOD.md"] = t["METHOD.md"].replace("| `claiming`:", "| `sometimes`:")
+    elif kind == "FLOOR_TWICE":
+        t["METHOD.md"] = t["METHOD.md"].replace("| M17, M18, W9 |", "| M6, M17, M18, W9 |")
+    elif kind == "FLOOR_MISMATCH":
+        t["METHOD.md"] = t["METHOD.md"].replace("| Honest labels | always |", "| Honest labels | claiming |")
+    elif kind == "FLOOR_BASE":  # moved in both places, so only the founding six can show it: the 2026-10-03 drop
+        t["METHOD.md"] = t["METHOD.md"].replace("| Honest labels | always |", "| Honest labels | claiming |").replace(
+            "| M6, M7, M8, M10, M11, M12 |", "| M6, M8, M10, M11, M12 |").replace("| M1, M2, M3,", "| M7, M1, M2, M3,")
+    elif kind == "FLOOR_GROW":  # the base gains a rule in both places: SWAY stiffens
+        t["METHOD.md"] = t["METHOD.md"].replace("| Register before observing | claiming |",
+                                                "| Register before observing | always |").replace(
+            "| M6, M7, M8, M10, M11, M12 |", "| M2, M6, M7, M8, M10, M11, M12 |").replace("| M1, M2, M3,", "| M1, M3,")
+    elif kind == "FLOOR_TRIGGER":  # the 2026-12-25 build error, put back in both places
+        t["METHOD.md"] = t["METHOD.md"].replace("| Exploration is disclosed | by material |",
+                                                "| Exploration is disclosed | exploring |").replace(
+            "C-PRIVATE, C-EXPLORE, C-DEVICE |", "C-PRIVATE, C-DEVICE |").replace("| C-DISCOVER |\n| **Gate**", "| C-DISCOVER, C-EXPLORE |\n| **Gate**")
+    elif kind == "FLOOR_TRIGGER_UP":
+        t["METHOD.md"] = t["METHOD.md"].replace("| Feasibility counts | claiming |", "| Feasibility counts | upkeep |").replace(
+            "W8, C-FEAS, C-NOISE", "W8, C-NOISE").replace("| M17, M18, W9 |", "| M17, M18, W9, C-FEAS |")
+    elif kind == "FLOOR_NARROWED":  # the second build error of 2026-12-25, put back in both places
+        t["METHOD.md"] = t["METHOD.md"].replace("| Device claims | by material |", "| Device claims | claiming |").replace(
+            "C-EXPLORE, C-DEVICE |", "C-EXPLORE |").replace("C-INDEP, C-BUILD", "C-INDEP, C-DEVICE, C-BUILD")
+    elif kind == "FLOOR_WIDENED":
+        t["METHOD.md"] = t["METHOD.md"].replace("| CI, commit and merge | claiming |",
+                                                "| CI, commit and merge | by material |").replace(
+            "C-EXPLORE, C-DEVICE |", "C-EXPLORE, C-DEVICE, W7 |").replace("W6, W7, W8", "W6, W8")
+    elif kind == "FLOOR_LEFT_GATE":  # consistent in both places, so only the recorded decision can show it
+        t["METHOD.md"] = t["METHOD.md"].replace("| Register before observing | claiming |",
+                                                "| Register before observing | exploring |").replace(
+            "| M1, M2, M3,", "| M1, M3,").replace("| C-DISCOVER |\n", "| C-DISCOVER, M2 |\n")
+    elif kind == "NO_BEND":
+        t["CONTROLS.md"] = t["CONTROLS.md"].replace("None is required, and none needs", "Some are required, and each needs")
+    elif kind == "NO_FLOORS":
+        t["METHOD.md"] = t["METHOD.md"].replace("<!-- canonical:floors -->", "<!-- floors -->")
+    elif kind == "A6_HOME":
+        t[INVENTORY] = re.sub(r"(\| A6-D1 \|.*\| RULE \| )C-BUILD \|", r"\1C-NOPE |", t[INVENTORY], count=1)
     elif kind == "EMPTY":
         t["CONTROLS.md"] = "\n".join(x for x in t["CONTROLS.md"].split("\n") if not DEF.match(x))
     return t, r
@@ -443,7 +540,21 @@ CLASSES = [("DUP", "DUP"), ("PLACE", "PLACE"), ("INDEX", "INDEX"), ("TRIGGER", "
            ("P_OVERDUE", "OVERDUE"), ("P_NODATE", "WINDOW"), ("P_NOSCORER", "SCORER"),
            ("P_UNKNOWN", "LEDGER"), ("C_OVERDUE", "OVERDUE"), ("C_CLASS", "CHALLENGE"),
            ("C_DECLINED", "CHALLENGE"), ("NO_PREDICTIONS", "MISSING"), ("NO_CHALLENGES", "MISSING"),
-           ("EMPTY_LEDGER", "MISSING")]  # (planted defect, code that must report it)
+           ("EMPTY_LEDGER", "MISSING"),
+           # Amendment 7
+           ("FLOOR_BLANK", "FLOOR M8: the index names no valid floor"),
+           ("FLOOR_ROW", "FLOOR row '**Gate**' names no valid floor"),
+           ("FLOOR_TWICE", "FLOOR M6 is listed on two floors"),
+           ("FLOOR_MISMATCH", "FLOOR M7: the floors table says always, the index says claiming"),
+           ("FLOOR_BASE", "FLOOR the base is"), ("FLOOR_GROW", "FLOOR the base is"),
+           ("FLOOR_TRIGGER", "FLOOR C-EXPLORE: the trigger table switches it on"),
+           ("FLOOR_TRIGGER_UP", "FLOOR C-FEAS: the trigger table switches it on"),
+           ("FLOOR_NARROWED", "FLOOR C-DEVICE moved: the recorded decision is by material"),
+           ("FLOOR_WIDENED", "FLOOR W7 moved: the recorded decision is claiming"),
+           ("FLOOR_LEFT_GATE", "FLOOR M2 moved: the recorded decision is claiming"),
+           ("NO_BEND", "BEND"),
+           ("NO_FLOORS", "MISSING METHOD.md floors block"),
+           ("A6_HOME", "HOME A6-D1")]  # (planted defect, code that must report it)
 
 
 def selftest():

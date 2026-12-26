@@ -1,0 +1,13 @@
+$ python experiments/sway_a7/lint_mutants.py
+KILLED   index floor not validated          missed: FLOOR_BLANK
+KILLED   floors-table row not validated     missed: FLOOR_ROW
+KILLED   two floors for one rule allowed    missed: FLOOR_TWICE
+KILLED   index and table may disagree       missed: FLOOR_MISMATCH
+KILLED   base not compared                  missed: FLOOR_BASE, FLOOR_GROW
+KILLED   base may grow                      missed: FLOOR_GROW
+KILLED   base may shrink                    missed: FLOOR_BASE
+KILLED   missing floors block ignored       missed: NO_FLOORS
+KILLED   check never called                 missed: FLOOR_BLANK, FLOOR_ROW, FLOOR_TWICE, FLOOR_MISMATCH, FLOOR_BASE, FLOOR_GROW, NO_FLOORS
+KILLED   Amendment 6 rows skipped again     missed: A6_HOME
+mutants killed 10 of 10
+exit 0

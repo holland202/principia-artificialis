@@ -28,8 +28,13 @@ status labels and several are marked REFUTED and kept on purpose.
 ## The method (binding — this governs every edit)
 
 The canonical method is [METHOD.md](METHOD.md), with [WORKFLOW.md](WORKFLOW.md) and
-[CONTROLS.md](CONTROLS.md): SWAY, consolidated by Amendment 3 on 2026-10-03. Read METHOD.md before any
-edit that registers, runs or claims something.
+[CONTROLS.md](CONTROLS.md): SWAY 2, consolidated by Amendment 3 (2026-10-03) and restructured by floors in
+Amendment 7 (2026-12-25). Read METHOD.md before any edit that registers, runs or claims something.
+
+**Exploring is free.** While you explore, the rules marked `always` hold, those marked `by material` hold when you handle
+that material, and C-DISCOVER says the rest is open. The `claiming` rules start when work meant to confirm something
+begins, when you state a result as true, or when you call a build working or put it into use. Freedom to explore is not
+permission to act: running, spending, sending, deploying and deleting need their own authorization on every floor.
 
 The table below is a verbatim excerpt of METHOD.md's index, and `python scripts/method_lint.py` checks
 it. The definitions, their sources and the vocabulary map (status labels included) are in METHOD.md.
@@ -37,50 +42,50 @@ Where this file and METHOD.md disagree, METHOD.md governs. The seven rules this 
 are M1, M2, M3, M8, M6, M15 and M8 there.
 
 <!-- excerpt: METHOD.md#index -->
-| ID | Force | Rule |
-|---|---|---|
-| M1 | MUST | Claims can be precisely wrong |
-| M2 | MUST | Register before observing |
-| M3 | MUST | Anti-vacuity: the instrument can say the other thing |
-| M4 | MUST | Real code, named stand-ins |
-| M5 | MUST | Exact, deterministic verdicts |
-| M6 | MUST | Numbers come from code |
-| M7 | MUST | Honest labels |
-| M8 | MUST | Failures lead and are kept |
-| M9 | MUST | Observation before interpretation |
-| M10 | MUST | Nothing certifies itself |
-| M11 | MUST | Confirmation is fresh |
-| M12 | MUST | The record is append-only |
-| M13 | MUST | AI provenance, with the review that happened |
-| M14 | MUST | The simplest rival is an arm |
-| M15 | MUST | Every line of inquiry ends with a door |
-| M16 | MUST | Triggered controls are on unless answered |
-| M17 | MUST | One definition per rule |
-| M18 | MUST | Change control |
-| W1 | MUST | Frame the question |
-| W2 | MUST | Register |
-| W3 | SHOULD | Design the smallest discriminating instrument |
-| W4 | MUST | Build and run |
-| W5 | SHOULD | Attack |
-| W6 | MUST | Write the results |
-| W7 | SHOULD | CI, commit and merge |
-| W8 | MUST | Close a build (DONE) |
-| W9 | MUST | Record edits |
-| C-FEAS | MUST | Feasibility counts |
-| C-NOISE | MUST | Measure same-input noise first |
-| C-STAT | MUST | Error control that matches the stopping rule |
-| C-EVID | MUST | Evidence ladder |
-| C-INDEP | MUST | Independence and replication |
-| C-EXT | MUST | Outside material |
-| C-DEVICE | MUST | Device claims |
-| C-BUILD | MUST | Fail-closed verdict code |
-| C-EXPLORE | MUST | Exploration is disclosed |
-| C-DISCOVER | MAY | The discovery loop |
-| C-METHCOMP | MUST | Methodology comparison protocol |
-| C-PRIVATE | MUST | People's data and restricted material |
-| C-DESIGN | MUST | Design type and the claim it can carry |
-| C-HOLDOUT | MUST | Decide on one set, judge on another |
-| C-SYNTH | MUST | Generated inputs are looked at |
+| ID | Force | Rule | Holds |
+|---|---|---|---|
+| M6 | MUST | Numbers come from code | always |
+| M7 | MUST | Honest labels | always |
+| M8 | MUST | Failures lead and are kept | always |
+| M10 | MUST | Nothing certifies itself | always |
+| M11 | MUST | Confirmation is fresh | always |
+| M12 | MUST | The record is append-only | always |
+| M13 | MUST | AI provenance, with the review that happened | by material |
+| C-EXT | MUST | Outside material | by material |
+| C-PRIVATE | MUST | People's data and restricted material | by material |
+| C-EXPLORE | MUST | Exploration is disclosed | by material |
+| C-DEVICE | MUST | Device claims | by material |
+| C-DISCOVER | MAY | The discovery loop | exploring |
+| M1 | MUST | Claims can be precisely wrong | claiming |
+| M2 | MUST | Register before observing | claiming |
+| M3 | MUST | Anti-vacuity: the instrument can say the other thing | claiming |
+| M4 | MUST | Real code, named stand-ins | claiming |
+| M5 | MUST | Exact, deterministic verdicts | claiming |
+| M9 | MUST | Observation before interpretation | claiming |
+| M14 | MUST | The simplest rival is an arm | claiming |
+| M15 | MUST | Every line of inquiry ends with a door | claiming |
+| M16 | MUST | Triggered controls are on unless answered | claiming |
+| W1 | MUST | Frame the question | claiming |
+| W2 | MUST | Register | claiming |
+| W3 | SHOULD | Design the smallest discriminating instrument | claiming |
+| W4 | MUST | Build and run | claiming |
+| W5 | SHOULD | Attack | claiming |
+| W6 | MUST | Write the results | claiming |
+| W7 | SHOULD | CI, commit and merge | claiming |
+| W8 | MUST | Close a build (DONE) | claiming |
+| C-FEAS | MUST | Feasibility counts | claiming |
+| C-NOISE | MUST | Measure same-input noise first | claiming |
+| C-STAT | MUST | Error control that matches the stopping rule | claiming |
+| C-EVID | MUST | Evidence ladder | claiming |
+| C-INDEP | MUST | Independence and replication | claiming |
+| C-BUILD | MUST | Fail-closed verdict code | claiming |
+| C-METHCOMP | MUST | Methodology comparison protocol | claiming |
+| C-DESIGN | MUST | Design type and the claim it can carry | claiming |
+| C-HOLDOUT | MUST | Decide on one set, judge on another | claiming |
+| C-SYNTH | MUST | Generated inputs are looked at | claiming |
+| M17 | MUST | One definition per rule | upkeep |
+| M18 | MUST | Change control | upkeep |
+| W9 | MUST | Record edits | upkeep |
 <!-- /excerpt -->
 
 ---
