@@ -27,6 +27,8 @@ nothing. The registration, the results, the ledgers and this folder stay (M8, M1
 
 - Without `--apply` it only rehearses, in a throwaway copy.
 - It refuses, and changes nothing, if a later amendment has changed the canonical files. Restoring would undo that too.
+- It needs a full checkout, and refuses one with files missing. If a check fails afterwards, it puts everything back.
+- The lint comes back as SWAY 1's own file. Later work on SWAY 2's lint stays in the history only.
 - Afterwards, by hand: mark Amendment 7 REFUTED in its results file and in `methodology/METHOD_PREDICTIONS.md`, with the
   reason, and commit. `lint_mutants.py` and `reassign_mutants.py` in `experiments/sway_a7/` test SWAY 2's lint, so they
   stop running.
@@ -37,3 +39,7 @@ copy, it restored the rules and deleted every file that Amendment 7 had added, i
 among them. Superseded, verbatim: "**To put SWAY 1 back in force,** revert the merge commit of Amendment 7. That restores
 these three files together with what changed alongside them: the excerpts in CLAUDE.md and NOTE_TEMPLATE.md, and the lint.
 Amendment 7 then stays in the record, marked REFUTED (M8)."
+
+**Changed later the same day (MC-030).** ChatGPT ran the command in a sparse checkout. It reported a deleted file that had only
+never been there, and left seven changed files behind. While fixing that, Claude found that any later edit to the lint would
+have blocked the way back. Both are fixed, and `sh experiments/sway_a7/restore_tests.sh` covers them (cases K, L and M).
