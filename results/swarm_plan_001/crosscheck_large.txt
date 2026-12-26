@@ -1,0 +1,1 @@
+larger field, walks that agree in targets found and cells visited: 9216 of 9216
