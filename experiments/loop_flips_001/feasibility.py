@@ -68,7 +68,10 @@ for n, (f0, f4) in product((400, 800, 1200), ((0.05, 0.05), (0.10, 0.10), (0.05,
     print(f"   {n:<5} {f0:<17.0%} {f4:<15.0%} {m:<7.2f} {k:<28.2f} {1-m-k:.2f}")
 
 print("   (breakage by loops and by names is taken as independent; if the same questions break under both, less is needed)")
-print(f"   1,200 right answers at 70% right at one loop: {math.ceil(1200 / 0.7):,} questions, about {math.ceil(1200 / 0.7) - 1200} ordinary mistakes")
+enough = {N: sum(pmf(N, 0.7)[1200:]) for N in range(math.ceil(1200 / 0.7), 1800)}  # chance of 1,200 right answers or more
+first, safe = min(enough), min(N for N, p in enough.items() if p >= 0.95)
+print(f"   at 70% right at one loop, {first:,} questions give 1,200 right answers {enough[first]:.0%} of the time, "
+      f"{safe:,} give them {enough[safe]:.0%}")
 
 # The control that must make the effect vanish: which labels may be shuffled? 40 answers broken by four loops only, none by
 # new names only, none repaired. (The first version shuffled A and C. ChatGPT showed that this keeps the effect.)
@@ -96,6 +99,9 @@ print("\n2. The partial check: chance of showing that it catches answers broken 
 for each, pa in product((55, 108, 160), (0.40, 0.50, 0.70)):
     print(f"   {each:<4} of each kind; it catches {pa:.0%} against 70%: {fisher_power(each, each, pa, 0.70):.3f}")
 print("   (108 of each is what 1,200 right answers give at 10% breakage; the 70% rows are false alarms)")
+for shared in (0.01, 0.05, 0.08):
+    left = round(1200 * (0.10 - shared))
+    print(f"   if {shared:.0%} break under both, {left} of each kind are left; 50% against 70%: {fisher_power(left, left, 0.50, 0.70):.3f}")
 
 # 3. The questions and the three checks, on planted answers.
 rng = random.Random(20261226)
@@ -138,7 +144,8 @@ for name, make in kinds.items():
 print("\n4. Layer passes per token:", ", ".join(f"{k} loop{'s' * (k > 1)} {v}" for k, v in PASSES.items()))
 print("   the rival, if every answer had the same length: " + ", ".join(
     f"{PASSES[1] * (1 + r):.0f} when {r:.0%} are tried again" for r in (0, 0.3, 1)) + f"; against {PASSES[4]}")
-print(f"   all three runs of a question: {2 * PASSES[1] + PASSES[4]}, or {(2 * PASSES[1] + PASSES[4]) / PASSES[1]:.1f} times a single one-loop run")
+runs = 3 * PASSES[1] + PASSES[4]
+print(f"   all four runs of a question (A twice, B, C): {runs}, or {runs / PASSES[1]:.1f} times a single one-loop run")
 
 # 5. What one published table implies (arXiv 2612.25599, Inkling-V, 128 questions answered without written reasoning).
 one, three, recovered = 44, 64, 23

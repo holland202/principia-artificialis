@@ -1,4 +1,4 @@
-"""Hand-written mutants of scripts/method_lint.py check_floors (C-BUILD, Amendment 7 D8).
+"""Hand-written mutants of scripts/method_lint.py check_floors and check_text (C-BUILD, Amendment 7 D8, MC-029).
 
 Each mutant must make the lint self-test miss a planted defect. Exit 0 only if every mutant is killed.
 Run: python experiments/sway_a7/lint_mutants.py
@@ -24,7 +24,13 @@ M = [
  ("recorded floors not compared", 'if DECIDED_FLOORS.get(rid) != floor:', 'if False:'),
  ("moves out of the gate allowed", 'if DECIDED_FLOORS.get(rid) != floor:', 'if DECIDED_FLOORS.get(rid) != floor and DECIDED_FLOORS.get(rid) != "claiming":'),
  ("moves into by material allowed", 'if DECIDED_FLOORS.get(rid) != floor:', 'if DECIDED_FLOORS.get(rid) != floor and floor != "by material":'),
- ("bending sentence not checked", 'if BENDS not in norm(text["CONTROLS.md"]):', 'if False:'),
+ ("bending sentence not checked", 'if BENDS not in norm(rule_text(text["CONTROLS.md"], "C-DISCOVER")):', 'if False:'),
+ ("bending sentence sought in the file", 'if BENDS not in norm(rule_text(text["CONTROLS.md"], "C-DISCOVER")):',
+  'if BENDS not in norm(text["CONTROLS.md"]):'),
+ ("a rule's text runs on to the end", 'if own and (m or line.startswith("#")):', 'if False:'),
+ ("comments not reported", 'if "<!--" in MARKER.sub("", line):', 'if False:'),
+ ("changed text not reported", 'if now != recorded:', 'if False:'),
+ ("text check never called", '    errs += check_text(text)\n', ''),
  ("check never called", '    errs += check_floors(text, defs)\n', ''),
  ("Amendment 6 rows skipped again", '"A5", "A6", "A7"}', '"A5", "A7"}'),
 ]

@@ -15,7 +15,7 @@ The question is whether SWAY 2 deserves to replace SWAY 1. It is not to show tha
 | A scorer qualified | nobody yet |
 | Studies scored | 0 of 30 |
 | Slips, reverse slips | 0, 0 |
-| Checks of the build by someone other than Claude | none since the merge |
+| Checks of the build by someone other than Claude | three, by ChatGPT on 2026-12-26; not blind. See below |
 
 ## Who, and what they had already seen
 
@@ -75,6 +75,13 @@ codes (W5).
 
 | Date | Who | Which check | Commit | Outcome |
 |---|---|---|---|---|
+| 2026-12-26 | ChatGPT (OpenAI GPT-6.2) | 1, the floors | `610b2f2` | the definitions, the index, the floors and the excerpt agree for all 42 rules |
+| 2026-12-26 | ChatGPT (OpenAI GPT-6.2) | 2, the way back | `610b2f2` | in a full checkout it works and keeps the record. In an incomplete one it reported a deletion that did not happen and left changes behind. Fixed (MC-030) |
+| 2026-12-26 | ChatGPT (OpenAI GPT-6.2) | 3, an attack | `610b2f2` | two weakenings that the lint did not report. Fixed (MC-029) |
+
+Its [report](https://github.com/holland202/principia-artificialis/issues/293#issuecomment-8087095647) has the commands and exit
+codes. Claude reproduced both findings before fixing them. These are defects in the guards. None is a slip: no result, merge or
+use rested on them. No rule text has changed since the trial began, and the lint now reports it if one does.
 
 ## Studies
 

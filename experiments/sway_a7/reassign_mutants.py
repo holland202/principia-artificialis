@@ -51,12 +51,12 @@ for rid, force, title, now in index:
         if any(e.startswith(("EXCERPT", "INDEX")) or "the floors table says" in e for e in errs):
             print(f"COULD NOT RUN: the move of {rid} to {to} was not consistent: {errs[:2]}")
             sys.exit(2)
-        if errs:
+        if any(e.startswith("FLOOR") for e in errs):  # not TEXT: that one reports every change, whatever it is (MC-029)
             caught += 1
         else:
             survived.append((rid, now, to))
 print(f"consistent moves tried {caught + len(survived)} ({len(index)} rules, {len(floors) - 1} other floors each)")
-print(f"reported by the lint {caught}, not noticed {len(survived)}")
+print(f"reported by the lint's floor checks {caught}, not noticed {len(survived)}")
 if survived:
     left = sorted({r for r, now, to in survived if now == "claiming" and to in ("exploring", "upkeep")})
     print(f"rules that could leave the gate unseen: {', '.join(left) or 'none'}")
