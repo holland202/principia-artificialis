@@ -20,7 +20,7 @@ from fer import movement, noisy  # noqa: E402
 
 WORDS, STEPS, PAIRS, SEEDS, LEVELS, FORMS, TIE = 50, 15, 400, range(10), (0, 0.03, 0.1, 0.3), ("sudden", "slow"), 1e-9
 SCORES = ("F", "without", "movement", "ending")
-RECORDED = None
+RECORDED = "96155365dff3da6349e456c1da16721729f0dd9a9c5f58159425ff6fe524c450"  # 4 of 5; W2 is REFUTED and kept
 
 
 def state(alternative, main, share):
