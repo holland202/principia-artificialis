@@ -12,7 +12,11 @@ and [CONTROLS.md](../CONTROLS.md).
 - normative prose, read and added by hand. Its line column says `prose`, and the coverage check cannot
   see a prose rule that was missed;
 - `A3-Dn` rows for rules that Amendment 3's decisions introduced, `A4-Dn` rows for Amendment 4's, and
-  `A5-Dn` rows for Amendment 5's, and `A6-Dn` rows for Amendment 6's.
+  `A5-Dn` rows for Amendment 5's, `A6-Dn` rows for Amendment 6's, and `A7-Dn` rows for Amendment 7's.
+
+**Correction, 2026-12-25 (Amendment 7, F1).** The first paragraph says this file shows that the consolidation silently
+dropped nothing. It had dropped one normative sentence, the one that says what may bend. That sentence now has a row,
+SWAY-P10. Rows SWAY-005 to SWAY-008 (the floors) stay as they were filed; METHOD.md now opens with the floors.
 
 **Hash:** the first 10 hex digits of the sha256 of the item's whitespace-normalized text.
 
@@ -110,6 +114,7 @@ disposition by hand. That is self-tested. Human review: direction only. Responsi
 | SWAY-P07 | METHOD_SWAY.md@4c7518a | prose | `94bfcd6290` | Research is different: a claim can be settled (promoted or refuted), but a note always ends with an open door. DONE applies to builds and instruments, never to a line of inquiry. | RULE | M15, W8 |
 | SWAY-P08 | METHOD_SWAY.md@4c7518a | prose | `44883de580` | Following the method's own rule, a tool is adopted only after it catches a real defect in this estate on a canopy trial. | RULE | M18 |
 | SWAY-P09 | METHOD_SWAY.md@4c7518a | prose | `61e2e74924` | Status labels (extended, not replaced): EXPLORATORY, then Speculative, Draft, Draft verified reference code, Verified, REFUTED (kept). | VOCAB | VOCAB |
+| SWAY-P10 | METHOD_SWAY.md@4c7518a | prose | `900bebc3e4` | That is the whole rigid part. Everything else may bend. | RULE | M6, M7, M8, M10, M11, M12, C-DISCOVER |
 | A1-001 | METHOD_SWAY_AMENDMENT_1.md@4c7518a | 21 | `5432a17925` | / A registered design could not run: 0 of 2,200 HDFS blocks had ≥ 3 lines / veritas-com… | RECORD | - |
 | A1-002 | METHOD_SWAY_AMENDMENT_1.md@4c7518a | 22 | `ece5821b88` | / A safety prediction's vacuity guard could never be reached: the gate DEFERs every mod… | RECORD | - |
 | A1-003 | METHOD_SWAY_AMENDMENT_1.md@4c7518a | 23 | `c01f87381e` | / A prediction printed FAILED at exactly its bound: `8/20 − 7/20 = 0.050000000000000044… | RECORD | - |
@@ -328,3 +333,9 @@ disposition by hand. That is self-tested. Human review: direction only. Responsi
 | A6-D2 | METHOD_SWAY_AMENDMENT_6.md@47c321d | decision | `e48c35ef6a` | Accuracy, false-positive, false-negative or rate claims are judged only on blind cases sealed before the run; author-written cases support conformance only. | RULE | C-HOLDOUT |
 | A6-D3 | METHOD_SWAY_AMENDMENT_6.md@47c321d | decision | `ba7320d86d` | A live outside source records its retrieval time and is re-fetched before a merge more than 72 hours later; changes are appended. | RULE | C-EXT |
 | A6-D4 | METHOD_SWAY_AMENDMENT_6.md@47c321d | decision | `23f98f094e` | A review lists what it inspected; one that opened nothing is DESCRIPTION-ONLY and is not cited as a review; an AI review names its model. | RULE | W5 |
+| A7-D2 | METHOD_SWAY_AMENDMENT_7.md@8fa8da5 | decision | `8c8394e7c4` | The base is the founding six invariants: they hold always, exploring included. | RULE | M6, M7, M8, M10, M11, M12 |
+| A7-D3 | METHOD_SWAY_AMENDMENT_7.md@8fa8da5 | decision | `30d28999c6` | Provenance, outside text and people's data rules follow the material, registration or not. | RULE | M13, C-EXT, C-PRIVATE |
+| A7-D4 | METHOD_SWAY_AMENDMENT_7.md@8fa8da5 | decision | `b7ad5f0ade` | Exploring is a path with no steps and no registration; moves that feed a claim are logged. | RULE | C-DISCOVER, C-EXPLORE |
+| A7-D5 | METHOD_SWAY_AMENDMENT_7.md@8fa8da5 | decision | `318317d226` | Any technique from any field may be used while exploring; none is required or needs approval. | RULE | C-DISCOVER |
+| A7-D6 | METHOD_SWAY_AMENDMENT_7.md@8fa8da5 | decision | `8d1cd733b3` | Headroom: the baseline runs first, and a target larger than the change still possible is unreachable, not a test. | RULE | C-FEAS |
+| A7-D7 | METHOD_SWAY_AMENDMENT_7.md@8fa8da5 | decision | `c572967246` | The other M rules, W1-W8 and the remaining controls hold when a result is stated as true or a build is called working. | RULE | M1, M2, M3, M4, M5, M9, M14, M15, M16, W1, W2, W3, W4, W5, W6, W7, W8 |

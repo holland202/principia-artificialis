@@ -25,6 +25,8 @@ Structural checks (each violation prints one line with its code):
   SCORER      a scored prediction about the method names no scorer (Amendment 5 D4)
   LEDGER      a prediction row has an outcome outside the vocabulary
   CHALLENGE   a challenge row has a bad date, source class or disposition, or a DECLINED row gives no reason
+  FLOOR       a rule has no floor, two floors, or a different floor in the index and the floors table, or the base is
+              no longer the founding six (Amendment 7 D8)
 
 Limits: it cannot see a rule restated in other words without its ID, and coverage sees list items and
 table rows only (prose is inventoried by hand).
@@ -60,7 +62,9 @@ SOURCES = {  # key: (kind, location)
     "EF": ("file", "methodology/record/skills/experiment-first.SKILL.md"),
     "PRW": ("file", "methodology/record/skills/prereg-research-workflow.SKILL.md"),
 }
-REF_KEYS = set(SOURCES) | {"A3", "A4", "A5"}  # rules introduced by Amendments 3, 4 and 5 themselves
+REF_KEYS = set(SOURCES) | {"A3", "A4", "A5", "A6", "A7"}  # rules introduced by the amendments themselves
+HOLDS = {"always", "by material", "exploring", "claiming", "upkeep"}  # the floors (Amendment 7 D1)
+FOUNDING_BASE = {"M6", "M7", "M8", "M10", "M11", "M12"}  # METHOD_SWAY.md's six invariants (Amendment 7 D2)
 EXPECTED_COUNTS = {"SWAY": 61, "A1": 22, "A2": 37, "TEMPLATE": 3, "CLAUDE": 43, "EF": 14, "PRW": 52}
 
 DEF = re.compile(r"^\s*- \*\*([A-Z][A-Z0-9-]*\d*|C-[A-Z]+)\*\* · (MUST|SHOULD|MAY) · \*\*(.+?)\*\*")
@@ -184,6 +188,35 @@ def check_ledgers(text, today):
     return errs
 
 
+def check_floors(text, defs):
+    """Amendment 7 D8: every rule holds on exactly one floor, and the base cannot shrink or grow unseen."""
+    errs, by_index, by_table = [], {}, {}
+    for row in table_rows(block(text["METHOD.md"], "index") or ""):
+        if len(row) < 4 or row[3] not in HOLDS:
+            errs.append(f"FLOOR {row[0] if row else '?'}: the index names no valid floor")
+            continue
+        by_index[row[0]] = row[3]
+    rows = table_rows(block(text["METHOD.md"], "floors") or "")
+    if not rows:
+        errs.append("MISSING METHOD.md floors block")
+    for row in rows:
+        m = re.match(r"`([^`]+)`", row[2]) if len(row) >= 4 else None
+        if not m or m.group(1) not in HOLDS:
+            errs.append(f"FLOOR row '{row[0] if row else '?'}' names no valid floor")
+            continue
+        for rid in [x.strip() for x in row[3].split(",") if x.strip()]:
+            if rid in by_table:
+                errs.append(f"FLOOR {rid} is listed on two floors: {by_table[rid]} and {m.group(1)}")
+            by_table[rid] = m.group(1)
+    for rid in sorted(set(defs) | set(by_table)):
+        if by_table.get(rid) != by_index.get(rid):
+            errs.append(f"FLOOR {rid}: the floors table says {by_table.get(rid)}, the index says {by_index.get(rid)}")
+    base = {rid for rid, floor in by_index.items() if floor == "always"}
+    if base != FOUNDING_BASE:
+        errs.append(f"FLOOR the base is {', '.join(sorted(base))}; the founding six are {', '.join(sorted(FOUNDING_BASE))}")
+    return errs
+
+
 def challenge_tally(text):
     body = block(text.get(CHALLENGES, ""), "challenges", kind="ledger") or ""
     tally = {c: 0 for c in sorted(SOURCE_CLASSES)}
@@ -238,6 +271,8 @@ def check(text, raw, today=None):
         for rid in defs:
             if rid not in seen:
                 errs.append(f"INDEX {rid} is defined but not indexed")
+
+    errs += check_floors(text, defs)
 
     trig = block(text["METHOD.md"], "triggers")
     if trig is None:
@@ -430,6 +465,26 @@ def plant(text, raw, kind):
     elif kind == "EMPTY_LEDGER":
         t[PREDICTIONS] = re.sub(r"(<!-- ledger:predictions -->\n).*?(\n<!-- /ledger:predictions -->)",
                                 r"\1| ID | x |\n|---|---|\2", t[PREDICTIONS], flags=re.S)
+    elif kind == "FLOOR_BLANK":
+        t["METHOD.md"] = t["METHOD.md"].replace("| M8 | MUST | Failures lead and are kept | always |",
+                                                "| M8 | MUST | Failures lead and are kept | |")
+    elif kind == "FLOOR_ROW":
+        t["METHOD.md"] = t["METHOD.md"].replace("| `claiming`: a result", "| `sometimes`: a result")
+    elif kind == "FLOOR_TWICE":
+        t["METHOD.md"] = t["METHOD.md"].replace("| M17, M18, W9 |", "| M6, M17, M18, W9 |")
+    elif kind == "FLOOR_MISMATCH":
+        t["METHOD.md"] = t["METHOD.md"].replace("| Honest labels | always |", "| Honest labels | claiming |")
+    elif kind == "FLOOR_BASE":  # moved in both places, so only the founding six can show it: the 2026-10-03 drop
+        t["METHOD.md"] = t["METHOD.md"].replace("| Honest labels | always |", "| Honest labels | claiming |").replace(
+            "| M6, M7, M8, M10, M11, M12 |", "| M6, M8, M10, M11, M12 |").replace("| M1, M2, M3,", "| M7, M1, M2, M3,")
+    elif kind == "FLOOR_GROW":  # the base gains a rule in both places: SWAY stiffens
+        t["METHOD.md"] = t["METHOD.md"].replace("| Register before observing | claiming |",
+                                                "| Register before observing | always |").replace(
+            "| M6, M7, M8, M10, M11, M12 |", "| M2, M6, M7, M8, M10, M11, M12 |").replace("| M1, M2, M3,", "| M1, M3,")
+    elif kind == "NO_FLOORS":
+        t["METHOD.md"] = t["METHOD.md"].replace("<!-- canonical:floors -->", "<!-- floors -->")
+    elif kind == "A6_HOME":
+        t[INVENTORY] = re.sub(r"(\| A6-D1 \|.*\| RULE \| )C-BUILD \|", r"\1C-NOPE |", t[INVENTORY], count=1)
     elif kind == "EMPTY":
         t["CONTROLS.md"] = "\n".join(x for x in t["CONTROLS.md"].split("\n") if not DEF.match(x))
     return t, r
@@ -443,7 +498,15 @@ CLASSES = [("DUP", "DUP"), ("PLACE", "PLACE"), ("INDEX", "INDEX"), ("TRIGGER", "
            ("P_OVERDUE", "OVERDUE"), ("P_NODATE", "WINDOW"), ("P_NOSCORER", "SCORER"),
            ("P_UNKNOWN", "LEDGER"), ("C_OVERDUE", "OVERDUE"), ("C_CLASS", "CHALLENGE"),
            ("C_DECLINED", "CHALLENGE"), ("NO_PREDICTIONS", "MISSING"), ("NO_CHALLENGES", "MISSING"),
-           ("EMPTY_LEDGER", "MISSING")]  # (planted defect, code that must report it)
+           ("EMPTY_LEDGER", "MISSING"),
+           # Amendment 7
+           ("FLOOR_BLANK", "FLOOR M8: the index names no valid floor"),
+           ("FLOOR_ROW", "FLOOR row '**Gate**' names no valid floor"),
+           ("FLOOR_TWICE", "FLOOR M6 is listed on two floors"),
+           ("FLOOR_MISMATCH", "FLOOR M7: the floors table says always, the index says claiming"),
+           ("FLOOR_BASE", "FLOOR the base is"), ("FLOOR_GROW", "FLOOR the base is"),
+           ("NO_FLOORS", "MISSING METHOD.md floors block"),
+           ("A6_HOME", "HOME A6-D1")]  # (planted defect, code that must report it)
 
 
 def selftest():

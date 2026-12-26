@@ -46,8 +46,9 @@
 > **Status labels.** Every note carries its own label: `Speculative`, `Draft`, `Draft, verified reference
 > code`, `Verified` or `REFUTED (kept)`. **RESEARCH HYPOTHESIS** is the default for anything about AI.
 > **NOT A PRODUCT.** The working method is [METHOD.md](METHOD.md): SWAY, consolidated by
-> [Amendment 3](METHOD_SWAY_AMENDMENT_3.md) (2026-10-03), with [WORKFLOW.md](WORKFLOW.md) and
-> [CONTROLS.md](CONTROLS.md). It is adopted, not validated. The full label list is METHOD.md's
+> [Amendment 3](METHOD_SWAY_AMENDMENT_3.md) (2026-10-03) and restructured by
+> [Amendment 7](METHOD_SWAY_AMENDMENT_7.md) (2026-12-25): free while exploring, strict where something is claimed. It comes
+> with [WORKFLOW.md](WORKFLOW.md) and [CONTROLS.md](CONTROLS.md). It is adopted, not validated. The full label list is METHOD.md's
 > vocabulary map.
 
 **Historical headline (recorded audit, `python scripts/check_numbers.py`, 2026-09-30; not rerun for this correction):** of 216 measured numbers written in

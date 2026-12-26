@@ -1,8 +1,34 @@
-# METHOD: how research and builds are done in this estate (SWAY, consolidated)
+# METHOD: how research and builds are done in this estate (SWAY 2)
 
-**Status:** ADOPTED 2026-10-03 by [Amendment 3](METHOD_SWAY_AMENDMENT_3.md), registered at `0c634a1`.
-Chad Holland delegated the adoption; the human review level is direction only. It is **not
-validated** as better than the texts it consolidates: P6 and P7 are open.
+**Status:** SWAY 2, by [Amendment 7](METHOD_SWAY_AMENDMENT_7.md), registered at `8fa8da5`. It is in force on `main` once
+Chad Holland merges its pull request. The human review level is direction only. It is **not validated** as better in use:
+A7-P6 is open. So are P6 and P7 of [Amendment 3](METHOD_SWAY_AMENDMENT_3.md), which consolidated the rules on 2026-10-03.
+The version before this one is kept whole in
+[methodology/record/archive/sway_1_2026-12-25/](methodology/record/archive/sway_1_2026-12-25/).
+
+## How SWAY bends
+
+**SWAY never stops you from trying something. It limits what you may say afterwards.** The founding text
+([METHOD_SWAY.md](METHOD_SWAY.md)) pictures a tall building: rigid at the base, free to sway at the top, with a damper
+that absorbs the motion. Every rule below holds on one of these floors.
+
+<!-- canonical:floors -->
+| Floor | Bends? | Holds | Rules |
+|---|---|---|---|
+| **Base** | Never | `always`, exploring included | M6, M7, M8, M10, M11, M12 |
+| **By material** | Never | `by material`: wherever AI-made artifacts, outside text or people's data are handled | M13, C-EXT, C-PRIVATE |
+| **Canopy and damper** | Freely | `exploring`: anything may be tried, and moves that feed a claim are logged | C-DISCOVER, C-EXPLORE |
+| **Gate** | As each rule's force allows | `claiming`: a result is stated as true, or a build is called working | M1, M2, M3, M4, M5, M9, M14, M15, M16, W1, W2, W3, W4, W5, W6, W7, W8, C-FEAS, C-NOISE, C-STAT, C-EVID, C-INDEP, C-DEVICE, C-BUILD, C-METHCOMP, C-DESIGN, C-HOLDOUT, C-SYNTH |
+| **Upkeep** | Through M18 only | `upkeep`: the record or the method itself is edited | M17, M18, W9 |
+<!-- /canonical:floors -->
+
+- **To explore,** you need the base and C-DISCOVER. There is nothing to register and no table to fill in. If a move
+  later feeds a claim, it gets one line in `FORKS.md` (C-EXPLORE).
+- **To claim,** go through the gate: W1–W8 in [WORKFLOW.md](WORKFLOW.md), with fresh evidence (M11).
+- **If a gate rule does not fit the problem,** do the work anyway and label it honestly (M7). A broken MUST blocks the
+  promotion. It does not block the work.
+
+## This file and the others
 
 **This file is canonical.** Every rule is defined once, under its ID: here (M), in
 [WORKFLOW.md](WORKFLOW.md) (W), or in [CONTROLS.md](CONTROLS.md) (C-).
@@ -17,11 +43,11 @@ validated** as better than the texts it consolidates: P6 and P7 are open.
 **Provenance:** AI participation → human validation → human editing/curation → human responsibility.
 - **AI participation:** Claude (Anthropic, Opus 5.5) consolidated this text from METHOD_SWAY.md,
   Amendments 1–2, NOTE_TEMPLATE.md, CLAUDE.md and two skills. Suggestions from ChatGPT (OpenAI) were
-  evaluated in Amendment 3.
+  evaluated in Amendment 3. Claude (Anthropic, Opus 5.6) restructured it by floors in Amendment 7.
 - **Human review:** direction only.
 - **Responsibility:** Chad Holland.
 
-The method's authors are Chad Edward Holland, with Claude (Anthropic, Opus 5.5). *Vincit Omnia
+The method's authors are Chad Edward Holland, with Claude (Anthropic, Opus 5.5 and Opus 5.6). *Vincit Omnia
 Veritas.*
 
 ## Force
@@ -37,55 +63,124 @@ Every rule names its source: the incident or text that put it there.
 ## Rules at a glance
 
 <!-- canonical:index -->
-| ID | Force | Rule |
-|---|---|---|
-| M1 | MUST | Claims can be precisely wrong |
-| M2 | MUST | Register before observing |
-| M3 | MUST | Anti-vacuity: the instrument can say the other thing |
-| M4 | MUST | Real code, named stand-ins |
-| M5 | MUST | Exact, deterministic verdicts |
-| M6 | MUST | Numbers come from code |
-| M7 | MUST | Honest labels |
-| M8 | MUST | Failures lead and are kept |
-| M9 | MUST | Observation before interpretation |
-| M10 | MUST | Nothing certifies itself |
-| M11 | MUST | Confirmation is fresh |
-| M12 | MUST | The record is append-only |
-| M13 | MUST | AI provenance, with the review that happened |
-| M14 | MUST | The simplest rival is an arm |
-| M15 | MUST | Every line of inquiry ends with a door |
-| M16 | MUST | Triggered controls are on unless answered |
-| M17 | MUST | One definition per rule |
-| M18 | MUST | Change control |
-| W1 | MUST | Frame the question |
-| W2 | MUST | Register |
-| W3 | SHOULD | Design the smallest discriminating instrument |
-| W4 | MUST | Build and run |
-| W5 | SHOULD | Attack |
-| W6 | MUST | Write the results |
-| W7 | SHOULD | CI, commit and merge |
-| W8 | MUST | Close a build (DONE) |
-| W9 | MUST | Record edits |
-| C-FEAS | MUST | Feasibility counts |
-| C-NOISE | MUST | Measure same-input noise first |
-| C-STAT | MUST | Error control that matches the stopping rule |
-| C-EVID | MUST | Evidence ladder |
-| C-INDEP | MUST | Independence and replication |
-| C-EXT | MUST | Outside material |
-| C-DEVICE | MUST | Device claims |
-| C-BUILD | MUST | Fail-closed verdict code |
-| C-EXPLORE | MUST | Exploration is disclosed |
-| C-DISCOVER | MAY | The discovery loop |
-| C-METHCOMP | MUST | Methodology comparison protocol |
-| C-PRIVATE | MUST | People's data and restricted material |
-| C-DESIGN | MUST | Design type and the claim it can carry |
-| C-HOLDOUT | MUST | Decide on one set, judge on another |
-| C-SYNTH | MUST | Generated inputs are looked at |
+| ID | Force | Rule | Holds |
+|---|---|---|---|
+| M6 | MUST | Numbers come from code | always |
+| M7 | MUST | Honest labels | always |
+| M8 | MUST | Failures lead and are kept | always |
+| M10 | MUST | Nothing certifies itself | always |
+| M11 | MUST | Confirmation is fresh | always |
+| M12 | MUST | The record is append-only | always |
+| M13 | MUST | AI provenance, with the review that happened | by material |
+| C-EXT | MUST | Outside material | by material |
+| C-PRIVATE | MUST | People's data and restricted material | by material |
+| C-DISCOVER | MAY | The discovery loop | exploring |
+| C-EXPLORE | MUST | Exploration is disclosed | exploring |
+| M1 | MUST | Claims can be precisely wrong | claiming |
+| M2 | MUST | Register before observing | claiming |
+| M3 | MUST | Anti-vacuity: the instrument can say the other thing | claiming |
+| M4 | MUST | Real code, named stand-ins | claiming |
+| M5 | MUST | Exact, deterministic verdicts | claiming |
+| M9 | MUST | Observation before interpretation | claiming |
+| M14 | MUST | The simplest rival is an arm | claiming |
+| M15 | MUST | Every line of inquiry ends with a door | claiming |
+| M16 | MUST | Triggered controls are on unless answered | claiming |
+| W1 | MUST | Frame the question | claiming |
+| W2 | MUST | Register | claiming |
+| W3 | SHOULD | Design the smallest discriminating instrument | claiming |
+| W4 | MUST | Build and run | claiming |
+| W5 | SHOULD | Attack | claiming |
+| W6 | MUST | Write the results | claiming |
+| W7 | SHOULD | CI, commit and merge | claiming |
+| W8 | MUST | Close a build (DONE) | claiming |
+| C-FEAS | MUST | Feasibility counts | claiming |
+| C-NOISE | MUST | Measure same-input noise first | claiming |
+| C-STAT | MUST | Error control that matches the stopping rule | claiming |
+| C-EVID | MUST | Evidence ladder | claiming |
+| C-INDEP | MUST | Independence and replication | claiming |
+| C-DEVICE | MUST | Device claims | claiming |
+| C-BUILD | MUST | Fail-closed verdict code | claiming |
+| C-METHCOMP | MUST | Methodology comparison protocol | claiming |
+| C-DESIGN | MUST | Design type and the claim it can carry | claiming |
+| C-HOLDOUT | MUST | Decide on one set, judge on another | claiming |
+| C-SYNTH | MUST | Generated inputs are looked at | claiming |
+| M17 | MUST | One definition per rule | upkeep |
+| M18 | MUST | Change control | upkeep |
+| W9 | MUST | Record edits | upkeep |
 <!-- /canonical:index -->
 
 A C- control is a MUST only when its trigger (§3) fires.
 
-## 1. Core rules
+## 1. Core rules, by floor
+
+### Base: always
+
+- **M6** · MUST · **Numbers come from code.**
+  - Every number in prose is pasted from the output of code in the repository, never paraphrased or
+    typed from memory.
+  - Reading a file is not running it: run, paste, then claim.
+  - A claim with no code that prints its numbers is labelled `Speculative`, with the experiment
+    described so that someone else can build it.
+
+  *Source: SWAY invariant 1; NOTE_TEMPLATE.md "Reference code"; CLAUDE.md rule 5 and house rules.*
+- **M7** · MUST · **Honest labels.**
+  - Each claim states its mathematical, implementation and empirical validity separately. A pass on
+    one axis is never reported on another.
+  - A model, simulation or constructed-input result is `NOT RUN` on the empirical axis.
+  - Results state the environment they ran in. Every other environment, including the S25, is
+    `NOT VALIDATED` there.
+  - `EXPLORATORY` output is never cited as a finding.
+  - A promoted note starts at `Draft`, never higher, and no label is raised beyond its evidence.
+
+  *Source: Amendment 1 item 6 (sovereign-veritas issue #4 B1/B10); SWAY invariant 5 and elevator;
+  prereg skill §7; Amendment 3 D4.*
+- **M8** · MUST · **Failures lead and are kept.**
+  - A registered prediction that did not hold stays in the record, marked, with what it taught.
+  - Nothing is deleted or reworded to make a claim look better, and a refuted note is never deleted.
+  - Results documents open with what went wrong.
+
+  *Source: SWAY invariant 2; NOTE_TEMPLATE.md; CLAUDE.md rules 4 and 7 and house rules.*
+- **M10** · MUST · **Nothing certifies itself.**
+  - A verdict above `UNVERIFIED` needs an input the system under test cannot write. A hash-valid
+    manifest written by the system proves integrity, not truth.
+  - An AI's design, code, interpretation or attack on its own work is **self-tested**, and is labelled
+    so.
+  - Two sessions of the same AI are not independent unless provenance shows it.
+  - Independence needs a different person, or a separately labelled reviewer that has not seen the
+    build. A model from the same vendor is labelled same-vendor.
+
+  *Source: SWAY invariant 3 and build rule 3; Amendment 2 item 12 (the A/B and V15 sessions; the V14
+  reviewer replaced by the same model).*
+- **M11** · MUST · **Confirmation is fresh.** Evidence that confirms a claim is produced after the
+  claim is registered, and was not used to shape it:
+  - for data, a split sealed (and hashed) before exploration;
+  - for code and devices, a fresh run after registration.
+
+  *Source: SWAY invariant 4 and elevator.*
+- **M12** · MUST · **The record is append-only.**
+  - Results, corrections and provenance are appended and dated.
+  - History, timestamps, tags and registrations are never rewritten.
+  - Merges keep the order in which registration came before the run: merge commits, never squash.
+  - Earlier or duplicate work is preserved and referenced, by an archive tag if needed, not hidden.
+
+  *Source: SWAY invariant 6; prereg skill §3, §5, §6; experiment-first step 10; the A/B archive.*
+
+### By material
+
+- **M13** · MUST · **AI provenance, with the review that happened.** Every artifact that AI materially
+  helped produce:
+  - states the chain AI participation → human validation → human editing/curation → human
+    responsibility;
+  - names the model;
+  - states the one human review level that actually happened (line-by-line, outcome review or
+    direction only), never rounded up.
+
+  Human review of AI-assisted material is not validation of its claims. Credit goes to specific,
+  identifiable contributions, AI contributors included, by model name.
+  *Source: Amendment 2 item 13 (the "Dependent Evidence" drafter misattribution); NOTE_TEMPLATE.md and
+  CLAUDE.md credit rules; prereg skill §6.*
+
+### Gate: claiming
 
 - **M1** · MUST · **Claims can be precisely wrong.** Every claim is stated so that an observation
   could refute it. If nothing could, it is not yet a claim: sharpen it until something could.
@@ -126,73 +221,12 @@ A C- control is a MUST only when its trigger (§3) fires.
 
   *Source: Amendment 1 item 3 (C006b P3: `8/20 − 7/20 = 0.050000000000000044`); SWAY build rule 5;
   prereg skill §3.*
-- **M6** · MUST · **Numbers come from code.**
-  - Every number in prose is pasted from the output of code in the repository, never paraphrased or
-    typed from memory.
-  - Reading a file is not running it: run, paste, then claim.
-  - A claim with no code that prints its numbers is labelled `Speculative`, with the experiment
-    described so that someone else can build it.
-
-  *Source: SWAY invariant 1; NOTE_TEMPLATE.md "Reference code"; CLAUDE.md rule 5 and house rules.*
-- **M7** · MUST · **Honest labels.**
-  - Each claim states its mathematical, implementation and empirical validity separately. A pass on
-    one axis is never reported on another.
-  - A model, simulation or constructed-input result is `NOT RUN` on the empirical axis.
-  - Results state the environment they ran in. Every other environment, including the S25, is
-    `NOT VALIDATED` there.
-  - `EXPLORATORY` output is never cited as a finding.
-  - A promoted note starts at `Draft`, never higher, and no label is raised beyond its evidence.
-
-  *Source: Amendment 1 item 6 (sovereign-veritas issue #4 B1/B10); SWAY invariant 5 and elevator;
-  prereg skill §7; Amendment 3 D4.*
-- **M8** · MUST · **Failures lead and are kept.**
-  - A registered prediction that did not hold stays in the record, marked, with what it taught.
-  - Nothing is deleted or reworded to make a claim look better, and a refuted note is never deleted.
-  - Results documents open with what went wrong.
-
-  *Source: SWAY invariant 2; NOTE_TEMPLATE.md; CLAUDE.md rules 4 and 7 and house rules.*
 - **M9** · MUST · **Observation before interpretation.**
   - Results give the raw observation before any explanation.
   - Explanations cite the code or specification lines they rest on, and are marked as interpretation.
   - A prediction that held is not evidence that the system is valid.
 
   *Source: experiment-first steps 6–7; prereg skill §4.*
-- **M10** · MUST · **Nothing certifies itself.**
-  - A verdict above `UNVERIFIED` needs an input the system under test cannot write. A hash-valid
-    manifest written by the system proves integrity, not truth.
-  - An AI's design, code, interpretation or attack on its own work is **self-tested**, and is labelled
-    so.
-  - Two sessions of the same AI are not independent unless provenance shows it.
-  - Independence needs a different person, or a separately labelled reviewer that has not seen the
-    build. A model from the same vendor is labelled same-vendor.
-
-  *Source: SWAY invariant 3 and build rule 3; Amendment 2 item 12 (the A/B and V15 sessions; the V14
-  reviewer replaced by the same model).*
-- **M11** · MUST · **Confirmation is fresh.** Evidence that confirms a claim is produced after the
-  claim is registered, and was not used to shape it:
-  - for data, a split sealed (and hashed) before exploration;
-  - for code and devices, a fresh run after registration.
-
-  *Source: SWAY invariant 4 and elevator.*
-- **M12** · MUST · **The record is append-only.**
-  - Results, corrections and provenance are appended and dated.
-  - History, timestamps, tags and registrations are never rewritten.
-  - Merges keep the order in which registration came before the run: merge commits, never squash.
-  - Earlier or duplicate work is preserved and referenced, by an archive tag if needed, not hidden.
-
-  *Source: SWAY invariant 6; prereg skill §3, §5, §6; experiment-first step 10; the A/B archive.*
-- **M13** · MUST · **AI provenance, with the review that happened.** Every artifact that AI materially
-  helped produce:
-  - states the chain AI participation → human validation → human editing/curation → human
-    responsibility;
-  - names the model;
-  - states the one human review level that actually happened (line-by-line, outcome review or
-    direction only), never rounded up.
-
-  Human review of AI-assisted material is not validation of its claims. Credit goes to specific,
-  identifiable contributions, AI contributors included, by model name.
-  *Source: Amendment 2 item 13 (the "Dependent Evidence" drafter misattribution); NOTE_TEMPLATE.md and
-  CLAUDE.md credit rules; prereg skill §6.*
 - **M14** · MUST · **The simplest rival is an arm.**
   - Every registration names the cheapest mundane explanation or method that could produce the same
     result, and runs it under the same budget.
@@ -210,6 +244,9 @@ A C- control is a MUST only when its trigger (§3) fires.
   - A missed trigger found later is recorded as a deviation.
 
   *Source: Amendment 3 D7; the evidence ladder's "cover each row or state why".*
+
+### Upkeep
+
 - **M17** · MUST · **One definition per rule.** Each normative rule is defined once, under its ID, in
   METHOD.md, WORKFLOW.md or CONTROLS.md. Other texts cite the ID, or carry a verbatim excerpt checked by
   `scripts/method_lint.py`. *Source: Amendment 3 D9 (F4).*
@@ -235,18 +272,18 @@ A C- control is a MUST only when its trigger (§3) fires.
 
 ## 2. The loop
 
-Question → register → build → run → attack → record → review → close. The steps are defined in
-WORKFLOW.md W1–W8. Record edits take the short path, W9.
+Exploring has no steps. A claim goes: question → register → build → run → attack → record → review → close. Those steps
+are defined in WORKFLOW.md W1–W8. Record edits take the short path, W9.
 
 ## 3. Triggered controls
 
 Copy this table into every registration and fill in the last column (M16). The controls are defined
-in CONTROLS.md.
+in CONTROLS.md. C-EXT and C-PRIVATE also hold where there is no registration.
 
 <!-- canonical:triggers -->
 | Trigger | Answer yes if … | Control | Answer (yes / no + reason) |
 |---|---|---|---|
-| Feasibility | the design depends on how many inputs, units or records have some property (real data, logs, corpora, model outputs) | C-FEAS | |
+| Feasibility | the design depends on how many inputs, units or records have some property (real data, logs, corpora, model outputs); or a prediction needs a score to move by a set amount | C-FEAS | |
 | Noise | any arm can give different outputs for the same input (model sampling, nondeterministic hardware, network, timing) | C-NOISE | |
 | Statistics | a claim states a rate, probability, mean or difference estimated from samples | C-STAT | |
 | Evidence | the question is whether a rule or system handles its evidence correctly (freshness, source, provenance of inputs) | C-EVID | |

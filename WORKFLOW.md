@@ -4,7 +4,9 @@ This file is canonical for the W rules. It uses the M rules in [METHOD.md](METHO
 in [CONTROLS.md](CONTROLS.md), and does not restate them. The force words have the meaning METHOD.md
 gives them.
 
-There are two paths:
+There are three paths:
+- **Exploring**: no steps and no registration. The base rules hold, C-DISCOVER says what is free, and moves that
+  feed a claim get one line in `FORKS.md` (C-EXPLORE).
 - **Claims about behaviour or measurements**, in experiments and builds: W1–W8.
 - **Record edits**, in documentation, attribution, lineage and corrections: W9 only.
 
