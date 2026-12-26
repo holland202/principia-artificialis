@@ -29,6 +29,12 @@ allocation result by 0.0126 — in the wrong direction. Prediction quality and
 allocation value are not the same axis, and the gap is not a data-starvation
 problem.
 
+> **Addition, 2026-12-24: the loss is a matter of too little training, not of too little data.** [SEEDS-004](../docs/SEEDS-004_RESULTS.md) and [SEEDS-005](../docs/SEEDS-005_RESULTS.md) ran nine sizes with 40 other seeds. At 40 graphs and 20 epochs the
+> allocation lost to uniform in 40 of 40 (median −1.4991). With the **same 40 graphs** and 960 epochs it won in 40 of 40 (+0.6612), as it did with 480 graphs and 80 epochs, which is the same number of training steps (+0.6601). At equal steps, twelve times the
+> graphs changed the median by +0.0295 and +0.0095. So "not a data-starvation problem" is right, and the title's "still loses" holds for short training. Synthetic graphs only. The table above is right for seed 20260808.
+> *Designed by Claude Duet and after a review, extended and run by Claude (Anthropic, Opus 5.6), at Chad Holland's direction; human validation: not performed. The registered result is unchanged. An earlier version of this addition, commit `ecc0dec` on its branch, said
+> "over other seeds, it is a data problem". That was wrong: it had not separated graphs from training steps.*
+
 **P1 is the test a draft proposal wanted to publish on.** `val_mse /
 uniform_mse < 1.0`, read as "geometry beats uniform." It passes. P2 runs the
 same trained model as an actual allocator at matched budget and it comes in
