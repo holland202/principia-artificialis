@@ -14,7 +14,7 @@ $ python experiments/loop_flips_001/feasibility.py
    1200  5%                10%             1.00    0.00                         0.00
    1200  10%               15%             0.96    0.00                         0.04
    (breakage by loops and by names is taken as independent; if the same questions break under both, less is needed)
-   1,200 right answers at 70% right at one loop: 1,715 questions, about 515 ordinary mistakes
+   at 70% right at one loop, 1,715 questions give 1,200 right answers 52% of the time, 1,759 give them 95%
    shuffle control, chance of still saying MORE: A and C swapped 0.999999; B and C swapped 0.019
 
 2. The partial check: chance of showing that it catches answers broken by loops less often than those broken by names
@@ -28,6 +28,9 @@ $ python experiments/loop_flips_001/feasibility.py
    160  of each kind; it catches 50% against 70%: 0.945
    160  of each kind; it catches 70% against 70%: 0.019
    (108 of each is what 1,200 right answers give at 10% breakage; the 70% rows are false alarms)
+   if 1% break under both, 108 of each kind are left; 50% against 70%: 0.821
+   if 5% break under both, 60 of each kind are left; 50% against 70%: 0.542
+   if 8% break under both, 24 of each kind are left; 50% against 70%: 0.214
 
 3. Questions of the simplest kind: 6380; with exactly one solution: 6380
    planted answers rejected, of 1,000 each      form   sum only   all conditions
@@ -38,7 +41,7 @@ $ python experiments/loop_flips_001/feasibility.py
 
 4. Layer passes per token: 1 loop 52, 2 loops 76, 4 loops 124
    the rival, if every answer had the same length: 52 when 0% are tried again, 68 when 30% are tried again, 104 when 100% are tried again; against 124
-   all three runs of a question: 228, or 4.4 times a single one-loop run
+   all four runs of a question (A twice, B, C): 280, or 5.4 times a single one-loop run
 
 5. Published: 44 right at one loop, 64 at three, 23 recovered. So 3 of 44 right answers broke: 6.8% (95% interval 1.4% to 18.7%)
 exit 0
