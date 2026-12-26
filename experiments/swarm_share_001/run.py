@@ -19,7 +19,7 @@ plan = importlib.util.module_from_spec(spec); spec.loader.exec_module(plan)   # 
 REGISTRATION = '4b8d5929cc0843e7a4e126d34e4a9bcc13c447db'
 BASE = int(REGISTRATION[:7], 16) * 1000
 OUT = HERE.parents[1] / 'results' / 'swarm_share_001'
-RECORDED = None
+RECORDED = (('S1', 'S2', 'S3', 'S4', 'S5', 'S6'), '377d719d944e7aaa356d67e5461c8b275442aed631bbfcf6fce851fa1174e485')
 AHEAD = 0.9
 #            keeps off everybody's marks, smells everybody's finds
 VERSIONS = {'Alone': (0, 0), 'Shares visits': (1, 0), 'Shares finds': (0, 1), 'Shares both': (1, 1)}
