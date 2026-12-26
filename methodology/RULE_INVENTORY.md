@@ -18,6 +18,11 @@ and [CONTROLS.md](../CONTROLS.md).
 dropped nothing. It had dropped one normative sentence, the one that says what may bend. That sentence now has a row,
 SWAY-P10. Rows SWAY-005 to SWAY-008 (the floors) stay as they were filed; METHOD.md now opens with the floors.
 
+**Correction, 2026-12-26 (Amendment 7, final review).** Rows A7-D3 and A7-D7 quote the registration. The canonical text has
+moved on since: C-EXPLORE and C-DEVICE also hold by material, and the gate also opens when confirming work begins and when a
+build is put into use. METHOD.md governs, and the reasons are in
+[the results](../METHOD_SWAY_AMENDMENT_7_RESULTS.md).
+
 **Hash:** the first 10 hex digits of the sha256 of the item's whitespace-normalized text.
 
 **Dispositions:**

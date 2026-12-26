@@ -9,6 +9,10 @@ self-scored** by Claude (Anthropic, Opus 5.6), the author of the amendment (M10)
 - **Added 2026-12-26: something did go wrong, twice.** ChatGPT's two audits exposed two rules that the build had narrowed
   by mistake, C-EXPLORE and C-DEVICE. Claude's comparison could see neither. Both are fixed, and the first weakens P3 and
   P4. See the two audit sections at the end.
+- **Added 2026-12-26, final review: four more things were wrong.** The documented way back to SWAY 1 deleted the record it
+  promised to keep. The gate opened too late, so a guard shipped only to check records needed no failing control. The lint
+  missed 42 of 168 ways to move a rule. The new headroom text let one run serve twice. All four are fixed. P6 is weaker than
+  it looks, and stays as registered. See "Final review" at the end.
 - **One AI did all of it.** It found the failures, wrote the rules, chose the floors, assigned every failure to a floor
   and scored the result. Nobody else has checked any of it.
 - **The result depends on those assignments.** Three are contestable: J-1, J-5 and A4-F2 could be said to have happened
@@ -27,6 +31,8 @@ self-scored** by Claude (Anthropic, Opus 5.6), the author of the amendment (M10)
    failed on their root-relative links when they ended in `.md`. The bytes are unchanged, and a README in that folder
    says how to put them back.
 2. Inventory rows were added for D2–D7. D1, D8 and D9 introduce no rule text, so they have none.
+3. *Added 2026-12-26.* D3's set grew by C-EXPLORE and C-DEVICE. D7's gate now also opens when confirming work begins and
+   when a build is put into use. D6's bullet gained one sentence. Reasons: the two audits and the final review below.
 
 ## Raw output (`results/sway_a7/`)
 
@@ -248,3 +254,146 @@ prose, so it would not have found either mismatch by itself.
 **Scored again on the text at `2441cd1`** (`results/sway_a7/audit_chatgpt_001_at_2441cd1.txt`): no held-out failure is lost
 under any view. One past failure still is on ChatGPT's stages, A3-F3, which SWAY 1 has only by the registered benefit of
 the doubt. A3-F8 is no longer lost. No registered verdict changes.
+
+## Final review before a decision (appended 2026-12-26)
+
+The owner asked for one bounded review before he decides. Claude did it, and Claude wrote SWAY 2, so all of it is
+self-tested (M10). Its inputs from outside:
+- [pa-sway/chatgpt/003](https://github.com/holland202/principia-artificialis/pull/290#issuecomment-8082822911), kept in
+  `docs/external/chatgpt_2026-12-26_sway-a7-audit-3.txt` (sha256 `46e9758094f65b72…`);
+- a source-only review of `5ca144f` by ChatGPT, and a proposal by Grok. The owner relayed both as messages, so they are
+  paraphrased here and not reproduced (C-EXT). Their sha256 begin `191d9de447e81fe8` and `8ae217486e0f67bd`.
+
+### What it found wrong
+
+| # | Finding | Found by | Now |
+|---|---|---|---|
+| R1 | The documented way back to SWAY 1 restored the rules and deleted the record: the registration, the results and the archive | the rehearsal | one command, `restore.py` (`f3ca6f9`), tested in ten cases |
+| R2 | The gate opened too late: when "a result is stated as true, or a build is called working". A guard shipped only to check records needed no failing control, and confirming work could be read as starting at the write-up | ChatGPT: note 003 for the guard, the source-only review for the timing | the gate also opens when confirming work begins and when a build is put into use (`4d53505`) |
+| R3 | The lint missed 42 of 168 consistent moves of a rule to another floor. 17 gate rules, M2 and M3 among them, could have left the gate unseen | `reassign_mutants.py`, asked for by the owner | 0 of 168 missed |
+| R4 | The new headroom text let the run that sizes a target double as the baseline that confirms it | ChatGPT's source-only review | one sentence in C-FEAS |
+| R5 | P6 can hold because nobody looks, and could close about three days after a merge | `p6_review.py` | P6 is unchanged. A [separate plan](METHOD_SWAY_AMENDMENT_7_EVALUATION.md) is registered |
+| R6 | Two of this review's own checks were broken at first. A planted defect in the lint's self-test stopped matching when the gate was reworded, and the mutant runner would then have counted every mutant as killed. The first restore test deleted its own working directory, and three refusals passed for the wrong reason | their own output | both fixed before anything relied on them (`4d53505`, `2e422c0`) |
+
+### 1. The scores, as registered and as they stand
+
+| Who chose the stage and the rule | Failures | SWAY 1 | SWAY 2 as registered (`314631c`) | SWAY 2 now (`4d53505`) | Lost by SWAY 2 now |
+|---|---|---|---|---|---|
+| Claude (the registered comparison) | 37 past | 36 | 37 | 37 | none |
+| Claude (the registered comparison) | 15 held out | 14 | 14 | 14 | none |
+| ChatGPT's stage, Claude's rule | 37 past | 36 | 35 | 36 | A3-F3 |
+| ChatGPT's stage and rule | 37 past | 37 | 36 | 36 | A3-F3 |
+| ChatGPT's stage, Claude's rule | 15 held out | 14 | 13 | 14 | none |
+| ChatGPT's stage and rule | 15 held out | 14 | 14 | 14 | none |
+
+Raw output: `results/sway_a7/run.txt` (registered) and `results/sway_a7/audit_chatgpt_001_final.txt`. No registered verdict
+changes. On the current text `compare.py` gives the registered outcome with the same digest, so Claude's own table could
+not see any of the defects above. Neither table puts SWAY 2 ahead by more than one, and ChatGPT's never puts it ahead.
+
+### 2. The way back
+
+`sh experiments/sway_a7/restore_tests.sh`, in throwaway clones; `main` was not touched. Each line cut to its outcome (whole
+in `results/sway_a7/restore_tests.txt`):
+
+```
+A before any merge, rehearsal: exit 0 (ok) | RESTORABLE
+B after a merge, rehearsal: exit 0 (ok) | RESTORABLE
+C after a merge, --apply: exit 0 (ok) | RESTORED
+D sabotage: the plain revert: exit 1 (ok) | NOT RESTORED
+E later edits elsewhere: exit 0 (ok) | RESTORED
+F a later amendment: must refuse: exit 2 (ok) | COULD NOT RUN
+G an overlapping edit: must refuse: exit 2 (ok) | COULD NOT RUN
+H uncommitted changes: must refuse: exit 2 (ok) | COULD NOT RUN
+I main moved before the merge: exit 0 (ok) | RESTORED
+J squashed instead of merged: exit 0 (ok) | RESTORED
+ALL AS NAMED
+```
+
+On a restored copy, SWAY 1's lint passes in all four modes with the record still there. The dashboard, file-graph and
+document checks pass, and `compare.py` gives its recorded digest. `lint_mutants.py` and `reassign_mutants.py` stop running
+there, because they test SWAY 2's lint. NOT RUN: a real rollback, and anything on the S25.
+
+### 3. P6, judged and left alone
+
+- **Rejection and rollback are precise enough:** one failure that SWAY 1's text would have caught and SWAY 2's does not, and
+  the archived files go back.
+- **Acceptance is not.** P6 counts registrations. Since 2026-12-01, ten in a row took a median of 78.3 hours, so its window
+  could close before most of those studies have results. Nobody is asked to look. Ten clean cases rule out only a slip rate
+  above 0.26 at 95% (`results/sway_a7/p6_review.txt`).
+
+P6 stays open as registered. The [evaluation plan](METHOD_SWAY_AMENDMENT_7_EVALUATION.md) was registered beside it at
+`cdf42f6`, before any use: 30 finished studies, a scorer who first has to find planted slips, one slip to reject, and
+`NOT EVALUATED` instead of a pass when too little was scored.
+
+### 4. What the lint can see
+
+It now holds the recorded floor of every rule, so any of the 168 consistent moves is reported. It also reports it if the
+sentence "None is required, and none needs approval first" disappears from CONTROLS.md. Its own mutants: 17 of 17 killed
+(`results/sway_a7/lint_mutants_final.txt`). It cannot read prose. A rule whose words reach beyond its floor is still found
+only by reading: M3 was (now covered by the wider gate), and W5 and W7 still are (MC-022, inherited).
+
+### 5. Three questions that SWAY had not kept apart
+
+What may be **tried**: anything. What may be **claimed**: what passes the gate. What may be **done** (run, spent, sent,
+deployed, deleted): what the owner and each system's own authorization allow, on every floor. METHOD.md now says so.
+
+| Raised by ChatGPT | SWAY 1 | SWAY 2 as built | Kind | Now |
+|---|---|---|---|---|
+| M3: a guard shipped only for upkeep | held | did not hold | **introduced** by the restructure | holds: the gate opens when a build is put into use |
+| M2: when does claiming begin? | M2 held always | unclear; could mean the write-up | **introduced** | before the confirming work starts |
+| C-FEAS: the sizing run reused as evidence | no headroom text | the reuse was not excluded | **introduced** by D6 | excluded |
+| C-BUILD: an experimental gate that acts on something real | only in a registration | only at the gate | inherited | holds once the gate is put into use; what it may do is an authorization question |
+| C-HOLDOUT: confirming data touched before it is sealed | M11 blocks its use as confirmation | the same | already blocked | unchanged: fresh data are needed |
+| C-STAT: choosing the statistics afterwards | M2 and M11 block it | the same | already blocked | unchanged; the clearer start of the gate helps |
+
+The wider gate reaches no further than SWAY 1, where the M rules always applied. It reaches further than the remedy ChatGPT
+suggested, a shipping duty for M3 alone. It was chosen because it needs no new rule and no exception.
+
+One thing SWAY 1 asked and SWAY 2 does not: a line of exploring that never becomes a claim no longer has to end with a named
+next test (M15). That follows from D7 and is deliberate.
+
+### 6. Who has reviewed this, and what they had seen
+
+| Reviewer | What it did | What it had already seen | Independent? |
+|---|---|---|---|
+| Claude (Anthropic, Opus 5.6) | wrote SWAY 2, its tables, the fixes and this review | everything | no: the author |
+| ChatGPT (OpenAI; version not stated), note 001 | gave 52 failures a stage and a rule before opening Claude's tables | the headline result; it had also suggested parts of the design earlier | no: label-blind only |
+| ChatGPT, notes 002 and 003, and the source-only review | read the texts and reran parts; found C-DEVICE and M3 | the results, the tables and the earlier notes | no, and not blind |
+| Grok (xAI; version not stated) | proposed the boundary experiment; reports no test of its own | its text cites this pull request's scores and fixes; what it opened is not stated | no, and not blind |
+| Chad Holland | direction; the decision is his | headlines and summaries | direction only |
+| GitHub Actions | reran the lint, its self-test, coverage and sabotage on clean machines | - | a re-run, not a review |
+
+Nobody independent has reviewed SWAY 2.
+
+### 7. A3-F3 stays open
+
+On ChatGPT's stages, SWAY 1 answers A3-F3 (an e-value was required of deterministic claims and silently skipped) and SWAY 2
+does not. SWAY 1 has it only through the benefit of the doubt registered for it. That explains the difference; it does not
+remove it. It is an **unresolved weakness of SWAY 2** until someone other than Claude settles the stage, or live use does.
+
+### Grok's proposals
+
+| Proposal (paraphrased) | Answer |
+|---|---|
+| A content-addressed record whenever something moves from exploring to claiming | to be tested before it is adopted: SWAY-BOUNDARY-001 (MC-025) |
+| A permanent rule for what counts as a claim | the same. No failure stands behind a new rule yet (M18) |
+| Notes, readable by machine, on which clauses hold where | the same |
+| Process failures scored apart from outcomes | in the evaluation plan, as separate counts |
+| A second scorer forced on every amendment | the evaluation plan needs a scorer other than Claude. It cannot be forced: nobody independent is available |
+| One command that restores SWAY 1 | built and tested (MC-026) |
+| A headroom line on every exploring branch, as a flag | not adopted. The one failure behind it happened at a gate, which C-FEAS now covers. Headroom never blocks exploring |
+| An ID for "any technique is allowed, none is required" | its aim, that the sentence cannot vanish again, is met by the lint check. No new ID |
+| Provenance (M13) at all times | already so: M13 holds wherever AI-made material is handled, exploring included |
+
+### The three decisions, and the evidence for each
+
+Scores are SWAY 2 against SWAY 1, on the 37 past failures.
+
+| Decision | For it | Against it |
+|---|---|---|
+| **Keep SWAY 1** | Nothing is lost, A3-F3 included. It needs no trial | It contradicts itself on exploring (F2), lacks the founding sentence on what may bend (F1), and has no headroom check (F4) |
+| **Adopt SWAY 2 provisionally** | It is about level: 36 to 36 and 36 to 37 on ChatGPT's stages, 37 to 36 on Claude's. Exploring is free in the text. The way back is tested. The trial, its rejection and its limits are registered | One author wrote, scored and reviewed it. A3-F3 is open. If the gate is skipped, it catches less than SWAY 1. The trial needs a scorer who is not Claude |
+| **Adopt SWAY 2 fully** | Nothing beyond the row above | No comparison of research outcomes exists (C-METHCOMP, UNRUN), there is no independent review, and P6 and E1 are open |
+
+By the registered decision rule, P1 to P5 held and the pull request recommends SWAY 2. The evidence supports no more than the
+**provisional** form. The decision is Chad Holland's, and nothing is merged before it.
