@@ -9,8 +9,15 @@ No institutional affiliation, paid API, phone runner or coding experience is req
 | [PA-ENTRY-04: challenge an assumption](https://github.com/holland202/principia-artificialis/issues/85) | 1–3 hours | A clearly stated assumption, counterexample or limit, with source. |
 | [Public entry challenge menu](challenges/entry/README.md) | varies | Follow the selected challenge's instructions and report either outcome. |
 
-Time estimates are suggestions, not measured completion times. Read each issue before starting; if it is closed, superseded or claimed, select another or propose your own question. Use the [entry issue form](https://github.com/holland202/principia-artificialis/issues/new/choose) and follow the existing instructions to declare the claim and falsifier before running. If you only read sources, say SOURCE REVIEW ONLY. Include the exact commit, method, raw outputs and exit codes if executed, limits and AI assistance. Do not post private information.
+Time estimates are suggestions. Check that the task is still open and unclaimed before you start.
 
-A null result, confirmed limitation or failed reproduction is useful. No claim is validated by submission alone. The SWAY 2 qualification is separate: this page does not solicit, publish, score or reveal its hidden qualification cases or answers.
+**Where to reply**
+
+- **#59, #61 or #85:** Comment directly on the linked issue. For #85, post what would prove you wrong before you start checking. Reply in the same thread with your findings.
+- **A new challenge from the menu:** Use the [entry challenge form](https://github.com/holland202/principia-artificialis/issues/new?template=entry_challenge.yml) to state your claim and what would prove it wrong before you run anything. Post the evidence in the issue you created.
+
+Include the exact commit, source location, method, limits and any AI assistance. If you only read sources, say **SOURCE REVIEW ONLY / NOT RUN**. If you ran a permitted check, include the command, environment, raw output and exit code. Do not post private information.
+
+A null result, confirmed limitation or failed reproduction is useful. No claim is validated by submission alone.
 
 AI participation: ChatGPT drafted this navigation page at Chad Holland's direction; human review not yet performed. No research result or method rule changed.
