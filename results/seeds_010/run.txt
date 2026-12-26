@@ -1,0 +1,16 @@
+sections, other order within them          claims equal: VERDICT CHANGED 208, claims equal: WORDS MOVED 7
+sections, two names trade their answers    claims differ: VERDICT CHANGED 20
+sections, one row exchanged between two    claims differ: VERDICT CHANGED 14, claims differ: WORDS MOVED 13
+sections, one answer flips                 claims differ: VERDICT CHANGED 9
+pairs: 1431
+claims differ, but called the same: 0 
+called the same although text or verdict words differ: 0
+only rows changed places: 333 pairs, called the same: 0
+stored cases of the 40 programs: 400, in which the dropped step was used: 0
+
+Z1  HELD
+Z2  HELD
+Z3  HELD
+Z4  HELD
+VERDICT 4 of 4 as registered (Z5: --sabotage)
+DIGEST 83e12e5f5e00af327fc94f71eb53e1fa24ebfc173c1f592e0b687eeb30a633db

@@ -1,0 +1,18 @@
+programs: 40; NOT RANDOM at shift 0: 40
+WORDS MOVED, shifts of 10: {'note043': 10, 'note088': 10}
+VERDICT CHANGED at Duet's five: {'note039': 4, 'note040': 3, 'note045': 4, 'note048': 5, 'note055': 2, 'note065': 5, 'note067': 4}
+VERDICT CHANGED at the five new: {'note039': 5, 'note040': 5, 'note044': 1, 'note045': 2, 'note048': 5, 'note053': 1, 'note055': 3, 'note065': 5, 'note067': 3}
+STOPPED: none
+note043, hidden verdict: False
+note088, hidden verdict: False
+made-up program: old tool {'NOT RANDOM': 11, 'SAME VERDICTS': 9}, new tool {'NOT RANDOM': 11, 'SAME VERDICTS': 9}
+what U6 was meant to say (deviation, 2026-12-24): each time the old tool said SAME VERDICTS the new one says WORDS MOVED: NO
+
+U1  HELD
+U2  HELD
+U3  HELD
+U4  HELD
+U5  HELD
+U6  REFUTED
+VERDICT 5 of 6 as registered (U7: --sabotage)
+DIGEST e7b343e8569bdc7ccd23e706927c8ad010fb1a71e73168a116499685a0d91ea9

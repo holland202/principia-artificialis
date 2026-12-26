@@ -1,0 +1,2282 @@
+{
+ "note022": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note038": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note039": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: D3 objectivity EMERGES (init 4-frag < 50% of trained): True  (0.423 vs 0.953)\n          shifted: D3 objectivity EMERGES (init 4-frag < 50% of trained): False  (0.541 vs 0.958)"
+  },
+  "271828": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: D2' noise-bit plateau ratio 0.48 < 0.60 (encoded-not-redundant) : True\n          shifted: D2' noise-bit plateau ratio 0.52 < 0.60 (encoded-not-redundant) : False"
+  },
+  "31337": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: D2' noise-bit plateau ratio 0.48 < 0.60 (encoded-not-redundant) : True\n          shifted: D2' noise-bit plateau ratio 0.55 < 0.60 (encoded-not-redundant) : False"
+  },
+  "40001": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: D3 objectivity EMERGES (init 4-frag < 50% of trained): True  (0.423 vs 0.953)\n          shifted: D3 objectivity EMERGES (init 4-frag < 50% of trained): False  (0.508 vs 0.902)"
+  },
+  "40002": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: D2' noise-bit plateau ratio 0.48 < 0.60 (encoded-not-redundant) : True\n          shifted: D2' noise-bit plateau ratio 0.54 < 0.60 (encoded-not-redundant) : False"
+  },
+  "40003": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: D3 objectivity EMERGES (init 4-frag < 50% of trained): True  (0.423 vs 0.953)\n          shifted: D3 objectivity EMERGES (init 4-frag < 50% of trained): False  (0.473 vs 0.946)"
+  },
+  "40004": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: D1  relevant-bit plateau ratio 0.97 >= 0.90 : True\n          shifted: D1  relevant-bit plateau ratio 0.88 >= 0.90 : False"
+  },
+  "40005": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: D2' noise-bit plateau ratio 0.48 < 0.60 (encoded-not-redundant) : True\n          shifted: D2' noise-bit plateau ratio 0.58 < 0.60 (encoded-not-redundant) : False"
+  },
+  "524287": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: D3 objectivity EMERGES (init 4-frag < 50% of trained): True  (0.423 vs 0.953)\n          shifted: D3 objectivity EMERGES (init 4-frag < 50% of trained): False  (0.559 vs 0.931)"
+  }
+ },
+ "note040": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: R4 transfers to SEU sign-flip faults: rho = +0.43 (>= +0.7): False\n          shifted: R4 transfers to SEU sign-flip faults: rho = +0.73 (>= +0.7): True"
+  },
+  "271828": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: R4 transfers to SEU sign-flip faults: rho = +0.43 (>= +0.7): False\n          shifted: R4 transfers to SEU sign-flip faults: rho = +0.78 (>= +0.7): True"
+  },
+  "31337": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: R4 transfers to SEU sign-flip faults: rho = +0.43 (>= +0.7): False\n          shifted: R4 transfers to SEU sign-flip faults: rho = +0.74 (>= +0.7): True"
+  },
+  "40002": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: R4 transfers to SEU sign-flip faults: rho = +0.43 (>= +0.7): False\n          shifted: R4 transfers to SEU sign-flip faults: rho = +0.93 (>= +0.7): True"
+  },
+  "40003": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: R4 transfers to SEU sign-flip faults: rho = +0.43 (>= +0.7): False\n          shifted: R4 transfers to SEU sign-flip faults: rho = +0.84 (>= +0.7): True"
+  },
+  "40004": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: R4 transfers to SEU sign-flip faults: rho = +0.43 (>= +0.7): False\n          shifted: R4 transfers to SEU sign-flip faults: rho = +0.85 (>= +0.7): True"
+  },
+  "40005": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: R0 instrument discriminates (spread 2.0x >= 1.5x): True\n          shifted: R0 instrument discriminates (spread 1.5x >= 1.5x): False"
+  },
+  "524287": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: R1 redundancy predicts knockout tolerance: rho = +0.78 (>= +0.7): True\n          shifted: R1 redundancy predicts knockout tolerance: rho = +0.49 (>= +0.7): False"
+  }
+ },
+ "note041": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "NO VERDICT",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "NO VERDICT",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "NO VERDICT",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "NO VERDICT",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "NO VERDICT",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "NO VERDICT",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "NO VERDICT",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "NO VERDICT",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "NO VERDICT",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "NO VERDICT",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note042": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note043": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "WORDS MOVED",
+   "moved lines": 4,
+   "shown": "record: Hallucinated: F = -0.6320\n          shifted: Correct: F = -1.0232\n          4 such line(s). Read them: is one of them a verdict?"
+  },
+  "271828": {
+   "class": "WORDS MOVED",
+   "moved lines": 5,
+   "shown": "record: (no such line)\n          shifted: Hallucinated: F = -0.6320\n          5 such line(s). Read them: is one of them a verdict?"
+  },
+  "31337": {
+   "class": "WORDS MOVED",
+   "moved lines": 4,
+   "shown": "record: Hallucinated: F = -0.6320\n          shifted: Correct: F = -1.0232\n          4 such line(s). Read them: is one of them a verdict?"
+  },
+  "40001": {
+   "class": "WORDS MOVED",
+   "moved lines": 1,
+   "shown": "record: Correct: F = -1.0232\n          shifted: Hallucinated: F = -0.6320\n          1 such line(s). Read them: is one of them a verdict?"
+  },
+  "40002": {
+   "class": "WORDS MOVED",
+   "moved lines": 4,
+   "shown": "record: Hallucinated: F = -0.6320\n          shifted: Correct: F = -1.0232\n          4 such line(s). Read them: is one of them a verdict?"
+  },
+  "40003": {
+   "class": "WORDS MOVED",
+   "moved lines": 1,
+   "shown": "record: Correct: F = -1.0232\n          shifted: Hallucinated: F = -0.6320\n          1 such line(s). Read them: is one of them a verdict?"
+  },
+  "40004": {
+   "class": "WORDS MOVED",
+   "moved lines": 1,
+   "shown": "record: Correct: F = -1.0232\n          shifted: Hallucinated: F = -0.6320\n          1 such line(s). Read them: is one of them a verdict?"
+  },
+  "40005": {
+   "class": "WORDS MOVED",
+   "moved lines": 5,
+   "shown": "record: (no such line)\n          shifted: Hallucinated: F = -0.6320\n          5 such line(s). Read them: is one of them a verdict?"
+  },
+  "524287": {
+   "class": "WORDS MOVED",
+   "moved lines": 5,
+   "shown": "record: (no such line)\n          shifted: Hallucinated: F = -0.6320\n          5 such line(s). Read them: is one of them a verdict?"
+  },
+  "999983": {
+   "class": "WORDS MOVED",
+   "moved lines": 4,
+   "shown": "record: Hallucinated: F = -0.6320\n          shifted: Correct: F = -1.0232\n          4 such line(s). Read them: is one of them a verdict?"
+  }
+ },
+ "note044": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: C1 meaningless metric scores 'perfectly' on its own benchmark (>=0.99): False\n          shifted: C1 meaningless metric scores 'perfectly' on its own benchmark (>=0.99): True"
+  },
+  "40004": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note045": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: U2 beats accuracy: |+0.61| > |-0.11|: True\n          shifted: U2 beats accuracy: |+0.63| > |+0.67|: False"
+  },
+  "31337": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: U2 beats accuracy: |+0.61| > |-0.11|: True\n          shifted: U2 beats accuracy: |+0.18| > |+0.51|: False"
+  },
+  "40001": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: U2 beats accuracy: |+0.61| > |-0.11|: True\n          shifted: U2 beats accuracy: |+0.35| > |+0.75|: False"
+  },
+  "40003": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: U2 beats accuracy: |+0.61| > |-0.11|: True\n          shifted: U2 beats accuracy: |+0.24| > |+0.26|: False"
+  },
+  "40004": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: U0 spread 1.6x >= 2x: False\n          shifted: U0 spread 2.1x >= 2x: True"
+  },
+  "999983": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: U2 beats accuracy: |+0.61| > |-0.11|: True\n          shifted: U2 beats accuracy: |+0.13| > |+0.62|: False"
+  }
+ },
+ "note046": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note047": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note048": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: C3 ungoverned converge step = 153 (claim 153) : PASS\n          shifted: C3 ungoverned converge step = 3112 (claim 153) : FAIL"
+  },
+  "271828": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: C3 ungoverned converge step = 153 (claim 153) : PASS\n          shifted: C3 ungoverned converge step = 1386 (claim 153) : FAIL"
+  },
+  "31337": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: C3 ungoverned converge step = 153 (claim 153) : PASS\n          shifted: C3 ungoverned converge step = None (claim 153) : FAIL"
+  },
+  "40001": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: C3 ungoverned converge step = 153 (claim 153) : PASS\n          shifted: C3 ungoverned converge step = None (claim 153) : FAIL"
+  },
+  "40002": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: C3 ungoverned converge step = 153 (claim 153) : PASS\n          shifted: C3 ungoverned converge step = None (claim 153) : FAIL"
+  },
+  "40003": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: C3 ungoverned converge step = 153 (claim 153) : PASS\n          shifted: C3 ungoverned converge step = None (claim 153) : FAIL"
+  },
+  "40004": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: C3 ungoverned converge step = 153 (claim 153) : PASS\n          shifted: C3 ungoverned converge step = 2029 (claim 153) : FAIL"
+  },
+  "40005": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: C3 ungoverned converge step = 153 (claim 153) : PASS\n          shifted: C3 ungoverned converge step = 1082 (claim 153) : FAIL"
+  },
+  "524287": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: C3 ungoverned converge step = 153 (claim 153) : PASS\n          shifted: C3 ungoverned converge step = None (claim 153) : FAIL"
+  },
+  "999983": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: C3 ungoverned converge step = 153 (claim 153) : PASS\n          shifted: C3 ungoverned converge step = None (claim 153) : FAIL"
+  }
+ },
+ "note050": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note051": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "NO VERDICT",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "NO VERDICT",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "NO VERDICT",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "NO VERDICT",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "NO VERDICT",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "NO VERDICT",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "NO VERDICT",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "NO VERDICT",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "NO VERDICT",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "NO VERDICT",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note052": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note053": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: |soft(0.01) - hard| = 0.0617   P1 -> False\n          shifted: |soft(0.01) - hard| = 0.0494   P1 -> True"
+  },
+  "40002": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note054": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note055": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: P2 THE TEST       FAIL  pred vs uniform -0.2944 (bar >+0.10)\n          shifted: P2 THE TEST       PASS  pred vs uniform +0.3648 (bar >+0.10)"
+  },
+  "271828": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: P2 THE TEST       FAIL  pred vs uniform -0.2944 (bar >+0.10)\n          shifted: P2 THE TEST       PASS  pred vs uniform +0.1549 (bar >+0.10)"
+  },
+  "40001": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: P2 THE TEST       FAIL  pred vs uniform -0.2944 (bar >+0.10)\n          shifted: P2 THE TEST       PASS  pred vs uniform +0.3111 (bar >+0.10)"
+  },
+  "40002": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: P2 THE TEST       FAIL  pred vs uniform -0.2944 (bar >+0.10)\n          shifted: P2 THE TEST       PASS  pred vs uniform +0.4047 (bar >+0.10)"
+  },
+  "40004": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: P2 THE TEST       FAIL  pred vs uniform -0.2944 (bar >+0.10)\n          shifted: P2 THE TEST       PASS  pred vs uniform +0.1400 (bar >+0.10)"
+  },
+  "524287": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note056": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note057": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note059": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note060": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note061": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note063": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note064": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note065": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: AS REGISTERED      Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT\n          shifted: NOT AS REGISTERED  Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT"
+  },
+  "271828": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: AS REGISTERED      Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT\n          shifted: NOT AS REGISTERED  Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT"
+  },
+  "31337": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: AS REGISTERED      Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT\n          shifted: NOT AS REGISTERED  Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT"
+  },
+  "40001": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: AS REGISTERED      Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT\n          shifted: NOT AS REGISTERED  Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT"
+  },
+  "40002": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: AS REGISTERED      Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT\n          shifted: NOT AS REGISTERED  Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT"
+  },
+  "40003": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: AS REGISTERED      Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT\n          shifted: NOT AS REGISTERED  Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT"
+  },
+  "40004": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: AS REGISTERED      Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT\n          shifted: NOT AS REGISTERED  Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT"
+  },
+  "40005": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: AS REGISTERED      Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT\n          shifted: NOT AS REGISTERED  Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT"
+  },
+  "524287": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: AS REGISTERED      Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT\n          shifted: NOT AS REGISTERED  Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT"
+  },
+  "999983": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: AS REGISTERED      Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT\n          shifted: NOT AS REGISTERED  Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT"
+  }
+ },
+ "note066": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note067": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: P2  REFUTED\n          shifted: P2  HELD"
+  },
+  "271828": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: P2  REFUTED\n          shifted: P2  HELD"
+  },
+  "40001": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: P2  REFUTED\n          shifted: P2  HELD"
+  },
+  "40002": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: P2  REFUTED\n          shifted: P2  HELD"
+  },
+  "40005": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: P2  REFUTED\n          shifted: P2  HELD"
+  },
+  "524287": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: P2  REFUTED\n          shifted: P2  HELD"
+  },
+  "999983": {
+   "class": "VERDICT CHANGED",
+   "moved lines": 0,
+   "shown": "record: P2  REFUTED\n          shifted: P2  HELD"
+  }
+ },
+ "note077": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note078": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note079": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note080": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "SAME VERDICTS",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note081": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note082": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note083": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note084": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note085": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note086": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  }
+ },
+ "note088": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "WORDS MOVED",
+   "moved lines": 4,
+   "shown": "record: | {\"at\":\"2026-12-20T16:00:00Z\",\"effective_from\":\"2026-12-20T23:00:00Z\",\"event\":\"POLICY\",\"id\":\"00000000000000000000000000000000000000000000000000000000\n          shifted: (no such line)\n          4 such line(s). Read them: is one of them a verdict?"
+  },
+  "271828": {
+   "class": "WORDS MOVED",
+   "moved lines": 5,
+   "shown": "record: looked at: a decision at 2026-12-31T05:00:00Z, answer ae7e7ac0, log:\n          shifted: looked at: a decision at 2026-12-30T14:00:00Z, answer 1205169a, log:\n          5 such line(s). Read them: is one of them a verdict?"
+  },
+  "31337": {
+   "class": "WORDS MOVED",
+   "moved lines": 5,
+   "shown": "record: looked at: a decision at 2026-12-31T05:00:00Z, answer ae7e7ac0, log:\n          shifted: looked at: a decision at 2026-12-30T07:00:00Z, answer 1205169a, log:\n          5 such line(s). Read them: is one of them a verdict?"
+  },
+  "40001": {
+   "class": "WORDS MOVED",
+   "moved lines": 3,
+   "shown": "record: (no such line)\n          shifted: | {\"at\":\"yesterday\",\"effective_from\":\"2026-12-22T20:00:00Z\",\"event\":\"POLICY\",\"id\":\"1205169a1c2a56ba6318f4e20b1602bcb9d1bb752e33779c7ec003876fc7d6c5\"}\n          3 such line(s). Read them: is one of them a verdict?"
+  },
+  "40002": {
+   "class": "WORDS MOVED",
+   "moved lines": 4,
+   "shown": "record: looked at: a decision at 2026-12-31T05:00:00Z, answer ae7e7ac0, log:\n          shifted: looked at: a decision at 2026-12-27T08:00:00Z, answer 1205169a, log:\n          4 such line(s). Read them: is one of them a verdict?"
+  },
+  "40003": {
+   "class": "WORDS MOVED",
+   "moved lines": 5,
+   "shown": "record: looked at: a decision at 2026-12-31T05:00:00Z, answer ae7e7ac0, log:\n          shifted: looked at: a decision at 2026-12-29T16:00:00Z, answer 1205169a, log:\n          5 such line(s). Read them: is one of them a verdict?"
+  },
+  "40004": {
+   "class": "WORDS MOVED",
+   "moved lines": 5,
+   "shown": "record: looked at: a decision at 2026-12-31T05:00:00Z, answer ae7e7ac0, log:\n          shifted: looked at: a decision at 2026-12-28T14:00:00Z, answer 1205169a, log:\n          5 such line(s). Read them: is one of them a verdict?"
+  },
+  "40005": {
+   "class": "WORDS MOVED",
+   "moved lines": 5,
+   "shown": "record: looked at: a decision at 2026-12-31T05:00:00Z, answer ae7e7ac0, log:\n          shifted: looked at: a decision at 2026-12-30T21:00:00Z, answer 1205169a, log:\n          5 such line(s). Read them: is one of them a verdict?"
+  },
+  "524287": {
+   "class": "WORDS MOVED",
+   "moved lines": 4,
+   "shown": "record: (no such line)\n          shifted: | {\"at\":\"2026-12-26T23:00:00Z\",\"effective_from\":\"2026-12-26T01:00:00Z\",\"event\":\"POLICY\",\"id\":\"3e3a8ac6eb405c0cd2f21fe60bb19145b74e1c8586d106e04eff7501\n          4 such line(s). Read them: is one of them a verdict?"
+  },
+  "999983": {
+   "class": "WORDS MOVED",
+   "moved lines": 3,
+   "shown": "record: | {\"at\":\"2026-12-20T16:00:00Z\",\"effective_from\":\"2026-12-20T23:00:00Z\",\"event\":\"POLICY\",\"id\":\"00000000000000000000000000000000000000000000000000000000\n          shifted: | {\"at\":\"2026-12-21T10:00:00Z\",\"effective_from\":\"2026-12-23T18:00:00Z\",\"event\":\"POLICY\",\"id\":\"1205169a1c2a56ba6318f4e20b1602bcb9d1bb752e33779c7ec00387\n          3 such line(s). Read them: is one of them a verdict?"
+  }
+ },
+ "note089": {
+  "0": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "1009": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "271828": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "31337": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40001": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40002": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40003": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40004": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "40005": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "524287": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  },
+  "999983": {
+   "class": "NOT RANDOM",
+   "moved lines": 0,
+   "shown": ""
+  }
+ }
+}

@@ -26,6 +26,17 @@ COPIES = [
     ("the count of verdicts is not read", "|(?<=VERDICT  )\\d+ of \\d+", ""),
     ("no verdict counts as the same verdict", 'return "NO VERDICT", ""', 'return "SAME VERDICTS", ""'),
     ("a changed number counts as not random", "if C.compare(record, text, C.LOOSE.get(name, 0)) is None:", "if words(record) == words(text):"),
+    ("words that moved are not noticed", "    if lines:\n", "    if False:\n"),
+    ("words that moved are noticed only without a known verdict", 'if kind in ("SAME VERDICTS", "NO VERDICT") else []', 'if kind == "NO VERDICT" else []'),
+    ("words that moved are noticed only beside a known verdict", 'if kind in ("SAME VERDICTS", "NO VERDICT") else []', 'if kind == "SAME VERDICTS" else []'),
+    ("a number that moved counts as a word", '" ".join(NUMBER.sub(lambda m: m["name"] or " # ", line).split())', "line"),
+    ("a line that is gone or new is not noticed", 'if kind != "equal":', 'if kind == "replace":'),
+    ("lines are not aligned", "in difflib.SequenceMatcher(None, [u for _, u in a], [v for _, v in b], autojunk=False).get_opcodes():", "in [('replace', 0, len(a), 0, len(b))]:"),
+    ("a claim's name loses its number", 'lambda m: m["name"] or " # "', '" # "'),
+    ("verdicts are not compared by name", "if claim in b and a[claim] != b[claim]:", "if False:"),
+    ("a name on two lines counts as one claim", "if m and names.count(m[0]) == 1}", "if m}"),
+    ("rows in another order count as the same", '[tuple(pair) for pair in out]', '[] if sorted(a, key=lambda p: p[1]) == sorted(b, key=lambda p: p[1]) or sorted(u for _, u in a) == sorted(v for _, v in b) else [tuple(pair) for pair in out]'),
+    ("a changed verdict is taken back when the rows are the same", 'lines = moved(record, text) if kind in', 'kind = "SAME VERDICTS" if kind == "VERDICT CHANGED" and sorted(u for _, u in plain(record)) == sorted(v for _, v in plain(text)) else kind\n    lines = [] if kind == "SAME VERDICTS" and classify(name, record, code, text, stopped)[0] == "VERDICT CHANGED" else moved(record, text) if kind in'),
 ]
 
 

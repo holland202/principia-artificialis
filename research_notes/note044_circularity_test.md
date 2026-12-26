@@ -6,6 +6,9 @@
 **Builds on:** DRIFT_LEDGER.md norms; motivated by notes #041–#043 (FER,
 AUC > 0.99 on synthetic benchmarks).
 
+> **Addition, 2026-12-24: C1's miss is the usual outcome.** Over endless data this setup gives an AUC of 0.986053, so the bar of 0.99 asked for more than it can give on average. With other random numbers C1 fails in 90 of 100, C2 and C3 hold in 100 of 100
+> ([SEEDS-007](../docs/SEEDS-007_RESULTS.md)). *Claude Duet and Claude (Anthropic, Opus 5.6), at Chad Holland's direction; human validation: not performed. The registered result below is unchanged.*
+
 ## The claim
 Near-perfect AUC on a benchmark generated under a framework's own
 assumptions is the **expected result for any functional — including a
