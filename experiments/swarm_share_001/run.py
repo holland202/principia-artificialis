@@ -172,6 +172,8 @@ def main():
     ap.add_argument('--base', type=int); ap.add_argument('--maps', type=int, default=100); ap.add_argument('--walkers', type=int, default=8)
     ap.add_argument('--ticks', type=int, default=160); ap.add_argument('--fade', type=int, default=20); ap.add_argument('--slips', type=float, nargs='+', default=[0])
     a = ap.parse_args()
+    if min(a.maps, a.walkers, a.ticks, a.fade) < 1:                              # with --fade 0 scent never went away (found by ChatGPT, 2026-12-26)
+        ap.error('--maps, --walkers, --ticks and --fade must be at least 1')
     if a.selftest:
         return 0 if selftest() else 1
     if a.base is not None:

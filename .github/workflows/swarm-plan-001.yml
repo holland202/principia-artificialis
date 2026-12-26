@@ -24,6 +24,16 @@ jobs:
         run: python experiments/${{ matrix.study }}/run.py --selftest
       - name: The registered run gives the recorded outcome
         run: python experiments/${{ matrix.study }}/run.py
+      - name: The numbers of the corrections of 2026-12-26 come out again, and a fade of 0 is refused
+        run: |
+          case ${{ matrix.study }} in
+            swarm_plan_001)
+              python experiments/swarm_plan_001/gates_both_fields.py | cmp - results/swarm_plan_001/gates_both_fields.txt ;;
+            swarm_share_001)
+              python experiments/swarm_share_001/after_review.py | cmp - results/swarm_share_001/after_review.txt
+              code=0; python experiments/swarm_share_001/run.py --base 1 --maps 1 --fade 0 || code=$?
+              test "$code" -eq 2 ;;
+          esac
       - name: The sabotaged run must be refused for the registered reasons
         run: |
           code=0
