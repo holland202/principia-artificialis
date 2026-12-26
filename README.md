@@ -7,7 +7,7 @@
 Principia Artificialis is an exploratory open AI research program focused on reproducible experiments, mathematical reasoning and falsifiable claims. Failed predictions stay in the record. AI-assisted work is disclosed; it is not independent validation.
 
 - **Explore (5 minutes):** [research dashboard](https://holland202.github.io/principia-artificialis/dashboard.html) or [Start Here](START_HERE.md).
-- **Review (15–30 minutes):** [public first-contribution challenges](FIRST_CONTRIBUTION.md) — no code or specialist hardware required for the reading tasks.
+- **Review (30–90 minutes for a starter task):** [public first-contribution challenges](FIRST_CONTRIBUTION.md) — no code or specialist hardware required for the reading tasks.
 - **Reproduce or propose:** [existing entry challenges](challenges/entry/README.md), [research opportunities](RESEARCH_OPPORTUNITIES.md) and [join instructions](JOIN_RESEARCH.md).
 
 
