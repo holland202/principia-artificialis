@@ -15,14 +15,19 @@ $ python experiments/loop_flips_001/feasibility.py
    1200  10%               15%             0.96    0.00                         0.04
    (breakage by loops and by names is taken as independent; if the same questions break under both, less is needed)
    1,200 right answers at 70% right at one loop: 1,715 questions, about 515 ordinary mistakes
+   shuffle control, chance of still saying MORE: A and C swapped 0.999999; B and C swapped 0.019
 
-2. The partial check: chance of showing that it catches loop-broken answers less often (300 ordinary mistakes)
-   40   loop-broken answers; catches 40% of them against 70% of ordinary mistakes: 0.94
-   40   loop-broken answers; catches 50% of them against 70% of ordinary mistakes: 0.64
-   80   loop-broken answers; catches 40% of them against 70% of ordinary mistakes: 1.00
-   80   loop-broken answers; catches 50% of them against 70% of ordinary mistakes: 0.89
-   120  loop-broken answers; catches 40% of them against 70% of ordinary mistakes: 1.00
-   120  loop-broken answers; catches 50% of them against 70% of ordinary mistakes: 0.96
+2. The partial check: chance of showing that it catches answers broken by loops less often than those broken by names
+   55   of each kind; it catches 40% against 70%: 0.846
+   55   of each kind; it catches 50% against 70%: 0.491
+   55   of each kind; it catches 70% against 70%: 0.016
+   108  of each kind; it catches 40% against 70%: 0.992
+   108  of each kind; it catches 50% against 70%: 0.821
+   108  of each kind; it catches 70% against 70%: 0.017
+   160  of each kind; it catches 40% against 70%: 1.000
+   160  of each kind; it catches 50% against 70%: 0.945
+   160  of each kind; it catches 70% against 70%: 0.019
+   (108 of each is what 1,200 right answers give at 10% breakage; the 70% rows are false alarms)
 
 3. Questions of the simplest kind: 6380; with exactly one solution: 6380
    planted answers rejected, of 1,000 each      form   sum only   all conditions
@@ -32,7 +37,7 @@ $ python experiments/loop_flips_001/feasibility.py
    not a whole number                           1000   1000       1000
 
 4. Layer passes per token: 1 loop 52, 2 loops 76, 4 loops 124
-   two tries at one loop: at most 104, against 124 for one try at four
+   the rival, if every answer had the same length: 52 when 0% are tried again, 68 when 30% are tried again, 104 when 100% are tried again; against 124
    all three runs of a question: 228, or 4.4 times a single one-loop run
 
 5. Published: 44 right at one loop, 64 at three, 23 recovered. So 3 of 44 right answers broke: 6.8% (95% interval 1.4% to 18.7%)

@@ -6,6 +6,10 @@
 > **Where it comes from:** ChatGPT (OpenAI) proposed a wide programme on NVIDIA's looped models (SWAY-ELR-001 to 005). The
 > owner narrowed it on 2026-12-26 to one question: right answers that turn wrong, and whether outside checking catches them.
 > This takes P5 and P8 of ChatGPT's ELR-001. It is paraphrased (C-EXT).
+>
+> **Revised the same day** after [ChatGPT's review](https://github.com/holland202/principia-artificialis/pull/295#issuecomment-8084912680).
+> The first shuffle control could not make the effect vanish. The groups compared for catching came from different questions.
+> The check's code was handed the right answer. All three are changed below.
 
 ## The short version
 
@@ -13,7 +17,7 @@
   middle of its network one to four times for each word it writes. More loops cost more compute and write less text.
 - **Counting broken answers is not new.** One paper already plots them for each added loop.
 - **What we found nobody doing:** comparing that with how many right answers break when only the names in the question
-  change, and testing whether an outside check catches loop-broken answers as often as ordinary mistakes.
+  change, and testing whether an outside check catches both kinds equally often.
 - **Three short runs per question** answer all of it.
 
 ## What already exists
@@ -30,8 +34,8 @@ All figures are the authors' own. Nothing was reproduced here.
 ## Question
 
 When Dory 2.0 uses four loops instead of one on the same question, do more of its right answers turn wrong than when only the
-names in the question change? And does an outside check that never sees the answer key catch those as often as it catches
-ordinary mistakes?
+names in the question change? And does an outside check that never sees the answer key catch those as often as it catches the
+ones that a change of names broke?
 
 ## The runs
 
@@ -44,10 +48,14 @@ picked twice as many as Ben. How many did each pick?"
 | B | 1 | the same, with other names and another thing to count |
 | C | 4 | as written |
 
-Everything else is the same: weights, settings, no sampling, no written reasoning, and an answer in a fixed form. **B is the
-floor:** nothing that matters has changed, so what breaks there would have broken anyway.
+Everything else is the same: weights, settings, no sampling, no written reasoning, and an answer in a fixed form. Which of the
+two wordings counts as "as written" is drawn by lot for each question.
 
-**The outside check** is code. It sees the question and the answer. It never sees the key, or which run the answer came from.
+**B is the yardstick.** It shows how many right answers a change of names breaks. It does not show what would have happened
+with no change at all. Running A twice shows that.
+
+**The outside check** is code. It is given the total, the difference, the multiple and the answer, and nothing else. The right
+answer stays with the scorer, and the check is not told which run an answer came from.
 
 | Check | What it tests | Role |
 |---|---|---|
@@ -59,21 +67,24 @@ floor:** nothing that matters has changed, so what breaks there would have broke
 
 1. **Breakage.** Among answers that were right in A: wrong in C but not in B, against wrong in B but not in C. An exact paired
    test gives one of three verdicts. **MORE:** loops break more. **NOT MORE:** any excess is below 5 points.
-   **UNDECIDED:** neither was shown.
-2. **Catching.** How often the sum check rejects loop-broken answers (right in A, wrong in C), against ordinary mistakes (wrong
-   in A). Fisher's exact test.
-3. **The simplest rival, for less compute (M14).** One loop, then the check; if it rejects, the reworded question, then the
-   check. This is A and B again, so it needs no extra run. It is compared with four loops and the check, on three counts:
-   right and accepted, wrong and accepted, no answer.
+   **UNDECIDED:** neither was shown. The excess and its interval stand beside the verdict, because MORE means more than zero,
+   not more than 5 points.
+2. **Catching.** How often the sum check rejects answers that only the loops broke, against answers that only the names broke.
+   Both kinds were right in A. Fisher's exact test. If no difference is shown, the result is "not shown", never "the same".
+   Ordinary mistakes (wrong in A) are listed beside them without a test, because they come from harder questions.
+3. **The simplest rival (M14).** One loop, then the check; if it rejects, the reworded question, then the check. This is A and
+   B again, so it needs no extra run. It is compared with four loops and the check, on three counts: right and accepted, wrong
+   and accepted, no answer.
 
 Reported beside them, always: wrong answers that turned right, so that nobody reads breakage as net harm; answers that could
-not be read; words written; layer passes.
+not be read, kept apart from wrong ones that could; tokens; layer passes.
 
 ## Length and cost
 
 - **Length.** Written reasoning is off and the form of the answer is fixed, so length should not differ. It is logged. If A and
   C differ by more than 10% on average, the study says that it cannot tell loops from length.
-- **Cost.** Counted in layer passes for each token: 52 at one loop, 124 at four. Two tries at one loop cost at most 104.
+- **Cost.** Layer passes times tokens, prompts included: 52 for each token of A, and of B where the check rejected A, against
+  124 for each token of C. At equal length the rival costs 52 to 104. The real totals are measured, not assumed.
 - With written reasoning on, more loops write much less text. That is a different question, left for later.
 
 ## Feasibility counts
@@ -87,13 +98,20 @@ not be read; words written; layer passes.
    1200  10%               10%             0.02    0.84                         0.14
    1200  10%               15%             0.96    0.00                         0.04
    1,200 right answers at 70% right at one loop: 1,715 questions, about 515 ordinary mistakes
+   shuffle control, chance of still saying MORE: A and C swapped 0.999999; B and C swapped 0.019
+
+   108  of each kind; it catches 40% against 70%: 0.992
+   108  of each kind; it catches 50% against 70%: 0.821
+   108  of each kind; it catches 70% against 70%: 0.017
 
    planted answers rejected, of 1,000 each      form   sum only   all conditions
    one number slips                             0      1000       1000
    sum kept, split wrong                        0      0          1000
 ```
 
-- **About 1,700 questions** would settle a difference of 5 points. 400 right answers would mostly end as UNDECIDED.
+- **About 1,700 questions** should settle a difference of 5 points. That is a planning figure: it takes breaks to be independent
+  of each other. 400 right answers would mostly end as UNDECIDED.
+- **They would also show** a check that catches 50% of one kind and 70% of the other, four times in five.
 - **The sum check can go either way.** It catches a slip in one number and misses a wrong split that keeps the sum.
 - **One published setting gives a hint, no more:** three loops broke 3 of 44 right answers (6.8%, interval 1.4% to 18.7%).
 - **Unknown until a pilot:** the speed, the share right at one loop, and how many answers cannot be read.
@@ -102,14 +120,16 @@ not be read; words written; layer passes.
 
 - **Noise:** run A twice. Any difference is the noise, and it is reported before anything else.
 - **A fake model** with planted breakage and planted catch rates goes through the whole pipeline first. The planted numbers must
-  come back. With the labels of A and C shuffled, both effects must vanish.
+  come back.
+- **Shuffled labels.** With B and C swapped by lot in each question, MORE may come out no more often than the test allows. With
+  the catches dealt out at random between the two kinds, so may a difference in catching. Swapping A and C does not work: a
+  swapped break leaves the group instead of changing sides.
 - **Held out:** the difficulty is set on pilot questions, and none of them is used again.
 
 ## What would kill it
 
 - In the pilot, fewer than 50% or more than 85% are right at one loop, or more than 5% of the answers cannot be read.
-- The verdict is NOT MORE, and the check catches both kinds equally often. Then loop-broken answers are ordinary noise, and
-  this line closes.
+- The verdict is NOT MORE. Then this line closes for this model and these questions. That would not say why answers break.
 
 Claude's guess, not registered: NOT MORE, and the rival wins. Published work says that later loops mostly confirm what an earlier
 loop already preferred.
@@ -152,4 +172,5 @@ The owner decides whether it goes on to a pilot. Nothing is registered or run be
 **Provenance:** AI participation → human validation → human editing/curation → human responsibility. Claude (Anthropic, Opus 5.6)
 wrote the design and the script → human validation: not performed → human editing/curation: direction by Chad Holland → human
 responsibility: Chad Holland. Review level: direction only. **Credit:** ChatGPT (OpenAI; version not stated in its proposal) for
-the wider programme and for asking whether extra computation can turn a right answer wrong.
+the wider programme, for asking whether extra computation can turn a right answer wrong, and for the review that corrected the
+shuffle control, the groups and the check's inputs.

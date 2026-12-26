@@ -70,7 +70,16 @@ for n, (f0, f4) in product((400, 800, 1200), ((0.05, 0.05), (0.10, 0.10), (0.05,
 print("   (breakage by loops and by names is taken as independent; if the same questions break under both, less is needed)")
 print(f"   1,200 right answers at 70% right at one loop: {math.ceil(1200 / 0.7):,} questions, about {math.ceil(1200 / 0.7) - 1200} ordinary mistakes")
 
-# 2. Does the partial check catch loop-broken answers less often than ordinary mistakes? Fisher's exact test, one-sided.
+# The control that must make the effect vanish: which labels may be shuffled? 40 answers broken by four loops only, none by
+# new names only, none repaired. (The first version shuffled A and C. ChatGPT showed that this keeps the effect.)
+half = pmf(40, 0.5)
+swap_ac = sum(w for b, w in enumerate(half) if sign_test(b, 0) <= 0.025)       # a swapped break leaves the group instead of
+swap_bc = sum(w for b, w in enumerate(half) if sign_test(b, 40 - b) <= 0.025)  # changing sides; only B and C can trade places
+print(f"   shuffle control, chance of still saying MORE: A and C swapped {swap_ac:.6f}; B and C swapped {swap_bc:.3f}")
+
+
+# 2. Does the partial check catch answers broken by loops less often than answers broken by new names? Both kinds were right
+# in run A, and an answer broken by both is left out, so the groups are of one population and do not overlap. Fisher, one-sided.
 def fisher_power(na, nb, pa, pb):
     A, B, total = pmf(na, pa), pmf(nb, pb), 0.0
     for k in range(na + nb + 1):  # for each number of catches in all: how few of them may fall on the first group
@@ -83,18 +92,23 @@ def fisher_power(na, nb, pa, pb):
     return total
 
 
-print("\n2. The partial check: chance of showing that it catches loop-broken answers less often (300 ordinary mistakes)")
-for na, pa in product((40, 80, 120), (0.40, 0.50)):
-    print(f"   {na:<4} loop-broken answers; catches {pa:.0%} of them against 70% of ordinary mistakes: {fisher_power(na, 300, pa, 0.70):.2f}")
+print("\n2. The partial check: chance of showing that it catches answers broken by loops less often than those broken by names")
+for each, pa in product((55, 108, 160), (0.40, 0.50, 0.70)):
+    print(f"   {each:<4} of each kind; it catches {pa:.0%} against 70%: {fisher_power(each, each, pa, 0.70):.3f}")
+print("   (108 of each is what 1,200 right answers give at 10% breakage; the 70% rows are false alarms)")
 
 # 3. The questions and the three checks, on planted answers.
 rng = random.Random(20261226)
 grid = [(x, d, m) for x in range(6, 61) for d in range(2, 31) for m in range(2, 6)]  # Ben x, Ann x+d, Cara m times Ben
 
 
-def checks(q, ans):
+def shown(q):  # what the question says out loud: the total, the difference and the multiple. The answer stays here.
     x, d, m = q
-    total = (m + 2) * x + d
+    return (m + 2) * x + d, d, m
+
+
+def checks(question, ans):
+    total, d, m = question
     form = len(ans) == 3 and all(isinstance(v, int) and v > 0 for v in ans)
     partial = form and sum(ans) == total
     return form, partial, partial and ans[0] - ans[1] == d and ans[2] == m * ans[1]
@@ -102,8 +116,7 @@ def checks(q, ans):
 
 def one_solution(q):
     x, d, m = q
-    total = (m + 2) * x + d
-    return [(b + d, b, m * b) for b in range(1, total) if checks(q, (b + d, b, m * b))[2]] == [(x + d, x, m * x)]
+    return [(b + d, b, m * b) for b in range(1, shown(q)[0]) if checks(shown(q), (b + d, b, m * b))[2]] == [(x + d, x, m * x)]
 
 
 kinds = {
@@ -117,13 +130,14 @@ print("   planted answers rejected, of 1,000 each      form   sum only   all con
 for name, make in kinds.items():
     got = [0, 0, 0]
     for q in rng.sample(grid, 1000):
-        for i, ok in enumerate(checks(q, make(*q))):
+        for i, ok in enumerate(checks(shown(q), make(*q))):
             got[i] += not ok
     print(f"   {name:<44} {got[0]:<6} {got[1]:<10} {got[2]}")
 
-# 4. Cost, in layer passes per token (length is held equal, so tokens cancel).
+# 4. Cost, in layer passes per token. What a run really costs depends on its tokens too, so the study multiplies and adds up.
 print("\n4. Layer passes per token:", ", ".join(f"{k} loop{'s' * (k > 1)} {v}" for k, v in PASSES.items()))
-print(f"   two tries at one loop: at most {2 * PASSES[1]}, against {PASSES[4]} for one try at four")
+print("   the rival, if every answer had the same length: " + ", ".join(
+    f"{PASSES[1] * (1 + r):.0f} when {r:.0%} are tried again" for r in (0, 0.3, 1)) + f"; against {PASSES[4]}")
 print(f"   all three runs of a question: {2 * PASSES[1] + PASSES[4]}, or {(2 * PASSES[1] + PASSES[4]) / PASSES[1]:.1f} times a single one-loop run")
 
 # 5. What one published table implies (arXiv 2612.25599, Inkling-V, 128 questions answered without written reasoning).
