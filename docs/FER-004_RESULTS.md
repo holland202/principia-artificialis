@@ -103,6 +103,13 @@ VERDICT 7 of 7 as registered
 - **No practical gain:** a plain vote over the ten answers (46 of 60) was again at least as good as choosing by doubt (44).
 - **Not new:** comparing within a problem, and using the model's own probabilities ([arXiv 2610.36709](https://arxiv.org/abs/2610.36709), as read for FER-003).
 
+## Addition, 2026-12-26, after ChatGPT's audit
+
+ChatGPT recomputed the three main values with a program of its own (`fer/chatgpt/001` on #281) and got the same ones; its intervals differ slightly because it drew its own samples. It asked for one clarification. No prediction, verdict or stored value is changed.
+
+- **T4 says "F is no better than a coin toss". Read it as: an advantage above chance was not established.** The registered bar was the lower end of the interval. That is not a test that F *equals* a coin toss.
+- **The same holds for T2 and T3.** With 33 problems even a sizeable advantage of longer answers remains possible.
+
 ## Next, unrun
 
 - GPT-2 small, as note 043's P5 says: first count how many of 500 answers are right at all.

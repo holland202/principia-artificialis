@@ -1,0 +1,9 @@
+seed 0, 400 paths each. sd of each weighted part over the paths, and how much taking up costs more than dropping (mean)
+sudden 0     sd: curvature 0.566, entropy production 0.000, persistence 0.0000, gaps 0.000   direction +3.147   all pairs without gaps 1.0000, without curvature 1.0000
+sudden 0.03  sd: curvature 0.641, entropy production 0.090, persistence 0.0000, gaps 0.000   direction +3.148   all pairs without gaps 1.0000, without curvature 1.0000
+sudden 0.1   sd: curvature 0.848, entropy production 0.323, persistence 0.0001, gaps 0.035   direction +3.125   all pairs without gaps 0.9949, without curvature 1.0000
+sudden 0.3   sd: curvature 1.538, entropy production 0.947, persistence 0.0005, gaps 0.043   direction +3.147   all pairs without gaps 0.9008, without curvature 0.9999
+slow   0     sd: curvature 0.604, entropy production 0.000, persistence 0.0000, gaps 0.000   direction +0.141   all pairs without gaps 0.5689, without curvature 1.0000
+slow   0.03  sd: curvature 0.569, entropy production 0.007, persistence 0.0001, gaps 0.000   direction +0.142   all pairs without gaps 0.5785, without curvature 1.0000
+slow   0.1   sd: curvature 0.689, entropy production 0.035, persistence 0.0004, gaps 0.000   direction +0.146   all pairs without gaps 0.5680, without curvature 0.9998
+slow   0.3   sd: curvature 1.377, entropy production 0.217, persistence 0.0013, gaps 0.066   direction +0.191   all pairs without gaps 0.5432, without curvature 0.7474

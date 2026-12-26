@@ -1,0 +1,25 @@
+name: FER-005
+# docs/FER-005_PREREG.md. The two runs take about two minutes.
+on:
+  pull_request:
+    paths: ['experiments/fer_001/fer.py', 'experiments/fer_005/**', 'results/fer_005/**', 'scripts/note043_reference.py', '.github/workflows/fer-005.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reversal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install numpy
+      - name: the recorded outcome comes back (exit code) and the stored output is what the program prints
+        run: |
+          python experiments/fer_005/reversal.py > again.txt
+          diff again.txt results/fer_005/run.txt
+      - name: with an F that cannot see direction the outcome must break
+        run: |
+          code=0; python experiments/fer_005/reversal.py --sabotage || code=$?
+          test "$code" -eq 1
