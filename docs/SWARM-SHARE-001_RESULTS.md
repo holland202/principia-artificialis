@@ -1,12 +1,13 @@
 # SWARM-SHARE-001: results
 
-**Status: 6 of 8 as registered. S7 and S8 REFUTED (kept). A walker that shares nothing but walks well beats the best sharing rule of SWARM-002 by 3.71 points on scattered maps and 9.94 on patches. Telling the others where one has been came out ahead in every setting tried, by up to 10.08 points. Telling them only what one has found came out behind in every one, by up to 19.98.**
+**Status: 6 of 8 as registered. S7 and S8 REFUTED (kept). A walker that shares nothing but walks well beats Combine, SWARM-002's best rule over both kinds of map, by 3.71 points on scattered maps and 9.94 on patches. Telling the others where one has been came out ahead in every setting tried, by up to 10.08 points. Telling them only what one has found came out behind in every one, by up to 19.98.**
 [Registration](SWARM-SHARE-001_PREREG.md): `4b8d592`. Program `0adc575`, before its first run. 2026-12-26, x86_64 Linux, Python 3.13.18. No deviation. Simulation only.
 
 ## What went wrong, first
 
 - **Both guesses were wrong.** On the larger field (S7) sharing both does not add a little on patches, it comes out 0.82 points lower (the interval spans zero). In a crowd (S8) it adds 1.64 points, not at least 5, and costs 3.95 on scattered maps.
 - **The reason stands in the same table, but I did not predict it:** in the crowd, sharing visits gains 9.08 and 10.08 points, sharing finds loses 19.98 and 14.35. Together they nearly cancel. So the numbers for the crowd and for the larger field in the headline are observations on these maps, not registered results.
+- **I registered the wrong rival for scattered maps.** There Avoid was the better earlier rule, not Combine. Measured afterwards on the same maps (EXPLORATORY, [output](../results/swarm_share_001/avoid_after.txt)), Alone is ahead of Avoid by only 0.69 points there (standard error 0.19), and by 26.02 on patches.
 - **S1 to S6 were chosen after looking** at 8,192 other maps of each kind.
 - **Self-tested.** One AI designed, built, ran and read this. S25 NOT VALIDATED.
 
@@ -70,7 +71,7 @@ Paired differences in points, mean and 99% interval over maps (they show how far
 
 ## What it means
 
-- **SWARM-001 and 002 compared sharing with a poor lone walker.** It wandered at random and ignored its own finds. Teach it to go straight until something smells, and it finds 78.80% on patches, alone. SWARM-002's best rule, with everything shared, finds 68.86% on the same maps.
+- **SWARM-001 and 002 compared sharing with a poor lone walker.** It wandered at random and ignored its own finds. Teach it to go straight until something smells, and it finds 78.80% on patches, alone. Combine, with everything shared, finds 68.86% on the same maps.
 - **Shared finds pull walkers together,** and then they cover less ground: 43.84% of the field instead of 51.61% on patches.
 - **Shared visits push them apart.** Nobody assigns areas, and still the crowd divides the field: 50.40% covered instead of 41.60%. If anything here deserves the word collective, it is this.
 - **For any later rule in this line** the baseline should be *Alone*, not Avoid or Personal. SWARM-003 as registered compares lookups of shared finds with Avoid, which ignores all finds. It has no walker that uses only its own.
