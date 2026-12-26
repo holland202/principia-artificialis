@@ -1,0 +1,111 @@
+this engine gives 600 of 600 rows of SWARM-001 exactly
+
+A. SWARM-002's rules on 4,000 other maps of each kind, found in %
+  personal                                     scattered  47.06   patches  47.41   both  47.24   cells visited  47.21 /  47.21
+  avoid                                        scattered  52.43   patches  52.57   both  52.50   cells visited  52.53 /  52.53
+  follow                                       scattered  38.61   patches  58.17   both  48.39   cells visited  38.62 /  39.54
+  combine                                      scattered  49.35   patches  68.96   both  59.16   cells visited  49.25 /  49.27
+  switch (follow with two finds within 4)      scattered  51.66   patches  62.22   both  56.94   cells visited  51.66 /  50.61
+
+B. Walking straighter, and marks that last longer; 3,000 maps of each kind
+  personal, goes straight on with chance 0     scattered  47.36   patches  47.18   both  47.27   cells visited  47.24 /  47.24
+  personal, goes straight on with chance 0.5   scattered  52.00   patches  51.75   both  51.88   cells visited  51.86 /  51.86
+  personal, goes straight on with chance 0.7   scattered  53.85   patches  53.83   both  53.84   cells visited  53.91 /  53.91
+  personal, goes straight on with chance 0.8   scattered  54.40   patches  54.64   both  54.52   cells visited  54.60 /  54.60
+  personal, goes straight on with chance 0.9   scattered  52.67   patches  52.40   both  52.53   cells visited  52.54 /  52.54
+  personal, goes straight on with chance 1     scattered   4.85   patches   4.82   both   4.83   cells visited   4.92 /   4.92
+  avoid, goes straight on with chance 0        scattered  52.56   patches  52.30   both  52.43   cells visited  52.53 /  52.53
+  avoid, goes straight on with chance 0.5      scattered  55.28   patches  55.11   both  55.20   cells visited  55.14 /  55.14
+  avoid, goes straight on with chance 0.7      scattered  56.19   patches  56.43   both  56.31   cells visited  56.28 /  56.28
+  avoid, goes straight on with chance 0.8      scattered  56.43   patches  56.36   both  56.40   cells visited  56.52 /  56.52
+  avoid, goes straight on with chance 0.9      scattered  55.26   patches  55.28   both  55.27   cells visited  55.46 /  55.46
+  avoid, goes straight on with chance 1        scattered  15.37   patches  15.33   both  15.35   cells visited  15.46 /  15.46
+  combine, goes straight on with chance 0      scattered  49.31   patches  68.80   both  59.05   cells visited  49.16 /  49.31
+  combine, goes straight on with chance 0.5    scattered  50.81   patches  72.22   both  61.52   cells visited  50.77 /  50.18
+  combine, goes straight on with chance 0.7    scattered  51.86   patches  72.22   both  62.04   cells visited  51.73 /  50.64
+  combine, goes straight on with chance 0.8    scattered  52.13   patches  71.68   both  61.91   cells visited  52.07 /  50.85
+  combine, goes straight on with chance 0.9    scattered  50.92   patches  67.35   both  59.13   cells visited  50.97 /  49.44
+  combine, goes straight on with chance 1      scattered  16.76   patches  20.03   both  18.40   cells visited  16.87 /  15.40
+  avoid, marks last 20 ticks                   scattered  52.56   patches  52.30   both  52.43   cells visited  52.53 /  52.53
+  avoid, marks last 40 ticks                   scattered  56.73   patches  56.85   both  56.79   cells visited  56.73 /  56.73
+  avoid, marks last 80 ticks                   scattered  61.35   patches  61.34   both  61.35   cells visited  61.23 /  61.23
+  avoid, marks last 160 ticks                  scattered  63.49   patches  63.55   both  63.52   cells visited  63.44 /  63.44
+  combine, marks last 20 ticks                 scattered  49.31   patches  68.80   both  59.05   cells visited  49.16 /  49.31
+  combine, marks last 40 ticks                 scattered  54.89   patches  74.48   both  64.69   cells visited  54.94 /  54.85
+  combine, marks last 80 ticks                 scattered  58.94   patches  77.88   both  68.41   cells visited  58.91 /  58.83
+  combine, marks last 160 ticks                scattered  60.46   patches  79.05   both  69.76   cells visited  60.48 /  60.43
+
+C. Twenty panels of 512 maps of each kind: found in % (cells visited in %), mean of the panels
+  0 of 100 steps slip
+    personal       scattered  47.33 (47.28)   patches  47.33 (47.28)
+    avoid          scattered  52.59 (52.58)   patches  52.41 (52.58)
+    follow         scattered  38.67 (38.55)   patches  58.58 (39.82)
+    combine        scattered  49.20 (49.22)   patches  68.58 (49.33)
+    loner          scattered  54.55 (54.49)   patches  54.45 (54.49)
+    spread         scattered  56.70 (56.58)   patches  56.66 (56.58)
+    team           scattered  52.11 (52.08)   patches  71.24 (50.74)
+    plan           scattered  77.21 (77.19)   patches  77.16 (77.19)
+    plan+position  scattered  77.21 (77.19)   patches  77.16 (77.19)
+  1 of 100 steps slip
+    personal       scattered  47.11 (47.05)   patches  47.16 (47.05)
+    avoid          scattered  52.32 (52.24)   patches  52.29 (52.24)
+    follow         scattered  38.40 (38.34)   patches  58.35 (39.62)
+    combine        scattered  48.86 (48.81)   patches  68.60 (49.16)
+    loner          scattered  54.31 (54.36)   patches  54.31 (54.36)
+    spread         scattered  56.43 (56.42)   patches  56.41 (56.42)
+    team           scattered  52.12 (52.02)   patches  72.59 (50.99)
+    plan           scattered  65.14 (65.13)   patches  65.05 (65.13)
+    plan+position  scattered  75.70 (75.70)   patches  75.67 (75.70)
+  2 of 100 steps slip
+    personal       scattered  46.84 (46.78)   patches  46.89 (46.78)
+    avoid          scattered  51.95 (51.95)   patches  51.83 (51.95)
+    follow         scattered  38.21 (38.08)   patches  57.89 (39.45)
+    combine        scattered  48.47 (48.48)   patches  68.36 (48.96)
+    loner          scattered  54.24 (54.24)   patches  54.29 (54.24)
+    spread         scattered  56.25 (56.29)   patches  56.40 (56.29)
+    team           scattered  52.15 (52.02)   patches  73.34 (51.13)
+    plan           scattered  58.73 (58.70)   patches  58.59 (58.70)
+    plan+position  scattered  74.21 (74.20)   patches  74.19 (74.20)
+  5 of 100 steps slip
+    personal       scattered  46.04 (46.04)   patches  46.03 (46.04)
+    avoid          scattered  51.04 (51.04)   patches  51.16 (51.04)
+    follow         scattered  37.69 (37.58)   patches  57.06 (38.94)
+    combine        scattered  47.42 (47.33)   patches  67.22 (48.18)
+    loner          scattered  53.81 (53.76)   patches  53.81 (53.76)
+    spread         scattered  55.75 (55.82)   patches  55.84 (55.82)
+    team           scattered  51.61 (51.53)   patches  75.15 (51.05)
+    plan           scattered  50.93 (50.93)   patches  50.95 (50.93)
+    plan+position  scattered  69.83 (69.83)   patches  69.80 (69.83)
+  10 of 100 steps slip
+    personal       scattered  44.88 (44.87)   patches  44.94 (44.87)
+    avoid          scattered  49.35 (49.48)   patches  49.31 (49.48)
+    follow         scattered  36.66 (36.62)   patches  55.86 (38.15)
+    combine        scattered  45.49 (45.52)   patches  65.21 (46.73)
+    loner          scattered  52.83 (52.76)   patches  52.82 (52.76)
+    spread         scattered  54.85 (54.83)   patches  54.78 (54.83)
+    team           scattered  50.45 (50.37)   patches  75.34 (50.37)
+    plan           scattered  47.61 (47.53)   patches  47.55 (47.53)
+    plan+position  scattered  63.26 (63.27)   patches  63.20 (63.27)
+  four of eight walkers lost after tick 80
+    personal       scattered  37.53 (37.49)   patches  37.49 (37.49)
+    avoid          scattered  42.28 (42.23)   patches  42.15 (42.23)
+    follow         scattered  29.83 (29.79)   patches  46.59 (31.30)
+    combine        scattered  39.07 (39.01)   patches  56.01 (39.16)
+    loner          scattered  44.43 (44.35)   patches  44.43 (44.35)
+    spread         scattered  46.09 (45.99)   patches  46.08 (45.99)
+    team           scattered  41.79 (41.72)   patches  59.11 (40.55)
+    plan           scattered  57.57 (57.59)   patches  57.37 (57.59)
+    plan+position  scattered  57.57 (57.59)   patches  57.37 (57.59)
+
+D. Candidate predictions on these twenty panels, in points
+  no slips, scattered: plan minus best marks rule            mean +20.50   lowest +19.95   at least 15 in 20 of 20
+  no slips, patches: plan minus best marks rule              mean  +5.92   lowest  +3.75   at least 2 in 20 of 20
+  1% slips, scattered: plan minus best marks rule            mean  +8.71   lowest  +8.26   at least 4 in 20 of 20
+  1% slips, patches: best marks rule minus plan              mean  +7.53   lowest  +5.88   at least 2 in 20 of 20
+  5% slips, scattered: best marks rule minus plan            mean  +4.82   lowest  +4.12   at least 2 in 20 of 20
+  5% slips, patches: best marks rule minus plan              mean +24.20   lowest +23.05   at least 15 in 20 of 20
+  5% slips, scattered: plan+position minus best marks rule   mean +14.08   lowest +13.57   at least 8 in 20 of 20
+  no slips, both kinds: loner minus avoid                    mean  +2.00   lowest  +1.25   at least 1 in 20 of 20
+  patches: team at 5% slips minus team at none               mean  +3.91   lowest  +2.83   at least 1 in 20 of 20
+  half lost, scattered: plan minus best marks rule           mean +11.49   lowest +10.99   at least 5 in 20 of 20
+  no slips, patches: follow minus avoid                      mean  +6.17   lowest  +4.89   at least 2 in 20 of 20
