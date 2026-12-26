@@ -42,7 +42,7 @@ def norm(s):
 
 
 def read_old():
-    return {f: (ARCHIVE / f).read_text(encoding="utf-8") for f in FILES}
+    return {f: (ARCHIVE / f"{f}.txt").read_text(encoding="utf-8") for f in FILES}
 
 
 def read_new():
