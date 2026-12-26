@@ -1,0 +1,20 @@
+run.py itself: passes all six tests
+  killed   counts are not checked                             self-test
+  killed   G1: one good map is enough                         self-test; one walk differs from pilot.run: unverified
+  killed   G2: a missing answer passes                        self-test
+  killed   G3a: limit 5 instead of 4                          self-test
+  killed   G3a: not a number passes                           self-test
+  killed   G3a: only too many finds count, too few pass       stored walks: the numbers of the checks
+  killed   G3b: the limit itself passes                       self-test
+  killed   G3b: not a number passes                           self-test
+  killed   G3b: far below the share passes                    self-test
+  killed   G3b: scattered maps are taken in                   stored walks: as recorded, exit 0; stored walks: the numbers of the checks; one target more: not the recorded outcome, exit 1
+  killed   G3: the larger field is left out                   stored walks: as recorded, exit 0; stored walks: the numbers of the checks; one target more: not the recorded outcome, exit 1
+  killed   a failed check is only reported, judging goes on   one walk differs from pilot.run: unverified; no noses: unverified
+  killed   P10: bar 1 instead of 2 on patches                 self-test
+  killed   P10: one marks rule behind is enough               self-test
+  killed   P10: either half is enough                         self-test
+  killed   exit 0 whatever came out                           one target more: not the recorded outcome, exit 1
+  killed   the digest is not compared                         one target more: not the recorded outcome, exit 1
+killed 17 of 17
+  changes nothing: P10: a bar is met only if beaten. The bars are 921.6 and 1843.2 targets, a lead is a whole number: True

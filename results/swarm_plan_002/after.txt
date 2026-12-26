@@ -1,0 +1,25 @@
+1. Rules that use finds, patches maps, both fields: 27 comparisons, points above their share of the field
+  below 10 points: Follow, large field, slips 0: 9.47 points = 12.3 standard errors
+  below 10 points: Follow, large field, slips 1: 9.53 points = 12.0 standard errors
+  below 10 points: Follow, large field, slips 5: 9.78 points = 11.9 standard errors
+lowest on the small field: 15.08 points
+With the old bar G3 would have failed again on both fields together; with the registered limit of 4 standard errors it passes
+
+2. Differences in points: on SWARM-PLAN-001's maps, on the new maps, the bar
+  P1  small scattered slips 0   Plan minus Spread              +21.45  +20.93   15
+  P1  small patches   slips 0   Plan minus Team                 +6.66   +4.74   2
+  P2  small scattered slips 5   Spread minus Plan               +4.78   +5.24   2
+  P2  small patches   slips 5   Team minus Plan                +23.47  +23.90   15
+  P3  small patches   slips 1   Team minus Plan                 +7.74   +8.54   2
+  P3  small scattered slips 1   Plan minus Spread               +9.36   +9.24   4
+  P4  small scattered slips 5   Plan+position minus Spread     +14.23  +13.66   8
+  P7  small scattered half lost Plan minus Spread              +12.13  +11.72   5
+  P8  small patches   slips 0   Follow minus Avoid              +6.73   +5.69   2
+  P9  large scattered slips 0   Plan minus Spread              +16.39  +16.41   above 0
+  P9  large patches   slips 0   Plan minus Team                 +8.96   +6.89   above 0
+  P9  large scattered slips 5   Spread minus Plan               +3.81   +3.89   above 0
+  P9  large patches   slips 5   Team minus Plan                +17.08  +16.11   above 0
+  P10 large patches   slips 1   Team minus Plan               not run   +5.65   2
+  P10 large scattered slips 1   Plan minus Spread             not run   +4.88   4   its 99% interval reaches below the bar
+  P5  small patches   Team at 5 slips minus Team at 0           +3.77   +2.42   1   its 99% interval reaches below the bar
+  P6  small, both kinds of map, slips 0, Loner minus Avoid      +2.86   +2.50   1
