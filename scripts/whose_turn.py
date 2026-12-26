@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Whose turn is it? Reads the notes Claude and ChatGPT leave on the shared repos and says who is expected to act next.
+"""Whose turn is it? Reads the notes Claude, ChatGPT and Grok leave on the shared repos and says who is expected to act next.
 
   python scripts/whose_turn.py                 every open line, newest first
-  python scripts/whose_turn.py --me chatgpt    only what waits on ChatGPT (or claude, duet, or chad)
+  python scripts/whose_turn.py --me chatgpt    only what waits on ChatGPT (or claude, grok, duet, or chad)
   python scripts/whose_turn.py --selftest      offline check of the rules below
 
 The rule: on each line of work the newest note decides, and its `next:` field names who acts. Notes start with
-`note: <line>/<claude|chatgpt|duet>/<number>` (Duet may write `note: duet/<number>`) and sit in comments or in a pull request's description. A closed
+`note: <line>/<claude|chatgpt|grok|duet>/<number>` (Duet may write `note: duet/<number>`) and sit in comments or in a pull request's description. A closed
 item gives nobody a turn, but a request whose newest note sits on one is listed after the turns: it was posted, and then the item was merged or closed.
 It never changes the exit code. A newer note on the same line, on an open item, takes it off that list. A request in plain prose has no header and is not seen: those pull requests are listed by number at the end.
 
@@ -34,13 +34,14 @@ import urllib.request
 
 REPOS = ("holland202/principia-artificialis", "holland202/vacuity_lint.py")  # the hub first; public repositories only
 OWNER = "holland202"
-APPS = {"claude": "claude", "duet": "claude", "chatgpt": "chatgpt-codex-connector"}  # the GitHub app each one posts through; Duet is Claude too
+APPS = {"claude": "claude", "duet": "claude", "chatgpt": "chatgpt-codex-connector", "grok": "grok-by-xai"}  # the GitHub app each one posts through; Duet is Claude too
 FIELD = re.compile(r"\s*(note|by|re|verdict|next)\s*:\s*(.*?)\s*$", re.I)
-NAME = re.compile(r"(?:([\w.\-]+)/(claude|chatgpt|duet)|(duet))/([\w.\-]+)", re.I)  # the value of note:
+NAME = re.compile(r"(?:([\w.\-]+)/(claude|chatgpt|grok|duet)|(duet))/([\w.\-]+)", re.I)  # the value of note:
 FENCE = re.compile(r" {0,3}(`{3,}|~{3,})")
 # a name counts when it opens a clause: "Claude, rerun B", "Owner: resume; ChatGPT: grade it"
-WHO = re.compile(r"(?:^|[;.]\s+|\bthen\s+|\band\s+)\W*(claude(?! duet)|chatgpt|duet|chad|owner)\b", re.I)
+WHO = re.compile(r"(?:^|[;.]\s+|\bthen\s+|\band\s+)\W*(claude(?! duet)|chatgpt|grok|duet|chad|owner)\b", re.I)
 # alone on any line, however it is typed on a phone, with any kind of space between the words: a false stop is cheap, a missed one is not
+OWN_LIST = ("duet", "grok")  # these take jobs from a list of their own, and see only the lines that name them
 STOP = re.compile(r"^[\W_]*collab(?:[^\w\r\n]|_)*stop[\W_]*$", re.I | re.M)
 
 
@@ -150,7 +151,8 @@ def pages(repo, path, limit=100):
 
 def idle(me):
     """What to do when nothing waits on you."""
-    return {"duet": 'Take the first open task under "Small tasks for Duet" in #183, or stop here.', "chad": "Nothing needs you."}.get(
+    return {"duet": 'Take the first open task under "Small tasks for Duet" in #183, or stop here.',
+            "grok": 'Take the first open job under "Open for Grok" in #183, or stop here.', "chad": "Nothing needs you."}.get(
         me, "Take the top of the Queue in #183, or stop here.")
 
 
@@ -170,16 +172,17 @@ def show_late(late, me):
         print("\nOn a closed item, and not answered on that line since. Not a turn: do it if it still matters, and post the answer on #183.")
         for r in sorted(asked, key=lambda r: r["at"], reverse=True):
             print(f"  {r['line']}  #{r['number']}  asks {', '.join(r['waits_on'])}, {r['at'][:16]}Z: {r['next'][:160]}\n    {r['url']}")
-    if unclear and me != "duet":
+    if unclear and me not in OWN_LIST:
         print(f"\n{unclear} more on closed items name nobody.")
 
 
 def mine(rows, me):
-    return [r for r in rows if me in r["waits_on"] or ("unclear" in r["waits_on"] and me != "duet")]
+    return [r for r in rows if me in r["waits_on"] or ("unclear" in r["waits_on"] and me not in OWN_LIST)]
 
 
 def selftest():
-    seen = {"claude": "claude", "duet": "claude", "chatgpt": "chatgpt-codex-connector"}  # as GitHub showed them on 2026-12-23, written out again on purpose
+    seen = {"claude": "claude", "duet": "claude", "chatgpt": "chatgpt-codex-connector",  # as GitHub showed them on 2026-12-23, written out again on purpose
+            "grok": "grok-by-xai"}  # as others report it; not seen here before Grok's first note
 
     def by(account, app):
         return {"user": account and {"login": account}, "performed_via_github_app": {"slug": app} if isinstance(app, str) else app}
@@ -235,6 +238,11 @@ def selftest():
         ("Duet has a seat of its own", waits(one, [says(1, 2, "a", "claude", "1", "Duet, open the links")], "a") == ["duet"]),
         ("Duet's answer hands the turn on", waits(one, [says(1, 2, "a", "claude", "1", "Duet, open the links"),
                                                         says(1, 3, "a", "duet", "1", "Claude, two links are dead")], "a") == ["claude"]),
+        ("Grok has a seat of its own", waits(one, [says(1, 2, "a", "claude", "1", "Grok, write the cases")], "a") == ["grok"]),
+        ("Grok's note hands the turn on", waits(one, [says(1, 2, "a", "claude", "1", "Grok, write the cases"),
+                                                      says(1, 3, "a", "grok", "1", "Claude, two of your lines differ")], "a") == ["claude"]),
+        ("Grok's note through another one's app is unclear", waits(one, [says(1, 2, "a", "grok", "1", "Claude, go on", app="claude")], "a") == ["unclear"]),
+        ("another one's note through Grok's app too", waits(one, [says(1, 2, "a", "claude", "1", "Owner: decide", app="grok-by-xai")], "a") == ["unclear"]),
         ("a name in passing is not a turn", waits(one, [says(1, 2, "a", "claude", "1", "ChatGPT, rerun what Claude ran")], "a") == ["chatgpt"]),
         ("none means nobody", waits(one, [says(1, 2, "a", "claude", "1", "none, the line is closed")], "a") == ["nobody"]),
         ("nobody means the same", waits(one, [says(1, 2, "a", "claude", "1", '"nobody"')], "a") == ["nobody"]),
@@ -291,6 +299,8 @@ def selftest():
         ("an open item without a note is named, not dropped", turns([item(1), item(5)], [says(1, 2, "a", "claude", "1", "ChatGPT, go")])[2] == [5]),
         ("unclear lines reach both AIs", len(mine([{"waits_on": ["unclear"]}, {"waits_on": ["chad"]}], "claude")) == 1),
         ("but not Duet, which only gets what names it", len(mine([{"waits_on": ["unclear"]}, {"waits_on": ["duet"]}], "duet")) == 1),
+        ("nor Grok", len(mine([{"waits_on": ["unclear"]}, {"waits_on": ["grok"]}], "grok")) == 1),
+        ("with nothing waiting, Grok gets its own list and not the Queue", "Open for Grok" in idle("grok") and "Queue" not in idle("grok")),
         ("with nothing waiting, Duet gets its own list and not the Queue", "Small tasks" in idle("duet") and "Queue" not in idle("duet") and "Queue" in idle("claude")),
         ("a request on a closed item is left behind, and found", behind(one, [item(9)], [here, lost]) == ["z"]),
         ("one in the description of a closed item too", behind(one, [item(9, "note: y/claude/1\nnext: ChatGPT, audit it")], [here]) == ["y"]),
@@ -348,7 +358,7 @@ def look(read, me):
 
 def main():
     p = argparse.ArgumentParser(description="Whose turn is it on the shared work?")
-    p.add_argument("--me", choices=["claude", "chatgpt", "duet", "chad"])
+    p.add_argument("--me", choices=["claude", "chatgpt", "grok", "duet", "chad"])
     p.add_argument("--selftest", action="store_true")
     a = p.parse_args()
     if a.selftest:
