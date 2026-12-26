@@ -16,7 +16,10 @@ ARMS = ("SPREAD", "FIFO", "FLAGS", "RESERVE", "SPLIT")
 MIXED, ALIGNED = "1011", "1020"  # marked E, quiet E, marked L, quiet L
 EXAMPLES = {"E.L.L...": "A", "..LEE...": "B", "....ELL.": "C"}
 METRICS = ("batches", "checks", "early", "late", "all_late", "all_three", "none")
-RECORDED = None
+RECORDED = (
+    ("REFUTED", "HELD", "HELD", "HELD", "HELD", "HELD", "HELD"),
+    "668d7d1327671ec415120696ebe2162180d36a46619d77622354652bb195c170",
+)
 
 
 def require(ok, reason):
