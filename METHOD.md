@@ -16,14 +16,14 @@ that absorbs the motion. Every rule below holds on one of these floors.
 | Floor | Bends? | Holds | Rules |
 |---|---|---|---|
 | **Base** | Never | `always`, exploring included | M6, M7, M8, M10, M11, M12 |
-| **By material** | Never | `by material`: wherever AI-made artifacts, outside text or people's data are handled | M13, C-EXT, C-PRIVATE |
-| **Canopy and damper** | Freely | `exploring`: anything may be tried, and moves that feed a claim are logged | C-DISCOVER, C-EXPLORE |
+| **By material** | Never | `by material`: wherever AI-made artifacts, outside text, people's data or earlier exploratory results are handled | M13, C-EXT, C-PRIVATE, C-EXPLORE |
+| **Canopy** | Freely | `exploring`: anything may be tried | C-DISCOVER |
 | **Gate** | As each rule's force allows | `claiming`: a result is stated as true, or a build is called working | M1, M2, M3, M4, M5, M9, M14, M15, M16, W1, W2, W3, W4, W5, W6, W7, W8, C-FEAS, C-NOISE, C-STAT, C-EVID, C-INDEP, C-DEVICE, C-BUILD, C-METHCOMP, C-DESIGN, C-HOLDOUT, C-SYNTH |
 | **Upkeep** | Through M18 only | `upkeep`: the record or the method itself is edited | M17, M18, W9 |
 <!-- /canonical:floors -->
 
 - **To explore,** you need the base and C-DISCOVER. There is nothing to register and no table to fill in. If a move
-  later feeds a claim, it gets one line in `FORKS.md` (C-EXPLORE).
+  later feeds a claim, it gets one line in `FORKS.md` (C-EXPLORE, the damper).
 - **To claim,** go through the gate: W1–W8 in [WORKFLOW.md](WORKFLOW.md), with fresh evidence (M11).
 - **If a gate rule does not fit the problem,** do the work anyway and label it honestly (M7). A broken MUST blocks the
   promotion. It does not block the work.
@@ -74,8 +74,8 @@ Every rule names its source: the incident or text that put it there.
 | M13 | MUST | AI provenance, with the review that happened | by material |
 | C-EXT | MUST | Outside material | by material |
 | C-PRIVATE | MUST | People's data and restricted material | by material |
+| C-EXPLORE | MUST | Exploration is disclosed | by material |
 | C-DISCOVER | MAY | The discovery loop | exploring |
-| C-EXPLORE | MUST | Exploration is disclosed | exploring |
 | M1 | MUST | Claims can be precisely wrong | claiming |
 | M2 | MUST | Register before observing | claiming |
 | M3 | MUST | Anti-vacuity: the instrument can say the other thing | claiming |

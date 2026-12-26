@@ -26,7 +26,8 @@ Structural checks (each violation prints one line with its code):
   LEDGER      a prediction row has an outcome outside the vocabulary
   CHALLENGE   a challenge row has a bad date, source class or disposition, or a DECLINED row gives no reason
   FLOOR       a rule has no floor, two floors, or a different floor in the index and the floors table, or the base is
-              no longer the founding six (Amendment 7 D8)
+              no longer the founding six, or the trigger table switches on a control that does not hold when claiming
+              (Amendment 7 D8; the last one after ChatGPT's audit of 2026-12-26)
 
 Limits: it cannot see a rule restated in other words without its ID, and coverage sees list items and
 table rows only (prose is inventoried by hand).
@@ -211,6 +212,10 @@ def check_floors(text, defs):
     for rid in sorted(set(defs) | set(by_table)):
         if by_table.get(rid) != by_index.get(rid):
             errs.append(f"FLOOR {rid}: the floors table says {by_table.get(rid)}, the index says {by_index.get(rid)}")
+    for row in table_rows(block(text["METHOD.md"], "triggers") or ""):
+        if len(row) >= 3 and by_index.get(row[2]) in ("exploring", "upkeep"):
+            errs.append(f"FLOOR {row[2]}: the trigger table switches it on in a registration, but the index says it "
+                        f"holds only for {by_index[row[2]]}")
     base = {rid for rid, floor in by_index.items() if floor == "always"}
     if base != FOUNDING_BASE:
         errs.append(f"FLOOR the base is {', '.join(sorted(base))}; the founding six are {', '.join(sorted(FOUNDING_BASE))}")
@@ -481,6 +486,13 @@ def plant(text, raw, kind):
         t["METHOD.md"] = t["METHOD.md"].replace("| Register before observing | claiming |",
                                                 "| Register before observing | always |").replace(
             "| M6, M7, M8, M10, M11, M12 |", "| M2, M6, M7, M8, M10, M11, M12 |").replace("| M1, M2, M3,", "| M1, M3,")
+    elif kind == "FLOOR_TRIGGER":  # the 2026-12-25 build error, put back in both places
+        t["METHOD.md"] = t["METHOD.md"].replace("| Exploration is disclosed | by material |",
+                                                "| Exploration is disclosed | exploring |").replace(
+            "C-PRIVATE, C-EXPLORE |", "C-PRIVATE |").replace("| C-DISCOVER |\n| **Gate**", "| C-DISCOVER, C-EXPLORE |\n| **Gate**")
+    elif kind == "FLOOR_TRIGGER_UP":
+        t["METHOD.md"] = t["METHOD.md"].replace("| Feasibility counts | claiming |", "| Feasibility counts | upkeep |").replace(
+            "W8, C-FEAS, C-NOISE", "W8, C-NOISE").replace("| M17, M18, W9 |", "| M17, M18, W9, C-FEAS |")
     elif kind == "NO_FLOORS":
         t["METHOD.md"] = t["METHOD.md"].replace("<!-- canonical:floors -->", "<!-- floors -->")
     elif kind == "A6_HOME":
@@ -505,6 +517,8 @@ CLASSES = [("DUP", "DUP"), ("PLACE", "PLACE"), ("INDEX", "INDEX"), ("TRIGGER", "
            ("FLOOR_TWICE", "FLOOR M6 is listed on two floors"),
            ("FLOOR_MISMATCH", "FLOOR M7: the floors table says always, the index says claiming"),
            ("FLOOR_BASE", "FLOOR the base is"), ("FLOOR_GROW", "FLOOR the base is"),
+           ("FLOOR_TRIGGER", "FLOOR C-EXPLORE: the trigger table switches it on"),
+           ("FLOOR_TRIGGER_UP", "FLOOR C-FEAS: the trigger table switches it on"),
            ("NO_FLOORS", "MISSING METHOD.md floors block"),
            ("A6_HOME", "HOME A6-D1")]  # (planted defect, code that must report it)
 

@@ -52,8 +52,8 @@ are M1, M2, M3, M8, M6, M15 and M8 there.
 | M13 | MUST | AI provenance, with the review that happened | by material |
 | C-EXT | MUST | Outside material | by material |
 | C-PRIVATE | MUST | People's data and restricted material | by material |
+| C-EXPLORE | MUST | Exploration is disclosed | by material |
 | C-DISCOVER | MAY | The discovery loop | exploring |
-| C-EXPLORE | MUST | Exploration is disclosed | exploring |
 | M1 | MUST | Claims can be precisely wrong | claiming |
 | M2 | MUST | Register before observing | claiming |
 | M3 | MUST | Anti-vacuity: the instrument can say the other thing | claiming |

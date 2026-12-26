@@ -27,20 +27,6 @@ by the floors in [METHOD.md](METHOD.md).
   [methodology/METHOD_PREDICTIONS.md](methodology/METHOD_PREDICTIONS.md).*
   *Source: SWAY "Canopy" and "The AI discovery loop"; Amendment 7 D5 (the founding sentence "Everything else
   may bend", dropped in the consolidation).*
-- **C-EXPLORE** · MUST · **Exploration is disclosed.**
-  - Exploratory moves that feed a claim are logged, one line each, in the repository's append-only
-    `FORKS.md`: date, fork id, what was tried, code identity, data identity, environment, observation,
-    `EXPLORATORY`, and the outcome.
-  - A promoted claim states how many forks preceded it. That is provenance, not a statistical
-    correction.
-  - If outputs on the registered cases were seen before registration, the prediction is a
-    retrodiction and is labelled so. Confirmation then comes from fresh evidence (M11).
-
-  **Ledger use:** 27 lines marked `EXPLORATORY` in `FORKS.md` at `ad69c66` (counted 2026-12-03 by
-  `grep -c "| EXPLORATORY |" FORKS.md`), most of them for research claims (PA-SIGMA, PA-JSON, CST-001).
-  Superseded by that recount, verbatim (2026-10-03): "**Ledger use since adoption:** 2 entries (F-001 and
-  F-002), both for method amendments, none for a research claim." (Amendment 5 D7.)
-  *Source: SWAY "Damper"; invariants 4 and 5.*
 
 ## By material: wherever it is handled, registration or not
 
@@ -74,6 +60,20 @@ by the floors in [METHOD.md](METHOD.md).
 
   *Source: Amendment 4 D1 (EGRR evidence paths; the honeypot's IP addresses; private handoff notes found
   in another private repository).*
+- **C-EXPLORE** · MUST · **Exploration is disclosed.**
+  - Exploratory moves that feed a claim are logged, one line each, in the repository's append-only
+    `FORKS.md`: date, fork id, what was tried, code identity, data identity, environment, observation,
+    `EXPLORATORY`, and the outcome.
+  - A promoted claim states how many forks preceded it. That is provenance, not a statistical
+    correction.
+  - If outputs on the registered cases were seen before registration, the prediction is a
+    retrodiction and is labelled so. Confirmation then comes from fresh evidence (M11).
+
+  **Ledger use:** 27 lines marked `EXPLORATORY` in `FORKS.md` at `ad69c66` (counted 2026-12-03 by
+  `grep -c "| EXPLORATORY |" FORKS.md`), most of them for research claims (PA-SIGMA, PA-JSON, CST-001).
+  Superseded by that recount, verbatim (2026-10-03): "**Ledger use since adoption:** 2 entries (F-001 and
+  F-002), both for method amendments, none for a research claim." (Amendment 5 D7.)
+  *Source: SWAY "Damper"; invariants 4 and 5.*
 
 ## At the gate: when claiming
 

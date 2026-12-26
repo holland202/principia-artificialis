@@ -18,6 +18,9 @@ M = [
  ("base may grow", 'if base != FOUNDING_BASE:', 'if not base >= FOUNDING_BASE:'),
  ("base may shrink", 'if base != FOUNDING_BASE:', 'if not base <= FOUNDING_BASE:'),
  ("missing floors block ignored", '    if not rows:\n        errs.append("MISSING METHOD.md floors block")', '    if False:\n        errs.append("MISSING METHOD.md floors block")'),
+ ("trigger table not compared", 'if len(row) >= 3 and by_index.get(row[2]) in ("exploring", "upkeep"):', 'if False:'),
+ ("only exploring compared", 'in ("exploring", "upkeep"):', 'in ("exploring",):'),
+ ("only upkeep compared", 'in ("exploring", "upkeep"):', 'in ("upkeep",):'),
  ("check never called", '    errs += check_floors(text, defs)\n', ''),
  ("Amendment 6 rows skipped again", '"A5", "A6", "A7"}', '"A5", "A7"}'),
 ]
