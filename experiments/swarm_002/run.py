@@ -8,7 +8,8 @@ import sys
 
 from engine import LAYOUTS, POLICIES, SEEDS, Marks, choose, collect, draw_table, pilot, run
 
-RECORDED = None
+RECORDED = (("HELD", "HELD", "REFUTED"),
+            "eae55552093b7151bdb52d5d6702aee698aa7d2dd8f676aebd921ca481a948bf")
 COLUMNS = ("layout", "seed", "policy", "found160", "coverage", "found40", "active", "changed")
 KEYS = [(l, s, p) for l in LAYOUTS for s in SEEDS for p in POLICIES]
 
