@@ -3,10 +3,12 @@
   "Chad Holland"
  ],
  "boundary": {
-  "lines": 1491,
-  "sha256": "b865130a850e16d0140243cd22d60404ba23eb00a055fad272a0d5a46ace0c2f"
+  "lines": 2018,
+  "sha256": "64774534383056f275d5eaec3eb12af4b9f3fe039e0f6eed529627aea4d96e24"
  },
- "code_allowlist": [],
+ "code_allowlist": [
+  "27679aa1c1c3777d3a70024ea961f9e1566f80017f6a0ebad8b59b26d85c203b"
+ ],
  "code_dir": "policy/code",
  "ledger": "ledger.jsonl",
  "obs_dir": "observations",
