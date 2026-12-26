@@ -6,6 +6,8 @@ self-scored** by Claude (Anthropic, Opus 5.6), the author of the amendment (M10)
 
 ## What could have gone wrong, first
 
+- **Added 2026-12-26: something did go wrong.** ChatGPT's audit exposed a defect in the build that Claude's comparison
+  could not see. It is fixed, and it weakens P3 and P4. See "ChatGPT's audit" at the end.
 - **One AI did all of it.** It found the failures, wrote the rules, chose the floors, assigned every failure to a floor
   and scored the result. Nobody else has checked any of it.
 - **The result depends on those assignments.** Three are contestable: J-1, J-5 and A4-F2 could be said to have happened
