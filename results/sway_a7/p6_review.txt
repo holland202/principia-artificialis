@@ -1,0 +1,14 @@
+$ python experiments/sway_a7/p6_review.py
+registrations on main at 7201267, by the subject W2 asks for: 102, 2026-10-03 to 2026-12-25
+hours for 10 registrations in a row, all: shortest 6.1, median 149.4, longest 798.5 (102 registrations)
+hours for 10 registrations in a row, since 2026-12-01: shortest 6.1, median 78.3, longest 226.7 (54 registrations)
+results files added on main in the same history: 71, from 29 families; 52 when at most 3 per family count
+chance that 10 registrations show at least one slip, if each has the chance given:
+  slip chance 1 in 50: 0.18
+  slip chance 1 in 20: 0.40
+  slip chance 1 in 10: 0.65
+  slip chance 1 in 5: 0.89
+10 clean ones rule out, at 95%, only a slip rate above 0.26
+clean ones needed to rule out 1 in 10 at 95%: 29
+clean ones needed to rule out 1 in 20 at 95%: 59
+exit 0
