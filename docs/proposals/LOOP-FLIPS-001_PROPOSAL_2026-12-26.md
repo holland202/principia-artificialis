@@ -9,7 +9,9 @@
 >
 > **Revised the same day** after [ChatGPT's review](https://github.com/holland202/principia-artificialis/pull/295#issuecomment-8084912680).
 > The first shuffle control could not make the effect vanish. The groups compared for catching came from different questions.
-> The check's code was handed the right answer. All three are changed below.
+> The check's code was handed the right answer. All three are changed below. Its
+> [second review](https://github.com/holland202/principia-artificialis/pull/295#issuecomment-8091413018) corrected the number of
+> questions and the cost, and showed where the catching test is weak.
 
 ## The short version
 
@@ -18,7 +20,7 @@
 - **Counting broken answers is not new.** One paper already plots them for each added loop.
 - **What we found nobody doing:** comparing that with how many right answers break when only the names in the question
   change, and testing whether an outside check catches both kinds equally often.
-- **Three short runs per question** answer all of it.
+- **Four short runs per question** answer all of it.
 
 ## What already exists
 
@@ -47,12 +49,14 @@ picked twice as many as Ben. How many did each pick?"
 | A | 1 | as written |
 | B | 1 | the same, with other names and another thing to count |
 | C | 4 | as written |
+| A again | 1 | as written |
 
 Everything else is the same: weights, settings, no sampling, no written reasoning, and an answer in a fixed form. Which of the
 two wordings counts as "as written" is drawn by lot for each question.
 
 **B is the yardstick.** It shows how many right answers a change of names breaks. It does not show what would have happened
-with no change at all. Running A twice shows that.
+with no change at all. The second A shows that. It is reported on its own, and only the first A decides which answers count as
+right.
 
 **The outside check** is code. It is given the total, the difference, the multiple and the answer, and nothing else. The right
 answer stays with the scorer, and the check is not told which run an answer came from.
@@ -67,11 +71,13 @@ answer stays with the scorer, and the check is not told which run an answer came
 
 1. **Breakage.** Among answers that were right in A: wrong in C but not in B, against wrong in B but not in C. An exact paired
    test gives one of three verdicts. **MORE:** loops break more. **NOT MORE:** any excess is below 5 points.
-   **UNDECIDED:** neither was shown. The excess and its interval stand beside the verdict, because MORE means more than zero,
+   **UNDECIDED:** neither was shown. If both hold, the verdict is MORE. The excess and its interval stand beside the verdict, because MORE means more than zero,
    not more than 5 points.
 2. **Catching.** How often the sum check rejects answers that only the loops broke, against answers that only the names broke.
    Both kinds were right in A. Fisher's exact test. If no difference is shown, the result is "not shown", never "the same".
-   Ordinary mistakes (wrong in A) are listed beside them without a test, because they come from harder questions.
+   Ordinary mistakes (wrong in A) are listed beside them without a test, because they come from harder questions. This is the
+   weaker half of the study: if many questions break under both changes, few are left to compare. The two kinds are also
+   different questions, so a difference would not prove that loops cause a special kind of mistake.
 3. **The simplest rival (M14).** One loop, then the check; if it rejects, the reworded question, then the check. This is A and
    B again, so it needs no extra run. It is compared with four loops and the check, on three counts: right and accepted, wrong
    and accepted, no answer.
@@ -85,6 +91,8 @@ not be read, kept apart from wrong ones that could; tokens; layer passes.
   C differ by more than 10% on average, the study says that it cannot tell loops from length.
 - **Cost.** Layer passes times tokens, prompts included: 52 for each token of A, and of B where the check rejected A, against
   124 for each token of C. At equal length the rival costs 52 to 104. The real totals are measured, not assumed.
+- **The whole study** takes 280 layer passes per token at equal length, 5.4 times a single one-loop run. The second A is logged
+  apart from the comparison with the rival.
 - With written reasoning on, more loops write much less text. That is a different question, left for later.
 
 ## Feasibility counts
@@ -97,28 +105,32 @@ not be read, kept apart from wrong ones that could; tokens; layer passes.
    400   10%               10%             0.02    0.22                         0.76
    1200  10%               10%             0.02    0.84                         0.14
    1200  10%               15%             0.96    0.00                         0.04
-   1,200 right answers at 70% right at one loop: 1,715 questions, about 515 ordinary mistakes
+   at 70% right at one loop, 1,715 questions give 1,200 right answers 52% of the time, 1,759 give them 95%
    shuffle control, chance of still saying MORE: A and C swapped 0.999999; B and C swapped 0.019
 
    108  of each kind; it catches 40% against 70%: 0.992
    108  of each kind; it catches 50% against 70%: 0.821
    108  of each kind; it catches 70% against 70%: 0.017
+   if 1% break under both, 108 of each kind are left; 50% against 70%: 0.821
+   if 8% break under both, 24 of each kind are left; 50% against 70%: 0.214
 
    planted answers rejected, of 1,000 each      form   sum only   all conditions
    one number slips                             0      1000       1000
    sum kept, split wrong                        0      0          1000
 ```
 
-- **About 1,700 questions** should settle a difference of 5 points. That is a planning figure: it takes breaks to be independent
-  of each other. 400 right answers would mostly end as UNDECIDED.
-- **They would also show** a check that catches 50% of one kind and 70% of the other, four times in five.
+- **About 1,760 questions** should settle a difference of 5 points. That is a planning figure: it takes breaks to be independent
+  of each other. The number is fixed before the run and never extended after a look. 400 right answers would mostly end as
+  UNDECIDED.
+- **Catching is less certain.** A check that catches 50% of one kind and 70% of the other would be shown four times in five if
+  few questions break under both, and one time in five if most do.
 - **The sum check can go either way.** It catches a slip in one number and misses a wrong split that keeps the sum.
 - **One published setting gives a hint, no more:** three loops broke 3 of 44 right answers (6.8%, interval 1.4% to 18.7%).
 - **Unknown until a pilot:** the speed, the share right at one loop, and how many answers cannot be read.
 
 ## Controls
 
-- **Noise:** run A twice. Any difference is the noise, and it is reported before anything else.
+- **Noise:** any difference between the two A runs is the noise, and it is reported before anything else.
 - **A fake model** with planted breakage and planted catch rates goes through the whole pipeline first. The planted numbers must
   come back.
 - **Shuffled labels.** With B and C swapped by lot in each question, MORE may come out no more often than the test allows. With
@@ -173,4 +185,4 @@ The owner decides whether it goes on to a pilot. Nothing is registered or run be
 wrote the design and the script → human validation: not performed → human editing/curation: direction by Chad Holland → human
 responsibility: Chad Holland. Review level: direction only. **Credit:** ChatGPT (OpenAI; version not stated in its proposal) for
 the wider programme, for asking whether extra computation can turn a right answer wrong, and for the review that corrected the
-shuffle control, the groups and the check's inputs.
+shuffle control, the groups, the check's inputs, the number of questions and the cost.

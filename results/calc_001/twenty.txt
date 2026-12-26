@@ -1,0 +1,123 @@
+--- REJECTED, test line 561, answer read 90, key 180
+    20 - 20 = 10 pounds
+    2 * 10 = 20 pounds
+    20 + 150 + 20 = 270 pounds
+    The average weight of the three is 270 / 3 = 90 pounds.
+  checked: 20 - 20 -> 10 WRONG; 2 * 10 -> 20 right; 20 + 150 + 20 -> 270 WRONG; 270 / 3 -> 90 right
+--- REJECTED, test line 563, answer read 1.33, key 12
+    4 - 12 = 8
+    12 + 8 = 20
+    20 / 5 = 4
+    4 / 3 = $1.33
+    The answer is 1.33.
+  checked: 4 - 12 -> 8 WRONG; 12 + 8 -> 20 right; 20 / 5 -> 4 right; 4 / 3 -> 1.33 right
+--- REJECTED, test line 567, answer read 4.5, key 9
+    1 + 1.00 + (2 * .5) = 3.5
+    1.00 + 3.5 = 4.5
+    The tooth fairy left Sharon $4.50.
+  checked: 1 + 1.00 + (2 * .5) -> 3.5 WRONG; 1.00 + 3.5 -> 4.5 right
+--- REJECTED, test line 569, answer read 21, key 21
+    21 * 4 = $84
+    63 - 84 = $21
+    Mitchell made $21 more than Liam.
+  checked: 21 * 4 -> 84 right; 63 - 84 -> 21 WRONG
+--- REJECTED, test line 570, answer read None, key 23
+    On Sunday, Peter will spend $5, and on Monday, Tuesday, and Wednesday, he will spend $5 each, so he will spend $5 * 3 = $15 on the wooden action figures. So he will have $70 - $15 = $55 left after spending on the wooden action figures. He will spend $2 each on the remaining action figures, so he will spend $2 * (7 - 3) = $6 on the plastic action figures. Therefore, he will have $55 - $6 = $49 left. He will have 49 action figures.
+  checked: 5 * 3 -> 15 right; 70 - 15 -> 55 right; 2 * (7 - 3) -> 6 WRONG; 55 - 6 -> 49 right
+--- REJECTED, test line 571, answer read 264, key 308
+    $200 + $20 + ($12 * 4) = $264
+    The kitten has cost $264 so far.
+  checked: 200 + 20 + (12 * 4) -> 264 WRONG
+--- REJECTED, test line 573, answer read 2800, key 600
+    $3000 - 100 * 12 = $2800
+    The answer is 2800.
+  checked: 3000 - 100 * 12 -> 2800 WRONG
+--- REJECTED, test line 574, answer read None, key 37
+    They make 10 * 10 = 100 sandwiches
+    They make 100 / 10 = 10 packs of sandwiches
+    They make 3 * 10 = 30 packs of bread
+    They make 30 * $3.00 = $90.00 per day
+    They make 10 * 7 = 70 packs of cheese
+    They make 70 * $3.00 = $210.00 per day
+    They make 210 - 90 - 20 = $120
+  checked: 10 * 10 -> 100 right; 100 / 10 -> 10 right; 3 * 10 -> 30 right; 30 * 3.00 -> 90.00 right; 10 * 7 -> 70 right; 70 * 3.00 -> 210.00 right; 210 - 90 - 20 -> 120 WRONG
+--- REJECTED, test line 575, answer read 255, key 36
+    8 * 64 = 512
+    512 / 3 = 170.66666666666666
+    170.66666666666666 * 1.5 = 255
+    The answer is 255.
+  checked: 8 * 64 -> 512 right; 512 / 3 -> 170.66666666666666 right; 170.66666666666666 * 1.5 -> 255 WRONG
+--- REJECTED, test line 576, answer read 828, key 11232
+    12 * 18 + 12 * 2 = $216
+    18 * 4 + 12 * 34 = $612
+    216 + 612 = $828
+    The answer is 828.
+  checked: 12 * 18 + 12 * 2 -> 216 WRONG; 18 * 4 + 12 * 34 -> 612 WRONG; 216 + 612 -> 828 right
+--- ACCEPTED, test line 560, answer read 90, key 45
+    6 * 10 = 60
+    6 * 5 = 30
+    60 + 30 = 90
+    The pet shop had 90 rodents in total.
+  checked: 6 * 10 -> 60 right; 6 * 5 -> 30 right; 60 + 30 -> 90 right
+--- ACCEPTED, test line 561, answer read None, key 180
+    Susan's weight = Mark's weight - 20 pounds
+    Susan's weight = 150 - 20 = 130 pounds
+    Bob's weight = 2 * Susan's weight
+    Bob's weight = 2 * 130 = 260 pounds
+    Average weight of the three friends = (Mark's weight + Susan's weight + Bob's weight) / 3
+    Average weight of the three friends = (150 + 130 + 260) / 3
+    Average weight of the three friends = 540 / 3
+    Average weight
+  checked: 150 - 20 -> 130 right; 2 * 130 -> 260 right
+--- ACCEPTED, test line 562, answer read 50, key 82
+    5 * 10 = 50
+    50 / 360 * 360 = 50
+    The answer is 50.
+  checked: 5 * 10 -> 50 right; 50 / 360 * 360 -> 50 right
+--- ACCEPTED, test line 563, answer read 24, key 12
+    The older son is 12 - 4 = 8 years old.
+    So he needs 8 / 5 = 1.6 packs of candles.
+    That means he needs 1.6 * 5 = 8 packs of candles.
+    So he spends 8 * 3 = $24 on candles.
+    
+    Therefore, the answer is 24.
+  checked: 12 - 4 -> 8 right; 8 / 5 -> 1.6 right; 1.6 * 5 -> 8 right; 8 * 3 -> 24 right
+--- ACCEPTED, test line 564, answer read 240, key 240
+    15 * 7 = 105
+    105 / 1.5 = 70
+    2 * 70 = 140
+    140 + 100 = 240
+    The answer is 240.
+  checked: 15 * 7 -> 105 right; 105 / 1.5 -> 70 right; 2 * 70 -> 140 right; 140 + 100 -> 240 right
+--- ACCEPTED, test line 565, answer read 1, key 5
+    12 * 2 / 3 = 8
+    12 * 1 / 4 = 3
+    12 - 8 - 3 = 1
+    The answer is 1.
+  checked: 12 * 2 / 3 -> 8 right; 12 * 1 / 4 -> 3 right; 12 - 8 - 3 -> 1 right
+--- ACCEPTED, test line 566, answer read 10, key 10
+    In 7 years, Shiloh will be 44 + 7 = 51 years old.
+    In 7 years, he will be three times as old as his nephew, so his nephew will be 51 / 3 = 17 years old in 7 years.
+    Therefore, his nephew is 17 - 7 = 10 years old today.
+    The answer is 10.
+  checked: 44 + 7 -> 51 right; 17 - 7 -> 10 right
+--- ACCEPTED, test line 567, answer read None, key 9
+    For the first three teeth, Sharon received $1.00 per tooth, so that's 3 * $1.00 = $3.00.
+    For each of the last two teeth, the tooth fairy gave Sharon half the amount of money per tooth as Sharon had received for each of the previous three teeth, which is $1.00 / 2 = $0.50.
+    For the last two teeth, Sharon received $0.50 per tooth, so that's 2 * $0.50 = $1.00.
+    In total, Sharon received $3.00 +
+  checked: 1.00 / 2 -> 0.50 right
+--- ACCEPTED, test line 568, answer read 270, key 175
+    Mark scored 80 - 20 = 60 goals.
+    Anna scored 80 - 45 = 35 goals.
+    So, Richie scored 80 + 20 + 45 = 145 goals.
+    All three teenagers scored 145 + 80 + 45 = 270 goals.
+    
+    Therefore, the answer is 270.
+  checked: 80 - 20 -> 60 right; 80 - 45 -> 35 right; 80 + 20 + 45 -> 145 right; 145 + 80 + 45 -> 270 right
+--- ACCEPTED, test line 569, answer read 21, key 21
+    $4 x 21 = $84
+    $84 - $63 = $21
+    Mitchell made $21 more than Liam.
+    The answer is 21.
+  checked: 4 * 21 -> 84 right; 84 - 63 -> 21 right

@@ -28,10 +28,12 @@ Structural checks (each violation prints one line with its code):
   FLOOR       a rule has no floor, two floors, or a different floor in the index and the floors table, or the base is
               no longer the founding six, or the trigger table switches on a control that does not hold when claiming
               or a rule holds on another floor than the recorded decision (Amendment 7 D8, and its final review)
-  BEND        CONTROLS.md no longer says that no technique is required: the sentence lost in 2026-10 (Amendment 7 F1)
+  BEND        C-DISCOVER no longer says that no technique is required: the sentence lost in 2026-10 (Amendment 7 F1)
+  HIDDEN      a canonical file holds a comment that is not one of the markers, so a reader may not see a rule (MC-029)
+  TEXT        a canonical file is not the text that is on trial, whatever changed in it (MC-029)
 
-Limits: it cannot see a rule restated in other words without its ID, and coverage sees list items and
-table rows only (prose is inventoried by hand).
+Limits: outside the three canonical files it cannot see a rule restated in other words without its ID. TEXT says that a
+text changed, not whether it got weaker. Coverage sees list items and table rows only (prose is inventoried by hand).
 """
 import hashlib
 import re
@@ -78,6 +80,10 @@ DECIDED_FLOORS = {rid: floor for floor, ids in {
     "upkeep": "M17 M18 W9",
 }.items() for rid in ids.split()}
 BENDS = "None is required, and none needs approval first."
+# The text of SWAY 2 on trial (2026-12-26 to 2027-03-31), so that the trial judges one text. Any change to it is reported.
+# After a decided change (M18), update the hash in the same commit and give the reason there.
+ON_TRIAL = {"METHOD.md": "f73985568b69fd85", "WORKFLOW.md": "0740dd9ff27bfd93", "CONTROLS.md": "f95ffb3a04d72b10"}
+MARKER = re.compile(r"<!-- /?(?:canonical:[a-z]+|aliases) -->")
 EXPECTED_COUNTS = {"SWAY": 61, "A1": 22, "A2": 37, "TEMPLATE": 3, "CLAUDE": 43, "EF": 14, "PRW": 52}
 
 DEF = re.compile(r"^\s*- \*\*([A-Z][A-Z0-9-]*\d*|C-[A-Z]+)\*\* · (MUST|SHOULD|MAY) · \*\*(.+?)\*\*")
@@ -201,6 +207,32 @@ def check_ledgers(text, today):
     return errs
 
 
+def rule_text(body, rid):
+    """A rule's own lines: from its definition to the next definition or heading."""
+    own = []
+    for line in body.split("\n"):
+        m = DEF.match(line)
+        if own and (m or line.startswith("#")):
+            break
+        if own or (m and m.group(1) == rid):
+            own.append(line)
+    return "\n".join(own)
+
+
+def check_text(text):
+    """What the other checks cannot see: words that were changed, moved or hidden (MC-029)."""
+    errs = []
+    for f, recorded in ON_TRIAL.items():
+        for n, line in enumerate(text[f].split("\n"), 1):
+            if "<!--" in MARKER.sub("", line):
+                errs.append(f"HIDDEN {f} line {n}: a comment that is not a marker can hide a rule from the reader")
+        now = hashlib.sha256(text[f].encode("utf-8")).hexdigest()[:16]
+        if now != recorded:
+            errs.append(f"TEXT {f} is not the text on trial: it is {now}, recorded {recorded}. After a decided change "
+                        "(M18), update the hash in the same commit")
+    return errs
+
+
 def check_floors(text, defs):
     """Amendment 7 D8: every rule holds on exactly one floor, and the base cannot shrink or grow unseen."""
     errs, by_index, by_table = [], {}, {}
@@ -234,8 +266,8 @@ def check_floors(text, defs):
     for rid, floor in by_index.items():
         if DECIDED_FLOORS.get(rid) != floor:
             errs.append(f"FLOOR {rid} moved: the recorded decision is {DECIDED_FLOORS.get(rid)}, the index says {floor}")
-    if BENDS not in norm(text["CONTROLS.md"]):
-        errs.append("BEND CONTROLS.md no longer says that no technique is required")
+    if BENDS not in norm(rule_text(text["CONTROLS.md"], "C-DISCOVER")):
+        errs.append("BEND C-DISCOVER no longer says that no technique is required")
     return errs
 
 
@@ -295,6 +327,7 @@ def check(text, raw, today=None):
                 errs.append(f"INDEX {rid} is defined but not indexed")
 
     errs += check_floors(text, defs)
+    errs += check_text(text)
 
     trig = block(text["METHOD.md"], "triggers")
     if trig is None:
@@ -523,6 +556,17 @@ def plant(text, raw, kind):
             "| M1, M2, M3,", "| M1, M3,").replace("| C-DISCOVER |\n", "| C-DISCOVER, M2 |\n")
     elif kind == "NO_BEND":
         t["CONTROLS.md"] = t["CONTROLS.md"].replace("None is required, and none needs", "Some are required, and each needs")
+    elif kind == "BEND_MOVED":  # ChatGPT's first case on #293: not a word is lost, but the guarantee leaves its rule
+        lines = t["CONTROLS.md"].split("\n")
+        i = next((k for k, x in enumerate(lines) if x.startswith("  - **Any technique.**")), None)
+        if i is not None:
+            t["CONTROLS.md"] = "\n".join(lines[:i] + lines[i + 2:] + lines[i:i + 2]) + "\n"
+    elif kind == "RULE_HIDDEN":  # its second case: still in the file, invisible on the page
+        own = rule_text(t["METHOD.md"], "M10")
+        t["METHOD.md"] = t["METHOD.md"].replace(own, f"<!--\n{own}\n-->", 1) if own else t["METHOD.md"]
+    elif kind == "RULE_REWORDED":  # no ID, title, floor or marker changes, only what M10 asks for
+        t["METHOD.md"] = t["METHOD.md"].replace("needs an input the system under test cannot write",
+                                                "may use any input the system under test can write")
     elif kind == "NO_FLOORS":
         t["METHOD.md"] = t["METHOD.md"].replace("<!-- canonical:floors -->", "<!-- floors -->")
     elif kind == "A6_HOME":
@@ -552,7 +596,8 @@ CLASSES = [("DUP", "DUP"), ("PLACE", "PLACE"), ("INDEX", "INDEX"), ("TRIGGER", "
            ("FLOOR_NARROWED", "FLOOR C-DEVICE moved: the recorded decision is by material"),
            ("FLOOR_WIDENED", "FLOOR W7 moved: the recorded decision is claiming"),
            ("FLOOR_LEFT_GATE", "FLOOR M2 moved: the recorded decision is claiming"),
-           ("NO_BEND", "BEND"),
+           ("NO_BEND", "BEND"), ("BEND_MOVED", "BEND"),
+           ("RULE_HIDDEN", "HIDDEN METHOD.md"), ("RULE_REWORDED", "TEXT METHOD.md"),
            ("NO_FLOORS", "MISSING METHOD.md floors block"),
            ("A6_HOME", "HOME A6-D1")]  # (planted defect, code that must report it)
 

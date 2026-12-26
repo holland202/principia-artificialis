@@ -6,10 +6,12 @@
   python methodology/record/archive/sway_1_2026-12-25/restore.py --sabotage  rehearse the plain `git revert`, which
                                                                              deletes the record: must exit 1
 
-It reverses what Amendment 7 changed in the seven files in force, and nothing else. `git revert` of the merge is not used,
-because it also deletes the registration, the results and this archive (rehearsed 2026-12-26).
+It reverses what Amendment 7 changed in the seven files in force, and nothing else. The lint comes back as SWAY 1's own file,
+because later work on SWAY 2's lint has no use there. `git revert` of the merge is not used, because it also deletes the
+registration, the results and this archive (rehearsed 2026-12-26).
 
-Exit 0 restored and checked, 1 a check failed, 2 could not run (nothing is changed then). Standard library and git only.
+Exit 0 restored and checked, 1 a check failed, 2 could not run. After 1 or 2 the checkout is as it was. Standard library and
+git only.
 """
 import os
 import shutil
@@ -20,7 +22,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 CANON = ("METHOD.md", "WORKFLOW.md", "CONTROLS.md")
-IN_FORCE = CANON + ("CLAUDE.md", "NOTE_TEMPLATE.md", "README.md", "scripts/method_lint.py")
+LINT = "scripts/method_lint.py"
+IN_FORCE = CANON + ("CLAUDE.md", "NOTE_TEMPLATE.md", "README.md", LINT)
 REGISTRATION = "METHOD_SWAY_AMENDMENT_7.md"
 SWAY_1 = "7201267efcd1d3b38bd524c350d7cd38a28bd211"
 
@@ -61,11 +64,17 @@ def restore(root, sabotage):
     record = out(root, "diff", "--name-only", "--diff-filter=A", before, after).split("\n")
     ledgers = [f for f in out(root, "diff", "--name-only", "--diff-filter=M", before, after).split("\n")
                if f not in IN_FORCE]
+    absent = [f for f in (*IN_FORCE, *record, *ledgers) if not (root / f).exists()]
+    if absent:  # a sparse checkout, for one: the check afterwards would call a file deleted that was never there (MC-030)
+        raise CouldNotRun(f"this checkout is incomplete: {len(absent)} of the files it needs are not on disk, {absent[0]} "
+                          "among them. Use a full one")
     print(f"Amendment 7: {state}. Files in force to reverse: {len(IN_FORCE)}. "
           f"Record to keep: {len(record)} files and {len(ledgers)} ledgers")
-    scope = [] if sabotage else ["--", *IN_FORCE]
-    patch = git(root, "diff", "--binary", before, after, *scope).stdout
+    scope = [".", f":(exclude){LINT}"] if sabotage else [f for f in IN_FORCE if f != LINT]
+    patch = git(root, "diff", "--binary", before, after, "--", *scope).stdout
     r = git(root, "apply", "-R", "--3way", "--index", data=patch, ok=False)
+    if not r.returncode:
+        r = git(root, "checkout", "-q", SWAY_1, "--", LINT, ok=False)
     if r.returncode:
         git(root, "reset", "-q", "--hard", "HEAD")
         raise CouldNotRun("a file in force was edited since, and the edits overlap. Nothing was changed:\n"
@@ -101,7 +110,14 @@ def main(argv):
         return 2
     here = Path(out(HERE, "rev-parse", "--show-toplevel"))
     if argv == ["--apply"]:
-        bad = verify(here, *restore(here, False))
+        done = restore(here, False)  # it refuses uncommitted changes, so going back to HEAD below undoes only its own
+        bad = ["stopped halfway"]
+        try:
+            bad = verify(here, *done)
+        finally:
+            if bad:
+                git(here, "reset", "-q", "--hard", "HEAD")
+                print("Put back: this checkout is as it was")
     else:
         tmp = Path(tempfile.mkdtemp(prefix="sway1-"))
         try:
@@ -109,6 +125,8 @@ def main(argv):
             copy = tmp / "copy"
             git(copy, "remote", "remove", "origin")
             print(f"REHEARSAL in a throwaway copy of {out(copy, 'rev-parse', '--short', 'HEAD')}; this checkout is not touched")
+            if argv == ["--sabotage"]:  # right after the merge: later ledger rows would make the plain revert conflict
+                git(copy, "checkout", "-q", "--detach", span(copy)[1])
             bad = verify(copy, *restore(copy, argv == ["--sabotage"]))
         finally:
             shutil.rmtree(tmp, ignore_errors=True)

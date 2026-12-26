@@ -1,0 +1,6 @@
+$ python next_idea.py train.jsonl
+200 practice questions, 8 tries each
+calculator                         rejects  0.7% of the right and 28.3% of the wrong tries; right answers 39.5% (vote 38.0%, placebo 36.8%); won 3, lost 0
+uses every number                  rejects 13.5% of the right and 29.1% of the wrong tries; right answers 39.0% (vote 38.0%, placebo 35.8%); won 3, lost 1
+both                               rejects 14.0% of the right and 49.2% of the wrong tries; right answers 41.0% (vote 38.0%, placebo 35.8%); won 6, lost 0
+exit 0

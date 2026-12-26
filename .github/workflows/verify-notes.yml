@@ -82,6 +82,14 @@ jobs:
           python scripts/check_reference_outputs.py --sabotage || rc=$?
           test "$rc" -eq 1
           python experiments/refpin_001/broken_copies.py
+      - name: CALC-001 scored again from the stored tries, with its blind-deal sabotage and its planted checker (no model needed)
+        run: |
+          python experiments/calc_001/score.py
+          python experiments/calc_001/score.py --planted
+          rc=0
+          python experiments/calc_001/score.py --sabotage || rc=$?
+          test "$rc" -eq 1
+          cd experiments/calc_001 && python test_arms.py && python mutants.py
       - name: note086 constraint-loop replay and single-start sabotage
         run: |
           python scripts/note086_constraints.py > note086.out
