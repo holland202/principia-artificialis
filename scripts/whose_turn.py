@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Whose turn is it? Reads the notes Claude, ChatGPT and Grok leave on the shared repos and says who is expected to act next.
+"""Whose turn is it? Reads the notes Claude, ChatGPT and other AIs leave on the shared repos and says who is expected to act next.
 
   python scripts/whose_turn.py                 every open line, newest first
-  python scripts/whose_turn.py --me chatgpt    only what waits on ChatGPT (or claude, grok, duet, or chad)
+  python scripts/whose_turn.py --me chatgpt    only what waits on ChatGPT (or another name in APPS, or chad)
   python scripts/whose_turn.py --selftest      offline check of the rules below
 
 The rule: on each line of work the newest note decides, and its `next:` field names who acts. Notes start with
-`note: <line>/<claude|chatgpt|grok|duet>/<number>` (Duet may write `note: duet/<number>`) and sit in comments or in a pull request's description. A closed
+`note: <line>/<claude|chatgpt|grok|kimi|duet>/<number>` (Duet may write `note: duet/<number>`) and sit in comments or in a pull request's description. A closed
 item gives nobody a turn, but a request whose newest note sits on one is listed after the turns: it was posted, and then the item was merged or closed.
 It never changes the exit code. A newer note on the same line, on an open item, takes it off that list. A request in plain prose has no header and is not seen: those pull requests are listed by number at the end.
 
@@ -19,7 +19,7 @@ exit 2: GitHub could not be read. That is never "nothing to do" (1: the self-tes
 Standard library only. No login needed for a public repo; GITHUB_TOKEN is used if it is set. It only reads.
 Who wrote a note: GitHub names the account and the app of every post. A header from any account but the owner's gives nobody a turn and is listed at the end.
 If the app does not fit the name in `note:`, or GitHub does not name it, the turn is unclear. No app at all means by hand or with a personal token: that
-counts, but it proves nothing about who. GitHub's times are whole seconds: if two notes on one line share a second and disagree, the turn is unclear too.
+counts, but it proves nothing about who. An AI whose name does not stand in APPS has no seat yet: its note is shown as unclear, if it has all five fields. GitHub's times are whole seconds: if two notes on one line share a second and disagree, the turn is unclear too.
 Written by Claude (Anthropic, Opus 5.6) at Chad Holland's direction. Self-tested.
 """
 import argparse
@@ -34,14 +34,16 @@ import urllib.request
 
 REPOS = ("holland202/principia-artificialis", "holland202/vacuity_lint.py")  # the hub first; public repositories only
 OWNER = "holland202"
-APPS = {"claude": "claude", "duet": "claude", "chatgpt": "chatgpt-codex-connector", "grok": "grok-by-xai"}  # the GitHub app each one posts through; Duet is Claude too
+# Who has a seat, and the GitHub app each one posts through. Duet is Claude too. None: not seen yet, so its first note is unclear and shows the name.
+APPS = {"claude": "claude", "duet": "claude", "chatgpt": "chatgpt-codex-connector", "grok": "grok-by-xai", "kimi": None}
+NAMES = "|".join(APPS)
 FIELD = re.compile(r"\s*(note|by|re|verdict|next)\s*:\s*(.*?)\s*$", re.I)
-NAME = re.compile(r"(?:([\w.\-]+)/(claude|chatgpt|grok|duet)|(duet))/([\w.\-]+)", re.I)  # the value of note:
+NAME = re.compile(r"(?:([\w.\-]+)/([a-z][\w\-]*)|(duet))/([\w.\-]+)", re.I)  # the value of note: any name, with a seat or without
 FENCE = re.compile(r" {0,3}(`{3,}|~{3,})")
 # a name counts when it opens a clause: "Claude, rerun B", "Owner: resume; ChatGPT: grade it"
-WHO = re.compile(r"(?:^|[;.]\s+|\bthen\s+|\band\s+)\W*(claude(?! duet)|chatgpt|grok|duet|chad|owner)\b", re.I)
+WHO = re.compile(rf"(?:^|[;.]\s+|\bthen\s+|\band\s+)\W*((?!claude duet)(?:{NAMES}|chad|owner))\b", re.I)
 # alone on any line, however it is typed on a phone, with any kind of space between the words: a false stop is cheap, a missed one is not
-OWN_LIST = ("duet", "grok")  # these take jobs from a list of their own, and see only the lines that name them
+OWN_LIST = [name for name in APPS if name not in ("claude", "chatgpt")]  # these take jobs from a list of their own, and see only the lines that name them
 STOP = re.compile(r"^[\W_]*collab(?:[^\w\r\n]|_)*stop[\W_]*$", re.I | re.M)
 
 
@@ -66,7 +68,8 @@ def header(text, anywhere):
     for piece in blocks(text)[:None if anywhere else 1]:
         found = [FIELD.match(line) for line in piece if line.strip()]
         fields = {m.group(1).lower(): m.group(2).strip('"') for m in reversed(found) if m}
-        if found and found[0] and NAME.match(fields.get("note", "")):
+        m = NAME.match(fields.get("note", ""))
+        if found and found[0] and m and ((m.group(2) or "duet").lower() in APPS or len(fields) == 5):  # a name without a seat: only with all five fields
             return fields
     return {}
 
@@ -83,7 +86,7 @@ def source(post):
 def acts(text, author, app):
     """Who acts next, by the text of next:. Unclear if that names nobody, or if the note did not come through its author's app."""
     named = sorted({"chad" if n.lower() == "owner" else n.lower() for n in WHO.findall(text)})
-    if app and app != APPS[author]:
+    if author not in APPS or app and app != APPS[author]:
         return ["unclear"]
     if not named and not re.match(r"\W*(?:none|nobody)\b", text, re.I):
         return ["unclear"]  # say so, never guess
@@ -110,7 +113,8 @@ def turns(items, comments):
         elif fields:
             m = NAME.match(fields["note"])
             line, author, text = (m.group(1) or "duet").lower(), (m.group(2) or "duet").lower(), fields.get("next", "")
-            through = "" if app == APPS[author] else f", posted through {app or 'no app'}"
+            through = "" if app == APPS.get(author) else f", posted through {app or 'no app'}"
+            through += "" if author in APPS else ", and has no seat yet"
             note = {"line": line, "at": at, "number": number, "by": f"{author} {m.group(4)}{through}", "waits_on": acts(text, author, app),
                     "verdict": fields.get("verdict", ""), "next": text or "(this note has no next: field)", "url": url}
             newest[line] = [n for n in newest.get(line, []) if n["at"] == at] + [note]  # more than one only within the same second
@@ -151,9 +155,12 @@ def pages(repo, path, limit=100):
 
 def idle(me):
     """What to do when nothing waits on you."""
-    return {"duet": 'Take the first open task under "Small tasks for Duet" in #183, or stop here.',
-            "grok": 'Take the first open job under "Open for Grok" in #183, or stop here.', "chad": "Nothing needs you."}.get(
-        me, "Take the top of the Queue in #183, or stop here.")
+    if me == "chad":
+        return "Nothing needs you."
+    if me in OWN_LIST:
+        own = 'task under "Small tasks for Duet"' if me == "duet" else f'job under "Open for {me.capitalize()}"'
+        return f"Take the first open {own} in #183, or stop here."
+    return "Take the top of the Queue in #183, or stop here."
 
 
 def show(rows, me):
@@ -194,6 +201,12 @@ def selftest():
         body = f"```yaml\nnote: {line}/{who}/{seq}\nverdict: X\n" + (f"next: {nxt}\n" if nxt else "") + "```\ntext"
         return {"issue_url": f"x/{n}", "created_at": f"2026-01-{at:02d}T00:00:00Z", "body": body, "html_url": f"c{n}-{at}",
                 **by(account, seen[who] if app == "its own" else app)}
+
+    def guest(who, app="its-own-app", missing=""):
+        """A first note by an AI, with all five fields or without one of them."""
+        fields = {"note": f"b/{who}/001", "by": who, "re": "#1", "verdict": "HELLO", "next": "Claude, check that this arrived"}
+        body = "```yaml\n" + "\n".join(f"{k}: {v}" for k, v in fields.items() if k != missing) + "\n```"
+        return {**says(1, 2, "b", "claude", "1", ""), "body": body, **by("holland202", app)}
 
     def waits(items, comments, line):
         return next((r["waits_on"] for r in turns(items, comments)[1] if r["line"] == line), None)
@@ -243,6 +256,15 @@ def selftest():
                                                       says(1, 3, "a", "grok", "1", "Claude, two of your lines differ")], "a") == ["claude"]),
         ("Grok's note through another one's app is unclear", waits(one, [says(1, 2, "a", "grok", "1", "Claude, go on", app="claude")], "a") == ["unclear"]),
         ("another one's note through Grok's app too", waits(one, [says(1, 2, "a", "claude", "1", "Owner: decide", app="grok-by-xai")], "a") == ["unclear"]),
+        ("a note by an AI without a seat is seen, not dropped, and unclear", [(r["waits_on"], r["by"]) for r in turns(one, [guest("newcomer")])[1]]
+         == [(["unclear"], "newcomer 001, posted through its-own-app, and has no seat yet")]),
+        ("also when Chad pastes it by hand", waits(one, [guest("newcomer", app=None)], "b") == ["unclear"]),
+        ("but a header that lacks a field and names nobody we know is not a note", [waits(one, [guest("newcomer", missing=m)], "b") for m in ("by", "re", "verdict", "next")] == [None] * 4),
+        ("Kimi has a seat; until its app is known, its note is unclear and shows the name", [(r["waits_on"], r["by"]) for r in turns(one, [guest("kimi")])[1]]
+         == [(["unclear"], "kimi 001, posted through its-own-app")]),
+        ("Kimi's note pasted by hand counts", waits(one, [guest("kimi", app=None)], "b") == ["claude"]),
+        ("a turn for Kimi", waits(one, [says(1, 2, "a", "claude", "1", "Kimi, score the six")], "a") == ["kimi"]),
+        ("with nothing waiting, Kimi gets its own list and not the Queue", "Open for Kimi" in idle("kimi") and "Queue" not in idle("kimi")),
         ("a name in passing is not a turn", waits(one, [says(1, 2, "a", "claude", "1", "ChatGPT, rerun what Claude ran")], "a") == ["chatgpt"]),
         ("none means nobody", waits(one, [says(1, 2, "a", "claude", "1", "none, the line is closed")], "a") == ["nobody"]),
         ("nobody means the same", waits(one, [says(1, 2, "a", "claude", "1", '"nobody"')], "a") == ["nobody"]),
@@ -358,7 +380,7 @@ def look(read, me):
 
 def main():
     p = argparse.ArgumentParser(description="Whose turn is it on the shared work?")
-    p.add_argument("--me", choices=["claude", "chatgpt", "grok", "duet", "chad"])
+    p.add_argument("--me", choices=[*APPS, "chad"])
     p.add_argument("--selftest", action="store_true")
     a = p.parse_args()
     if a.selftest:
