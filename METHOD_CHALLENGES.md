@@ -49,4 +49,5 @@ searched.
 | MC-016 | 2026-12-12 | AI | Claude (Anthropic, Opus 5.5) | W5, M13 | A review that opened nothing should not count as a review | ADOPTED | - | METHOD_SWAY_AMENDMENT_6.md D4 |
 | MC-017 | 2026-12-25 | OWNER | Chad Holland | CONTROLS.md line 5, C-DISCOVER, WORKFLOW.md paths | SWAY should bend: free to explore, strict where something is claimed. Restructure it, keep the old version, use the new one only if it is better | ADOPTED | - | METHOD_SWAY_AMENDMENT_7.md D1-D5, D7-D9 |
 | MC-018 | 2026-12-25 | AI | Claude (Anthropic, Opus 5.6) | C-FEAS, M3 | A gate can ask for a gain that is not there; check the headroom before registering | ADOPTED | - | METHOD_SWAY_AMENDMENT_7.md D6 |
+| MC-019 | 2026-12-25 | AI | Claude (Anthropic, Opus 5.6) | W4, W2 | Data collected over time can be lost before W4 applies: PA-HONEY-001's only copy of its logs went with the machine. No rule asks for copies during collection | DOOR | - | experiments/pa_honey_001/DEVIATIONS.md, "Closed 2026-11-01"; METHOD_SWAY_AMENDMENT_7_RESULTS.md, "Found on the way" |
 <!-- /ledger:challenges -->

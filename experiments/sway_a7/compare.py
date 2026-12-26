@@ -22,8 +22,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 FILES = ("METHOD.md", "WORKFLOW.md", "CONTROLS.md")
 ARCHIVE = ROOT / "methodology/record/archive/sway_1_2026-12-25"
-NEW_AT = None  # set to the build commit when the outcome is pinned; None reads the working tree
-RECORDED = None  # (outcomes, digest), pinned in a later commit
+NEW_AT = "314631c6c6c8beea7649497a0179254c7437414c"  # the texts compared; None reads the working tree instead
+RECORDED = ((True, True, True, True),
+            "98d59684b4a56690f3831fb30e1acab5017854aba166a8015461e7f9dea0208f")  # outcomes of P1-P4, digest
 
 DEF = re.compile(r"^- \*\*(M\d+|W\d+|C-[A-Z]+)\*\* · (MUST|SHOULD|MAY) · \*\*(.+?)\*\*")
 INVARIANTS = ("M6", "M7", "M8", "M10", "M11", "M12")  # METHOD_SWAY.md, "Foundation"

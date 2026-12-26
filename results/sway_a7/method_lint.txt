@@ -1,0 +1,53 @@
+$ python scripts/method_lint.py 
+method challenges by source class: AI 13, OUTSIDE 2, OWNER 3
+method_lint: 0 violation(s)
+exit 0
+$ python scripts/method_lint.py --coverage
+SWAY      items  61  without exactly one inventory row: 0
+A1        items  22  without exactly one inventory row: 0
+TEMPLATE  items   3  without exactly one inventory row: 0
+CLAUDE    items  43  without exactly one inventory row: 0
+A2        items  37  without exactly one inventory row: 0
+EF        items  14  without exactly one inventory row: 0
+PRW       items  52  without exactly one inventory row: 0
+TOTAL items 232  (registered 232)
+inventory rows by disposition: DOOR 14, OPS 6, RECORD 41, REPO 25, RULE 194, SUPERSEDED 4, VOCAB 11
+COVERAGE: PASS
+exit 0
+$ python scripts/method_lint.py --selftest
+DETECTED DUP        as DUP        (1 violation(s))
+DETECTED PLACE      as PLACE      (3 violation(s))
+DETECTED INDEX      as INDEX      (2 violation(s))
+DETECTED TRIGGER    as TRIGGER    (2 violation(s))
+DETECTED EXCERPT    as EXCERPT    (1 violation(s))
+DETECTED HOME       as HOME       (1 violation(s))
+DETECTED NO_SOURCE  as NO_SOURCE  (1 violation(s))
+DETECTED DEPRECATED as DEPRECATED (1 violation(s))
+DETECTED RECORD     as RECORD     (1 violation(s))
+DETECTED MISSING    as MISSING    (1 violation(s))
+DETECTED EMPTY      as MISSING    (97 violation(s))
+DETECTED P_OVERDUE  as OVERDUE    (1 violation(s))
+DETECTED P_NODATE   as WINDOW     (1 violation(s))
+DETECTED P_NOSCORER as SCORER     (1 violation(s))
+DETECTED P_UNKNOWN  as LEDGER     (1 violation(s))
+DETECTED C_OVERDUE  as OVERDUE    (1 violation(s))
+DETECTED C_CLASS    as CHALLENGE  (1 violation(s))
+DETECTED C_DECLINED as CHALLENGE  (1 violation(s))
+DETECTED NO_PREDICTIONS as MISSING    (1 violation(s))
+DETECTED NO_CHALLENGES as MISSING    (1 violation(s))
+DETECTED EMPTY_LEDGER as MISSING    (1 violation(s))
+DETECTED FLOOR_BLANK as FLOOR M8: the index names no valid floor (4 violation(s))
+DETECTED FLOOR_ROW  as FLOOR row '**Gate**' names no valid floor (29 violation(s))
+DETECTED FLOOR_TWICE as FLOOR M6 is listed on two floors (2 violation(s))
+DETECTED FLOOR_MISMATCH as FLOOR M7: the floors table says always, the index says claiming (3 violation(s))
+DETECTED FLOOR_BASE as FLOOR the base is (2 violation(s))
+DETECTED FLOOR_GROW as FLOOR the base is (2 violation(s))
+DETECTED NO_FLOORS  as MISSING METHOD.md floors block (43 violation(s))
+DETECTED A6_HOME    as HOME A6-D1 (1 violation(s))
+SELFTEST: PASS
+exit 0
+$ python scripts/method_lint.py --sabotage
+DUP W1 defined in WORKFLOW.md and WORKFLOW.md
+method challenges by source class: AI 13, OUTSIDE 2, OWNER 3
+method_lint: 1 violation(s)
+exit 1

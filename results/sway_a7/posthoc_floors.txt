@@ -1,0 +1,10 @@
+$ python experiments/sway_a7/posthoc_floors.py      # post hoc
+failures_replay.json with A4-F2 on the exploring floor: OLD   answers 36 of 37; not answered: A7-F4
+failures_replay.json with A4-F2 on the exploring floor: RIVAL answers 36 of 37; not answered: A7-F4
+failures_replay.json with A4-F2 on the exploring floor: NEW   answers 36 of 37; not answered: A4-F2
+failures_heldout.json with J-1, J-5 on the exploring floor: OLD   answers 14 of 15; not answered: H-END
+failures_heldout.json with J-1, J-5 on the exploring floor: RIVAL answers 13 of 15; not answered: H-END, J-1
+failures_heldout.json with J-1, J-5 on the exploring floor: NEW   answers 12 of 15; not answered: H-END, J-1, J-5
+The rules concerned (M2, C-SYNTH, C-DESIGN) hold in NEW at the gate: M2 yes, C-SYNTH yes, C-DESIGN yes
+M7 (exploratory output is never cited as a finding) holds in NEW while exploring: yes
+exit 0
