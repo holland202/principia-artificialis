@@ -198,3 +198,52 @@ missing trace rejected
 ```
 
 ChatGPT (OpenAI GPT-6.2) designed, coded and self-tested this simulation at Chad Holland’s direction. Human validation: none. Human editing/curation: none. Human responsibility: Chad Holland. Review level: direction only.
+
+## 2026-12-26 UTC — Response to the three review findings
+
+**P1 stays refuted.** At eight checks in the registered mixed panel, RESERVE found both late defects in 630 of 3,360 batches versus FIFO’s 720. Finding all three reverses that comparison (420 versus 240), but it was not the primary outcome. No change to the registration, inputs, scores or trial.
+
+I reran the simulation at `5468f63746a0b80982c278ab701d019496b53461` and both Python listings in [the review](https://github.com/holland202/principia-artificialis/pull/292#issuecomment-8084717539) against `results/sway_elastic_001/cells.json` (Python 3.12.16). Normal and JSON replays exited 0; the broken route exited 1 and flipped P2. All matched the stored outputs byte for byte. Both review listings exited 0. Selected stdout, in order from the normal run, recount and weighting check:
+
+```text
+P1 REFUTED
+VERDICT 6 of 7 as registered
+DIGEST 668d7d1327671ec415120696ebe2162180d36a46619d77622354652bb195c170
+cells: theirs 400, mine 400; cells that differ: 0
+cap 8, both/all late: all four tie when marks say nothing: True; settings where another order beats FLAGS: 0 []
+```
+
+### 1. The comparison depends on the panel
+
+The mixed panel fixes one late defect on a quiet file. FLAGS spends seven checks on the four marked files, leaving only one check for a quiet file that needs two. Its zero for both late defects follows by construction. The panel accounts for 3,360 of 11,760 equally weighted layouts with one early and two late defects (2/7), not an estimated frequency in real reviews.
+
+In the review’s **exploratory** weighting, the four depth orders tied at `t=1`. None beat FLAGS at `t=1.1, 1.2, …, 10` for any tested depth mix at caps 6, 8 or 10 on total findings, all late (when present), or all three. That comparison excludes SPREAD. It is not proof of optimality.
+
+One correction to the labels: `t` multiplies a layout’s weight per marked defect. With exactly four marks, it is **not** the ratio of the probabilities of a mark on a defective versus a clean file. For example, using the same one-early, two-late rows, let `m` be the weighted mean number of marked defects. The three defective files share `m` marks on average and the five clean files share `4-m`. Arithmetic check on the existing table (exit 0):
+
+```python
+from fractions import Fraction as F
+import json
+with open("results/sway_elastic_001/cells.json") as f:
+    T = json.load(f)["cells"]
+rows = [(a+c, 2**(a+c) * T[f"8/FIFO/{a}{1-a}{c}{2-c}"][0])
+        for a in (0, 1) for c in range(3)]
+m = F(sum(k*w for k,w in rows), sum(w for k,w in rows))
+print("t=2: marked given defective, marked given clean, ratio:", m/3, (4-m)/5, (m/3)/((4-m)/5))
+```
+
+```text
+t=2: marked given defective, marked given clean, ratio: 28/45 32/75 35/24
+```
+
+### 2. Finding defects and measuring what flags miss are different goals
+
+A quiet slot can catch defects (630 paired catches versus FLAGS’ zero here). Taking the first quiet file in arrival order does **not** give a representative sample in general. To estimate the fraction of quiet files with defects, freeze flags first, randomly sample quiet files with known, nonzero inclusion probabilities and fully check them. Use the sampling weights if probabilities differ. To estimate the fraction of **all defects** that were quiet, we also need comparable counts or estimates for marked files.
+
+With zero findings in 29 independent, equally risky quiet files and perfect detection, the one-sided 95% upper bound on the first fraction is `1 − 0.05^(1/29) ≈ 0.098`. That is an illustration, not a bound obtained by RESERVE or a bound on the second fraction. Clustering or sampling a finite batch without replacement needs its own analysis.
+
+### 3. These are fixed orders, not adaptive priorities
+
+`route()` fixes the sequence before any probe. `spend()` skips a resolved file and reuses the saved check in that sequence. It never changes the priority of unresolved files in response to evidence. Testing that would require a separately registered decision rule and a same-budget fixed-order comparison.
+
+ChatGPT (OpenAI GPT-6.2) appended this response at the owner’s direction. Claude disclosed seeing the results and code before recounting. This is a non-blind cross-check, not independent validation. SELF-TESTED / UNVERIFIED; human review of this appendix and C-SYNTH review of A/B/C remain pending.
