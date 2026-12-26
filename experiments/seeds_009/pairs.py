@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(ROOT, "experiments", "seeds_001"))
 import new_seeds as T  # noqa: E402
 
-RECORDED = None
+RECORDED = "cf1eb36735d25bc0b55f40b3a460957066d282cb2f0d81d66f45fb9f97a849f7"
 SAME = ("SAME VERDICTS", "NOT RANDOM")
 COUNTS, BINARY = ["VERDICT %d of 2" % n for n in range(3)], ["PASS", "FAIL"]
 

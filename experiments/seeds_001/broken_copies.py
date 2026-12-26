@@ -35,11 +35,15 @@ COPIES = [
     ("a claim's name loses its number", 'lambda m: m["name"] or " # "', '" # "'),
     ("verdicts are not compared by name", "if claim in b and a[claim] != b[claim]:", "if False:"),
     ("a name on two lines counts as one claim", "if m and names.count(m[0]) == 1}", "if m}"),
-    ("rows that only moved count as a change", 'if kind == "VERDICT CHANGED" and only_rows(record, text):', "if False:"),
-    ("every change counts as moved rows", 'if kind == "VERDICT CHANGED" and only_rows(record, text):', 'if kind == "VERDICT CHANGED":'),
-    ("rows without a name may move", "WORDS.search(x) and NAME.search(x) and NAME.search(x)[0] in names", "WORDS.search(x)"),
-    ("a name on two lines may move", "NAME.search(x) and NAME.search(x)[0] in names", "NAME.search(x)"),
-    ("the count is forgotten when rows move", "(u, WORDS.findall(x)) for x, u in side", "u for _, u in side"),
+    ("rows that only moved count as a change", 'if kind in ("SAME VERDICTS", "VERDICT CHANGED") and only_rows(record, text):', "if False:"),
+    ("every change counts as moved rows", 'if kind in ("SAME VERDICTS", "VERDICT CHANGED") and only_rows(record, text):', 'if kind == "VERDICT CHANGED":'),
+    ("moved rows are looked for only after a change", 'if kind in ("SAME VERDICTS", "VERDICT CHANGED") and', 'if kind == "VERDICT CHANGED" and'),
+    ("moved rows may hold other rows", "if sorted(sides[0]) != sorted(sides[1]):", "if False:"),
+    ("rows without a name or with two may move", "len(row[2]) == 1 and names[i].count(row[2][0]) == 1", "True"),
+    ("rows with two names may move", "len(row[2]) == 1 and names[i].count(row[2][0]) == 1", "row[2] and names[i].count(row[2][0]) == 1"),
+    ("a name that stands elsewhere too may move", " and names[i].count(row[2][0]) == 1", ""),
+    ("rows without a known verdict may move", "all(row[1] and len", "all(len"),
+    ("the count is forgotten when rows move", "tuple(WORDS.findall(line)), tuple(NAME", "tuple(WORDS.findall(line))[:0] or bool(WORDS.search(line)), tuple(NAME"),
 ]
 
 

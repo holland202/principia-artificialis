@@ -124,11 +124,14 @@ def by_name(text):
 
 
 def only_rows(record, text):
-    """True if whole rows changed places and nothing else: each has a claim's name of its own and a verdict word that is known."""
-    a, b, names = plain(record), plain(text), by_name(record)
-    apart = [x for (x, u), (_, v) in zip(a, b) if u != v]
-    rows = [sorted((u, WORDS.findall(x)) for x, u in side) for side in (a, b)]  # the words too: the count in "VERDICT 9 of 10" is a number
-    return rows[0] == rows[1] and all(WORDS.search(x) and NAME.search(x) and NAME.search(x)[0] in names for x in apart)
+    """True if whole rows changed places and nothing else (SEEDS-009): both sides hold the same rows, and every row that is out of place
+    holds one claim's name, found nowhere else in its text, and a verdict word that is known."""
+    sides = [[(rest, tuple(WORDS.findall(line)), tuple(NAME.findall(line))) for line, rest in plain(t)] for t in (record, text)]
+    if sorted(sides[0]) != sorted(sides[1]):
+        return False
+    apart = [pair for pair in zip(*sides) if pair[0] != pair[1]]
+    names = [[n for row in side for n in row[2]] for side in sides]
+    return bool(apart) and all(row[1] and len(row[2]) == 1 and names[i].count(row[2][0]) == 1 for pair in apart for i, row in enumerate(pair))
 
 
 def judge(name, record, code, text, stopped):
@@ -139,7 +142,7 @@ def judge(name, record, code, text, stopped):
         for claim in a:
             if claim in b and a[claim] != b[claim]:
                 return "VERDICT CHANGED", "%s: %s in the record, %s now, on another line" % (claim, " ".join(a[claim]), " ".join(b[claim]))
-    if kind == "VERDICT CHANGED" and only_rows(record, text):
+    if kind in ("SAME VERDICTS", "VERDICT CHANGED") and only_rows(record, text):
         return "SAME VERDICTS", "rows changed places"
     lines = moved(record, text) if kind in ("SAME VERDICTS", "NO VERDICT") else []
     if lines:
@@ -224,6 +227,14 @@ PAIRS = [
     ("rows only, and one number moved", "P2 PASS 0.5\nP3 FAIL 0.7\n", "P3 FAIL 0.6\nP2 PASS 0.5\n", "SAME VERDICTS"),
     ("the name on a line above its verdict", "P2\nPASS\nP3\nFAIL\n", "P3\nPASS\nP2\nFAIL\n", "WORDS MOVED"),
     ("rows moved, and the count changed", "P2 PASS\nP3 FAIL\nVERDICT 1 of 2\n", "P3 FAIL\nP2 PASS\nVERDICT 2 of 2\n", "VERDICT CHANGED"),
+    ("headings stay, the counts below them trade places", "U7\nVERDICT 2 of 2\nNC12\nVERDICT 1 of 2\n", "U7\nVERDICT 1 of 2\nNC12\nVERDICT 2 of 2\n", "VERDICT CHANGED"),
+    ("the same, and two honest rows move beside it", "U7\nVERDICT 2 of 2\nNC12\nVERDICT 1 of 2\nB4 PASS\nB6 FAIL\n",
+     "U7\nVERDICT 1 of 2\nNC12\nVERDICT 2 of 2\nB6 FAIL\nB4 PASS\n", "VERDICT CHANGED"),
+    ("rows with the same verdict change places", "U7 PASS\nNC12 PASS\n", "NC12 PASS\nU7 PASS\n", "SAME VERDICTS"),
+    ("one name on two lines, the words in the same order", "P2 a PASS\nP2 b FAIL\nleft PASS\n", "P2 b PASS\nleft FAIL\nP2 a PASS\n", "WORDS MOVED"),
+    ("two names on each row", "T9 P2 PASS\nT9 P3 FAIL\n", "T9 P3 PASS\nT9 P2 FAIL\n", "WORDS MOVED"),
+    ("two names on each row, rows only", "P2 P3 PASS\nP4 P5 FAIL\n", "P4 P5 FAIL\nP2 P3 PASS\n", "VERDICT CHANGED"),
+    ("a row's name also stands in a heading", "P2 and P3\nP2 PASS\nP3 FAIL\n", "P2 and P3\nP3 FAIL\nP2 PASS\n", "VERDICT CHANGED"),
     ("rows without a name", "left PASS\nright FAIL\n", "right FAIL\nleft PASS\n", "VERDICT CHANGED"),
     ("one name on two lines", "P2 a PASS\nP2 b FAIL\n", "P2 b FAIL\nP2 a PASS\n", "VERDICT CHANGED"),
     ("rows moved, and an unknown word flipped", "P2 PASS\nP3 FAIL\nP4 yes\n", "P3 FAIL\nP2 PASS\nP4 no\n", "VERDICT CHANGED"),

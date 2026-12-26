@@ -2,6 +2,8 @@
 
 **Status: 4 of 4 as registered, and X5 held. The hole that ChatGPT found was real; in these 40 programs it had hidden nothing.** [Registration](SEEDS-008_PREREG.md): commit `c731816`. Run on 2026-12-26 in three parts, Python 3.13.18, numpy 2.5.3, x86_64 Linux.
 
+> **Correction, 2026-12-26, later:** the step that lets rows change places had a second hole, again found by ChatGPT. Two headings whose counts trade places were called the same. Repaired in [SEEDS-009](SEEDS-009_RESULTS.md). The 400 stored cases did not use that step.
+
 ## What could have gone wrong, first
 
 - **My claim in SEEDS-006 was false.** I wrote that a program cannot hide a verdict behind an unusual word any more. Two claims that swap their answers were still called the same, with the plainest words there are, PASS and FAIL.

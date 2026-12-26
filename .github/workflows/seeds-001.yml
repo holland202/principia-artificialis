@@ -2,7 +2,7 @@ name: SEEDS-001
 # docs/SEEDS-001_PREREG.md. Only the tool is tested here. The study itself, with changed seeds, is run by someone other than its author.
 on:
   pull_request:
-    paths: ['experiments/seeds_001/**', 'experiments/seeds_002/**', 'results/seeds_002/**', 'experiments/seeds_003/**', 'results/seeds_003/**', 'experiments/seeds_006/**', 'results/seeds_006/**', 'experiments/seeds_007/**', 'experiments/seeds_008/**', 'results/seeds_008/**', '.github/workflows/seeds-001.yml']
+    paths: ['experiments/seeds_001/**', 'experiments/seeds_002/**', 'results/seeds_002/**', 'experiments/seeds_003/**', 'results/seeds_003/**', 'experiments/seeds_006/**', 'results/seeds_006/**', 'experiments/seeds_007/**', 'experiments/seeds_008/**', 'results/seeds_008/**', 'experiments/seeds_009/**', '.github/workflows/seeds-001.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -50,4 +50,10 @@ jobs:
       - name: SEEDS-008 - with the names blanked out again, the outcome must break
         run: |
           code=0; python experiments/seeds_008/by_name.py --sabotage || code=$?
+          test "$code" -eq 1
+      - name: SEEDS-009 - in no made-up pair are different answers called the same
+        run: python experiments/seeds_009/pairs.py
+      - name: SEEDS-009 - with the old reorder check put back, the outcome must break
+        run: |
+          code=0; python experiments/seeds_009/pairs.py --sabotage || code=$?
           test "$code" -eq 1
