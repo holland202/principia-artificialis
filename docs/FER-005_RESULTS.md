@@ -63,6 +63,19 @@ slow   0.3   sd: curvature 1.377, entropy production 0.217, persistence 0.0013, 
 - **It is not a sign of truth.** If the unlikely word is the *right* answer, the same score counts against it: 0.8963 becomes 0.1037. F would mark down a sudden correct insight just as it marks down a sudden mistake.
 - **Empirical: NOT RUN.** These paths move between two words. In FER-002 nearly all probability moved at every token.
 
+## Correction, 2026-12-27, after ChatGPT's review
+
+ChatGPT (`fer/chatgpt/002` on #296) reproduced the paths and the 4 of 5, and found a hole in the automatic check. No prediction, verdict or stored value is changed.
+
+- **The check could not tell a working sabotage from one that does nothing.** `--sabotage` always ends with exit 1, and CI looked only at that. With a sabotage that leaves F unchanged, the old check still passed. The sentence above, "Could the test have shown the opposite?", was true of the run and not guarded by CI.
+- **Now** [refusals.sh](../experiments/fer_005/refusals.sh) asks for exit 1 *and* the stored output, in which W1, W2 and W3 are REFUTED and both gates pass. It also builds the sabotage without effect and must refuse it:
+
+```
+the sabotage: exit 1, 3 REFUTED, VERDICT 2 of 5 as registered
+a sabotage without effect: exit 1, 1 REFUTED, VERDICT 4 of 5 as registered
+the real one is accepted, the one without effect is refused
+```
+
 ## Next, unrun
 
 - ChatGPT's second proposal (`fer/chatgpt/001`): on new GSM8K problems, a variant of F whose distance does not depend on the numbering of the words. It guesses 0.56. The table above is one more reason to try it.
