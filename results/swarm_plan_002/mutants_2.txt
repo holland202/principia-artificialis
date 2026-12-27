@@ -1,0 +1,131 @@
+run.py itself: passes all 46 tests
+  noticed    ChatGPT's 1: larger field, 1 slip left out, 0 slips twice
+             by: stored walks: the whole output as stored, exit 0
+  noticed    ChatGPT's 2: G1 asks about the scattered maps twice
+             by: R1, R5: every name gets its own map, lots, slips, stops and rule
+  noticed    ChatGPT's 3: G1 takes anything that is not empty for a yes
+             by: self-test: 42 checks
+  noticed    P10: the leader without slips, the others with one
+             by: the ten predictions as written a second time from the registrations, on 461 tables
+  noticed    a digest that comes later in the alphabet passes
+             by: two maps swapped: not as recorded, whether the digest gets smaller or larger
+  noticed    G3a: the last comparison is never looked at
+             by: if every single comparison of G3 and every map of G1 is off, every single one is named or counted
+  noticed    P10 may be neither held nor refuted
+             by: a prediction without a plain yes or no: unverified
+  noticed    the table says that G1 is fine if another check failed, too
+             by: the same, and G3a is one short: the table says that G1 failed
+  noticed    G1: a missing walk agrees with a missing answer
+             by: a walk is missing and pilot.run has no answer either: G1 does not agree
+  noticed    two numbers with the same map count as two maps
+             by: two numbers with the same map count as one map
+  noticed    G1: asks the program itself instead of pilot.run
+             by: R1, R5: every name gets its own map, lots, slips, stops and rule
+  noticed    G1: asks pilot.run about the next map
+             by: R1, R5: every name gets its own map, lots, slips, stops and rule
+  noticed    G1: another map, and nobody looks whether it is the same
+             by: R1, R5: every name gets its own map, lots, slips, stops and rule
+  noticed    G1: with the lots of the next map
+             by: R1, R5: every name gets its own map, lots, slips, stops and rule
+  noticed    G1: every rule is asked for as avoid
+             by: R1, R5: every name gets its own map, lots, slips, stops and rule
+  noticed    G1: the maps need not be the same
+             by: R1: no answer of pilot.run from another map
+  noticed    G1: looks at Personal only
+             by: self-test: 42 checks (KeyError)
+  noticed    G1: compares with the walks at 1 slip
+             by: stored walks: the whole output as stored, exit 0
+  noticed    G1: a missing answer passes
+             by: self-test: 42 checks
+  noticed    G1: the maps are not checked
+             by: self-test: 42 checks
+  noticed    walks: with the lots of the next map
+             by: R1, R5: every name gets its own map, lots, slips, stops and rule
+  noticed    walks: with the slips of the next map
+             by: R1, R5: every name gets its own map, lots, slips, stops and rule
+  noticed    walks: 5 slips are really 2
+             by: R1, R5: every name gets its own map, lots, slips, stops and rule
+  noticed    walks: the lost ones stop after tick 40
+             by: R1, R5: every name gets its own map, lots, slips, stops and rule
+  noticed    walks: the first half is lost, not a random one
+             by: R1, R5: every name gets its own map, lots, slips, stops and rule
+  noticed    walks: Team walks like Combine
+             by: R1, R5: every name gets its own map, lots, slips, stops and rule
+  noticed    walks: Follow is always without a nose
+             by: R1, R5: every name gets its own map, lots, slips, stops and rule
+  noticed    walks: --sabotage slips does nothing
+             by: R1, R5: the same with slips ignored
+  noticed    counts are not checked
+             by: self-test: 42 checks
+  noticed    names left out are not noticed
+             by: self-test: 42 checks
+  noticed    names made twice are not noticed
+             by: self-test: 42 checks
+  noticed    the names of the walks are not checked
+             by: self-test: 42 checks
+  noticed    right names over the wrong walks
+             by: stored walks: the whole output as stored, exit 0
+  noticed    G3a: Loner is never looked at, Avoid twice
+             by: stored walks: the whole output as stored, exit 0
+  noticed    G3b: scattered maps are taken in
+             by: stored walks: the whole output as stored, exit 0
+  noticed    G3: the larger field is left out
+             by: stored walks: the whole output as stored, exit 0
+  noticed    G2: is never asked
+             by: G2 not exact, or no plain yes: unverified
+  noticed    G2: a missing answer passes
+             by: self-test: 42 checks
+  noticed    G3a: limit 5 instead of 4
+             by: self-test: 42 checks
+  noticed    G3a: not a number passes
+             by: self-test: 42 checks
+  noticed    G3a: only too many finds count, too few pass
+             by: stored walks: the whole output as stored, exit 0
+  noticed    G3b: the limit itself passes
+             by: self-test: 42 checks
+  noticed    G3b: not a number passes
+             by: self-test: 42 checks
+  noticed    G3b: far below the share passes
+             by: self-test: 42 checks
+  noticed    G3: True is a measurement
+             by: self-test: 42 checks
+  noticed    G3: infinity is a measurement
+             by: self-test: 42 checks
+  noticed    a failed check is only reported, judging goes on
+             by: no noses: unverified, the whole output as stored
+  noticed    an error counts as passed
+             by: a value of G3a that is no distance: unverified
+  noticed    an error is not caught
+             by: a value of G3a that is no distance: unverified (TypeError)
+  noticed    a prediction may be neither held nor refuted
+             by: a prediction without a plain yes or no: unverified
+  noticed    P10: bar 1 instead of 2 on patches
+             by: the ten predictions as written a second time from the registrations, on 461 tables
+  noticed    P10: judged at 5 slips instead of 1
+             by: stored walks: the whole output as stored, exit 0
+  noticed    P10: one marks rule behind is enough
+             by: the ten predictions as written a second time from the registrations, on 461 tables
+  noticed    P10: either half is enough
+             by: the ten predictions as written a second time from the registrations, on 461 tables
+  noticed    totals: the last map is left out
+             by: stored walks: the whole output as stored, exit 0
+  noticed    totals: cells visited instead of targets found
+             by: stored walks: the whole output as stored, exit 0
+  noticed    the walks are not compared with the record
+             by: two maps swapped: not as recorded, whether the digest gets smaller or larger
+  noticed    the digest is copied, not calculated
+             by: two maps swapped: not as recorded, whether the digest gets smaller or larger
+  noticed    what was done with them is not compared
+             by: comparisons made on other walks: not as recorded
+  noticed    its fingerprint is copied, not calculated
+             by: comparisons made on other walks: not as recorded
+  noticed    exit 0 whatever came out
+             by: no slips: five predictions fall
+  noticed    the exit code gets lost
+             by: exit code when it is started: what main() returns
+  noticed    the printed status is always good
+             by: no slips: five predictions fall
+  noticed    a sabotaged run overwrites the raw file
+             by: --save writes the walks to their place, and only then
+noticed 64 of 64
+  changes nothing: P10: a bar is met only if beaten. The bars are 921.6 and 1843.2 targets, a lead is a whole number: True

@@ -1,0 +1,44 @@
+three names, PASS/FAIL, any order
+   claims differ VERDICT CHANGED  336
+   claims equal  NOT RANDOM       8
+   claims equal  SAME VERDICTS    40
+two names, counts, on one line
+   claims differ VERDICT CHANGED  144
+   claims equal  NOT RANDOM       9
+   claims equal  SAME VERDICTS    9
+two names, counts, on one line, other rows move too
+   claims differ VERDICT CHANGED  144
+   claims equal  SAME VERDICTS    18
+two names, counts, answer on the next line
+   claims differ VERDICT CHANGED  138
+   claims differ WORDS MOVED      6
+   claims equal  NOT RANDOM       9
+   claims equal  VERDICT CHANGED  6
+   claims equal  WORDS MOVED      3
+two names, counts, answer on the next line, other rows move too
+   claims differ VERDICT CHANGED  144
+   claims equal  SAME VERDICTS    9
+   claims equal  VERDICT CHANGED  9
+two names, PASS/FAIL, on one line
+   claims differ VERDICT CHANGED  24
+   claims equal  NOT RANDOM       4
+   claims equal  SAME VERDICTS    4
+two names, PASS/FAIL, on one line, other rows move too
+   claims differ VERDICT CHANGED  24
+   claims equal  SAME VERDICTS    8
+two names, PASS/FAIL, answer on the next line
+   claims differ VERDICT CHANGED  22
+   claims differ WORDS MOVED      2
+   claims equal  NOT RANDOM       4
+   claims equal  VERDICT CHANGED  2
+   claims equal  WORDS MOVED      2
+two names, PASS/FAIL, answer on the next line, other rows move too
+   claims differ VERDICT CHANGED  24
+   claims equal  SAME VERDICTS    4
+   claims equal  VERDICT CHANGED  4
+claims differ, but called the same: 0
+claims equal and on one line, but a reader is asked: 0
+
+Y1  HELD
+Y2  HELD
+DIGEST cf1eb36735d25bc0b55f40b3a460957066d282cb2f0d81d66f45fb9f97a849f7

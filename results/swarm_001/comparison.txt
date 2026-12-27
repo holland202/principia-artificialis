@@ -1,0 +1,2 @@
+uniform post hoc follow minus avoid (percentage points): -14.475 -16.13746609747463 -12.81253390252537
+clustered post hoc follow minus avoid (percentage points): 1.4625 -1.7046613692530554 4.629661369253055

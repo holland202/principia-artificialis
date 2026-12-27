@@ -1,0 +1,5 @@
+$ python3 experiments/swarm_plan_002/crosscheck.py
+this engine gives 600 of 600 rows of SWARM-001 exactly
+small field, walks that agree in targets found and cells visited: 55296 of 55296
+larger field, walks that agree in targets found and cells visited: 13824 of 13824
+exit 0

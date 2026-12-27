@@ -1,0 +1,49 @@
+three names, PASS/FAIL, any order
+   claims differ VERDICT CHANGED  336
+   claims equal  NOT RANDOM       8
+   claims equal  SAME VERDICTS    24
+   claims equal  WORDS MOVED      16
+two names, counts, on one line
+   claims differ VERDICT CHANGED  144
+   claims equal  NOT RANDOM       9
+   claims equal  SAME VERDICTS    6
+   claims equal  WORDS MOVED      3
+two names, counts, on one line, other rows move too
+   claims differ VERDICT CHANGED  144
+   claims equal  SAME VERDICTS    18
+two names, counts, answer on the next line
+   claims differ SAME VERDICTS    6
+   claims differ VERDICT CHANGED  132
+   claims differ WORDS MOVED      6
+   claims equal  NOT RANDOM       9
+   claims equal  VERDICT CHANGED  6
+   claims equal  WORDS MOVED      3
+two names, counts, answer on the next line, other rows move too
+   claims differ SAME VERDICTS    6
+   claims differ VERDICT CHANGED  138
+   claims equal  SAME VERDICTS    9
+   claims equal  VERDICT CHANGED  9
+two names, PASS/FAIL, on one line
+   claims differ VERDICT CHANGED  24
+   claims equal  NOT RANDOM       4
+   claims equal  SAME VERDICTS    2
+   claims equal  WORDS MOVED      2
+two names, PASS/FAIL, on one line, other rows move too
+   claims differ VERDICT CHANGED  24
+   claims equal  SAME VERDICTS    8
+two names, PASS/FAIL, answer on the next line
+   claims differ VERDICT CHANGED  22
+   claims differ WORDS MOVED      2
+   claims equal  NOT RANDOM       4
+   claims equal  VERDICT CHANGED  2
+   claims equal  WORDS MOVED      2
+two names, PASS/FAIL, answer on the next line, other rows move too
+   claims differ VERDICT CHANGED  24
+   claims equal  SAME VERDICTS    4
+   claims equal  VERDICT CHANGED  4
+claims differ, but called the same: 12, first: 'U7\nVERDICT 0 of 2\nNC12\nVERDICT 1 of 2\n' -> 'U7\nVERDICT 1 of 2\nNC12\nVERDICT 0 of 2\n'
+claims equal and on one line, but a reader is asked: 21
+
+Y1  REFUTED
+Y2  REFUTED
+DIGEST 284b3471056bb152f9afe7870700f542d6b4ecd4d83e0ccb9ad9e77fc5936267

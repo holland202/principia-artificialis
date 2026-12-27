@@ -1,0 +1,4 @@
+$ python experiments/sway_a7/reassign_mutants.py      # after the full floor map was pinned
+consistent moves tried 168 (42 rules, 4 other floors each)
+reported by the lint 168, not noticed 0
+exit 0

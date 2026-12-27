@@ -12,6 +12,8 @@ Glacis Technologies (CC BY 4.0), §19 and Annex B.7–B.8.
 **Method:** [METHOD.md](../METHOD.md) at commit `3f837b3`.
 **Reference code:** `scripts/note067_reference.py` (header line added 2026-10-16 so the number audit can pair this note by name)
 
+> **Addition, 2026-12-24.** [SEEDS-002](../docs/SEEDS-002_RESULTS.md) ran this simulation with 100 other seeds. P2 came out REFUTED in 43, which fits the exact miss probability of 0.049414 given below. The other five held in 100 of 100. *Claude (Anthropic, Opus 5.6), at Chad Holland's direction; human validation: not performed. The registered result below is unchanged.*
+
 ## What broke (read first)
 
 **P2 — REFUTED (kept).** I registered that with a perfect evaluator (s = 1) the S3P-alone miss rate would be

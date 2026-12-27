@@ -1,0 +1,49 @@
+claim        recorded  as recorded in  95% interval   class      absent
+note039 D1    yes       100 of 100      0.96 to 1.00   HOLDS      0
+note039 D2'   yes       100 of 100      0.96 to 1.00   HOLDS      0
+note039 D3    yes       100 of 100      0.96 to 1.00   HOLDS      0
+note040 R0    yes       100 of 100      0.96 to 1.00   HOLDS      0
+note040 R1    yes       100 of 100      0.96 to 1.00   HOLDS      0
+note040 R2    yes       100 of 100      0.96 to 1.00   HOLDS      0
+note040 R3    yes       100 of 100      0.96 to 1.00   HOLDS      0
+note040 R4    no        100 of 100      0.96 to 1.00   HOLDS      0
+note045 U0    no        100 of 100      0.96 to 1.00   HOLDS      0
+note045 U1    no        100 of 100      0.96 to 1.00   HOLDS      0
+note045 U2    yes       100 of 100      0.96 to 1.00   HOLDS      0
+note045 U3    yes       100 of 100      0.96 to 1.00   HOLDS      0
+note048 C3    yes       100 of 100      0.96 to 1.00   HOLDS      0
+note048 C4    yes       100 of 100      0.96 to 1.00   HOLDS      0
+note048 C5    yes       100 of 100      0.96 to 1.00   HOLDS      0
+note048 C6    yes       100 of 100      0.96 to 1.00   HOLDS      0
+note055 P0    yes       100 of 100      0.96 to 1.00   HOLDS      0
+note055 P1    yes       100 of 100      0.96 to 1.00   HOLDS      0
+note055 P2    no        100 of 100      0.96 to 1.00   HOLDS      0
+note055 P3    no        100 of 100      0.96 to 1.00   HOLDS      0
+note067 P1    yes       100 of 100      0.96 to 1.00   HOLDS      0
+note067 P2    no        100 of 100      0.96 to 1.00   HOLDS      0
+note067 P3    yes       100 of 100      0.96 to 1.00   HOLDS      0
+note067 P4    yes       100 of 100      0.96 to 1.00   HOLDS      0
+note067 P5    yes       100 of 100      0.96 to 1.00   HOLDS      0
+note067 P6    yes       100 of 100      0.96 to 1.00   HOLDS      0
+stopped programs: 0 of 600
+
+note048, no governor: first closest approach at step 153 to 153; within 138 to 168 in 100 of 100
+  first step under 0.001: never in 0; before step 200 in 100; median of the rest 153
+  largest distance in the last 1000 steps: 2.457 to 2.457
+  governor on / off, first closest approach: 13.562 to 13.562; 1/sqrt(a) = 13.464; within 15% in 100 of 100
+note055, geometry against uniform: loses in 100 of 100; min -0.2944, quartiles -0.2944 -0.2944 -0.2944, max -0.2944; the note's own seed: -0.2944
+made-up programs: coin toss 51 of 100, wide margin 100 of 100
+
+S1   HELD
+S2   REFUTED
+S3   HELD
+S4   HELD
+S5   HELD
+S6   REFUTED
+S7   REFUTED
+S8   REFUTED
+S9   HELD
+S10  REFUTED  not: 039 D2', 039 D3, 040 R1, 040 R4, 045 U2
+S11  HELD
+VERDICT 6 of 11 as registered
+DIGEST 0635d4161c444ff4365fceab551f886a9697f8d5443e83388e8f3951df2bc708

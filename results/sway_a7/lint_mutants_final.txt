@@ -1,0 +1,20 @@
+$ python experiments/sway_a7/lint_mutants.py      # final review
+KILLED   index floor not validated          missed: FLOOR_BLANK
+KILLED   floors-table row not validated     missed: FLOOR_ROW
+KILLED   two floors for one rule allowed    missed: FLOOR_TWICE
+KILLED   index and table may disagree       missed: FLOOR_MISMATCH
+KILLED   base not compared                  missed: FLOOR_BASE, FLOOR_GROW
+KILLED   base may grow                      missed: FLOOR_GROW
+KILLED   base may shrink                    missed: FLOOR_BASE
+KILLED   missing floors block ignored       missed: NO_FLOORS
+KILLED   trigger table not compared         missed: FLOOR_TRIGGER, FLOOR_TRIGGER_UP
+KILLED   only exploring compared            missed: FLOOR_TRIGGER_UP
+KILLED   only upkeep compared               missed: FLOOR_TRIGGER
+KILLED   recorded floors not compared       missed: FLOOR_NARROWED, FLOOR_WIDENED, FLOOR_LEFT_GATE
+KILLED   moves out of the gate allowed      missed: FLOOR_WIDENED, FLOOR_LEFT_GATE
+KILLED   moves into by material allowed     missed: FLOOR_WIDENED
+KILLED   bending sentence not checked       missed: NO_BEND
+KILLED   check never called                 missed: FLOOR_BLANK, FLOOR_ROW, FLOOR_TWICE, FLOOR_MISMATCH, FLOOR_BASE, FLOOR_GROW, FLOOR_TRIGGER, FLOOR_TRIGGER_UP, FLOOR_NARROWED, FLOOR_WIDENED, FLOOR_LEFT_GATE, NO_BEND, NO_FLOORS
+KILLED   Amendment 6 rows skipped again     missed: A6_HOME
+mutants killed 17 of 17
+exit 0

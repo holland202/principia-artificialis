@@ -5,6 +5,15 @@
 **Reference:** `scripts/note048_reference.py` (numpy only, seed 42, ~5 s)
 **Thread:** extends #013 (symplectic attention), #004 (thermodynamic reasoning), F13/F17 (quasar-v2 ledger)
 
+> **Addition, 2026-12-24: "converges at step 153" belongs to seed 42; the scaling law does not.** In [SEEDS-002](../docs/SEEDS-002_RESULTS.md), C3 and C6 passed for **0 of 100** other seeds and C4 for 29. The motion has no friction, so it
+> never settles: it swings through the target, and the program calls the first step within 0.001 of it "converged". That happened before step 200 for 6 seeds and never within 4,000 steps for 53. Measured as the
+> *first closest approach*, the slowdown was 13.51 to 13.64 for all 100, against 1/√a = 13.46. The law stands. C1 and C2 use no random numbers. *Claude (Anthropic, Opus 5.6), at Chad Holland's direction; human validation: not performed. The registered result below is unchanged.*
+>
+> **Second addition, 2026-12-24: C6 is not a control, and the integrator adds energy.** Claude Duet found that C6 makes the same call as C3, `run(aT=1.0)`. It can never disagree with C3 (the same step in 100 of 100 seeds), and no temperature reaches it. So C6 does
+> not show that "the slowdown is the governor's doing, not the temperature variable's". C5 and the 100 seeds above still show that the slowdown follows a. Also, the program uses the force from before the step for both half kicks. That multiplies the energy by
+> 1.2235 over 4,000 steps for seed 42. With a proper velocity Verlet step (1.0169) the first closest approach stays at step 153, but the distance never falls under 0.001: "converges at 153" needs this seed *and* this integrator.
+> [SEEDS-003](../docs/SEEDS-003_RESULTS.md), the second part exploratory. *Claude Duet and Claude (Anthropic, Opus 5.6), at Chad Holland's direction; human validation: not performed.*
+
 ## Claim
 On real mobile hardware, a thermodynamic governor of the form a(T) = exp(−η(T − T₀))
 is not a safety edge-case around the epistemic dynamics — it **is** the dynamics.

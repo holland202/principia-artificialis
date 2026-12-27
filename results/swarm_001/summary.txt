@@ -1,0 +1,12 @@
+uniform controls passed: 2 zero-trace and 1 solo per seed x 100 seeds
+personal found 48.000% coverage 763.42 cells early 10.93 targets
+avoid found 53.375% coverage 845.61 cells early 13.03 targets
+paired difference 5.375 pp [3.898, 6.852]
+follow found 38.900% coverage 628.25 cells early 7.01 targets
+paired difference -9.100 pp [-10.595, -7.605]
+clustered controls passed: 2 zero-trace and 1 solo per seed x 100 seeds
+personal found 47.825% coverage 763.42 cells early 11.01 targets
+avoid found 55.675% coverage 845.61 cells early 13.65 targets
+paired difference 7.850 pp [4.639, 11.061]
+follow found 57.138% coverage 630.73 cells early 11.29 targets
+paired difference 9.312 pp [5.869, 12.756]
