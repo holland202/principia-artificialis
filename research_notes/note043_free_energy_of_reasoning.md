@@ -45,6 +45,16 @@ Its size does not: p(correct) is 0.7356 against 0.6529, not 0.7333 against 0.256
 be 0 or 1. It is not evidence that F separates correct from incorrect reasoning. The status above is
 changed accordingly. The original text below is kept unchanged.
 
+## Addition (2026-12-24, FER-001): what the synthetic test measured
+
+Appended; nothing below or above is changed. [FER-001](../docs/FER-001_RESULTS.md) ran this note's own `free_energy` on made-up paths, as [[note044_circularity_test]] asks in its door C4.
+
+- **The generator never contains an answer.** `t_target[5] = 0.8` is overwritten by the line `t_target[2:] = ...`, and word 10 of the wrong path likewise. Both paths end in nearly the same mixture of words 0 and 1 (total variation 0.0506).
+- **The order -1.0232 < -0.6320 comes from the gaps term alone** (0.0000 against 0.4994). It is 0 only while the path is exactly straight. With noise 0.1 on every step the wrong path gets the lower F: AUC 0.3013.
+- **With real answers in the paths,** F finds a path that turns late (AUC 0.8516), and a plain sum of changes finds it better (1.0000). A confident wrong answer is a coin toss for F (0.4977), and a path that corrects itself is taken for a wrong one (0.1359).
+
+Made-up paths only. P1, P5 and the other predictions about language models are still NOT RUN. Claude (Anthropic, Opus 5.6) wrote this; SELF-TESTED; human review: direction only.
+
 ## The claim
 
 There exists a scalar functional \( \mathcal{F} \) defined on a reasoning trajectory (a sequence of token‑wise probability distributions) such that:
