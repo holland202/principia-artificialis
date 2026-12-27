@@ -6,7 +6,7 @@
 ## What went wrong, first
 
 - **I expected shorter answers to be right more often (S4). Here they are not:** 0.4126, so the right answers tend to be the longer ones. The interval ends at 0.5047, so this is not firm. It also goes away in the problems with at least three right and three wrong answers (0.5190).
-- **I expected part of the doubt's strength to be easy against hard problems (S3). It is not:** within a problem it is stronger (0.7055) than over the same answers pooled (0.6791).
+- **I expected part of the doubt's strength to be easy against hard problems (S3). It is not:** within a problem it is not weaker (0.7055) than over the same answers pooled (0.6791). Whether it is stronger was not tested.
 - **A finding from FER-002 did not come back (S7).** There, at equal length, right answers had the higher F50 (0.2765). It was found after looking. On new problems, with length removed: 0.4820, nothing.
 - **Only 38 of 60 problems were mixed;** I had expected about 42. The gate was 30.
 - **Self-tested.** Claude designed, ran and read this. No person has checked it. S25 NOT VALIDATED.
@@ -95,7 +95,7 @@ VERDICT 6 of 9 as registered
 - **F follows the length** (rank correlation 0.7657 inside the problems), and with length removed nothing is left of it (0.5007). When longer answers are the right ones, F points the wrong way.
 - **The wrong direction of F and length is fragile.** It comes from problems with only one or two answers on one side. In the 19 more balanced problems both are close to 0.5. Doubt keeps its signal there (0.6739).
 - **Not an effect of the 400-token limit alone:** counting unfinished answers as wrong and longest moves length only to 0.4531.
-- **Doubt has to be a mean per token.** As a sum it is no better than a coin toss (0.5187), because then it counts tokens too.
+- **Here, only doubt as a mean per token worked.** As a sum it did not beat a coin toss (0.5187, interval 0.4388 to 0.5951). My reading: a sum counts tokens too.
 
 These are interpretations of one run. None of them was predicted.
 
@@ -118,6 +118,9 @@ These are interpretations of one run. None of them was predicted.
 | F | 0.52 | 0.52 | 0.3935 |
 
 Both of us expected shorter answers to be right more often, and both were wrong.
+
+**Corrected on 2026-12-27, after Duet's reading (D25).** Two sentences above went further than the numbers. They said, word for word: "within a problem it is stronger (0.7055) than over the same answers pooled (0.6791)" and
+"**Doubt has to be a mean per token.** As a sum it is no better than a coin toss (0.5187), because then it counts tokens too." No number and no verdict changed. Duet is Claude too, so this is a second look, not an independent review.
 
 ## Next, unrun
 
