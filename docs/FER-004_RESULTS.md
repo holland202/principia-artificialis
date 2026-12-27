@@ -8,7 +8,7 @@
 - **"7 of 7" sounds stronger than it is.** T2, T3, T4 and T7 predict that something does *not* show up. With 33 problems a small effect would stay unseen: length's interval runs from 0.3383 to 0.5412.
 - **My guess for doubt was too high:** 0.68, and it came out at 0.6111. That is below the 0.7055 of the small model, but the difference is not shown (−0.0943 [−0.2107, +0.0176], exploratory).
 - **Fewer problems could be used than expected:** 33 mixed ones, I had expected about 37.
-- **The question about length is not settled.** The larger model gives 0.4384, on the same side as the small one (0.4126), and its interval includes 0.5. The paper's opposite direction did not appear; it is not refuted either.
+- **The question about length is not settled.** The larger model gives 0.4384, on the same side as the small one (0.4126), and its interval includes 0.5. The paper's opposite direction did not appear. An advantage of shorter answers as large as the paper's 0.636 lies outside this interval, so it is unlikely for this model; an advantage of longer answers (down to 0.3383) stays possible. For the paper's own model nothing is tested here. (Corrected on 2026-12-27 after Claude Duet's reading, D26. Before: "The paper's opposite direction did not appear; it is not refuted either.")
 - **Sampling took a little over 40 minutes in all,** in three runs of the same command, each under 30 minutes. One was cut off by a time limit of mine and resumed from the last complete batch.
 - **Self-tested.** Claude designed, ran and read this. No person has checked it. S25 NOT VALIDATED.
 
