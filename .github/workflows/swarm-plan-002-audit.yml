@@ -1,0 +1,47 @@
+name: SWARM-PLAN-002-AUDIT
+# The second checker (docs/SWARM-PLAN-002-AUDIT_SCOPE.md). Standard library only. It reads stored results and one fresh replay.
+on:
+  pull_request:
+    paths:
+      - 'experiments/swarm_001/pilot.py'
+      - 'experiments/swarm_plan_001/run.py'
+      - 'experiments/swarm_plan_002/run.py'
+      - 'experiments/swarm_plan_002_audit/**'
+      - 'results/swarm_plan_002/raw.csv'
+      - 'results/swarm_plan_002/rerun_2.txt'
+      - 'docs/SWARM-PLAN-002_PREREG.md'
+      - '.github/workflows/swarm-plan-002-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.13']
+    defaults:
+      run:
+        working-directory: experiments/swarm_plan_002_audit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: The tests
+        run: python -B -m unittest -v
+      - name: The scorer alone
+        run: python -B csv_audit.py
+      - name: The gate, with a fresh run of the study
+        run: python -B verify.py
+      - name: The gate refuses wrong map counts
+        run: |
+          code=0; python -B verify.py --sabotage > "$RUNNER_TEMP/sabotage.txt" || code=$?
+          cat "$RUNNER_TEMP/sabotage.txt"; test "$code" -eq 1
+          grep -qx "GATE: FAIL map counts" "$RUNNER_TEMP/sabotage.txt"
+      - name: The 31 edits of the first suite are noticed
+        run: python -B mutants.py
+      - name: The 35 copies that the first suite let through are noticed
+        run: python -B gap_copies.py
