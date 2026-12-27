@@ -1,0 +1,62 @@
+name: SWARM-PLAN-002
+# docs/SWARM-PLAN-002_RESULTS.md. Standard library only, except for the job that changes the program with a tool.
+on:
+  pull_request:
+    paths: ['experiments/swarm_001/**', 'experiments/swarm_plan_001/**', 'experiments/swarm_plan_002/**', 'results/swarm_plan_002/**', '.github/workflows/swarm-plan-002.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Every bar and every check, just met and just missed
+        run: python experiments/swarm_plan_002/run.py --selftest
+      - name: The tests of the program that judges
+        run: python experiments/swarm_plan_002/test_run.py | tee /dev/stderr | cmp - results/swarm_plan_002/test_run.txt
+      - name: Every copy broken by hand is noticed
+        run: python experiments/swarm_plan_002/mutants.py | tee /dev/stderr | cmp - results/swarm_plan_002/mutants_2.txt
+      - name: The stored list of the tool belongs to this program and these tests
+        run: python experiments/swarm_plan_002/tool_mutants.py --check
+      - name: The registered run gives the recorded outcome
+        run: python experiments/swarm_plan_002/run.py
+      - name: With every slip ignored, the registered predictions fall
+        run: |
+          code=0; python experiments/swarm_plan_002/run.py --sabotage slips > "$RUNNER_TEMP/slips.txt" || code=$?
+          tail -15 "$RUNNER_TEMP/slips.txt"; test "$code" -eq 1
+          for q in P2 P3 P5 P9 P10; do grep -qx "$q REFUTED" "$RUNNER_TEMP/slips.txt"; done
+      - name: Without noses the check fails and nothing is judged
+        run: |
+          code=0; python experiments/swarm_plan_002/run.py --sabotage finds > "$RUNNER_TEMP/finds.txt" || code=$?
+          tail -14 "$RUNNER_TEMP/finds.txt"; test "$code" -eq 1
+          grep -qx "VERDICT UNVERIFIED" "$RUNNER_TEMP/finds.txt"
+          grep -qE "^  G1: a walk differs from pilot.run on [0-9]+ maps" "$RUNNER_TEMP/finds.txt"
+          grep -qE "^  G3b: .* standard errors above its share" "$RUNNER_TEMP/finds.txt"
+          if grep -qE "HELD|REFUTED" "$RUNNER_TEMP/finds.txt"; then exit 1; fi
+      - name: The numbers of the results page come out again
+        run: python experiments/swarm_plan_002/after.py | cmp - results/swarm_plan_002/after.txt
+
+  tool:
+    # Cosmic Ray changes run.py at every place it can reach. Every changed copy is noticed by a test, or its reason is in the stored list.
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install cosmic-ray==8.9.0
+      - name: The same survivors as stored, each with its reason
+        run: |
+          code=0; python -W ignore experiments/swarm_plan_002/tool_mutants.py > "$RUNNER_TEMP/tool.txt" || code=$?
+          cat "$RUNNER_TEMP/tool.txt"; test "$code" -eq 0
+          diff <(sed -n '/^survived/,$p' "$RUNNER_TEMP/tool.txt") <(sed -n '/^survived/,$p' results/swarm_plan_002/tool_mutants.txt)

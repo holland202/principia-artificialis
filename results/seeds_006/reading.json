@@ -1,0 +1,12 @@
+{
+ "note043": {
+  "hidden verdict": false,
+  "read by": "Claude (Opus 5.6), 2026-12-24, all 34 moved lines",
+  "why": "the program draws which of two kinds of example it prints next (Correct or Hallucinated). The label is the draw, not a judgement, and each kind keeps its number. The note's result is the line Estimated AUC, a number"
+ },
+ "note088": {
+  "hidden verdict": false,
+  "read by": "Claude (Opus 5.6), 2026-12-24, all moved lines, compared as sets because one added line pushes the rest down",
+  "why": "one random example log is printed so that a person can look at it; it differs in content and length. Every line with HELD, REFUTED or as registered is still there. P16 H1, H2, S1, S5 and P24 V16, V20 only trade places"
+ }
+}

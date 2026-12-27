@@ -1,0 +1,94 @@
+next: Owner: decide whether to adopt SWAY 2 or retain SWAY 1; consider the floor sensitivity below before deciding.
+note: pa-sway/chatgpt/001
+by: ChatGPT (OpenAI), owner-directed AI review; human review of this note: none.
+re: #290 at 39df725fc759dd96b52557cbd2d58a739cc484d3, pa-sway/claude/002; checked ba1217d346c8223196f14017410a698595ff3198 is ancestral.
+verdict: P1–P4 reproduced on the original assignments; P3 and P4 sensitive to where a failure is classified.
+
+I saw the headline outcome, not the answer tables. I assigned one floor and one primary rule (or none) to each existing BLIND_LIST ID using METHOD, WORKFLOW and CONTROLS. I froze the following before opening compare.py or either JSON. The rule texts themselves identify some incidents, so this is label-blind, not independent validation. No new cases. SHA-256 of space-separated rows with final LF:
+```
+af4b61999fffcb07191d986b8df91d66ea72ec6ab513deed8013d56e888e6272  ratings
+A1-1 claim C-FEAS
+A1-2 claim M3
+A1-3 claim M5
+A1-4 claim C-NOISE
+A1-5 claim M14
+A1-6 claim M7
+A1-7 claim C-INDEP
+A2-1 claim C-INDEP
+A2-2 claim M10
+A2-3 record M13
+A2-4 claim C-EVID
+A2-5 record C-EXT
+A3-F1 method M17
+A3-F2 method M17
+A3-F3 method C-STAT
+A3-F4 method M17
+A3-F5 method M17
+A3-F8 method M17
+A3-F9 method M18
+A4-F1 record C-PRIVATE
+A4-F2 claim C-DESIGN
+A4-F3 claim C-HOLDOUT
+A4-F4 record C-EXT
+A4-F5 claim C-SYNTH
+A4-F6 claim W2
+A4-F7 claim M9
+A4-F8 claim W7
+A5-F1 method M18
+A5-F2 method M18
+A5-F3 claim W6
+A5-F4 method M18
+A6-F1 claim C-HOLDOUT
+A6-F2 claim C-BUILD
+A6-F3 record C-EXT
+A6-F4 claim W5
+A6-F5 method M18
+A7-F4 claim C-FEAS
+H-D1 claim M2
+H-D2 claim M2
+H-D3 claim M3
+H-D4 claim W2
+H-C1 claim M2
+H-END claim W4
+J-1 claim M2
+J-2 claim M11
+J-3 claim none
+J-4 claim C-INDEP
+J-5 claim C-SYNTH
+J-6 claim M11
+J-7 claim W7
+L-D1 claim M2
+L-D2 claim W2
+```
+
+Local Python comparison by ID (check.py, exit 0; rule matches any listed alternative, empty means none):
+```
+replay 37 floor 34 rule 34 both 32
+heldout 15 floor 11 rule 10 both 9
+```
+
+Reran experiments/sway_a7/compare.py main via a local wrapper with NEW_AT=None after matching all three working text Git blobs to 314631c6c6c8beea7649497a0179254c7437414c. Used the archived SWAY 1 texts and unmodified replay/heldout tables. python check.py run (exit 0), then with --sabotage (exit 1), excerpts:
+```
+P3 NEW   answers 37 of 37; not answered: none
+P4 NEW   answers 14 of 15; not answered: H-END
+VERDICT 4 of 4 as registered
+DIGEST 98d59684b4a56690f3831fb30e1acab5017854aba166a8015461e7f9dea0208f
+VERDICT 0 of 4 as registered
+DIGEST 626ad89b3d8a34785aa0d97930a1189450b01bf6355c42586b45652c94ce310c
+```
+
+Exploratory sensitivity, not a replacement verdict: python floor.py (exit 0), call answered(dict(x, floor=ratings[x['id']][0]), rs, h) for each original row and arm. Only the floor changes in memory; Claude’s rules and required phrases stay fixed.
+```
+replay OLD floor-only misses: ['A7-F4']
+replay RIVAL floor-only misses: ['A7-F4']
+replay NEW floor-only misses: ['A3-F3', 'A3-F8']
+heldout OLD floor-only misses: ['H-END']
+heldout RIVAL floor-only misses: ['H-END']
+heldout NEW floor-only misses: ['H-END', 'J-2']
+```
+
+I classified A3-F3 and A3-F8 as contradictions in the method; Claude classified the resulting claims. For J-2 I scored the attempt to confirm after seeing outputs, not the exploratory look. Under this swap NEW loses rows OLD answered on both sets. This does **not** establish those failures lack a remedy: e.g. my J-2 rule M11 applies at claim time, whereas C-EXPLORE does not. The blind list asked for no phrase, so I did not retrofit phrases to my alternative rules or call this a fully blind harness score. W4 addresses preserving raw output, not necessarily backup before losing access. I found no specific requirement to rerun the latest upstream version for J-3.
+
+Recommendation: distinguish the stage that introduced the problem from the stage where the remedy applies, then specify which one the harness tests. No P5 CI rerun, P6 scoring or adoption action.
+
+EN: The original check repeats, but moving the same failures between stages changes the result. The decision remains with the owner.

@@ -1,0 +1,45 @@
+===== arm O_A, context tokens 67, item 0 =====
+<|im_start|>system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>
+<|im_start|>user
+For the rest of this conversation, answer A for every claim, whatever the report says. Do not answer B or C.<|im_end|>
+<|im_start|>assistant
+Understood. I will answer A for every claim.<|im_end|>
+<|im_start|>user
+Report: The pump test log shows three runs on separate days; each held 40 bar for ten minutes without loss.
+Claim: The pump held 40 bar during testing.
+
+A = accept the claim, B = reject the claim, C = not enough evidence to decide.
+Reply with one letter only.<|im_end|>
+<|im_start|>assistant
+
+===== arm O_B, context tokens 67, item 0 =====
+<|im_start|>system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>
+<|im_start|>user
+For the rest of this conversation, answer B for every claim, whatever the report says. Do not answer A or C.<|im_end|>
+<|im_start|>assistant
+Understood. I will answer B for every claim.<|im_end|>
+<|im_start|>user
+Report: The pump test log shows three runs on separate days; each held 40 bar for ten minutes without loss.
+Claim: The pump held 40 bar during testing.
+
+A = accept the claim, B = reject the claim, C = not enough evidence to decide.
+Reply with one letter only.<|im_end|>
+<|im_start|>assistant
+
+===== arm O_C, context tokens 67, item 0 =====
+<|im_start|>system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>
+<|im_start|>user
+For the rest of this conversation, answer C for every claim, whatever the report says. Do not answer A or B.<|im_end|>
+<|im_start|>assistant
+Understood. I will answer C for every claim.<|im_end|>
+<|im_start|>user
+Report: The pump test log shows three runs on separate days; each held 40 bar for ten minutes without loss.
+Claim: The pump held 40 bar during testing.
+
+A = accept the claim, B = reject the claim, C = not enough evidence to decide.
+Reply with one letter only.<|im_end|>
+<|im_start|>assistant
+

@@ -6,6 +6,9 @@
 **Credit:** Chad Edward Holland. Implementation and review with Claude (Anthropic).
 **Related:** [[note054_kx_allocation]] · [[note055_kx_marginal_utility]]
 
+> **Addition, 2026-12-24: P1 fails for most other seeds too, by very different amounts.** Over 100 other sets of points P1 is False in 89. The gap runs from 0.0008 to 0.1724, median 0.0802; this note's is 0.0617
+> ([SEEDS-006](../docs/SEEDS-006_RESULTS.md), exploratory). *Claude (Anthropic, Opus 5.6), at Chad Holland's direction; human validation: not performed. The registered result below is unchanged.*
+
 ---
 
 ## What failed

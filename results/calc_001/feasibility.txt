@@ -1,0 +1,34 @@
+$ python feasibility.py ../../results/calc_001/practice.jsonl.gz
+practice questions 200, tries 8; unfinished tries 173 of 1600
+most that any checker could add to the vote: 18.0 points
+won 3, lost 0
+the gain from other draws of the same tries: mean +2.1, spread (sd) 0.9 points at 200 questions, about 0.5 at 600
+
+chance of each verdict at 600 questions (MORE; NOT MORE, gain below 3 points; UNDECIDED)
+  wins 0.0%, loses 0.0% (gain +0.0): MORE 0.00, NOT MORE 1.00, UNDECIDED 0.00
+  wins 1.0%, loses 1.0% (gain +0.0): MORE 0.01, NOT MORE 0.94, UNDECIDED 0.05
+  wins 2.0%, loses 2.0% (gain +0.0): MORE 0.02, NOT MORE 0.63, UNDECIDED 0.35
+  wins 1.0%, loses 0.0% (gain +1.0): MORE 0.56, NOT MORE 0.45, UNDECIDED 0.00
+  wins 1.5%, loses 0.0% (gain +1.5): MORE 0.89, NOT MORE 0.11, UNDECIDED 0.00
+  wins 2.0%, loses 0.0% (gain +2.0): MORE 0.98, NOT MORE 0.02, UNDECIDED 0.00
+  wins 3.0%, loses 1.0% (gain +2.0): MORE 0.63, NOT MORE 0.03, UNDECIDED 0.33
+  wins 5.0%, loses 1.0% (gain +4.0): MORE 0.98, NOT MORE 0.00, UNDECIDED 0.01
+exit 0
+
+$ python score.py ../../results/calc_001/practice.jsonl.gz
+questions 200, tries 8 each, 96,302 tokens; data sha256 747e301804a79d3a
+tries: right 437, wrong 990, no answer 173; written sums checked 4,260
+the calculator rejects 0.7% of the right tries and 28.3% of the wrong ones
+
+right answers
+  one try                            27.3%
+  vote                               38.0%
+  vote, random rejections (placebo)  36.8%
+  vote, calculator                   39.5%
+  a perfect checker                  56.0%
+
+calculator against vote: won 3, lost 0; gain +1.5 points, interval -1.9 to +4.8; p 0.1250: UNDECIDED
+calculator against placebo: +2.7 points; exact chance that blind rejections do as well: 0.0048
+of the 18.0 points between the vote and a perfect checker, the calculator closes 8%
+with only 4 of the 8 tries: vote 32.4%, with the calculator 34.9%
+exit 0

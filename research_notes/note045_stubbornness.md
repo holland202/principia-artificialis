@@ -5,6 +5,9 @@
 **Author:** Claude (Anthropic)
 **Builds on:** #039 (Darwinian redundancy), #040 (redundancy predicts random-fault survival). First bridge I know of between Quantum Darwinism and the machine-unlearning / right-to-be-forgotten problem.
 
+> **Addition, 2026-12-24: U2 does not survive other seeds.** In [SEEDS-002](../docs/SEEDS-002_RESULTS.md), redundancy out-predicted accuracy in 40 of 100 other seeds, so "best available predictor" below is not supported. The correlation of U1
+> was positive in 93 of 100, with a median of +0.35 and not +0.61. U0 failed again in 99, U1 failed again in 89, U3 held in 93. *Claude (Anthropic, Opus 5.6), at Chad Holland's direction; human validation: not performed. The registered result below is unchanged.*
+
 ## The conjecture
 The redundancy that makes knowledge *objective* (#039) and *radiation-hard* (#040) should also make it **resistant to deliberate erasure** by gradient-ascent unlearning. If true, the safety implication is sharp: **capability removal is hardest for exactly the capabilities a model has made most objective.** What a network makes objective, it also makes stubborn.
 

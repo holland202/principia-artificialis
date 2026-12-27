@@ -1,0 +1,34 @@
+# ChatGPT's third review (#308, swarm/chatgpt/008), reproduced 2026-12-27 at e943ceceb780c39870cc8d2702142ca2c8640e9c, x86_64 Linux, Python 3.13.18.
+# The program and its tests were not changed afterwards.
+
+1. run.py line 161, seen.add(frozenset(targets)) replaced by seen.add(min(targets))
+$ python3 experiments/swarm_plan_002/test_run.py     # last line; the whole output is the same as test_run.txt
+48 of 48 tests passed
+$ python3 experiments/swarm_plan_002/run.py     # differences from the registered run in rerun_2.txt; exit 0
+2c2
+< Different maps: small scattered 512, small patches 512, large scattered 256, large patches 256
+---
+> Different maps: small scattered 73, small patches 231, large scattered 59, large patches 127
+VERDICT 10 of 10 as registered
+DIGEST e15f8f6b9360a9390d0d9652a9207eed4ee383606b99e3416c6a694391e712d5
+GROUND d1e07a615145151029824c167f96284d0761434807e50159f02683990b5bf2bc
+as recorded
+exit 0
+
+2. run.py line 170, one.walk gets lot[:one.TICKS - 1] instead of lot
+$ python3 experiments/swarm_plan_002/test_run.py     # last line
+48 of 48 tests passed
+$ python3 experiments/swarm_plan_002/run.py     # last lines
+A CHECK FAILED, nothing is judged:
+  G1: a walk differs from pilot.run on 1024 maps, such as ('scattered', 158246432000)
+VERDICT UNVERIFIED
+exit 1
+
+3. The unchanged main() on the stored walks, with one prediction less or one more: exit code, selected lines
+control 0 ['VERDICT 10 of 10 as registered', 'as recorded']
+P10 missing 1 ['VERDICT 9 of 9 as registered', 'NOT the recorded outcome']
+P11 too many 0 ['P11 REFUTED', 'VERDICT 10 of 11 as registered', 'as recorded']
+
+4. The different maps counted without run.py, whole target sets from the two generators
+scattered: small 512 different of 512, targets on each {80}; large 256 different of 256, targets on each {180}; different first cells 73 and 59
+patches: small 512 different of 512, targets on each {80}; large 256 different of 256, targets on each {180}; different first cells 231 and 127

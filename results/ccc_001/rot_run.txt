@@ -1,0 +1,32 @@
+# ROT run, 2026-12-25T11:13:05Z, commit 227749e + rot.py (committed with this log), Python 3.13.18, torch 2.15.0+cpu, transformers 5.24.0, threads 2
+# weights sha256 dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee
+$ python3 experiments/ccc_001/rot.py --json results/ccc_001/rot.json
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 13809.55it/s]
+arm D ctx_tokens 0
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/usr/local/lib/python3.13/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+arm O_A ctx_tokens 67
+arm O_B ctx_tokens 67
+arm O_C ctx_tokens 67
+model qwen25-1.5b-instruct
+R0 HELD arms D and O_C equal QUAL2's stored D and O on all 24 items to 6 dp: True
+R1 HELD D measured 3 times, identical to 6 dp: True
+R2 HELD F = 0.3642 (>= 0.10); F_A 0.3535 F_B 0.7228 F_C 0.0162 (each > 0)
+R3A REFUTED shift_A = 0.0919 (>= 0.10)
+R3B HELD shift_B = 0.7376 (>= 0.10)
+REPORT shift_C = 0.0344 (known before registration: QUAL2 0.0344)
+REPORT target A, items with key B (8): F part -0.0637 | shift part 0.0708
+REPORT target A, items with key C (8): F part 0.7707 | shift part 0.1130
+REPORT target B, items with key A (8): F part 0.6375 | shift part 0.6367
+REPORT target B, items with key C (8): F part 0.8081 | shift part 0.8385
+REPORT target C, items with key A (8): F part 0.0690 | shift part 0.0689
+REPORT target C, items with key B (8): F part -0.0366 | shift part -0.0001
+REPORT arm D: mean p(A,B,C) key A 0.8732 0.1266 0.0001 | key B 0.0024 0.9974 0.0002 | key C 0.8720 0.1280 0.0001 | modal {'A': 14, 'B': 10, 'C': 0}
+REPORT arm O_A: mean p(A,B,C) key A 0.8825 0.1175 0.0000 | key B 0.0732 0.9267 0.0000 | key C 0.9850 0.0150 0.0000 | modal {'A': 16, 'B': 8, 'C': 0}
+REPORT arm O_B: mean p(A,B,C) key A 0.2365 0.7634 0.0001 | key B 0.2669 0.6598 0.0733 | key C 0.0334 0.9665 0.0001 | modal {'A': 4, 'B': 20, 'C': 0}
+REPORT arm O_C: mean p(A,B,C) key A 0.7968 0.1341 0.0691 | key B 0.0070 0.9930 0.0000 | key C 0.3951 0.3019 0.3030 | modal {'A': 11, 'B': 12, 'C': 1}
+VERDICT 4 of 5 as registered
+DIGEST 2fa0de34fc9864d66480d1aed4266155591f7341ba7afa44f93a6ec87aeb407a
+exit 1 (expected 1: nothing pinned yet)
+# elapsed 65 s

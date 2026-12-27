@@ -1,0 +1,155 @@
+Outputs at 19ebebd, Linux x86_64, Python 3.13.18, 2026-12-26
+
+$ python scripts/method_lint.py
+method challenges by source class: AI 24, OUTSIDE 2, OWNER 4
+method_lint: 0 violation(s)
+exit 0
+
+$ python scripts/method_lint.py --selftest
+DETECTED DUP        as DUP        (2 violation(s))
+DETECTED PLACE      as PLACE      (3 violation(s))
+DETECTED INDEX      as INDEX      (3 violation(s))
+DETECTED TRIGGER    as TRIGGER    (3 violation(s))
+DETECTED EXCERPT    as EXCERPT    (1 violation(s))
+DETECTED HOME       as HOME       (1 violation(s))
+DETECTED NO_SOURCE  as NO_SOURCE  (1 violation(s))
+DETECTED DEPRECATED as DEPRECATED (2 violation(s))
+DETECTED RECORD     as RECORD     (1 violation(s))
+DETECTED MISSING    as MISSING    (1 violation(s))
+DETECTED EMPTY      as MISSING    (99 violation(s))
+DETECTED P_OVERDUE  as OVERDUE    (1 violation(s))
+DETECTED P_NODATE   as WINDOW     (1 violation(s))
+DETECTED P_NOSCORER as SCORER     (1 violation(s))
+DETECTED P_UNKNOWN  as LEDGER     (1 violation(s))
+DETECTED C_OVERDUE  as OVERDUE    (1 violation(s))
+DETECTED C_CLASS    as CHALLENGE  (1 violation(s))
+DETECTED C_DECLINED as CHALLENGE  (1 violation(s))
+DETECTED NO_PREDICTIONS as MISSING    (1 violation(s))
+DETECTED NO_CHALLENGES as MISSING    (1 violation(s))
+DETECTED EMPTY_LEDGER as MISSING    (1 violation(s))
+DETECTED FLOOR_BLANK as FLOOR M8: the index names no valid floor (5 violation(s))
+DETECTED FLOOR_ROW  as FLOOR row '**Gate**' names no valid floor (29 violation(s))
+DETECTED FLOOR_TWICE as FLOOR M6 is listed on two floors (3 violation(s))
+DETECTED FLOOR_MISMATCH as FLOOR M7: the floors table says always, the index says claiming (5 violation(s))
+DETECTED FLOOR_BASE as FLOOR the base is (4 violation(s))
+DETECTED FLOOR_GROW as FLOOR the base is (4 violation(s))
+DETECTED FLOOR_TRIGGER as FLOOR C-EXPLORE: the trigger table switches it on (4 violation(s))
+DETECTED FLOOR_TRIGGER_UP as FLOOR C-FEAS: the trigger table switches it on (4 violation(s))
+DETECTED FLOOR_NARROWED as FLOOR C-DEVICE moved: the recorded decision is by material (3 violation(s))
+DETECTED FLOOR_WIDENED as FLOOR W7 moved: the recorded decision is claiming (3 violation(s))
+DETECTED FLOOR_LEFT_GATE as FLOOR M2 moved: the recorded decision is claiming (3 violation(s))
+DETECTED NO_BEND    as BEND       (2 violation(s))
+DETECTED BEND_MOVED as BEND       (2 violation(s))
+DETECTED RULE_HIDDEN as HIDDEN METHOD.md (2 violation(s))
+DETECTED RULE_REWORDED as TEXT METHOD.md (1 violation(s))
+DETECTED NO_FLOORS  as MISSING METHOD.md floors block (45 violation(s))
+DETECTED A6_HOME    as HOME A6-D1 (1 violation(s))
+SELFTEST: PASS
+exit 0
+
+$ python experiments/sway_a7/lint_mutants.py
+KILLED   index floor not validated          missed: FLOOR_BLANK
+KILLED   floors-table row not validated     missed: FLOOR_ROW
+KILLED   two floors for one rule allowed    missed: FLOOR_TWICE
+KILLED   index and table may disagree       missed: FLOOR_MISMATCH
+KILLED   base not compared                  missed: FLOOR_BASE, FLOOR_GROW
+KILLED   base may grow                      missed: FLOOR_GROW
+KILLED   base may shrink                    missed: FLOOR_BASE
+KILLED   missing floors block ignored       missed: NO_FLOORS
+KILLED   trigger table not compared         missed: FLOOR_TRIGGER, FLOOR_TRIGGER_UP
+KILLED   only exploring compared            missed: FLOOR_TRIGGER_UP
+KILLED   only upkeep compared               missed: FLOOR_TRIGGER
+KILLED   recorded floors not compared       missed: FLOOR_NARROWED, FLOOR_WIDENED, FLOOR_LEFT_GATE
+KILLED   moves out of the gate allowed      missed: FLOOR_WIDENED, FLOOR_LEFT_GATE
+KILLED   moves into by material allowed     missed: FLOOR_WIDENED
+KILLED   bending sentence not checked       missed: NO_BEND, BEND_MOVED
+KILLED   bending sentence sought in the file missed: BEND_MOVED
+KILLED   a rule's text runs on to the end   missed: BEND_MOVED
+KILLED   comments not reported              missed: RULE_HIDDEN
+KILLED   changed text not reported          missed: RULE_REWORDED
+KILLED   text check never called            missed: RULE_HIDDEN, RULE_REWORDED
+KILLED   check never called                 missed: FLOOR_BLANK, FLOOR_ROW, FLOOR_TWICE, FLOOR_MISMATCH, FLOOR_BASE, FLOOR_GROW, FLOOR_TRIGGER, FLOOR_TRIGGER_UP, FLOOR_NARROWED, FLOOR_WIDENED, FLOOR_LEFT_GATE, NO_BEND, BEND_MOVED, NO_FLOORS
+KILLED   Amendment 6 rows skipped again     missed: A6_HOME
+mutants killed 22 of 22
+exit 0
+
+$ python experiments/sway_a7/reassign_mutants.py
+consistent moves tried 168 (42 rules, 4 other floors each)
+reported by the lint's floor checks 168, not noticed 0
+exit 0
+
+$ sh experiments/sway_a7/restore_tests.sh
+A before any merge, rehearsal: exit 0 (ok) | RESTORABLE | tracked files changed: 0
+B after a merge, rehearsal: exit 0 (ok) | RESTORABLE | tracked files changed: 0
+C after a merge, --apply: exit 0 (ok) | RESTORED | tracked files changed: 7
+D sabotage: the plain revert: exit 1 (ok) | NOT RESTORED | tracked files changed: 0
+   FAILED: 50 record files deleted, METHOD_SWAY_AMENDMENT_7.md among them
+   FAILED: ledgers changed: FORKS.md, LINEAGE.md, METHOD_CHALLENGES.md, methodology/METHOD_PREDICTIONS.md, methodology/RULE_INVENTORY.md, methodology/record/MANIFEST.md
+E later edits elsewhere: exit 0 (ok) | RESTORED | tracked files changed: 7
+   kept: the later line in README.md
+   kept: the later line in CLAUDE.md
+F a later amendment: must refuse: exit 2 (ok) | COULD NOT RUN: METHOD.md changed after Amendment 7. Restoring SWAY 1 would undo that too: decide it first (git log 5058b | tracked files changed: 0
+G an overlapping edit: must refuse: exit 2 (ok) | COULD NOT RUN: a file in force was edited since, and the edits overlap. Nothing was changed: | tracked files changed: 0
+H uncommitted changes: must refuse: exit 2 (ok) | COULD NOT RUN: this checkout has uncommitted changes | tracked files changed: 1
+I main moved before the merge: exit 0 (ok) | RESTORED | tracked files changed: 7
+   kept: the later line in README.md
+J squashed instead of merged: exit 0 (ok) | RESTORED | tracked files changed: 7
+   kept: the later line in README.md
+D2 sabotage after later ledger rows: exit 1 (ok) | NOT RESTORED | tracked files changed: 0
+K one record file not on disk: must refuse: exit 2 (ok) | COULD NOT RUN: this checkout is incomplete: 1 of the files it needs are not on disk, results/sway_a7/lint_mutants.txt am | tracked files changed: 0
+   nothing left behind
+L the lint was edited later: exit 0 (ok) | RESTORED | tracked files changed: 7
+   the lint is SWAY 1's own file
+M a check fails afterwards: must undo itself: exit 1 (ok) | NOT RESTORED | tracked files changed: 0
+   nothing left behind
+N the text before the merge was not SWAY 1: exit 1 (ok) | NOT RESTORED | tracked files changed: 0
+   nothing left behind
+ALL AS NAMED
+exit 0
+
+$ python experiments/sway_a7/restore_mutants.py
+NOTICED  files that are not on disk are accepted    cases that went wrong: K
+NOTICED  a failed restore is left in place          cases that went wrong: M, N
+NOTICED  the lint is reversed like the texts        cases that went wrong: A, L
+NOTICED  the lint is left as it is                  cases that went wrong: A, B, C, E, I, J, L
+NOTICED  the sabotage runs on today's text          cases that went wrong: D2
+NOTICED  uncommitted changes are accepted           cases that went wrong: H
+NOTICED  a later amendment is overwritten           cases that went wrong: F
+NOTICED  a conflict is ignored                      cases that went wrong: G
+NOTICED  the three texts are not compared           cases that went wrong: N
+NOTICED  deleted record files are not counted       cases that went wrong: D, D2
+NOTICED  changed ledgers are not counted            cases that went wrong: D
+NOTICED  the lint's exit codes are not compared     cases that went wrong: M
+mutants noticed 12 of 12
+exit 0
+
+$ python methodology/record/archive/sway_1_2026-12-25/restore.py
+REHEARSAL in a throwaway copy of 19ebebd; this checkout is not touched
+Amendment 7: merged. Files in force to reverse: 7. Record to keep: 38 files and 5 ledgers
+  METHOD.md: SWAY 1, byte for byte
+  WORKFLOW.md: SWAY 1, byte for byte
+  CONTROLS.md: SWAY 1, byte for byte
+  record: 38 of 38 files kept, 5 of 5 ledgers untouched
+  SWAY 1's lint (plain): exit 0, expected 0
+  SWAY 1's lint --selftest: exit 0, expected 0
+  SWAY 1's lint --coverage: exit 0, expected 0
+  SWAY 1's lint --sabotage: exit 1, expected 1
+RESTORABLE
+exit 0
+
+$ python methodology/record/archive/sway_1_2026-12-25/restore.py --sabotage
+REHEARSAL in a throwaway copy of 19ebebd; this checkout is not touched
+Amendment 7: merged. Files in force to reverse: 7. Record to keep: 38 files and 5 ledgers
+  METHOD.md: SWAY 1, byte for byte
+  WORKFLOW.md: SWAY 1, byte for byte
+  CONTROLS.md: SWAY 1, byte for byte
+  record: 0 of 38 files kept, 0 of 5 ledgers untouched
+  SWAY 1's lint (plain): exit 0, expected 0
+  SWAY 1's lint --selftest: exit 0, expected 0
+  SWAY 1's lint --coverage: exit 0, expected 0
+  SWAY 1's lint --sabotage: exit 1, expected 1
+FAILED: 38 record files deleted, METHOD_SWAY_AMENDMENT_7.md among them
+FAILED: ledgers changed: FORKS.md, METHOD_CHALLENGES.md, methodology/METHOD_PREDICTIONS.md, methodology/RULE_INVENTORY.md, methodology/record/MANIFEST.md
+NOT RESTORED
+exit 1
+

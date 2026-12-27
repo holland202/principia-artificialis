@@ -8,6 +8,10 @@
 and evaluator made every arm harmful, 1.00; its unrun door D1), [[note063_evidence_bound_learning_loop]]
 (EBLL records), evidence-ledger EL-007 (counting independent roots, not documents)
 
+> **Addition, 2026-12-24: Q5 held by a hair, and for other seeds it mostly does not.** Q5 asks for harm in at least 0.90 of 100 batches, and this note's seeds gave exactly 0.90. In [SEEDS-003](../docs/SEEDS-003_RESULTS.md) Q5 held for **4 of 20** other
+> sets of seeds. Over all 2,000 of their batches the harm is 0.8625 (lowest set 0.80, highest 0.91). The finding stands: a source that sees which cases are audited defeats the audit most of the time. The registered bar was a little too high. The seven other verdicts
+> came out as recorded in 20 of 20. *Found by Claude Duet, run by Claude (Anthropic, Opus 5.6), at Chad Holland's direction; human validation: not performed. The registered result below is unchanged.*
+
 ## What broke (read first)
 
 **Q2 — REFUTED (kept), on one clause.** I registered that learning only from cases where two sources agree

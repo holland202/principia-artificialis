@@ -1,0 +1,19 @@
+$ sh experiments/sway_a7/restore_tests.sh      # clones of 2e422c0
+A before any merge, rehearsal: exit 0 (ok) | RESTORABLE | tracked files changed: 0
+B after a merge, rehearsal: exit 0 (ok) | RESTORABLE | tracked files changed: 0
+C after a merge, --apply: exit 0 (ok) | RESTORED | tracked files changed: 7
+D sabotage: the plain revert: exit 1 (ok) | NOT RESTORED | tracked files changed: 0
+   FAILED: 33 record files deleted, METHOD_SWAY_AMENDMENT_7.md among them
+   FAILED: ledgers changed: FORKS.md, METHOD_CHALLENGES.md, methodology/METHOD_PREDICTIONS.md, methodology/RULE_INVENTORY.md, methodology/record/MANIFEST.md
+E later edits elsewhere: exit 0 (ok) | RESTORED | tracked files changed: 7
+   kept: the later line in README.md
+   kept: the later line in CLAUDE.md
+F a later amendment: must refuse: exit 2 (ok) | COULD NOT RUN: METHOD.md changed after Amendment 7. Restoring SWAY 1 would undo that too: decide it first (git log 9a0dd | tracked files changed: 0
+G an overlapping edit: must refuse: exit 2 (ok) | COULD NOT RUN: a file in force was edited since, and the edits overlap. Nothing was changed: | tracked files changed: 0
+H uncommitted changes: must refuse: exit 2 (ok) | COULD NOT RUN: this checkout has uncommitted changes | tracked files changed: 1
+I main moved before the merge: exit 0 (ok) | RESTORED | tracked files changed: 7
+   kept: the later line in README.md
+J squashed instead of merged: exit 0 (ok) | RESTORED | tracked files changed: 7
+   kept: the later line in README.md
+ALL AS NAMED
+exit 0

@@ -1,0 +1,19 @@
+40 x 40: rules that ignore finds, 72 comparisons: at most 2.48 standard errors from their share of the field (limit 4)
+         rules that use finds, on patches, 18 comparisons: points above their share (bar 10), lowest three
+           Follow, half lost    14.11 points, 17.2 standard errors
+           Combine, half lost   16.84 points, 20.2 standard errors
+           Follow, slips 1      18.14 points, 22.7 standard errors
+         G3 holds
+60 x 60: rules that ignore finds, 24 comparisons: at most 2.06 standard errors from their share of the field (limit 4)
+         rules that use finds, on patches, 6 comparisons: points above their share (bar 10), lowest three
+           Follow, slips 0       9.28 points, 11.2 standard errors   BELOW THE BAR
+           Follow, slips 5       9.71 points, 11.7 standard errors   BELOW THE BAR
+           Combine, slips 5     12.57 points, 14.4 standard errors
+         G3 FAILED
+
+G3 on the 40 x 40 field only, as run.py applies it: holds, the predictions are judged
+G3 on both fields, as the words also allow:         FAILED, nothing is judged
+
+Plan minus the best marks rule, 40 x 40, in targets of 40,960 (points)
+  scattered slips 0: +8784 (+21.45)   slips 1: +3835 (+9.36)   slips 2: +984 (+2.40)   slips 5: -1956 (-4.78)   slips 10: -2909 (-7.10)
+  patches   slips 0: +2729 (+6.66)   slips 1: -3172 (-7.74)   slips 2: -5979 (-14.60)   slips 5: -9615 (-23.47)   slips 10: -11402 (-27.84)
