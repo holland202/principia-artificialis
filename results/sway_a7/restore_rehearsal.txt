@@ -1,0 +1,13 @@
+$ python methodology/record/archive/sway_1_2026-12-25/restore.py
+REHEARSAL in a throwaway copy of 2e422c0; this checkout is not touched
+Amendment 7: not merged yet. Files in force to reverse: 7. Record to keep: 33 files and 5 ledgers
+  METHOD.md: SWAY 1, byte for byte
+  WORKFLOW.md: SWAY 1, byte for byte
+  CONTROLS.md: SWAY 1, byte for byte
+  record: 33 of 33 files kept, 5 of 5 ledgers untouched
+  SWAY 1's lint (plain): exit 0, expected 0
+  SWAY 1's lint --selftest: exit 0, expected 0
+  SWAY 1's lint --coverage: exit 0, expected 0
+  SWAY 1's lint --sabotage: exit 1, expected 1
+RESTORABLE
+exit 0

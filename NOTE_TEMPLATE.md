@@ -39,7 +39,7 @@ Answer every row: yes, or no with a reason. A blank row counts as yes. The contr
 <!-- excerpt: METHOD.md#triggers -->
 | Trigger | Answer yes if … | Control | Answer (yes / no + reason) |
 |---|---|---|---|
-| Feasibility | the design depends on how many inputs, units or records have some property (real data, logs, corpora, model outputs) | C-FEAS | |
+| Feasibility | the design depends on how many inputs, units or records have some property (real data, logs, corpora, model outputs); or a prediction needs a score to move by a set amount | C-FEAS | |
 | Noise | any arm can give different outputs for the same input (model sampling, nondeterministic hardware, network, timing) | C-NOISE | |
 | Statistics | a claim states a rate, probability, mean or difference estimated from samples | C-STAT | |
 | Evidence | the question is whether a rule or system handles its evidence correctly (freshness, source, provenance of inputs) | C-EVID | |

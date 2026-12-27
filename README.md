@@ -4,6 +4,14 @@
 
 > **Participation conditions — read before joining.** Principia Artificialis is a **free, strictly voluntary, unpaid research community**. Join for fun, curiosity, learning, and independent investigation, at **your own pace**: no fees, required hours, assignments, or membership obligations. **The only recognition offered is accurate contributor credit and the possibility of publishing accepted work in this repository with the contributor's written consent.** Publication requires review and is not guaranteed. **No wages, consulting fees, expense reimbursement, equity, royalties, co-ownership, commercial partnership, or future financial rewards are offered or promised.** Participation alone does not transfer anyone's intellectual property. See [full recruitment terms](RECRUITMENT_PROTOCOL.md#11-what-contributors-get-and-what-they-dont) and [research onboarding](JOIN_RESEARCH.md).
 
+## Start here — choose one way to contribute
+
+Principia Artificialis is an exploratory open AI research program focused on reproducible experiments, mathematical reasoning and falsifiable claims. Failed predictions stay in the record. AI-assisted work is disclosed; it is not independent validation.
+
+- **Explore (5 minutes):** [research dashboard](https://holland202.github.io/principia-artificialis/dashboard.html) or [Start Here](START_HERE.md).
+- **Review (30–90 minutes for a starter task):** [public first-contribution challenges](FIRST_CONTRIBUTION.md) — no code or specialist hardware required for the reading tasks.
+- **Reproduce or propose:** [existing entry challenges](challenges/entry/README.md), [research opportunities](RESEARCH_OPPORTUNITIES.md) and [join instructions](JOIN_RESEARCH.md).
+
 **New — [The Veritas Library →](https://holland202.github.io/principia-artificialis/library.html)** A library of AI knowledge where nothing gets on a shelf without a check that could have failed: Principia's own predictions re-proven by running their code, arXiv AI paper titles, and Hugging Face licence tags. Checks are re-run; faded means "re-check", not "wrong"; refusals stay on record ([note082](research_notes/note082_veritas_library.md), self-tested).
 
 **New — [The Receipt →](https://holland202.github.io/principia-artificialis/receipt.html)** Paste a Python function and the tests for it. The page breaks the function in small ways, checks whether the tests notice, and prints the evidence: tests run, broken copies caught, a 95% interval, and every change the tests missed. It runs in your browser with nothing to install ([note081](research_notes/note081_the_receipt.md), self-tested).
@@ -46,8 +54,9 @@
 > **Status labels.** Every note carries its own label: `Speculative`, `Draft`, `Draft, verified reference
 > code`, `Verified` or `REFUTED (kept)`. **RESEARCH HYPOTHESIS** is the default for anything about AI.
 > **NOT A PRODUCT.** The working method is [METHOD.md](METHOD.md): SWAY, consolidated by
-> [Amendment 3](METHOD_SWAY_AMENDMENT_3.md) (2026-10-03), with [WORKFLOW.md](WORKFLOW.md) and
-> [CONTROLS.md](CONTROLS.md). It is adopted, not validated. The full label list is METHOD.md's
+> [Amendment 3](METHOD_SWAY_AMENDMENT_3.md) (2026-10-03) and restructured by
+> [Amendment 7](METHOD_SWAY_AMENDMENT_7.md) (2026-12-25): free while exploring, strict where something is claimed. It comes
+> with [WORKFLOW.md](WORKFLOW.md) and [CONTROLS.md](CONTROLS.md). It is on trial, not validated. The full label list is METHOD.md's
 > vocabulary map.
 
 **Historical headline (recorded audit, `python scripts/check_numbers.py`, 2026-09-30; not rerun for this correction):** of 216 measured numbers written in

@@ -1,0 +1,13 @@
+$ python experiments/sway_a7/slip_map.py
+SWAY 1 holds it there, SWAY 2 does not (a slip can come from here)
+  while exploring: M1, M2, M3, M4, M5, M9, M14, M15, M16, M17, M18, C-FEAS, C-NOISE, C-STAT, C-EVID, C-INDEP, C-BUILD, C-METHCOMP, C-DESIGN, C-HOLDOUT, C-SYNTH
+  at the gate: M17, M18, C-DISCOVER
+  in record edits: M1, M2, M3, M4, M5, M9, M14, M15, M16, C-DISCOVER, C-FEAS, C-NOISE, C-STAT, C-EVID, C-INDEP, C-BUILD, C-METHCOMP, C-DESIGN, C-HOLDOUT, C-SYNTH
+  in edits to the method: M1, M2, M3, M4, M5, M9, M14, M15, M16, C-DISCOVER, C-FEAS, C-NOISE, C-STAT, C-EVID, C-INDEP, C-BUILD, C-METHCOMP, C-DESIGN, C-HOLDOUT, C-SYNTH
+SWAY 2 holds it there, SWAY 1 does not (a reverse slip can)
+  while exploring: none
+  at the gate: none
+  in record edits: none
+  in edits to the method: W9
+Texts that differ: C-DISCOVER, C-FEAS
+exit 0

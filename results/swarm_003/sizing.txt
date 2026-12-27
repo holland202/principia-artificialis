@@ -1,0 +1,12 @@
+4 conditions x 5 rules x 2 layouts x 32 seeds = 1280 runs
+80 targets/map; 2560 per layout; 5120 pooled per rule and condition
+8 nodes x 40 decision slots = 320 slots/run; 20480 slots/condition and rule
+160 ticks x 8 senders x 7 peers = 8960 packet opportunities/run
+165120 FP32 parameters = 660480 weight bytes
+1 pairs: 5 tokens; 684800 modeled MACs
+2 pairs: 7 tokens; 959232 modeled MACs
+3 pairs: 9 tokens; 1237760 modeled MACs
+4 pairs: 11 tokens; 1520384 modeled MACs
+25 pairs: 53 tokens; 8401664 modeled MACs
+uniform sizing seeds 600..619: avoid 858/1600, upward room 742/1600
+clustered sizing seeds 600..619: avoid 841/1600, upward room 759/1600

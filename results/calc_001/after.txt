@@ -1,0 +1,37 @@
+$ python after.py
+1. Right answers by number of tries (mean over every way to take that many of the eight)
+   1 tries: vote 21.8%, with the calculator 21.8%, gain +0.0
+   2 tries: vote 21.9%, with the calculator 23.5%, gain +1.6
+   3 tries: vote 23.6%, with the calculator 25.3%, gain +1.8
+   4 tries: vote 24.6%, with the calculator 26.6%, gain +2.0
+   5 tries: vote 25.4%, with the calculator 27.4%, gain +2.0
+   6 tries: vote 25.8%, with the calculator 28.0%, gain +2.2
+   7 tries: vote 26.3%, with the calculator 28.3%, gain +2.0
+   8 tries: vote 26.8%, with the calculator 29.2%, gain +2.3
+
+2. Made-up checkers that never reject a right try, and reject wrong ones independently (mean of 100 draws; vote 26.8%)
+   rejects 28% of the wrong tries: gain +2.6 points
+   rejects 50% of the wrong tries: gain +5.4 points
+   rejects 70% of the wrong tries: gain +9.5 points
+   rejects 90% of the wrong tries: gain +15.9 points
+   rejects 100% of the wrong tries: gain +20.5 points
+
+3. The vote is wrong although a right answer is among the eight: 123 questions
+   the winning wrong answer: no try for it has a wrong sum in 88, some have in 5, all have in 30
+
+4. The questions that the calculator lost, and why
+   test line 584: a right try was rejected for writing 100 - 100 * (10/100) = 60.00
+   test line 798: a right try was rejected for writing 20 - 40 = 20
+   test line 969: a right try was rejected for writing 600 / 2 * 3 = 1800
+   test line 1142: a right try was rejected for writing 17 + 2 * 17 = 68
+
+5. How much the calculator reads: 13,128 sums checked, against 13,845 that a loose search for 'sum = number' finds
+
+6. The vote was right on 76 of 200 practice questions (38.0%) and on 161 of 600 test questions (26.8%)
+
+7. Two close calls, in points before rounding
+   P4: the vote minus the placebo: 0.47 (the bar was 0.50)
+   P7: the vote over 8 tries minus the calculator over 4: 0.23
+
+8. Repeats: 3,930 of the 4,800 tries are different texts; in 321 of 600 questions the calculator rejects something
+exit 0

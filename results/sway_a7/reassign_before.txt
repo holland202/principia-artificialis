@@ -1,0 +1,5 @@
+$ python experiments/sway_a7/reassign_mutants.py      # lint at 5ca144f, before the full floor map was pinned
+consistent moves tried 168 (42 rules, 4 other floors each)
+reported by the lint 126, not noticed 42
+rules that could leave the gate unseen: M1, M14, M15, M16, M2, M3, M4, M5, M9, W1, W2, W3, W4, W5, W6, W7, W8
+exit 1

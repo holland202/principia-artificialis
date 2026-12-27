@@ -1,0 +1,12 @@
+$ python experiments/sway_a7/audit_chatgpt_001.py 2441cd13282b3a6d01708de1aa50bf59cdd50488
+=== SWAY 2 at this commit (2441cd1) ===
+failures_replay.json: 37 rows; same stage 34, same rule 34, both 32
+failures_replay.json | Claude's table: SWAY 1 36, SWAY 2 37 of 37; lost by SWAY 2: none
+failures_replay.json | ChatGPT's stage, Claude's rule: SWAY 1 36, SWAY 2 36 of 37; lost by SWAY 2: A3-F3 (SWAY 1 has A3-F3 only by the registered benefit of the doubt)
+failures_replay.json | ChatGPT's stage and rule: SWAY 1 37, SWAY 2 36 of 37; lost by SWAY 2: A3-F3 (SWAY 1 has A3-F3 only by the registered benefit of the doubt)
+failures_heldout.json: 15 rows; same stage 11, same rule 10, both 9
+failures_heldout.json | Claude's table: SWAY 1 14, SWAY 2 14 of 15; lost by SWAY 2: none
+failures_heldout.json | ChatGPT's stage, Claude's rule: SWAY 1 14, SWAY 2 14 of 15; lost by SWAY 2: none
+failures_heldout.json | ChatGPT's stage and rule: SWAY 1 14, SWAY 2 14 of 15; lost by SWAY 2: none
+the calls Claude had flagged as contestable, as ChatGPT made them: J-1 claim M2; J-5 claim C-SYNTH; A4-F2 claim C-DESIGN
+exit 0

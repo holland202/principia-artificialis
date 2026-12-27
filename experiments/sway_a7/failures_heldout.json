@@ -1,0 +1,184 @@
+{
+ "note": "Every deviation in the three files the registration held out, read for the first time after the build was pushed (314631c). Assigned by Claude (Anthropic, Opus 5.6), 2026-12-25, before the comparison was run. Self-tested. known_before: named in another file read before the registration.",
+ "failures": [
+  {
+   "id": "H-D1",
+   "source": "experiments/pa_honey_001/DEVIATIONS.md",
+   "what": "One sensor ran instead of the two registered, on a different machine type",
+   "floor": "claim",
+   "rules": [
+    "M2"
+   ],
+   "phrase": "Errors and changes are appended as dated deviations",
+   "why": "",
+   "known_before": false
+  },
+  {
+   "id": "H-D2",
+   "source": "experiments/pa_honey_001/DEVIATIONS.md",
+   "what": "The ports opened 2 h 40 min after the clock in H1 started, so a post hoc H1b was added",
+   "floor": "claim",
+   "rules": [
+    "M2"
+   ],
+   "phrase": "Errors and changes are appended as dated deviations",
+   "why": "",
+   "known_before": false
+  },
+  {
+   "id": "H-D3",
+   "source": "experiments/pa_honey_001/DEVIATIONS.md",
+   "what": "The first known-good request did not get through, so the instrument was unvalidated",
+   "floor": "claim",
+   "rules": [
+    "M3"
+   ],
+   "phrase": "a benign case that must pass",
+   "why": "",
+   "known_before": false
+  },
+  {
+   "id": "H-D4",
+   "source": "experiments/pa_honey_001/DEVIATIONS.md",
+   "what": "The port-80 sensor could not write its log and dropped requests silently",
+   "floor": "claim",
+   "rules": [
+    "W2"
+   ],
+   "phrase": "could record nothing, or the wrong thing",
+   "why": "",
+   "known_before": true
+  },
+  {
+   "id": "H-C1",
+   "source": "experiments/pa_honey_001/DEVIATIONS.md",
+   "what": "The known-good request was sent from a different place than registered",
+   "floor": "claim",
+   "rules": [
+    "M2"
+   ],
+   "phrase": "Errors and changes are appended as dated deviations",
+   "why": "",
+   "known_before": false
+  },
+  {
+   "id": "H-END",
+   "source": "experiments/pa_honey_001/DEVIATIONS.md",
+   "what": "The only copy of the logs was on a paid machine, and was lost when the credit ran out",
+   "floor": "claim",
+   "rules": [],
+   "phrase": "",
+   "why": "No rule answers it in either version. W4 asks for the raw output to be committed, after the run; nothing asks for data to be copied off while it is collected.",
+   "known_before": false
+  },
+  {
+   "id": "J-1",
+   "source": "experiments/pa_json_001/DEVIATIONS.md",
+   "what": "The first systematic run had no committed registration",
+   "floor": "claim",
+   "rules": [
+    "M2"
+   ],
+   "phrase": "They are committed before any code that tests them runs",
+   "why": "Contestable. The run was exploratory and is labelled so. It becomes a failure when the run is offered as evidence, which is at the gate. On the exploring floor M2 holds in OLD and not in NEW.",
+   "known_before": false
+  },
+  {
+   "id": "J-2",
+   "source": "experiments/pa_json_001/DEVIATIONS.md",
+   "what": "Outputs had been seen before the plan was written",
+   "floor": "explore",
+   "rules": [
+    "C-EXPLORE"
+   ],
+   "phrase": "the prediction is a retrodiction and is labelled so",
+   "why": "",
+   "known_before": false
+  },
+  {
+   "id": "J-3",
+   "source": "experiments/pa_json_001/DEVIATIONS.md",
+   "what": "The defect had already been fixed upstream, in a version that was not run",
+   "floor": "record",
+   "rules": [
+    "M7"
+   ],
+   "phrase": "Every other environment, including the S25, is `NOT VALIDATED` there",
+   "why": "",
+   "known_before": false
+  },
+  {
+   "id": "J-4",
+   "source": "experiments/pa_json_001/DEVIATIONS.md",
+   "what": "Both observers were written by the same AI",
+   "floor": "record",
+   "rules": [
+    "M10",
+    "C-INDEP"
+   ],
+   "phrase": "attack on its own work is **self-tested**",
+   "why": "",
+   "known_before": false
+  },
+  {
+   "id": "J-5",
+   "source": "experiments/pa_json_001/DEVIATIONS.md",
+   "what": "No person looked at a sample of the generated inputs",
+   "floor": "claim",
+   "rules": [
+    "C-SYNTH"
+   ],
+   "phrase": "A person looks at a small, named sample",
+   "why": "Contestable. C-SYNTH's own words are 'before a result from generated or synthetic inputs counts', which is at the gate. On the exploring floor it holds in OLD (benefit of the doubt) and not in NEW.",
+   "known_before": false
+  },
+  {
+   "id": "J-6",
+   "source": "experiments/pa_json_001/DEVIATIONS.md",
+   "what": "The instrument was extended after the run",
+   "floor": "record",
+   "rules": [
+    "M12"
+   ],
+   "phrase": "Results, corrections and provenance are appended and dated",
+   "why": "",
+   "known_before": false
+  },
+  {
+   "id": "J-7",
+   "source": "experiments/pa_json_001/DEVIATIONS.md",
+   "what": "The pinned vacuity_lint was not available, so one pre-push check did not run",
+   "floor": "claim",
+   "rules": [
+    "W7"
+   ],
+   "phrase": "the full test suite and the pinned `vacuity_lint` are run",
+   "why": "",
+   "known_before": false
+  },
+  {
+   "id": "L-D1",
+   "source": "experiments/ccc_001/LONGCTX_DEVIATIONS.md",
+   "what": "Only one of three registered lengths was run",
+   "floor": "claim",
+   "rules": [
+    "M2"
+   ],
+   "phrase": "Errors and changes are appended as dated deviations",
+   "why": "",
+   "known_before": true
+  },
+  {
+   "id": "L-D2",
+   "source": "experiments/ccc_001/LONGCTX_DEVIATIONS.md",
+   "what": "The registration left implementation choices open; they were written down before the run",
+   "floor": "claim",
+   "rules": [
+    "M2"
+   ],
+   "phrase": "Errors and changes are appended as dated deviations",
+   "why": "",
+   "known_before": false
+  }
+ ]
+}

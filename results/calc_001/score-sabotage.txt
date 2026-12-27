@@ -1,0 +1,30 @@
+$ python score.py --sabotage
+questions 600, tries 8 each, 285,790 tokens; data sha256 3dbf54bdce63b058
+tries: right 1044, wrong 3251, no answer 505; written sums checked 13,128
+the calculator rejects 8.4% of the right tries and 25.8% of the wrong ones
+
+right answers
+  one try                            21.8%
+  vote                               26.8%
+  vote, random rejections (placebo)  26.4%
+  vote, calculator                   25.8%
+  a perfect checker                  47.3%
+
+calculator against vote: won 4, lost 10; gain -1.0 points, interval -3.1 to +1.2; p 0.9713: NOT MORE
+calculator against placebo: -0.5 points; exact chance that blind rejections do as well: 0.88
+of the 20.5 points between the vote and a perfect checker, the calculator closes -5%
+with only 4 of the 8 tries: vote 24.6%, with the calculator 24.0%
+gate: at least 85% of the tries have an answer: ok
+gate: one try is right 15% to 60% of the time: ok
+gate: the calculator rejects at most 5% of the right tries: ok
+
+REFUTED P1 the calculator beats the vote (verdict MORE)
+REFUTED P2 by less than 3 points
+REFUTED P3 it beats blind rejections, chance at most 0.01
+REFUTED P4 blind rejections cost the vote at least half a point
+HELD    P5 it adds less to 8 tries than to 4
+HELD    P6 it rejects fewer than 40% of the wrong tries
+HELD    P7 doubling the tries is worth more: the vote over 8 beats the calculator over 4
+VERDICT 3 of 7 as registered
+DIGEST 01d5568a92c2701e89ed56914014857747b849ada1dcba7b1891c9fcc835c92e
+exit 1

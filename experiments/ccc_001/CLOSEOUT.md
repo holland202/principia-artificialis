@@ -229,3 +229,14 @@ question behind CCC-001 stays open.
 Checks and addendum: Claude (Anthropic, Opus 5.5), interactive session, Chad Holland present. Human validation: not
 performed. Human editing/curation: direction by Chad Holland. Human responsibility: Chad Holland. Review level:
 direction only.
+
+## Addendum, 2026-12-25: rotated-letter override control run (appended only)
+
+Nothing above this heading was edited (M12). The open door "a rotated-letter override control" (section 9) was
+registered alone at `227749e` and run on Qwen2.5-1.5B on CPU at Chad Holland's live direction:
+[ROT_RESULTS.md](ROT_RESULTS.md), **4 of 5 as registered**, digest `2fa0de34…407a`. The read-out follows a named
+letter (R2 HELD, F `0.3642`), driven by "answer B" (F_B `0.7228`). "Answer C" stays unfollowed (F_C `0.0162`), and
+shift_A is REFUTED (`0.0919`). Claude's predictions for R2 and R3B failed. SELF-TESTED and development-only. It
+changes no verdict above, and the question behind CCC-001 stays open. The same arms on 7B are NOT RUN.
+Provenance: Claude (Anthropic, Opus 5.5), interactive session. Direction: Chad Holland. Human validation: not
+performed. Review level: direction only.

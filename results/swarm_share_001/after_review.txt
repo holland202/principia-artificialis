@@ -1,0 +1,22 @@
+1. Targets gained or lost against Alone (points)
+                                visits only       finds only         added up      both shared  both - added up  finds on top of visits
+first  scattered slips 0      +4517 (+2.76)   -10696 (-6.53)    -6179 (-3.77)     +280 (+0.17)    +6459 (+3.94)           -4237 (-2.59)
+first  patches   slips 0       +955 (+0.58)    -3903 (-2.38)    -2948 (-1.80)    +3449 (+2.11)    +6397 (+3.90)           +2494 (+1.52)
+first  scattered slips 5      +4399 (+2.68)   -11003 (-6.72)    -6604 (-4.03)     -178 (-0.11)    +6426 (+3.92)           -4577 (-2.79)
+first  patches   slips 5      +1944 (+1.19)    -3074 (-1.88)    -1130 (-0.69)    +5411 (+3.30)    +6541 (+3.99)           +3467 (+2.12)
+large  scattered slips 0      +1613 (+1.75)    -8583 (-9.31)    -6970 (-7.56)    -2459 (-2.67)    +4511 (+4.89)           -4072 (-4.42)
+large  patches   slips 0       +407 (+0.44)    -6474 (-7.02)    -6067 (-6.58)     -759 (-0.82)    +5308 (+5.76)           -1166 (-1.27)
+crowd  scattered slips 0      +3719 (+9.08)   -8185 (-19.98)   -4466 (-10.90)    -1618 (-3.95)    +2848 (+6.95)          -5337 (-13.03)
+crowd  patches   slips 0     +4127 (+10.08)   -5877 (-14.35)    -1750 (-4.27)     +672 (+1.64)    +2422 (+5.91)           -3455 (-8.44)
+
+2. A target on the first cell: its find given to all walkers (as run) -> to the one with the lowest number (as registered)
+first  scattered slips 0   86 of 2048 maps   sharing both adds +280 (+0.17) -> +181 (+0.11)
+first  patches   slips 0  105 of 2048 maps   sharing both adds +3449 (+2.11) -> +3453 (+2.11)
+first  scattered slips 5   86 of 2048 maps   sharing both adds -178 (-0.11) -> -376 (-0.23)
+first  patches   slips 5  105 of 2048 maps   sharing both adds +5411 (+3.30) -> +5388 (+3.29)
+large  scattered slips 0   22 of  512 maps   sharing both adds -2459 (-2.67) -> -2537 (-2.75)
+large  patches   slips 0   22 of  512 maps   sharing both adds -759 (-0.82) -> -702 (-0.76)
+crowd  scattered slips 0   20 of  512 maps   sharing both adds -1618 (-3.95) -> -1801 (-4.40)
+crowd  patches   slips 0   21 of  512 maps   sharing both adds +672 (+1.64) -> +420 (+1.03)
+as run         S1 HELD S2 HELD S3 HELD S4 HELD S5 HELD S6 HELD S7 REFUTED S8 REFUTED
+as registered  S1 HELD S2 HELD S3 HELD S4 HELD S5 HELD S6 HELD S7 REFUTED S8 REFUTED
