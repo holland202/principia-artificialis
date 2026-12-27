@@ -93,7 +93,8 @@ def in_words(p):
         "- The %d decisions in the first %d ledger lines name no reason. They stay as they are, marked UNPINNED for good." % (bare, len(lines)),
         "- The examiner that checks all this, and what it accepts as evidence (field table 4).",
         "It allows nothing else. If the librarian, the examiner, the table or the ledger changes first, the sentence no longer fits.",
-        "You can take it back at any time: edit or delete your comment, and the weekly run stops before it decides anything."])
+        "You can take it back at any time: edit or delete your comment. The weekly run looks at it before it decides, and again before it publishes. "
+        "If you take it back between the two, that run still decides, but nothing of it is published."])
 
 
 def approved_name(body):
@@ -194,14 +195,15 @@ def record(url, now, get):
 
 
 def exchanged():
-    """Which of the examiner, the field table and the contract in use is not the one that the latest approval names (K1.5)."""
+    """Which of the examiner, the field table and the contract in use is not the one that the latest approval names (K1.5).
+    That the saved name is the one in the owner's comment is approval_state's part; check() asks both (LIBRARY-GAPS-001)."""
     contract = L.strict_json(read("examiner_contract.json"))
     log = os.path.join(HERE, contract["policy_log"])
     if not os.path.exists(log) or not os.path.getsize(log):
         return []
     try:
         latest = L.strict_json(read(contract["policy_log"]).splitlines()[-1])["id"]
-        p = L.strict_json(read("proposals", L.strict_json(read("approvals", latest + ".json"))["proposal"] + ".json"))
+        p = L.strict_json(L.stored(os.path.join(HERE, "proposals"), L.strict_json(read("approvals", latest + ".json"))["proposal"], ".json") or b"")
     except (OSError, ValueError, KeyError, TypeError):
         return ["the approval itself: it is not recorded here"]
     now = {"examiner_sha256": L.sha256_hex(read("examiner.py")), "table_sha256": L.sha256_hex(read(TABLE)), "contract": contract}
@@ -227,6 +229,8 @@ def approval_state(pid, get):
     try:
         by_owner(c)
         p = L.stored(os.path.join(HERE, "proposals"), approved_name(c["body"]), ".json")
+        if kept.get("proposal") != approved_name(c["body"]):  # exchanged() trusts the saved name, so it has to be the owner's (LIBRARY-GAPS-001)
+            raise Refused("the proposal saved with it is not the one the owner named")
         made = p and L.sha256_hex(policy_of(L.strict_json(p), c))
     except (Refused, ValueError, KeyError) as e:
         return "NOT AN APPROVAL: %s" % e, None
