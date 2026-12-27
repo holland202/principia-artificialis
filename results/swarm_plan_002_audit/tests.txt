@@ -1,0 +1,24 @@
+test_all (test_bars.Bars.test_all) ... ok
+test_bad_data (test_csv_audit.AuditTests.test_bad_data) ... ok
+test_bad_predictions (test_csv_audit.AuditTests.test_bad_predictions) ... ok
+test_coverage (test_csv_audit.AuditTests.test_coverage) ... ok
+test_gate_boundary (test_csv_audit.AuditTests.test_gate_boundary) ... ok
+test_no_finds (test_csv_audit.AuditTests.test_no_finds) ... ok
+test_no_slips (test_csv_audit.AuditTests.test_no_slips) ... ok
+test_order (test_csv_audit.AuditTests.test_order) ... ok
+test_record (test_csv_audit.AuditTests.test_record) ... ok
+test_strict_p9 (test_csv_audit.AuditTests.test_strict_p9) ... ok
+test_child (test_replay.Wiring.test_child) ... ok
+test_comparison_wiring (test_verify.ReplayTests.test_comparison_wiring) ... ok
+test_complete_stdout (test_verify.ReplayTests.test_complete_stdout) ... ok
+test_failure_exit (test_verify.ReplayTests.test_failure_exit) ... ok
+test_map_shape_and_identity (test_verify.ReplayTests.test_map_shape_and_identity) ... ok
+test_membership_and_precision (test_verify.ReplayTests.test_membership_and_precision) ... ok
+test_output_channels (test_verify.ReplayTests.test_output_channels) ... ok
+test_pin_damage (test_verify.ReplayTests.test_pin_damage) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 11.154s
+
+OK
+exit 0

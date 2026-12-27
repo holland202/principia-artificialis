@@ -1,0 +1,3 @@
+Fingerprint-only rival: True
+GATE: FAIL map counts
+exit 1
