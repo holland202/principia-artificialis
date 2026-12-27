@@ -2,7 +2,7 @@ name: SEEDS-001
 # docs/SEEDS-001_PREREG.md. Only the tool is tested here. The study itself, with changed seeds, is run by someone other than its author.
 on:
   pull_request:
-    paths: ['experiments/seeds_001/**', 'experiments/seeds_002/**', 'results/seeds_002/**', 'experiments/seeds_003/**', 'results/seeds_003/**', 'experiments/seeds_006/**', 'results/seeds_006/**', 'experiments/seeds_007/**', 'experiments/seeds_008/**', 'results/seeds_008/**', 'experiments/seeds_009/**', 'experiments/seeds_010/**', '.github/workflows/seeds-001.yml']
+    paths: ['experiments/seeds_001/**', 'experiments/seeds_002/**', 'results/seeds_002/**', 'experiments/seeds_003/**', 'results/seeds_003/**', 'experiments/seeds_006/**', 'results/seeds_006/**', 'experiments/seeds_007/**', 'experiments/seeds_008/**', 'results/seeds_008/**', 'experiments/seeds_009/**', 'experiments/seeds_010/**', 'experiments/seeds_011/**', 'results/seeds_011/**', '.github/workflows/seeds-001.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -62,4 +62,10 @@ jobs:
       - name: SEEDS-010 - with the dropped step back, the outcome must break
         run: |
           code=0; python experiments/seeds_010/sections.py --sabotage || code=$?
+          test "$code" -eq 1
+      - name: SEEDS-011 - every line is compared with everything on it, numbers aside
+        run: python experiments/seeds_011/one_key.py
+      - name: SEEDS-011 - with spaces and slots as before, the outcome must break
+        run: |
+          code=0; python experiments/seeds_011/one_key.py --sabotage || code=$?
           test "$code" -eq 1

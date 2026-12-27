@@ -22,7 +22,7 @@ sys.path.insert(0, os.path.join(ROOT, "experiments", "seeds_001"))
 import new_seeds as T  # noqa: E402  (puts scripts/ on the path)
 import check_reference_outputs as C  # noqa: E402
 
-RECORDED = None
+RECORDED = "157c60957a4e17119d4562006ce79d2c3485bc343ff8c30d57f1d28733259d01"
 STORE, THEN = (os.path.join(ROOT, "results", d, "classes.json") for d in ("seeds_011", "seeds_008"))
 SHIFTS = [1009, 31337, 271828, 524287, 999983, 40001, 40002, 40003, 40004, 40005]
 SAME = ("SAME VERDICTS", "NOT RANDOM", "NO VERDICT")

@@ -25,10 +25,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 # the longer form comes first: NOT AS REGISTERED holds AS REGISTERED. The last part is the count in "VERDICT 9 of 10" or "VERDICT: 6/6" (SEEDS-003)
 WORDS = re.compile(r"\b(NOT AS REGISTERED|NOT as registered|AS REGISTERED|as registered|NOT SUPPORTED|SUPPORTED|HOLDS|FAILS|CONTESTED"
-                   r"|True|False|HELD|REFUTED|CONFIRMED|PASS|FAIL|(?<=VERDICT )\d+ of \d+|(?<=VERDICT  )\d+ of \d+|(?<=VERDICT: )\d+/\d+)\b")
+                   r"|True|False|HELD|REFUTED|CONFIRMED|PASS|FAIL|(?<=VERDICT )\d+ of \d+|(?<=VERDICT: )\d+/\d+)\b")
 SKIP_LINE = re.compile(r"digest|recorded", re.I)
 NAME = re.compile(r"(?<![A-Za-z0-9])[A-Z]{1,3}\d+")  # a claim: P2, NC1, U6 (SEEDS-008)
-NUMBER = re.compile(r"(?P<name>(?<![A-Za-z0-9])[A-Z]{1,3}\d+)|[-+]?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
+NUMBER = re.compile(r"(?P<name>(?<![A-Za-z0-9])[A-Z]{1,3}\d+)|(?:(?<![\w)\]])[-+])?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?")
+SLOT = "\0"  # stands for a number; no program prints it (SEEDS-011)
 LIMIT = 600
 
 
@@ -80,8 +81,13 @@ def run(n, path, args, cwd, limit=LIMIT):
         return "timeout", "", True, ""
 
 
+def hits(line):
+    """The verdict words on a line. The spaces are made even first, so that a count is read whatever the width of its column."""
+    return WORDS.findall(" ".join(line.split()))
+
+
 def words(text):
-    return [(line.strip(), WORDS.findall(line)) for line in text.splitlines() if not SKIP_LINE.search(line) and WORDS.search(line)]
+    return [(line.strip(), hits(line)) for line in text.splitlines() if not SKIP_LINE.search(line) and hits(line)]
 
 
 def classify(name, record, code, text, stopped):
@@ -102,9 +108,22 @@ def classify(name, record, code, text, stopped):
     return "VERDICT CHANGED", "%d lines with a verdict in the record, %d now" % (len(a), len(b))
 
 
+def slot(m):
+    """A claim's name stays. A number becomes a slot, glued to a letter that touches it: PASS1 is not PASS 1."""
+    if m["name"]:
+        return m["name"]
+    before, after = m.string[:m.start()][-1:], m.string[m.end():][:1]
+    return "%s%s%s" % ("" if before.isalpha() or before == "_" else " ", SLOT, "" if after.isalpha() or after == "_" else " ")
+
+
 def plain(text):
-    """The lines without their numbers, but with the names of claims: (line, what is left of it)"""
-    return [(line.strip(), " ".join(NUMBER.sub(lambda m: m["name"] or " # ", line).split())) for line in text.splitlines() if not SKIP_LINE.search(line)]
+    """The lines with slots for their numbers: (line, what is left of it)"""
+    return [(line.strip(), " ".join(NUMBER.sub(slot, line).split())) for line in text.splitlines() if not SKIP_LINE.search(line)]
+
+
+def keys(text):
+    """Everything that is compared on each line: its text with slots, and its verdict words"""
+    return [(rest, hits(line)) for line, rest in plain(text)]
 
 
 def moved(record, text):
@@ -124,7 +143,7 @@ def by_name(text):
 
 
 def judge(name, record, code, text, stopped):
-    """classify(), and two more questions. SAME VERDICTS means: line by line the same text and the same verdict words, only other numbers differ.
+    """classify(), and three more questions. SAME VERDICTS and NO VERDICT are only said if keys() are equal, line by line (SEEDS-011).
     Rows that changed places are never called the same: a row can move to a section where it means something else (SEEDS-010)."""
     kind, show = classify(name, record, code, text, stopped)
     if kind == "SAME VERDICTS":
@@ -136,6 +155,10 @@ def judge(name, record, code, text, stopped):
     if lines:
         return "WORDS MOVED", "record: %s\n%sshifted: %s\n%s%d such line(s). Read them: is one of them a verdict?" % (
             lines[0][0][:150], " " * 10, lines[0][1][:150], " " * 10, len(lines))
+    if kind in ("SAME VERDICTS", "NO VERDICT") and keys(record) != keys(text):
+        rows = itertools.zip_longest(plain(record), plain(text), keys(record), keys(text), fillvalue=("(no such line)",))
+        x, y = next((x, y) for x, y, u, v in rows if u != v)
+        return "VERDICT CHANGED", "record: %s\n%sshifted: %s" % (x[0][:150], " " * 10, y[0][:150])
     return kind, show
 
 
@@ -229,6 +252,15 @@ PAIRS = [
     ("two rows with the same verdict trade their sections", "TRAINING ONLY\nP101 PASS\nVALIDATION ONLY\nP201 PASS\n",
      "TRAINING ONLY\nP201 PASS\nVALIDATION ONLY\nP101 PASS\n", "WORDS MOVED"),
     ("only a number moved", "P2 PASS 0.5\nP3 FAIL 0.7\n", "P2 PASS 0.4\nP3 FAIL 0.6\n", "SAME VERDICTS"),
+    ("two counts swap, with other spacing", "P1 VERDICT 1 of 2\nP2 VERDICT   0 of 2\n", "P1 VERDICT   0 of 2\nP2 VERDICT 1 of 2\n", "VERDICT CHANGED"),
+    ("a count and half a count swap", "P1 VERDICT 1 of 2\nP2 VERDICT 1.5 of 2\n", "P1 VERDICT 1.5 of 2\nP2 VERDICT 1 of 2\n", "VERDICT CHANGED"),
+    ("the only count changes, after a tab", "VERDICT\t1 of 2\n", "VERDICT\t0 of 2\n", "VERDICT CHANGED"),
+    ("PASS 1 and PASS2 swap", "P1 PASS 1\nP2 PASS2\n", "P1 PASS1\nP2 PASS 2\n", "WORDS MOVED"),
+    ("a number that touches the letter after it", "P1 PASS\n3 x\n", "P1 PASS\n4x\n", "WORDS MOVED"),
+    ("a # becomes a number", "P1 PASS 0.4\ncell #\n", "P1 PASS 0.5\ncell 7\n", "WORDS MOVED"),
+    ("plus becomes minus", "P1 PASS\nrule: x=1+2\n", "P1 PASS\nrule: x=1-2\n", "WORDS MOVED"),
+    ("a wider column", "P1 PASS x= 9.5\n", "P1 PASS x=10.5\n", "SAME VERDICTS"),
+    ("another sign", "P1 PASS x= 0.5\n", "P1 PASS x=-0.5\n", "SAME VERDICTS"),
     ("rows without a name", "left PASS\nright FAIL\n", "right FAIL\nleft PASS\n", "VERDICT CHANGED"),
     ("one name on two lines", "P2 a PASS\nP2 b FAIL\n", "P2 b FAIL\nP2 a PASS\n", "VERDICT CHANGED"),
     ("rows moved, and an unknown word flipped", "P2 PASS\nP3 FAIL\nP4 yes\n", "P3 FAIL\nP2 PASS\nP4 no\n", "VERDICT CHANGED"),

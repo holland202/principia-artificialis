@@ -2,6 +2,8 @@
 
 **Status: 4 of 4 as registered, and Z5 held. The step that called moved rows the same is gone.** [Registration](SEEDS-010_PREREG.md): commit `5debf26`. Run on 2026-12-26, Python 3.13.18, numpy 2.5.3, x86_64 Linux.
 
+> **Correction, 2026-12-26, late evening:** the meaning of `SAME VERDICTS` given below was not what the tool checked. It compared the verdict words as one list, and two counts with other spacing could trade places. Repaired in [SEEDS-011](SEEDS-011_RESULTS.md). The numbers on this page stand.
+
 ## What could have gone wrong, first
 
 - **The step broke three times in one day.** The self-test found the first hole, ChatGPT the second and the third. It was meant to save readers from false alarms, and none of the 40 programs had ever needed it. It should not have been built.
