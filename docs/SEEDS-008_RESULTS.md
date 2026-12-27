@@ -6,6 +6,8 @@
 
 > **Dropped, 2026-12-26:** the step that calls moved rows the same broke a third time and was removed ([SEEDS-010](SEEDS-010_RESULTS.md)). What this page says about it describes the tool as it was. The numbers can still be reproduced.
 
+> **2026-12-27:** the tool says `NO CHANGE SEEN` instead of `SAME VERDICTS` now. It is a filter for a reader and no guarantee; what it misses stands in [SEEDS-011](SEEDS-011_RESULTS.md). With the later tool, `--sabotage` prints another line for "PASS/FAIL, rows only" ([output](../results/seeds_008/sabotage_2026-12-27.txt)); it still exits 1.
+
 ## What could have gone wrong, first
 
 - **My claim in SEEDS-006 was false.** I wrote that a program cannot hide a verdict behind an unusual word any more. Two claims that swap their answers were still called the same, with the plainest words there are, PASS and FAIL.

@@ -142,7 +142,7 @@ def by_name(text):
     return {m[0]: w for m, w in found if m and names.count(m[0]) == 1}
 
 
-def judge(name, record, code, text, stopped):
+def compared(name, record, code, text, stopped):
     """classify(), and three more questions. SAME VERDICTS and NO VERDICT are only said if keys() are equal, line by line (SEEDS-011).
     Rows that changed places are never called the same: a row can move to a section where it means something else (SEEDS-010)."""
     kind, show = classify(name, record, code, text, stopped)
@@ -160,6 +160,16 @@ def judge(name, record, code, text, stopped):
         x, y = next((x, y) for x, y, u, v in rows if u != v)
         return "VERDICT CHANGED", "record: %s\n%sshifted: %s" % (x[0][:150], " " * 10, y[0][:150])
     return kind, show
+
+
+LABEL = {"SAME VERDICTS": "NO CHANGE SEEN"}
+
+
+def judge(name, record, code, text, stopped):
+    """compared(), in the words that the tool may use. Since 2026-12-27 it does not say SAME VERDICTS any more: five reviews each found a changed
+    verdict that passed (fallback registered in SEEDS-011). NO CHANGE SEEN is a filter for a reader and no guarantee."""
+    kind, show = compared(name, record, code, text, stopped)
+    return LABEL.get(kind, kind), show
 
 
 def programs(only):
@@ -198,9 +208,10 @@ def study(shifts, only, jobs):
             len(real), len(moved), len(table), sum(c > 0 for c in changed.values()),
             ", ".join("%s (%d of %d)" % (n, c, len(real)) for n, c in changed.items() if c) or "none"))
         blind = [n for n, k in table.items() if any(k[i] == "NO VERDICT" for i in real)]
-        print("print other numbers and no verdict that this tool can read: %s" % (", ".join(blind) or "none"))
+        print("print other numbers and no verdict that this tool can read, read them: %s" % (", ".join(blind) or "none"))
         unsure = [n for n, k in table.items() if any(k[i] == "WORDS MOVED" for i in real)]
         print("words moved that this tool does not know as a verdict, read them: %s" % (", ".join(unsure) or "none"))
+        print("NO CHANGE SEEN is a filter for a reader and no guarantee. What it misses stands in docs/SEEDS-011_RESULTS.md")
         if 0 in shifts:
             quiet = [n for n, c in codes.items() if any(c[i] != c[shifts.index(0)] and table[n][i] not in ("VERDICT CHANGED", "STOPPED") for i in real)]
             print("another exit code than at shift 0 although no verdict changed: %s" % (", ".join(quiet) or "none"))
@@ -251,7 +262,7 @@ PAIRS = [
     ("two rows trade their sections", "TRAINING ONLY\nP101 PASS\nVALIDATION ONLY\nP201 FAIL\n", "TRAINING ONLY\nP201 FAIL\nVALIDATION ONLY\nP101 PASS\n", "VERDICT CHANGED"),
     ("two rows with the same verdict trade their sections", "TRAINING ONLY\nP101 PASS\nVALIDATION ONLY\nP201 PASS\n",
      "TRAINING ONLY\nP201 PASS\nVALIDATION ONLY\nP101 PASS\n", "WORDS MOVED"),
-    ("only a number moved", "P2 PASS 0.5\nP3 FAIL 0.7\n", "P2 PASS 0.4\nP3 FAIL 0.6\n", "SAME VERDICTS"),
+    ("only a number moved", "P2 PASS 0.5\nP3 FAIL 0.7\n", "P2 PASS 0.4\nP3 FAIL 0.6\n", "NO CHANGE SEEN"),
     ("two counts swap, with other spacing", "P1 VERDICT 1 of 2\nP2 VERDICT   0 of 2\n", "P1 VERDICT   0 of 2\nP2 VERDICT 1 of 2\n", "VERDICT CHANGED"),
     ("a count and half a count swap", "P1 VERDICT 1 of 2\nP2 VERDICT 1.5 of 2\n", "P1 VERDICT 1.5 of 2\nP2 VERDICT 1 of 2\n", "VERDICT CHANGED"),
     ("the only count changes, after a tab", "VERDICT\t1 of 2\n", "VERDICT\t0 of 2\n", "VERDICT CHANGED"),
@@ -259,8 +270,10 @@ PAIRS = [
     ("a number that touches the letter after it", "P1 PASS\n3 x\n", "P1 PASS\n4x\n", "WORDS MOVED"),
     ("a # becomes a number", "P1 PASS 0.4\ncell #\n", "P1 PASS 0.5\ncell 7\n", "WORDS MOVED"),
     ("plus becomes minus", "P1 PASS\nrule: x=1+2\n", "P1 PASS\nrule: x=1-2\n", "WORDS MOVED"),
-    ("a wider column", "P1 PASS x= 9.5\n", "P1 PASS x=10.5\n", "SAME VERDICTS"),
-    ("another sign", "P1 PASS x= 0.5\n", "P1 PASS x=-0.5\n", "SAME VERDICTS"),
+    ("a wider column", "P1 PASS x= 9.5\n", "P1 PASS x=10.5\n", "NO CHANGE SEEN"),
+    ("another sign", "P1 PASS x= 0.5\n", "P1 PASS x=-0.5\n", "NO CHANGE SEEN"),
+    ("KNOWN MISS: plus and minus trade places after a bar", "x=3\n|x|+2: PASS\n|x|-2: FAIL\n", "x=3\n|x|-2: PASS\n|x|+2: FAIL\n", "NO CHANGE SEEN"),
+    ("KNOWN MISS: a claim's name with more than three letters", "TEST1 PASS\nTEST2 FAIL\n", "TEST2 PASS\nTEST1 FAIL\n", "NO CHANGE SEEN"),
     ("rows without a name", "left PASS\nright FAIL\n", "right FAIL\nleft PASS\n", "VERDICT CHANGED"),
     ("one name on two lines", "P2 a PASS\nP2 b FAIL\n", "P2 b FAIL\nP2 a PASS\n", "VERDICT CHANGED"),
     ("rows moved, and an unknown word flipped", "P2 PASS\nP3 FAIL\nP4 yes\n", "P3 FAIL\nP2 PASS\nP4 no\n", "VERDICT CHANGED"),
@@ -278,12 +291,12 @@ def selftest(shifts=range(1, 21)):
         plain = subprocess.run([sys.executable, path], capture_output=True, encoding="utf-8")
         zero = run(0, path, [], folder)
         kinds = [judge("made up", plain.stdout, *run(n, path, [], folder)[:3])[0] for n in shifts]
-        first = {"a coin toss": "VERDICT CHANGED" in kinds and "SAME VERDICTS" not in kinds, "a wide margin": set(kinds) == {"SAME VERDICTS"},
+        first = {"a coin toss": "VERDICT CHANGED" in kinds and "NO CHANGE SEEN" not in kinds, "a wide margin": set(kinds) == {"NO CHANGE SEEN"},
                  "a coin toss in the words of notes 064 and 065": "VERDICT CHANGED" in kinds, "a coin toss that only the count shows": "VERDICT CHANGED" in kinds,
-                 "a verdict that stays while a number moves": set(kinds) == {"SAME VERDICTS"},
+                 "a verdict that stays while a number moves": set(kinds) == {"NO CHANGE SEEN"},
                  "a known verdict that stays and one in unknown words": set(kinds) == {"WORDS MOVED", "NOT RANDOM"},
                  "only a verdict in unknown words": set(kinds) == {"WORDS MOVED", "NOT RANDOM"},
-                 "a line that comes": set(kinds) == {"WORDS MOVED", "SAME VERDICTS"}, "a line that goes": set(kinds) == {"WORDS MOVED", "SAME VERDICTS"},
+                 "a line that comes": set(kinds) == {"WORDS MOVED", "NO CHANGE SEEN"}, "a line that goes": set(kinds) == {"WORDS MOVED", "NO CHANGE SEEN"},
                  "no random numbers": set(kinds) == {"NOT RANDOM"}, "a crash": set(kinds) == {"STOPPED"}}.get(what, set(kinds) == {"NO VERDICT"})
         good = first and zero[:2] == (0, plain.stdout) and plain.returncode == 0
         print("  %s %s: %s" % ("ok   " if good else "WRONG", what, ", ".join("%s %d" % (k, kinds.count(k)) for k in sorted(set(kinds)))))

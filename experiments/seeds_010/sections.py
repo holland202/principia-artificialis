@@ -67,7 +67,7 @@ def main(argv):
     if argv not in ([], ["--sabotage"]):
         print(__doc__)
         return 2
-    judge = D.judge if argv else T.judge
+    judge = D.judge if argv else T.compared
     seen, hidden, loose, quiet, orders = collections.defaultdict(collections.Counter), collections.Counter(), 0, 0, 0
     for family, record, output, equal, moved in everything():
         kind = judge("made up", record, 0, output, False)[0]

@@ -46,6 +46,7 @@ COPIES = [
     ("a slot is never glued to the letter before it", '"" if before.isalpha() or before == "_" else " "', '" "'),
     ("a slot is never glued to the letter after it", '"" if after.isalpha() or after == "_" else " "', '" "'),
     ("a slot is always glued", '"" if before.isalpha() or before == "_" else " "', '""'),
+    ("the tool promises sameness again", 'LABEL = {"SAME VERDICTS": "NO CHANGE SEEN"}', "LABEL = {}"),
 ]
 
 

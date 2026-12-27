@@ -4,6 +4,8 @@
 
 > **Correction, 2026-12-26, late evening:** the meaning of `SAME VERDICTS` given below was not what the tool checked. It compared the verdict words as one list, and two counts with other spacing could trade places. Repaired in [SEEDS-011](SEEDS-011_RESULTS.md). The numbers on this page stand.
 
+> **2026-12-27:** the tool says `NO CHANGE SEEN` instead of `SAME VERDICTS` now. It is a filter for a reader and no guarantee; what it misses stands in [SEEDS-011](SEEDS-011_RESULTS.md).
+
 ## What could have gone wrong, first
 
 - **The step broke three times in one day.** The self-test found the first hole, ChatGPT the second and the third. It was meant to save readers from false alarms, and none of the 40 programs had ever needed it. It should not have been built.

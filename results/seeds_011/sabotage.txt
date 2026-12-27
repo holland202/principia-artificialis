@@ -7,7 +7,7 @@ half a count                     must be seen  got VERDICT CHANGED
 only a number                    may be same   got SAME VERDICTS
 only a number, wider column      may be same   got SAME VERDICTS
 only a number and its sign       may be same   got SAME VERDICTS
-count grid, 2 and 4 spacings: pairs with other counts, called the same: [(1152, 0), (18432, 1728)]
+count grid, 2 and 4 spacings: pairs with other counts, called the same: [(1152, 108), (18432, 6156)]
 one changed letter in each line of 40 records: 1345 edits, called the same: 0
 shift 0: NOT RANDOM in 40 of 40 programs
 ten shifts: the class of SEEDS-008 in 400 of 400 cases; others: []
@@ -17,4 +17,4 @@ K2  REFUTED
 K3  HELD
 K4  HELD
 VERDICT 2 of 4 as registered (K5: --sabotage)
-DIGEST 24a9d01ba999f301167b1f2c2edf283e9995cb3624b263657153e5bfb69c0860
+DIGEST d1da731157095dcaaded568282767005e102cf63bd853c84df1cc1e114ed8e89

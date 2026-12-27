@@ -28,4 +28,4 @@ def judge(name, record, code, text, stopped):
     named = kind == "SAME VERDICTS" and any(c in b and a[c] != b[c] for c in a)
     if kind in ("SAME VERDICTS", "VERDICT CHANGED") and not named and only_rows(record, text):
         return "SAME VERDICTS", "rows changed places"
-    return T.judge(name, record, code, text, stopped)
+    return T.compared(name, record, code, text, stopped)

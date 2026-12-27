@@ -40,7 +40,7 @@ OPEN = [  # (what, record, output, may it be called the same?)
 
 
 def judge(a, b):
-    return T.judge("made up", a, 0, b, False)[0]
+    return T.compared("made up", a, 0, b, False)[0]
 
 
 def grid(gaps):
@@ -67,7 +67,7 @@ def measure(shifts):
         with cf.ThreadPoolExecutor(os.cpu_count() or 1) as ex:
             runs = list(ex.map(lambda p: T.run(n, p[1], p[2], ROOT), todo))
         for (name, _, _, record), (code, text, stopped, _) in zip(todo, runs):
-            kind, show = T.judge(name, record, code, text, stopped)
+            kind, show = T.compared(name, record, code, text, stopped)
             got.setdefault(name, {})[str(n)] = {"class": kind, "shown": show}
         with open(STORE, "w", encoding="utf-8") as f:
             json.dump(got, f, indent=1, sort_keys=True, ensure_ascii=False)
@@ -97,7 +97,7 @@ def main(argv):
     for name, text in sorted(records.items()):
         for new in edits(text):
             tried += 1
-            missed[name] += T.judge(name, text, 0, new, False)[0] in SAME
+            missed[name] += T.compared(name, text, 0, new, False)[0] in SAME
     print("one changed letter in each line of %d records: %d edits, called the same: %d" % (len(records), tried, sum(missed.values())))
     now, then = ({n: {k: g["class"] for k, g in s.items()} for n, s in json.load(open(p, encoding="utf-8")).items()} if os.path.exists(p) else {} for p in (STORE, THEN))
     zero = sum(s.get("0") == "NOT RANDOM" for s in now.values())
