@@ -1,10 +1,24 @@
-run.py itself: passes all 39 tests
+run.py itself: passes all 46 tests
   noticed    ChatGPT's 1: larger field, 1 slip left out, 0 slips twice
              by: stored walks: the whole output as stored, exit 0
   noticed    ChatGPT's 2: G1 asks about the scattered maps twice
              by: R1, R5: every name gets its own map, lots, slips, stops and rule
   noticed    ChatGPT's 3: G1 takes anything that is not empty for a yes
              by: self-test: 42 checks
+  noticed    P10: the leader without slips, the others with one
+             by: the ten predictions as written a second time from the registrations, on 461 tables
+  noticed    a digest that comes later in the alphabet passes
+             by: two maps swapped: not as recorded, whether the digest gets smaller or larger
+  noticed    G3a: the last comparison is never looked at
+             by: if every single comparison of G3 and every map of G1 is off, every single one is named or counted
+  noticed    P10 may be neither held nor refuted
+             by: a prediction without a plain yes or no: unverified
+  noticed    the table says that G1 is fine if another check failed, too
+             by: the same, and G3a is one short: the table says that G1 failed
+  noticed    G1: a missing walk agrees with a missing answer
+             by: a walk is missing and pilot.run has no answer either: G1 does not agree
+  noticed    two numbers with the same map count as two maps
+             by: two numbers with the same map count as one map
   noticed    G1: asks the program itself instead of pilot.run
              by: R1, R5: every name gets its own map, lots, slips, stops and rule
   noticed    G1: asks pilot.run about the next map
@@ -89,8 +103,6 @@ run.py itself: passes all 39 tests
              by: the ten predictions as written a second time from the registrations, on 461 tables
   noticed    P10: judged at 5 slips instead of 1
              by: stored walks: the whole output as stored, exit 0
-  noticed    P10: the leader without slips, the others with one
-             by: the ten predictions as written a second time from the registrations, on 461 tables
   noticed    P10: one marks rule behind is enough
              by: the ten predictions as written a second time from the registrations, on 461 tables
   noticed    P10: either half is enough
@@ -100,8 +112,6 @@ run.py itself: passes all 39 tests
   noticed    totals: cells visited instead of targets found
              by: stored walks: the whole output as stored, exit 0
   noticed    the walks are not compared with the record
-             by: two maps swapped: not as recorded, whether the digest gets smaller or larger
-  noticed    a digest that comes later in the alphabet passes
              by: two maps swapped: not as recorded, whether the digest gets smaller or larger
   noticed    the digest is copied, not calculated
              by: two maps swapped: not as recorded, whether the digest gets smaller or larger
@@ -117,5 +127,5 @@ run.py itself: passes all 39 tests
              by: no slips: five predictions fall
   noticed    a sabotaged run overwrites the raw file
              by: --save writes the walks to their place, and only then
-noticed 59 of 59
+noticed 64 of 64
   changes nothing: P10: a bar is met only if beaten. The bars are 921.6 and 1843.2 targets, a lead is a whole number: True

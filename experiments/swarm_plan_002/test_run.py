@@ -6,6 +6,7 @@ the stored files, never taken from run.py.
 """
 import contextlib, csv, io, re, sys, tempfile, types
 from collections import Counter
+from itertools import combinations
 from math import sqrt
 from pathlib import Path
 from random import Random
@@ -143,6 +144,15 @@ def swapped(i):
 
 WITHOUT_NOSES = [(*r[:4], {**r[4], **{a: r[4][b] for a, b in NOSELESS.items()}}) for r in ROWS]
 WITHOUT_SLIPS = [(f, k, m, c, AT[f, k, m, c if c == 'lost' else 0]) for f, k, m, c, _ in ROWS]
+AVOID_FIRST = [(f, k, m, c, {**v, 'Avoid': v['Spread'], 'Spread': v['Avoid']} if (f, k, c) == ('small', 'scattered', 5) else v) for f, k, m, c, v in ROWS]   # Avoid and Spread change places at 5 slips only
+
+
+def avoid_ahead_by(targets):
+    """Avoid finds so many targets more than Spread on the small scattered maps without slips, and all that it needs for that lies in the very first walk."""
+    short = sum(v['Spread'][0] - v['Avoid'][0] for f, k, _, c, v in ROWS if (f, k, c) == ('small', 'scattered', 0)); first = ROWS[0][4]['Avoid']
+    return [(*ROWS[0][:4], {**ROWS[0][4], 'Avoid': (first[0] + short + targets, *first[1:])})] + ROWS[1:]
+
+
 CONDITION_TWICE = [(f, k, m, 0, AT[f, k, m, 0]) if (f, c) == ('large', 1) else (f, k, m, c, v) for f, k, m, c, v in ROWS]
 MAP_TWICE = [(f, k, m - 1, c, AT[f, k, m - 1, c]) if m == BASE + 855 else (f, k, m, c, v) for f, k, m, c, v in ROWS]
 
@@ -190,6 +200,12 @@ def tests(text):
         with contextlib.redirect_stdout(io.StringIO()):
             return ask()
 
+    def quiet_text(ask):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            ask()
+        return out.getvalue()
+
     def own_selftest(first_study):
         m.one.selftest = lambda: first_study; out = io.StringIO()
         with contextlib.redirect_stdout(out):
@@ -202,11 +218,12 @@ def tests(text):
         finally:
             sys.argv = keep
 
-    def study(sabotage, there=lambda number, kind: number):
-        """study() with everything that costs time replaced by functions that only note what they were asked for."""
+    def study(sabotage, there={}, same=()):
+        """study() with everything that costs time replaced by functions that only note what they were asked for.
+        there: by (kind, number), another map that pilot.world gives; same: numbers that give the map of the number before."""
         q = load(text); one = q.one; kinds = {'uniform': 'scattered', 'clustered': 'patches'}
-        one.Field.world = lambda f, number, kind: ('map', f.n, f.targets, f.patches, number, kind)
-        one.pilot = types.SimpleNamespace(world=lambda number, layout: ('map', 40, 80, 4, there(number, kinds.get(layout)), kinds.get(layout)), run=lambda targets, draws, mode, life=20, k=8: ('pilot', targets, draws, mode, life, k))
+        one.Field.world = lambda f, number, kind: {('map', f.n, f.targets, f.patches, number - (number in same), kind)}
+        one.pilot = types.SimpleNamespace(world=lambda number, layout: there.get((kinds.get(layout), number), {('map', 40, 80, 4, number, kinds.get(layout))}), run=lambda targets, draws, mode, life=20, k=8: ('pilot', targets, draws, mode, life, k))
         one.lots = lambda f, number: ('lots', f.n, f.k, f.ticks, number); one.slip_lots = lambda f, number: ('slip lots', f.n, f.k, f.ticks, number); one.slips_at = lambda table, c: ('slips', table, c)
         one.walk = lambda f, targets, lot, rule, slip=None, stop=None: ('walk', f.n, f.k, f.ticks, targets, lot, rule, slip, None if stop is None else tuple(stop))
         return q.study(fresh(sabotage))
@@ -216,7 +233,7 @@ def tests(text):
         for field, n, k, targets, patches, first, count, conditions in FIELDS:
             for kind in KINDS:
                 for number in range(BASE + first, BASE + first + count):
-                    here, lot, gone = ('map', n, targets, patches, number, kind), ('lots', n, k, 160, number), Random(30000 + number).sample(range(k), k // 2)
+                    here, lot, gone = {('map', n, targets, patches, number, kind)}, ('lots', n, k, 160, number), Random(30000 + number).sample(range(k), k // 2)
                     if field == 'small':
                         said.append(((kind, number), {rule: ('pilot', here, lot, mode, 20, 8) for rule, mode in PILOT.items()}))
                     for c in conditions:
@@ -244,6 +261,14 @@ def tests(text):
                 codes.append(end.code)
         return codes
 
+    def refused(*argv):
+        """The exit code with which argparse refuses these arguments."""
+        try:
+            with contextlib.redirect_stderr(io.StringIO()):
+                main(ROWS, *argv)
+        except SystemExit as end:
+            return end.code
+
     def fails(*_):
         raise ArithmeticError('on purpose')
 
@@ -259,6 +284,8 @@ def tests(text):
     on_one_map = f"G1: a walk differs from pilot.run on 1 maps, such as ('patches', {BASE + 511})"; no_a, no_b = 'G3a: 0 counted, 108 registered', 'G3b: 0 counted, 27 registered'
     good = pilot_says(ROWS); answer = lambda x: good[:-1] + [(good[-1][0], x)]; follow = good[-1][1]['Follow']
     others = [{**good[-1][1], 'Follow': tuple(x - (j == i) for j, x in enumerate(follow))} for i in range(3)] + [{rule: x for rule, x in good[-1][1].items() if rule != 'Follow'}]; one_less = others[0]
+    right_map = lambda number, kind: ('map', 40, 80, 4, number, kind)        # pilot.world gives: only a part of the right map, more than the right map, the next map
+    another = {('scattered', BASE + 7): set(), ('patches', BASE + 3): {right_map(BASE + 3, 'patches'), 'one more'}, ('patches', BASE + 511): {right_map(BASE + 512, 'patches')}}
     no_table = lambda got: 'Targets found in %' not in got[1]; plan = 'large', 'scattered', 1, 'Plan'
     return [
         ('stored walks: the whole output as stored, exit 0', lambda: main(ROWS) == (0, OUTPUT) and asked == [None]),
@@ -271,18 +298,22 @@ def tests(text):
         ('exit code when it is started: what main() returns', lambda: exit_codes() == [0, 0, 7]),
         ('R1, R5: the same with slips ignored', lambda: every_name_its_own('slips')),
         ('R1, R5: the same without noses', lambda: every_name_its_own('finds')),
-        ('R1: no answer of pilot.run from another map', lambda: [x for x in study(None, lambda number, kind: number + {('patches', BASE + 3): 1, ('scattered', BASE + 7): -1}.get((kind, number), 0))[1] if x[1] is None] == [(('scattered', BASE + 7), None), (('patches', BASE + 3), None)]),
+        ('R1: no answer of pilot.run from another map', lambda: [name for name, x in study(None, another)[1] if x is None] == list(another)),
+        ('two numbers with the same map count as one map', lambda: study(None, same=(BASE + 5, BASE + 700))[2] == {(f, kind): n - 1 for (f, kind), n in DIFFERENT.items()}),
         ('no noses: unverified, the whole output as stored', lambda: main(WITHOUT_NOSES, '--sabotage', 'finds') == (1, NO_NOSES) and asked == ['finds']),
         ('no noses, compared with what pilot.run says: G1 notices it too', lambda: unverified(main(WITHOUT_NOSES, '--sabotage', 'finds', said=good), 'G1: a walk differs from pilot.run on ', 'G3b: Follow, ')),
         ('no slips: five predictions fall', lambda: (lambda got: not_recorded(got) and [q for q in got[1].split('\n') if q.endswith(' REFUTED')] == [f'P{q} REFUTED' for q in (2, 3, 5, 9, 10)] and 'SABOTAGED: every slip is ignored.' in got[1])(main(WITHOUT_SLIPS, '--sabotage', 'slips')) and asked == ['slips']),
+        ('--sabotage with a word that it does not know: refused, exit 2', lambda: refused('--sabotage', 'noses') == 2),
         ('one target or one cell more: not as recorded', lambda: all(not_recorded(main(one_more(1, i))) for i in (0, 1))),
         ('two maps swapped: not as recorded, whether the digest gets smaller or larger', lambda: fingerprints('DIGEST', [((swapped(i),), {}) for i in (1, 14)])),
         ('comparisons made on other walks: not as recorded', lambda: not_recorded(main(ROWS, yardstick=other_walks))),
         ('a total one or two targets off: not as recorded, whether the fingerprint gets smaller or larger', lambda: fingerprints('GROUND', [((ROWS,), dict(totals=lambda T, i=i: {**T, plan: T[plan] + i})) for i in (1, 2)])),
-        ('pilot.run gives one target, one cell or one early target less, or a rule is missing: unverified', lambda: all(unverified(main(ROWS, said=answer(x)), on_one_map) for x in others)),
+        ('pilot.run gives one target, one cell or one early target less, or a rule is missing: unverified', lambda: all(unverified(got, on_one_map) and '\nG1  1024 maps, small field: FAILED\n' in got[1] for x in others for got in [main(ROWS, said=answer(x))])),
+        ('the same, and G3a is one short: the table says that G1 failed', lambda: (lambda got: unverified(got, 'G3a: 107 counted', on_one_map) and '\nG1  1024 maps, small field: FAILED\n' in got[1])(main(ROWS, said=answer(one_less), yardstick=lambda ab: (ab[0][1:], ab[1])))),
         ('the same on two maps: the first one is named', lambda: unverified(main(ROWS, said=[(good[0][0], None)] + answer(one_less)[1:]), f"G1: a walk differs from pilot.run on 2 maps, such as ('scattered', {BASE})")),
+        ('a walk is missing and pilot.run has no answer either: G1 does not agree', lambda: unverified(main(ROWS[1:], said=[(good[0][0], dict.fromkeys(PILOT))] + good[1:]), 'walks: 1 registered but left out', f"G1: a walk differs from pilot.run on 1 maps, such as ('scattered', {BASE})")),
         ('R2: an answer of G1 that is no set of numbers: unverified', lambda: all(unverified(main(ROWS, said=answer(x)), on_one_map) for x in (False, True, (False,), float('nan'), None, {}))),
-        ('G1 with one map twice: unverified', lambda: unverified(main(ROWS, said=good[:-1] + good[:1]), 'G1: 1 registered but left out', 'G1: 1 made twice')),
+        ('G1 with one map twice: unverified', lambda: unverified(main(ROWS, said=good[:-1] + good[:1]), f"G1: 1 registered but left out, such as ('patches', {BASE + 511})", f"G1: 1 made twice or not registered, such as ('scattered', {BASE})")),
         ('one map or one comparison too few or too many: unverified', lambda: all(unverified(got, reason) for got, reason in (
             (main(ROWS, said=good[1:]), 'G1: 1023 counted'), (main(ROWS, said=good + good[:1]), 'G1: 1025 counted'),
             (main(ROWS, yardstick=lambda ab: (ab[0][1:], ab[1])), 'G3a: 107 counted'), (main(ROWS, yardstick=lambda ab: (ab[0] + ab[0][:1], ab[1])), 'G3a: 109 counted'),
@@ -292,8 +323,10 @@ def tests(text):
         ('G3 just beyond its limits: unverified', lambda: unverified(main(ROWS, yardstick=one_value(0, 4.0001)), 'G3a: Personal, small field, scattered, slips 0 lies 4.00') and unverified(main(ROWS, yardstick=one_value(1, 4.0)), 'G3b: Follow, small field, patches, slips 0 lies only 4.00')),
         ('a value of G3a that is no distance: unverified', lambda: all(unverified(main(ROWS, yardstick=one_value(0, x)), reason) for x, reason in ((True, 'G3a: Personal, small field, scattered, slips 0 lies 1.00'), (float('nan'), 'G3a: Personal, small field, scattered, slips 0 lies nan'), (-1.0, 'G3a: Personal, small field, scattered, slips 0 lies -1.00'), (None, 'TypeError: '), ('1.0', 'ValueError: ')))),
         ('a value of G3b that is no distance: unverified', lambda: all(unverified(main(ROWS, yardstick=one_value(1, x)), reason) for x, reason in ((True, 'G3b: Follow, small field, patches, slips 0 lies only 1.00'), (float('nan'), 'G3b: Follow, small field, patches, slips 0 lies only nan'), (float('inf'), 'G3b: Follow, small field, patches, slips 0 lies only inf'), (None, 'TypeError: '), ('9.0', 'ValueError: ')))),
-        ('a prediction without a plain yes or no: unverified', lambda: all(unverified(main(ROWS, judge=lambda outcome: {**outcome, 'P1': x}), 'TypeError: P1 is neither held nor refuted') for x in ((False,), None, 1))),
+        ('a prediction without a plain yes or no: unverified', lambda: all(unverified(main(ROWS, judge=lambda outcome: {**outcome, q: x}), f'TypeError: {q} is neither held nor refuted: {x}\n') for q, x in [('P1', None), ('P1', 1)] + [(f'P{i}', (False,)) for i in range(1, 11)])),
         ('one, six or seven reasons: up to six are printed, the rest is counted', lambda: all(unverified(got) and got[1].count('standard errors from its share') == min(n, 6) and re.findall('and .* more', got[1]) == ['and 1 more'] * (n == 7) for n in (1, 6, 7) for got in [main(ROWS, yardstick=one_value(0, 9.0, range(n)))])),
+        ('if every single comparison of G3 and every map of G1 is off, every single one is named or counted', lambda: (lambda why: [sum(x.startswith(f'{q}: ') and x.endswith(end) for x in set(why)) for q, end in (('G3a', ' standard errors from its share'), ('G3b', ' standard errors above its share'))] == [108, 27]
+            and len(why) == 136 and why[0] == f"G1: a walk differs from pilot.run on 1024 maps, such as ('scattered', {BASE})")(m.failures(ROWS, [(name, None) for name, _ in good], True, *([(-9.0, name) for _, name in part] for part in right['yardstick'](ROWS))))),
         ('the words for half of the walkers lost', lambda: unverified(main(ROWS, yardstick=one_value(0, 9.0, [30])), 'G3a: Personal, small field, scattered, half lost lies 9.00')),
         ('one walk left out, or one twice: unverified, and no tables', lambda: all(unverified(got, reason) and no_table(got) for got, reason in ((main(ROWS[:-1], said=good), 'walks: 1 registered but left out'), (main(ROWS + ROWS[-1:], said=good), 'walks: 1 made twice')))),
         ('1 slip left out, 0 slips twice: unverified', lambda: unverified(main(CONDITION_TWICE), 'walks: 512 registered but left out', 'walks: 512 made twice', 'G3a: 12 registered but left out', 'G3b: 3 registered but left out')),
@@ -302,8 +335,26 @@ def tests(text):
         ('R3: G3a or G3b empty: unverified', lambda: all(unverified(main(ROWS, yardstick=cut), *reasons) for cut, *reasons in ((lambda ab: ([], ab[1]), no_a), (lambda ab: (ab[0], []), no_b), (lambda ab: ([], []), no_a, no_b)))),
         ('R4: G1, G2, G3 or the judging raises an error: unverified', lambda: all(unverified(got, 'ArithmeticError: on purpose') for got in (main(ROWS, exact=fails), main(ROWS, study=fails), main(ROWS, yardstick=fails), main(ROWS, totals=fails), main(ROWS, judge=fails))) and unverified(main(None, said=[]), 'TypeError: ')),
         ('--save writes the walks to their place, and only then', lambda: folder == RESULTS and saves('--save') == saves('--save') == RAW.encode() and saves() is None and saves('--save', '--sabotage', 'finds') is None),
+        ('the best marks rule is picked for every condition by itself', lambda: re.findall(r'small scattered slips \d +(\S+ minus \S+)', quiet_text(lambda: m.margins(AVOID_FIRST))) == ['Plan minus Spread', 'Spread minus Plan', 'Plan minus Spread', 'Plan+position minus Avoid']),
+        ('the best marks rule: every walk counts, and counts once', lambda: [re.search(r'small scattered slips 0 +(\S+ minus \S+)', quiet_text(lambda: m.margins(avoid_ahead_by(x))))[1] for x in (1, -1)] == ['Plan minus Avoid', 'Plan minus Spread']),
         ('every number of the stored output as calculated separately', output_is_right),
     ]
+
+
+def tests_of_g2():
+    """G2 is SWARM-PLAN-001's own function and only says yes or no. Does it look at every map, and can it say no?"""
+    maps = set(combinations(range(25), 3))
+
+    def g2(more_for=None):
+        """The answer of G2, and which maps each rule was sent to with which draws. more_for: this one walk finds one target more."""
+        one, asked = load(TEXT).one, {}; walk = one.walk
+
+        def spy(field, targets, lot, rule, slip=None, stop=None):
+            here = asked.setdefault((rule, lot[0][0]), Counter()); name = tuple(sorted(targets)); here[name] += 1; found, visited, early = walk(field, targets, lot, rule, slip, stop)
+            return found + ((rule, name, len(asked)) == more_for), visited, early
+        one.walk = spy; return one.gate2(), asked
+    return [('G2: every rule walks all 2,300 maps once, with four draws', lambda: (lambda yes, asked: yes is True and len(maps) == 2300 and len(asked) == 36 and Counter(rule for rule, _ in asked) == dict.fromkeys(RULES, 4) and all(here == dict.fromkeys(maps, 1) for here in asked.values()))(*g2())),
+            ('G2: says no if the first walk or the very last one finds one target more', lambda: [g2(x)[0] for x in (('Personal', (0, 1, 2), 1), ('Plan+position', (22, 23, 24), 36))] == [False, False])]
 
 
 def failed(text, first=False):
@@ -327,7 +378,8 @@ def failed(text, first=False):
 
 if __name__ == '__main__':
     names, bad = [name for name, _ in tests(TEXT)], failed(TEXT)
+    for name, ask in tests_of_g2():
+        names.append(name); bad += [] if ask() is True else [name]
     for name in names:
         print('  passed ' if not any(b.startswith(name) for b in bad) else '  FAILED ', name)
-    print(f'{len(names) - len(bad)} of {len(names)} tests of run.py passed')
-    raise SystemExit(1 if bad else 0)
+    print(f'{len(names) - len(bad)} of {len(names)} tests passed'); raise SystemExit(1 if bad else 0)

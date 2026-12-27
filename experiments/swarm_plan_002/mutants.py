@@ -14,6 +14,14 @@ MUTANTS = {
     "ChatGPT's 1: larger field, 1 slip left out, 0 slips twice": ("for (name, kind, c), part in places.items():", "for (name, kind, c), part in [(q, places[q]) for f, k, c in PLACES for q in [(f, k, 0 if (f, c) == ('large', 1) else c)]]:"),
     "ChatGPT's 2: G1 asks about the scattered maps twice": (ASKED, "one.pilot.run(one.pilot.world(m, 'uniform'), lot, mode)"),
     "ChatGPT's 3: G1 takes anything that is not empty for a yes": ("if pilot != {", "if not pilot and pilot != {"),
+    # found by tool_mutants.py, no test noticed them until then: the first two by Cosmic Ray, the others by own_changes()
+    'P10: the leader without slips, the others with one': ("(T['large', kind, 1, x] -", "(T['large', kind, 0, x] -"),
+    'a digest that comes later in the alphabet passes': ("(held, digest) == RECORDED", "(held, digest) >= RECORDED"),
+    'G3a: the last comparison is never looked at': ("for x, name in a if not (number(x)", "for x, name in a[:-1] if not (number(x)"),
+    'P10 may be neither held nor refuted': ("for q, answer in outcome.items():\n        if type", "for q, answer in list(outcome.items())[:-1]:\n        if type"),
+    'the table says that G1 is fine if another check failed, too': ('for reason in why) else "every', 'for reason in why[:1]) else "every'),
+    'G1: a missing walk agrees with a missing answer': (".get(rule, 'no walk')", ".get(rule)"),
+    'two numbers with the same map count as two maps': ("seen.add(frozenset(targets))", "seen.add(m)"),
     # G1
     'G1: asks the program itself instead of pilot.run': (ASKED, "one.walk(f, there, lot, rule)"),
     'G1: asks pilot.run about the next map': (ASKED, "one.pilot.run(one.pilot.world(m + 1, one.KINDS[kind]), lot, mode)"),
@@ -43,7 +51,7 @@ MUTANTS = {
     'G3a: Loner is never looked at, Avoid twice': ("points, error = one.off([v[rule][:2]", "rule = 'Avoid' if rule == 'Loner' else rule; points, error = one.off([v[rule][:2]"),
     'G3b: scattered maps are taken in': ("elif rule in USE and kind == 'patches':", "elif rule in USE:"),
     'G3: the larger field is left out': ("in places.items():\n        f =", "in [q for q in places.items() if q[0][0] == 'small']:\n        f ="),
-    # what passes. P10 at 0 slips and the digest that comes later were found by tool_mutants.py, no test noticed them
+    # what passes
     'G2: is never asked': ("g2 = one.gate2()", "g2 = True"),
     'G2: a missing answer passes': ("g2 is not True", "g2 is False"),
     'G3a: limit 5 instead of 4': ("0 <= x <= LIMIT)]", "0 <= x <= LIMIT + 1)]"),
@@ -61,13 +69,11 @@ MUTANTS = {
     # the verdict
     'P10: bar 1 instead of 2 on patches': ("lead('patches', 'Team', 'Plan', 2)", "lead('patches', 'Team', 'Plan', 1)"),
     'P10: judged at 5 slips instead of 1': ("T['large', kind, 1, x] - T['large', kind, 1, y]", "T['large', kind, 5, x] - T['large', kind, 5, y]"),
-    'P10: the leader without slips, the others with one': ("(T['large', kind, 1, x] -", "(T['large', kind, 0, x] -"),
     'P10: one marks rule behind is enough': ("and all(lead('scattered'", "and any(lead('scattered'"),
     'P10: either half is enough': ("'Plan', 2) and all(", "'Plan', 2) or all("),
     'totals: the last map is left out': ("for f, k, _, c, v in rows:\n        for r in one.RULES:", "for f, k, _, c, v in rows[:-1]:\n        for r in one.RULES:"),
     'totals: cells visited instead of targets found': ("+ v[r][0]\n    return T", "+ v[r][1]\n    return T"),
     'the walks are not compared with the record': ("(held, digest) == RECORDED and", "held == RECORDED[0] and"),
-    'a digest that comes later in the alphabet passes': ("(held, digest) == RECORDED", "(held, digest) >= RECORDED"),
     'the digest is copied, not calculated': ("hashlib.sha256(raw.encode()).hexdigest(), ground", "RECORDED[1], ground"),
     'what was done with them is not compared': (" and stood_on == GROUND", ""),
     'its fingerprint is copied, not calculated': ("return hashlib.sha256('\\n'.join(sorted(lines)).encode()).hexdigest()", "return GROUND"),

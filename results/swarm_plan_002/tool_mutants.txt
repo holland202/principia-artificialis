@@ -1,55 +1,66 @@
 run.py sha256 40584822ff2871649cd4cde442d5aa0d7f1984bc6d8b72d037fbb7de2ebff1fa
-test_run.py sha256 aa17959bf22b4f505e77fa21702ba176261cdb2518c036dc78be8538b5b3cfea
-tool_mutants.py sha256 cbc76072d86c92b243b34b749315e3628c3a841751a48977bf116232b8fd7c38
-run.py itself passes all 39 tests
-Cosmic Ray 8.9.0: 211 operators without settings, 1841 changes, 1841 different programs
-noticed 1764, by the first test that fails:
-    736  stored walks: the whole output as stored, exit 0
-    681  self-test: 42 checks
-    121  cannot be loaded
-    107  R1, R5: every name gets its own map, lots, slips, stops and rule
-     27  the ten predictions as written a second time from the registrations, on 461 tables
-     21  no noses: unverified, the whole output as stored
-     18  --save writes the walks to their place, and only then
-     12  no test ends within the time and the memory
-      5  --selftest: exit 0 or 1
-      5  one walk left out, or one twice: unverified, and no tables
-      4  one, six or seven reasons: up to six are printed, the rest is counted
-      4  two maps swapped: not as recorded, whether the digest gets smaller or larger
+test_run.py sha256 0d85d3d6afdc66240e9533cfa0155abf0950d79c3bd7379dc388a02521e1b275
+tool_mutants.py sha256 318270de2be961cdb3c9c8fb81c635bb01edb54e16bc01b79cdff20447bb8f29
+run.py itself passes all 46 tests
+Cosmic Ray 8.9.0: 211 operators without settings, 1841 changes
+own_changes(): 3797 changes, another name 1453, another word 490, element left out 318, element replaced by its neighbour 318, argument left out 228, call replaced by an argument 215, statement left out 136, argument replaced by its neighbour 125, one side of a sum 100, arguments swapped 82, loop without its first 57, loop without its last 57, loop with its first twice, without its last 57, one side of a choice 34, another size 32, condition left out 21, entry left out 20, entry with the value of its neighbour 19, condition always met 10, condition never met 10, filter left out 9, slice left out 6
+5632 different programs
+noticed 5538, by the first test that fails:
+   3615  stored walks: the whole output as stored, exit 0
+    814  self-test: 42 checks
+    541  R1, R5: every name gets its own map, lots, slips, stops and rule
+    177  cannot be loaded
+     71  no noses: unverified, the whole output as stored
+     67  R1, R5: the same without noses
+     54  the ten predictions as written a second time from the registrations, on 461 tables
+     46  --save writes the walks to their place, and only then
+     19  no slips: five predictions fall
+     19  a prediction without a plain yes or no: unverified
+     18  no test ends within the time and the memory
+     15  pilot.run gives one target, one cell or one early target less, or a rule is missing: unverified
+     11  --selftest: exit 0 or 1
+      9  a value of G3a that is no distance: unverified
+      8  exit code when it is started: what main() returns
+      7  one walk left out, or one twice: unverified, and no tables
+      6  the words for half of the walkers lost
+      6  R1, R5: the same with slips ignored
+      5  one, six or seven reasons: up to six are printed, the rest is counted
+      5  two maps swapped: not as recorded, whether the digest gets smaller or larger
+      4  R1: no answer of pilot.run from another map
+      4  R3: G3a or G3b empty: unverified
       3  self-test: fails if that of the first study does, or gives no plain yes
-      3  R1: no answer of pilot.run from another map
-      3  a value of G3a that is no distance: unverified
-      3  exit code when it is started: what main() returns
-      2  comparisons made on other walks: not as recorded
-      2  no slips: five predictions fall
-      1  the words for half of the walkers lost
+      3  comparisons made on other walks: not as recorded
+      2  the best marks rule: every walk counts, and counts once
+      1  G1 with one map twice: unverified
+      1  a walk is missing and pilot.run has no answer either: G1 does not agree
       1  the same on two maps: the first one is named
       1  G2 not exact, or no plain yes: unverified
-      1  R1, R5: the same with slips ignored
-      1  R1, R5: the same without noses
-      1  a prediction without a plain yes or no: unverified
+      1  if every single comparison of G3 and every map of G1 is off, every single one is named or counted
+      1  the best marks rule is picked for every condition by itself
+      1  --sabotage with a word that it does not know: refused, exit 2
+      1  the same, and G3a is one short: the table says that G1 failed
       1  a total one or two targets off: not as recorded, whether the fingerprint gets smaller or larger
-survived 77
+survived 94
 
 60 x Only in selftest(), which the registered run never calls. test_run.py asks the same questions again, without it
   line 106, selftest: pt = lambda x: -(-x * 46080 // 100)  ->  pt = lambda x: -(-x * 46079 // 100)
   line 106, selftest: pt = lambda x: -(-x * 46080 // 100)  ->  pt = lambda x: -(-x * 46081 // 100)
   line 113, selftest: t judge({**t, key: t[key] + 1})['P10']  ->  t judge({**t, key: t[key] + 2})['P10']
-  line 113, selftest: not judge({**t, key: t[key] + 1})['P10']  ->  not judge({**t, key: t[key] | 1})['P10']
-  line 113, selftest: not judge({**t, key: t[key] + 1})['P10']  ->  not judge({**t, key: t[key] ^ 1})['P10']
   line 113, selftest: not judge({**t, key: t[key] + 1})['P10']  ->  not judge({**t, key: t[key] << 1})['P10']
+  line 113, selftest: not judge({**t, key: t[key] + 1})['P10']  ->  not judge({**t, key: t[key] ^ 1})['P10']
+  line 113, selftest: not judge({**t, key: t[key] + 1})['P10']  ->  not judge({**t, key: t[key] | 1})['P10']
   line 114, selftest: three = {rule: (30, 600, 9) for  ->  three = {rule: ( 29, 600, 9) for
   line 114, selftest: three = {rule: (30, 600, 9) for rule in  ->  three = {rule: (30, 600, 10) for rule in
   line 114, selftest: three = {rule: (30, 600, 9) for rule  ->  three = {rule: (30, 601, 9) for rule
   line 117, selftest: a, b = [(4.0, name) for  ->  a, b = [( 3.0, name) for
   line 117, selftest: e in NAMES['G3a'][:-1]] + [(0.0, NAMES['G3a  ->  e in NAMES['G3a'][:-1]] + [( 1.0, NAMES['G3a
   line 117, selftest: (0.0, NAMES['G3a'][-1])], [(4.0001, name) f  ->  (0.0, NAMES['G3a'][-1])], [( 5.0001, name) f
+  line 118, selftest: 1', 'G3a', 'G3b', 'walks')] == [*COUNTS.val  ->  1', 'G3a', 'G3b', 'walks')] <= [*COUNTS.val
   line 118, selftest: 1', 'G3a', 'G3b', 'walks')] == [*COUNTS.val  ->  1', 'G3a', 'G3b', 'walks')] >= [*COUNTS.val
   line 118, selftest: 1', 'G3a', 'G3b', 'walks')] == [*COUNTS.valu  ->  1', 'G3a', 'G3b', 'walks')] is not [*COUNTS.valu
-  line 118, selftest: 1', 'G3a', 'G3b', 'walks')] == [*COUNTS.val  ->  1', 'G3a', 'G3b', 'walks')] <= [*COUNTS.val
+  line 119, selftest: failures(w, g1, True, a, b) == []  ->  failures(w, g1, True, a, b) <= []
   line 119, selftest: failures(w, g1, True, a, b) == []  ->  failures(w, g1, True, a, b) >= []
   line 119, selftest: failures(w, g1, True, a, b) == []  ->  failures(w, g1, True, a, b) is not []
-  line 119, selftest: failures(w, g1, True, a, b) == []  ->  failures(w, g1, True, a, b) <= []
   line 123, selftest: other({**three, "Follow": (31, 600, 9)}), T  ->  other({**three, "Follow": ( 32, 600, 9)}), T
   line 123, selftest: er({**three, "Follow": (31, 600, 9)}), True,  ->  er({**three, "Follow": (31, 599, 9)}), True,
   line 123, selftest: *three, "Follow": (31, 600, 9)}), True, a,  ->  *three, "Follow": (31, 600, 10)}), True, a,
@@ -81,17 +92,26 @@ survived 77
   line 128, selftest: 'G1: False': ((w, other(False), True, a, b  ->  'G1: False': ((w, other(True), True, a, b
   line 129, selftest: 'G1: (False,)': ((w, other((False,)), True, a,  ->  'G1: (False,)': ((w, other((True,)), True, a,
   line 136, selftest: he limit': ((w, g1, True, [(4.0001, a[0][1]  ->  he limit': ((w, g1, True, [( 5.0001, a[0][1]
+  line 146, selftest: fused, ' + name] = len(why) == len(reasons)  ->  fused, ' + name] = len(why) <= len(reasons)
   line 146, selftest: = len(why) == len(reasons) and all(x.startsw  ->  = len(why) == len(reasons) or all(x.startsw
   line 146, selftest: fused, ' + name] = len(why) == len(reasons)  ->  fused, ' + name] = len(why) >= len(reasons)
   line 146, selftest: fused, ' + name] = len(why) == len(reasons)  ->  fused, ' + name] = len(why) is len(reasons)
-  line 146, selftest: fused, ' + name] = len(why) == len(reasons)  ->  fused, ' + name] = len(why) <= len(reasons)
-  line 148, selftest: ted', *wrong, sep='\n  ' if wrong else '')  ->  ted', *wrong, sep='\n  ' if not wrong else '')
   line 148, selftest: nt(f'selftest: {len(checks) - len(wrong)} o  ->  nt(f'selftest: {len(checks) + len(wrong)} o
-  line 148, selftest: nt(f'selftest: {len(checks) - len(wrong)} o  ->  nt(f'selftest: {len(checks) | len(wrong)} o
-  line 148, selftest: nt(f'selftest: {len(checks) - len(wrong)} o  ->  nt(f'selftest: {len(checks) ^ len(wrong)} o
+  line 148, selftest: ted', *wrong, sep='\n  ' if wrong else '')  ->  ted', *wrong, sep='\n  ' if not wrong else '')
   line 148, selftest: nt(f'selftest: {len(checks) - len(wrong)} o  ->  nt(f'selftest: {len(checks) << len(wrong)} o
   line 148, selftest: nt(f'selftest: {len(checks) - len(wrong)} o  ->  nt(f'selftest: {len(checks) >> len(wrong)} o
+  line 148, selftest: nt(f'selftest: {len(checks) - len(wrong)} o  ->  nt(f'selftest: {len(checks) ^ len(wrong)} o
+  line 148, selftest: nt(f'selftest: {len(checks) - len(wrong)} o  ->  nt(f'selftest: {len(checks) | len(wrong)} o
   line 149, selftest: return ok is True and not  ->  return ok == True and not
+
+7 x All names, limits and other settings come out the same, compared one by one
+  line 33, settings: or m in (range(0, 512) if f == 'small' else  ->  or m in (range(0, 512) if f >= 'small' else
+  line 33, settings: or m in (range(0, 512) if f == 'small' else  ->  or m in (range(0, 512) if f is 'small' else
+  line 33, settings: c in PLACES for m in (range(0, 512) if f == '  ->  c in PLACES for m in (range(512) if f == '
+  line 34, settings: , 'patches') for m in range(0, 512)],  ->  , 'patches') for m in range(512)],
+  line 36, settings: place in PLACES if place[1] == 'patches' fo  ->  place in PLACES if place[1] <= 'patches' fo
+  line 36, settings: place in PLACES if place[1] == 'patches' for  ->  place in PLACES if place[1] is 'patches' for
+  line 36, settings: (*place, rule) for place in PLACES if place[1] =  ->  (*place, rule) for place in list(PLACES)[1:] if place[1] =
 
 6 x Both sides are one and the same object if they are equal, so "is" and "==" say the same
   line 64, number: return type(x) is float and isf  ->  return type(x) == float and isf
@@ -101,23 +121,56 @@ survived 77
   line 185, margins: f} {k:9s} {"half lost" if c == L else f"slip  ->  f} {k:9s} {"half lost" if c is L else f"slip
   line 233, registered_run: if type(answer) is not bool:  ->  if type(answer) != bool:
 
-4 x All names, limits and other settings come out the same, compared one by one
-  line 33, constants: or m in (range(0, 512) if f == 'small' else  ->  or m in (range(0, 512) if f >= 'small' else
-  line 33, constants: or m in (range(0, 512) if f == 'small' else  ->  or m in (range(0, 512) if f is 'small' else
-  line 36, constants: place in PLACES if place[1] == 'patches' for  ->  place in PLACES if place[1] is 'patches' for
-  line 36, constants: place in PLACES if place[1] == 'patches' fo  ->  place in PLACES if place[1] <= 'patches' fo
+5 x The last walk is one of the larger field with 5 slips, which is not looked at here. A first walk that comes twice falls into the same place, or zip() cuts it off
+  line 74, failures: lks = {r[:4]: r[4] for r in rows}  ->  lks = {r[:4]: r[4] for r in (lambda x: x[:-1] + x[:1])(list(rows))}
+  line 74, failures: lks = {r[:4]: r[4] for r in rows}  ->  lks = {r[:4]: r[4] for r in list(rows)[:-1]}
+  line 177, margins: [r][0] for n, q, _, x, v in rows if (n, q, x)  ->  [r][0] for n, q, _, x, v in list(rows)[:-1] if (n, q, x)
+  line 186, margins: le][0] for n, i, _, e, v in rows if (n, i, e)  ->  le][0] for n, i, _, e, v in (lambda x: x[:-1] + x[:1])(list(rows)) if (n, i, e)
+  line 186, margins: le][0] for n, i, _, e, v in rows if (n, i, e)  ->  le][0] for n, i, _, e, v in list(rows)[:-1] if (n, i, e)
 
 3 x The bars of P10 are 921.6 and 1,843.2 targets. A lead is a whole number, so it takes 922 and 1,844 either way
+  line 100, judge: - T['large', kind, 1, y]) >= bar * 46080  ->  - T['large', kind, 1, y]) > bar * 46080
   line 100, judge: ', kind, 1, y]) >= bar * 46080  ->  ', kind, 1, y]) >= bar * 46079
   line 100, judge: , kind, 1, y]) >= bar * 46080  ->  , kind, 1, y]) >= bar * 46081
-  line 100, judge: - T['large', kind, 1, y]) >= bar * 46080  ->  - T['large', kind, 1, y]) > bar * 46080
 
 2 x There are only two fields and two kinds of map, and for both the comparison comes out the same
   line 52, yardstick: elif rule in USE and kind == 'patches':  ->  elif rule in USE and kind <= 'patches':
   line 163, study: if name == 'small':  ->  if name >= 'small':
 
 2 x The same map numbers: BASE and 600 have no binary digit in common
-  line 160, study: for m in range(BASE + first, BASE +  ->  for m in range(BASE | first, BASE +
   line 160, study: for m in range(BASE + first, BASE +  ->  for m in range(BASE ^ first, BASE +
+  line 160, study: for m in range(BASE + first, BASE +  ->  for m in range(BASE | first, BASE +
+
+2 x A bar of 0 and no bar are both printed as "above 0"
+  line 182, margins: large', p, 0, 'Plan', None, 0), ('P9', 'lar  ->  large', p, 0, 'Plan', None, None), ('P9', 'lar
+  line 182, margins: large', s, 0, 'Plan', None, 0), ('P9', 'lar  ->  large', s, 0, 'Plan', None, None), ('P9', 'lar
+
+2 x The largest value of G3a and the smallest of G3b occur only once, so the name behind the value never decides
+  line 223, registered_run: far, near = max(away, key=lambda x: x[0]), min(above,  ->  far, near = max(away), min(above,
+  line 223, registered_run: y=lambda x: x[0]), min(above, key=lambda x: x[0])  ->  y=lambda x: x[0]), min(above)
+
+1 x A rule that does not ignore finds uses them, so the branch above has already sorted this out
+  line 52, yardstick: elif rule in USE and kind == 'patches':  ->  elif ((kind == 'patches')):
+
+1 x Any word that is no set of numbers will do for a missing walk
+  line 75, failures: kind, m, 0), {}).get(rule, 'no walk') for rule in  ->  kind, m, 0), {}).get(rule, rule) for rule in
+
+1 x Only the words of --help
+  line 199, main: --save', action='store_true', help='write raw.csv')  ->  --save', action='store_true')
+
+1 x Every system but Windows ends its lines this way anyway
+  line 216, registered_run: / 'raw.csv').write_text(raw, newline='\n')  ->  / 'raw.csv').write_text(raw)
+
+1 x ground() sorts everything first
+  line 231, registered_run: ode()).hexdigest(), ground(away, above, T)  ->  ode()).hexdigest(), ground(above, away, T)
+
+What the reasons rest on:
+  True: the extremes of G3 occur once
+  True: the last walk is on the larger field, with 5 slips
+  True: zip() gets 512 walks without slips from every other list
+  True: every rule either ignores finds or uses them
+  True: there are two fields and two kinds of map
+  True: BASE and 600 have no binary digit in common
+  True: the bars of P10 take 922 and 1,844 targets either way
 
 Without a reason: 0

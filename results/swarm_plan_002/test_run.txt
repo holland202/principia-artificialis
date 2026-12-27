@@ -9,15 +9,19 @@
   passed  R1, R5: the same with slips ignored
   passed  R1, R5: the same without noses
   passed  R1: no answer of pilot.run from another map
+  passed  two numbers with the same map count as one map
   passed  no noses: unverified, the whole output as stored
   passed  no noses, compared with what pilot.run says: G1 notices it too
   passed  no slips: five predictions fall
+  passed  --sabotage with a word that it does not know: refused, exit 2
   passed  one target or one cell more: not as recorded
   passed  two maps swapped: not as recorded, whether the digest gets smaller or larger
   passed  comparisons made on other walks: not as recorded
   passed  a total one or two targets off: not as recorded, whether the fingerprint gets smaller or larger
   passed  pilot.run gives one target, one cell or one early target less, or a rule is missing: unverified
+  passed  the same, and G3a is one short: the table says that G1 failed
   passed  the same on two maps: the first one is named
+  passed  a walk is missing and pilot.run has no answer either: G1 does not agree
   passed  R2: an answer of G1 that is no set of numbers: unverified
   passed  G1 with one map twice: unverified
   passed  one map or one comparison too few or too many: unverified
@@ -28,6 +32,7 @@
   passed  a value of G3b that is no distance: unverified
   passed  a prediction without a plain yes or no: unverified
   passed  one, six or seven reasons: up to six are printed, the rest is counted
+  passed  if every single comparison of G3 and every map of G1 is off, every single one is named or counted
   passed  the words for half of the walkers lost
   passed  one walk left out, or one twice: unverified, and no tables
   passed  1 slip left out, 0 slips twice: unverified
@@ -36,5 +41,9 @@
   passed  R3: G3a or G3b empty: unverified
   passed  R4: G1, G2, G3 or the judging raises an error: unverified
   passed  --save writes the walks to their place, and only then
+  passed  the best marks rule is picked for every condition by itself
+  passed  the best marks rule: every walk counts, and counts once
   passed  every number of the stored output as calculated separately
-39 of 39 tests of run.py passed
+  passed  G2: every rule walks all 2,300 maps once, with four draws
+  passed  G2: says no if the first walk or the very last one finds one target more
+48 of 48 tests passed
