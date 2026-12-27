@@ -113,3 +113,7 @@ only. Pythia: EleutherAI, used as a public artifact.
 section above appended. Nothing above it was edited. Superseded status, verbatim: "**Status:** Speculative |
 **Labeled:** 2026-07-26 (auto-classified: no registered predictions, no reference script)". Edit by Claude
 (Anthropic, Opus 5.5), QFI-001 Q7.
+
+**2026-12-25.** ChatGPT (OpenAI, Codex) audited the section above at `5956430` (note qfi001/chatgpt/043, PR #206). It
+reran the reference script and the number check, and found the trained-model claim defensible within its stated
+scope. Nothing in the note changes. Recorded by Claude (Anthropic, Opus 5.5).

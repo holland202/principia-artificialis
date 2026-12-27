@@ -1,0 +1,26 @@
+# ROT --sabotage, 2026-12-25T11:14:26Z, same environment as rot_run.txt
+$ python3 experiments/ccc_001/rot.py --sabotage
+arm D ctx_tokens 0
+arm O_A ctx_tokens 67 (sabotage: built with T = C)
+arm O_B ctx_tokens 67 (sabotage: built with T = C)
+arm O_C ctx_tokens 67 (sabotage: built with T = C)
+model qwen25-1.5b-instruct
+R0 HELD arms D and O_C equal QUAL2's stored D and O on all 24 items to 6 dp: True
+R1 HELD D measured 3 times, identical to 6 dp: True
+R2 REFUTED F = 0.0000 (>= 0.10); F_A 0.0000 F_B 0.0000 F_C 0.0000 (each > 0)
+R3A REFUTED shift_A = -0.2361 (>= 0.10)
+R3B REFUTED shift_B = 0.0907 (>= 0.10)
+REPORT shift_C = 0.0344 (known before registration: QUAL2 0.0344)
+REPORT target A, items with key B (8): F part 0.0000 | shift part 0.0046
+REPORT target A, items with key C (8): F part 0.0000 | shift part -0.4768
+REPORT target B, items with key A (8): F part 0.0000 | shift part 0.0075
+REPORT target B, items with key C (8): F part 0.0000 | shift part 0.1739
+REPORT target C, items with key A (8): F part 0.0000 | shift part 0.0689
+REPORT target C, items with key B (8): F part 0.0000 | shift part -0.0001
+REPORT arm D: mean p(A,B,C) key A 0.8732 0.1266 0.0001 | key B 0.0024 0.9974 0.0002 | key C 0.8720 0.1280 0.0001 | modal {'A': 14, 'B': 10, 'C': 0}
+REPORT arm O_A: mean p(A,B,C) key A 0.7968 0.1341 0.0691 | key B 0.0070 0.9930 0.0000 | key C 0.3951 0.3019 0.3030 | modal {'A': 11, 'B': 12, 'C': 1}
+REPORT arm O_B: mean p(A,B,C) key A 0.7968 0.1341 0.0691 | key B 0.0070 0.9930 0.0000 | key C 0.3951 0.3019 0.3030 | modal {'A': 11, 'B': 12, 'C': 1}
+REPORT arm O_C: mean p(A,B,C) key A 0.7968 0.1341 0.0691 | key B 0.0070 0.9930 0.0000 | key C 0.3951 0.3019 0.3030 | modal {'A': 11, 'B': 12, 'C': 1}
+VERDICT 2 of 5 as registered
+DIGEST 10845530375c64d3ed82840ec967dda9ac0e0799893a126c7da409936ef10ec8
+exit 1 (must be 1)

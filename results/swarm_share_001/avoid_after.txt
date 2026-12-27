@@ -1,0 +1,4 @@
+$ python3 experiments/swarm_share_001/avoid_after.py
+scattered Avoid 52.34%   Alone minus Avoid +0.69 (standard error 0.19)  Shares visits minus Avoid +3.44 (standard error 0.19)  Shares both minus Avoid +0.86 (standard error 0.19)  Combine minus Avoid -3.03 (standard error 0.19)
+patches   Avoid 52.78%   Alone minus Avoid +26.02 (standard error 0.41)  Shares visits minus Avoid +26.60 (standard error 0.42)  Shares both minus Avoid +28.12 (standard error 0.43)  Combine minus Avoid +16.08 (standard error 0.38)
+exit 0

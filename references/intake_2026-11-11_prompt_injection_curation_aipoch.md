@@ -109,3 +109,71 @@ Review, re-check against pinned git tags, and this correction: Claude
 Human validation: not performed. Human review level: direction only — the
 owner had not read this note at commit time. Human responsibility: Chad
 Holland. Nothing here is independent validation of either item.
+
+## Update 2026-12-25: post-merge re-check of the live sources (C-EXT)
+
+Both sources are live pages, last checked here on 2026-11-11, so they were fetched again (C-EXT, live
+sources; that rule was adopted on 2026-12-12, after this note merged). Nothing above this section is edited.
+[`recheck.py`](intake_2026-11-11_recheck_2026-12-25/recheck.py) met 71/71 expectations and exited 0
+([output](intake_2026-11-11_recheck_2026-12-25/recheck_output.txt)). With `--sabotage`, which flips one
+negative control, it met 70/71 and exited 1
+([output](intake_2026-11-11_recheck_2026-12-25/recheck_sabotage_output.txt)). The pinned `vacuity_lint`
+found nothing vacuous in it ([output](intake_2026-11-11_recheck_2026-12-25/vacuity_lint_output.txt)).
+
+**What failed (M8).**
+
+- **The scan this note corrects is not in the record.** When this note merged, C-EXT already required
+  outside text, AI-generated summaries included, to be kept verbatim with the sha256 of the text received.
+  The intakes on either side did that ([2026-11-07 scan](../docs/external/chatgpt_research_scan_2026-11-07.md),
+  PR #126; [2026-11-13 scan](../docs/external/chatgpt_research_scan_2026-11-13.txt), PR #134). This one did
+  not, so the "Correction to the scan as received" above quotes a text no reader can check. It was not found
+  in the repository files or in the issues and pull requests of that week, and could not be recovered in
+  this session.
+- **PR #133's description kept the verdict this note withdrew.** It still says the scan's "v1.2.1" and
+  "CORE-Bench-Hard 36/37" were NOT CONFIRMED, and quotes a sentence that is in the `v1.0.6` README, not the
+  `v1.2.1` one. The merged file and the review comment on the PR were right; the PR page was not. A dated
+  correction now leads that description, with the original kept verbatim below it.
+- **Item 1 states one comparison more broadly than its source.** Above: J-Lens classifiers had "worse raw
+  classification accuracy than the linear probes". The article compares them with "three trained probes"
+  (logistic regression, a linear SVM and a two-layer neural network, so not all linear), and its caption
+  excepts one benchmark: "across the other benchmarks (apart from InjecAgent)". The inversion the note calls
+  interesting stands; its scope is narrower than written.
+
+**Item 1, re-checked.** The five claims above labelled "checked by the drafting session only" are each
+supported by sentences found in the live article (expectations H03–H26 in the output): the setup (Rank 16,
+alpha 32, Qwen2.5-7B-Instruct, eight named methods, 256 pairs from FIPI); the lowest attack success rate
+"across 6 benchmarks" for the LLMail-fitted J-Lens selection, and the probes' better accuracy; "lower ASR
+does not equate to 100% task completion" and the single-token repetition; "although one is FIPI's unseen
+data itself"; and the privacy reason for withholding the dataset. The page's metadata gives `datePublished`
+2026-11-09T05:34:19Z and `dateModified` 2026-11-30T19:45:32Z, so this is a later revision than the drafter
+read. No copy of the earlier revision was kept, so whether it said the same is not checked.
+
+In the code repository, `main` is still `c9ecf76`, and no surface checked carries a licence: no LICENSE,
+LICENCE, COPYING or NOTICE file among its 78 files, no licence wording in `README.md` or `pyproject.toml`,
+no SPDX header in any file, and none in the article. The commit behind the tag that the README's weights
+download uses (`jlens-qwen25-7b-v1`, `652cb25`) has no licence file either; the release's zip was not
+opened. The setup figures are also in the repository at `c9ecf76`: "8 ways of selecting training data from
+FIPI", "fine-tune Qwen2.5-7B-Instruct on 256 pairs", and `"rank": 16`, `"alpha": 32`,
+`"selected_pairs": 256` in `scripts/curation/configs/config_qwen7b.json`.
+
+**Item 2, re-checked.** The tags have not moved (`v1.0.6` → `a6c6540`, `v1.2.1` → `a18fd48`), and every
+quote above is still found at `v1.2.1`. The README changed two days after this note. At tag `v1.2.2`
+(`dfb7b59`, committed 2026-11-13) the figure reads "**36/37** tasks correct (97.30%, including retests)",
+the same result; "Received verification records describe the sender’s checks, not a rerun on this
+computer." is gone, and by `v1.4.7` the README says only "Verification records describe the sender’s
+checks."; and a new caveat says the scores "were not rerun for this release." The `docs/known-limitations.md`
+sentence is still present at `v1.4.7` (`e7efccf`, committed 2026-12-22), the newest release tag on
+2026-12-25. Quoting the earlier wording needs `v1.2.1`: the advice above to cite the tag, not the page, held.
+
+**What this does not establish.** This is a same-vendor re-check: a Claude session checking a Claude
+session's note (M10, C-INDEP), with expectations written after an exploratory pass in the same session
+(C-EXPLORE). It reproduces nothing in either item. It shows only that the sources say what the note says
+they say, as of 2026-12-25.
+
+**Doors (M15).** An independent check of the Item 1 article claims and the AIPOCH pins by someone other
+than Claude, from the sources and before reading this update. The 2026-11-11 scan text, kept verbatim with
+its sha256, if a copy exists.
+
+Provenance (M13): Claude (Anthropic, Opus 5.5), on the owner's direction, 2026-12-25 → human validation:
+not performed → human editing/curation: direction only → human responsibility: Chad Holland. Review level:
+direction only.

@@ -1,0 +1,5 @@
+$ python3 experiments/swarm_plan_001/check_swarm_002.py
+this engine gives 600 of 600 rows of SWARM-001 exactly
+SWARM-002: 2560 of 2560 rows agree in all three numbers
+P1 +1909 (bar +410)  P2 -124 (bar -204)  P3 -1236 against combine (bar +205): HELD HELD REFUTED
+exit 0

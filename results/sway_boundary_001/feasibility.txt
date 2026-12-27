@@ -1,0 +1,25 @@
+$ python experiments/sway_boundary_001/feasibility.py
+results files on main at 7201267: 71; {'names the commit': 59, 'links the file': 5, 'names none': 7}
+the registration came before the results: {'before': 63, 'not before': 1}
+   docs/PA-AGCR-001_PREFLIGHT_RESULTS.md (not before)
+studies with outputs in a folder of their own: 26; with outputs there from before the registration (a folder-level check would alarm): 5
+   experiments/ccc_001/ROT_RESULTS.md: 1 of 1 output files are older
+   experiments/qfi_001/A17_RESULTS.md: 3 of 5 output files are older
+   experiments/qfi_001/Q3_RESULTS.md: 2 of 5 output files are older
+   experiments/qfi_001/Q5_RESULTS.md: 2 of 5 output files are older
+   experiments/qfi_001/Q6_RESULTS.md: 2 of 5 output files are older
+registration files: 46; changed by a later commit: 5
+   docs/PA-AGCR-001_PREREG.md: 1 later commits, 0 of them call themselves an amendment, deviation or correction
+   docs/PA-COVERUP-001_PREREG.md: 4 later commits, 4 of them call themselves an amendment, deviation or correction
+   docs/PA-COVERUP-002_PREREG.md: 3 later commits, 3 of them call themselves an amendment, deviation or correction
+   docs/PA-REPLAY-001_PREREG.md: 3 later commits, 3 of them call themselves an amendment, deviation or correction
+   experiments/qfi_001/Q1_PREREG.md: 4 later commits, 4 of them call themselves an amendment, deviation or correction
+results files that name no registration this script can find: 7
+   docs/KERNEL-BOARD-001_RESULTS.md
+   experiments/cst_001/SOURCE_TRACE_RESULTS.md
+   experiments/mcg001/release_gate/RESULTS.md
+   experiments/qfi_001/D1_RESULTS.md
+   experiments/qfi_001/Q5_D1_REPLAY_RESULTS.md
+   results/memauth_001/P9_CLAUDE_RESULTS.md
+   results/tiny_engine/device_s25/RESULTS_S25_2026-11-20.md
+exit 0

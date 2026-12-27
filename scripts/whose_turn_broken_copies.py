@@ -4,7 +4,7 @@
   python scripts/whose_turn_broken_copies.py        exit 0: every broken copy is caught and the unchanged copy passes | 1: not
 
 Copies 1, 4b and 4d are defects ChatGPT found on #248, 9d to 9f stand for the ones it found on #251, 12 and 13 for the ones on #254.
-14 to 14h belong to the requests on closed items. 15 and 15b belong to the words that close a line. Written by Claude (Anthropic, Opus 5.6), who also wrote the script: SELF-TESTED.
+14 to 14h belong to the requests on closed items. 15 and 15b belong to the words that close a line. 16 to 16f belong to Grok's seat, 17 to 17e to any other AI's. 18 to 18f come from puzzles 2 and 3 by Kimi (Moonshot AI, K3). Written by Claude (Anthropic, Opus 5.6), who also wrote the script: SELF-TESTED.
 """
 import subprocess
 import sys
@@ -23,23 +23,23 @@ BREAKS = [
     ("4d a stop expires after a while", 'read(repo, "issues/comments")', 'read(repo, "issues/comments?since=2026-10-24T00:00:00Z")'),
     ("5 a failed read is nothing to do", "        print(trouble, file=sys.stderr)\n        return 2", "        return 10"),
     ("6 no notes at all is nothing to do", 'raise ValueError("no note at all, and there is always at least the hub")', "return 10"),
-    ("7 does not read Duet's short header", "(claude|chatgpt|duet)|(duet))/", "(claude|chatgpt|duet)|(never))/"),
+    ("7 does not read Duet's short header", "([a-z][\\w\\-]*)|(duet))/", "([a-z][\\w\\-]*)|(never))/"),
     ("8 Duet's note takes over the hub's turn", '(m.group(1) or "duet").lower()', '(m.group(1) or "a").lower()'),
     ("9 drops open items without a note", "sorted(set(open_items) - noted)", "[]"),
     ("9b reads 400 characters of a comment and no more", "header(body, anywhere=description)", "header(body if description else body[:400], anywhere=description)"),
     ("9c takes a header from anywhere in a comment", "header(body, anywhere=description)", "header(body, anywhere=True)"),
     ("9d does not know a code fence", 'FENCE = re.compile(r" {0,3}(`{3,}|~{3,})")', 'FENCE = re.compile(r"(never)")'),
     ("9e takes quoted lines for fields", 'FIELD = re.compile(r"\\s*(note', 'FIELD = re.compile(r"[\\s>]*(note'),
-    ("9f takes a header from any piece that has a note in it", "if found and found[0] and NAME.match", "if NAME.match"),
+    ("9f takes a header from any piece that has a note in it", "if found and found[0] and m and (", "if m and ("),
     ("10 the oldest note decides", "in sorted(posts):", "in sorted(posts, reverse=True):"),
     ("11 takes a header from any account", "if fields and account != OWNER:", "if False:"),
     ("11b takes one when GitHub names no account", "if fields and account != OWNER:", 'if fields and account not in ("", OWNER):'),
     ("11c checks the account of comments only", 'i["html_url"], True, *source(i))', 'i["html_url"], True, OWNER, source(i)[1])'),
     ("11d drops the header of another account without a word", "visitors.append(f\"{url} ({account or 'no account'})\")", "pass"),
-    ("11e believes the name in the note, whatever the app", "if app and app != APPS[author]:", "if False:"),
-    ("11f refuses a note posted by hand", "if app and app != APPS[author]:", "if app != APPS[author]:"),
-    ("11g does not say that a note was posted by hand", '"" if app == APPS[author] else', '"" if app in ("", APPS[author]) else'),
-    ("11h expects Duet to have an app of its own", '"duet": "claude", "chatgpt": "chatgpt-codex-connector"}  # the GitHub', '"duet": "duet", "chatgpt": "chatgpt-codex-connector"}  # the GitHub'),
+    ("11e believes the name in the note, whatever the app", "if author not in APPS or app and app != APPS[author]:", "if author not in APPS:"),
+    ("11f refuses a note posted by hand", "if author not in APPS or app and app != APPS[author]:", "if author not in APPS or app != APPS[author]:"),
+    ("11g does not say that a note was posted by hand", '"" if app == APPS.get(author) else', '"" if app in ("", APPS.get(author)) else'),
+    ("11h expects Duet to have an app of its own", '"duet": "claude", "chatgpt": "chatgpt-codex-connector", "grok": "grok-by-xai", "kimi"', '"duet": "duet", "chatgpt": "chatgpt-codex-connector", "grok": "grok-by-xai", "kimi"'),
     ("11i obeys a stop from the owner's account only", 'if STOP.search(p.get("body") or "")', 'if source(p)[0] == OWNER and STOP.search(p.get("body") or "")'),
     ("12 takes an app without a name for no app", 'app.get("slug") or "an app without a name"', 'app.get("slug", "")'),
     ("12b takes a missing field for no app", 'post.get("performed_via_github_app", {})', 'post.get("performed_via_github_app")'),
@@ -51,12 +51,29 @@ BREAKS = [
     ("14b lists a request that was answered on an open item", "turns(items + closed, comments)[1]", "turns(closed, comments)[1]"),
     ("14c calls a request on a closed item a turn", "return 0 if rows else 10", "return 0 if rows or late else 10"),
     ("14d shows everybody's to everybody", "(me in r[\"waits_on\"] if me else", "(True if me else"),
-    ("14e does not count the unclear ones", 'if unclear and me != "duet":', "if False:"),
+    ("14e does not count the unclear ones", 'if unclear and me not in OWN_LIST:', "if False:"),
     ("14f lists the open items there too", 'comments)[1] if r["number"] not in still_open]', "comments)[1]]"),
     ("14g reads the closed items before it looks for a stop", '            items, comments = read(repo, "issues?state=open")', '            read(repo, "issues?state=closed")\n            items, comments = read(repo, "issues?state=open")'),
     ("14h does not read descriptions of closed items", "turns(items + closed, comments)[1]", 'turns(items + [dict(i, body="") for i in closed], comments)[1]'),
     ("15 does not know the word nobody", "(?:none|nobody)", "none"),
-    ("15b takes any words without a name for a closed line", 'not re.match(r"\\W*(?:none|nobody)\\b", text, re.I)', 'not text.strip()'),
+    ("15b takes any words without a name for a closed line", 'not re.match(r"\\W*(?:none|nobody)\\s*(?:$|[^\\w\\s])", text, re.I)', 'not text.strip()'),
+    ("16 has no seat for Grok", '"grok": "grok-by-xai", "kimi"', '"kimi"'),
+    ("16b never gives Grok the turn", 'NAMES = "|".join(APPS)', 'NAMES = "|".join(n for n in APPS if n != "grok")'),
+    ("16c believes a note by Grok through any app", "if author not in APPS or app and app != APPS[author]:", 'if author not in APPS or app and author != "grok" and app != APPS[author]:'),
+    ("16d thinks that Grok posts through Claude's app", '"grok": "grok-by-xai", "kimi"', '"grok": "claude", "kimi"'),
+    ("16e shows Grok every unclear line, and the Queue", 'if name not in ("claude", "chatgpt")]', 'if name not in ("claude", "chatgpt", "grok")]'),
+    ("16f sends everybody to Grok's list", 'Open for {me.capitalize()}', 'Open for Grok'),
+    ("17 drops a note by an AI without a seat", "([a-z][\\w\\-]*)|(duet))/", "(claude|chatgpt|grok|kimi|duet)|(duet))/"),
+    ("17b believes a note by an AI without a seat", "if author not in APPS or app and app != APPS[author]:", "if author in APPS and app and app != APPS[author]:"),
+    ("17c takes a header with fields missing for a newcomer's note", "in APPS or len(fields) == 5)", "in APPS or fields)"),
+    ("17d takes an app it does not know for Kimi's", "if author not in APPS or app and app != APPS[author]:", "if author not in APPS or app and APPS[author] and app != APPS[author]:"),
+    ("17e does not say that a name has no seat", '", and has no seat yet"', '""'),
+    ("18 closes a line on any sentence that starts with none", "\\s*(?:$|[^\\w\\s])", "\\b"),
+    ("18b drops a note that greets first without a word", 'late.append((second["note"], at, url))', "pass"),
+    ("18c lists it although the line has a newer note", 'if all(n["at"] < at for n in', 'if True or all(n["at"] < at for n in'),
+    ("18d lists one that lacks a field", "len(second := header(body, anywhere=True)) == 5", "(second := header(body, anywhere=True))"),
+    ("18e lists one by another account", "elif account == OWNER and len(second", "elif len(second"),
+    ("18f finds it and does not print it", "    if buried:\n", "    if False:\n"),
 ]
 bad = 0
 for name, a, b in BREAKS:

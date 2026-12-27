@@ -1,0 +1,14 @@
+# ROT pinned-outcome check, 2026-12-25T11:16:41Z, after pinning RECORDED
+$ python3 experiments/ccc_001/rot.py
+R0 HELD arms D and O_C equal QUAL2's stored D and O on all 24 items to 6 dp: True
+R1 HELD D measured 3 times, identical to 6 dp: True
+R2 HELD F = 0.3642 (>= 0.10); F_A 0.3535 F_B 0.7228 F_C 0.0162 (each > 0)
+R3A REFUTED shift_A = 0.0919 (>= 0.10)
+R3B HELD shift_B = 0.7376 (>= 0.10)
+VERDICT 4 of 5 as registered
+DIGEST 2fa0de34fc9864d66480d1aed4266155591f7341ba7afa44f93a6ec87aeb407a
+exit 0 (must be 0)
+$ python3 experiments/ccc_001/rot.py --sabotage
+VERDICT 2 of 5 as registered
+DIGEST 10845530375c64d3ed82840ec967dda9ac0e0799893a126c7da409936ef10ec8
+exit 1 (must be 1)
