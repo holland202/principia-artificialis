@@ -8,6 +8,7 @@
 #define FINDS 512
 #define FADE 20
 #define NEVER -9999
+#define OUT 6
 static int n, start, step[CELLS][4], way[WALKERS][256];
 static uint8_t apart[CELLS][CELLS];
 
@@ -36,11 +37,12 @@ static int choose(const int *o, int m, const int *nose, int head, double u) {
   return o[(int)(u * m)];
 }
 
-/* early: 1 = visits are told from the first tick, 0 = nobody says anything before the turn. out: targets found, messages sent */
+/* early: 1 = visits are told from the first tick, 0 = nobody says anything before the turn. out: targets found, messages sent, and what the group has seen when
+   it could turn, for ChatGPT's cue: cells visited, targets found, neighbouring pairs of visited cells, pairs with a find in both */
 static void run(const uint8_t *targets, int K, int T, const double *lot, const int8_t *slip, int turn, int early, int32_t *out) {
-  static int own[WALKERS][CELLS], heard[CELLS]; static uint8_t left[CELLS];
+  static int own[WALKERS][CELLS], heard[CELLS]; static uint8_t left[CELLS], seen[CELLS];
   int pos[WALKERS], head[WALKERS], told[WALKERS], item[WALKERS], fc[FINDS], ft[FINDS], fw[FINDS], guest[FINDS], nf = 0, old = 0, found = 0, sent = 0;
-  memcpy(left, targets, n * n);
+  memcpy(left, targets, n * n); memset(seen, 0, n * n); seen[start] = 1; for (int q = 2; q < OUT; q++) out[q] = 0;
   for (int i = 0; i < n * n; i++) { heard[i] = NEVER; for (int a = 0; a < K; a++) own[a][i] = NEVER; }
   heard[start] = 0; for (int a = 0; a < K; a++) { pos[a] = told[a] = start; head[a] = -1; item[a] = 1; own[a][start] = 0; }
   if (left[start]) { left[start] = 0; found++; fc[nf] = start; ft[nf] = 0; fw[nf] = guest[nf] = -1; nf++; }
@@ -65,7 +67,7 @@ static void run(const uint8_t *targets, int K, int T, const double *lot, const i
       }
       head[a] = d; to[a] = step[i][slip ? (d + slip[(t - 1) * K + a]) % 4 : d];
     }
-    for (int a = 0; a < K; a++) { int i = pos[a] = to[a]; own[a][i] = t; if (early || t > turn) { heard[i] = t; told[a] = i; sent++; } }
+    for (int a = 0; a < K; a++) { int i = pos[a] = to[a]; own[a][i] = t; seen[i] = 1; if (early || t > turn) { heard[i] = t; told[a] = i; sent++; } }
     for (int a = 0; a < K; a++) {
       int i = pos[a]; if (!left[i]) continue;
       left[i] = 0; found++; fc[nf] = i; ft[nf] = t; fw[nf] = a; guest[nf] = -1;
@@ -75,6 +77,10 @@ static void run(const uint8_t *targets, int K, int T, const double *lot, const i
       }
       nf++;
     }
+    if (t == turn) {
+      out[3] = found;
+      for (int i = 0; i < n * n; i++) if (seen[i]) { out[2]++; for (int d = 0; d < 4; d += 2) { int j = step[i][d]; if (seen[j]) { out[4]++; out[5] += targets[i] && !left[i] && targets[j] && !left[j]; } } }
+    }
   }
   out[0] = found; out[1] = sent;
 }
@@ -82,5 +88,5 @@ static void run(const uint8_t *targets, int K, int T, const double *lot, const i
 void batch(const uint8_t *targets, const double *lot, const int8_t *slip, int maps, int K, int T, const int *turn, const int *early, int arms, int32_t *out) {
   written(K, T);
   for (int m = 0; m < maps; m++) for (int r = 0; r < arms; r++)
-    run(targets + (size_t)m * n * n, K, T, lot + (size_t)m * T * K, slip ? slip + (size_t)m * T * K : 0, turn[r], early[r], out + ((size_t)m * arms + r) * 2);
+    run(targets + (size_t)m * n * n, K, T, lot + (size_t)m * T * K, slip ? slip + (size_t)m * T * K : 0, turn[r], early[r], out + ((size_t)m * arms + r) * OUT);
 }

@@ -13,7 +13,19 @@ n. Turning at half time keeps less than one third of it.
 o. On scattered maps turning costs points in every setting and at every tick.
 p. A perfect cue at 1/4 of the time gains between 1.5 and 3.5 points on average over the eight settings.
 q. Telling visits from the first tick instead of from the turn on is worth less than 1 point.
-What would sink the switch: a perfect cue at 1/4 of the time gains less than 1 point."""
+What would sink the switch: a perfect cue at 1/4 of the time gains less than 1 point.
+Came out (results/swarm_adapt_001/room.txt, first part): m, n, o and p held; q did not at half time (1.17). A perfect cue at 1/4 gains 2.56.
+
+Second part, added after that run: does ChatGPT's own proposal for a cue get any of this? Among the cells visited so far, count the neighbouring pairs with a find
+in both, and subtract what chance would give if the targets lay scattered: E x H(H-1) / (V(V-1)). Turn if more than a limit is left. The limit is picked on the
+first 2,000 maps of each setting, the same for all settings, and judged once on the other 2,000. Control: the same number of turns, dealt out at random among
+scattered and clumped maps of the same size. Not counted: the one report per walker that such a cue needs. This is the last question of this exploration.
+Guesses, committed before the run:
+r. At 1/4 of the time the cue gains between 0.5 and 1.5 points on average over the plan.
+s. There it turns on fewer than 1 in 10 scattered maps and on more than 4 in 10 clumped ones.
+t. The same turns dealt out at random lose against the plan.
+u. At 1/8 of the time it gains less than at 1/4.
+What would sink this cue: less than 0.5 points at every tick."""
 import ctypes, os, subprocess, sys, tempfile
 from multiprocessing import Pool
 from pathlib import Path
@@ -32,12 +44,12 @@ def job(a):
     for q, m in enumerate(numbers):
         targets[q, list(e.world(f, m, kind))] = 1; lot[q] = np.array(e.plan.lots(f, m)).ravel()
         if c: slip[q] = np.array(e.plan.slips_at(e.plan.slip_lots(f, m), c)).ravel()
-    turn, early = (np.array(x, np.int32) for x in zip(*[(round(p * f.ticks), v) for p, v in arms])); out = np.zeros((N, len(arms), 2), np.int32); p = lambda x: None if x is None else x.ctypes.data_as(ctypes.c_void_p)
+    turn, early = (np.array(x, np.int32) for x in zip(*[(round(p * f.ticks), v) for p, v in arms])); out = np.zeros((N, len(arms), 6), np.int32); p = lambda x: None if x is None else x.ctypes.data_as(ctypes.c_void_p)
     lib.batch(p(targets), p(lot), p(slip), N, f.k, f.ticks, p(turn), p(early), len(arms), p(out)); return out
 
 def again(f, targets, lot, slip, turn, early):
     """The same walk written a second time, slowly: the plan first, then Call."""
-    k, D = f.k, f.apart; pos, told = [f.start] * k, [f.start] * k; own, group, going, item = [{f.start: 0} for _ in range(k)], {f.start: 0}, [None] * k, [1] * k; left, finds, found, sent = set(targets), [], 0, 0
+    k, D = f.k, f.apart; pos, told = [f.start] * k, [f.start] * k; own, group, going, item = [{f.start: 0} for _ in range(k)], {f.start: 0}, [None] * k, [1] * k; left, finds, found, sent, seen, report = set(targets), [], 0, 0, {f.start}, (0, 0, 0, 0)
     if f.start in left: left.remove(f.start); found = 1; finds.append((0, f.start, None, None))
     for t in range(1, len(lot) + 1):
         moves = []
@@ -59,13 +71,15 @@ def again(f, targets, lot, slip, turn, early):
             going[a] = d; moves.append(here[(d + slip[t - 1][a]) % 4 if slip else d])
         pos = moves
         for a in range(k):
-            own[a][pos[a]] = t
+            own[a][pos[a]] = t; seen.add(pos[a])
             if early or t > turn: group[pos[a]] = t; told[a] = pos[a]; sent += 1
         for a in range(k):
             if pos[a] in left:
                 left.remove(pos[a]); found += 1; call = t > turn and any(t - w <= 20 and who in (a, None) and D(c, pos[a]) <= 4 for w, c, who, _ in finds); sent += call
                 finds.append((t, pos[a], a, min((b for b in range(k) if b != a), key=lambda b: (D(pos[a], told[b]), b)) if call else None))
-    return found, sent
+        if t == turn:
+            hits = set(targets) - left; pairs = [(i, j) for i in seen for j in seen if i < j and D(i, j) == 1]; report = len(seen), found, len(pairs), sum(i in hits and j in hits for i, j in pairs)
+    return found, sent, *report
 
 def main():
     ARMS = [(p, v) for v in (0, 1) for p in PARTS]; O, same, slow = [], 0, 0
@@ -85,6 +99,14 @@ def main():
     print('\nWhat a perfect cue could gain over the plan, on average over the eight settings: it turns exactly where turning pays, always is right, and costs nothing')
     for v, title in ((0, 'silent before the turn'), (1, 'visits told all along')): print(f'   {title:24s}' + '  '.join(f'{a}: {np.maximum(F[:, 7 * v + q] - F[:, 6], 0).mean():+.2f}' for q, a in enumerate(names[:-1])))
     d = (O[:, :, :6, 0] - O[:, :, 6:7, 0]).std(1) * e.ONE[:, None] / MAPS ** .5; print(f'   largest standard error of any difference to the plan: {d.max():.2f}')
+    print("\nChatGPT's cue: pairs of neighbouring finds beyond chance. Limit picked on the first half of the maps, judged on the second half. Silent before the turn")
+    half, LIMITS = MAPS // 2, (0, .25, .5, .75, 1, 1.5, 2, 2.5, 3, 4, 6); kinds = np.array([k == 'patches' for _, k, _ in e.SETTINGS])
+    for q in range(1, 5):
+        x = O[:, :, q]; V, H, E, pairs = (x[:, :, z] for z in (2, 3, 4, 5)); z = pairs - E * H * (H - 1) / (V * (V - 1)); gain = (x[:, :, 0] - O[:, :, 6, 0]) * e.ONE[:, None]
+        limit = max(LIMITS, key=lambda c: np.where(z > c, gain, 0)[:, :half].mean()); turn = (z > limit)[:, half:]; g = gain[:, half:]; got = np.where(turn, g, 0)
+        rate = turn.mean(1); both = (rate[0::2] + rate[1::2]) / 2; control = np.repeat(both, 2) * g.mean(1); se = ((got.std(1) ** 2 / half).sum()) ** .5 / 8
+        e.head(f'   after {names[q]}: turn if more than {limit:g} pairs are left'); e.line('turns on, % of the maps', 100 * rate, sign=''); e.line('points over the plan', got.mean(1), f'   standard error of the mean {se:.2f}'); e.line('the same turns dealt out at random', control)
+        e.line('a cue that is always right about the kind', np.where(kinds, g.mean(1), 0)); print(f'   scattered maps {100 * rate[~kinds].mean():.1f}%, clumped maps {100 * rate[kinds].mean():.1f}%')
 
 if __name__ == '__main__':
     with Pool(os.cpu_count()) as pool: e.pool = pool; main()
