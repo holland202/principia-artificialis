@@ -44,3 +44,37 @@ What a perfect cue could gain over the plan, on average over the eight settings:
    silent before the turn  Call from the start: +4.51  0.125 of the time: +3.93  0.25 of the time: +2.56  0.375 of the time: +1.18  0.5 of the time: +0.32  0.75 of the time: +0.00
    visits told all along   Call from the start: +4.51  0.125 of the time: +4.00  0.25 of the time: +2.67  0.375 of the time: +1.37  0.5 of the time: +0.35  0.75 of the time: +0.00
    largest standard error of any difference to the plan: 0.39
+
+ChatGPT's cue: pairs of neighbouring finds beyond chance. Limit picked on the first half of the maps, judged on the second half. Silent before the turn
+
+   after 0.125 of the time: turn if more than 1.5 pairs are left
+                                                fs0     fp0     fs5     fp5     ls0     lp0     cs0     cp0    mean
+   turns on, % of the maps                     2.90   54.75    2.10   50.85    3.65   61.25    0.50   12.55   23.57
+   points over the plan                       -0.59   +2.68   -0.32   +5.26   -0.69   +5.88   -0.10   -0.26   +1.48   standard error of the mean 0.06
+   the same turns dealt out at random         -6.38   +2.28   -4.35   +3.72   -6.28   +3.50   -1.26   -0.16   -1.12
+   a cue that is always right about the kind  +0.00   +7.93   +0.00  +14.04   +0.00  +10.80   +0.00   -2.41   +3.79
+   scattered maps 2.3%, clumped maps 44.9%
+
+   after 0.25 of the time: turn if more than 2.5 pairs are left
+                                                fs0     fp0     fs5     fp5     ls0     lp0     cs0     cp0    mean
+   turns on, % of the maps                     1.10   78.40    0.90   75.15    2.90   92.40    0.45   35.25   35.82
+   points over the plan                       -0.25   +0.39   -0.12   +5.49   -0.51   +6.79   -0.08   -1.02   +1.34   standard error of the mean 0.08
+   the same turns dealt out at random         -9.01   +1.22   -6.06   +3.83   -8.58   +3.89   -3.38   -0.63   -2.34
+   a cue that is always right about the kind  +0.00   +3.07   +0.00  +10.07   +0.00   +8.17   +0.00   -3.51   +2.23
+   scattered maps 1.3%, clumped maps 70.3%
+
+   after 0.375 of the time: turn if more than 4 pairs are left
+                                                fs0     fp0     fs5     fp5     ls0     lp0     cs0     cp0    mean
+   turns on, % of the maps                     0.45   85.40    0.20   81.55    0.85   98.85    0.15   55.60   40.38
+   points over the plan                       -0.10   -0.71   -0.04   +3.61   -0.14   +2.97   -0.02   -2.90   +0.33   standard error of the mean 0.08
+   the same turns dealt out at random         -8.97   +0.38   -6.42   +2.69   -8.62   +1.56   -4.84   -1.49   -3.21
+   a cue that is always right about the kind  +0.00   +0.89   +0.00   +6.58   +0.00   +3.13   +0.00   -5.33   +0.66
+   scattered maps 0.4%, clumped maps 80.3%
+
+   after 0.5 of the time: turn if more than 6 pairs are left
+                                                fs0     fp0     fs5     fp5     ls0     lp0     cs0     cp0    mean
+   turns on, % of the maps                     0.05   92.60    0.05   88.65    0.10   99.55    0.00   70.45   43.93
+   points over the plan                       -0.01   -4.22   -0.01   +1.17   -0.02   -1.12   +0.00   -4.47   -1.08   standard error of the mean 0.07
+   the same turns dealt out at random         -8.86   -1.43   -6.14   +1.26   -8.23   -0.55   -5.40   -2.48   -3.98
+   a cue that is always right about the kind  +0.00   -3.09   +0.00   +2.83   +0.00   -1.10   +0.00   -7.04   -1.05
+   scattered maps 0.1%, clumped maps 87.8%
