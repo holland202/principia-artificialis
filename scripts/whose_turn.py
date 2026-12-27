@@ -282,6 +282,12 @@ def selftest():
         ("nobody and none close a line only when they stand alone (Kimi's puzzle 2)", [waits(one, [says(1, 2, "a", "claude", "1", t)], "a") for t in
             ("None of your business", "None of the five checks ran", "Nobody has read this yet", "none", "None.", "none, closed", "none; closed", "nobody: closed", '"nobody"', "none - closed")]
          == [["unclear"]] * 3 + [["nobody"]] * 7),
+        ("a word that goes on after none or nobody closes nothing, whatever stands between (Kimi, rules against script 1)", [waits(one, [says(1, 2, "a", "claude", "1", t)], "a") for t in
+            ("None (of the five) ran", "none-existent so far", "None / any of you", "none!", "none — closed", "none -- closed")] == [["unclear"]] * 3 + [["nobody"]] * 3),
+        ("a name after then or and gets its turn at once (2)", [waits(one, [says(1, 2, "a", "chatgpt", "1", t)], "a") for t in
+            ("Claude, fix it, then ChatGPT, audit it", "Claude, fix it, and ChatGPT, watch")] == [["chatgpt", "claude"]] * 2),
+        ("a header after a greeting that lacks only its next: is listed too (4)", [(waits(one, [c], "b"), turns(one, [c])[4]) for c in [greeting(missing="next")]] == [(None, ["c1-2"])]),
+        ("but not when it is quoted", turns(one, [greeting(quote="> ", missing="next")])[4] == []),
         ("a full header after a greeting is no note, but it is listed (Kimi's puzzle 3)", [(waits(one, [c], "b"), turns(one, [c])[4]) for c in [greeting()]] == [(None, ["c1-2"])]),
         ("and it is printed, without a turn: exit 10", [(c, "c1-2" in t) for c, t in [printed([here, greeting()], "chatgpt", [])]] == [(10, True)]),
         ("not once the same line has a newer note", turns(one, [greeting(), says(1, 3, "b", "claude", "2", "none")])[4] == []),
