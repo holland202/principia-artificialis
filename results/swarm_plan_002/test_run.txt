@@ -1,0 +1,40 @@
+  passed  stored walks: the whole output as stored, exit 0
+  passed  135 comparisons and 162 totals as calculated separately
+  passed  the ten predictions as written a second time from the registrations, on 461 tables
+  passed  R1, R5: every name gets its own map, lots, slips, stops and rule
+  passed  self-test: 42 checks
+  passed  self-test: fails if that of the first study does, or gives no plain yes
+  passed  --selftest: exit 0 or 1
+  passed  exit code when it is started: what main() returns
+  passed  R1, R5: the same with slips ignored
+  passed  R1, R5: the same without noses
+  passed  R1: no answer of pilot.run from another map
+  passed  no noses: unverified, the whole output as stored
+  passed  no noses, compared with what pilot.run says: G1 notices it too
+  passed  no slips: five predictions fall
+  passed  one target or one cell more: not as recorded
+  passed  two maps swapped: not as recorded, whether the digest gets smaller or larger
+  passed  comparisons made on other walks: not as recorded
+  passed  a total one or two targets off: not as recorded, whether the fingerprint gets smaller or larger
+  passed  pilot.run gives one target, one cell or one early target less, or a rule is missing: unverified
+  passed  the same on two maps: the first one is named
+  passed  R2: an answer of G1 that is no set of numbers: unverified
+  passed  G1 with one map twice: unverified
+  passed  one map or one comparison too few or too many: unverified
+  passed  G2 not exact, or no plain yes: unverified
+  passed  G3 at its limits: 0 and 4 pass G3a, 4.0001 passes G3b
+  passed  G3 just beyond its limits: unverified
+  passed  a value of G3a that is no distance: unverified
+  passed  a value of G3b that is no distance: unverified
+  passed  a prediction without a plain yes or no: unverified
+  passed  one, six or seven reasons: up to six are printed, the rest is counted
+  passed  the words for half of the walkers lost
+  passed  one walk left out, or one twice: unverified, and no tables
+  passed  1 slip left out, 0 slips twice: unverified
+  passed  one map left out, another twice: unverified
+  passed  no walks at all: unverified
+  passed  R3: G3a or G3b empty: unverified
+  passed  R4: G1, G2, G3 or the judging raises an error: unverified
+  passed  --save writes the walks to their place, and only then
+  passed  every number of the stored output as calculated separately
+39 of 39 tests of run.py passed
