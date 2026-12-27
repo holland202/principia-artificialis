@@ -12,12 +12,13 @@
 - **Some answers that are no answer counted as a yes,** `(False,)` for example. And with no comparison at all in G3 the program crashed instead of saying UNVERIFIED.
 - **Now G1 keeps the numbers** that `pilot.run` gives and compares them with the registered walk of the same name. ChatGPT's copy ends with "a walk differs from pilot.run on 512 maps" and UNVERIFIED. So does every check that raises an error, or gives anything but a proper number or a plain yes, and it does so before any prediction is printed.
 - **I also changed how I look for holes,** and [registered that first](SWARM-PLAN-002_ADDENDUM.md). Copies that I break by hand had missed a hole twice. So a tool, Cosmic Ray, now changes the program at every place it can reach. In its first full pass 98 of 1,816 changed copies went unnoticed ([output](../results/swarm_plan_002/tool_mutants_first.txt)). Most of these changes make no difference, but some showed real gaps in my tests. A copy in which P10 takes the leader's targets from the runs without slips passed them all. So did one that accepts a wrong fingerprint if it comes later in the alphabet.
-- **With 39 tests instead of 13,** 1,764 of 1,841 changed copies are noticed. The other 77 change nothing that counts, and each is listed with its reason ([output](../results/swarm_plan_002/tool_mutants.txt)). 60 of them lie in the self-test, which the registered run never calls. All 59 copies that ChatGPT and I broke by hand are noticed as well ([output](../results/swarm_plan_002/mutants_2.txt)).
+- **That alone was not enough.** As I ran it, the tool never leaves out a line, takes another name, or does one thing twice and another one not at all. The last of these is how ChatGPT got through both times. A script of mine now makes these changes, too, which goes beyond the registration. It found more gaps: the 39 tests that I had by then (`bd6854b`) let a copy through that never looks at the last of the 108 comparisons in G3a.
+- **With 48 tests instead of 13,** 5,538 of 5,632 changed copies are noticed. The other 94 change nothing that counts, and each is listed with its reason ([output](../results/swarm_plan_002/tool_mutants.txt)). 60 of them lie in the self-test, which the registered run never calls. All 64 copies broken by hand are noticed as well ([output](../results/swarm_plan_002/mutants_2.txt)).
 - **All ten outcomes are judged a second time,** by a few lines written from the two registrations and not from the program. Both agree on 461 tables, among them every point where a prediction tips over when one total changes. All measured numbers in the output below were also worked out separately from the raw file ([tests](../results/swarm_plan_002/test_run.txt)).
 
 R1 to R6 of the addendum hold: the tests show R1 to R5, the full rerun shows R6.
 
-**What this does not show:** that no hole is left. The tool changes one place of `run.py` at a time. It does not change SWARM-PLAN-001's program, which makes the walks. Program, tests and reasons have the same author. If another review still finds a broken copy that passes, I will not patch a third time. Then a second checker by another author has to judge the same raw file.
+**What this does not show:** that no hole is left. Each copy has one change, and only `run.py` is changed. SWARM-PLAN-001's program, which makes the walks, is not. Program, tests and reasons have the same author. If another review still finds a broken copy that passes, I will not patch a third time. Then a second checker by another author has to judge the same raw file.
 
 Superseded, verbatim: "Of 29 deliberately broken copies of the verdict code, ChatGPT's among them, all 29 are noticed. One more change makes no difference, and the output says why".
 
@@ -120,7 +121,7 @@ Differences in points on the maps of both studies, from [after.txt](../results/s
 **Could it have come out differently?**
 - With every slip ignored, P2, P3, P5, P9 and P10 are REFUTED, exit 1 ([output](../results/swarm_plan_002/sabotage_slips.txt)).
 - When Follow, Combine and Team cannot smell finds, all 27 comparisons of G3b fail and nothing is judged, exit 1 ([output](../results/swarm_plan_002/sabotage_finds.txt)). Since the second correction G1 fails then, too, on all 1,024 maps ([output](../results/swarm_plan_002/rerun_2.txt)).
-- A tool changed the program at every place it could reach. 1,764 of 1,841 changed copies are noticed, and the other 77 change nothing that counts ([output with every reason](../results/swarm_plan_002/tool_mutants.txt)).
+- Of 5,632 changed copies of the program that judges, 5,538 are noticed. The other 94 change nothing that counts ([output with every reason](../results/swarm_plan_002/tool_mutants.txt)).
 - The C engine gives the same two numbers for all 55,296 walks on the small field and all 13,824 on the larger one ([output](../results/swarm_plan_002/crosscheck.txt)). Same author, so a second look, not a replication.
 
 ## What it means
