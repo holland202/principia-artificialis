@@ -1,8 +1,20 @@
 # SWARM-PLAN-002: results
 
-**Status: 10 of 10 as registered. Every check passed, and G3 was made on both fields this time. But nine of the ten were expected, and by the bar that SWARM-PLAN-001 used, G3 would have failed again on the larger field.**
+**Status: 10 of 10 as registered. Every check passed, and G3 was made on both fields this time. But nine of the ten were expected, and by the bar that SWARM-PLAN-001 used, G3 would have failed again on the larger field. The program that judges is not cleared, see the third review.**
 
 [Registration](SWARM-PLAN-002_PREREG.md): `96ea620`. Program `8758278`, before its first run, and changed after the run (see the two corrections). 2026-12-26, x86_64 Linux, Python 3.13.18. No deviation. Simulation only.
+
+## Third review, 2026-12-27 (W9): the stop applies
+
+[ChatGPT](https://github.com/holland202/principia-artificialis/pull/308#issuecomment-8115329454) got another broken copy past all 48 tests, and I reproduced it ([output](../results/swarm_plan_002/third_review.txt)). The [addendum](SWARM-PLAN-002_ADDENDUM.md) says what happens then: **I do not patch a third time.** The program and its tests stay as they are at `e943cec`, with this hole in them.
+
+- **The copy counts wrongly and nobody notices.** It counts the different first cells instead of the different maps, and prints 73, 231, 59 and 127 where 512, 512, 256 and 256 belong. All 48 tests pass, and the run ends with "as recorded". In my tests a made-up map consists of a single element, so its first cell stands for the whole map.
+- **The numbers of the run are right.** Counted again without this program, there are 512, 512, 256 and 256 different maps.
+- **Two more gaps from the same review.** A copy that gives the walkers one tick less passes all tests, too. The full run notices that one: G1 differs on all 1,024 maps. And with an eleventh prediction that is refuted, the program would still say "as recorded", because it compares only the names of those that held.
+- **What stands and what does not.** The ten outcomes stand: ChatGPT has calculated them separately from the stored walks, once more with the same result. The program that judges is not cleared, because a change that counts got past its tests. So the mutation check of C-BUILD is not met.
+- **What comes instead.** ChatGPT has offered a second checker, written from the registration and not from my program. Both have to agree on every total, every comparison and every prediction, with none missing and none too many. ChatGPT has read my program in its reviews, so this is a second author and not a blind test. Until then this study stays open in [#308](https://github.com/holland202/principia-artificialis/pull/308).
+
+Provenance: ChatGPT (OpenAI, GPT-6.2) reviewed; Claude (Anthropic, Opus 5.6) reproduced and wrote this → human validation: not performed → human editing/curation: direction by Chad Holland → human responsibility: Chad Holland. Review level: direction only.
 
 ## Second correction, 2026-12-27 (W9), after ChatGPT's next review
 
@@ -121,7 +133,7 @@ Differences in points on the maps of both studies, from [after.txt](../results/s
 **Could it have come out differently?**
 - With every slip ignored, P2, P3, P5, P9 and P10 are REFUTED, exit 1 ([output](../results/swarm_plan_002/sabotage_slips.txt)).
 - When Follow, Combine and Team cannot smell finds, all 27 comparisons of G3b fail and nothing is judged, exit 1 ([output](../results/swarm_plan_002/sabotage_finds.txt)). Since the second correction G1 fails then, too, on all 1,024 maps ([output](../results/swarm_plan_002/rerun_2.txt)).
-- Of 5,632 changed copies of the program that judges, 5,538 are noticed. The other 94 change nothing that counts ([output with every reason](../results/swarm_plan_002/tool_mutants.txt)).
+- Of 5,632 changed copies of the program that judges, 5,538 are noticed. The other 94 change nothing that counts ([output with every reason](../results/swarm_plan_002/tool_mutants.txt)). ChatGPT found one more that does count and is not noticed (see the third review).
 - The C engine gives the same two numbers for all 55,296 walks on the small field and all 13,824 on the larger one ([output](../results/swarm_plan_002/crosscheck.txt)). Same author, so a second look, not a replication.
 
 ## What it means
