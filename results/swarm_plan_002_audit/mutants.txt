@@ -1,0 +1,33 @@
+killed csv_audit 100 * gap >= -> 100 * gap > bars
+killed csv_audit max(map(count, MARKS)) -> min(map(count, MARKS)) bars
+killed csv_audit gap > 0 if -> gap >= 0 if bars
+killed csv_audit p5 >= 40960 -> p5 >= 40900 bars
+killed csv_audit p6 >= 81920 -> p6 >= 40960 bars
+killed csv_audit "P10": one_percent(L) -> "P10": one_percent(S) bars
+killed csv_audit num <= 16 * den -> num < 16 * den gate_boundary
+killed csv_audit num > 16 * den -> num >= 16 * den gate_boundary
+killed csv_audit s <= 0 or num -> False or num gate_boundary
+killed csv_audit if todo: -> if False: coverage
+killed csv_audit min(visited, targets) -> visited bad_data
+killed csv_audit if hashlib.sha256(data).hexdigest() != PIN: -> if False: order
+killed csv_audit answers.keys() != expected -> not expected.issubset(answers) bad_predictions
+killed verify sha(data) == pin -> True pin_damage
+killed verify len(cells) == targets -> len(cells) <= targets map_shape_and_identity
+killed verify len(worlds) == size -> True map_shape_and_identity
+killed verify cells == engine.pilot.world(seed, layout) -> True map_shape_and_identity
+killed verify rc == 0 and stderr -> stderr output_channels
+killed verify and stderr == b"" ->  output_channels
+killed verify fresh == frozen[RAW] -> True output_channels
+killed verify require(fingerprints(stdout, ground), -> require(True, output_channels
+killed verify stdout == frozen[LOG] -> True complete_stdout
+killed verify == [maps] -> != [] complete_stdout
+killed verify if re.match(r -> if not x.startswith("P11") and re.match(r complete_stdout
+killed verify value == target, -> True, comparison_wiring
+killed verify f"{value:.6f}" == f"{target:.6f}" -> True comparison_wiring
+killed verify other.keys() == answers.keys() -> answers.keys() <= other.keys() comparison_wiring
+killed verify other[q] is answers[q] -> other[q] == answers[q] comparison_wiring
+killed verify set(answers) == -> set(answers) >= comparison_wiring
+killed verify return 1 -> return 0 failure_exit
+killed verify stdout = child.stdout -> stdout = frozen[LOG] child
+killed 31 of 31
+exit 0

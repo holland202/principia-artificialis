@@ -38,7 +38,7 @@ class AuditTests(unittest.TestCase):
 
     def test_bad_predictions(self):
         good = a.predictions(self.t)
-        for bad in (dict(good, P11=False), dict(good, P1=1), dict(good, P8=False),
+        for bad in (dict(good, P11=True), dict(good, P11=False), dict(good, P1=1), dict(good, P8=False),
                     {k: v for k, v in good.items() if k != "P10"}):
             with patch.object(a, "predictions", return_value=bad):
                 with self.assertRaisesRegex(ValueError, "exactly"):

@@ -1,0 +1,5 @@
+agreement-only rival: True
+csv-only: not exactly P1 through P10 held / accepted
+local CSV predictions / original predictions
+both CSV predictions / accepted
+exit 0

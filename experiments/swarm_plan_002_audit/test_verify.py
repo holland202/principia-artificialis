@@ -122,6 +122,13 @@ class ReplayTests(unittest.TestCase):
             with patch.object(v.audit, "predictions", return_value=bad):
                 check("CSV predictions")
 
+        # A1: even if both authors return a spurious HELD, agreement
+        # is not enough. Require the local veto, not a downstream one.
+        extra = dict(self.answers, P11=True)
+        with patch.object(v.audit, "predictions", return_value=extra):
+            check("CSV predictions")
+            check("CSV predictions", judge=lambda totals: dict(extra))
+
     def test_failure_exit(self):
         with patch.object(v.sys, "argv", ["verify.py"]), patch("builtins.print"):
             with patch.object(v, "replay", side_effect=ValueError("damaged")):
