@@ -1,0 +1,128 @@
+# First full pass, 2026-12-27, kept as it came out, before any reason was written down. The program and its 29 tests were working versions then and are not in the history. The final pass is tool_mutants.txt.
+run.py sha256 6bf0ace8d1d0b6be8ff2e28542c2f2ca62bea5e91a0771ffee0501e122b5e052
+test_run.py sha256 09b3f19bd7ed0e67dd84bb423774c357c2b0c3c0744226715fbf93ce5cbbb16c
+tool_mutants.py sha256 27498457f482b7d42ff7e8b101ca20e213b2813fb7a685112514e3c2d6d291c9
+run.py itself passes all 29 tests
+Cosmic Ray 8.9.0: 211 operators without settings, 1816 changes, 1816 different programs
+noticed 1718, by the first test that fails:
+    735  stored walks: the whole output as stored, exit 0
+    677  self-test
+    121  cannot be loaded
+    107  R1, R5: every name gets its own map, lots, slips, stops and rule
+     21  no noses: unverified, the whole output as stored
+     17  --save writes the walks to their place, and only then
+     12  no test ends within the time and the memory
+      5  --selftest: exit 0 or 1
+      3  self-test: fails if that of the first study does, or gives no plain yes
+      3  a value of G3a that is no distance: unverified
+      3  1 slip left out, 0 slips twice: unverified
+      3  two maps swapped: not as recorded
+      3  exit code when it is started: what main() returns
+      2  R1: no answer of pilot.run from another map
+      2  comparisons made on other walks: not as recorded
+      2  no slips: five predictions fall
+      1  G2 not exact, or no plain yes: unverified
+      1  a prediction without a plain yes or no: unverified
+survived 98
+
+98 x WITHOUT A REASON
+  line 33, constants: or m in (range(0, 512) if f == 'small' else  ->  or m in (range(0, 512) if f >= 'small' else
+  line 33, constants: or m in (range(0, 512) if f == 'small' else  ->  or m in (range(0, 512) if f is 'small' else
+  line 36, constants: place in PLACES if place[1] == 'patches' for  ->  place in PLACES if place[1] is 'patches' for
+  line 36, constants: place in PLACES if place[1] == 'patches' fo  ->  place in PLACES if place[1] <= 'patches' fo
+  line 49, yardstick: , error = one.off([v[rule][:2] for v in par  ->  , error = one.off([v[rule][: 3] for v in par
+  line 52, yardstick: elif rule in USE and kind == 'patches':  ->  elif rule in USE and kind <= 'patches':
+  line 59, words: , {kind}, {"half lost" if c == one.LOST else  ->  , {kind}, {"half lost" if c is one.LOST else
+  line 64, number: return type(x) is float and isf  ->  return type(x) == float and isf
+  line 76, failures: fer)} maps, such as {differ[0]}'] if differ  ->  fer)} maps, such as {differ[ -1]}'] if differ
+  line 78, failures: a if not (number(x) and 0 <= x <= LIMIT)]  ->  a if not (number(x) and 0 < x <= LIMIT)]
+  line 100, judge: ar: 100 * (T['large', kind, 1, x] - T['larg  ->  ar: 100 * (T['large', kind, 0, x] - T['larg
+  line 100, judge: ', kind, 1, y]) >= bar * 46080  ->  ', kind, 1, y]) >= bar * 46079
+  line 100, judge: , kind, 1, y]) >= bar * 46080  ->  , kind, 1, y]) >= bar * 46081
+  line 100, judge: - T['large', kind, 1, y]) >= bar * 46080  ->  - T['large', kind, 1, y]) > bar * 46080
+  line 106, selftest: pt = lambda x: -(-x * 46080 // 100)  ->  pt = lambda x: -(-x * 46079 // 100)
+  line 106, selftest: pt = lambda x: -(-x * 46080 // 100)  ->  pt = lambda x: -(-x * 46081 // 100)
+  line 112, selftest: for key in [('large', 'patches', 1, 'Plan')] + [('large', 'scattered', 1, m) for m in one.MARKS]:  ->  for key in []:
+  line 113, selftest: t judge({**t, key: t[key] + 1})['P10']  ->  t judge({**t, key: t[key] + 2})['P10']
+  line 113, selftest: not judge({**t, key: t[key] + 1})['P10']  ->  not judge({**t, key: t[key] | 1})['P10']
+  line 113, selftest: not judge({**t, key: t[key] + 1})['P10']  ->  not judge({**t, key: t[key] ^ 1})['P10']
+  line 113, selftest: not judge({**t, key: t[key] + 1})['P10']  ->  not judge({**t, key: t[key] << 1})['P10']
+  line 114, selftest: three = {rule: (30, 600, 9) for  ->  three = {rule: ( 29, 600, 9) for
+  line 114, selftest: three = {rule: (30, 600, 9) for rule in  ->  three = {rule: (30, 600, 10) for rule in
+  line 114, selftest: three = {rule: (30, 600, 9) for rule  ->  three = {rule: (30, 601, 9) for rule
+  line 117, selftest: a, b = [(4.0, name) for  ->  a, b = [( 3.0, name) for
+  line 117, selftest: or name in NAMES['G3a']], [(4.0001, name) f  ->  or name in NAMES['G3a']], [( 5.0001, name) f
+  line 118, selftest: 1', 'G3a', 'G3b', 'walks')] == [*COUNTS.val  ->  1', 'G3a', 'G3b', 'walks')] >= [*COUNTS.val
+  line 118, selftest: 1', 'G3a', 'G3b', 'walks')] == [*COUNTS.valu  ->  1', 'G3a', 'G3b', 'walks')] is not [*COUNTS.valu
+  line 118, selftest: 1', 'G3a', 'G3b', 'walks')] == [*COUNTS.val  ->  1', 'G3a', 'G3b', 'walks')] <= [*COUNTS.val
+  line 119, selftest: failures(w, g1, True, a, b) == []  ->  failures(w, g1, True, a, b) >= []
+  line 119, selftest: failures(w, g1, True, a, b) == []  ->  failures(w, g1, True, a, b) is not []
+  line 119, selftest: failures(w, g1, True, a, b) == []  ->  failures(w, g1, True, a, b) <= []
+  line 122, selftest: r name, (args, *reasons) in {  ->  r name, (args, *reasons) in []:
+  line 123, selftest: other({**three, "Follow": (31, 600, 9)}), T  ->  other({**three, "Follow": ( 32, 600, 9)}), T
+  line 123, selftest: er({**three, "Follow": (31, 600, 9)}), True,  ->  er({**three, "Follow": (31, 599, 9)}), True,
+  line 123, selftest: *three, "Follow": (31, 600, 9)}), True, a,  ->  *three, "Follow": (31, 600, 10)}), True, a,
+  line 123, selftest: *three, "Follow": (31, 600, 9)}), True, a,  ->  *three, "Follow": (31, 600, 8)}), True, a,
+  line 123, selftest: ({**three, "Follow": (31, 600, 9)}), True,  ->  ({**three, "Follow": (31, 601, 9)}), True,
+  line 124, selftest: , other({**three, "Avoid": (30, 599, 9)}), T  ->  , other({**three, "Avoid": ( 29, 599, 9)}), T
+  line 124, selftest: , other({**three, "Avoid": (30, 599, 9)}), T  ->  , other({**three, "Avoid": ( 31, 599, 9)}), T
+  line 124, selftest: r({**three, "Avoid": (30, 599, 9)}), True,  ->  r({**three, "Avoid": (30, 598, 9)}), True,
+  line 124, selftest: **three, "Avoid": (30, 599, 9)}), True, a,  ->  **three, "Avoid": (30, 599, 10)}), True, a,
+  line 124, selftest: **three, "Avoid": (30, 599, 9)}), True, a,  ->  **three, "Avoid": (30, 599, 8)}), True, a,
+  line 125, selftest: ther({**three, "Personal": (30, 600, 8)}), T  ->  ther({**three, "Personal": ( 29, 600, 8)}), T
+  line 125, selftest: ther({**three, "Personal": (30, 600, 8)}), T  ->  ther({**three, "Personal": ( 31, 600, 8)}), T
+  line 125, selftest: ({**three, "Personal": (30, 600, 8)}), True,  ->  ({**three, "Personal": (30, 599, 8)}), True,
+  line 125, selftest: hree, "Personal": (30, 600, 8)}), True, a,  ->  hree, "Personal": (30, 600, 7)}), True, a,
+  line 125, selftest: **three, "Personal": (30, 600, 8)}), True,  ->  **three, "Personal": (30, 601, 8)}), True,
+  line 126, selftest: ': ((w, other({"Personal": (30, 600, 9), "Av  ->  ': ((w, other({"Personal": ( 29, 600, 9), "Av
+  line 126, selftest: ': ((w, other({"Personal": (30, 600, 9), "Av  ->  ': ((w, other({"Personal": ( 31, 600, 9), "Av
+  line 126, selftest: (w, other({"Personal": (30, 600, 9), "Avoid":  ->  (w, other({"Personal": (30, 599, 9), "Avoid":
+  line 126, selftest: ther({"Personal": (30, 600, 9), "Avoid": (3  ->  ther({"Personal": (30, 600, 10), "Avoid": (3
+  line 126, selftest: ther({"Personal": (30, 600, 9), "Avoid": (3  ->  ther({"Personal": (30, 600, 8), "Avoid": (3
+  line 126, selftest: l": (30, 600, 9), "Avoid": (30, 600, 9)}), T  ->  l": (30, 600, 9), "Avoid": ( 29, 600, 9)}), T
+  line 126, selftest: l": (30, 600, 9), "Avoid": (30, 600, 9)}), T  ->  l": (30, 600, 9), "Avoid": ( 31, 600, 9)}), T
+  line 126, selftest: (30, 600, 9), "Avoid": (30, 600, 9)}), True,  ->  (30, 600, 9), "Avoid": (30, 599, 9)}), True,
+  line 126, selftest: 600, 9), "Avoid": (30, 600, 9)}), True, a,  ->  600, 9), "Avoid": (30, 600, 10)}), True, a,
+  line 126, selftest: 600, 9), "Avoid": (30, 600, 9)}), True, a,  ->  600, 9), "Avoid": (30, 600, 8)}), True, a,
+  line 126, selftest: 0, 600, 9), "Avoid": (30, 600, 9)}), True,  ->  0, 600, 9), "Avoid": (30, 601, 9)}), True,
+  line 126, selftest: , other({"Personal": (30, 600, 9), "Avoid":  ->  , other({"Personal": (30, 601, 9), "Avoid":
+  line 127, selftest: ead of numbers': ((w, other(True), True, a, b  ->  ead of numbers': ((w, other(False), True, a, b
+  line 128, selftest: 'G1: False': ((w, other(False), True, a, b  ->  'G1: False': ((w, other(True), True, a, b
+  line 129, selftest: 'G1: (False,)': ((w, other((False,)), True, a,  ->  'G1: (False,)': ((w, other((True,)), True, a,
+  line 136, selftest: he limit': ((w, g1, True, [(4.0001, a[0][1]  ->  he limit': ((w, g1, True, [( 5.0001, a[0][1]
+  line 146, selftest: = len(why) == len(reasons) and all(x.startsw  ->  = len(why) == len(reasons) or all(x.startsw
+  line 146, selftest: fused, ' + name] = len(why) == len(reasons)  ->  fused, ' + name] = len(why) >= len(reasons)
+  line 146, selftest: fused, ' + name] = len(why) == len(reasons)  ->  fused, ' + name] = len(why) is len(reasons)
+  line 146, selftest: fused, ' + name] = len(why) == len(reasons)  ->  fused, ' + name] = len(why) <= len(reasons)
+  line 148, selftest: ted', *wrong, sep='\n  ' if wrong else '')  ->  ted', *wrong, sep='\n  ' if not wrong else '')
+  line 148, selftest: nt(f'selftest: {len(checks) - len(wrong)} o  ->  nt(f'selftest: {len(checks) + len(wrong)} o
+  line 148, selftest: nt(f'selftest: {len(checks) - len(wrong)} o  ->  nt(f'selftest: {len(checks) & len(wrong)} o
+  line 148, selftest: nt(f'selftest: {len(checks) - len(wrong)} o  ->  nt(f'selftest: {len(checks) | len(wrong)} o
+  line 148, selftest: nt(f'selftest: {len(checks) - len(wrong)} o  ->  nt(f'selftest: {len(checks) ^ len(wrong)} o
+  line 148, selftest: nt(f'selftest: {len(checks) - len(wrong)} o  ->  nt(f'selftest: {len(checks) << len(wrong)} o
+  line 148, selftest: nt(f'selftest: {len(checks) - len(wrong)} o  ->  nt(f'selftest: {len(checks) * len(wrong)} o
+  line 148, selftest: nt(f'selftest: {len(checks) - len(wrong)} o  ->  nt(f'selftest: {len(checks) ** len(wrong)} o
+  line 148, selftest: nt(f'selftest: {len(checks) - len(wrong)} o  ->  nt(f'selftest: {len(checks) >> len(wrong)} o
+  line 149, selftest: return ok is True and not  ->  return ok == True and not
+  line 160, study: for m in range(BASE + first, BASE +  ->  for m in range(BASE | first, BASE +
+  line 160, study: for m in range(BASE + first, BASE +  ->  for m in range(BASE ^ first, BASE +
+  line 163, study: if name == 'small':  ->  if name >= 'small':
+  line 163, study: if name == 'small':  ->  if name is 'small':
+  line 165, study: in PILOT.items()} if there == targets else  ->  in PILOT.items()} if there <= targets else
+  line 168, study: f c == one.LOST or sabotage == 'slips' else  ->  f c == one.LOST or sabotage is 'slips' else
+  line 168, study: slip = None if c == one.LOST or s  ->  slip = None if c is one.LOST or s
+  line 169, study: S for a in range(f.k)] if c == one.LOST else  ->  S for a in range(f.k)] if c is one.LOST else
+  line 170, study: ELESS.get(r, r) if sabotage == 'finds' else  ->  ELESS.get(r, r) if sabotage is 'finds' else
+  line 185, margins: f} {k:9s} {"half lost" if c == L else f"slip  ->  f} {k:9s} {"half lost" if c is L else f"slip
+  line 216, registered_run: kdir(parents=True, exist_ok=True); (OUT / 'ra  ->  kdir(parents=True, exist_ok=False); (OUT / 'ra
+  line 219, registered_run: ounter(r[:4] for r in rows) == Counter(NAME  ->  ounter(r[:4] for r in rows) >= Counter(NAME
+  line 219, registered_run: ounter(r[:4] for r in rows) == Counter(NAME  ->  ounter(r[:4] for r in rows) <= Counter(NAME
+  line 228, registered_run: ) - 6} more'] if len(why) > 6 else []), sep  ->  ) - 6} more'] if len(why) > 5 else []), sep
+  line 228, registered_run: ) - 6} more'] if len(why) > 6 else []), sep  ->  ) - 6} more'] if len(why) > 7 else []), sep
+  line 228, registered_run: y) - 6} more'] if len(why) > 6 else []), s  ->  y) - 6} more'] if len(why) >= 6 else []), s
+  line 228, registered_run: hy) - 6} more'] if len(why) > 6 else []), s  ->  hy) - 6} more'] if len(why) != 6 else []), s
+  line 233, registered_run: if type(answer) is not bool:  ->  if type(answer) != bool:
+  line 235, registered_run: t) == RECORDED and stood_on == GROUND  ->  t) == RECORDED and stood_on >= GROUND
+  line 235, registered_run: wer); same = (held, digest) == RECORDED and  ->  wer); same = (held, digest) >= RECORDED and
+
+Without a reason: 98

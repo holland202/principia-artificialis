@@ -1,0 +1,32 @@
+run.py itself: passes all thirteen tests
+  killed   counts are not checked                                   self-test
+  killed   names left out are not noticed                           self-test
+  killed   names made twice are not noticed                         self-test
+  killed   the names of the walks are not checked                   self-test; one map left out, another twice: unverified
+  killed   the maps of G1 are not checked                           self-test; G1 with one map twice: unverified
+  killed   ChatGPT's: larger field, 1 slip left out, 0 slips twice  stored walks: as recorded, exit 0; 135 comparisons and 162 totals as calculated separately; one target more: not as recorded, exit 1; two maps swapped: not as recorded, exit 1; comparisons made on other walks: not as recorded, exit 1; a total one target off: not as recorded, exit 1; no walks at all: unverified (KeyError)
+  killed   the same, but the names stay right                       stored walks: as recorded, exit 0; 135 comparisons and 162 totals as calculated separately
+  killed   G3a: Loner is never looked at, Avoid twice               stored walks: as recorded, exit 0; 135 comparisons and 162 totals as calculated separately; one target more: not as recorded, exit 1; two maps swapped: not as recorded, exit 1; comparisons made on other walks: not as recorded, exit 1; a total one target off: not as recorded, exit 1
+  killed   G1: one good map is enough                               self-test; one walk differs from pilot.run: unverified
+  killed   G2: a missing answer passes                              self-test
+  killed   G3a: limit 5 instead of 4                                self-test
+  killed   G3a: not a number passes                                 self-test
+  killed   G3a: only too many finds count, too few pass             stored walks: as recorded, exit 0; 135 comparisons and 162 totals as calculated separately
+  killed   G3b: the limit itself passes                             self-test
+  killed   G3b: not a number passes                                 self-test
+  killed   G3b: far below the share passes                          self-test
+  killed   G3b: scattered maps are taken in                         stored walks: as recorded, exit 0; 135 comparisons and 162 totals as calculated separately; one target more: not as recorded, exit 1; two maps swapped: not as recorded, exit 1; comparisons made on other walks: not as recorded, exit 1; a total one target off: not as recorded, exit 1
+  killed   G3: the larger field is left out                         stored walks: as recorded, exit 0; 135 comparisons and 162 totals as calculated separately; one target more: not as recorded, exit 1; two maps swapped: not as recorded, exit 1; comparisons made on other walks: not as recorded, exit 1; a total one target off: not as recorded, exit 1
+  killed   a failed check is only reported, judging goes on         no noses: unverified; one walk differs from pilot.run: unverified; G1 with one map twice: unverified; 1 slip left out, 0 slips twice: unverified (ZeroDivisionError); one map left out, another twice: unverified; no walks at all: unverified (ZeroDivisionError)
+  killed   P10: bar 1 instead of 2 on patches                       self-test
+  killed   P10: judged at 5 slips instead of 1                      self-test; stored walks: as recorded, exit 0
+  killed   P10: one marks rule behind is enough                     self-test
+  killed   P10: either half is enough                               self-test
+  killed   totals: the last map is left out                         stored walks: as recorded, exit 0; 135 comparisons and 162 totals as calculated separately
+  killed   totals: cells visited instead of targets found           stored walks: as recorded, exit 0; 135 comparisons and 162 totals as calculated separately
+  killed   the walks are not compared with the record               two maps swapped: not as recorded, exit 1
+  killed   what was done with them is not compared either           comparisons made on other walks: not as recorded, exit 1; a total one target off: not as recorded, exit 1
+  killed   exit 0 whatever came out                                 one target more: not as recorded, exit 1; two maps swapped: not as recorded, exit 1; comparisons made on other walks: not as recorded, exit 1; a total one target off: not as recorded, exit 1
+  killed   the printed status is always good                        one target more: not as recorded, exit 1; two maps swapped: not as recorded, exit 1; comparisons made on other walks: not as recorded, exit 1; a total one target off: not as recorded, exit 1
+killed 29 of 29
+  changes nothing: P10: a bar is met only if beaten. The bars are 921.6 and 1843.2 targets, a lead is a whole number: True
