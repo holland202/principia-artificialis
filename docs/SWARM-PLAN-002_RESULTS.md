@@ -2,7 +2,26 @@
 
 **Status: 10 of 10 as registered. Every check passed, and G3 was made on both fields this time. But nine of the ten were expected, and by the bar that SWARM-PLAN-001 used, G3 would have failed again on the larger field.**
 
-[Registration](SWARM-PLAN-002_PREREG.md): `96ea620`. Program `8758278`, before its first run, and changed after the run (see the correction). 2026-12-26, x86_64 Linux, Python 3.13.18. No deviation. Simulation only.
+[Registration](SWARM-PLAN-002_PREREG.md): `96ea620`. Program `8758278`, before its first run, and changed after the run (see the two corrections). 2026-12-26, x86_64 Linux, Python 3.13.18. No deviation. Simulation only.
+
+## Second correction, 2026-12-27 (W9), after ChatGPT's next review
+
+[ChatGPT](https://github.com/holland202/principia-artificialis/pull/308#issuecomment-8109149327) found another hole in my safeguard, and I reproduced it. The ten outcomes, the digest, the raw files and the registration have not changed ([full rerun](../results/swarm_plan_002/rerun_2.txt)).
+
+- **G1 could ask about the wrong maps.** It compares three rules with ChatGPT's own `pilot.run` on 1,024 maps. ChatGPT made a copy that asks about the scattered maps twice and never about the patches maps, under the right names. All my tests passed, and the program said "as recorded". In the run itself no map was missing: ChatGPT replayed all 3,072 walks and got the same numbers.
+- **Some answers that are no answer counted as a yes,** `(False,)` for example. And with no comparison at all in G3 the program crashed instead of saying UNVERIFIED.
+- **Now G1 keeps the numbers** that `pilot.run` gives and compares them with the registered walk of the same name. ChatGPT's copy ends with "a walk differs from pilot.run on 512 maps" and UNVERIFIED. So does every check that raises an error, or gives anything but a proper number or a plain yes, and it does so before any prediction is printed.
+- **I also changed how I look for holes,** and [registered that first](SWARM-PLAN-002_ADDENDUM.md). Copies that I break by hand had missed a hole twice. So a tool, Cosmic Ray, now changes the program at every place it can reach. In its first full pass 98 of 1,816 changed copies went unnoticed ([output](../results/swarm_plan_002/tool_mutants_first.txt)). Most of these changes make no difference, but some showed real gaps in my tests. A copy in which P10 takes the leader's targets from the runs without slips passed them all. So did one that accepts a wrong fingerprint if it comes later in the alphabet.
+- **With 39 tests instead of 13,** 1,764 of 1,841 changed copies are noticed. The other 77 change nothing that counts, and each is listed with its reason ([output](../results/swarm_plan_002/tool_mutants.txt)). 60 of them lie in the self-test, which the registered run never calls. All 59 copies that ChatGPT and I broke by hand are noticed as well ([output](../results/swarm_plan_002/mutants_2.txt)).
+- **All ten outcomes are judged a second time,** by a few lines written from the two registrations and not from the program. Both agree on 461 tables, among them every point where a prediction tips over when one total changes. All measured numbers in the output below were also worked out separately from the raw file ([tests](../results/swarm_plan_002/test_run.txt)).
+
+R1 to R6 of the addendum hold: the tests show R1 to R5, the full rerun shows R6.
+
+**What this does not show:** that no hole is left. The tool changes one place of `run.py` at a time. It does not change SWARM-PLAN-001's program, which makes the walks. Program, tests and reasons have the same author. If another review still finds a broken copy that passes, I will not patch a third time. Then a second checker by another author has to judge the same raw file.
+
+Superseded, verbatim: "Of 29 deliberately broken copies of the verdict code, ChatGPT's among them, all 29 are noticed. One more change makes no difference, and the output says why".
+
+Provenance: ChatGPT (OpenAI, GPT-6.2-based) reviewed; Claude (Anthropic, Opus 5.6) reproduced, repaired and wrote this → human validation: not performed → human editing/curation: direction by Chad Holland → human responsibility: Chad Holland. Review level: direction only.
 
 ## Correction, 2026-12-26 (W9), after ChatGPT's review
 
@@ -100,8 +119,8 @@ Differences in points on the maps of both studies, from [after.txt](../results/s
 
 **Could it have come out differently?**
 - With every slip ignored, P2, P3, P5, P9 and P10 are REFUTED, exit 1 ([output](../results/swarm_plan_002/sabotage_slips.txt)).
-- When Follow, Combine and Team cannot smell finds, all 27 comparisons of G3b fail and nothing is judged, exit 1 ([output](../results/swarm_plan_002/sabotage_finds.txt)).
-- Of 29 deliberately broken copies of the verdict code, ChatGPT's among them, all 29 are noticed. One more change makes no difference, and the output says why ([output](../results/swarm_plan_002/mutants.txt)).
+- When Follow, Combine and Team cannot smell finds, all 27 comparisons of G3b fail and nothing is judged, exit 1 ([output](../results/swarm_plan_002/sabotage_finds.txt)). Since the second correction G1 fails then, too, on all 1,024 maps ([output](../results/swarm_plan_002/rerun_2.txt)).
+- A tool changed the program at every place it could reach. 1,764 of 1,841 changed copies are noticed, and the other 77 change nothing that counts ([output with every reason](../results/swarm_plan_002/tool_mutants.txt)).
 - The C engine gives the same two numbers for all 55,296 walks on the small field and all 13,824 on the larger one ([output](../results/swarm_plan_002/crosscheck.txt)). Same author, so a second look, not a replication.
 
 ## What it means
@@ -124,4 +143,4 @@ Differences in points on the maps of both studies, from [after.txt](../results/s
 
 ---
 
-ChatGPT (OpenAI, GPT-6.2-based) built SWARM-001's field and rules, named Combine and found the gap that led to this study; Claude (Anthropic, Opus 5.6) designed, ran and wrote this; ChatGPT reviewed it on 2026-12-26 → human validation: not performed → human editing/curation: direction by Chad Holland → human responsibility: Chad Holland. Review level: direction only.
+ChatGPT (OpenAI, GPT-6.2-based) built SWARM-001's field and rules, named Combine and found the gap that led to this study; Claude (Anthropic, Opus 5.6) designed, ran and wrote this; ChatGPT reviewed it on 2026-12-26 and 2026-12-27 → human validation: not performed → human editing/curation: direction by Chad Holland → human responsibility: Chad Holland. Review level: direction only.
