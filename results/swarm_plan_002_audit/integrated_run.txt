@@ -1,0 +1,81 @@
+head 522a439f2b18c090b8cf5083ccf2d8ed783b540e  Python 3.11.18  2026-12-27T18:08:42Z
+$ python -B -m unittest -v
+test_comparison_wiring (test_verify.ReplayTests.test_comparison_wiring) ... ok
+test_complete_stdout (test_verify.ReplayTests.test_complete_stdout) ... ok
+test_failure_exit (test_verify.ReplayTests.test_failure_exit) ... ok
+test_map_shape_and_identity (test_verify.ReplayTests.test_map_shape_and_identity) ... ok
+test_membership_and_precision (test_verify.ReplayTests.test_membership_and_precision) ... ok
+test_output_channels (test_verify.ReplayTests.test_output_channels) ... ok
+test_pin_damage (test_verify.ReplayTests.test_pin_damage) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 8.768s
+
+OK
+rc=0  9 s
+
+$ python -B csv_audit.py
+CSV arithmetic match: 162 totals; G3a max 1.952857 (108); G3b min 11.920322 (27); P1-P10 all true. G1/G2 NOT CHECKED.
+rc=0  0 s
+
+$ python -B verify.py
+Fingerprint-only rival: True
+Different maps: small scattered 512, small patches 512, large scattered 256, large patches 256
+Fresh CSV 7680 rows: e15f8f6b9360a9390d0d9652a9207eed4ee383606b99e3416c6a694391e712d5
+Fresh stdout 67 lines: 04534a35028cfe6211c1a6274195d126c36f2f0a0a2370e2d20ba74af7c4fc27
+162 totals, 108 G3a, 27 G3b; GROUND d1e07a615145151029824c167f96284d0761434807e50159f02683990b5bf2bc
+P1-P10: exact set, all HELD; G1/G2 replayed, not independently proved
+GATE: PASS
+rc=0  139 s
+
+$ python -B verify.py --sabotage
+Fingerprint-only rival: True
+GATE: FAIL map counts
+rc=1  145 s
+
+$ python -B mutants.py
+killed verify require(fingerprints(stdout, ground), -> require(True, output_channels
+killed verify stdout == frozen[LOG] -> True complete_stdout
+killed verify == [maps] -> != [] complete_stdout
+killed verify if re.match(r -> if not x.startswith("P11") and re.match(r complete_stdout
+killed verify value == target, -> True, comparison_wiring
+killed verify f"{value:.6f}" == f"{target:.6f}" -> True comparison_wiring
+killed verify other.keys() == answers.keys() -> answers.keys() <= other.keys() comparison_wiring
+killed verify other[q] is answers[q] -> other[q] == answers[q] comparison_wiring
+killed verify set(answers) == -> set(answers) >= comparison_wiring
+killed verify return 1 -> return 0 failure_exit
+killed verify stdout = child.stdout -> stdout = frozen[LOG] child
+killed 31 of 31
+rc=0  27 s
+
+$ python -B gap_copies.py
+     test_both_directions, test_gate
+31 verify.py:196 if False:
+     test_both_directions, test_gate
+32 verify.py:197 pass
+     test_both_directions, test_gate
+33 verify.py:197 sys.exit()
+     test_both_directions, test_gate
+34 verify.py:197 (main())
+     test_both_directions, test_gate
+35 verify.py:177 validate(child.returncode, child.stderr, frozen[RAW], stdout, frozen, maps, ground, answ
+     test_both_directions
+noticed 35 of 35 by a failed assertion
+rc=0  47 s
+
+$ python -B gap_copies.py --old
+     NOT NOTICED
+31 verify.py:196 if False:
+     NOT NOTICED
+32 verify.py:197 pass
+     NOT NOTICED
+33 verify.py:197 sys.exit()
+     NOT NOTICED
+34 verify.py:197 (main())
+     NOT NOTICED
+35 verify.py:177 validate(child.returncode, child.stderr, frozen[RAW], stdout, frozen, maps, ground, answ
+     NOT NOTICED
+noticed 0 of 35 by a failed assertion
+rc=0  112 s
+
+end 2026-12-27T18:16:41Z  tree clean: 0 changes
