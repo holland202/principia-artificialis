@@ -21,5 +21,6 @@ jobs:
           diff again.txt results/fer_001/run.txt
       - name: with F replaced by a random number the outcome must break
         run: |
-          code=0; python experiments/fer_001/fer.py --sabotage || code=$?
+          code=0; python experiments/fer_001/fer.py --sabotage > sabotage.txt || code=$?
           test "$code" -eq 1
+          diff sabotage.txt results/fer_001/sabotage.txt  # a crash ends with exit 1 too
