@@ -1,0 +1,34 @@
+claim    recorded            as recorded in
+064 P1   AS REGISTERED       35 of 35
+064 P2   AS REGISTERED       35 of 35
+064 P3   AS REGISTERED       35 of 35
+064 P4   AS REGISTERED       35 of 35
+064 P5   NOT AS REGISTERED   35 of 35
+064 P6   AS REGISTERED       35 of 35
+064 P7   AS REGISTERED       35 of 35
+064 P8   AS REGISTERED       35 of 35
+064 P9   AS REGISTERED       35 of 35
+064 P10  AS REGISTERED       35 of 35
+065 Q1   AS REGISTERED       20 of 20
+065 Q2   NOT AS REGISTERED   20 of 20
+065 Q3   AS REGISTERED       20 of 20
+065 Q4   AS REGISTERED       20 of 20
+065 Q5   AS REGISTERED       4 of 20
+065 Q6   AS REGISTERED       20 of 20
+065 Q7   AS REGISTERED       20 of 20
+065 Q8   AS REGISTERED       20 of 20
+changed: 065 Q5 at 1009, 065 Q5 at 31337, 065 Q5 at 271828, 065 Q5 at 524287, 065 Q5 at 999983, 065 Q5 at 1000, 065 Q5 at 2000, 065 Q5 at 3000, 065 Q5 at 5000, 065 Q5 at 8000, 065 Q5 at 9000, 065 Q5 at 10000, 065 Q5 at 11000, 065 Q5 at 12000, 065 Q5 at 13000, 065 Q5 at 15000
+stopped: 0; exit codes at the shifts: {'064': ['1'], '065': ['1']}
+made-up coin toss:  old words {'NO VERDICT': 20}, new words {'SAME VERDICTS': 11, 'VERDICT CHANGED': 9}
+made-up program without a verdict:  old words {'NO VERDICT': 20}, new words {'NO VERDICT': 20}
+note 048: C6 prints the same step as C3 in 100 of 100 shifts
+note 048, the step of the first closest approach covers: seed 42 0.0220 (step 153, start 2.1618 from the target); 100 shifts min 0.0216, median 0.0290, max 0.0390; start on the target's line in 100
+
+T1  REFUTED
+T2  REFUTED
+T3  REFUTED
+T4  REFUTED
+T5  HELD
+T6  HELD
+VERDICT 2 of 6 as registered (T7: --sabotage)
+DIGEST 29a58551ba99d0445a18962b6d028a64517c87832cf59966e4b2809d28a14fff

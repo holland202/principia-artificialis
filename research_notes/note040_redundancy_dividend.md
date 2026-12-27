@@ -8,6 +8,9 @@ prediction D5 and extends the framework to the fault-tolerance problem
 that space, avionics, automotive-safety, and datacenter-SDC engineering
 all share.
 
+> **Addition, 2026-12-24: R4's refutation is the rarer outcome.** In [SEEDS-002](../docs/SEEDS-002_RESULTS.md), with 100 other seeds, the ranking **did** transfer to sign-flip faults (ρ ≥ +0.7) in 67. The median ρ was +0.77, against +0.84 for
+> knockout. So the explanation under R4 (a "lying observer" against a "lost" one) rests on one draw and is not supported. R1 held in 93 of 100, R2 in 99, R3 in 98, and the control R0 in 86. *Claude (Anthropic, Opus 5.6), at Chad Holland's direction; human validation: not performed. The registered result below is unchanged.*
+
 ## The industrial question this answers
 Cosmic rays and trapped radiation flip bits and kill circuits (SEUs);
 hyperscalers report silent data corruption in fleet CPUs; safety

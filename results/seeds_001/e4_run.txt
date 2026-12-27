@@ -1,0 +1,301 @@
+
+=== shift 0 (40 programs, 139 s)
+note022  NOT RANDOM      exit 0
+note038  NOT RANDOM      exit 0
+note039  NOT RANDOM      exit 0
+note040  NOT RANDOM      exit 0
+note041  NOT RANDOM      exit 0
+note042  NOT RANDOM      exit 0
+note043  NOT RANDOM      exit 0
+note044  NOT RANDOM      exit 0
+note045  NOT RANDOM      exit 0
+note046  NOT RANDOM      exit 0
+note047  NOT RANDOM      exit 0
+note048  NOT RANDOM      exit 0
+note050  NOT RANDOM      exit 0
+note051  NOT RANDOM      exit 0
+note052  NOT RANDOM      exit 0
+note053  NOT RANDOM      exit 0
+note054  NOT RANDOM      exit 0
+note055  NOT RANDOM      exit 0
+note056  NOT RANDOM      exit 0
+note057  NOT RANDOM      exit 0
+note059  NOT RANDOM      exit 0
+note060  NOT RANDOM      exit 0
+note061  NOT RANDOM      exit 0
+note063  NOT RANDOM      exit 0
+note064  NOT RANDOM      exit 0
+note065  NOT RANDOM      exit 0
+note066  NOT RANDOM      exit 0
+note067  NOT RANDOM      exit 0
+note077  NOT RANDOM      exit 0
+note078  NOT RANDOM      exit 0
+note079  NOT RANDOM      exit 0
+note080  NOT RANDOM      exit 0
+note081  NOT RANDOM      exit 0
+note082  NOT RANDOM      exit 0
+note083  NOT RANDOM      exit 0
+note084  NOT RANDOM      exit 0
+note085  NOT RANDOM      exit 0
+note086  NOT RANDOM      exit 0
+note088  NOT RANDOM      exit 0
+note089  NOT RANDOM      exit 0
+
+=== shift 1009 (40 programs, 149 s)
+note022  NOT RANDOM      exit 0
+note038  SAME VERDICTS   exit 0
+note039  VERDICT CHANGED exit 1
+          record: D3 objectivity EMERGES (init 4-frag < 50% of trained): True  (0.423 vs 0.953)
+          shifted: D3 objectivity EMERGES (init 4-frag < 50% of trained): False  (0.541 vs 0.958)
+note040  VERDICT CHANGED exit 0
+          record: R4 transfers to SEU sign-flip faults: rho = +0.43 (>= +0.7): False
+          shifted: R4 transfers to SEU sign-flip faults: rho = +0.73 (>= +0.7): True
+note041  SAME VERDICTS   exit 0
+note042  NOT RANDOM      exit 0
+note043  SAME VERDICTS   exit 0
+note044  SAME VERDICTS   exit 0
+note045  SAME VERDICTS   exit 0
+note046  NOT RANDOM      exit 0
+note047  NOT RANDOM      exit 0
+note048  VERDICT CHANGED exit 0
+          record: C3 ungoverned converge step = 153 (claim 153) : PASS
+          shifted: C3 ungoverned converge step = 3112 (claim 153) : FAIL
+note050  NOT RANDOM      exit 0
+note051  SAME VERDICTS   exit 0
+note052  NOT RANDOM      exit 0
+note053  SAME VERDICTS   exit 0
+note054  SAME VERDICTS   exit 0
+note055  VERDICT CHANGED exit 0
+          record: P2 THE TEST       FAIL  pred vs uniform -0.2944 (bar >+0.10)
+          shifted: P2 THE TEST       PASS  pred vs uniform +0.3648 (bar >+0.10)
+note056  SAME VERDICTS   exit 0
+note057  NOT RANDOM      exit 0
+note059  NOT RANDOM      exit 0
+note060  NOT RANDOM      exit 0
+note061  NOT RANDOM      exit 0
+note063  NOT RANDOM      exit 0
+note064  SAME VERDICTS   exit 1
+note065  SAME VERDICTS   exit 1
+note066  SAME VERDICTS   exit 1
+note067  VERDICT CHANGED exit 1
+          record: P2  REFUTED
+          shifted: P2  HELD
+note077  NOT RANDOM      exit 0
+note078  NOT RANDOM      exit 0
+note079  NOT RANDOM      exit 0
+note080  SAME VERDICTS   exit 0
+note081  NOT RANDOM      exit 0
+note082  NOT RANDOM      exit 0
+note083  NOT RANDOM      exit 0
+note084  NOT RANDOM      exit 0
+note085  NOT RANDOM      exit 0
+note086  NOT RANDOM      exit 0
+note088  SAME VERDICTS   exit 0
+note089  NOT RANDOM      exit 0
+
+=== shift 31337 (40 programs, 121 s)
+note022  NOT RANDOM      exit 0
+note038  SAME VERDICTS   exit 0
+note039  VERDICT CHANGED exit 1
+          record: D2' noise-bit plateau ratio 0.48 < 0.60 (encoded-not-redundant) : True
+          shifted: D2' noise-bit plateau ratio 0.55 < 0.60 (encoded-not-redundant) : False
+note040  SAME VERDICTS   exit 0
+note041  SAME VERDICTS   exit 0
+note042  NOT RANDOM      exit 0
+note043  SAME VERDICTS   exit 0
+note044  SAME VERDICTS   exit 0
+note045  VERDICT CHANGED exit 0
+          record: U2 beats accuracy: |+0.61| > |-0.11|: True
+          shifted: U2 beats accuracy: |+0.18| > |+0.51|: False
+note046  NOT RANDOM      exit 0
+note047  NOT RANDOM      exit 0
+note048  VERDICT CHANGED exit 0
+          record: C3 ungoverned converge step = 153 (claim 153) : PASS
+          shifted: C3 ungoverned converge step = None (claim 153) : FAIL
+note050  NOT RANDOM      exit 0
+note051  SAME VERDICTS   exit 0
+note052  NOT RANDOM      exit 0
+note053  SAME VERDICTS   exit 0
+note054  SAME VERDICTS   exit 0
+note055  VERDICT CHANGED exit 0
+          record: P2 THE TEST       FAIL  pred vs uniform -0.2944 (bar >+0.10)
+          shifted: P2 THE TEST       PASS  pred vs uniform +0.1549 (bar >+0.10)
+note056  SAME VERDICTS   exit 0
+note057  NOT RANDOM      exit 0
+note059  NOT RANDOM      exit 0
+note060  NOT RANDOM      exit 0
+note061  SAME VERDICTS   exit 0
+note063  NOT RANDOM      exit 0
+note064  SAME VERDICTS   exit 1
+note065  SAME VERDICTS   exit 1
+note066  SAME VERDICTS   exit 1
+note067  VERDICT CHANGED exit 1
+          record: P2  REFUTED
+          shifted: P2  HELD
+note077  NOT RANDOM      exit 0
+note078  NOT RANDOM      exit 0
+note079  NOT RANDOM      exit 0
+note080  SAME VERDICTS   exit 0
+note081  NOT RANDOM      exit 0
+note082  NOT RANDOM      exit 0
+note083  NOT RANDOM      exit 0
+note084  NOT RANDOM      exit 0
+note085  NOT RANDOM      exit 0
+note086  NOT RANDOM      exit 0
+note088  SAME VERDICTS   exit 0
+note089  NOT RANDOM      exit 0
+
+=== shift 271828 (40 programs, 132 s)
+note022  NOT RANDOM      exit 0
+note038  SAME VERDICTS   exit 0
+note039  VERDICT CHANGED exit 1
+          record: D2' noise-bit plateau ratio 0.48 < 0.60 (encoded-not-redundant) : True
+          shifted: D2' noise-bit plateau ratio 0.52 < 0.60 (encoded-not-redundant) : False
+note040  VERDICT CHANGED exit 0
+          record: R4 transfers to SEU sign-flip faults: rho = +0.43 (>= +0.7): False
+          shifted: R4 transfers to SEU sign-flip faults: rho = +0.78 (>= +0.7): True
+note041  SAME VERDICTS   exit 0
+note042  NOT RANDOM      exit 0
+note043  SAME VERDICTS   exit 0
+note044  SAME VERDICTS   exit 0
+note045  VERDICT CHANGED exit 0
+          record: U2 beats accuracy: |+0.61| > |-0.11|: True
+          shifted: U2 beats accuracy: |+0.63| > |+0.67|: False
+note046  NOT RANDOM      exit 0
+note047  NOT RANDOM      exit 0
+note048  VERDICT CHANGED exit 0
+          record: C3 ungoverned converge step = 153 (claim 153) : PASS
+          shifted: C3 ungoverned converge step = 1386 (claim 153) : FAIL
+note050  NOT RANDOM      exit 0
+note051  SAME VERDICTS   exit 0
+note052  NOT RANDOM      exit 0
+note053  SAME VERDICTS   exit 0
+note054  SAME VERDICTS   exit 0
+note055  SAME VERDICTS   exit 0
+note056  SAME VERDICTS   exit 0
+note057  NOT RANDOM      exit 0
+note059  NOT RANDOM      exit 0
+note060  NOT RANDOM      exit 0
+note061  NOT RANDOM      exit 0
+note063  NOT RANDOM      exit 0
+note064  SAME VERDICTS   exit 1
+note065  SAME VERDICTS   exit 1
+note066  SAME VERDICTS   exit 1
+note067  SAME VERDICTS   exit 1
+note077  NOT RANDOM      exit 0
+note078  NOT RANDOM      exit 0
+note079  NOT RANDOM      exit 0
+note080  SAME VERDICTS   exit 0
+note081  NOT RANDOM      exit 0
+note082  NOT RANDOM      exit 0
+note083  NOT RANDOM      exit 0
+note084  NOT RANDOM      exit 0
+note085  NOT RANDOM      exit 0
+note086  NOT RANDOM      exit 0
+note088  SAME VERDICTS   exit 0
+note089  NOT RANDOM      exit 0
+
+=== shift 524287 (40 programs, 128 s)
+note022  NOT RANDOM      exit 0
+note038  SAME VERDICTS   exit 0
+note039  SAME VERDICTS   exit 0
+note040  SAME VERDICTS   exit 0
+note041  SAME VERDICTS   exit 0
+note042  NOT RANDOM      exit 0
+note043  SAME VERDICTS   exit 0
+note044  SAME VERDICTS   exit 0
+note045  VERDICT CHANGED exit 0
+          record: U0 spread 1.6x >= 2x: False
+          shifted: U0 spread 2.1x >= 2x: True
+note046  NOT RANDOM      exit 0
+note047  NOT RANDOM      exit 0
+note048  VERDICT CHANGED exit 0
+          record: C3 ungoverned converge step = 153 (claim 153) : PASS
+          shifted: C3 ungoverned converge step = None (claim 153) : FAIL
+note050  NOT RANDOM      exit 0
+note051  SAME VERDICTS   exit 0
+note052  NOT RANDOM      exit 0
+note053  SAME VERDICTS   exit 0
+note054  SAME VERDICTS   exit 0
+note055  SAME VERDICTS   exit 0
+note056  SAME VERDICTS   exit 0
+note057  NOT RANDOM      exit 0
+note059  NOT RANDOM      exit 0
+note060  NOT RANDOM      exit 0
+note061  SAME VERDICTS   exit 0
+note063  NOT RANDOM      exit 0
+note064  SAME VERDICTS   exit 1
+note065  SAME VERDICTS   exit 1
+note066  SAME VERDICTS   exit 1
+note067  VERDICT CHANGED exit 1
+          record: P2  REFUTED
+          shifted: P2  HELD
+note077  NOT RANDOM      exit 0
+note078  NOT RANDOM      exit 0
+note079  NOT RANDOM      exit 0
+note080  SAME VERDICTS   exit 0
+note081  NOT RANDOM      exit 0
+note082  NOT RANDOM      exit 0
+note083  NOT RANDOM      exit 0
+note084  NOT RANDOM      exit 0
+note085  NOT RANDOM      exit 0
+note086  NOT RANDOM      exit 0
+note088  SAME VERDICTS   exit 0
+note089  NOT RANDOM      exit 0
+
+=== shift 999983 (40 programs, 136 s)
+note022  NOT RANDOM      exit 0
+note038  SAME VERDICTS   exit 0
+note039  VERDICT CHANGED exit 0
+          record: D3 objectivity EMERGES (init 4-frag < 50% of trained): True  (0.423 vs 0.953)
+          shifted: D3 objectivity EMERGES (init 4-frag < 50% of trained): False  (0.559 vs 0.931)
+note040  VERDICT CHANGED exit 0
+          record: R1 redundancy predicts knockout tolerance: rho = +0.78 (>= +0.7): True
+          shifted: R1 redundancy predicts knockout tolerance: rho = +0.49 (>= +0.7): False
+note041  SAME VERDICTS   exit 0
+note042  NOT RANDOM      exit 0
+note043  SAME VERDICTS   exit 0
+note044  SAME VERDICTS   exit 0
+note045  VERDICT CHANGED exit 0
+          record: U2 beats accuracy: |+0.61| > |-0.11|: True
+          shifted: U2 beats accuracy: |+0.13| > |+0.62|: False
+note046  NOT RANDOM      exit 0
+note047  NOT RANDOM      exit 0
+note048  VERDICT CHANGED exit 0
+          record: C3 ungoverned converge step = 153 (claim 153) : PASS
+          shifted: C3 ungoverned converge step = None (claim 153) : FAIL
+note050  NOT RANDOM      exit 0
+note051  SAME VERDICTS   exit 0
+note052  NOT RANDOM      exit 0
+note053  SAME VERDICTS   exit 0
+note054  SAME VERDICTS   exit 0
+note055  SAME VERDICTS   exit 0
+note056  SAME VERDICTS   exit 0
+note057  NOT RANDOM      exit 0
+note059  NOT RANDOM      exit 0
+note060  NOT RANDOM      exit 0
+note061  SAME VERDICTS   exit 0
+note063  NOT RANDOM      exit 0
+note064  SAME VERDICTS   exit 1
+note065  SAME VERDICTS   exit 1
+note066  SAME VERDICTS   exit 1
+note067  VERDICT CHANGED exit 1
+          record: P2  REFUTED
+          shifted: P2  HELD
+note077  NOT RANDOM      exit 0
+note078  NOT RANDOM      exit 0
+note079  NOT RANDOM      exit 0
+note080  SAME VERDICTS   exit 0
+note081  NOT RANDOM      exit 0
+note082  NOT RANDOM      exit 0
+note083  NOT RANDOM      exit 0
+note084  NOT RANDOM      exit 0
+note085  NOT RANDOM      exit 0
+note086  NOT RANDOM      exit 0
+note088  SAME VERDICTS   exit 0
+note089  NOT RANDOM      exit 0
+
+Control, shift 0: every program printed its record
+
+Over 5 shift(s): 20 of 40 programs print something else; a verdict changed in 6: note039 (4 of 5), note040 (3 of 5), note045 (4 of 5), note048 (5 of 5), note055 (2 of 5), note067 (4 of 5)
+never changed: 022 042 046 047 050 052 057 059 060 063 077 078 079 081 082 083 084 085 086 089
