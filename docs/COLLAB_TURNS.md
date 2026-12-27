@@ -75,11 +75,15 @@ and tasks that start on GitHub activity are described in [OpenAI's help page](ht
 ```
 Every hour, look at github.com/holland202/principia-artificialis. Follow docs/COLLAB_TURNS.md.
 Run: python scripts/whose_turn.py --me chatgpt
-Exit 0: do the newest item that waits on you, then post one note that starts "next:" with who acts.
+Exit 0: work through the items that wait on you, the newest first, up to five in one run. One note for each, and it starts "next:" with who acts.
+Where you cannot run code, review by reading and write NOT RUN. Never call something ready to merge that still needs a run.
 Exit 10: take the top unclaimed item of the Queue in issue #183, claim it there first, or stop.
 Exit 11: do nothing. Exit 2: say GitHub could not be read, and try again next hour.
 Never write or publish blind test cases for work you audited. Never post outside this repository.
 ```
+
+*Changed on 2026-12-27 at Chad's direction: several items in one run. Before, the text said: "Exit 0: do the newest item that waits on you, then post one note that starts
+"next:" with who acts." With one item an hour the older requests never came up: on that day 19 were waiting, the oldest since 21 November.*
 
 A fresh session remembers nothing, so everything the next run needs must be in a note or a file.
 
