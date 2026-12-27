@@ -1,0 +1,43 @@
+P1 before the repair (376a9bb)
+  L0 exit 0  fbd6... VERIFIED; 1 policy in the log                                                                                                                                 as registered
+  L1 exit 0  fbd6... VERIFIED; 1 policy in the log                                                                                                                                 as registered
+  L2 exit 1  fbd6... VERIFIED; 1 policy in the log; in use, but not what was approved: the approval itself: it is not recorded here                                                as registered
+  L3 exit 0  fbd6... VERIFIED; 1 policy in the log                                                                                                                                 as registered
+  L4 exit 1  fbd6... NOT AN APPROVAL: the owner approved something else; 1 policy in the log                                                                                       as registered
+  L5 exit 0  fbd6... VERIFIED; d1a4... VERIFIED; 2 policies in the log                                                                                                             as registered
+  L6 exit 0  fbd6... VERIFIED; d1a4... VERIFIED; 2 policies in the log                                                                                                             as registered
+  W0 the check says 0         pushed      step green asked 0 time(s)  as registered
+  W1 the check says 1         pushed      step green asked 0 time(s)  as registered
+  W2 the check says 2,2,2     pushed      step green asked 0 time(s)  as registered
+  W3 the check says 2,0       pushed      step green asked 0 time(s)  as registered
+  T0  re-check PASS         door ADMIT                as registered
+  T0b re-check FAIL         door REJECT_CHECK_FAILED  as registered
+  T1  re-check PASS         door ADMIT                as registered
+  T2  re-check FAIL         door REJECT_CHECK_FAILED  as registered
+  T3  re-check PASS         door ADMIT                as registered
+  T4  re-check RENAMED      door REJECT_CHECK_FAILED  as registered
+P2 one proposal
+  L0 exit 0  fbd6... VERIFIED; 1 policy in the log                                                                                                                                 as registered
+  L1 exit 0  fbd6... VERIFIED; 1 policy in the log                                                                                                                                 DIFFERS
+  L2 exit 1  fbd6... VERIFIED; 1 policy in the log; in use, but not what was approved: the approval itself: it is not recorded here                                                as registered
+  L3 exit 0  fbd6... VERIFIED; 1 policy in the log                                                                                                                                 DIFFERS
+  L4 exit 1  fbd6... NOT AN APPROVAL: the owner approved something else; 1 policy in the log                                                                                       as registered
+  L5 exit 0  fbd6... VERIFIED; d1a4... VERIFIED; 2 policies in the log                                                                                                             DIFFERS
+  L6 exit 0  fbd6... VERIFIED; d1a4... VERIFIED; 2 policies in the log                                                                                                             as registered
+P3 a second look before publishing
+  W0 the check says 0         pushed      step green asked 0 time(s)  as registered
+  W1 the check says 1         pushed      step green asked 0 time(s)  DIFFERS
+  W2 the check says 2,2,2     pushed      step green asked 0 time(s)  DIFFERS
+  W3 the check says 2,0       pushed      step green asked 0 time(s)  as registered
+P4 one title: the PROPOSED librarian, in force nowhere
+  T0  re-check PASS         door ADMIT                as registered
+  T0b re-check FAIL         door REJECT_CHECK_FAILED  as registered
+  T1  re-check PASS         door ADMIT                DIFFERS
+  T2  re-check FAIL         door REJECT_CHECK_FAILED  DIFFERS
+  T3  re-check PASS         door ADMIT                DIFFERS
+  T4  re-check RENAMED      door REJECT_CHECK_FAILED  DIFFERS
+P1 HELD
+P2 REFUTED
+P3 REFUTED
+P4 REFUTED
+VERDICT 1 of 4

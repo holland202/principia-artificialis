@@ -1,9 +1,9 @@
 name: note082-library
 on:
   push:
-    paths: ['library/**', 'scripts/note082_*', 'scripts/note088_*', 'scripts/note089_*', 'results/note082/**', 'results/note088/**', 'results/note089/**', 'library.html', '.github/workflows/note082-library.yml']
+    paths: ['library/**', 'scripts/note082_*', 'scripts/note088_*', 'scripts/note089_*', 'scripts/library_gaps_*', 'results/note082/**', 'results/note088/**', 'results/note089/**', 'library.html', '.github/workflows/note082-library.yml']
   pull_request:
-    paths: ['library/**', 'scripts/note082_*', 'scripts/note088_*', 'scripts/note089_*', 'results/note082/**', 'results/note088/**', 'results/note089/**', 'library.html', '.github/workflows/note082-library.yml']
+    paths: ['library/**', 'scripts/note082_*', 'scripts/note088_*', 'scripts/note089_*', 'scripts/library_gaps_*', 'results/note082/**', 'results/note088/**', 'results/note089/**', 'library.html', '.github/workflows/note082-library.yml']
 jobs:
   replay:
     runs-on: ubuntu-latest
@@ -153,6 +153,18 @@ jobs:
           python scripts/note089_reference.py
           python scripts/note089_reference.py --mutants
           set +e; python scripts/note089_reference.py --sabotage; test "$?" -eq 1 || exit 1
+      - name: note 088 - the gaps that ChatGPT found (LIBRARY-GAPS-001) stay closed; planted defects caught; --sabotage must exit 1
+        run: |
+          python scripts/library_gaps_reference.py | tee gaps.txt
+          cmp gaps.txt results/library_gaps_001/run.txt
+          code=0; python scripts/library_gaps_reference.py --sabotage > gaps.txt || code=$?
+          test "$code" = 1
+          cmp gaps.txt results/library_gaps_001/sabotage.txt   # exit 1 alone could be a crash
+      - name: note 088 - before a growth branch is accepted, the owner's approval must still stand
+        if: startsWith(github.head_ref, 'library-growth/')
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python library/approve.py check
       - name: note 088 - once a rule is in force, the examiner must rebuild every decision on the committed ledger
         run: |
           if [ ! -s library/policy_log.jsonl ]; then echo "no rule in force yet: the librarian decides nothing"; exit 0; fi
