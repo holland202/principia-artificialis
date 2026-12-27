@@ -1,0 +1,19 @@
+  ok    a coin toss: NOT RANDOM 11, VERDICT CHANGED 9
+  ok    a wide margin: SAME VERDICTS 20
+  ok    a coin toss in the words of notes 064 and 065: NOT RANDOM 11, VERDICT CHANGED 9
+  ok    a coin toss that only the count shows: NOT RANDOM 11, VERDICT CHANGED 9
+  ok    a known verdict that stays and one in unknown words: NOT RANDOM 11, WORDS MOVED 9
+  ok    only a verdict in unknown words: NOT RANDOM 11, WORDS MOVED 9
+  ok    a line that comes: SAME VERDICTS 11, WORDS MOVED 9
+  ok    a line that goes: SAME VERDICTS 11, WORDS MOVED 9
+  ok    a verdict that stays while a number moves: SAME VERDICTS 20
+  ok    no random numbers: NOT RANDOM 20
+  ok    a crash: STOPPED 20
+  ok    numpy.random.default_rng: NO VERDICT 20
+  ok    from numpy.random import default_rng: NO VERDICT 20
+  ok    numpy.random.seed: NO VERDICT 20
+  ok    numpy.random.RandomState: NO VERDICT 20
+  ok    random.seed: NO VERDICT 20
+  ok    random.Random: NO VERDICT 20
+  ok    seed 5 with shift 7 is seed 12
+SELFTEST PASS: 18 of 18

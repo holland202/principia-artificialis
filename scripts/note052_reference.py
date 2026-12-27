@@ -19,6 +19,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.request
 
@@ -93,12 +94,19 @@ LINT_URL = (
 
 def fetch_lint(dest):
     """Download the pinned linter to dest. Returns dest, or exits 1."""
-    try:
-        with urllib.request.urlopen(LINT_URL, timeout=30) as r:
-            body = r.read()
-    except (urllib.error.URLError, OSError) as e:
+    for wait in (5, 20, 60, None):  # a busy server gets three more chances; it still ends in exit 1, never in a skip
+        try:
+            with urllib.request.urlopen(LINT_URL, timeout=30) as r:
+                body = r.read()
+            break
+        except (urllib.error.URLError, OSError) as e:
+            why = e
+        if wait and getattr(why, "code", 500) >= 500:
+            print(f"fetch failed ({why}), next try in {wait} s", file=sys.stderr)
+            time.sleep(wait)
+            continue
         sys.exit(
-            f"vacuity_lint.py not found locally and fetch failed: {e}\n"
+            f"vacuity_lint.py not found locally and fetch failed: {why}\n"
             f"  tried {LINT_URL}\n"
             "  place vacuity_lint.py beside this script and re-run"
         )

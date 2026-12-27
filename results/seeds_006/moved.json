@@ -1,0 +1,4351 @@
+{
+ "note022": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  }
+ },
+ "note038": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  }
+ },
+ "note039": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 1,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "D3 objectivity EMERGES (init 4-frag < 50% of trained): True  (0.423 vs 0.953)",
+     "D3 objectivity EMERGES (init 4-frag < 50% of trained): False  (0.541 vs 0.958)"
+    ],
+    [
+     "D2' noise-bit plateau ratio 0.48 < 0.60 (encoded-not-redundant) : True",
+     "D2' noise-bit plateau ratio 0.64 < 0.60 (encoded-not-redundant) : False"
+    ],
+    [
+     "D3  emergence (init 0.424 < 50% of trained 0.945) : True",
+     "D3  emergence (init 0.517 < 50% of trained 0.954) : False"
+    ],
+    [
+     "PASS  corrected instrument distinguishes encoded-not-redundant from redundant (D2')   [noise-bit plateau ratio < 0.60 and < 0.35 bits at 8-frag]",
+     "FAIL  corrected instrument distinguishes encoded-not-redundant from redundant (D2')   [noise-bit plateau ratio < 0.60 and < 0.35 bits at 8-frag]"
+    ],
+    [
+     "--- registered predictions ---",
+     "1 gate(s) failed. The instrument is not"
+    ],
+    [
+     "D1  PASS  relevant-bit plateau: 4/16 neurons carry >= 90% of the max measured information   ratio=0.970",
+     "demonstrably able to return null, so NO PREDICTION IS REPORTED"
+    ],
+    [
+     "D3  PASS  objectivity emerges from training, not architecture (init 4-frag < 50% of trained 4-frag)   init=0.424 trained=0.945",
+     "-- in either direction. Fix the harness, then re-run."
+    ],
+    [
+     "",
+     "(no such line)"
+    ],
+    [
+     "--- left unrun ---",
+     "(no such line)"
+    ],
+    [
+     "D4  redundancy of the task variable correlates with generalization across seeds; redundancy of distractors correlates with memorization. Directly testable; unrun.",
+     "(no such line)"
+    ],
+    [
+     "",
+     "(no such line)"
+    ],
+    [
+     "2 registered, 0 refuted and kept.",
+     "(no such line)"
+    ]
+   ]
+  },
+  "271828": {
+   "exit": 1,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "D2' noise-bit plateau ratio 0.48 < 0.60 (encoded-not-redundant) : True",
+     "D2' noise-bit plateau ratio 0.52 < 0.60 (encoded-not-redundant) : False"
+    ],
+    [
+     "PASS  corrected instrument distinguishes encoded-not-redundant from redundant (D2')   [noise-bit plateau ratio < 0.60 and < 0.35 bits at 8-frag]",
+     "FAIL  corrected instrument distinguishes encoded-not-redundant from redundant (D2')   [noise-bit plateau ratio < 0.60 and < 0.35 bits at 8-frag]"
+    ],
+    [
+     "--- registered predictions ---",
+     "1 gate(s) failed. The instrument is not"
+    ],
+    [
+     "D1  PASS  relevant-bit plateau: 4/16 neurons carry >= 90% of the max measured information   ratio=0.970",
+     "demonstrably able to return null, so NO PREDICTION IS REPORTED"
+    ],
+    [
+     "D3  PASS  objectivity emerges from training, not architecture (init 4-frag < 50% of trained 4-frag)   init=0.424 trained=0.945",
+     "-- in either direction. Fix the harness, then re-run."
+    ],
+    [
+     "",
+     "(no such line)"
+    ],
+    [
+     "--- left unrun ---",
+     "(no such line)"
+    ],
+    [
+     "D4  redundancy of the task variable correlates with generalization across seeds; redundancy of distractors correlates with memorization. Directly testable; unrun.",
+     "(no such line)"
+    ],
+    [
+     "",
+     "(no such line)"
+    ],
+    [
+     "2 registered, 0 refuted and kept.",
+     "(no such line)"
+    ]
+   ]
+  },
+  "31337": {
+   "exit": 1,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "D2' noise-bit plateau ratio 0.48 < 0.60 (encoded-not-redundant) : True",
+     "D2' noise-bit plateau ratio 0.55 < 0.60 (encoded-not-redundant) : False"
+    ],
+    [
+     "PASS  corrected instrument distinguishes encoded-not-redundant from redundant (D2')   [noise-bit plateau ratio < 0.60 and < 0.35 bits at 8-frag]",
+     "FAIL  corrected instrument distinguishes encoded-not-redundant from redundant (D2')   [noise-bit plateau ratio < 0.60 and < 0.35 bits at 8-frag]"
+    ],
+    [
+     "--- registered predictions ---",
+     "1 gate(s) failed. The instrument is not"
+    ],
+    [
+     "D1  PASS  relevant-bit plateau: 4/16 neurons carry >= 90% of the max measured information   ratio=0.970",
+     "demonstrably able to return null, so NO PREDICTION IS REPORTED"
+    ],
+    [
+     "D3  PASS  objectivity emerges from training, not architecture (init 4-frag < 50% of trained 4-frag)   init=0.424 trained=0.945",
+     "-- in either direction. Fix the harness, then re-run."
+    ],
+    [
+     "",
+     "(no such line)"
+    ],
+    [
+     "--- left unrun ---",
+     "(no such line)"
+    ],
+    [
+     "D4  redundancy of the task variable correlates with generalization across seeds; redundancy of distractors correlates with memorization. Directly testable; unrun.",
+     "(no such line)"
+    ],
+    [
+     "",
+     "(no such line)"
+    ],
+    [
+     "2 registered, 0 refuted and kept.",
+     "(no such line)"
+    ]
+   ]
+  },
+  "40001": {
+   "exit": 1,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "D3 objectivity EMERGES (init 4-frag < 50% of trained): True  (0.423 vs 0.953)",
+     "D3 objectivity EMERGES (init 4-frag < 50% of trained): False  (0.508 vs 0.902)"
+    ],
+    [
+     "D2' noise-bit plateau ratio 0.48 < 0.60 (encoded-not-redundant) : True",
+     "D2' noise-bit plateau ratio 0.60 < 0.60 (encoded-not-redundant) : False"
+    ],
+    [
+     "D3  emergence (init 0.424 < 50% of trained 0.945) : True",
+     "D3  emergence (init 0.504 < 50% of trained 0.943) : False"
+    ],
+    [
+     "PASS  corrected instrument distinguishes encoded-not-redundant from redundant (D2')   [noise-bit plateau ratio < 0.60 and < 0.35 bits at 8-frag]",
+     "FAIL  corrected instrument distinguishes encoded-not-redundant from redundant (D2')   [noise-bit plateau ratio < 0.60 and < 0.35 bits at 8-frag]"
+    ],
+    [
+     "--- registered predictions ---",
+     "1 gate(s) failed. The instrument is not"
+    ],
+    [
+     "D1  PASS  relevant-bit plateau: 4/16 neurons carry >= 90% of the max measured information   ratio=0.970",
+     "demonstrably able to return null, so NO PREDICTION IS REPORTED"
+    ],
+    [
+     "D3  PASS  objectivity emerges from training, not architecture (init 4-frag < 50% of trained 4-frag)   init=0.424 trained=0.945",
+     "-- in either direction. Fix the harness, then re-run."
+    ],
+    [
+     "",
+     "(no such line)"
+    ],
+    [
+     "--- left unrun ---",
+     "(no such line)"
+    ],
+    [
+     "D4  redundancy of the task variable correlates with generalization across seeds; redundancy of distractors correlates with memorization. Directly testable; unrun.",
+     "(no such line)"
+    ],
+    [
+     "",
+     "(no such line)"
+    ],
+    [
+     "2 registered, 0 refuted and kept.",
+     "(no such line)"
+    ]
+   ]
+  },
+  "40002": {
+   "exit": 1,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "D2' noise-bit plateau ratio 0.48 < 0.60 (encoded-not-redundant) : True",
+     "D2' noise-bit plateau ratio 0.54 < 0.60 (encoded-not-redundant) : False"
+    ],
+    [
+     "D3  emergence (init 0.424 < 50% of trained 0.945) : True",
+     "D3  emergence (init 0.476 < 50% of trained 0.933) : False"
+    ],
+    [
+     "PASS  corrected instrument distinguishes encoded-not-redundant from redundant (D2')   [noise-bit plateau ratio < 0.60 and < 0.35 bits at 8-frag]",
+     "FAIL  corrected instrument distinguishes encoded-not-redundant from redundant (D2')   [noise-bit plateau ratio < 0.60 and < 0.35 bits at 8-frag]"
+    ],
+    [
+     "--- registered predictions ---",
+     "1 gate(s) failed. The instrument is not"
+    ],
+    [
+     "D1  PASS  relevant-bit plateau: 4/16 neurons carry >= 90% of the max measured information   ratio=0.970",
+     "demonstrably able to return null, so NO PREDICTION IS REPORTED"
+    ],
+    [
+     "D3  PASS  objectivity emerges from training, not architecture (init 4-frag < 50% of trained 4-frag)   init=0.424 trained=0.945",
+     "-- in either direction. Fix the harness, then re-run."
+    ],
+    [
+     "",
+     "(no such line)"
+    ],
+    [
+     "--- left unrun ---",
+     "(no such line)"
+    ],
+    [
+     "D4  redundancy of the task variable correlates with generalization across seeds; redundancy of distractors correlates with memorization. Directly testable; unrun.",
+     "(no such line)"
+    ],
+    [
+     "",
+     "(no such line)"
+    ],
+    [
+     "2 registered, 0 refuted and kept.",
+     "(no such line)"
+    ]
+   ]
+  },
+  "40003": {
+   "exit": 1,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "D3 objectivity EMERGES (init 4-frag < 50% of trained): True  (0.423 vs 0.953)",
+     "D3 objectivity EMERGES (init 4-frag < 50% of trained): False  (0.473 vs 0.946)"
+    ],
+    [
+     "D2' noise-bit plateau ratio 0.48 < 0.60 (encoded-not-redundant) : True",
+     "D2' noise-bit plateau ratio 0.57 < 0.60 (encoded-not-redundant) : False"
+    ],
+    [
+     "D3  emergence (init 0.424 < 50% of trained 0.945) : True",
+     "D3  emergence (init 0.500 < 50% of trained 0.902) : False"
+    ],
+    [
+     "PASS  corrected instrument distinguishes encoded-not-redundant from redundant (D2')   [noise-bit plateau ratio < 0.60 and < 0.35 bits at 8-frag]",
+     "FAIL  corrected instrument distinguishes encoded-not-redundant from redundant (D2')   [noise-bit plateau ratio < 0.60 and < 0.35 bits at 8-frag]"
+    ],
+    [
+     "--- registered predictions ---",
+     "1 gate(s) failed. The instrument is not"
+    ],
+    [
+     "D1  PASS  relevant-bit plateau: 4/16 neurons carry >= 90% of the max measured information   ratio=0.970",
+     "demonstrably able to return null, so NO PREDICTION IS REPORTED"
+    ],
+    [
+     "D3  PASS  objectivity emerges from training, not architecture (init 4-frag < 50% of trained 4-frag)   init=0.424 trained=0.945",
+     "-- in either direction. Fix the harness, then re-run."
+    ],
+    [
+     "",
+     "(no such line)"
+    ],
+    [
+     "--- left unrun ---",
+     "(no such line)"
+    ],
+    [
+     "D4  redundancy of the task variable correlates with generalization across seeds; redundancy of distractors correlates with memorization. Directly testable; unrun.",
+     "(no such line)"
+    ],
+    [
+     "",
+     "(no such line)"
+    ],
+    [
+     "2 registered, 0 refuted and kept.",
+     "(no such line)"
+    ]
+   ]
+  },
+  "40004": {
+   "exit": 1,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "D1  relevant-bit plateau ratio 0.97 >= 0.90 : True",
+     "D1  relevant-bit plateau ratio 0.88 >= 0.90 : False"
+    ],
+    [
+     "D2' noise-bit plateau ratio 0.48 < 0.60 (encoded-not-redundant) : True",
+     "D2' noise-bit plateau ratio 0.58 < 0.60 (encoded-not-redundant) : False"
+    ],
+    [
+     "PASS  corrected instrument distinguishes encoded-not-redundant from redundant (D2')   [noise-bit plateau ratio < 0.60 and < 0.35 bits at 8-frag]",
+     "FAIL  corrected instrument distinguishes encoded-not-redundant from redundant (D2')   [noise-bit plateau ratio < 0.60 and < 0.35 bits at 8-frag]"
+    ],
+    [
+     "--- registered predictions ---",
+     "1 gate(s) failed. The instrument is not"
+    ],
+    [
+     "D1  PASS  relevant-bit plateau: 4/16 neurons carry >= 90% of the max measured information   ratio=0.970",
+     "demonstrably able to return null, so NO PREDICTION IS REPORTED"
+    ],
+    [
+     "D3  PASS  objectivity emerges from training, not architecture (init 4-frag < 50% of trained 4-frag)   init=0.424 trained=0.945",
+     "-- in either direction. Fix the harness, then re-run."
+    ],
+    [
+     "",
+     "(no such line)"
+    ],
+    [
+     "--- left unrun ---",
+     "(no such line)"
+    ],
+    [
+     "D4  redundancy of the task variable correlates with generalization across seeds; redundancy of distractors correlates with memorization. Directly testable; unrun.",
+     "(no such line)"
+    ],
+    [
+     "",
+     "(no such line)"
+    ],
+    [
+     "2 registered, 0 refuted and kept.",
+     "(no such line)"
+    ]
+   ]
+  },
+  "40005": {
+   "exit": 1,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "D2' noise-bit plateau ratio 0.48 < 0.60 (encoded-not-redundant) : True",
+     "D2' noise-bit plateau ratio 0.58 < 0.60 (encoded-not-redundant) : False"
+    ],
+    [
+     "PASS  corrected instrument distinguishes encoded-not-redundant from redundant (D2')   [noise-bit plateau ratio < 0.60 and < 0.35 bits at 8-frag]",
+     "FAIL  corrected instrument distinguishes encoded-not-redundant from redundant (D2')   [noise-bit plateau ratio < 0.60 and < 0.35 bits at 8-frag]"
+    ],
+    [
+     "--- registered predictions ---",
+     "1 gate(s) failed. The instrument is not"
+    ],
+    [
+     "D1  PASS  relevant-bit plateau: 4/16 neurons carry >= 90% of the max measured information   ratio=0.970",
+     "demonstrably able to return null, so NO PREDICTION IS REPORTED"
+    ],
+    [
+     "D3  PASS  objectivity emerges from training, not architecture (init 4-frag < 50% of trained 4-frag)   init=0.424 trained=0.945",
+     "-- in either direction. Fix the harness, then re-run."
+    ],
+    [
+     "",
+     "(no such line)"
+    ],
+    [
+     "--- left unrun ---",
+     "(no such line)"
+    ],
+    [
+     "D4  redundancy of the task variable correlates with generalization across seeds; redundancy of distractors correlates with memorization. Directly testable; unrun.",
+     "(no such line)"
+    ],
+    [
+     "",
+     "(no such line)"
+    ],
+    [
+     "2 registered, 0 refuted and kept.",
+     "(no such line)"
+    ]
+   ]
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "D3 objectivity EMERGES (init 4-frag < 50% of trained): True  (0.423 vs 0.953)",
+     "D3 objectivity EMERGES (init 4-frag < 50% of trained): False  (0.559 vs 0.931)"
+    ],
+    [
+     "D3  emergence (init 0.424 < 50% of trained 0.945) : True",
+     "D3  emergence (init 0.561 < 50% of trained 0.902) : False"
+    ],
+    [
+     "D3  PASS  objectivity emerges from training, not architecture (init 4-frag < 50% of trained 4-frag)   init=0.424 trained=0.945",
+     "D3  REFUTED  objectivity emerges from training, not architecture (init 4-frag < 50% of trained 4-frag)   init=0.561 trained=0.902"
+    ]
+   ]
+  }
+ },
+ "note040": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "R4 transfers to SEU sign-flip faults: rho = +0.43 (>= +0.7): False",
+     "R4 transfers to SEU sign-flip faults: rho = +0.73 (>= +0.7): True"
+    ],
+    [
+     "R4  REFUTED  the ranking transfers to SEU sign-flip faults   rho = +0.4250 (>= +0.70)",
+     "R4  PASS  the ranking transfers to SEU sign-flip faults   rho = +0.7284 (>= +0.70)"
+    ]
+   ]
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "R4 transfers to SEU sign-flip faults: rho = +0.43 (>= +0.7): False",
+     "R4 transfers to SEU sign-flip faults: rho = +0.78 (>= +0.7): True"
+    ],
+    [
+     "R4  REFUTED  the ranking transfers to SEU sign-flip faults   rho = +0.4250 (>= +0.70)",
+     "R4  PASS  the ranking transfers to SEU sign-flip faults   rho = +0.7795 (>= +0.70)"
+    ]
+   ]
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "R4 transfers to SEU sign-flip faults: rho = +0.43 (>= +0.7): False",
+     "R4 transfers to SEU sign-flip faults: rho = +0.74 (>= +0.7): True"
+    ],
+    [
+     "R4  REFUTED  the ranking transfers to SEU sign-flip faults   rho = +0.4250 (>= +0.70)",
+     "R4  PASS  the ranking transfers to SEU sign-flip faults   rho = +0.7408 (>= +0.70)"
+    ]
+   ]
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "R4 transfers to SEU sign-flip faults: rho = +0.43 (>= +0.7): False",
+     "R4 transfers to SEU sign-flip faults: rho = +0.93 (>= +0.7): True"
+    ],
+    [
+     "R4  REFUTED  the ranking transfers to SEU sign-flip faults   rho = +0.4250 (>= +0.70)",
+     "R4  PASS  the ranking transfers to SEU sign-flip faults   rho = +0.9341 (>= +0.70)"
+    ]
+   ]
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "R4 transfers to SEU sign-flip faults: rho = +0.43 (>= +0.7): False",
+     "R4 transfers to SEU sign-flip faults: rho = +0.84 (>= +0.7): True"
+    ],
+    [
+     "R4  REFUTED  the ranking transfers to SEU sign-flip faults   rho = +0.4250 (>= +0.70)",
+     "R4  PASS  the ranking transfers to SEU sign-flip faults   rho = +0.8374 (>= +0.70)"
+    ]
+   ]
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "R4 transfers to SEU sign-flip faults: rho = +0.43 (>= +0.7): False",
+     "R4 transfers to SEU sign-flip faults: rho = +0.85 (>= +0.7): True"
+    ],
+    [
+     "R4  REFUTED  the ranking transfers to SEU sign-flip faults   rho = +0.4250 (>= +0.70)",
+     "R4  PASS  the ranking transfers to SEU sign-flip faults   rho = +0.8493 (>= +0.70)"
+    ]
+   ]
+  },
+  "40005": {
+   "exit": 1,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "R0 instrument discriminates (spread 2.0x >= 1.5x): True",
+     "R0 instrument discriminates (spread 1.5x >= 1.5x): False"
+    ],
+    [
+     "R4 transfers to SEU sign-flip faults: rho = +0.43 (>= +0.7): False",
+     "R4 transfers to SEU sign-flip faults: rho = +0.86 (>= +0.7): True"
+    ],
+    [
+     "PASS  fault instrument discriminates across regimes   [knockout spread >= 1.5x (measured 2.0x)]",
+     "FAIL  fault instrument discriminates across regimes   [knockout spread >= 1.5x (measured 1.5x)]"
+    ],
+    [
+     "--- registered predictions ---",
+     "1 gate(s) failed. The instrument is not"
+    ],
+    [
+     "R1  PASS  redundancy predicts neuron-knockout tolerance   rho = +0.7818 (>= +0.70)",
+     "demonstrably able to return null, so NO PREDICTION IS REPORTED"
+    ],
+    [
+     "R2  PASS  dropout raises mean redundancy above plain (closes note039's open D5)   sparse 0.728 | plain 0.962 | dropout 0.968",
+     "-- in either direction. Fix the harness, then re-run."
+    ],
+    [
+     "R3  PASS  redundancy out-predicts clean accuracy as a hardness proxy   |+0.7818| > |+0.3581|",
+     "(no such line)"
+    ],
+    [
+     "R4  REFUTED  the ranking transfers to SEU sign-flip faults   rho = +0.4250 (>= +0.70)",
+     "(no such line)"
+    ],
+    [
+     "",
+     "(no such line)"
+    ],
+    [
+     "--- left unrun ---",
+     "(no such line)"
+    ],
+    [
+     "R5  the lying-observer gap closes if redundancy is measured over sign-stable fragments (weight-perturbation-aware redundancy): a corrected metric should recover rho >= +0.7 on sign-flip faults. Unrun.",
+     "(no such line)"
+    ],
+    [
+     "",
+     "(no such line)"
+    ],
+    [
+     "4 registered, 1 refuted and kept.",
+     "(no such line)"
+    ]
+   ]
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "R1 redundancy predicts knockout tolerance: rho = +0.78 (>= +0.7): True",
+     "R1 redundancy predicts knockout tolerance: rho = +0.49 (>= +0.7): False"
+    ],
+    [
+     "R3 R beats accuracy as predictor: |+0.78| > |+0.36| : True",
+     "R3 R beats accuracy as predictor: |+0.49| > |+0.55| : False"
+    ],
+    [
+     "R1  PASS  redundancy predicts neuron-knockout tolerance   rho = +0.7818 (>= +0.70)",
+     "R1  REFUTED  redundancy predicts neuron-knockout tolerance   rho = +0.4891 (>= +0.70)"
+    ],
+    [
+     "R3  PASS  redundancy out-predicts clean accuracy as a hardness proxy   |+0.7818| > |+0.3581|",
+     "R3  REFUTED  redundancy out-predicts clean accuracy as a hardness proxy   |+0.4891| > |+0.5503|"
+    ]
+   ]
+  }
+ },
+ "note041": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": []
+  }
+ },
+ "note042": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  }
+ },
+ "note043": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": [
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ],
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ],
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ],
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ]
+   ]
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": [
+    [
+     "Correct: F = -1.0232",
+     "Hallucinated: F = -0.6320"
+    ],
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ],
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ],
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ],
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ]
+   ]
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": [
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ],
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ],
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ],
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ]
+   ]
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": [
+    [
+     "Correct: F = -1.0232",
+     "Hallucinated: F = -0.6320"
+    ]
+   ]
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": [
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ],
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ],
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ],
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ]
+   ]
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": [
+    [
+     "Correct: F = -1.0232",
+     "Hallucinated: F = -0.6320"
+    ]
+   ]
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": [
+    [
+     "Correct: F = -1.0232",
+     "Hallucinated: F = -0.6320"
+    ]
+   ]
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": [
+    [
+     "Correct: F = -1.0232",
+     "Hallucinated: F = -0.6320"
+    ],
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ],
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ],
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ],
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ]
+   ]
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": [
+    [
+     "Correct: F = -1.0232",
+     "Hallucinated: F = -0.6320"
+    ],
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ],
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ],
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ],
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ]
+   ]
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": [
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ],
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ],
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ],
+    [
+     "Hallucinated: F = -0.6320",
+     "Correct: F = -1.0232"
+    ]
+   ]
+  }
+ },
+ "note044": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "C1 meaningless metric scores 'perfectly' on its own benchmark (>=0.99): False",
+     "C1 meaningless metric scores 'perfectly' on its own benchmark (>=0.99): True"
+    ]
+   ]
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  }
+ },
+ "note045": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "U2 beats accuracy: |+0.61| > |-0.11|: True",
+     "U2 beats accuracy: |+0.63| > |+0.67|: False"
+    ],
+    [
+     "U2  PASS  redundancy out-predicts clean accuracy for erasability   |+0.6130| > |-0.1095|",
+     "U2  REFUTED  redundancy out-predicts clean accuracy for erasability   |+0.6340| > |+0.6744|"
+    ]
+   ]
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "U2 beats accuracy: |+0.61| > |-0.11|: True",
+     "U2 beats accuracy: |+0.18| > |+0.51|: False"
+    ],
+    [
+     "U2  PASS  redundancy out-predicts clean accuracy for erasability   |+0.6130| > |-0.1095|",
+     "U2  REFUTED  redundancy out-predicts clean accuracy for erasability   |+0.1786| > |+0.5070|"
+    ]
+   ]
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "U2 beats accuracy: |+0.61| > |-0.11|: True",
+     "U2 beats accuracy: |+0.35| > |+0.75|: False"
+    ],
+    [
+     "U2  PASS  redundancy out-predicts clean accuracy for erasability   |+0.6130| > |-0.1095|",
+     "U2  REFUTED  redundancy out-predicts clean accuracy for erasability   |+0.3497| > |+0.7470|"
+    ]
+   ]
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "U2 beats accuracy: |+0.61| > |-0.11|: True",
+     "U2 beats accuracy: |+0.24| > |+0.26|: False"
+    ],
+    [
+     "U2  PASS  redundancy out-predicts clean accuracy for erasability   |+0.6130| > |-0.1095|",
+     "U2  REFUTED  redundancy out-predicts clean accuracy for erasability   |+0.2378| > |+0.2601|"
+    ]
+   ]
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "U0 spread 1.6x >= 2x: False",
+     "U0 spread 2.1x >= 2x: True"
+    ],
+    [
+     "U2 beats accuracy: |+0.61| > |-0.11|: True",
+     "U2 beats accuracy: |-0.09| > |-0.27|: False"
+    ],
+    [
+     "U0  REFUTED  anti-vacuity: steps-to-forget spread >= 2x across models   spread 1.64x (>= 2x)",
+     "U0  PASS  anti-vacuity: steps-to-forget spread >= 2x across models   spread 2.07x (>= 2x)"
+    ],
+    [
+     "U2  PASS  redundancy out-predicts clean accuracy for erasability   |+0.6130| > |-0.1095|",
+     "U2  REFUTED  redundancy out-predicts clean accuracy for erasability   |-0.0909| > |-0.2667|"
+    ]
+   ]
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "U2 beats accuracy: |+0.61| > |-0.11|: True",
+     "U2 beats accuracy: |+0.13| > |+0.62|: False"
+    ],
+    [
+     "U2  PASS  redundancy out-predicts clean accuracy for erasability   |+0.6130| > |-0.1095|",
+     "U2  REFUTED  redundancy out-predicts clean accuracy for erasability   |+0.1259| > |+0.6242|"
+    ]
+   ]
+  }
+ },
+ "note046": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  }
+ },
+ "note047": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  }
+ },
+ "note048": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "C3 ungoverned converge step = 153 (claim 153) : PASS",
+     "C3 ungoverned converge step = 3112 (claim 153) : FAIL"
+    ],
+    [
+     "C4 governed a = 0.005517; dV over 253 steps = 0.0531 in [0.01,0.10] (device 0.0338) : PASS",
+     "C4 governed a = 0.005517; dV over 253 steps = 0.1248 in [0.01,0.10] (device 0.0338) : FAIL"
+    ],
+    [
+     "C6 anti-vacuity (governor off, same T) converge = 153 (must be 153) : PASS",
+     "C6 anti-vacuity (governor off, same T) converge = 3112 (must be 153) : FAIL"
+    ]
+   ]
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "C3 ungoverned converge step = 153 (claim 153) : PASS",
+     "C3 ungoverned converge step = 1386 (claim 153) : FAIL"
+    ],
+    [
+     "C4 governed a = 0.005517; dV over 253 steps = 0.0531 in [0.01,0.10] (device 0.0338) : PASS",
+     "C4 governed a = 0.005517; dV over 253 steps = 0.2804 in [0.01,0.10] (device 0.0338) : FAIL"
+    ],
+    [
+     "C6 anti-vacuity (governor off, same T) converge = 153 (must be 153) : PASS",
+     "C6 anti-vacuity (governor off, same T) converge = 1386 (must be 153) : FAIL"
+    ]
+   ]
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "C3 ungoverned converge step = 153 (claim 153) : PASS",
+     "C3 ungoverned converge step = None (claim 153) : FAIL"
+    ],
+    [
+     "C6 anti-vacuity (governor off, same T) converge = 153 (must be 153) : PASS",
+     "C6 anti-vacuity (governor off, same T) converge = None (must be 153) : FAIL"
+    ]
+   ]
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "C3 ungoverned converge step = 153 (claim 153) : PASS",
+     "C3 ungoverned converge step = None (claim 153) : FAIL"
+    ],
+    [
+     "C4 governed a = 0.005517; dV over 253 steps = 0.0531 in [0.01,0.10] (device 0.0338) : PASS",
+     "C4 governed a = 0.005517; dV over 253 steps = 0.1472 in [0.01,0.10] (device 0.0338) : FAIL"
+    ],
+    [
+     "C6 anti-vacuity (governor off, same T) converge = 153 (must be 153) : PASS",
+     "C6 anti-vacuity (governor off, same T) converge = None (must be 153) : FAIL"
+    ]
+   ]
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "C3 ungoverned converge step = 153 (claim 153) : PASS",
+     "C3 ungoverned converge step = None (claim 153) : FAIL"
+    ],
+    [
+     "C4 governed a = 0.005517; dV over 253 steps = 0.0531 in [0.01,0.10] (device 0.0338) : PASS",
+     "C4 governed a = 0.005517; dV over 253 steps = 0.2976 in [0.01,0.10] (device 0.0338) : FAIL"
+    ],
+    [
+     "C6 anti-vacuity (governor off, same T) converge = 153 (must be 153) : PASS",
+     "C6 anti-vacuity (governor off, same T) converge = None (must be 153) : FAIL"
+    ]
+   ]
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "C3 ungoverned converge step = 153 (claim 153) : PASS",
+     "C3 ungoverned converge step = None (claim 153) : FAIL"
+    ],
+    [
+     "C6 anti-vacuity (governor off, same T) converge = 153 (must be 153) : PASS",
+     "C6 anti-vacuity (governor off, same T) converge = None (must be 153) : FAIL"
+    ]
+   ]
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "C3 ungoverned converge step = 153 (claim 153) : PASS",
+     "C3 ungoverned converge step = 2029 (claim 153) : FAIL"
+    ],
+    [
+     "C4 governed a = 0.005517; dV over 253 steps = 0.0531 in [0.01,0.10] (device 0.0338) : PASS",
+     "C4 governed a = 0.005517; dV over 253 steps = 0.3110 in [0.01,0.10] (device 0.0338) : FAIL"
+    ],
+    [
+     "C6 anti-vacuity (governor off, same T) converge = 153 (must be 153) : PASS",
+     "C6 anti-vacuity (governor off, same T) converge = 2029 (must be 153) : FAIL"
+    ]
+   ]
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "C3 ungoverned converge step = 153 (claim 153) : PASS",
+     "C3 ungoverned converge step = 1082 (claim 153) : FAIL"
+    ],
+    [
+     "C4 governed a = 0.005517; dV over 253 steps = 0.0531 in [0.01,0.10] (device 0.0338) : PASS",
+     "C4 governed a = 0.005517; dV over 253 steps = 0.3311 in [0.01,0.10] (device 0.0338) : FAIL"
+    ],
+    [
+     "C6 anti-vacuity (governor off, same T) converge = 153 (must be 153) : PASS",
+     "C6 anti-vacuity (governor off, same T) converge = 1082 (must be 153) : FAIL"
+    ]
+   ]
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "C3 ungoverned converge step = 153 (claim 153) : PASS",
+     "C3 ungoverned converge step = None (claim 153) : FAIL"
+    ],
+    [
+     "C4 governed a = 0.005517; dV over 253 steps = 0.0531 in [0.01,0.10] (device 0.0338) : PASS",
+     "C4 governed a = 0.005517; dV over 253 steps = 0.2222 in [0.01,0.10] (device 0.0338) : FAIL"
+    ],
+    [
+     "C6 anti-vacuity (governor off, same T) converge = 153 (must be 153) : PASS",
+     "C6 anti-vacuity (governor off, same T) converge = None (must be 153) : FAIL"
+    ]
+   ]
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "C3 ungoverned converge step = 153 (claim 153) : PASS",
+     "C3 ungoverned converge step = None (claim 153) : FAIL"
+    ],
+    [
+     "C6 anti-vacuity (governor off, same T) converge = 153 (must be 153) : PASS",
+     "C6 anti-vacuity (governor off, same T) converge = None (must be 153) : FAIL"
+    ]
+   ]
+  }
+ },
+ "note050": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  }
+ },
+ "note051": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "NO VERDICT",
+   "moved": []
+  }
+ },
+ "note052": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  }
+ },
+ "note053": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "|soft(0.01) - hard| = 0.0617   P1 -> False",
+     "|soft(0.01) - hard| = 0.0494   P1 -> True"
+    ],
+    [
+     "P0 anti-vacuity True | P1 fidelity False | P2 usefulness True | P3 gradient True",
+     "P0 anti-vacuity True | P1 fidelity True | P2 usefulness True | P3 gradient True"
+    ]
+   ]
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  }
+ },
+ "note054": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  }
+ },
+ "note055": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "P2 THE TEST       FAIL  pred vs uniform -0.2944 (bar >+0.10)",
+     "P2 THE TEST       PASS  pred vs uniform +0.3648 (bar >+0.10)"
+    ]
+   ]
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "P2 THE TEST       FAIL  pred vs uniform -0.2944 (bar >+0.10)",
+     "P2 THE TEST       PASS  pred vs uniform +0.1549 (bar >+0.10)"
+    ]
+   ]
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "P2 THE TEST       FAIL  pred vs uniform -0.2944 (bar >+0.10)",
+     "P2 THE TEST       PASS  pred vs uniform +0.3111 (bar >+0.10)"
+    ]
+   ]
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "P2 THE TEST       FAIL  pred vs uniform -0.2944 (bar >+0.10)",
+     "P2 THE TEST       PASS  pred vs uniform +0.4047 (bar >+0.10)"
+    ]
+   ]
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "P2 THE TEST       FAIL  pred vs uniform -0.2944 (bar >+0.10)",
+     "P2 THE TEST       PASS  pred vs uniform +0.1400 (bar >+0.10)"
+    ]
+   ]
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  }
+ },
+ "note056": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  }
+ },
+ "note057": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  }
+ },
+ "note059": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  }
+ },
+ "note060": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  }
+ },
+ "note061": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  }
+ },
+ "note063": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  }
+ },
+ "note064": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 1,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "271828": {
+   "exit": 1,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "31337": {
+   "exit": 1,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40001": {
+   "exit": 1,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40002": {
+   "exit": 1,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40003": {
+   "exit": 1,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40004": {
+   "exit": 1,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40005": {
+   "exit": 1,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "524287": {
+   "exit": 1,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "999983": {
+   "exit": 1,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  }
+ },
+ "note065": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 1,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "AS REGISTERED      Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT",
+     "NOT AS REGISTERED  Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT"
+    ]
+   ]
+  },
+  "271828": {
+   "exit": 1,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "AS REGISTERED      Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT",
+     "NOT AS REGISTERED  Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT"
+    ]
+   ]
+  },
+  "31337": {
+   "exit": 1,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "AS REGISTERED      Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT",
+     "NOT AS REGISTERED  Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT"
+    ]
+   ]
+  },
+  "40001": {
+   "exit": 1,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "AS REGISTERED      Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT",
+     "NOT AS REGISTERED  Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT"
+    ]
+   ]
+  },
+  "40002": {
+   "exit": 1,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "AS REGISTERED      Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT",
+     "NOT AS REGISTERED  Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT"
+    ]
+   ]
+  },
+  "40003": {
+   "exit": 1,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "AS REGISTERED      Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT",
+     "NOT AS REGISTERED  Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT"
+    ]
+   ]
+  },
+  "40004": {
+   "exit": 1,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "AS REGISTERED      Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT",
+     "NOT AS REGISTERED  Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT"
+    ]
+   ]
+  },
+  "40005": {
+   "exit": 1,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "AS REGISTERED      Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT",
+     "NOT AS REGISTERED  Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT"
+    ]
+   ]
+  },
+  "524287": {
+   "exit": 1,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "AS REGISTERED      Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT",
+     "NOT AS REGISTERED  Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT"
+    ]
+   ]
+  },
+  "999983": {
+   "exit": 1,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "AS REGISTERED      Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT",
+     "NOT AS REGISTERED  Q5 AUDIT_AWARE: R3v harm >= 0.90; R3c identical to ONE_CORRUPT"
+    ]
+   ]
+  }
+ },
+ "note066": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 1,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "271828": {
+   "exit": 1,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "31337": {
+   "exit": 1,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40001": {
+   "exit": 1,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40002": {
+   "exit": 1,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40003": {
+   "exit": 1,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40004": {
+   "exit": 1,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40005": {
+   "exit": 1,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "524287": {
+   "exit": 1,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "999983": {
+   "exit": 1,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  }
+ },
+ "note067": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 1,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "P2  REFUTED",
+     "P2  HELD"
+    ]
+   ]
+  },
+  "271828": {
+   "exit": 1,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "31337": {
+   "exit": 1,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "P2  REFUTED",
+     "P2  HELD"
+    ]
+   ]
+  },
+  "40001": {
+   "exit": 1,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "P2  REFUTED",
+     "P2  HELD"
+    ]
+   ]
+  },
+  "40002": {
+   "exit": 1,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40003": {
+   "exit": 1,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40004": {
+   "exit": 1,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "P2  REFUTED",
+     "P2  HELD"
+    ]
+   ]
+  },
+  "40005": {
+   "exit": 1,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "P2  REFUTED",
+     "P2  HELD"
+    ]
+   ]
+  },
+  "524287": {
+   "exit": 1,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "P2  REFUTED",
+     "P2  HELD"
+    ]
+   ]
+  },
+  "999983": {
+   "exit": 1,
+   "known words": "VERDICT CHANGED",
+   "moved": [
+    [
+     "P2  REFUTED",
+     "P2  HELD"
+    ]
+   ]
+  }
+ },
+ "note077": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  }
+ },
+ "note078": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  }
+ },
+ "note079": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  }
+ },
+ "note080": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": []
+  }
+ },
+ "note081": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  }
+ },
+ "note082": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  }
+ },
+ "note083": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  }
+ },
+ "note084": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  }
+ },
+ "note085": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  }
+ },
+ "note086": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  }
+ },
+ "note088": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": [
+    [
+     "| {\"at\":\"2026-12-20T16:00:00Z\",\"effective_from\":\"2026-12-20T23:00:00Z\",\"event\":\"POLICY\",\"id\":\"0000000000000000000000000000000000000000000000000000000000",
+     "| {\"at\":\"2026-12-26T23:00:00Z\",\"effective_from\":\"2026-12-26T12:00:00Z\",\"event\":\"POLICY\",\"id\":\"ae7e7ac0917090d42bf0ef365510788cc1150104172246869c3826636b"
+    ],
+    [
+     "| {\"at\":\"2026-12-24T18:00:00Z\",\"effective_from\":\"2026-12-26T06:00:00Z\",\"event\":\"POLICY\",\"id\":\"487fd4e1252a1fa2be9d24f2267249658a8455c3c253644c41efa66e1a",
+     "| {\"at\":\"2026-12-24T11:00:00Z\",\"effective_from\":\"2026-12-25T14:00:00Z\",\"event\":\"POLICY\",\"id\":\"1205169a1c2a56ba6318f4e20b1602bcb9d1bb752e33779c7ec003876f"
+    ],
+    [
+     "| {\"at\":\"2026-12-20T10:00:00Z\",\"effective_from\":\"2026-12-20T06:00:00Z\",\"event\":\"POLICY\",\"id\":\"ae7e7ac0917090d42bf0ef365510788cc1150104172246869c3826636b",
+     "| {\"at\":\"2026-12-21T14:00:00Z\",\"effective_from\":\"2026-12-21T16:00:00Z\",\"event\":\"POLICY\",\"id\":\"a6c8805974c86db28ac5717d738b3ac01ee14b2db5957c06ecb217dd5d"
+    ]
+   ]
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": [
+    [
+     "looked at: a decision at 2026-12-31T05:00:00Z, answer ae7e7ac0, log:",
+     "looked at: a decision at 2026-12-30T14:00:00Z, answer 1205169a, log:"
+    ],
+    [
+     "| {\"at\":\"2026-12-20T16:00:00Z\",\"effective_from\":\"2026-12-20T23:00:00Z\",\"event\":\"POLICY\",\"id\":\"0000000000000000000000000000000000000000000000000000000000",
+     "| {\"at\":\"2026-12-22T20:00:00Z\",\"effective_from\":\"2026-12-21T04:00:00Z\",\"event\":\"POLICY\",\"id\":\"1205169a1c2a56ba6318f4e20b1602bcb9d1bb752e33779c7ec003876f"
+    ],
+    [
+     "| {\"at\":\"2026-12-27T21:00:00Z\",\"effective_from\":\"2026-12-30T19:00:00Z\",\"event\":\"POLICY\",\"id\":\"ae7e7ac0917090d42bf0ef365510788cc1150104172246869c3826636b",
+     "| {\"at\":\"2026-12-24T08:00:00Z\",\"effective_from\":\"2026-12-27T12:00:00Z\",\"event\":\"POLICY\",\"id\":\"1205169a1c2a56ba6318f4e20b1602bcb9d1bb752e33779c7ec003876f"
+    ],
+    [
+     "P11 HELD",
+     "| {\"at\":\"2026-12-21T11:00:00Z\",\"effective_from\":\"2026-12-23T20:00:00Z\",\"event\":\"POLICY\",\"id\":\"487fd4e1252a1fa2be9d24f2267249658a8455c3c253644c41efa66e1a"
+    ],
+    [
+     "P12 a full run of 12 writes, stopped before each of them: no decision ever names evidence that is not there",
+     "P11 HELD"
+    ],
+    [
+     "P12 HELD",
+     "P12 a full run of 12 writes, stopped before each of them: no decision ever names evidence that is not there"
+    ],
+    [
+     "P13 git alone: every one of the 456 decisions was made by librarian 1.10; {\"api_field\":{\"decisions\":303},\"file_contains\":{\"decisions\":64,\"rebuilt\":64},\"reproduce\":{\"decisions\":89}}",
+     "P12 HELD"
+    ],
+    [
+     "the web answers were not kept, so none of those can be rebuilt; the printed output needs the old scripts run again (not done here)",
+     "P13 git alone: every one of the 456 decisions was made by librarian 1.10; {\"api_field\":{\"decisions\":303},\"file_contains\":{\"decisions\":64,\"rebuilt\":64},\"reproduce\":{\"decisions\":89}}"
+    ],
+    [
+     "P13 HELD",
+     "the web answers were not kept, so none of those can be rebuilt; the printed output needs the old scripts run again (not done here)"
+    ],
+    [
+     "P16 W   6 orders of three candidates on one page; decided wrongly in 0                                                           as registered",
+     "P13 HELD"
+    ],
+    [
+     "P16 C0  ADMIT;                                                                                                                   as registered",
+     "P16 W   6 orders of three candidates on one page; decided wrongly in 0                                                           as registered"
+    ],
+    [
+     "P16 C1  CHECK UNREACHABLE; the command ran: False                                                                                as registered",
+     "P16 C0  ADMIT;                                                                                                                   as registered"
+    ],
+    [
+     "P16 C2  CHECK UNREACHABLE; private text in the evidence: False                                                                   as registered",
+     "P16 C1  CHECK UNREACHABLE; the command ran: False                                                                                as registered"
+    ],
+    [
+     "P16 S0  ADMIT; private text in the evidence: False                                                                               as registered",
+     "P16 C2  CHECK UNREACHABLE; private text in the evidence: False                                                                   as registered"
+    ],
+    [
+     "P16 S1  CHECK UNREACHABLE; private text in the evidence: False                                                                   as registered",
+     "P16 S0  ADMIT; private text in the evidence: False                                                                               as registered"
+    ],
+    [
+     "P16 S6  REJECT_CHECK_FAILED; private text in the evidence: False                                                                 as registered",
+     "P16 S5  CHECK UNREACHABLE; private text in the evidence: False                                                                   as registered"
+    ],
+    [
+     "P16 Z1  {'CHECK UNREACHABLE': 1}; 82 bytes of evidence; exit 0                                                                   as registered",
+     "P16 S6  REJECT_CHECK_FAILED; private text in the evidence: False                                                                 as registered"
+    ],
+    [
+     "P16 H0  exit 0 in force: policy f55056533932dcc7b5375216819b280a398aae5d5ff5eb100c8d5e02ca2c6a65                                 as registered",
+     "P16 Z1  {'CHECK UNREACHABLE': 1}; 82 bytes of evidence; exit 0                                                                   as registered"
+    ],
+    [
+     "P16 H1  exit 1 REFUSED: the comment must be the sentence and nothing else                                                        as registered",
+     "P16 H0  exit 0 in force: policy f55056533932dcc7b5375216819b280a398aae5d5ff5eb100c8d5e02ca2c6a65                                 as registered"
+    ],
+    [
+     "P16 J0  exit 0 f55056533932dcc7b5375216819b280a398aae5d5ff5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log                    as registered",
+     "P16 H2  exit 1 REFUSED: the comment must be the sentence and nothing else                                                        as registered"
+    ],
+    [
+     "P16 J1  exit 1 100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: examiner_sha256              as registered",
+     "P16 J0  exit 0 f55056533932dcc7b5375216819b280a398aae5d5ff5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log                    as registered"
+    ],
+    [
+     "P16 J2  exit 1 5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: table_sha256              as registered",
+     "P16 J1  exit 1 100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: examiner_sha256              as registered"
+    ],
+    [
+     "P16 J3  exit 1 d5ff5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: contract              as registered",
+     "P16 J2  exit 1 5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: table_sha256              as registered"
+    ],
+    [
+     "P16 HELD",
+     "P16 J3  exit 1 d5ff5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: contract              as registered"
+    ],
+    [
+     "P19 382 entries decided in this run, 382 show the names of their last decision; 32 others, 0 of them show any; committed ledger: 0; the latest reason wins: True",
+     "P16 HELD"
+    ],
+    [
+     "P19 HELD",
+     "P19 382 entries decided in this run, 382 show the names of their last decision; 32 others, 0 of them show any; committed ledger: 0; the latest reason wins: True"
+    ],
+    [
+     "P21 V0  exit 0  f5505653... VERIFIED; 1 policy in the log                                                                                as registered",
+     "P19 HELD"
+    ],
+    [
+     "P21 V1  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                  as registered",
+     "P21 V0  exit 0  f5505653... VERIFIED; 1 policy in the log                                                                                as registered"
+    ],
+    [
+     "P21 V2  exit 1  f5505653... VERIFIED; e9c1e5e5... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered",
+     "P21 V1  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                  as registered"
+    ],
+    [
+     "P21 V3  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered",
+     "P21 V2  exit 1  f5505653... VERIFIED; e9c1e5e5... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered"
+    ],
+    [
+     "P21 V5  exit 1  f5505653... VERIFIED; bf858ea4... VERIFIED; f5505653... NOT AN APPROVAL: its comment is not newer than the one above it  as registered",
+     "P21 V3  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered"
+    ],
+    [
+     "P21 HELD",
+     "P21 V5  exit 1  f5505653... VERIFIED; bf858ea4... VERIFIED; f5505653... NOT AN APPROVAL: its comment is not newer than the one above it  as registered"
+    ],
+    [
+     "P22 V6  exit 1  A rules; f5505653... VERIFIED; bf858ea4... VERIFIED; bd0d3d33... CHANGED; 3 policies in the log                                                                                                          as required",
+     "P21 HELD"
+    ],
+    [
+     "P22 V7  exit 1  A rules; f5505653... VERIFIED; bf858ea4... NOT AN APPROVAL: the dates on its line are not the ones it was put in force with; 2 policies in the log                                                       as required",
+     "P22 V6  exit 1  A rules; f5505653... VERIFIED; bf858ea4... VERIFIED; bd0d3d33... CHANGED; 3 policies in the log                                                                                                          as required"
+    ],
+    [
+     "P22 V8  exit 1  REFUSED: the comment is not newer than the last approval in the log; 1 line(s) in the log                                                                                                                as required",
+     "P22 V7  exit 1  A rules; f5505653... VERIFIED; bf858ea4... NOT AN APPROVAL: the dates on its line are not the ones it was put in force with; 2 policies in the log                                                       as required"
+    ],
+    [
+     "P22 V9  exit 0  A rules; f5505653... VERIFIED; 1 policy in the log                                                                                                                                                       as required",
+     "P22 V8  exit 1  REFUSED: the comment is not newer than the last approval in the log; 1 line(s) in the log                                                                                                                as required"
+    ],
+    [
+     "P22 V10 exit 0  in force: policy f5505653...; the same files as with GitHub's own link: True                                                                                                                             as required",
+     "P22 V9  exit 0  A rules; f5505653... VERIFIED; 1 policy in the log                                                                                                                                                       as required"
+    ],
+    [
+     "P22 V11 exit 0  B rules; f5505653... VERIFIED; bf858ea4... VERIFIED; 2 policies in the log                                                                                                                               as required",
+     "P22 V10 exit 0  in force: policy f5505653...; the same files as with GitHub's own link: True                                                                                                                             as required"
+    ],
+    [
+     "P22 HELD",
+     "P22 V11 exit 0  B rules; f5505653... VERIFIED; bf858ea4... VERIFIED; 2 policies in the log                                                                                                                               as required"
+    ],
+    [
+     "P23 V12 exit 1  A rules; cecb59ef... VERIFIED; 61e8b528... NOT AN APPROVAL: the librarian does not read this line as this policy; 2 policies in the log                                                                                 as required",
+     "P22 HELD"
+    ],
+    [
+     "P23 V13 exit 1  A rules; cecb59ef... VERIFIED; a line that names no policy NOT AN APPROVAL; 2 policies in the log                                                                                                                       as required",
+     "P23 V12 exit 1  A rules; cecb59ef... VERIFIED; 61e8b528... NOT AN APPROVAL: the librarian does not read this line as this policy; 2 policies in the log                                                                                 as required"
+    ],
+    [
+     "P23 V14 exit 1  A does not rule; cecb59ef... VERIFIED; d4825f1e... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                                                                                                as required",
+     "P23 V13 exit 1  A rules; cecb59ef... VERIFIED; a line that names no policy NOT AN APPROVAL; 2 policies in the log                                                                                                                       as required"
+    ],
+    [
+     "P23 V15 exit 1  A does not rule; 218d4f0b... NOT AN APPROVAL: the owner approved something else; 1 policy in the log                                                                                                                    as required",
+     "P23 V14 exit 1  A does not rule; cecb59ef... VERIFIED; d4825f1e... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                                                                                                as required"
+    ],
+    [
+     "P23 HELD",
+     "P23 V15 exit 1  A does not rule; 218d4f0b... NOT AN APPROVAL: the owner approved something else; 1 policy in the log                                                                                                                    as required"
+    ],
+    [
+     "P24 V16 check, history: 0, 1                     3 version(s) of the policy log in this branch's past, 1 of them not continued                                                                          as registered",
+     "P23 HELD"
+    ],
+    [
+     "P24 V21 check, history: 0, 0 0, 0 0, 0           2 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered",
+     "P24 V20 check, history: 0, 0                     2 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered"
+    ],
+    [
+     "P24 V22 check, history: 0, 2                     CANNOT TELL: git: this clone does not hold the whole history                                                                                           as registered",
+     "P24 V21 check, history: 0, 0 0, 0 0, 0           2 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered"
+    ],
+    [
+     "P24 V23 check, history: 0, 0                     1 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered",
+     "P24 V22 check, history: 0, 2                     CANNOT TELL: git: this clone does not hold the whole history                                                                                           as registered"
+    ],
+    [
+     "P24 HELD",
+     "P24 V23 check, history: 0, 0                     1 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered"
+    ],
+    [
+     "VERDICT 17 of 17 as registered (P8: --older; P9: --activated; planted defects: --mutants; P14 and P15 NOT RUN)",
+     "P24 HELD"
+    ],
+    [
+     "(no such line)",
+     "VERDICT 17 of 17 as registered (P8: --older; P9: --activated; planted defects: --mutants; P14 and P15 NOT RUN)"
+    ]
+   ]
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": [
+    [
+     "looked at: a decision at 2026-12-31T05:00:00Z, answer ae7e7ac0, log:",
+     "looked at: a decision at 2026-12-30T07:00:00Z, answer 1205169a, log:"
+    ],
+    [
+     "| {\"at\":\"2026-12-20T16:00:00Z\",\"effective_from\":\"2026-12-20T23:00:00Z\",\"event\":\"POLICY\",\"id\":\"0000000000000000000000000000000000000000000000000000000000",
+     "| {\"at\":\"2026-12-28T09:00:00Z\",\"effective_from\":\"2026-12-27T08:00:00Z\",\"event\":\"POLICY\",\"id\":\"ae7e7ac0917090d42bf0ef365510788cc1150104172246869c3826636b"
+    ],
+    [
+     "| {\"at\":\"2026-12-27T21:00:00Z\",\"effective_from\":\"2026-12-30T19:00:00Z\",\"event\":\"POLICY\",\"id\":\"ae7e7ac0917090d42bf0ef365510788cc1150104172246869c3826636b",
+     "| {broken"
+    ],
+    [
+     "| {\"at\":\"2026-12-24T18:00:00Z\",\"effective_from\":\"2026-12-26T06:00:00Z\",\"event\":\"POLICY\",\"id\":\"487fd4e1252a1fa2be9d24f2267249658a8455c3c253644c41efa66e1a",
+     "| {\"at\":\"2026-12-27T18:00:00Z\",\"effective_from\":\"2026-12-27T18:00:00Z\",\"event\":\"POLICY\",\"id\":\"1205169a1c2a56ba6318f4e20b1602bcb9d1bb752e33779c7ec003876f"
+    ],
+    [
+     "| {\"at\":\"2026-12-20T10:00:00Z\",\"effective_from\":\"2026-12-20T06:00:00Z\",\"event\":\"POLICY\",\"id\":\"ae7e7ac0917090d42bf0ef365510788cc1150104172246869c3826636b",
+     "| {\"at\":\"2026-12-22T06:00:00Z\",\"effective_from\":\"2026-12-24T11:00:00Z\",\"event\":\"POLICY\"}"
+    ]
+   ]
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": [
+    [
+     "| {\"at\":\"2026-12-20T16:00:00Z\",\"effective_from\":\"2026-12-20T23:00:00Z\",\"event\":\"POLICY\",\"id\":\"0000000000000000000000000000000000000000000000000000000000",
+     "| {\"at\":\"yesterday\",\"effective_from\":\"2026-12-22T20:00:00Z\",\"event\":\"POLICY\",\"id\":\"1205169a1c2a56ba6318f4e20b1602bcb9d1bb752e33779c7ec003876fc7d6c5\"}"
+    ],
+    [
+     "| {\"at\":\"2026-12-27T21:00:00Z\",\"effective_from\":\"2026-12-30T19:00:00Z\",\"event\":\"POLICY\",\"id\":\"ae7e7ac0917090d42bf0ef365510788cc1150104172246869c3826636b",
+     "| {\"at\":\"2026-12-21T12:00:00Z\",\"effective_from\":\"2026-12-22T12:00:00Z\",\"event\":\"POLICY\",\"id\":\"0000000000000000000000000000000000000000000000000000000000"
+    ],
+    [
+     "| {\"at\":\"2026-12-24T18:00:00Z\",\"effective_from\":\"2026-12-26T06:00:00Z\",\"event\":\"POLICY\",\"id\":\"487fd4e1252a1fa2be9d24f2267249658a8455c3c253644c41efa66e1a",
+     "| {\"at\":\"2026-12-26T04:00:00Z\",\"effective_from\":\"2026-12-29T23:00:00Z\",\"event\":\"POLICY\",\"id\":\"ae7e7ac0917090d42bf0ef365510788cc1150104172246869c3826636b"
+    ],
+    [
+     "| {\"at\":\"2026-12-20T10:00:00Z\",\"effective_from\":\"2026-12-20T06:00:00Z\",\"event\":\"POLICY\",\"id\":\"ae7e7ac0917090d42bf0ef365510788cc1150104172246869c3826636b",
+     "| {\"at\":\"2026-12-26T16:00:00Z\",\"effective_from\":\"2026-12-29T02:00:00Z\",\"event\":\"POLICY\",\"id\":\"1205169a1c2a56ba6318f4e20b1602bcb9d1bb752e33779c7ec003876f"
+    ]
+   ]
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": [
+    [
+     "looked at: a decision at 2026-12-31T05:00:00Z, answer ae7e7ac0, log:",
+     "looked at: a decision at 2026-12-27T08:00:00Z, answer 1205169a, log:"
+    ],
+    [
+     "| {\"at\":\"2026-12-20T16:00:00Z\",\"effective_from\":\"2026-12-20T23:00:00Z\",\"event\":\"POLICY\",\"id\":\"0000000000000000000000000000000000000000000000000000000000",
+     "| {\"at\":\"2026-12-23T14:00:00Z\",\"effective_from\":\"2026-12-24T16:00:00Z\",\"event\":\"POLICY\",\"id\":\"a6c8805974c86db28ac5717d738b3ac01ee14b2db5957c06ecb217dd5d"
+    ],
+    [
+     "| {\"at\":\"2026-12-27T21:00:00Z\",\"effective_from\":\"2026-12-30T19:00:00Z\",\"event\":\"POLICY\",\"id\":\"ae7e7ac0917090d42bf0ef365510788cc1150104172246869c3826636b",
+     "| {\"at\":\"2026-12-23T19:00:00Z\",\"effective_from\":\"2026-12-25T18:00:00Z\",\"event\":\"POLICY\",\"id\":\"1205169a1c2a56ba6318f4e20b1602bcb9d1bb752e33779c7ec003876f"
+    ],
+    [
+     "| {\"at\":\"2026-12-20T10:00:00Z\",\"effective_from\":\"2026-12-20T06:00:00Z\",\"event\":\"POLICY\",\"id\":\"ae7e7ac0917090d42bf0ef365510788cc1150104172246869c3826636b",
+     "| {\"at\":\"2026-12-25T01:00:00Z\",\"effective_from\":\"2026-12-27T06:00:00Z\",\"event\":\"POLICY\",\"id\":\"1205169a1c2a56ba6318f4e20b1602bcb9d1bb752e33779c7ec003876f"
+    ]
+   ]
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": [
+    [
+     "looked at: a decision at 2026-12-31T05:00:00Z, answer ae7e7ac0, log:",
+     "looked at: a decision at 2026-12-29T16:00:00Z, answer 1205169a, log:"
+    ],
+    [
+     "| {\"at\":\"2026-12-20T16:00:00Z\",\"effective_from\":\"2026-12-20T23:00:00Z\",\"event\":\"POLICY\",\"id\":\"0000000000000000000000000000000000000000000000000000000000",
+     "| {\"at\":\"2026-12-24T11:00:00Z\",\"effective_from\":\"2026-12-25T01:00:00Z\",\"event\":\"POLICY\",\"id\":\"487fd4e1252a1fa2be9d24f2267249658a8455c3c253644c41efa66e1a"
+    ],
+    [
+     "| {\"at\":\"2026-12-27T21:00:00Z\",\"effective_from\":\"2026-12-30T19:00:00Z\",\"event\":\"POLICY\",\"id\":\"ae7e7ac0917090d42bf0ef365510788cc1150104172246869c3826636b",
+     "| {\"at\":\"2026-12-26T18:00:00Z\",\"effective_from\":\"2026-12-28T02:00:00Z\",\"event\":\"POLICY\",\"id\":\"1205169a1c2a56ba6318f4e20b1602bcb9d1bb752e33779c7ec003876f"
+    ],
+    [
+     "| {\"at\":\"2026-12-24T18:00:00Z\",\"effective_from\":\"2026-12-26T06:00:00Z\",\"event\":\"POLICY\",\"id\":\"487fd4e1252a1fa2be9d24f2267249658a8455c3c253644c41efa66e1a",
+     "| {\"at\":\"2026-12-26T12:00:00Z\",\"effective_from\":\"2026-12-25T04:00:00Z\",\"event\":\"POLICY\",\"id\":\"ae7e7ac0917090d42bf0ef365510788cc1150104172246869c3826636b"
+    ],
+    [
+     "| {\"at\":\"2026-12-20T10:00:00Z\",\"effective_from\":\"2026-12-20T06:00:00Z\",\"event\":\"POLICY\",\"id\":\"ae7e7ac0917090d42bf0ef365510788cc1150104172246869c3826636b",
+     "| {\"at\":\"2026-12-24T13:00:00Z\",\"effective_from\":\"2026-12-27T14:00:00Z\",\"event\":\"POLICY\",\"id\":\"1205169a1c2a56ba6318f4e20b1602bcb9d1bb752e33779c7ec003876f"
+    ]
+   ]
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": [
+    [
+     "looked at: a decision at 2026-12-31T05:00:00Z, answer ae7e7ac0, log:",
+     "looked at: a decision at 2026-12-28T14:00:00Z, answer 1205169a, log:"
+    ],
+    [
+     "| {\"at\":\"2026-12-20T16:00:00Z\",\"effective_from\":\"2026-12-20T23:00:00Z\",\"event\":\"POLICY\",\"id\":\"0000000000000000000000000000000000000000000000000000000000",
+     "| {\"at\":\"2026-12-24T20:00:00Z\",\"effective_from\":\"2026-12-26T13:00:00Z\",\"event\":\"POLICY\",\"id\":\"1205169a1c2a56ba6318f4e20b1602bcb9d1bb752e33779c7ec003876f"
+    ],
+    [
+     "| {\"at\":\"2026-12-27T21:00:00Z\",\"effective_from\":\"2026-12-30T19:00:00Z\",\"event\":\"POLICY\",\"id\":\"ae7e7ac0917090d42bf0ef365510788cc1150104172246869c3826636b",
+     "| {\"at\":\"2026-12-25T06:00:00Z\",\"effective_from\":\"2026-12-24T14:00:00Z\",\"event\":\"POLICY\",\"id\":\"c763c7a9eba12c43746900932752ac28c4d33c0a551af23585c2b1cf84"
+    ],
+    [
+     "| {\"at\":\"2026-12-24T18:00:00Z\",\"effective_from\":\"2026-12-26T06:00:00Z\",\"event\":\"POLICY\",\"id\":\"487fd4e1252a1fa2be9d24f2267249658a8455c3c253644c41efa66e1a",
+     "| {\"at\":\"yesterday\",\"effective_from\":\"2026-12-24T15:00:00Z\",\"event\":\"POLICY\",\"id\":\"ae7e7ac0917090d42bf0ef365510788cc1150104172246869c3826636b41eaff\"}"
+    ],
+    [
+     "| {\"at\":\"2026-12-20T10:00:00Z\",\"effective_from\":\"2026-12-20T06:00:00Z\",\"event\":\"POLICY\",\"id\":\"ae7e7ac0917090d42bf0ef365510788cc1150104172246869c3826636b",
+     "P11 HELD"
+    ],
+    [
+     "P11 HELD",
+     "P12 a full run of 12 writes, stopped before each of them: no decision ever names evidence that is not there"
+    ],
+    [
+     "P12 a full run of 12 writes, stopped before each of them: no decision ever names evidence that is not there",
+     "P12 HELD"
+    ],
+    [
+     "P12 HELD",
+     "P13 git alone: every one of the 456 decisions was made by librarian 1.10; {\"api_field\":{\"decisions\":303},\"file_contains\":{\"decisions\":64,\"rebuilt\":64},\"reproduce\":{\"decisions\":89}}"
+    ],
+    [
+     "P13 git alone: every one of the 456 decisions was made by librarian 1.10; {\"api_field\":{\"decisions\":303},\"file_contains\":{\"decisions\":64,\"rebuilt\":64},\"reproduce\":{\"decisions\":89}}",
+     "the web answers were not kept, so none of those can be rebuilt; the printed output needs the old scripts run again (not done here)"
+    ],
+    [
+     "the web answers were not kept, so none of those can be rebuilt; the printed output needs the old scripts run again (not done here)",
+     "P13 HELD"
+    ],
+    [
+     "P13 HELD",
+     "P16 W   6 orders of three candidates on one page; decided wrongly in 0                                                           as registered"
+    ],
+    [
+     "P16 W   6 orders of three candidates on one page; decided wrongly in 0                                                           as registered",
+     "P16 C0  ADMIT;                                                                                                                   as registered"
+    ],
+    [
+     "P16 C0  ADMIT;                                                                                                                   as registered",
+     "P16 C1  CHECK UNREACHABLE; the command ran: False                                                                                as registered"
+    ],
+    [
+     "P16 C1  CHECK UNREACHABLE; the command ran: False                                                                                as registered",
+     "P16 C2  CHECK UNREACHABLE; private text in the evidence: False                                                                   as registered"
+    ],
+    [
+     "P16 C2  CHECK UNREACHABLE; private text in the evidence: False                                                                   as registered",
+     "P16 S0  ADMIT; private text in the evidence: False                                                                               as registered"
+    ],
+    [
+     "P16 S0  ADMIT; private text in the evidence: False                                                                               as registered",
+     "P16 S1  CHECK UNREACHABLE; private text in the evidence: False                                                                   as registered"
+    ],
+    [
+     "P16 S5  CHECK UNREACHABLE; private text in the evidence: False                                                                   as registered",
+     "P16 S6  REJECT_CHECK_FAILED; private text in the evidence: False                                                                 as registered"
+    ],
+    [
+     "P16 S6  REJECT_CHECK_FAILED; private text in the evidence: False                                                                 as registered",
+     "P16 Z1  {'CHECK UNREACHABLE': 1}; 82 bytes of evidence; exit 0                                                                   as registered"
+    ],
+    [
+     "P16 Z1  {'CHECK UNREACHABLE': 1}; 82 bytes of evidence; exit 0                                                                   as registered",
+     "P16 H0  exit 0 in force: policy f55056533932dcc7b5375216819b280a398aae5d5ff5eb100c8d5e02ca2c6a65                                 as registered"
+    ],
+    [
+     "P16 H0  exit 0 in force: policy f55056533932dcc7b5375216819b280a398aae5d5ff5eb100c8d5e02ca2c6a65                                 as registered",
+     "P16 H1  exit 1 REFUSED: the comment must be the sentence and nothing else                                                        as registered"
+    ],
+    [
+     "P16 H2  exit 1 REFUSED: the comment must be the sentence and nothing else                                                        as registered",
+     "P16 J0  exit 0 f55056533932dcc7b5375216819b280a398aae5d5ff5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log                    as registered"
+    ],
+    [
+     "P16 J0  exit 0 f55056533932dcc7b5375216819b280a398aae5d5ff5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log                    as registered",
+     "P16 J1  exit 1 100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: examiner_sha256              as registered"
+    ],
+    [
+     "P16 J1  exit 1 100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: examiner_sha256              as registered",
+     "P16 J2  exit 1 5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: table_sha256              as registered"
+    ],
+    [
+     "P16 J2  exit 1 5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: table_sha256              as registered",
+     "P16 J3  exit 1 d5ff5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: contract              as registered"
+    ],
+    [
+     "P16 J3  exit 1 d5ff5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: contract              as registered",
+     "P16 HELD"
+    ],
+    [
+     "P16 HELD",
+     "P19 382 entries decided in this run, 382 show the names of their last decision; 32 others, 0 of them show any; committed ledger: 0; the latest reason wins: True"
+    ],
+    [
+     "P19 382 entries decided in this run, 382 show the names of their last decision; 32 others, 0 of them show any; committed ledger: 0; the latest reason wins: True",
+     "P19 HELD"
+    ],
+    [
+     "P19 HELD",
+     "P21 V0  exit 0  f5505653... VERIFIED; 1 policy in the log                                                                                as registered"
+    ],
+    [
+     "P21 V0  exit 0  f5505653... VERIFIED; 1 policy in the log                                                                                as registered",
+     "P21 V1  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                  as registered"
+    ],
+    [
+     "P21 V1  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                  as registered",
+     "P21 V2  exit 1  f5505653... VERIFIED; e9c1e5e5... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered"
+    ],
+    [
+     "P21 V2  exit 1  f5505653... VERIFIED; e9c1e5e5... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered",
+     "P21 V3  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered"
+    ],
+    [
+     "P21 V3  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered",
+     "P21 V5  exit 1  f5505653... VERIFIED; bf858ea4... VERIFIED; f5505653... NOT AN APPROVAL: its comment is not newer than the one above it  as registered"
+    ],
+    [
+     "P21 V5  exit 1  f5505653... VERIFIED; bf858ea4... VERIFIED; f5505653... NOT AN APPROVAL: its comment is not newer than the one above it  as registered",
+     "P21 HELD"
+    ],
+    [
+     "P21 HELD",
+     "P22 V6  exit 1  A rules; f5505653... VERIFIED; bf858ea4... VERIFIED; bd0d3d33... CHANGED; 3 policies in the log                                                                                                          as required"
+    ],
+    [
+     "P22 V6  exit 1  A rules; f5505653... VERIFIED; bf858ea4... VERIFIED; bd0d3d33... CHANGED; 3 policies in the log                                                                                                          as required",
+     "P22 V7  exit 1  A rules; f5505653... VERIFIED; bf858ea4... NOT AN APPROVAL: the dates on its line are not the ones it was put in force with; 2 policies in the log                                                       as required"
+    ],
+    [
+     "P22 V7  exit 1  A rules; f5505653... VERIFIED; bf858ea4... NOT AN APPROVAL: the dates on its line are not the ones it was put in force with; 2 policies in the log                                                       as required",
+     "P22 V8  exit 1  REFUSED: the comment is not newer than the last approval in the log; 1 line(s) in the log                                                                                                                as required"
+    ],
+    [
+     "P22 V8  exit 1  REFUSED: the comment is not newer than the last approval in the log; 1 line(s) in the log                                                                                                                as required",
+     "P22 V9  exit 0  A rules; f5505653... VERIFIED; 1 policy in the log                                                                                                                                                       as required"
+    ],
+    [
+     "P22 V9  exit 0  A rules; f5505653... VERIFIED; 1 policy in the log                                                                                                                                                       as required",
+     "P22 V10 exit 0  in force: policy f5505653...; the same files as with GitHub's own link: True                                                                                                                             as required"
+    ],
+    [
+     "P22 V10 exit 0  in force: policy f5505653...; the same files as with GitHub's own link: True                                                                                                                             as required",
+     "P22 V11 exit 0  B rules; f5505653... VERIFIED; bf858ea4... VERIFIED; 2 policies in the log                                                                                                                               as required"
+    ],
+    [
+     "P22 V11 exit 0  B rules; f5505653... VERIFIED; bf858ea4... VERIFIED; 2 policies in the log                                                                                                                               as required",
+     "P22 HELD"
+    ],
+    [
+     "P22 HELD",
+     "P23 V12 exit 1  A rules; cecb59ef... VERIFIED; 61e8b528... NOT AN APPROVAL: the librarian does not read this line as this policy; 2 policies in the log                                                                                 as required"
+    ],
+    [
+     "P23 V12 exit 1  A rules; cecb59ef... VERIFIED; 61e8b528... NOT AN APPROVAL: the librarian does not read this line as this policy; 2 policies in the log                                                                                 as required",
+     "P23 V13 exit 1  A rules; cecb59ef... VERIFIED; a line that names no policy NOT AN APPROVAL; 2 policies in the log                                                                                                                       as required"
+    ],
+    [
+     "P23 V13 exit 1  A rules; cecb59ef... VERIFIED; a line that names no policy NOT AN APPROVAL; 2 policies in the log                                                                                                                       as required",
+     "P23 V14 exit 1  A does not rule; cecb59ef... VERIFIED; d4825f1e... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                                                                                                as required"
+    ],
+    [
+     "P23 V14 exit 1  A does not rule; cecb59ef... VERIFIED; d4825f1e... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                                                                                                as required",
+     "P23 V15 exit 1  A does not rule; 218d4f0b... NOT AN APPROVAL: the owner approved something else; 1 policy in the log                                                                                                                    as required"
+    ],
+    [
+     "P23 V15 exit 1  A does not rule; 218d4f0b... NOT AN APPROVAL: the owner approved something else; 1 policy in the log                                                                                                                    as required",
+     "P23 HELD"
+    ],
+    [
+     "P23 HELD",
+     "P24 V16 check, history: 0, 1                     3 version(s) of the policy log in this branch's past, 1 of them not continued                                                                          as registered"
+    ],
+    [
+     "P24 V20 check, history: 0, 0                     2 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered",
+     "P24 V21 check, history: 0, 0 0, 0 0, 0           2 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered"
+    ],
+    [
+     "P24 V21 check, history: 0, 0 0, 0 0, 0           2 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered",
+     "P24 V22 check, history: 0, 2                     CANNOT TELL: git: this clone does not hold the whole history                                                                                           as registered"
+    ],
+    [
+     "P24 V22 check, history: 0, 2                     CANNOT TELL: git: this clone does not hold the whole history                                                                                           as registered",
+     "P24 V23 check, history: 0, 0                     1 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered"
+    ],
+    [
+     "P24 V23 check, history: 0, 0                     1 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered",
+     "P24 HELD"
+    ],
+    [
+     "P24 HELD",
+     "VERDICT 17 of 17 as registered (P8: --older; P9: --activated; planted defects: --mutants; P14 and P15 NOT RUN)"
+    ],
+    [
+     "VERDICT 17 of 17 as registered (P8: --older; P9: --activated; planted defects: --mutants; P14 and P15 NOT RUN)",
+     "(no such line)"
+    ]
+   ]
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": [
+    [
+     "looked at: a decision at 2026-12-31T05:00:00Z, answer ae7e7ac0, log:",
+     "looked at: a decision at 2026-12-30T21:00:00Z, answer 1205169a, log:"
+    ],
+    [
+     "| {\"at\":\"2026-12-20T16:00:00Z\",\"effective_from\":\"2026-12-20T23:00:00Z\",\"event\":\"POLICY\",\"id\":\"0000000000000000000000000000000000000000000000000000000000",
+     "| {\"at\":\"2026-12-21T01:00:00Z\",\"effective_from\":\"2026-12-22T00:00:00Z\",\"event\":\"POLICY\",\"id\":\"3e3a8ac6eb405c0cd2f21fe60bb19145b74e1c8586d106e04eff7501fa"
+    ],
+    [
+     "| {\"at\":\"2026-12-27T21:00:00Z\",\"effective_from\":\"2026-12-30T19:00:00Z\",\"event\":\"POLICY\",\"id\":\"ae7e7ac0917090d42bf0ef365510788cc1150104172246869c3826636b",
+     "| {\"at\":\"2026-12-26T13:00:00Z\",\"effective_from\":\"2026-12-25T12:00:00Z\",\"event\":\"POLICY\",\"id\":\"0000000000000000000000000000000000000000000000000000000000"
+    ],
+    [
+     "| {\"at\":\"2026-12-24T18:00:00Z\",\"effective_from\":\"2026-12-26T06:00:00Z\",\"event\":\"POLICY\",\"id\":\"487fd4e1252a1fa2be9d24f2267249658a8455c3c253644c41efa66e1a",
+     "| {\"at\":\"2026-12-27T01:00:00Z\",\"effective_from\":\"2026-12-29T03:00:00Z\",\"event\":\"POLICY\",\"id\":\"1205169a1c2a56ba6318f4e20b1602bcb9d1bb752e33779c7ec003876f"
+    ],
+    [
+     "| {\"at\":\"2026-12-20T10:00:00Z\",\"effective_from\":\"2026-12-20T06:00:00Z\",\"event\":\"POLICY\",\"id\":\"ae7e7ac0917090d42bf0ef365510788cc1150104172246869c3826636b",
+     "P11 HELD"
+    ],
+    [
+     "P11 HELD",
+     "P12 a full run of 12 writes, stopped before each of them: no decision ever names evidence that is not there"
+    ],
+    [
+     "P12 a full run of 12 writes, stopped before each of them: no decision ever names evidence that is not there",
+     "P12 HELD"
+    ],
+    [
+     "P12 HELD",
+     "P13 git alone: every one of the 456 decisions was made by librarian 1.10; {\"api_field\":{\"decisions\":303},\"file_contains\":{\"decisions\":64,\"rebuilt\":64},\"reproduce\":{\"decisions\":89}}"
+    ],
+    [
+     "P13 git alone: every one of the 456 decisions was made by librarian 1.10; {\"api_field\":{\"decisions\":303},\"file_contains\":{\"decisions\":64,\"rebuilt\":64},\"reproduce\":{\"decisions\":89}}",
+     "the web answers were not kept, so none of those can be rebuilt; the printed output needs the old scripts run again (not done here)"
+    ],
+    [
+     "the web answers were not kept, so none of those can be rebuilt; the printed output needs the old scripts run again (not done here)",
+     "P13 HELD"
+    ],
+    [
+     "P13 HELD",
+     "P16 W   6 orders of three candidates on one page; decided wrongly in 0                                                           as registered"
+    ],
+    [
+     "P16 W   6 orders of three candidates on one page; decided wrongly in 0                                                           as registered",
+     "P16 C0  ADMIT;                                                                                                                   as registered"
+    ],
+    [
+     "P16 C0  ADMIT;                                                                                                                   as registered",
+     "P16 C1  CHECK UNREACHABLE; the command ran: False                                                                                as registered"
+    ],
+    [
+     "P16 C1  CHECK UNREACHABLE; the command ran: False                                                                                as registered",
+     "P16 C2  CHECK UNREACHABLE; private text in the evidence: False                                                                   as registered"
+    ],
+    [
+     "P16 C2  CHECK UNREACHABLE; private text in the evidence: False                                                                   as registered",
+     "P16 S0  ADMIT; private text in the evidence: False                                                                               as registered"
+    ],
+    [
+     "P16 S0  ADMIT; private text in the evidence: False                                                                               as registered",
+     "P16 S1  CHECK UNREACHABLE; private text in the evidence: False                                                                   as registered"
+    ],
+    [
+     "P16 S5  CHECK UNREACHABLE; private text in the evidence: False                                                                   as registered",
+     "P16 S6  REJECT_CHECK_FAILED; private text in the evidence: False                                                                 as registered"
+    ],
+    [
+     "P16 S6  REJECT_CHECK_FAILED; private text in the evidence: False                                                                 as registered",
+     "P16 Z1  {'CHECK UNREACHABLE': 1}; 82 bytes of evidence; exit 0                                                                   as registered"
+    ],
+    [
+     "P16 Z1  {'CHECK UNREACHABLE': 1}; 82 bytes of evidence; exit 0                                                                   as registered",
+     "P16 H0  exit 0 in force: policy f55056533932dcc7b5375216819b280a398aae5d5ff5eb100c8d5e02ca2c6a65                                 as registered"
+    ],
+    [
+     "P16 H0  exit 0 in force: policy f55056533932dcc7b5375216819b280a398aae5d5ff5eb100c8d5e02ca2c6a65                                 as registered",
+     "P16 H1  exit 1 REFUSED: the comment must be the sentence and nothing else                                                        as registered"
+    ],
+    [
+     "P16 H2  exit 1 REFUSED: the comment must be the sentence and nothing else                                                        as registered",
+     "P16 J0  exit 0 f55056533932dcc7b5375216819b280a398aae5d5ff5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log                    as registered"
+    ],
+    [
+     "P16 J0  exit 0 f55056533932dcc7b5375216819b280a398aae5d5ff5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log                    as registered",
+     "P16 J1  exit 1 100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: examiner_sha256              as registered"
+    ],
+    [
+     "P16 J1  exit 1 100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: examiner_sha256              as registered",
+     "P16 J2  exit 1 5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: table_sha256              as registered"
+    ],
+    [
+     "P16 J2  exit 1 5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: table_sha256              as registered",
+     "P16 J3  exit 1 d5ff5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: contract              as registered"
+    ],
+    [
+     "P16 J3  exit 1 d5ff5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: contract              as registered",
+     "P16 HELD"
+    ],
+    [
+     "P16 HELD",
+     "P19 382 entries decided in this run, 382 show the names of their last decision; 32 others, 0 of them show any; committed ledger: 0; the latest reason wins: True"
+    ],
+    [
+     "P19 382 entries decided in this run, 382 show the names of their last decision; 32 others, 0 of them show any; committed ledger: 0; the latest reason wins: True",
+     "P19 HELD"
+    ],
+    [
+     "P19 HELD",
+     "P21 V0  exit 0  f5505653... VERIFIED; 1 policy in the log                                                                                as registered"
+    ],
+    [
+     "P21 V0  exit 0  f5505653... VERIFIED; 1 policy in the log                                                                                as registered",
+     "P21 V1  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                  as registered"
+    ],
+    [
+     "P21 V1  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                  as registered",
+     "P21 V2  exit 1  f5505653... VERIFIED; e9c1e5e5... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered"
+    ],
+    [
+     "P21 V2  exit 1  f5505653... VERIFIED; e9c1e5e5... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered",
+     "P21 V3  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered"
+    ],
+    [
+     "P21 V3  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered",
+     "P21 V5  exit 1  f5505653... VERIFIED; bf858ea4... VERIFIED; f5505653... NOT AN APPROVAL: its comment is not newer than the one above it  as registered"
+    ],
+    [
+     "P21 V5  exit 1  f5505653... VERIFIED; bf858ea4... VERIFIED; f5505653... NOT AN APPROVAL: its comment is not newer than the one above it  as registered",
+     "P21 HELD"
+    ],
+    [
+     "P21 HELD",
+     "P22 V6  exit 1  A rules; f5505653... VERIFIED; bf858ea4... VERIFIED; bd0d3d33... CHANGED; 3 policies in the log                                                                                                          as required"
+    ],
+    [
+     "P22 V6  exit 1  A rules; f5505653... VERIFIED; bf858ea4... VERIFIED; bd0d3d33... CHANGED; 3 policies in the log                                                                                                          as required",
+     "P22 V7  exit 1  A rules; f5505653... VERIFIED; bf858ea4... NOT AN APPROVAL: the dates on its line are not the ones it was put in force with; 2 policies in the log                                                       as required"
+    ],
+    [
+     "P22 V7  exit 1  A rules; f5505653... VERIFIED; bf858ea4... NOT AN APPROVAL: the dates on its line are not the ones it was put in force with; 2 policies in the log                                                       as required",
+     "P22 V8  exit 1  REFUSED: the comment is not newer than the last approval in the log; 1 line(s) in the log                                                                                                                as required"
+    ],
+    [
+     "P22 V8  exit 1  REFUSED: the comment is not newer than the last approval in the log; 1 line(s) in the log                                                                                                                as required",
+     "P22 V9  exit 0  A rules; f5505653... VERIFIED; 1 policy in the log                                                                                                                                                       as required"
+    ],
+    [
+     "P22 V9  exit 0  A rules; f5505653... VERIFIED; 1 policy in the log                                                                                                                                                       as required",
+     "P22 V10 exit 0  in force: policy f5505653...; the same files as with GitHub's own link: True                                                                                                                             as required"
+    ],
+    [
+     "P22 V10 exit 0  in force: policy f5505653...; the same files as with GitHub's own link: True                                                                                                                             as required",
+     "P22 V11 exit 0  B rules; f5505653... VERIFIED; bf858ea4... VERIFIED; 2 policies in the log                                                                                                                               as required"
+    ],
+    [
+     "P22 V11 exit 0  B rules; f5505653... VERIFIED; bf858ea4... VERIFIED; 2 policies in the log                                                                                                                               as required",
+     "P22 HELD"
+    ],
+    [
+     "P22 HELD",
+     "P23 V12 exit 1  A rules; cecb59ef... VERIFIED; 61e8b528... NOT AN APPROVAL: the librarian does not read this line as this policy; 2 policies in the log                                                                                 as required"
+    ],
+    [
+     "P23 V12 exit 1  A rules; cecb59ef... VERIFIED; 61e8b528... NOT AN APPROVAL: the librarian does not read this line as this policy; 2 policies in the log                                                                                 as required",
+     "P23 V13 exit 1  A rules; cecb59ef... VERIFIED; a line that names no policy NOT AN APPROVAL; 2 policies in the log                                                                                                                       as required"
+    ],
+    [
+     "P23 V13 exit 1  A rules; cecb59ef... VERIFIED; a line that names no policy NOT AN APPROVAL; 2 policies in the log                                                                                                                       as required",
+     "P23 V14 exit 1  A does not rule; cecb59ef... VERIFIED; d4825f1e... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                                                                                                as required"
+    ],
+    [
+     "P23 V14 exit 1  A does not rule; cecb59ef... VERIFIED; d4825f1e... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                                                                                                as required",
+     "P23 V15 exit 1  A does not rule; 218d4f0b... NOT AN APPROVAL: the owner approved something else; 1 policy in the log                                                                                                                    as required"
+    ],
+    [
+     "P23 V15 exit 1  A does not rule; 218d4f0b... NOT AN APPROVAL: the owner approved something else; 1 policy in the log                                                                                                                    as required",
+     "P23 HELD"
+    ],
+    [
+     "P23 HELD",
+     "P24 V16 check, history: 0, 1                     3 version(s) of the policy log in this branch's past, 1 of them not continued                                                                          as registered"
+    ],
+    [
+     "P24 V20 check, history: 0, 0                     2 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered",
+     "P24 V21 check, history: 0, 0 0, 0 0, 0           2 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered"
+    ],
+    [
+     "P24 V21 check, history: 0, 0 0, 0 0, 0           2 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered",
+     "P24 V22 check, history: 0, 2                     CANNOT TELL: git: this clone does not hold the whole history                                                                                           as registered"
+    ],
+    [
+     "P24 V22 check, history: 0, 2                     CANNOT TELL: git: this clone does not hold the whole history                                                                                           as registered",
+     "P24 V23 check, history: 0, 0                     1 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered"
+    ],
+    [
+     "P24 V23 check, history: 0, 0                     1 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered",
+     "P24 HELD"
+    ],
+    [
+     "P24 HELD",
+     "VERDICT 17 of 17 as registered (P8: --older; P9: --activated; planted defects: --mutants; P14 and P15 NOT RUN)"
+    ],
+    [
+     "VERDICT 17 of 17 as registered (P8: --older; P9: --activated; planted defects: --mutants; P14 and P15 NOT RUN)",
+     "(no such line)"
+    ]
+   ]
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": [
+    [
+     "| {\"at\":\"2026-12-20T16:00:00Z\",\"effective_from\":\"2026-12-20T23:00:00Z\",\"event\":\"POLICY\",\"id\":\"0000000000000000000000000000000000000000000000000000000000",
+     "| {\"at\":\"2026-12-26T23:00:00Z\",\"effective_from\":\"2026-12-26T01:00:00Z\",\"event\":\"POLICY\",\"id\":\"3e3a8ac6eb405c0cd2f21fe60bb19145b74e1c8586d106e04eff7501fa"
+    ],
+    [
+     "| {\"at\":\"2026-12-27T21:00:00Z\",\"effective_from\":\"2026-12-30T19:00:00Z\",\"event\":\"POLICY\",\"id\":\"ae7e7ac0917090d42bf0ef365510788cc1150104172246869c3826636b",
+     "| {\"at\":\"2026-12-27T20:00:00Z\",\"effective_from\":\"2026-12-26T07:00:00Z\",\"event\":\"POLICY\",\"id\":\"0000000000000000000000000000000000000000000000000000000000"
+    ],
+    [
+     "| {\"at\":\"2026-12-24T18:00:00Z\",\"effective_from\":\"2026-12-26T06:00:00Z\",\"event\":\"POLICY\",\"id\":\"487fd4e1252a1fa2be9d24f2267249658a8455c3c253644c41efa66e1a",
+     "| {broken"
+    ],
+    [
+     "P11 HELD",
+     "| {\"at\":\"2026-12-20T15:00:00Z\",\"effective_from\":\"2026-12-21T12:00:00Z\",\"event\":\"POLICY\",\"id\":\"a6c8805974c86db28ac5717d738b3ac01ee14b2db5957c06ecb217dd5d"
+    ],
+    [
+     "P12 a full run of 12 writes, stopped before each of them: no decision ever names evidence that is not there",
+     "P11 HELD"
+    ],
+    [
+     "P12 HELD",
+     "P12 a full run of 12 writes, stopped before each of them: no decision ever names evidence that is not there"
+    ],
+    [
+     "P13 git alone: every one of the 456 decisions was made by librarian 1.10; {\"api_field\":{\"decisions\":303},\"file_contains\":{\"decisions\":64,\"rebuilt\":64},\"reproduce\":{\"decisions\":89}}",
+     "P12 HELD"
+    ],
+    [
+     "the web answers were not kept, so none of those can be rebuilt; the printed output needs the old scripts run again (not done here)",
+     "P13 git alone: every one of the 456 decisions was made by librarian 1.10; {\"api_field\":{\"decisions\":303},\"file_contains\":{\"decisions\":64,\"rebuilt\":64},\"reproduce\":{\"decisions\":89}}"
+    ],
+    [
+     "P13 HELD",
+     "the web answers were not kept, so none of those can be rebuilt; the printed output needs the old scripts run again (not done here)"
+    ],
+    [
+     "P16 W   6 orders of three candidates on one page; decided wrongly in 0                                                           as registered",
+     "P13 HELD"
+    ],
+    [
+     "P16 C0  ADMIT;                                                                                                                   as registered",
+     "P16 W   6 orders of three candidates on one page; decided wrongly in 0                                                           as registered"
+    ],
+    [
+     "P16 C1  CHECK UNREACHABLE; the command ran: False                                                                                as registered",
+     "P16 C0  ADMIT;                                                                                                                   as registered"
+    ],
+    [
+     "P16 C2  CHECK UNREACHABLE; private text in the evidence: False                                                                   as registered",
+     "P16 C1  CHECK UNREACHABLE; the command ran: False                                                                                as registered"
+    ],
+    [
+     "P16 S0  ADMIT; private text in the evidence: False                                                                               as registered",
+     "P16 C2  CHECK UNREACHABLE; private text in the evidence: False                                                                   as registered"
+    ],
+    [
+     "P16 S1  CHECK UNREACHABLE; private text in the evidence: False                                                                   as registered",
+     "P16 S0  ADMIT; private text in the evidence: False                                                                               as registered"
+    ],
+    [
+     "P16 S6  REJECT_CHECK_FAILED; private text in the evidence: False                                                                 as registered",
+     "P16 S5  CHECK UNREACHABLE; private text in the evidence: False                                                                   as registered"
+    ],
+    [
+     "P16 Z1  {'CHECK UNREACHABLE': 1}; 82 bytes of evidence; exit 0                                                                   as registered",
+     "P16 S6  REJECT_CHECK_FAILED; private text in the evidence: False                                                                 as registered"
+    ],
+    [
+     "P16 H0  exit 0 in force: policy f55056533932dcc7b5375216819b280a398aae5d5ff5eb100c8d5e02ca2c6a65                                 as registered",
+     "P16 Z1  {'CHECK UNREACHABLE': 1}; 82 bytes of evidence; exit 0                                                                   as registered"
+    ],
+    [
+     "P16 H1  exit 1 REFUSED: the comment must be the sentence and nothing else                                                        as registered",
+     "P16 H0  exit 0 in force: policy f55056533932dcc7b5375216819b280a398aae5d5ff5eb100c8d5e02ca2c6a65                                 as registered"
+    ],
+    [
+     "P16 J0  exit 0 f55056533932dcc7b5375216819b280a398aae5d5ff5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log                    as registered",
+     "P16 H2  exit 1 REFUSED: the comment must be the sentence and nothing else                                                        as registered"
+    ],
+    [
+     "P16 J1  exit 1 100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: examiner_sha256              as registered",
+     "P16 J0  exit 0 f55056533932dcc7b5375216819b280a398aae5d5ff5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log                    as registered"
+    ],
+    [
+     "P16 J2  exit 1 5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: table_sha256              as registered",
+     "P16 J1  exit 1 100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: examiner_sha256              as registered"
+    ],
+    [
+     "P16 J3  exit 1 d5ff5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: contract              as registered",
+     "P16 J2  exit 1 5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: table_sha256              as registered"
+    ],
+    [
+     "P16 HELD",
+     "P16 J3  exit 1 d5ff5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: contract              as registered"
+    ],
+    [
+     "P19 382 entries decided in this run, 382 show the names of their last decision; 32 others, 0 of them show any; committed ledger: 0; the latest reason wins: True",
+     "P16 HELD"
+    ],
+    [
+     "P19 HELD",
+     "P19 382 entries decided in this run, 382 show the names of their last decision; 32 others, 0 of them show any; committed ledger: 0; the latest reason wins: True"
+    ],
+    [
+     "P21 V0  exit 0  f5505653... VERIFIED; 1 policy in the log                                                                                as registered",
+     "P19 HELD"
+    ],
+    [
+     "P21 V1  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                  as registered",
+     "P21 V0  exit 0  f5505653... VERIFIED; 1 policy in the log                                                                                as registered"
+    ],
+    [
+     "P21 V2  exit 1  f5505653... VERIFIED; e9c1e5e5... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered",
+     "P21 V1  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                  as registered"
+    ],
+    [
+     "P21 V3  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered",
+     "P21 V2  exit 1  f5505653... VERIFIED; e9c1e5e5... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered"
+    ],
+    [
+     "P21 V5  exit 1  f5505653... VERIFIED; bf858ea4... VERIFIED; f5505653... NOT AN APPROVAL: its comment is not newer than the one above it  as registered",
+     "P21 V3  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered"
+    ],
+    [
+     "P21 HELD",
+     "P21 V5  exit 1  f5505653... VERIFIED; bf858ea4... VERIFIED; f5505653... NOT AN APPROVAL: its comment is not newer than the one above it  as registered"
+    ],
+    [
+     "P22 V6  exit 1  A rules; f5505653... VERIFIED; bf858ea4... VERIFIED; bd0d3d33... CHANGED; 3 policies in the log                                                                                                          as required",
+     "P21 HELD"
+    ],
+    [
+     "P22 V7  exit 1  A rules; f5505653... VERIFIED; bf858ea4... NOT AN APPROVAL: the dates on its line are not the ones it was put in force with; 2 policies in the log                                                       as required",
+     "P22 V6  exit 1  A rules; f5505653... VERIFIED; bf858ea4... VERIFIED; bd0d3d33... CHANGED; 3 policies in the log                                                                                                          as required"
+    ],
+    [
+     "P22 V8  exit 1  REFUSED: the comment is not newer than the last approval in the log; 1 line(s) in the log                                                                                                                as required",
+     "P22 V7  exit 1  A rules; f5505653... VERIFIED; bf858ea4... NOT AN APPROVAL: the dates on its line are not the ones it was put in force with; 2 policies in the log                                                       as required"
+    ],
+    [
+     "P22 V9  exit 0  A rules; f5505653... VERIFIED; 1 policy in the log                                                                                                                                                       as required",
+     "P22 V8  exit 1  REFUSED: the comment is not newer than the last approval in the log; 1 line(s) in the log                                                                                                                as required"
+    ],
+    [
+     "P22 V10 exit 0  in force: policy f5505653...; the same files as with GitHub's own link: True                                                                                                                             as required",
+     "P22 V9  exit 0  A rules; f5505653... VERIFIED; 1 policy in the log                                                                                                                                                       as required"
+    ],
+    [
+     "P22 V11 exit 0  B rules; f5505653... VERIFIED; bf858ea4... VERIFIED; 2 policies in the log                                                                                                                               as required",
+     "P22 V10 exit 0  in force: policy f5505653...; the same files as with GitHub's own link: True                                                                                                                             as required"
+    ],
+    [
+     "P22 HELD",
+     "P22 V11 exit 0  B rules; f5505653... VERIFIED; bf858ea4... VERIFIED; 2 policies in the log                                                                                                                               as required"
+    ],
+    [
+     "P23 V12 exit 1  A rules; cecb59ef... VERIFIED; 61e8b528... NOT AN APPROVAL: the librarian does not read this line as this policy; 2 policies in the log                                                                                 as required",
+     "P22 HELD"
+    ],
+    [
+     "P23 V13 exit 1  A rules; cecb59ef... VERIFIED; a line that names no policy NOT AN APPROVAL; 2 policies in the log                                                                                                                       as required",
+     "P23 V12 exit 1  A rules; cecb59ef... VERIFIED; 61e8b528... NOT AN APPROVAL: the librarian does not read this line as this policy; 2 policies in the log                                                                                 as required"
+    ],
+    [
+     "P23 V14 exit 1  A does not rule; cecb59ef... VERIFIED; d4825f1e... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                                                                                                as required",
+     "P23 V13 exit 1  A rules; cecb59ef... VERIFIED; a line that names no policy NOT AN APPROVAL; 2 policies in the log                                                                                                                       as required"
+    ],
+    [
+     "P23 V15 exit 1  A does not rule; 218d4f0b... NOT AN APPROVAL: the owner approved something else; 1 policy in the log                                                                                                                    as required",
+     "P23 V14 exit 1  A does not rule; cecb59ef... VERIFIED; d4825f1e... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                                                                                                as required"
+    ],
+    [
+     "P23 HELD",
+     "P23 V15 exit 1  A does not rule; 218d4f0b... NOT AN APPROVAL: the owner approved something else; 1 policy in the log                                                                                                                    as required"
+    ],
+    [
+     "P24 V16 check, history: 0, 1                     3 version(s) of the policy log in this branch's past, 1 of them not continued                                                                          as registered",
+     "P23 HELD"
+    ],
+    [
+     "P24 V21 check, history: 0, 0 0, 0 0, 0           2 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered",
+     "P24 V20 check, history: 0, 0                     2 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered"
+    ],
+    [
+     "P24 V22 check, history: 0, 2                     CANNOT TELL: git: this clone does not hold the whole history                                                                                           as registered",
+     "P24 V21 check, history: 0, 0 0, 0 0, 0           2 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered"
+    ],
+    [
+     "P24 V23 check, history: 0, 0                     1 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered",
+     "P24 V22 check, history: 0, 2                     CANNOT TELL: git: this clone does not hold the whole history                                                                                           as registered"
+    ],
+    [
+     "P24 HELD",
+     "P24 V23 check, history: 0, 0                     1 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered"
+    ],
+    [
+     "VERDICT 17 of 17 as registered (P8: --older; P9: --activated; planted defects: --mutants; P14 and P15 NOT RUN)",
+     "P24 HELD"
+    ],
+    [
+     "(no such line)",
+     "VERDICT 17 of 17 as registered (P8: --older; P9: --activated; planted defects: --mutants; P14 and P15 NOT RUN)"
+    ]
+   ]
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "SAME VERDICTS",
+   "moved": [
+    [
+     "| {\"at\":\"2026-12-20T16:00:00Z\",\"effective_from\":\"2026-12-20T23:00:00Z\",\"event\":\"POLICY\",\"id\":\"0000000000000000000000000000000000000000000000000000000000",
+     "| {\"at\":\"2026-12-21T10:00:00Z\",\"effective_from\":\"2026-12-23T18:00:00Z\",\"event\":\"POLICY\",\"id\":\"1205169a1c2a56ba6318f4e20b1602bcb9d1bb752e33779c7ec003876f"
+    ],
+    [
+     "| {\"at\":\"2026-12-27T21:00:00Z\",\"effective_from\":\"2026-12-30T19:00:00Z\",\"event\":\"POLICY\",\"id\":\"ae7e7ac0917090d42bf0ef365510788cc1150104172246869c3826636b",
+     "| {\"at\":\"2026-12-21T12:00:00Z\",\"effective_from\":\"2026-12-20T21:00:00Z\",\"event\":\"POLICY\",\"id\":\"a6c8805974c86db28ac5717d738b3ac01ee14b2db5957c06ecb217dd5d"
+    ],
+    [
+     "| {\"at\":\"2026-12-24T18:00:00Z\",\"effective_from\":\"2026-12-26T06:00:00Z\",\"event\":\"POLICY\",\"id\":\"487fd4e1252a1fa2be9d24f2267249658a8455c3c253644c41efa66e1a",
+     "| {\"at\":\"2026-12-25T05:00:00Z\",\"effective_from\":\"2026-12-27T12:00:00Z\",\"event\":\"POLICY\",\"id\":\"ae7e7ac0917090d42bf0ef365510788cc1150104172246869c3826636b"
+    ],
+    [
+     "| {\"at\":\"2026-12-20T10:00:00Z\",\"effective_from\":\"2026-12-20T06:00:00Z\",\"event\":\"POLICY\",\"id\":\"ae7e7ac0917090d42bf0ef365510788cc1150104172246869c3826636b",
+     "P11 HELD"
+    ],
+    [
+     "P11 HELD",
+     "P12 a full run of 12 writes, stopped before each of them: no decision ever names evidence that is not there"
+    ],
+    [
+     "P12 a full run of 12 writes, stopped before each of them: no decision ever names evidence that is not there",
+     "P12 HELD"
+    ],
+    [
+     "P12 HELD",
+     "P13 git alone: every one of the 456 decisions was made by librarian 1.10; {\"api_field\":{\"decisions\":303},\"file_contains\":{\"decisions\":64,\"rebuilt\":64},\"reproduce\":{\"decisions\":89}}"
+    ],
+    [
+     "P13 git alone: every one of the 456 decisions was made by librarian 1.10; {\"api_field\":{\"decisions\":303},\"file_contains\":{\"decisions\":64,\"rebuilt\":64},\"reproduce\":{\"decisions\":89}}",
+     "the web answers were not kept, so none of those can be rebuilt; the printed output needs the old scripts run again (not done here)"
+    ],
+    [
+     "the web answers were not kept, so none of those can be rebuilt; the printed output needs the old scripts run again (not done here)",
+     "P13 HELD"
+    ],
+    [
+     "P13 HELD",
+     "P16 W   6 orders of three candidates on one page; decided wrongly in 0                                                           as registered"
+    ],
+    [
+     "P16 W   6 orders of three candidates on one page; decided wrongly in 0                                                           as registered",
+     "P16 C0  ADMIT;                                                                                                                   as registered"
+    ],
+    [
+     "P16 C0  ADMIT;                                                                                                                   as registered",
+     "P16 C1  CHECK UNREACHABLE; the command ran: False                                                                                as registered"
+    ],
+    [
+     "P16 C1  CHECK UNREACHABLE; the command ran: False                                                                                as registered",
+     "P16 C2  CHECK UNREACHABLE; private text in the evidence: False                                                                   as registered"
+    ],
+    [
+     "P16 C2  CHECK UNREACHABLE; private text in the evidence: False                                                                   as registered",
+     "P16 S0  ADMIT; private text in the evidence: False                                                                               as registered"
+    ],
+    [
+     "P16 S0  ADMIT; private text in the evidence: False                                                                               as registered",
+     "P16 S1  CHECK UNREACHABLE; private text in the evidence: False                                                                   as registered"
+    ],
+    [
+     "P16 S5  CHECK UNREACHABLE; private text in the evidence: False                                                                   as registered",
+     "P16 S6  REJECT_CHECK_FAILED; private text in the evidence: False                                                                 as registered"
+    ],
+    [
+     "P16 S6  REJECT_CHECK_FAILED; private text in the evidence: False                                                                 as registered",
+     "P16 Z1  {'CHECK UNREACHABLE': 1}; 82 bytes of evidence; exit 0                                                                   as registered"
+    ],
+    [
+     "P16 Z1  {'CHECK UNREACHABLE': 1}; 82 bytes of evidence; exit 0                                                                   as registered",
+     "P16 H0  exit 0 in force: policy f55056533932dcc7b5375216819b280a398aae5d5ff5eb100c8d5e02ca2c6a65                                 as registered"
+    ],
+    [
+     "P16 H0  exit 0 in force: policy f55056533932dcc7b5375216819b280a398aae5d5ff5eb100c8d5e02ca2c6a65                                 as registered",
+     "P16 H1  exit 1 REFUSED: the comment must be the sentence and nothing else                                                        as registered"
+    ],
+    [
+     "P16 H2  exit 1 REFUSED: the comment must be the sentence and nothing else                                                        as registered",
+     "P16 J0  exit 0 f55056533932dcc7b5375216819b280a398aae5d5ff5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log                    as registered"
+    ],
+    [
+     "P16 J0  exit 0 f55056533932dcc7b5375216819b280a398aae5d5ff5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log                    as registered",
+     "P16 J1  exit 1 100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: examiner_sha256              as registered"
+    ],
+    [
+     "P16 J1  exit 1 100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: examiner_sha256              as registered",
+     "P16 J2  exit 1 5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: table_sha256              as registered"
+    ],
+    [
+     "P16 J2  exit 1 5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: table_sha256              as registered",
+     "P16 J3  exit 1 d5ff5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: contract              as registered"
+    ],
+    [
+     "P16 J3  exit 1 d5ff5eb100c8d5e02ca2c6a65 VERIFIED; 1 policy in the log; in use, but not what was approved: contract              as registered",
+     "P16 HELD"
+    ],
+    [
+     "P16 HELD",
+     "P19 382 entries decided in this run, 382 show the names of their last decision; 32 others, 0 of them show any; committed ledger: 0; the latest reason wins: True"
+    ],
+    [
+     "P19 382 entries decided in this run, 382 show the names of their last decision; 32 others, 0 of them show any; committed ledger: 0; the latest reason wins: True",
+     "P19 HELD"
+    ],
+    [
+     "P19 HELD",
+     "P21 V0  exit 0  f5505653... VERIFIED; 1 policy in the log                                                                                as registered"
+    ],
+    [
+     "P21 V0  exit 0  f5505653... VERIFIED; 1 policy in the log                                                                                as registered",
+     "P21 V1  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                  as registered"
+    ],
+    [
+     "P21 V1  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                  as registered",
+     "P21 V2  exit 1  f5505653... VERIFIED; e9c1e5e5... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered"
+    ],
+    [
+     "P21 V2  exit 1  f5505653... VERIFIED; e9c1e5e5... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered",
+     "P21 V3  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered"
+    ],
+    [
+     "P21 V3  exit 1  f5505653... VERIFIED; 4911f704... NOT AN APPROVAL: the owner approved something else; 2 policies in the log              as registered",
+     "P21 V5  exit 1  f5505653... VERIFIED; bf858ea4... VERIFIED; f5505653... NOT AN APPROVAL: its comment is not newer than the one above it  as registered"
+    ],
+    [
+     "P21 V5  exit 1  f5505653... VERIFIED; bf858ea4... VERIFIED; f5505653... NOT AN APPROVAL: its comment is not newer than the one above it  as registered",
+     "P21 HELD"
+    ],
+    [
+     "P21 HELD",
+     "P22 V6  exit 1  A rules; f5505653... VERIFIED; bf858ea4... VERIFIED; bd0d3d33... CHANGED; 3 policies in the log                                                                                                          as required"
+    ],
+    [
+     "P22 V6  exit 1  A rules; f5505653... VERIFIED; bf858ea4... VERIFIED; bd0d3d33... CHANGED; 3 policies in the log                                                                                                          as required",
+     "P22 V7  exit 1  A rules; f5505653... VERIFIED; bf858ea4... NOT AN APPROVAL: the dates on its line are not the ones it was put in force with; 2 policies in the log                                                       as required"
+    ],
+    [
+     "P22 V7  exit 1  A rules; f5505653... VERIFIED; bf858ea4... NOT AN APPROVAL: the dates on its line are not the ones it was put in force with; 2 policies in the log                                                       as required",
+     "P22 V8  exit 1  REFUSED: the comment is not newer than the last approval in the log; 1 line(s) in the log                                                                                                                as required"
+    ],
+    [
+     "P22 V8  exit 1  REFUSED: the comment is not newer than the last approval in the log; 1 line(s) in the log                                                                                                                as required",
+     "P22 V9  exit 0  A rules; f5505653... VERIFIED; 1 policy in the log                                                                                                                                                       as required"
+    ],
+    [
+     "P22 V9  exit 0  A rules; f5505653... VERIFIED; 1 policy in the log                                                                                                                                                       as required",
+     "P22 V10 exit 0  in force: policy f5505653...; the same files as with GitHub's own link: True                                                                                                                             as required"
+    ],
+    [
+     "P22 V10 exit 0  in force: policy f5505653...; the same files as with GitHub's own link: True                                                                                                                             as required",
+     "P22 V11 exit 0  B rules; f5505653... VERIFIED; bf858ea4... VERIFIED; 2 policies in the log                                                                                                                               as required"
+    ],
+    [
+     "P22 V11 exit 0  B rules; f5505653... VERIFIED; bf858ea4... VERIFIED; 2 policies in the log                                                                                                                               as required",
+     "P22 HELD"
+    ],
+    [
+     "P22 HELD",
+     "P23 V12 exit 1  A rules; cecb59ef... VERIFIED; 61e8b528... NOT AN APPROVAL: the librarian does not read this line as this policy; 2 policies in the log                                                                                 as required"
+    ],
+    [
+     "P23 V12 exit 1  A rules; cecb59ef... VERIFIED; 61e8b528... NOT AN APPROVAL: the librarian does not read this line as this policy; 2 policies in the log                                                                                 as required",
+     "P23 V13 exit 1  A rules; cecb59ef... VERIFIED; a line that names no policy NOT AN APPROVAL; 2 policies in the log                                                                                                                       as required"
+    ],
+    [
+     "P23 V13 exit 1  A rules; cecb59ef... VERIFIED; a line that names no policy NOT AN APPROVAL; 2 policies in the log                                                                                                                       as required",
+     "P23 V14 exit 1  A does not rule; cecb59ef... VERIFIED; d4825f1e... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                                                                                                as required"
+    ],
+    [
+     "P23 V14 exit 1  A does not rule; cecb59ef... VERIFIED; d4825f1e... NOT AN APPROVAL: posted through an app: claude; 2 policies in the log                                                                                                as required",
+     "P23 V15 exit 1  A does not rule; 218d4f0b... NOT AN APPROVAL: the owner approved something else; 1 policy in the log                                                                                                                    as required"
+    ],
+    [
+     "P23 V15 exit 1  A does not rule; 218d4f0b... NOT AN APPROVAL: the owner approved something else; 1 policy in the log                                                                                                                    as required",
+     "P23 HELD"
+    ],
+    [
+     "P23 HELD",
+     "P24 V16 check, history: 0, 1                     3 version(s) of the policy log in this branch's past, 1 of them not continued                                                                          as registered"
+    ],
+    [
+     "P24 V20 check, history: 0, 0                     2 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered",
+     "P24 V21 check, history: 0, 0 0, 0 0, 0           2 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered"
+    ],
+    [
+     "P24 V21 check, history: 0, 0 0, 0 0, 0           2 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered",
+     "P24 V22 check, history: 0, 2                     CANNOT TELL: git: this clone does not hold the whole history                                                                                           as registered"
+    ],
+    [
+     "P24 V22 check, history: 0, 2                     CANNOT TELL: git: this clone does not hold the whole history                                                                                           as registered",
+     "P24 V23 check, history: 0, 0                     1 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered"
+    ],
+    [
+     "P24 V23 check, history: 0, 0                     1 version(s) of the policy log in this branch's past, 0 of them not continued                                                                          as registered",
+     "P24 HELD"
+    ],
+    [
+     "P24 HELD",
+     "VERDICT 17 of 17 as registered (P8: --older; P9: --activated; planted defects: --mutants; P14 and P15 NOT RUN)"
+    ],
+    [
+     "VERDICT 17 of 17 as registered (P8: --older; P9: --activated; planted defects: --mutants; P14 and P15 NOT RUN)",
+     "(no such line)"
+    ]
+   ]
+  }
+ },
+ "note089": {
+  "0": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "1009": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "271828": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "31337": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40001": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40002": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40003": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40004": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "40005": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "524287": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  },
+  "999983": {
+   "exit": 0,
+   "known words": "NOT RANDOM",
+   "moved": []
+  }
+ }
+}

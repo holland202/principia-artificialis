@@ -1,0 +1,16 @@
+yes/no, fixed flip         expected WORDS MOVED      got WORDS MOVED
+yes/no, names swapped      expected WORDS MOVED      got WORDS MOVED
+yes/no, rows only          expected WORDS MOVED      got WORDS MOVED
+PASS/FAIL, fixed flip      expected VERDICT CHANGED  got VERDICT CHANGED
+PASS/FAIL, names swapped   expected VERDICT CHANGED  got VERDICT CHANGED
+PASS/FAIL, rows only       expected SAME VERDICTS    got SAME VERDICTS
+shift 0: NOT RANDOM in 40 of 40 programs
+ten shifts: the class of SEEDS-006 in 400 of 400 cases; others: none
+note 088, moved lines at the ten shifts: [4, 5, 5, 4, 3, 3, 4, 5, 5, 5], before: [3, 5, 51, 51, 51, 4, 4, 5, 52, 52]
+
+X1  HELD
+X2  HELD
+X3  HELD
+X4  HELD
+VERDICT 4 of 4 as registered (X5: --sabotage)
+DIGEST 5d6aa3f7ffde16460ba29d0d37840f350e45c84df8fcf2cc726f68fd18540811

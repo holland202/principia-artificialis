@@ -1,0 +1,20 @@
+two counts swap, other spacing   must be seen  got SAME VERDICTS
+PASS 1 and PASS2 swap            must be seen  got SAME VERDICTS
+a # becomes a number             must be seen  got SAME VERDICTS
+plus becomes minus               must be seen  got SAME VERDICTS
+a verdict flips                  must be seen  got VERDICT CHANGED
+half a count                     must be seen  got SAME VERDICTS
+only a number                    may be same   got SAME VERDICTS
+only a number, wider column      may be same   got SAME VERDICTS
+only a number and its sign       may be same   got SAME VERDICTS
+count grid, 2 and 4 spacings: pairs with other counts, called the same: [(1152, 0), (18432, 2496)]
+one changed letter in each line of 40 records: 1345 edits, called the same: 0
+shift 0: NOT RANDOM in 0 of 0 programs
+ten shifts: the class of SEEDS-008 in 0 of 400 cases; others: 400
+
+K1  REFUTED
+K2  REFUTED
+K3  HELD
+K4  REFUTED
+VERDICT 1 of 4 as registered (K5: --sabotage)
+DIGEST bbb7d0c10e01a3cba1a2ba978f87c2328f16d15ef2be63159f071500c136af29

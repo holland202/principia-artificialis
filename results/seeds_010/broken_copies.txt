@@ -1,0 +1,28 @@
+  caught   default_rng is not moved
+  caught   RandomState is not moved
+  caught   numpy.random.seed is not moved
+  caught   random.seed is not moved
+  caught   random.Random is not moved
+  caught   a list of numbers is not moved
+  caught   a text is not moved
+  caught   the seed moves by one too many
+  caught   a crash is not noticed
+  caught   a changed verdict is not noticed
+  caught   every other number counts as a changed verdict
+  caught   the words of notes 064 and 065 are not known
+  caught   NOT AS REGISTERED is read as AS REGISTERED
+  caught   the count of verdicts is not read
+  caught   no verdict counts as the same verdict
+  caught   a changed number counts as not random
+  caught   words that moved are not noticed
+  caught   words that moved are noticed only without a known verdict
+  caught   words that moved are noticed only beside a known verdict
+  caught   a number that moved counts as a word
+  caught   a line that is gone or new is not noticed
+  caught   lines are not aligned
+  caught   a claim's name loses its number
+  caught   verdicts are not compared by name
+  caught   a name on two lines counts as one claim
+  caught   rows in another order count as the same
+  caught   a changed verdict is taken back when the rows are the same
+27 of 27 broken copies caught
