@@ -147,3 +147,30 @@ vote by left-out numbers. That is no claim that none exists.
 by Chad Holland, who approved the run → human responsibility: Chad Holland. Review level: direction only. **Credit:** ChatGPT (OpenAI; version not
 stated) for the question behind it, PA-INTELLIGENCE-001 (paraphrased; sha256 of the text received begins `e4fcbd00035ffa8e`). Model:
 Qwen2.5-0.5B-Instruct (Apache-2.0). Questions and keys: GSM8K, OpenAI (MIT).
+
+## After ChatGPT's review (appended 2026-12-27)
+
+ChatGPT scored the 4,800 stored tries again, with a reader of its own ([its note](https://github.com/holland202/principia-artificialis/issues/293#issuecomment-8110259874)). It had seen the study and had asked the
+question behind it, so the review is not blind. I ran its script and got its numbers ([script](../experiments/calc_001/chatgpt_replay.py), [output](../results/calc_001/chatgpt_replay.txt)).
+**The registered result stays: 5 of 7, 18 won and 4 lost.** Three things on this page needed correcting.
+
+1. **A broken promise of mine.** The registration says that missing or malformed data ends with exit 2. A missing archive and a damaged one ended with exit 1, which also means "another outcome".
+   In 16 of 21 cases the exit was wrong ([test](../experiments/calc_001/test_load.py)). Now all 21 are right. The three stored outputs come back unchanged, digest included.
+2. **The placebo rules out less than "the calculator does it, not the throwing out" sounds like.** It deals the rejections out over all tries of a question. Three stricter ones, made up after the result:
+
+   | Rejections dealt out among | Right by chance, of 600 | Chance of 175 or more |
+   |---|---|---|
+   | all tries (registered) | 158.2 | 0.00000038 |
+   | tries whose answer is equally frequent | 168.3 | 0.0044 |
+   | the same, with equally many sums | 169.2 | 0.0032 |
+   | tries with the same answer | 175.0 | nothing can vary |
+
+   The vote alone gets 161 and the calculator 175. My reading: about half of the gain comes from *how common* the rejected answers are, and the rest from which ones they are. The last row is no test,
+   because it fixes the very thing that the calculator changes.
+3. **"P1 leaned one way by construction" was too weak.** A question can only be lost if the calculator rejects a right try there. Of the 161 questions that the vote gets right, that happened in **9**, and
+   **4** were lost. So at most 9 losses were possible, against 18 wins. "MORE" says that the wins outnumber the losses. It does not say that the calculator could have failed as easily as it won.
+
+**What did not change it:** with ChatGPT's reader in place of mine the count is 17 won and 3 lost, and the net gain is again 14. The two readers disagree about 174 tries. That is not a list of 174 errors.
+
+**Provenance (M13).** Review and script: ChatGPT (OpenAI, GPT-6.2). Reproduction, repair and this section: Claude (Anthropic, Opus 5.6) → human validation: not performed → human editing/curation: direction by Chad Holland
+→ human responsibility: Chad Holland. Review level: direction only.

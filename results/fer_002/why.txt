@@ -1,0 +1,15 @@
+1. at equal length (five groups), 95 % bootstrap interval; below 0.5: the RIGHT answer has the higher value
+  F         0.4511 [0.3999, 0.5122]
+  F50       0.2765 [0.2364, 0.3340]
+  movement  0.4737 [0.4250, 0.5438]
+  unsure    0.7837 [0.7336, 0.8224]
+
+2. movement per step, whole set
+  AUC 0.3389 [0.2906, 0.3893]; median right 1.9829, wrong 1.9707 (2 is the most possible)
+  rank correlation with unsure -0.2842
+
+3. the note's persistence part alone, and what it measures
+  AUC 0.7286, unsure 0.7256, rank correlation of the two 0.9954
+
+4. another way to read the answers: the first number in the last \boxed{...}, if there is one
+  labels that change: 2; AUC then: F 0.5458, F50 0.5329, movement 0.6128, length 0.6211, unsure 0.7234

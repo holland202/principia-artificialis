@@ -1,0 +1,8 @@
+Fingerprint-only rival: True
+Different maps: small scattered 512, small patches 512, large scattered 256, large patches 256
+Fresh CSV 7680 rows: e15f8f6b9360a9390d0d9652a9207eed4ee383606b99e3416c6a694391e712d5
+Fresh stdout 67 lines: 04534a35028cfe6211c1a6274195d126c36f2f0a0a2370e2d20ba74af7c4fc27
+162 totals, 108 G3a, 27 G3b; GROUND d1e07a615145151029824c167f96284d0761434807e50159f02683990b5bf2bc
+P1-P10: exact set, all HELD; G1/G2 replayed, not independently proved
+GATE: PASS
+exit 0

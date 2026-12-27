@@ -647,3 +647,17 @@ Exit 3 means: in force, and nothing decided yet.
 The status line until today, word for word: "Draft, verified reference code — built and self-tested on 2026-12-23 and 24, **not in force**. P8, P18 and one part of P22 REFUTED (kept). ⚠ The proposed field table and the switch wait for Chad Holland. K1 to K7 further down change parts of D1 to D6. What one sentence from him would do stands [at the end](#corrections-appended-2026-12-24-after-a-reading-by-claude-duet)."
 
 **Provenance (M13).** The approval is Chad Edward Holland's own act. This section: Claude (Anthropic, Opus 5.6), at his direction → human validation: not performed → human responsibility: Chad Edward Holland. Review level: direction only.
+
+## The outside test, and three gaps (appended 2026-12-27)
+
+ChatGPT ran P14, with cases of its own, and note 089's P10 ([its note](https://github.com/holland202/principia-artificialis/issues/183#issuecomment-8100638973)). It had seen the handoffs and part of the
+code, so by its own words this is neither blind nor an independent validation. It found three gaps. All three are real, and one was worse than reported: **the check would have accepted an
+examiner that nobody approved,** if the saved approval had been bent along with it. Nothing of the kind stands in the real record.
+
+- **Closed in `approve.py` and the weekly run:** the saved proposal must be the one in the owner's comment, and the run looks at the approval again before it publishes. This corrects two older sentences
+  above: that the approval is checked only before the run, and that a run during which the comment disappears "still finishes". It still decides, but it publishes nothing.
+- **Still open:** two titles in one arXiv entry. The repair changes the librarian, so it waits for a new sentence from Chad Holland.
+- **Record:** [registration](../docs/LIBRARY-GAPS-001_PREREG.md), [results](../docs/LIBRARY-GAPS-001_RESULTS.md).
+
+**Provenance (M13).** ChatGPT (OpenAI, GPT-6.2) found them; Claude (Anthropic, Opus 5.6) repaired them at Chad Edward Holland's direction → human validation: not performed → human responsibility: Chad Edward Holland. Review
+level: direction only.

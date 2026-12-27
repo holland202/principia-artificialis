@@ -1,0 +1,23 @@
+--- a/library/librarian.py
++++ b/library/librarian.py
+@@ -46,7 +46,7 @@
+ REPO = os.path.dirname(HERE)
+ LEDGER = os.path.join(HERE, "ledger.jsonl")
+ CATALOG = os.path.join(HERE, "catalog.json")
+-VERSION = "librarian 1.15"
++VERSION = "librarian 1.16"
+ MUTABLE = os.path.join(HERE, "mutable.json")
+ CONTRACT = os.path.join(HERE, "examiner_contract.json")  # librarian 1.14: names the policy log and the stores
+ 
+@@ -234,7 +234,10 @@
+     """arXiv's answer as {id with its version: title}. A version without a plain title, or listed twice, is an error."""
+     out = {}
+     for e in ET.fromstring(raw).findall(ATOM + "entry"):
+-        name, title = e.find(ATOM + "id").text.strip().rsplit("/abs/", 1)[-1], e.find(ATOM + "title")
++        ids, given = e.findall(ATOM + "id"), e.findall(ATOM + "title")
++        if len(ids) != 1 or len(given) != 1:  # which of two is meant, nobody can tell (LIBRARY-GAPS-001)
++            raise ValueError("an entry of arXiv's answer has %d ids and %d titles" % (len(ids), len(given)))
++        name, title = ids[0].text.strip().rsplit("/abs/", 1)[-1], given[0]
+         if not _text(title.text) or len(title) or name in out:  # len: markup inside, of which .text is only the start (note089 K3.3)
+             raise ValueError("arXiv's answer has no plain title for %s, or two" % name)
+         out[name] = norm(title.text)

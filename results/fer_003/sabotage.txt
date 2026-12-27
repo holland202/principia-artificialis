@@ -1,0 +1,29 @@
+60 problems, 10 answers each: 565 finished, 251 right
+38 mixed problems with 364 finished answers, 181 right and 183 wrong
+
+            within a problem            p        length removed              pooled over problems
+  F         0.5213 [0.4423, 0.5999]   0.3089   0.5111 [0.4364, 0.5845]     0.5132
+  F50       0.5290 [0.4686, 0.5875]   0.2411   0.5218 [0.4706, 0.5746]     0.5115
+  movement  0.5251 [0.4602, 0.5888]   0.2696   0.5250 [0.4645, 0.5857]     0.5363
+  length    0.5251 [0.4607, 0.5880]   0.2708   -                           0.5343
+  unsure    0.4383 [0.3794, 0.4999]   0.9313   0.4597 [0.3978, 0.5214]     0.5293
+
+unsure - F   -0.0830 [-0.1871, +0.0263]
+F - length   -0.0038 [-0.0522, +0.0420]
+one answer per problem, right out of 60: least doubt 31, vote 33, random 25.6
+
+G2 at least 30 mixed problems             PASS
+G3 shuffled labels give one half          PASS
+G4 F's interval is narrow enough          PASS
+S1  HELD
+S2  REFUTED
+S3  HELD
+S4  REFUTED
+S5  REFUTED
+S6  HELD
+S7  REFUTED
+S8  REFUTED
+S9  HELD
+VERDICT 4 of 9 as registered
+
+DIGEST e887024cfc092781f64f8727c7fbd4e86819aff86f6c0bcf20cf30f7664aa5e3

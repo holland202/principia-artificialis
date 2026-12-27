@@ -87,9 +87,12 @@ jobs:
           python experiments/calc_001/score.py
           python experiments/calc_001/score.py --planted
           rc=0
-          python experiments/calc_001/score.py --sabotage || rc=$?
+          python experiments/calc_001/score.py --sabotage > calc_sabotage.txt || rc=$?
+          cat calc_sabotage.txt
           test "$rc" -eq 1
-          cd experiments/calc_001 && python test_arms.py && python mutants.py
+          grep -q "^VERDICT 3 of 7 as registered" calc_sabotage.txt   # exit 1 alone could be a crash
+          python experiments/calc_001/chatgpt_replay.py | cmp - results/calc_001/chatgpt_replay.txt
+          cd experiments/calc_001 && python test_load.py && python test_arms.py && python mutants.py
       - name: note086 constraint-loop replay and single-start sabotage
         run: |
           python scripts/note086_constraints.py > note086.out

@@ -41,8 +41,18 @@ jobs:
           python library/examiner.py library/examiner_contract.json > "$RUNNER_TEMP/examiner.txt" || code=$?
           tail -3 "$RUNNER_TEMP/examiner.txt"
           echo "code=$code" >> "$GITHUB_OUTPUT"
-      - name: push a review branch (never main), whatever the examiner said
+      - name: push a review branch (never main), whatever the examiner said, if the approvals still stand
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
+          # The owner may have taken his approval back since the first look (LIBRARY-GAPS-001). Unreadable is not approved.
+          for wait in 60 60 0; do
+            code=0
+            python library/approve.py check || code=$?
+            if [ "$code" != 2 ]; then break; fi
+            sleep "$wait"
+          done
+          test "$code" = 0
           git config user.name "veritas-library-bot"
           git config user.email "actions@users.noreply.github.com"
           b="library-growth/$(date -u +%Y-%m-%d-%H%M)"
