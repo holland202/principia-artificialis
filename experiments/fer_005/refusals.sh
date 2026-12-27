@@ -15,4 +15,6 @@ mkdir -p "$work/experiments"; cp -r scripts "$work/"; cp -r experiments/fer_001 
 sed -i 's/^        F = lambda p: .*/        F = lambda p: note.free_energy(p)/' "$work/experiments/fer_005/reversal.py"
 cmp -s experiments/fer_005/reversal.py "$work/experiments/fer_005/reversal.py" && { echo "the copy was not changed"; exit 1; }
 blinded "$work" "a sabotage without effect" && { echo "a sabotage without effect was accepted"; exit 1; }
+# refused is not enough: the copy must have run and printed the clean result, or a crash would count as a refusal (fer/chatgpt/003 on #311)
+{ [ "$code" -eq 1 ] && cmp -s "$work/out.txt" results/fer_005/run.txt; } || { echo "invalid control: the copy did not give the clean output with exit 1"; exit 1; }
 echo "the real one is accepted, the one without effect is refused"

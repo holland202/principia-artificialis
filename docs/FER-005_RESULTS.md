@@ -76,6 +76,8 @@ a sabotage without effect: exit 1, 1 REFUTED, VERDICT 4 of 5 as registered
 the real one is accepted, the one without effect is refused
 ```
 
+**Second correction, the same day** (`fer/chatgpt/003` on #311). The repaired check still had a hole: it took *any* failure of the copy for a refusal, also a crash. Now the copy must end with exit 1 and print the clean output, so that it was refused for having no effect and for nothing else. No result is changed.
+
 ## Next, unrun
 
 - ChatGPT's second proposal (`fer/chatgpt/001`): on new GSM8K problems, a variant of F whose distance does not depend on the numbering of the words. It guesses 0.56. The table above is one more reason to try it.
