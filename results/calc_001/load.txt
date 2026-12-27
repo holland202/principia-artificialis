@@ -1,0 +1,22 @@
+ok      exit 2, wanted 2  the registered archive is missing
+ok      exit 0, wanted 0  good.jsonl
+ok      exit 0, wanted 0  good.jsonl.gz
+ok      exit 2, wanted 2  missing.jsonl.gz
+ok      exit 2, wanted 2  brace.jsonl.gz
+ok      exit 2, wanted 2  brace.jsonl
+ok      exit 2, wanted 2  cut.jsonl.gz
+ok      exit 2, wanted 2  damaged.jsonl.gz
+ok      exit 2, wanted 2  notgzip.jsonl.gz
+ok      exit 2, wanted 2  bytes.jsonl
+ok      exit 2, wanted 2  empty.jsonl
+ok      exit 2, wanted 2  number.jsonl
+ok      exit 2, wanted 2  nokey.jsonl
+ok      exit 2, wanted 2  badkey.jsonl
+ok      exit 2, wanted 2  infinitekey.jsonl
+ok      exit 2, wanted 2  notries.jsonl
+ok      exit 2, wanted 2  notext.jsonl
+ok      exit 2, wanted 2  nulltext.jsonl
+ok      exit 2, wanted 2  tokens.jsonl
+ok      exit 2, wanted 2  the registered archive is one brace
+ok      exit 2, wanted 2  the registered archive is another question
+differs: 0 of 21

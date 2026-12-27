@@ -1,0 +1,10 @@
+own 10340 vote=158 calc=172 W/L=17/3 p=0.00128841
+registered vote=161 calc=175 W/L=18/4 p=0.00217175 Counter({'rejectedWrong': 922, 'voteOK': 161, 'rejectedCorrect': 29, 'atRisk': 9, 'noKeptAnswerButKept': 6, 'lost': 4})
+flagDiff 174 ansDiff 209 ownFilter vote=161 calc=175 W/L=17/3 p=0.00128841 union vote=161 calc=175 W/L=18/4 p=0.00217175
+orig E=158.192857/600 P(>=175)=3.75543756e-07 varying=70
+presence E=157.823810/600 P(>=175)=2.26536719e-07 varying=66
+presence+nchecks E=164.002381/600 P(>=175)=1.95328173e-05 varying=33
+frequency E=168.301587/600 P(>=175)=0.00444021243 varying=30
+freq+nchecks E=169.245238/600 P(>=175)=0.00315994301 varying=17
+answer E=175.000000/600 P(>=175)=1 varying=0
+alwaysRightKept vote=161 calc=179 W/L=18/0 p=3.8147e-06

@@ -13,6 +13,7 @@ import json
 import math
 import random
 import sys
+import zlib
 from itertools import combinations
 from pathlib import Path
 
@@ -29,6 +30,14 @@ def cannot(why):
 
 
 def load(path, registered):
+    """The tries, or exit 2. A file that cannot be read says nothing about the calculator (corrected 2026-12-27, found by ChatGPT)."""
+    try:
+        return read(path, registered)
+    except (OSError, EOFError, zlib.error, ValueError, KeyError, TypeError, AttributeError, OverflowError) as e:
+        cannot(f"the tries cannot be read: {type(e).__name__}: {str(e)[:120]}")
+
+
+def read(path, registered):
     raw = (gzip.open if str(path).endswith(".gz") else open)(path, "rb").read()
     rows = [json.loads(line) for line in raw.decode().splitlines()]
     if registered and [r.get("line") for r in rows] != list(range(FIRST, LAST + 1)):
