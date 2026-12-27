@@ -1,0 +1,22 @@
+name: FER-002
+on:
+  pull_request:
+    paths: ['experiments/fer_002/**', 'results/fer_002/**', 'scripts/note043_reference.py', '.github/workflows/fer-002.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install numpy
+      - name: the stored measurements give the recorded outcome (the model itself is not run here)
+        run: |
+          python experiments/fer_002/judge.py > again.txt
+          diff again.txt results/fer_002/run.txt
+      - name: with shuffled labels no verdict, with a formula that works by construction another one, with a line missing exit 2
+        run: bash experiments/fer_002/refusals.sh

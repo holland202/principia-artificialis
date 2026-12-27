@@ -1,0 +1,23 @@
+test: 463 of 500 finished, 225 right and 238 wrong; training: 193 of 200 finished, 128 right
+length, median: right 231, wrong 237 tokens
+
+            AUC     p        within length groups   all 500, unfinished counted as wrong
+  F         0.4833  0.7363   0.4819                 0.5754
+  F50       0.4952  0.5718   0.4863                 0.5921
+  movement  0.4899  0.6481   0.4641                 0.6672
+  length    0.4886  0.6644   0.4595                 0.6748
+  unsure    0.4907  0.6449   0.4904                 0.7113
+  parts of F alone: curvature 0.4830, entropy production 0.4950, persistence 0.4898, gaps 0.4480
+  share of F's spread, sd of each weighted part: 1.002e+05, 1196, 6.727e-05, 3.656
+
+F - length          -0.0053 [-0.0510, +0.0407]
+unsure - F          +0.0075 [-0.0716, +0.0862]
+fitted F 0.4700, fitted rival 0.4821, difference -0.0121 [-0.0321, +0.0074]
+fitted weights (standardised; the note wants all four above 0): -0.180, +0.738, +0.797, +0.274; rival: +0.793, +0.742
+rank correlation of F with its curvature part 0.9999, with length 0.6403
+AUC of F with the token numbers shuffled: 0.4845, 0.4963, 0.4906
+
+G2 one of the rivals beats a coin toss    FAIL
+G3 shuffled labels give one               PASS
+G4 at least 100 on each side              PASS
+INSUFFICIENT_EVIDENCE: a gate failed, no prediction is judged
