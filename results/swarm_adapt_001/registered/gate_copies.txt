@@ -1,0 +1,65 @@
+noticed  line 35: without "len(a) == 8 and len(b) == 4"   by test_registration
+noticed  line 65: without "len(cells) == U"   by test_target_missing
+noticed  line 65: without "len(set(cells)) == U"   by test_target_twice
+noticed  line 65: without "all(0 <= c < n * n for c in cells)"   by test_target_outside_field
+noticed  line 66: without "len(m['centres']) == p and [len(g) for g in m['parts']] == ([U // p + (c < U % p) for c in"   by test_allocation
+noticed  line 70: without "m['sha'] == short(','.join(map(str, sorted(cells))))"   by test_map_digest
+noticed  line 71: without "spots == m['centres'] and groups == [set(g) for g in m['parts']]"   by test_another_map
+noticed  line 78: without "len(went) == len(p['headed']) == cut * k and set(went + p['headed']) <= set('0123')"   by test_steps_missing
+noticed  line 79: without "p['sha'] == short(json.dumps([went, p['headed'], p['took'], p['at'], p['centre']]))"   by test_first_part_changed
+noticed  line 81: without "p['centre'] == len(hits)"   by test_start_cell
+noticed  line 86: without "took == p['took']"   by test_find_outside_the_map
+noticed  line 86: without "pos == p['at']"   by test_first_part_changed_and_signed
+noticed  line 90: without "[row[x] for x in SETTING] == [0 if x in ('clumps', 'width') and not clustered else s[x] fo"   by test_setting
+noticed  line 93: without "row['map_sha'] == m['sha']"   by test_map_of_another_row_a
+noticed  line 94: without "all(0 <= row[f'{x}_found'] <= U for x in ('visits', 'call'))"   by test_found
+noticed  line 94: without "row['visits_visits'] == row['call_visits'] == s['walkers'] * s['ticks']"   by test_visits_a
+noticed  line 95: without "row['visits_calls'] == 0 and 0 <= row['call_calls'] <= row['call_found']"   by test_calls
+noticed  line 98: without "row['turn'] == s['turn']"   by test_turn
+noticed  line 99: without "row['map_sha'] == m['sha']"   by test_map_of_another_row
+noticed  line 99: without "row['prefix_sha'] == p['sha']"   by test_first_part_of_another_row
+noticed  line 100: without "0 <= row['H'] <= row['V'] and 0 <= row['J'] <= row['E']"   by test_impossible_counts
+noticed  line 100: without "(row['V'], row['H'], row['E'], row['J']) == (V, H, E, J)"   by test_counts
+noticed  line 101: without "row['cue'] in (0, 1) and bool(row['cue']) == turns(V, H, E, J)"   by test_equality_turned_is_refused
+noticed  line 102: without "all(H * (x != 'call') <= row[f'{x}_found'] <= U for x in ('plan', 'call', 'delayed'))"   by test_found
+noticed  line 103: without "row['plan_visits'] == row['plan_calls'] == 0"   by test_plan_that_talks
+noticed  line 103: without "row['call_visits'] == k * T and row['delayed_visits'] == k * (T - s['turn'])"   by test_arm_twice_b
+noticed  line 104: without "all(0 <= row[f'{x}_calls'] <= row[f'{x}_found'] for x in ('call', 'delayed'))"   by test_calls_b
+noticed  line 105: without "all(row[f'cue_{x}'] == row[f"{'delayed' if row['cue'] else 'plan'}_{x}"] for x in ('found'"   by test_chosen_branch
+noticed  line 106: without "row['cue_reports'] == k and row['cue_decisions'] == 1"   by test_decision_not_charged
+noticed  line 106: without "(row['report_cells'], row['report_hits']) == (cells, H)"   by test_report_entries
+noticed  line 41: without "rows and rows[0] == head"   by test_column_twice
+noticed  line 41: without "all(len(r) == len(head) for r in rows)"   by test_row_too_short
+noticed  line 120: without "not gone"   by test_first_part_missing
+noticed  line 120: without "not more"   by test_stranger
+noticed  line 122: without "len({frozenset(c for g in M[x, y, m]['parts'] for c in g) for m in ids}) == maps"   by test_same_map_twice
+noticed  line 33: without "x[9] in ('≤ −1', '≥ +1')"   by test_registration
+noticed  line 69: without "max(min(a, n - a), min(b, n - b)) <= w // 2"   by test_clump_width
+noticed  line 114: without "q not in got"   by test_row_twice
+noticed  line 129: without "all(P[x, 'scattered', m][z] == P[x, 'clustered', m][z] for z in ('went', 'headed', 'at'))"   by test_layouts_walked_differently
+noticed  line 180: without "hashlib.sha256(text).hexdigest() == PREREG"   by test_registration
+noticed  line 127: without "any(r[f'{u}_found'] != r[f'{v}_found'] for r in out[x, y])"   by test_arm_twice
+noticed  sign * mean >= 1  ->  sign * mean > 1   by test_panel_a
+noticed  sign * mean >= 1  ->  sign * mean >= 0   by test_panel_a
+noticed  d * d > 9 * se2  ->  d * d >= 9 * se2   by test_bands
+noticed  d * d >= 9 * se2  ->  d * d > 9 * se2   by test_bands
+noticed  d * d >= 9 * se2  ->  d * d >= 4 * se2   by test_bands
+noticed  N * N * (N - 1)  ->  N * N * N   by test_statistics
+noticed  min(down, up) >= 3  ->  min(down, up) >= 2   by test_a9
+noticed  [0] >= 1 and over(*gain[x, 'clustered'], 0)  ->  [0] >= 0 and over(*gain[x, 'clustered'], 0)   by test_one_weak_field
+noticed  [0] >= 1 and over(*gain[x, 'clustered'], 0)  ->  [0] >= 1   by test_unsteady_gain
+noticed  at_most(*gain[x, 'clustered'], 1)  ->  at_most(*gain[x, 'clustered'], 3)   by test_gain_in_the_crowd
+noticed  at_least(*gain[x, 'scattered'], -1)  ->  at_least(*gain[x, 'scattered'], -2)   by test_loss_on_scattered
+noticed  at_least(*gain[x, 'scattered'], -1)  ->  at_least(*gain[x, 'clustered'], -1)   by test_harm_in_the_crowd
+noticed  Fraction(1, 2); deal  ->  Fraction(1, 4); deal   by test_random_turns_nearly_as_good
+noticed  beats >= 3  ->  beats >= 2   by test_random_turns_nearly_as_good
+noticed  >= Fraction(1, 5)  ->  >= Fraction(0)   by test_turning_too_rarely
+noticed  names[:3]) >= 2  ->  names[:3]) >= 1   by test_turning_too_rarely
+noticed  <= Fraction(1, 10)  ->  <= Fraction(1, 5)   by test_turns_on_scattered
+noticed  [0] < -1]  ->  [0] < -9]   by test_harm_in_the_crowd
+noticed  for j in range(1, 4)) >= 2  ->  for j in range(1, 4)) >= 1   by test_two_weak_fields
+noticed  v['B-C'] and v['B-D'] and not harm  ->  v['B-D'] and not harm   by test_no_better_than_random
+noticed  v['B-C'] and v['B-D'] and not harm  ->  v['B-C'] and not harm   by test_turning_too_rarely
+noticed  > 3 * V * (V - 1)  ->  >= 3 * V * (V - 1)   by test_equality_stays
+noticed 63 of 63
+exit code 0

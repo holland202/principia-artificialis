@@ -1,0 +1,49 @@
+name: SWARM-ADAPT-001
+# The registered run again on a clean checkout, and the gate both ways (docs/SWARM-ADAPT-001_RESULTS.md).
+on:
+  pull_request:
+    paths:
+      - 'experiments/swarm_adapt_001/**'
+      - 'experiments/swarm_plan_001/run.py'
+      - 'experiments/swarm_001/pilot.py'
+      - 'results/swarm_adapt_001/registered/**'
+      - 'docs/SWARM-ADAPT-001_PREREG.md'
+      - '.github/workflows/swarm-adapt-001.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  panels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.13']
+    env:
+      STORED: results/swarm_adapt_001/registered
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install numpy
+      - name: The tests
+        working-directory: experiments/swarm_adapt_001
+        run: python -B -m unittest -v test_score
+      - name: The stored evidence gives the stored verdicts, word for word
+        run: |
+          code=0; python -B experiments/swarm_adapt_001/score.py $STORED > "$RUNNER_TEMP/score.txt" || code=$?
+          echo "exit code $code" >> "$RUNNER_TEMP/score.txt"; diff "$RUNNER_TEMP/score.txt" $STORED/score.txt && cat "$RUNNER_TEMP/score.txt"
+      - name: One row missing is refused
+        run: |
+          mkdir "$RUNNER_TEMP/bad"; cp $STORED/*.csv $STORED/*.gz "$RUNNER_TEMP/bad/"; sed -i '$d' "$RUNNER_TEMP/bad/raw_a.csv"
+          code=0; python -B experiments/swarm_adapt_001/score.py "$RUNNER_TEMP/bad" > "$RUNNER_TEMP/bad.txt" || code=$?
+          cat "$RUNNER_TEMP/bad.txt"; test "$code" -eq 1; grep -q '^GATE: FAIL raw_a.csv: .*is missing' "$RUNNER_TEMP/bad.txt"
+      - name: The whole run again gives the same four files
+        run: |
+          python -B experiments/swarm_adapt_001/panels.py "$RUNNER_TEMP/again" | tee "$RUNNER_TEMP/run.txt"
+          diff <(grep '^out' "$RUNNER_TEMP/run.txt") <(grep '^out' $STORED/run.txt) && echo "the same four files"
+      - name: Every check of the gate is missed when it is gone
+        working-directory: experiments/swarm_adapt_001
+        run: python -B gate_copies.py
