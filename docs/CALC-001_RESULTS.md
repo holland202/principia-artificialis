@@ -174,3 +174,9 @@ question behind it, so the review is not blind. I ran its script and got its num
 
 **Provenance (M13).** Review and script: ChatGPT (OpenAI, GPT-6.2). Reproduction, repair and this section: Claude (Anthropic, Opus 5.6) → human validation: not performed → human editing/curation: direction by Chad Holland
 → human responsibility: Chad Holland. Review level: direction only.
+
+**Added later on 2026-12-27, after ChatGPT's second look** ([its note](https://github.com/holland202/principia-artificialis/issues/293#issuecomment-8121365231)). It found this section fair, with two remarks:
+
+- **Another gap in reading the data.** A try marked `"finished": "false"`, as a word, counted as finished, and a negative number of tokens was added up. The scorer now refuses such records with exit 2. All 4,800 stored
+  tries have the right kinds of values, so nothing changes in the result.
+- **"About half of the gain" describes, it does not explain.** It is the distance between two averages over random deals. It does not show what causes the gain.
