@@ -1,0 +1,26 @@
+graphs/epochs   lowest   median  highest   loses  above +0.10
+40/20         -3.4307  -1.4991  -0.2752      40      0
+40/80         -3.4307  -1.4991  -0.2752      40      0
+40/240        -3.4307  -1.4991  -0.2752      40      0
+40/960        -3.4307  -1.4991  -0.2752      40      0
+240/40        -0.5604  +0.1516  +0.4416      10     25
+240/80        +0.0692  +0.4406  +0.6538       0     39
+480/20        -3.4307  -1.4991  -0.2752      40      0
+480/40        +0.0836  +0.4305  +0.6914       0     39
+480/80        +0.3173  +0.6601  +0.8122       0     40
+Paired by seed
+  training alone, 4 times                        40/80   minus 40/20   median +0.0000  range +0.0000 to +0.0000  higher for 0 of 40
+  training alone, 12 times                       40/240  minus 40/20   median +0.0000  range +0.0000 to +0.0000  higher for 0 of 40
+  training alone, 48 times                       40/960  minus 40/20   median +0.0000  range +0.0000 to +0.0000  higher for 0 of 40
+  graphs 12 times, so steps 12 times             480/20  minus 40/20   median +0.0000  range +0.0000 to +0.0000  higher for 0 of 40
+  graphs 12 times, at equal steps (few)          480/20  minus 40/240  median +0.0000  range +0.0000 to +0.0000  higher for 0 of 40
+  graphs 12 times, at equal steps (many)         480/80  minus 40/960  median +2.1957  range +0.8276 to +4.0069  higher for 40 of 40
+  graphs 12 times, at 80 epochs                  480/80  minus 40/80   median +2.1957  range +0.8276 to +4.0069  higher for 40 of 40
+
+E1  REFUTED
+E2  REFUTED
+E3  HELD
+E4  REFUTED
+E5  HELD
+VERDICT 2 of 5 as registered (E6: --sabotage)
+DIGEST a33a98f796a1ab79d058d1ece5198aac670e8dabaa8e45cbc29171e425ddc93d

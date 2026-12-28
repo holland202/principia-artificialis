@@ -1,0 +1,143 @@
+======================================================================
+kx_synth v2 -- can geometry predict marginal compute value?
+======================================================================
+
+generating 40 graphs (labels exact, not sampled)...
+  40 graphs, 9,994 nodes, 9 features (region one-hot EXCLUDED from Z)
+  split by graph: 34 train / 6 val (8,590 / 1,404 nodes)
+
+training Z -> eta ...
+    epoch   1  val MSE 3.780614e-02
+    epoch  10  val MSE 6.292697e-03
+    epoch  20  val MSE 3.738627e-03
+    epoch  30  val MSE 2.657631e-03
+    epoch  40  val MSE 2.065633e-03
+    epoch  50  val MSE 1.688198e-03
+    epoch  60  val MSE 1.427080e-03
+    epoch  70  val MSE 1.246322e-03
+    epoch  80  val MSE 1.113955e-03
+    epoch  90  val MSE 9.934470e-04
+    epoch 100  val MSE 9.125486e-04
+    epoch 110  val MSE 8.334154e-04
+    epoch 120  val MSE 7.636292e-04
+    epoch 130  val MSE 7.099807e-04
+    epoch 140  val MSE 6.587396e-04
+    epoch 150  val MSE 6.187881e-04
+    epoch 160  val MSE 5.887703e-04
+    epoch 170  val MSE 5.526080e-04
+    epoch 180  val MSE 5.274941e-04
+    epoch 190  val MSE 4.963259e-04
+    epoch 200  val MSE 4.708021e-04
+    epoch 210  val MSE 4.522631e-04
+    epoch 220  val MSE 4.306724e-04
+    epoch 230  val MSE 4.096832e-04
+    epoch 240  val MSE 3.925947e-04
+    epoch 250  val MSE 3.767198e-04
+    epoch 260  val MSE 3.645048e-04
+    epoch 270  val MSE 3.489208e-04
+    epoch 280  val MSE 3.349040e-04
+    epoch 290  val MSE 3.230656e-04
+    epoch 300  val MSE 3.119599e-04
+    epoch 310  val MSE 3.016976e-04
+    epoch 320  val MSE 2.915096e-04
+    epoch 330  val MSE 2.809275e-04
+    epoch 340  val MSE 2.731883e-04
+    epoch 350  val MSE 2.652090e-04
+    epoch 360  val MSE 2.575530e-04
+    epoch 370  val MSE 2.506776e-04
+    epoch 380  val MSE 2.435750e-04
+    epoch 390  val MSE 2.376621e-04
+    epoch 400  val MSE 2.319708e-04
+    epoch 410  val MSE 2.260746e-04
+    epoch 420  val MSE 2.197143e-04
+    epoch 430  val MSE 2.168237e-04
+    epoch 440  val MSE 2.095149e-04
+    epoch 450  val MSE 2.048214e-04
+    epoch 460  val MSE 2.010241e-04
+    epoch 470  val MSE 1.963650e-04
+    epoch 480  val MSE 1.921296e-04
+    epoch 490  val MSE 1.890209e-04
+    epoch 500  val MSE 1.845220e-04
+    epoch 510  val MSE 1.805568e-04
+    epoch 520  val MSE 1.770527e-04
+    epoch 530  val MSE 1.737866e-04
+    epoch 540  val MSE 1.702498e-04
+    epoch 550  val MSE 1.674472e-04
+    epoch 560  val MSE 1.646224e-04
+    epoch 570  val MSE 1.621546e-04
+    epoch 580  val MSE 1.594760e-04
+    epoch 590  val MSE 1.556483e-04
+    epoch 600  val MSE 1.535923e-04
+    epoch 610  val MSE 1.510870e-04
+    epoch 620  val MSE 1.487495e-04
+    epoch 630  val MSE 1.463304e-04
+    epoch 640  val MSE 1.445135e-04
+    epoch 650  val MSE 1.422289e-04
+    epoch 660  val MSE 1.401887e-04
+    epoch 670  val MSE 1.377227e-04
+    epoch 680  val MSE 1.368821e-04
+    epoch 690  val MSE 1.337418e-04
+    epoch 700  val MSE 1.315668e-04
+    epoch 710  val MSE 1.309025e-04
+    epoch 720  val MSE 1.285818e-04
+    epoch 730  val MSE 1.264648e-04
+    epoch 740  val MSE 1.249900e-04
+    epoch 750  val MSE 1.229735e-04
+    epoch 760  val MSE 1.214075e-04
+    epoch 770  val MSE 1.201140e-04
+    epoch 780  val MSE 1.183189e-04
+    epoch 790  val MSE 1.172879e-04
+    epoch 800  val MSE 1.157930e-04
+    epoch 810  val MSE 1.138440e-04
+    epoch 820  val MSE 1.125608e-04
+    epoch 830  val MSE 1.113607e-04
+    epoch 840  val MSE 1.097867e-04
+    epoch 850  val MSE 1.086220e-04
+    epoch 860  val MSE 1.076692e-04
+    epoch 870  val MSE 1.060236e-04
+    epoch 880  val MSE 1.046058e-04
+    epoch 890  val MSE 1.052961e-04
+    epoch 900  val MSE 1.022512e-04
+    epoch 910  val MSE 1.014689e-04
+    epoch 920  val MSE 1.004227e-04
+    epoch 930  val MSE 9.955485e-05
+    epoch 940  val MSE 9.804323e-05
+    epoch 950  val MSE 9.731953e-05
+    epoch 960  val MSE 9.596871e-05
+
+evaluating matched-budget allocation on held-out graphs...
+
+--- coupled (held-out graphs) ---
+    uniform    mean loss 0.019010   vs uniform +0.0000
+    curvature  mean loss 0.425836   vs uniform -21.4006
+    pred       mean loss 0.005770   vs uniform +0.6965
+    shuffled   mean loss 0.063530   vs uniform -2.3419
+    oracle     mean loss 0.000000   vs uniform +1.0000
+--- decoupled ---
+    uniform    mean loss 0.054212   vs uniform +0.0000
+    pred       mean loss 0.060910   vs uniform -0.1236
+    oracle     mean loss 0.001034   vs uniform +0.9809
+
+--- harness gates ---
+    H1  PASS
+    H2  PASS   (worst spread 0.11% of budget)
+    H3  PASS
+    H4  PASS
+    H5  PASS
+
+======================================================================
+REGISTERED PREDICTIONS
+======================================================================
+P0 anti-vacuity   PASS  oracle +1.0000 (>+0.10), shuffled -2.3419 (<=+0.02)
+P1 (WEAK)         PASS  eta MSE 9.5969e-05 vs global-mean 3.7117e-03
+     ^ this is the test the draft proposed. v1 already passed its
+       analogue (rho=+0.1480 after note054's tie fix; +0.117 before) and still lost the allocation.
+P2 THE TEST       PASS  pred vs uniform +0.6965 (bar >+0.10)
+P3 null decoupled FAIL  -0.1236 (bar |.|<0.02)
+
+   v1 curvature arm, same harness: -21.4006
+   leakage diagnostic -- WITH region one-hot: 7.6243e-05 vs 9.5969e-05 without
+   (a large gap means region encodes the label; that is why it is
+    excluded from Z, not why it is a finding)
+
+P4 UNRUN: Ollivier-Ricci, and a non-synthetic graph family.
