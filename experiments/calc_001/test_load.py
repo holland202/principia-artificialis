@@ -41,6 +41,17 @@ FILES = {  # name -> (the bytes, or None for no file; the exit)
     "notext.jsonl": (text(dict(ROW, tries=[{"tokens": 9, "finished": True}] * 2)), 2),
     "nulltext.jsonl": (text(dict(ROW, tries=[dict(TRY, text=None)] * 2)), 2),
     "tokens.jsonl": (text(dict(ROW, tries=[dict(TRY, tokens="many")] * 2)), 2),
+    # readable, but no valid record (found by ChatGPT, pa-sway/chatgpt/006). One bad try among good ones is enough
+    "finishedword.jsonl": (text(dict(ROW, tries=[TRY, dict(TRY, finished="false")])), 2),
+    "finishedone.jsonl": (text(dict(ROW, tries=[TRY, dict(TRY, finished=1)])), 2),
+    "finishednull.jsonl": (text(dict(ROW, tries=[TRY, dict(TRY, finished=None)])), 2),
+    "tokensnegative.jsonl": (text(dict(ROW, tries=[TRY, dict(TRY, tokens=-9)])), 2),
+    "tokensfraction.jsonl": (text(dict(ROW, tries=[TRY, dict(TRY, tokens=9.5)])), 2),
+    "tokenstrue.jsonl": (text(dict(ROW, tries=[TRY, dict(TRY, tokens=True)])), 2),
+    "unfinishednotext.jsonl": (text(dict(ROW, tries=[TRY, dict(TRY, finished=False, text=None)])), 2),
+    "keynumber.jsonl": (text(dict(ROW, key=4)), 2),
+    "unfinished.jsonl": (text(dict(ROW, tries=[TRY, dict(TRY, finished=False)])), 0),
+    "tokenszero.jsonl": (text(dict(ROW, tries=[TRY, dict(TRY, tokens=0)])), 0),
 }
 
 

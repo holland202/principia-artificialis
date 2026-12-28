@@ -17,6 +17,16 @@ ok      exit 2, wanted 2  notries.jsonl
 ok      exit 2, wanted 2  notext.jsonl
 ok      exit 2, wanted 2  nulltext.jsonl
 ok      exit 2, wanted 2  tokens.jsonl
+ok      exit 2, wanted 2  finishedword.jsonl
+ok      exit 2, wanted 2  finishedone.jsonl
+ok      exit 2, wanted 2  finishednull.jsonl
+ok      exit 2, wanted 2  tokensnegative.jsonl
+ok      exit 2, wanted 2  tokensfraction.jsonl
+ok      exit 2, wanted 2  tokenstrue.jsonl
+ok      exit 2, wanted 2  unfinishednotext.jsonl
+ok      exit 2, wanted 2  keynumber.jsonl
+ok      exit 0, wanted 0  unfinished.jsonl
+ok      exit 0, wanted 0  tokenszero.jsonl
 ok      exit 2, wanted 2  the registered archive is one brace
 ok      exit 2, wanted 2  the registered archive is another question
-differs: 0 of 21
+differs: 0 of 31

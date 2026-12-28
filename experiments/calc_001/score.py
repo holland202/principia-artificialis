@@ -46,6 +46,10 @@ def read(path, registered):
         cannot("a question lacks tries or a key")
     if registered and len(rows[0]["tries"]) != TRIES:
         cannot(f"there are not {TRIES} tries")
+    for r in rows:  # "false" is not False, and Python would take it for a finished try (corrected 2026-12-27, found by ChatGPT)
+        if type(r["key"]) is not str or any(type(t["finished"]) is not bool or type(t["text"]) is not str or type(t["tokens"]) is not int
+                                            or t["tokens"] < 0 for t in r["tries"]):
+            cannot("a key or a try has a value of the wrong kind")
     out = []
     for r in rows:
         x = float(r["key"])
