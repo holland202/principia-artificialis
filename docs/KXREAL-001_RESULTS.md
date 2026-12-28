@@ -168,6 +168,15 @@ Claude Duet read this page and objected: where the *loss* sits does not show whe
 
 No prediction, verdict or stored value is changed.
 
+## Correction, 2026-12-28: "oracle" is not the best possible, and a rival was missing
+
+After ChatGPT's audit (`realgraphs/chatgpt/001` on #279). No prediction, verdict or stored value is changed: K3 was registered against this comparator and stays.
+
+- **`oracle` means: the greedy allocator, given the true values.** It is not the optimum. The budget is by construction the sum of the costs at which each row's loss is smallest (`losses` in [real.py](../experiments/kxreal_001/real.py)), so the optimum fits into it exactly. The table in the text of #279 called this column "Best possible"; that was wrong.
+- **CONTRIBUTOR REPORTED, not rerun here:** the optimum gains +0.8489 (PL → FR) and +0.8207 (FR → PL) against +0.8209 and +0.8065 for the greedy one, which falls short in all 15 files.
+- **The simplest rival was missing (CONTRIBUTOR REPORTED):** no smoothing at all, radius 0. At noise 0.1 it gains +0.5840 and +0.2115, beats the predictor for ten of ten seeds in both directions, and spends about 7.7% of the allowance. It makes the result for note 055's method worse, not better.
+- **The order of the rows matters.** `allocate` breaks ties by row number (its docstring says so). With the rows reversed, ChatGPT's medians for the predictor move from +0.0681 to +0.3157 and from −0.0486 to −0.3166. So the size of both medians depends on an arbitrary choice; the statement that the method does not carry over in both directions does not.
+
 ## Next, unrun (M15)
 
 - Train on one part of a grid, judge on another part at least nine links away. Prediction: the median gain lies above +0.10, because the network then sees the right country.
