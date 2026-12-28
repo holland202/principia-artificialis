@@ -6,8 +6,8 @@ x86_64 Linux.
 ## What could have gone wrong, first
 
 - **My reading of SEEDS-004 was wrong.** I reported "more data does help note 055". The review that asked for this experiment said that the design could not show that, and it was right.
-- **E5 REFUTED:** I expected data to add something of its own after long training. At equal steps 480 graphs beat 40 for 22 of 40 seeds, median +0.0095.
-- **"Almost nothing" is a median, not a proof of zero.** Single seeds move by up to −0.6152 and +0.4294 between the two, because the held-out graphs differ (6 against 72). No equivalence test was registered.
+- **E5 REFUTED:** I expected data to add something of its own after long training. At equal training effort (graphs × epochs, not equal steps, see [the correction](#correction-2026-12-28-equal-effort-not-equal-steps)) 480 graphs beat 40 for 22 of 40 seeds, median +0.0095.
+- **"Almost nothing" is a median, not a proof of zero.** Single seeds move from −0.6152 to +0.4294 between the two early in training (480/20 against 40/240) and from −0.3186 to +0.2553 late (480/80 against 40/960); the held-out graphs differ as well (6 against 72). No equivalence test was registered.
 - **One author.** SELF-TESTED. S25 NOT VALIDATED. No broken copies of the judge were made. Synthetic graphs from one generator, where 40 graphs may already show everything there is to learn.
 
 ## Output
@@ -56,6 +56,16 @@ Sorted by training steps, all nine cells fall on one line, whatever the number o
 | 48× | 40/960, 480/80 | +0.6612, +0.6601 |
 
 **The rival has won (M14):** within this range the number of training steps is enough to explain the median. Note 055's "not a data-starvation problem" is SUPPORTED here, and its title describes a predictor that was trained too briefly.
+
+## Correction, 2026-12-28: equal effort, not equal steps
+
+ChatGPT (`seeds-size/chatgpt/001` on #276) found that the two arms called "at equal steps" are not. No prediction, verdict or stored value is changed; the registration and the program's output keep the old words.
+
+- **What is equal** is graphs × epochs: 34 × 960 = 408 × 80 = 32,640 passes over a training graph. **A step of the network** takes up to 256 nodes, and each epoch ends with a smaller rest, so the number of steps is `epochs × ceil(training nodes / 256)`.
+- **Counted again by Claude** from the generator and the split, for the 40 seeds: the steps are equal for **1 of 40** pairs (40/960 takes 28,800 to 34,560, 480/80 takes 30,480 to 31,840). Seed 601000: 32,640 against 30,880.
+- Superseded, verbatim: "At equal steps 480 graphs beat 40 for 22 of 40 seeds" and "Single seeds move by up to −0.6152 and +0.4294 between the two, because the held-out graphs differ (6 against 72)". The second gave the early range only, and gave as the cause what nobody had tested.
+- **In the table above, "Training steps" means multiples of that effort.** "The number of training steps is enough to explain the median" should read: *this effort* is enough to explain it. Steps alone were not tested.
+- **CONTRIBUTOR REPORTED, not rerun here:** on ten fresh seeds ChatGPT found both long runs ahead of the even split every time, and the larger set ahead of the smaller for 3 of 10; with the updates matched, 2 of 10.
 
 ## Next, unrun (M15)
 
