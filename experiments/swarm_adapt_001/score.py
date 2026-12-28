@@ -4,14 +4,18 @@ Registration: docs/SWARM-ADAPT-001_PREREG.md, by ChatGPT. The settings of both p
   python experiments/swarm_adapt_001/score.py results/swarm_adapt_001/registered
 
 Exit 0: the evidence is valid, whatever the verdicts are (REFUTED is a result). Exit 1: it is not valid, and nothing is judged.
+It cannot walk, so by itself it cannot tell a wrong number of finds from a right one. That is why it only takes the four files of the registered run (PINNED),
+and why verify.py walks everything again and is the front door. Both were added after ChatGPT's audit (note swarm/chatgpt/012); the bars are untouched.
 Four readings of the wording were posted on #322 before this was built: note swarm/claude/015."""
-import csv, gzip, hashlib, json, sys
+import csv, gzip, hashlib, json, struct, sys, zlib
 from fractions import Fraction
 from math import sqrt
 from pathlib import Path
 from random import Random
 
 PREREG = 'b036d824b8d765f730bf7686ea0e6a7e56a820d80f3080df6bbd8b43a8256041'
+PINNED = {'raw_a.csv': '49be21f03afe7e75644eb3d7fc460ba77e9306fa0661881feca2c2461416b776', 'raw_b.csv': '680cdf9111b136082ad779074c093c5991ad02734d17a8f42b9ec67346103793',      # the packed ones: SHA-256 of what
+          'maps.jsonl.gz': 'e2c0d7c77907ecdb23f1c8bcaf4c45fc4beed6d07938b6c2d7c6e91da0f6aa5a', 'prefix.jsonl.gz': '90256374ca9c30a721d56804cd0a34a7adc9e55abe32ba8c9953c0abd43f6821'}   # is inside
 MAPS, FIRST, SHUFFLE = 1024, {'A': 2_000_000, 'B': 2_100_000}, 3_100_000
 SETTING = ['side', 'walkers', 'ticks', 'targets', 'clumps', 'width', 'slips']
 HEAD_A = ['field', 'map', *SETTING, 'map_sha', 'input_sha', 'visits_found', 'visits_visits', 'visits_calls', 'call_found', 'call_visits', 'call_calls']
@@ -45,6 +49,18 @@ def load(folder):
     return d
 
 short = lambda text: hashlib.sha256(text.encode()).hexdigest()[:16]
+
+def content(path): data = Path(path).read_bytes(); return gzip.decompress(data) if str(path).endswith('.gz') else data
+def bound(folder, pins):
+    for name, want in pins.items(): must(hashlib.sha256(content(Path(folder) / name)).hexdigest() == want, f'{name}: not the file of the registered run')
+
+def given(s, targets, number):
+    """One digest of everything the walkers of this map are given: the map, the lots from Random(10,000 + m), the slips from Random(20,000 + m)."""
+    many, r, mask, slips = s['ticks'] * s['walkers'], Random(10_000 + number), bytearray(s['side'] ** 2), b''
+    for c in targets: mask[c] = 1
+    lots = struct.pack(f'<{many}d', *[r.random() for _ in range(many)])
+    if s['slips']: r = Random(20_000 + number); slips = bytes([1 + int(3 * way) if 100 * u < s['slips'] else 0 for u, way in [(r.random(), r.random()) for _ in range(many)]])
+    return hashlib.sha256(bytes(mask) + lots + slips).hexdigest()[:16]
 
 def draw(n, targets, clumps, width, number):
     """The map the registration asks for, made here a second time."""
@@ -89,14 +105,14 @@ def first_part(s, targets, p, who):
 
 def same_setting(row, s, clustered, who): must([row[x] for x in SETTING] == [0 if x in ('clumps', 'width') and not clustered else s[x] for x in SETTING], f'{who}: another setting than registered')
 
-def check_a(row, s, m):
-    who, U = f"{row['field']} map {row['map']}", s['targets']; same_setting(row, s, True, who); must(row['map_sha'] == m['sha'], f'{who}: not walked on this map')
+def check_a(row, s, m, targets):
+    who, U = f"{row['field']} map {row['map']}", s['targets']; same_setting(row, s, True, who); must(row['map_sha'] == m['sha'], f'{who}: not walked on this map'); must(row['input_sha'] == given(s, targets, row['map']), f'{who}: the walkers were given something else')
     must(all(0 <= row[f'{x}_found'] <= U for x in ('visits', 'call')), f'{who}: an impossible number of finds'); must(row['visits_visits'] == row['call_visits'] == s['walkers'] * s['ticks'], f'{who}: not every visit is counted')
     must(row['visits_calls'] == 0 and 0 <= row['call_calls'] <= row['call_found'], f'{who}: an impossible number of calls')
 
 def check_b(row, s, m, targets, p):
     who, U, k, T = f"{row['pair']} {row['layout']} map {row['map']}", s['targets'], s['walkers'], s['ticks']; same_setting(row, s, row['layout'] == 'clustered', who); must(row['turn'] == s['turn'], f'{who}: another turn than registered')
-    must(row['map_sha'] == m['sha'], f'{who}: not walked on this map'); must(row['prefix_sha'] == p['sha'], f'{who}: the first part belongs to another row')
+    must(row['map_sha'] == m['sha'], f'{who}: not walked on this map'); must(row['input_sha'] == given(s, targets, row['map']), f'{who}: the walkers were given something else'); must(row['prefix_sha'] == p['sha'], f'{who}: the first part belongs to another row')
     must(0 <= row['H'] <= row['V'] and 0 <= row['J'] <= row['E'], f'{who}: impossible counts at the turn'); V, H, E, J, cells = first_part(s, targets, p, who); must((row['V'], row['H'], row['E'], row['J']) == (V, H, E, J), f"{who}: counts at the turn are {V}, {H}, {E}, {J}, not {row['V']}, {row['H']}, {row['E']}, {row['J']}")
     must(row['cue'] in (0, 1) and bool(row['cue']) == turns(V, H, E, J), f'{who}: the cue decided against its own rule')
     must(all(H * (x != 'call') <= row[f'{x}_found'] <= U for x in ('plan', 'call', 'delayed')), f'{who}: an impossible number of finds')
@@ -121,7 +137,7 @@ def gate(d, A, B, maps=MAPS, first=FIRST):
     for (x, y), ids in want.items():
         s = A.get(x) or B[x]; must(len({frozenset(c for g in M[x, y, m]['parts'] for c in g) for m in ids}) == maps, f'{x} {y}: the same map twice'); T = {m: check_map(s, M[x, y, m], y == 'clustered') for m in ids}
         out[x, y] = [(a if x in A else b)[x, y, m] for m in ids]
-        for m in ids: check_a(a[x, y, m], s, M[x, y, m]) if x in A else check_b(b[x, y, m], s, M[x, y, m], T[m], P[x, y, m])
+        for m in ids: check_a(a[x, y, m], s, M[x, y, m], T[m]) if x in A else check_b(b[x, y, m], s, M[x, y, m], T[m], P[x, y, m])
         arms = ('visits', 'call') if x in A else ('plan', 'call', 'delayed')
         for i, u in enumerate(arms):
             for v in arms[i + 1:]: must(any(r[f'{u}_found'] != r[f'{v}_found'] for r in out[x, y]), f'{x} {y}: {u} and {v} are the same arm')
@@ -174,12 +190,15 @@ def judge(out, A, B):
                     ('B-P4', 'no more than 1 point to gain on clumps in the crowd'), ('B-C', f'at least half a point over random turns in three of four pairs: {beats}'), ('B-D', 'turns on at least 20% more clumped than scattered maps in two of B1 to B3, and on at most 10% of any scattered ones')): print(f'  {q:5s} {word(v[q]):8s} {text}')
     print(f"  more than 1 point lost in the crowd: {', '.join(harm) or 'no'}\n  Registered decision: {'a follow-up is worth registering' if v['FOLLOW-UP'] else 'no follow-up, the switch stays as it is'}"); return v
 
-def main(folder, tables=None, maps=MAPS, first=FIRST):
+BROKEN = (Bad, OSError, EOFError, zlib.error, KeyError, ValueError, TypeError)
+def fail(x): print(f'GATE: FAIL {type(x).__name__ + ": " if not isinstance(x, Bad) else ""}{x}'); return 1
+
+def main(folder, tables=None, maps=MAPS, first=FIRST, pins=PINNED):
     try:
         if tables is None:
             text = (Path(__file__).resolve().parents[2] / 'docs/SWARM-ADAPT-001_PREREG.md').read_bytes(); must(hashlib.sha256(text).hexdigest() == PREREG, 'the registration was changed'); tables = registered(text.decode())
-        A, B = tables; out = gate(load(folder), A, B, maps, first)
-    except (Bad, OSError, KeyError, ValueError, TypeError, EOFError) as x: print(f'GATE: FAIL {type(x).__name__ + ": " if not isinstance(x, Bad) else ""}{x}'); return 1
+        A, B = tables; out = gate(load(folder), A, B, maps, first); bound(folder, pins)
+    except BROKEN as x: return fail(x)
     print(f'GATE: PASS. {len(A)} fields and {len(B)} pairs with two layouts, {maps} maps each. Every map is there once and was drawn again here from its number, every first part was walked again')
     v = judge(out, A, B); print(f"\nVERDICTS  held: {' '.join(k for k, x in v.items() if x and k != 'FOLLOW-UP') or 'none'}   refuted: {' '.join(k for k, x in v.items() if not x and k != 'FOLLOW-UP') or 'none'}"); return 0
 

@@ -7,6 +7,7 @@ on:
       - 'experiments/swarm_plan_001/run.py'
       - 'experiments/swarm_001/pilot.py'
       - 'results/swarm_adapt_001/registered/**'
+      - 'docs/SWARM-ADAPT-001_RESULTS.md'
       - 'docs/SWARM-ADAPT-001_PREREG.md'
       - '.github/workflows/swarm-adapt-001.yml'
   workflow_dispatch:
@@ -31,19 +32,14 @@ jobs:
       - name: The tests
         working-directory: experiments/swarm_adapt_001
         run: python -B -m unittest -v test_score
-      - name: The stored evidence gives the stored verdicts, word for word
+      - name: The front door, walks everything again, compares the stored files, then the stored verdicts word for word
         run: |
-          code=0; python -B experiments/swarm_adapt_001/score.py $STORED > "$RUNNER_TEMP/score.txt" || code=$?
-          echo "exit code $code" >> "$RUNNER_TEMP/score.txt"; diff "$RUNNER_TEMP/score.txt" $STORED/score.txt && cat "$RUNNER_TEMP/score.txt"
-      - name: One row missing is refused
-        run: |
-          mkdir "$RUNNER_TEMP/bad"; cp $STORED/*.csv $STORED/*.gz "$RUNNER_TEMP/bad/"; sed -i '$d' "$RUNNER_TEMP/bad/raw_a.csv"
-          code=0; python -B experiments/swarm_adapt_001/score.py "$RUNNER_TEMP/bad" > "$RUNNER_TEMP/bad.txt" || code=$?
-          cat "$RUNNER_TEMP/bad.txt"; test "$code" -eq 1; grep -q '^GATE: FAIL raw_a.csv: .*is missing' "$RUNNER_TEMP/bad.txt"
-      - name: The whole run again gives the same four files
-        run: |
-          python -B experiments/swarm_adapt_001/panels.py "$RUNNER_TEMP/again" | tee "$RUNNER_TEMP/run.txt"
-          diff <(grep '^out' "$RUNNER_TEMP/run.txt") <(grep '^out' $STORED/run.txt) && echo "the same four files"
-      - name: Every check of the gate is missed when it is gone
+          python -B experiments/swarm_adapt_001/verify.py $STORED > "$RUNNER_TEMP/door.txt" || { cat "$RUNNER_TEMP/door.txt"; exit 1; }
+          cat "$RUNNER_TEMP/door.txt"; (tail -n +2 "$RUNNER_TEMP/door.txt"; echo "exit code 0") | diff - $STORED/score.txt
+      - name: Damaged copies are refused by the scorer
+        run: python -B experiments/swarm_adapt_001/damaged_copies.py
+      - name: Wrong finds are refused by walking
+        run: python -B experiments/swarm_adapt_001/damaged_copies.py --door
+      - name: A check that is taken out is noticed
         working-directory: experiments/swarm_adapt_001
         run: python -B gate_copies.py

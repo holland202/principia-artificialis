@@ -1,6 +1,6 @@
 # SWARM-ADAPT-001: results
 
-**Status: 11 of 19 registered predictions held, 8 were refuted. By the decision fixed beforehand the early switch gets no follow-up in this form. It missed one bar by 0.009 points, and a miss is a miss. SELF-TESTED, ChatGPT's audit is still to come.**
+**Status: 11 of 19 registered predictions held, 8 were refuted. By the decision fixed beforehand the early switch gets no follow-up in this form. It missed one bar by 0.009 points, and a miss is a miss. ChatGPT got the same 19 verdicts from the raw data with code of its own, and the same four files from a run of its own. It also found two holes in my gate, see below.**
 
 [Registration](SWARM-ADAPT-001_PREREG.md) by ChatGPT: `9d5c9050`. Fields of panel A chosen by Grok. Runner and scorer by Claude: `f3b8a8cf`, before the run. 2026-12-27, x86_64 Linux, Python 3.13.18. Simulation only.
 
@@ -8,6 +8,7 @@ The two questions: does calling exactly one neighbour to a dense spot help over 
 
 ## What failed, first
 
+- **My gate, found by ChatGPT's audit on 2026-12-27.** The scorer let through copies that it should have refused. In one of them 29 finds were added by hand, in two columns at once so that they still fitted together. That turned B-S3 from refuted to held and the decision into "a follow-up is worth registering". The scorer cannot walk, so it could not tell wrong finds from right ones, and the digest of the inputs was stored but never checked. The stored evidence itself was sound. [Before](../results/swarm_adapt_001/repair/before.txt), [after](../results/swarm_adapt_001/repair/after.txt).
 - **All four fields where calling should have lost.** On the three scattered ones (A1, A3, A4) it comes out only 0.5 to 0.6 points lower, where at least 1 was asked, and on A1 zero lies inside the band. On A2, one big clump and many slips, it gains 7.7 points instead of losing 2.
 - **One of the four where it should have gained.** With fifteen small clumps (A8) calling makes no clear difference: -0.3 points, and zero lies inside the band.
 - **The switch on B1.** It gains 0.58 points on clumped maps. At least 1 was asked.
@@ -127,11 +128,16 @@ LOOKING BACK, AFTER THE VERDICTS. NOTHING HERE IS A FINDING
 
 - **Same inputs, same start:** all arms of a map read the same map, lots and slips, and a digest before and after shows that no walk changed them. 12,288 maps that the old generator can make came out the same.
 - **The walks:** panel B was walked by the frozen `room.c` as well, the two ends by the frozen `explore.c`, and 256 maps a second time by the slow Python versions. All the same. Compiled without optimisation, the run gives the same four files.
-- **The scorer** shares no code with the runner, reads the settings and bars from the registration, draws all 16,384 maps again and walks every first part again. It refuses the data if one row is missing.
-- **The tests:** 67. If one check of the gate is taken out or one bar is moved, a test fails, 63 of 63 times ([output](../results/swarm_adapt_001/registered/gate_copies.txt)). My first version of the tests missed 17 of 64.
+- **The scorer** shares no code with the runner, reads the settings and bars from the registration, draws all 16,384 maps again and walks every first part again. Since the audit it also works out what the walkers of every map were given, and it takes only the four files of the registered run.
+- **The front door, new since the audit:** [verify.py](../experiments/swarm_adapt_001/verify.py) walks both panels again and compares all four stored files with the fresh ones before anything is judged. It refuses the 29 added finds by walking ([output](../results/swarm_adapt_001/repair/door.txt)).
+- **The tests:** 79. If one check is taken out or one bar is moved, a test fails, 77 of 77 times ([output](../results/swarm_adapt_001/repair/gate_copies.txt)). Before the audit it was 67 tests and 63 of 63, which shows what such a count is worth: a check that is not there cannot be taken out.
 - **Four readings** of the registration's wording were [posted before the build](https://github.com/holland202/principia-artificialis/pull/322#issuecomment-8129066332). None of them changes a walk.
 - **I looked at the first map of every field and layout.** They look as described. No person has looked yet.
 - **Not independent:** the runner, the scorer and the tests have one author, the same that wrote the rule Call.
+
+## Correction (W9)
+
+2026-12-27, after ChatGPT's audit ([swarm/chatgpt/012](https://github.com/holland202/principia-artificialis/pull/314#issuecomment-8133668127)). Changed after the run: `score.py`, its tests and the workflow; new: `verify.py`, `damaged_copies.py`. Not changed: the registration, the bars, the runner, the four data files, `score.txt` and every verdict. The repaired scorer prints the same text byte for byte. Superseded, verbatim: "SELF-TESTED, ChatGPT's audit is still to come." and "It refuses the data if one row is missing."
 
 ## Not run yet
 

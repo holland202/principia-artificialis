@@ -1,0 +1,9 @@
+as it should  exit code 0  untouched
+              FRONT DOOR: both panels walked again, all four stored files are what the frozen programs give
+as it should  exit code 1  29 finds added where the cue turned on scattered B3, in both columns (ChatGPT)
+              GATE: FAIL raw_b.csv: from line 4107 on not what the programs give (8193 lines stored, 8193 fresh)
+as it should  exit code 1  one find more in panel A
+              GATE: FAIL raw_a.csv: from line 2 on not what the programs give (8193 lines stored, 8193 fresh)
+as it should  exit code 1  one call more in panel B
+              GATE: FAIL raw_b.csv: from line 2 on not what the programs give (8193 lines stored, 8193 fresh)
+exit code 0

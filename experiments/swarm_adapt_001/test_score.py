@@ -3,10 +3,10 @@
   python -B -m unittest -v test_score        in this folder; numpy and a C compiler
 
 The example is walked on small fields that are in neither panel, with other map numbers. These are open checks of the instrument, by its author. No blind cases."""
-import contextlib, copy, io, json, tempfile, unittest, unittest.mock
+import contextlib, copy, csv, gzip, hashlib, io, json, shutil, tempfile, unittest, unittest.mock
 from fractions import Fraction as F
 from pathlib import Path
-import panels, score
+import panels, score, verify
 
 A = {'A1': (20, 3, 40, 10, 0, 0, 0), 'A2': (24, 4, 48, 23, 4, 5, 10)}
 B = {'B1': (22, 4, 40, 20, 2, 5, 10, 5), 'B2': (24, 6, 48, 24, 3, 7, 0, 6), 'B3': (20, 3, 40, 15, 3, 5, 5, 5), 'B4': (20, 8, 24, 16, 2, 7, 0, 3)}
@@ -14,8 +14,8 @@ FIRST, MAPS = {'A': 7_000_000, 'B': 7_100_000}, 6
 TA = {x: dict(zip(score.SETTING, s), guess=F(1), sign=1) for x, s in A.items()}; TB = {x: dict(zip([*score.SETTING, 'turn'], s)) for x, s in B.items()}
 
 def setUpModule():
-    global folder, intact
-    folder = Path(tempfile.mkdtemp()); panels.make(folder, A, B, MAPS, FIRST, 2); intact = score.load(folder)
+    global folder, intact, pins
+    folder = Path(tempfile.mkdtemp()); panels.make(folder, A, B, MAPS, FIRST, 2); intact = score.load(folder); pins = {x: hashlib.sha256(score.content(folder / x)).hexdigest() for x in score.PINNED}
 
 def quiet(f, *a):
     out = io.StringIO()
@@ -39,12 +39,12 @@ class Gate(unittest.TestCase):
 
     def test_intact(self): self.assertEqual(len(score.gate(self.d, TA, TB, MAPS, FIRST)), 2 + 8)
     def test_exit_codes(self):
-        self.assertEqual(quiet(score.main, folder, (TA, TB), MAPS, FIRST)[0], 0)
+        self.assertEqual(quiet(score.main, folder, (TA, TB), MAPS, FIRST, pins)[0], 0)
         bad = Path(tempfile.mkdtemp())
         for x in folder.iterdir(): (bad / x.name).write_bytes(x.read_bytes())
-        lines = (bad / 'raw_b.csv').read_text().splitlines(); (bad / 'raw_b.csv').write_text('\n'.join(lines[:-1]) + '\n'); code, said = quiet(score.main, bad, (TA, TB), MAPS, FIRST)
+        lines = (bad / 'raw_b.csv').read_text().splitlines(); (bad / 'raw_b.csv').write_text('\n'.join(lines[:-1]) + '\n'); code, said = quiet(score.main, bad, (TA, TB), MAPS, FIRST, pins)
         self.assertEqual(code, 1); self.assertIn('is missing', said); self.assertNotIn('PANEL', said)
-        (bad / 'raw_b.csv').unlink(); self.assertEqual(quiet(score.main, bad, (TA, TB), MAPS, FIRST)[0], 1)
+        (bad / 'raw_b.csv').unlink(); self.assertEqual(quiet(score.main, bad, (TA, TB), MAPS, FIRST, pins)[0], 1)
     def test_column_twice(self):
         bad = Path(tempfile.mkdtemp())
         for x in folder.iterdir(): (bad / x.name).write_bytes(x.read_bytes())
@@ -94,6 +94,9 @@ class Gate(unittest.TestCase):
         with self.assertRaisesRegex(score.Bad, 'eight fields'): score.registered(text.replace('| A3 |', '| Q3 |'))
         with self.assertRaisesRegex(score.Bad, 'cannot read'): score.registered(text.replace('≤ −1 |', '≤ −2 |', 1))
         with unittest.mock.patch.object(score, 'PREREG', '0' * 64): code, said = quiet(score.main, folder); self.assertEqual(code, 1); self.assertIn('the registration was changed', said)
+    def test_given(self):
+        for part in 'ab':
+            with self.subTest(part): self.setUp(); self.d[part][0]['input_sha'] = '0' * 16; self.refused('were given something else')
     def test_setting(self): self.d['b'][0]['slips'] = 3; self.refused('another setting')
     def test_turn(self): self.d['b'][0]['turn'] += 1; self.refused('another turn')
     def test_counts(self):
@@ -117,13 +120,62 @@ class Gate(unittest.TestCase):
     def test_start_cell(self): self.first(lambda p: p.update(centre=1 - p['centre'])); self.refused('start cell')
     def test_layouts_walked_differently(self): self.first(lambda p: p.update(headed=str((int(p['headed'][0]) + 1) % 4) + p['headed'][1:])); self.refused('differently on the two layouts')
 
+def damaged(name, change):
+    """A copy of the example with one file changed."""
+    bad = Path(tempfile.mkdtemp()) / 'copy'; shutil.copytree(folder, bad); (bad / name).write_bytes(change((bad / name).read_bytes())); return bad
+def more_finds(data):
+    """One find more in a branch and in the cue arm that took it: everything still fits together."""
+    rows = list(csv.DictReader(io.StringIO(data.decode()))); r = next(r for r in rows if int(r['plan_found']) < int(r['targets']) and r['cue'] == '0'); r['plan_found'] = r['cue_found'] = str(int(r['plan_found']) + 1)
+    out = io.StringIO(); w = csv.DictWriter(out, list(rows[0]), lineterminator='\n'); w.writeheader(); w.writerows(rows); return out.getvalue().encode()
+def unpacked(change): return lambda data: gzip.compress(change(gzip.decompress(data)))
+
+class Evidence(unittest.TestCase):
+    """ChatGPT's audit: numbers that fit together are not yet the numbers of the run."""
+    def refusal(self, f, *a):
+        """Refusing means saying so and returning 1. A crash is not a refusal."""
+        try: return quiet(f, *a)
+        except Exception as x: self.fail(f'{type(x).__name__} got out')
+    judge = staticmethod(lambda f: score.main(f, (TA, TB), MAPS, FIRST, pins)); walk = staticmethod(lambda f: panels.make(f, A, B, MAPS, FIRST, 2))
+    def test_the_gate_alone_cannot_see_it(self): self.assertEqual(len(score.gate(score.load(damaged('raw_b.csv', more_finds)), TA, TB, MAPS, FIRST)), 10)
+    def test_scorer_takes_only_its_files(self):
+        for name, change in (('raw_b.csv', more_finds), ('maps.jsonl.gz', unpacked(lambda x: x[:-1])), ('prefix.jsonl.gz', unpacked(lambda x: x + b'\n'))):
+            with self.subTest(name): code, said = quiet(self.judge, damaged(name, change)); self.assertEqual(code, 1); self.assertNotIn('PANEL', said); self.assertIn('GATE: FAIL', said)
+        code, said = quiet(self.judge, damaged('raw_b.csv', more_finds)); self.assertIn('raw_b.csv: not the file of the registered run', said)
+    def test_scorer_knows_its_files_by_itself(self): code, said = quiet(score.main, folder, (TA, TB), MAPS, FIRST); self.assertEqual(code, 1); self.assertIn('not the file of the registered run', said)
+    def test_packed_again_is_the_same(self): self.assertEqual(quiet(self.judge, damaged('maps.jsonl.gz', lambda x: gzip.compress(gzip.decompress(x), 1)))[0], 0)
+    def test_broken_packing(self):
+        for spot in range(12, 200, 7):
+            def flip(x): x = bytearray(x); x[spot] ^= 255; return bytes(x)
+            code, said = self.refusal(self.judge, damaged('maps.jsonl.gz', flip)); self.assertEqual(code, 1); self.assertIn('GATE: FAIL', said)
+    def door(self, stored, told=True):
+        with unittest.mock.patch.object(verify, 'told') as t: got = quiet(verify.main, stored, self.walk, self.judge); self.assertEqual(t.called, told and 'not what' not in got[1]); return got
+    def test_front_door(self): code, said = self.door(folder); self.assertEqual(code, 0); self.assertIn('FRONT DOOR', said); self.assertIn('PANEL B', said)
+    def test_front_door_walks(self):
+        for name, change, line in (('raw_b.csv', more_finds, None), ('raw_a.csv', lambda x: x.replace(b'A1', b'A2', 1), 2), ('raw_a.csv', lambda x: x + b'more\n', 14), ('maps.jsonl.gz', unpacked(lambda x: x.replace(b'scattered', b'clustered', 1)), 1), ('prefix.jsonl.gz', unpacked(lambda x: x[:-9]), 48)):
+            with self.subTest(name + str(line)):
+                code, said = self.door(damaged(name, change)); self.assertEqual(code, 1); self.assertNotIn('PANEL', said); self.assertNotIn('FRONT DOOR', said); self.assertIn(f'{name}: from line {line or ""}', said); self.assertIn('not what the programs give', said)
+    def test_front_door_passes_the_verdict_on(self):
+        with unittest.mock.patch.object(verify, 'told'): self.assertEqual(quiet(verify.main, folder, self.walk, lambda f: 1)[0], 1)
+    def test_front_door_wants_the_frozen_programs(self):
+        with unittest.mock.patch.dict(panels.FROZEN, {'experiments/swarm_adapt_001/room.c': '0' * 64}): code, said = self.door(folder, told=False); self.assertEqual(code, 1); self.assertIn('room.c is not the frozen file', said)
+    def test_front_door_stops_with_the_walk(self):
+        def stop(f): raise panels.Stop('map 1: something else')
+        with unittest.mock.patch.object(verify, 'told'): code, said = self.refusal(verify.main, folder, stop, self.judge); self.assertEqual(code, 1); self.assertIn('map 1: something else', said)
+    def test_what_is_written_about_the_run(self):
+        stored = Path(verify.ROOT) / 'results/swarm_adapt_001/registered'; verify.told(stored); bad = Path(tempfile.mkdtemp())
+        for x in ('run.txt', 'score.txt'): shutil.copy(stored / x, bad)
+        verify.told(bad); text = (bad / 'run.txt').read_text(); (bad / 'run.txt').write_text(text.replace(score.PINNED['raw_b.csv'], '0' * 64))
+        with self.assertRaisesRegex(score.Bad, 'does not name this raw_b.csv'): verify.told(bad)
+        (bad / 'run.txt').write_text(text); (bad / 'score.txt').write_text((bad / 'score.txt').read_text().replace('REFUTED', 'HELD', 1))
+        with self.assertRaisesRegex(score.Bad, 'another output'): verify.told(bad)
+
 class Cue(unittest.TestCase):
     """A straight line of 12 cells with three finds in a row leaves exactly 1.5 pairs: 2 - 11 x 6 / (12 x 11). Exactly 1.5 is not more than 1.5."""
     s = dict(side=20, walkers=1, ticks=88, targets=4, clumps=0, width=0, slips=0, turn=11)
     def made(self, targets, cue):
         at, k = 10 * 20 + 10, 1; cells = [10 * 20 + (10 + q) % 20 for q in range(12)]; took = [[q, 0] for q, c in enumerate(cells) if c in targets and q]; p = dict(went='2' * 11, headed='2' * 11, took=took, at=[cells[-1]], centre=int(at in targets)); p['sha'] = score.short(json.dumps([p[z] for z in ('went', 'headed', 'took', 'at', 'centre')]))
         V, H, E, J = 12, len(took) + p['centre'], 11, sum(a in targets and b in targets for a, b in zip(cells, cells[1:])); found = 4
-        r = dict(pair='B0', layout='scattered', map=1, **{x: self.s[x] for x in score.SETTING}, turn=11, map_sha='m', prefix_sha=p['sha'], V=V, H=H, E=E, J=J, cue=cue, plan_found=found, plan_visits=0, plan_calls=0, call_found=found, call_visits=88, call_calls=0, delayed_found=found, delayed_visits=77, delayed_calls=0,
+        r = dict(pair='B0', layout='scattered', map=1, **{x: self.s[x] for x in score.SETTING}, turn=11, map_sha='m', input_sha=score.given(self.s, targets, 1), prefix_sha=p['sha'], V=V, H=H, E=E, J=J, cue=cue, plan_found=found, plan_visits=0, plan_calls=0, call_found=found, call_visits=88, call_calls=0, delayed_found=found, delayed_visits=77, delayed_calls=0,
                  cue_found=found, cue_visits=77 * cue, cue_calls=0, cue_reports=1, cue_decisions=1, report_cells=12, report_hits=H); return r, self.s, dict(sha='m'), targets, p
     def test_equality_stays(self):
         line = {10 * 20 + 12, 10 * 20 + 13, 10 * 20 + 14, 0}; r = self.made(line, 0); self.assertEqual((r[0]['V'], r[0]['H'], r[0]['E'], r[0]['J']), (12, 3, 11, 2)); self.assertEqual(F(2) - F(11 * 6, 12 * 11), F(3, 2)); score.check_b(*r)
