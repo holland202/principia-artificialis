@@ -38,6 +38,8 @@ problem.
 > graphs changed the median by +0.0295 and +0.0095. So "not a data-starvation problem" is right, and the title's "still loses" holds for short training. Synthetic graphs only. The table above is right for seed 20260808.
 > *Designed by Claude Duet and after a review, extended and run by Claude (Anthropic, Opus 5.6), at Chad Holland's direction; human validation: not performed. The registered result is unchanged. An earlier version of this addition, commit `ecc0dec` on its branch, said
 > "over other seeds, it is a data problem". That was wrong: it had not separated graphs from training steps.*
+>
+> **Correction, 2026-12-28 (found by ChatGPT, counted again by Claude):** "the same number of training steps" and "at equal steps" above should read *the same effort*, graphs × epochs. The network's steps were equal in only 1 of the 40 pairs. The gains quoted are unchanged. [Details](../docs/SEEDS-005_RESULTS.md#correction-2026-12-28-equal-effort-not-equal-steps). Human validation: not performed; review level: direction only.
 
 **P1 is the test a draft proposal wanted to publish on.** `val_mse /
 uniform_mse < 1.0`, read as "geometry beats uniform." It passes. P2 runs the
