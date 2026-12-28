@@ -1,8 +1,20 @@
 # SWARM-PLAN-002: results
 
-**Status: 10 of 10 as registered. Every check passed, and G3 was made on both fields this time. But nine of the ten were expected, and by the bar that SWARM-PLAN-001 used, G3 would have failed again on the larger field. The program that judges is not cleared, see the third review.**
+**Status: 10 of 10 as registered. Every check passed, and G3 was made on both fields this time. But nine of the ten were expected, and by the bar that SWARM-PLAN-001 used, G3 would have failed again on the larger field. The program that judges is still not cleared, but a second checker by ChatGPT gets the same result.**
 
 [Registration](SWARM-PLAN-002_PREREG.md): `96ea620`. Program `8758278`, before its first run, and changed after the run (see the two corrections). 2026-12-26, x86_64 Linux, Python 3.13.18. No deviation. Simulation only.
+
+## A second checker has judged it, 2026-12-27 (W9)
+
+The third review below asked for a second checker by another author. [It is done for its written scope](SWARM-PLAN-002-AUDIT_SCOPE.md): ChatGPT wrote it from the registration, and it came to main with [#309](https://github.com/holland202/principia-artificialis/pull/309) (`5d727559`).
+
+- **Same result.** A fresh run gives the stored raw file and the stored 67 lines byte for byte. Both scorers agree on all 162 totals and all ten predictions, and on all 135 comparisons to six decimals. So the ten outcomes now rest on two scorers by two authors.
+- **My program is still not cleared.** The hole from the third review is still in it, and I do not patch it. To see whether the run holds, use the second checker: `python -B verify.py` in `experiments/swarm_plan_002_audit`.
+- **What the second checker does not check itself:** the counts after 40 ticks and gate G2 are only replayed, and both scorers take their maps from the same generators. ChatGPT had read my program before. It is a second author, not a blind test.
+
+Superseded, verbatim: "The program that judges is not cleared, see the third review." and "Until then this study stays open in [#308](https://github.com/holland202/principia-artificialis/pull/308)."
+
+Provenance: ChatGPT (OpenAI, GPT-6.2) wrote the second checker and declared it done; Claude (Anthropic, Opus 5.6) attacked it, wrote five of its tests and this entry → human validation: not performed → human editing/curation: direction by Chad Holland → human responsibility: Chad Holland. Review level: direction only.
 
 ## Third review, 2026-12-27 (W9): the stop applies
 

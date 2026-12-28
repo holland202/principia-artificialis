@@ -1,0 +1,18 @@
+killed csv_audit 100 * gap >= -> 100 * gap > bars
+killed csv_audit max(map(count, MARKS)) -> min(map(count, MARKS)) bars
+killed csv_audit gap > 0 if -> gap >= 0 if bars
+killed csv_audit p5 >= 40960 -> p5 >= 40900 bars
+killed csv_audit p6 >= 81920 -> p6 >= 40960 bars
+killed csv_audit "P10": one_percent(L) -> "P10": one_percent(S) bars
+killed csv_audit num <= 16 * den -> num < 16 * den gate_boundary
+Traceback (most recent call last):
+  File "experiments/swarm_plan_002_audit/mutants.py", line 94, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "experiments/swarm_plan_002_audit/mutants.py", line 85, in main
+    noticed = run(module, text.replace(old, new), test)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "experiments/swarm_plan_002_audit/mutants.py", line 71, in run
+    raise RuntimeError((test, result.errors))
+RuntimeError: ('gate_boundary', [(<test_csv_audit.AuditTests testMethod=test_gate_boundary>, 'Traceback (most recent call last):\n  File "experiments/swarm_plan_002_audit/test_csv_audit.py", line 71, in test_gate_boundary\n    a.compare(panel)\n  File "experiments/swarm_plan_002_audit/csv_audit.py", line 82, in compare\n    raise ValueError(f"G3a {key}")\nValueError: G3a (\'small\', \'patches\', \'0\', \'Plan\')\n')])
+exit 1

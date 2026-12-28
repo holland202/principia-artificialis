@@ -1,0 +1,140 @@
+CHECKS
+   with the gates open, against the registered walks of SWARM-SHARE-001: 40960 of 40960 the same
+   the plan with known position, against SWARM-PLAN-001's own function: 32000 of 32000 the same
+   the rule Call, written twice: 960 of 960 the same
+
+1. The registered maps again, found in %. fs0: first field (8 walkers), scattered, no slips; p: patches; 5: 5 slips in 100; l: larger field, 16 walkers; c: crowd, 32 walkers
+                                                fs0     fp0     fs5     fp5     ls0     lp0     cs0     cp0    mean
+   Alone                                      53.03   78.80   52.58   77.88   47.51   72.46   41.49   55.17   59.86
+   Shares visits                              55.78   79.38   55.26   79.07   49.26   72.90   50.57   65.24   63.43
+   Shares finds                               46.50   76.41   45.86   76.00   38.20   65.43   21.51   40.82   51.34
+   Shares both                                53.20   80.90   52.47   81.18   44.84   71.63   37.54   56.81   59.82
+   the best of the four in each setting: 63.89, +0.45 over always "Shares visits"
+
+2. A chooser that has tried each of the four eight times on the very same map, then plays once. 1,000 maps per setting from 1,300,000. Points over
+                                                fs0     fp0     fs5     fp5     ls0     lp0     cs0     cp0    mean
+   the best one for that setting              -0.92   -0.92   -0.82   -1.38   -0.31   -0.08   +0.00   +0.01   -0.55
+   always Shares visits                       -0.92   +0.43   -0.82   +1.03   -0.31   -0.08   +0.00   +0.01   -0.08
+
+3. The registered four on fresh maps, 4,000 per setting from 1,500,000. Points over Alone
+                                                fs0     fp0     fs5     fp5     ls0     lp0     cs0     cp0    mean
+   Alone                                      +0.00   +0.00   +0.00   +0.00   +0.00   +0.00   +0.00   +0.00   +0.00
+   Shares visits                              +3.08   +1.00   +2.51   +0.44   +1.97   +0.27   +8.93  +10.68   +3.61
+   Shares finds                               -6.13   -2.03   -7.05   -2.76   -9.30   -6.70  -20.33  -14.73   -8.63
+   Shares both                                +0.25   +2.96   -0.27   +2.82   -2.16   -0.41   -3.86   +1.55   +0.11
+
+4. 288 rules that let finds through only sometimes, visits always shared. 1,000 maps per setting from 1,310,000. Points over Shares visits. (dense, answer, crowd, range, learn)
+                                                fs0     fp0     fs5     fp5     ls0     lp0     cs0     cp0    mean
+   (3, 2, 1, 12, 0)                           -0.33   +4.47   -0.27   +4.91   -0.36   +3.94   -0.11   +1.53   +1.72
+   (2, 1, 1, 12, 0)                           -0.78   +5.43   -0.61   +5.02   -0.68   +4.23   -0.33   +1.36   +1.71
+   (1, 1, 1, 12, 0)                           -1.82   +6.17   -1.78   +6.25   -2.21   +5.15   -0.67   +1.86   +1.62
+   (3, 0, 1, 8, 0)                            -0.18   +4.24   -0.08   +4.37   -0.44   +2.95   -0.17   +1.95   +1.58
+   (3, 1, 1, 12, 0)                           -0.07   +4.42   -0.03   +4.04   -0.14   +3.23   -0.05   +0.88   +1.54
+   (3, 2, 1, 8, 0)                            -0.02   +3.88   -0.16   +4.15   -0.36   +3.34   -0.11   +1.53   +1.53
+   (2, 2, 1, 12, 0)                           -1.52   +5.29   -1.41   +5.51   -1.43   +4.30   -0.40   +1.90   +1.53
+   (3, 2, 2, 12, 0)                           -0.44   +4.07   -0.67   +4.51   -0.55   +3.48   -0.20   +1.89   +1.51
+   above Shares visits on average: 250 of 288; in every setting: 4
+
+5. The rival that sends nothing more: own finds smelled from farther away. 1,000 maps per setting from 1,330,000. Points over Shares visits. (visits shared, own reach)
+                                                fs0     fp0     fs5     fp5     ls0     lp0     cs0     cp0    mean
+   (0, 4)                                     -3.13   -0.61   -2.45   -0.63   -2.15   -0.17   -8.99  -10.35   -3.56
+   (0, 6)                                     -3.23   +2.17   -3.02   +1.29   -2.79   +2.74   -9.55   -9.82   -2.78
+   (0, 8)                                     -3.35   +2.94   -2.92   +1.50   -2.88   +2.77   -9.70   -9.85   -2.69
+   (0, 12)                                    -3.29   +2.96   -3.01   +1.48   -2.90   +2.67   -9.72   -9.84   -2.71
+   (0, 16)                                    -3.30   +2.95   -3.01   +1.48   -2.89   +2.67   -9.72   -9.84   -2.71
+   (1, 4)                                     +0.00   +0.00   +0.00   +0.00   +0.00   +0.00   +0.00   +0.00   +0.00
+   (1, 6)                                     -0.51   +2.56   -0.42   +2.11   -0.36   +2.61   -0.19   +0.42   +0.78
+   (1, 8)                                     -0.19   +3.22   -0.26   +2.17   -0.98   +2.78   -0.58   +0.25   +0.80
+   (1, 12)                                    -0.24   +3.39   -0.47   +2.11   -0.94   +2.62   -0.58   +0.07   +0.74
+   (1, 16)                                    -0.17   +3.38   -0.50   +2.15   -0.94   +2.57   -0.64   +0.08   +0.74
+   and 162 rules that send some finds (dense, answer, crowd, range, own reach)
+   (2, 1, 1, 12, 8)                           -1.10   +7.26   -1.69   +6.38   -1.54   +5.75   -0.79   +1.46   +1.97
+   (3, 2, 1, 12, 8)                           -0.84   +6.53   -0.85   +5.27   -1.28   +5.65   -0.73   +1.43   +1.90
+   (2, 1, 1, 12, 12)                          -1.31   +7.14   -1.82   +6.27   -1.64   +5.92   -0.78   +1.31   +1.88
+   (3, 1, 1, 12, 8)                           -0.57   +6.27   -0.71   +5.46   -1.07   +5.34   -0.67   +1.01   +1.88
+   (2, 2, 1, 8, 8)                            -1.32   +7.16   -1.82   +6.11   -1.83   +5.33   -0.94   +2.11   +1.85
+   (3, 2, 1, 12, 12)                          -1.02   +6.67   -0.95   +5.14   -1.20   +5.50   -0.74   +1.25   +1.83
+
+6. One rule picked beforehand, on 4,000 fresh maps per setting from 1,400,000. Everybody smells own finds from 8 cells. Points over Visits
+                                                fs0     fp0     fs5     fp5     ls0     lp0     cs0     cp0    mean   visits, finds sent
+   Alone                                      -2.55   -0.90   -2.42   -0.31   -2.07   -0.10   -8.91  -10.24   -3.44       0    0.0
+   Visits                                     +0.00   +0.00   +0.00   +0.00   +0.00   +0.00   +0.00   +0.00   +0.00    1600    0.0
+   Visits + every find                        -2.40   +1.20   -2.51   +2.32   -3.94   -0.90  -12.06   -7.90   -3.27    1600   63.3
+   Visits + every find, reach 12             -14.61   -3.91  -13.97   -1.07  -19.33  -11.43  -30.50  -19.46  -14.29    1600   51.3
+   Call                                       -0.68   +3.98   -0.82   +4.06   -0.81   +3.29   -0.21   +1.15   +1.24    1600   43.4
+     without the density gate                 -1.78   +4.70   -1.99   +4.51   -2.40   +4.03   -0.57   +1.58   +1.01    1600   67.5
+     everybody may answer                     -2.64   +3.24   -2.76   +2.34   -3.19   +0.98   -1.42   +1.40   -0.26    1600   41.4
+     also when others are near                -1.25   +3.53   -1.23   +4.31   -1.33   +2.81   -0.56   +1.74   +1.00    1600   42.6
+     reach 4                                  -0.20   +1.14   -0.22   +1.54   -0.13   +1.10   -0.08   +0.64   +0.48    1600   43.1
+   Density gate alone, 2 finds                -0.73   +1.09   -0.83   +1.63   -1.06   -0.25   -2.44   -4.18   -0.85    1600   41.3
+   Density gate alone, 3 finds                -0.22   +0.91   -0.26   +1.53   -0.18   +0.18   -0.33   -1.74   -0.01    1600   26.5
+   Density gate alone, 4 finds                -0.00   +0.94   -0.04   +1.43   -0.04   +0.59   -0.04   -0.51   +0.29    1600   18.0
+   Own record alone                           -1.71   +1.48   -1.59   +1.87   -3.13   +0.08  -10.89   -4.32   -2.28    1600   64.3
+   Own record, density 2, reach 12            -3.18   +1.23   -3.24   +2.02   -4.70   -3.27  -10.78  -10.22   -4.02    1600   38.2
+   shared visits that changed anybody's step: 5.1%  5.4%  5.4%  5.7%  5.5%  5.5%  10.3%  8.8%
+
+7. Visits sent only sometimes. 1,000 maps per setting from 1,340,000. Points over Visits
+                                                fs0     fp0     fs5     fp5     ls0     lp0     cs0     cp0    mean   visits sent
+   Alone                                      -2.96   -0.76   -2.42   -0.62   -2.03   -0.31   -8.76  -10.50   -3.54     0.0%
+   Visits                                     +0.00   +0.00   +0.00   +0.00   +0.00   +0.00   +0.00   +0.00   +0.00   100.0%
+   near 2                                     -2.33   -0.49   -1.94   +0.29   -1.41   +0.38   -3.77   -4.05   -1.67    21.0%
+   near 2, after 20 silent ticks              -1.97   +0.03   -1.56   +0.86   -1.28   +0.69   -3.72   -3.93   -1.36    24.5%
+   near 2, after 10 silent ticks              -1.70   +0.70   -1.66   +0.45   -1.14   +0.46   -3.34   -3.52   -1.22    28.3%
+   near 2, after 5 silent ticks               -1.45   +0.82   -1.75   +0.47   -1.13   +1.04   -2.81   -2.99   -0.97    36.0%
+   near 4                                     -1.48   +0.34   -1.54   +0.87   -0.92   +0.54   -1.16   -0.72   -0.51    36.3%
+   near 4, after 20 silent ticks              -1.09   +0.88   -1.05   +0.98   -0.72   +1.15   -1.16   -0.71   -0.22    39.6%
+   near 4, after 10 silent ticks              -0.95   +0.82   -0.95   +0.57   -0.49   +1.23   -1.18   -0.67   -0.20    42.0%
+   near 4, after 5 silent ticks               -0.89   +1.05   -0.98   +0.70   -0.37   +1.29   -0.92   -0.55   -0.08    47.6%
+   near 6                                     -0.84   +0.65   -0.89   +0.67   -0.46   +1.12   -0.32   -0.06   -0.02    51.7%
+   near 6, after 20 silent ticks              -0.51   +0.87   -0.56   +1.00   -0.31   +1.15   -0.33   -0.06   +0.16    53.6%
+   near 6, after 10 silent ticks              -0.45   +1.17   -0.57   +0.48   +0.03   +1.35   -0.29   -0.06   +0.21    55.1%
+   near 6, after 5 silent ticks               -0.09   +0.80   -0.34   +1.04   -0.08   +1.25   -0.19   -0.07   +0.29    59.0%
+   near 8                                     -0.45   +0.82   -0.35   +0.41   -0.18   +0.72   -0.07   -0.07   +0.11    65.3%
+   near 8, after 20 silent ticks              -0.34   +0.92   -0.37   +0.28   -0.15   +0.62   -0.07   -0.07   +0.10    66.1%
+   near 8, after 10 silent ticks              -0.31   +0.60   -0.23   +0.71   -0.12   +0.49   -0.07   -0.07   +0.13    67.1%
+   near 8, after 5 silent ticks               -0.38   +1.29   -0.24   +0.86   +0.01   +0.77   -0.07   -0.03   +0.28    69.9%
+   first 10 ticks only                        -2.57   +0.09   -2.14   +0.14   -1.67   -0.03   -6.40   -8.08   -2.58    10.9%
+   first 20 ticks only                        -2.24   +0.60   -1.79   +0.18   -1.32   +0.12   -2.50   -3.59   -1.32    21.9%
+   first 40 ticks only                        -1.65   +0.59   -1.20   +0.40   -0.98   +0.61   +0.00   +0.00   -0.28    43.8%
+   first 80 ticks only                        -0.87   +0.27   -0.67   +0.29   -0.79   +0.04   +0.00   +0.00   -0.22    62.5%
+
+8. Against the written plan, found in %. 4,000 fresh maps per setting from 1,500,000
+                                                fs0     fp0     fs5     fp5     ls0     lp0     cs0     cp0    mean   messages
+   Alone                                      52.56   81.42   51.87   80.86   46.48   74.72   41.07   55.40   60.55       0
+   Visits                                     55.36   81.74   54.31   80.86   48.48   74.67   50.16   65.83   63.93    1600
+   Visits + every find                        53.03   83.09   51.85   83.22   44.53   73.86   38.01   57.25   60.61    1663
+   Finds only                                 45.95   77.55   45.03   76.82   37.13   66.64   21.05   40.54   51.34      54
+   Call                                       54.51   86.07   53.37   84.75   47.62   78.35   49.99   67.17   65.23    1643
+   Quiet Visits                               54.97   82.83   53.93   81.71   48.47   76.03   49.94   65.79   64.21     917
+   Quiet Call                                 53.96   86.56   52.96   85.22   47.18   78.83   49.73   67.05   65.19    1052
+   Written plan                               77.27   77.26   51.06   50.86   66.69   66.89   66.02   66.27   65.29       0
+   Written plan, position known               77.27   77.26   69.92   69.76   66.69   66.89   66.02   66.27   70.01       0
+   Call minus Visits                          -0.85   +4.33   -0.94   +3.89   -0.86   +3.68   -0.18   +1.34   +1.30   standard error of the mean 0.05
+   Quiet Visits minus Visits                  -0.39   +1.09   -0.38   +0.85   -0.01   +1.36   -0.22   -0.04   +0.28   59.0% of the messages
+   the better of Call and the plan with position in each setting: 74.53, +4.52 over always the plan
+   what a message costs (points per 100): best of the four fixed ways, best of Call and the two quiet ones, plan with position
+   0.00   Visits       63.93   Call         65.23   70.01
+   0.05   Visits       63.13   Quiet Call   64.66   70.01
+   0.10   Visits       62.33   Quiet Call   64.13   70.01
+   0.20   Visits       60.73   Quiet Call   63.08   70.01
+   0.30   Alone        60.55   Quiet Call   62.03   70.01
+   0.40   Alone        60.55   Quiet Call   60.98   70.01
+   0.50   Alone        60.55   Quiet Call   59.93   70.01
+   1.00   Alone        60.55   Quiet Visits 55.04   70.01
+
+9. The plan, turning aside only at dense spots, found in %. 1,000 maps per setting from 1,350,000. (kind, own finds needed, own reach, finds needed for a call, its reach)
+                                                fs0     fp0     fs5     fp5     ls0     lp0     cs0     cp0    mean
+   Written plan, position known               77.32   77.25   70.08   70.00   66.71   66.73   66.14   65.83   70.01
+   Call                                       54.68   86.38   53.49   85.36   47.54   78.15   49.93   67.08   65.33
+   ('silent', 4, 4)                           77.29   74.78   70.06   69.43   66.69   66.55   66.12   64.10   69.38
+   ('silent', 4, 6)                           77.29   74.21   70.07   68.93   66.69   66.16   66.12   64.05   69.19
+   ('silent', 4, 8)                           77.28   74.03   70.07   68.81   66.69   66.04   66.12   64.04   69.13
+   ('silent', 3, 4)                           76.57   73.94   69.53   71.06   66.10   68.26   65.74   61.55   69.09
+   ('+ visits', 3, 4)                         76.58   74.59   69.67   71.27   66.16   69.38   65.96   64.72   69.79
+   ('+ visits', 4, 4)                         77.29   75.12   70.19   69.84   66.69   67.33   66.13   65.34   69.74
+   ('+ visits', 4, 6)                         77.28   74.43   70.19   69.28   66.69   66.89   66.14   65.31   69.53
+   ('+ visits', 4, 8)                         77.28   74.28   70.19   69.15   66.68   66.66   66.13   65.31   69.46
+   ('+ visits + call', 3, 4, 3, 4)            76.51   74.83   69.62   71.87   66.13   69.53   65.96   64.72   69.90
+   ('+ visits + call', 3, 4, 4, 4)            76.57   74.83   69.67   71.65   66.16   69.51   65.96   64.73   69.88
+   ('+ visits + call', 3, 4, 4, 8)            76.54   74.30   69.64   71.80   66.15   69.25   65.96   64.73   69.79
+   ('+ visits + call', 3, 4, 4, 12)           76.52   74.28   69.62   71.70   66.12   69.17   65.96   64.72   69.76

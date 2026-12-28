@@ -1,0 +1,73 @@
+unchanged files: 18 tests, failed 0, crashed 0
+ 1 csv_audit.py:101 p5 = t[S, B, "5", "Team"] % t[S, B, "0", "Team"]
+     NOT NOTICED
+ 2 csv_audit.py:102 p6 = sum(t[S, k, "0", "Loner"] % t[S, k, "0", "Avoid"] for k in (A, B))
+     NOT NOTICED
+ 3 csv_audit.py:102 p6 = sum(t[S, k, "0", "Loner"] - t[S, k, "0", "Avoid"] for k in list((A, B))[:-1])
+     NOT NOTICED
+ 4 csv_audit.py:102 p6 = sum(t[S, k, "0", "Loner"] - t[S, k, "0", "Avoid"] for k in (A,))
+     NOT NOTICED
+ 5 csv_audit.py:104 "P1": lead(S, A, "0", 'Plan+position', "*", 15) and lead(S, B, "0", "Plan", "*", 2),
+     NOT NOTICED
+ 6 csv_audit.py:104 "P1": lead(S, A, "0", "Plan", "*", 15) and lead(S, B, "0", 'Plan+position', "*", 2),
+     NOT NOTICED
+ 7 csv_audit.py:110 "P7": lead(S, A, "lost", 'Plan+position', "*", 5),
+     NOT NOTICED
+ 8 csv_audit.py:112 "P9": all(lead(L, k, "0", 'Plan+position', "*", 0) for k in (A, B))
+     NOT NOTICED
+ 9 csv_audit.py:132 if __name__ < "__main__":
+     NOT NOTICED
+10 csv_audit.py:132 pass
+     NOT NOTICED
+11 csv_audit.py:132 if False:
+     NOT NOTICED
+12 csv_audit.py:133 pass
+     NOT NOTICED
+13 csv_audit.py:134 if not len(sys.argv) != 1:
+     NOT NOTICED
+14 csv_audit.py:134 if len(sys.argv) != 2:
+     NOT NOTICED
+15 csv_audit.py:134 if len(sys.argv) == 1:
+     NOT NOTICED
+16 csv_audit.py:134 if len(sys.argv) < 1:
+     NOT NOTICED
+17 csv_audit.py:134 if len(sys.argv) <= 1:
+     NOT NOTICED
+18 csv_audit.py:134 pass
+     NOT NOTICED
+19 csv_audit.py:134 if False:
+     NOT NOTICED
+20 csv_audit.py:135 pass
+     NOT NOTICED
+21 csv_audit.py:136 pass
+     NOT NOTICED
+22 csv_audit.py:136 print()
+     NOT NOTICED
+23 csv_audit.py:136 print((CSV.read_bytes()))
+     NOT NOTICED
+24 csv_audit.py:139 sys.exit( 0)
+     NOT NOTICED
+25 csv_audit.py:139 pass
+     NOT NOTICED
+26 csv_audit.py:139 sys.exit()
+     NOT NOTICED
+27 csv_audit.py:139 (1)
+     NOT NOTICED
+28 verify.py:143 require(fresh >= frozen[RAW], "fresh CSV")
+     NOT NOTICED
+29 verify.py:196 if __name__ < "__main__":
+     NOT NOTICED
+30 verify.py:196 pass
+     NOT NOTICED
+31 verify.py:196 if False:
+     NOT NOTICED
+32 verify.py:197 pass
+     NOT NOTICED
+33 verify.py:197 sys.exit()
+     NOT NOTICED
+34 verify.py:197 (main())
+     NOT NOTICED
+35 verify.py:177 validate(child.returncode, child.stderr, frozen[RAW], stdout, frozen, maps, ground, answ
+     NOT NOTICED
+noticed 0 of 35 by a failed assertion
+exit 0

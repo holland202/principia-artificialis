@@ -1,0 +1,27 @@
+as it should  exit code 0  untouched
+              GATE: PASS. 8 fields and 4 pairs with two layouts, 1024 maps each. Every map is there once and was drawn again here from its number, every first part was walked again
+WRONG         exit code 0  one input digest changed (ChatGPT)
+              GATE: PASS. 8 fields and 4 pairs with two layouts, 1024 maps each. Every map is there once and was drawn again here from its number, every first part was walked again
+               B-S3  REFUTED  the same
+               Registered decision: no follow-up, the switch stays as it is
+WRONG         exit code 0  29 finds added where the cue turned on scattered B3, in both columns (ChatGPT)
+              GATE: PASS. 8 fields and 4 pairs with two layouts, 1024 maps each. Every map is there once and was drawn again here from its number, every first part was walked again
+               B-S3  HELD     the same
+               Registered decision: a follow-up is worth registering
+WRONG         exit code 0  one find more in panel A
+              GATE: PASS. 8 fields and 4 pairs with two layouts, 1024 maps each. Every map is there once and was drawn again here from its number, every first part was walked again
+               B-S3  REFUTED  the same
+               Registered decision: no follow-up, the switch stays as it is
+WRONG         exit code 0  one call more in panel B
+              GATE: PASS. 8 fields and 4 pairs with two layouts, 1024 maps each. Every map is there once and was drawn again here from its number, every first part was walked again
+               B-S3  REFUTED  the same
+               Registered decision: no follow-up, the switch stays as it is
+WRONG         exit code 0  the two arms of one map in panel A exchanged
+              GATE: PASS. 8 fields and 4 pairs with two layouts, 1024 maps each. Every map is there once and was drawn again here from its number, every first part was walked again
+               B-S3  REFUTED  the same
+               Registered decision: no follow-up, the switch stays as it is
+as it should  exit code 1  the last row of panel B missing
+              GATE: FAIL raw_b.csv: [('B4', 'clustered', 2141023)] is missing, 1 in all
+as it should  exit code 1  one byte of the packed maps flipped
+              GATE: FAIL BadGzipFile: CRC check failed
+exit code 1

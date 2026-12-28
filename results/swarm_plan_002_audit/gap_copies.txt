@@ -1,0 +1,73 @@
+unchanged files: 5 tests, failed 0, crashed 0
+ 1 csv_audit.py:101 p5 = t[S, B, "5", "Team"] % t[S, B, "0", "Team"]
+     test_losses (crashed: test_named_totals_only)
+ 2 csv_audit.py:102 p6 = sum(t[S, k, "0", "Loner"] % t[S, k, "0", "Avoid"] for k in (A, B))
+     test_losses (crashed: test_named_totals_only)
+ 3 csv_audit.py:102 p6 = sum(t[S, k, "0", "Loner"] - t[S, k, "0", "Avoid"] for k in list((A, B))[:-1])
+     test_losses, test_named_totals_only
+ 4 csv_audit.py:102 p6 = sum(t[S, k, "0", "Loner"] - t[S, k, "0", "Avoid"] for k in (A,))
+     test_losses, test_named_totals_only
+ 5 csv_audit.py:104 "P1": lead(S, A, "0", 'Plan+position', "*", 15) and lead(S, B, "0", "Plan", "*", 2),
+     test_named_totals_only
+ 6 csv_audit.py:104 "P1": lead(S, A, "0", "Plan", "*", 15) and lead(S, B, "0", 'Plan+position', "*", 2),
+     test_named_totals_only
+ 7 csv_audit.py:110 "P7": lead(S, A, "lost", 'Plan+position', "*", 5),
+     test_named_totals_only
+ 8 csv_audit.py:112 "P9": all(lead(L, k, "0", 'Plan+position', "*", 0) for k in (A, B))
+     test_named_totals_only
+ 9 csv_audit.py:132 if __name__ < "__main__":
+     test_scorer
+10 csv_audit.py:132 pass
+     test_scorer
+11 csv_audit.py:132 if False:
+     test_scorer
+12 csv_audit.py:133 pass
+     test_scorer
+13 csv_audit.py:134 if not len(sys.argv) != 1:
+     test_scorer
+14 csv_audit.py:134 if len(sys.argv) != 2:
+     test_scorer
+15 csv_audit.py:134 if len(sys.argv) == 1:
+     test_scorer
+16 csv_audit.py:134 if len(sys.argv) < 1:
+     test_scorer
+17 csv_audit.py:134 if len(sys.argv) <= 1:
+     test_scorer
+18 csv_audit.py:134 pass
+     test_scorer
+19 csv_audit.py:134 if False:
+     test_scorer
+20 csv_audit.py:135 pass
+     test_scorer
+21 csv_audit.py:136 pass
+     test_scorer
+22 csv_audit.py:136 print()
+     test_scorer
+23 csv_audit.py:136 print((CSV.read_bytes()))
+     test_scorer
+24 csv_audit.py:139 sys.exit( 0)
+     test_scorer
+25 csv_audit.py:139 pass
+     test_scorer
+26 csv_audit.py:139 sys.exit()
+     test_scorer
+27 csv_audit.py:139 (1)
+     test_scorer
+28 verify.py:143 require(fresh >= frozen[RAW], "fresh CSV")
+     test_both_directions
+29 verify.py:196 if __name__ < "__main__":
+     test_both_directions, test_gate
+30 verify.py:196 pass
+     test_both_directions, test_gate
+31 verify.py:196 if False:
+     test_both_directions, test_gate
+32 verify.py:197 pass
+     test_both_directions, test_gate
+33 verify.py:197 sys.exit()
+     test_both_directions, test_gate
+34 verify.py:197 (main())
+     test_both_directions, test_gate
+35 verify.py:177 validate(child.returncode, child.stderr, frozen[RAW], stdout, frozen, maps, ground, answ
+     test_both_directions
+noticed 35 of 35 by a failed assertion
+exit 0
