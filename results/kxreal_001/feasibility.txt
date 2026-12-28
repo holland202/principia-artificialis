@@ -1,0 +1,28 @@
+grid           buses  kept  links  mean links per bus  different angles
+PL case2383wp   2383  2383   2886  2.42                 2346
+PL case2736sp   2736  2736   3263  2.39                 2693
+PL case2737sop  2737  2737   3263  2.38                 2705
+PL case2746wop  2746  2746   3299  2.40                 2720
+PL case2746wp   2746  2746   3273  2.38                 2725
+PL case3012wp   3012  3012   3566  2.37                 2945
+PL case3375wp   3374  3374   4068  2.41                 3279
+FR case1888rte  1888  1888   2308  2.44                 1804
+FR case1951rte  1951  1951   2375  2.43                 1890
+FR case2848rte  2848  2848   3442  2.42                 2758
+FR case2868rte  2868  2868   3471  2.42                 2805
+FR case6468rte  6468  6468   8065  2.49                 6269
+FR case6470rte  6470  6470   8066  2.49                 6316
+FR case6495rte  6495  6495   8084  2.49                 6323
+FR case6515rte  6515  6515   8104  2.49                 6336
+
+best radius, share of buses at 0..4 hops
+PL noise 0.01  0.394 0.317 0.152 0.082 0.055  entropy 1.995 bits   largest |eta| 95 sd
+PL noise 0.03  0.163 0.335 0.238 0.146 0.118  entropy 2.217 bits   largest |eta| 95 sd
+PL noise 0.1   0.035 0.178 0.290 0.227 0.270  entropy 2.127 bits   largest |eta| 91 sd
+PL noise 0.3   0.005 0.046 0.161 0.247 0.541  entropy 1.645 bits   largest |eta| 30 sd
+FR noise 0.01  0.567 0.254 0.109 0.043 0.026  entropy 1.647 bits   largest |eta| 112 sd
+FR noise 0.03  0.363 0.297 0.190 0.091 0.058  entropy 2.060 bits   largest |eta| 112 sd
+FR noise 0.1   0.134 0.275 0.292 0.166 0.133  entropy 2.237 bits   largest |eta| 113 sd
+FR noise 0.3   0.034 0.102 0.313 0.264 0.287  entropy 2.051 bits   largest |eta| 99 sd
+
+rule: the noise whose smaller entropy over both families is largest -> 0.1

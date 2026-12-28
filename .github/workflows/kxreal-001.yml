@@ -1,0 +1,27 @@
+name: KXREAL-001
+# docs/KXREAL-001_PREREG.md: does note 055's allocation work on real power grids?
+on:
+  pull_request:
+    paths: ['experiments/kxreal_001/**', 'results/kxreal_001/**', 'scripts/note055_reference.py', '.github/workflows/kxreal-001.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  real:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install numpy==2.5.3
+      - name: the stored values give the recorded outcome
+        run: python experiments/kxreal_001/real.py
+      - name: a network that sees no shape must fail
+        run: |
+          code=0; python experiments/kxreal_001/real.py --sabotage || code=$?
+          test "$code" -eq 1
+      - name: one direction and one seed, run again here on the downloaded grids
+        run: |
+          pip download --no-deps matpower==8.1.0.2.3.0 -d "$RUNNER_TEMP"
+          python experiments/kxreal_001/real.py --recheck "$RUNNER_TEMP/matpower-8.1.0.2.3.0-py3-none-any.whl"

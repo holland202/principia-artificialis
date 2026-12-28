@@ -1,0 +1,4235 @@
+{
+ "buses": {
+  "case2383wp": 2383,
+  "case2736sp": 2736,
+  "case2737sop": 2737,
+  "case2746wop": 2746,
+  "case2746wp": 2746,
+  "case3012wp": 3012,
+  "case3375wp": 3374,
+  "case1888rte": 1888,
+  "case1951rte": 1951,
+  "case2848rte": 2848,
+  "case2868rte": 2868,
+  "case6468rte": 6468,
+  "case6470rte": 6470,
+  "case6495rte": 6495,
+  "case6515rte": 6515
+ },
+ "runs": {
+  "0.1 PL->FR": {
+   "fixed": {
+    "case1888rte": {
+     "uniform": 35.132169835,
+     "oracle": 7.703126469,
+     "hop": 35.132169835,
+     "size": 60.270921662
+    },
+    "case1951rte": {
+     "uniform": 78.245704016,
+     "oracle": 11.535466616,
+     "hop": 78.245704016,
+     "size": 129.183144665
+    },
+    "case2848rte": {
+     "uniform": 159.616665745,
+     "oracle": 15.472144973,
+     "hop": 159.616665745,
+     "size": 255.602012108
+    },
+    "case2868rte": {
+     "uniform": 149.302358477,
+     "oracle": 16.76953854,
+     "hop": 149.302358477,
+     "size": 241.835306976
+    },
+    "case6468rte": {
+     "uniform": 125.6545489,
+     "oracle": 26.016013017,
+     "hop": 125.6545489,
+     "size": 177.003632272
+    },
+    "case6470rte": {
+     "uniform": 110.74510959,
+     "oracle": 25.563903518,
+     "hop": 110.74510959,
+     "size": 155.767956713
+    },
+    "case6495rte": {
+     "uniform": 102.488193943,
+     "oracle": 25.204491345,
+     "hop": 102.488193943,
+     "size": 141.920859636
+    },
+    "case6515rte": {
+     "uniform": 92.171982761,
+     "oracle": 24.596548624,
+     "hop": 92.171982761,
+     "size": 128.560621433
+    }
+   },
+   "spent": {
+    "case1888rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case1951rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case2848rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case2868rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case6468rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case6470rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case6495rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case6515rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    }
+   },
+   "trained": {
+    "0": {
+     "case1888rte": {
+      "pred": 31.355260237,
+      "clipped": 29.455462445,
+      "synthetic": 41.758270685,
+      "shuffled": 45.104875766
+     },
+     "case1951rte": {
+      "pred": 58.848458266,
+      "clipped": 55.679472696,
+      "synthetic": 81.681115356,
+      "shuffled": 84.388927774
+     },
+     "case2848rte": {
+      "pred": 108.001987483,
+      "clipped": 95.947544159,
+      "synthetic": 167.924246803,
+      "shuffled": 158.375223327
+     },
+     "case2868rte": {
+      "pred": 99.608378373,
+      "clipped": 90.917891484,
+      "synthetic": 148.288029936,
+      "shuffled": 153.75816835
+     },
+     "case6468rte": {
+      "pred": 102.974078057,
+      "clipped": 96.752638284,
+      "synthetic": 130.066969332,
+      "shuffled": 133.626333993
+     },
+     "case6470rte": {
+      "pred": 92.102080036,
+      "clipped": 85.384003292,
+      "synthetic": 113.299478356,
+      "shuffled": 125.873467357
+     },
+     "case6495rte": {
+      "pred": 84.446052215,
+      "clipped": 78.460474866,
+      "synthetic": 104.706360592,
+      "shuffled": 118.32230223
+     },
+     "case6515rte": {
+      "pred": 78.295992528,
+      "clipped": 73.497601755,
+      "synthetic": 95.670164777,
+      "shuffled": 105.658605276
+     }
+    },
+    "1": {
+     "case1888rte": {
+      "pred": 36.309353895,
+      "clipped": 37.387780003,
+      "synthetic": 39.670837524,
+      "shuffled": 40.775875228
+     },
+     "case1951rte": {
+      "pred": 75.102796011,
+      "clipped": 81.165355514,
+      "synthetic": 80.616974841,
+      "shuffled": 83.040609397
+     },
+     "case2848rte": {
+      "pred": 140.657224966,
+      "clipped": 150.588403402,
+      "synthetic": 159.443853722,
+      "shuffled": 162.146942509
+     },
+     "case2868rte": {
+      "pred": 133.059578222,
+      "clipped": 140.838210594,
+      "synthetic": 141.991563813,
+      "shuffled": 152.456578956
+     },
+     "case6468rte": {
+      "pred": 116.716699133,
+      "clipped": 117.669018091,
+      "synthetic": 122.660820044,
+      "shuffled": 142.775634112
+     },
+     "case6470rte": {
+      "pred": 105.791698146,
+      "clipped": 106.832139148,
+      "synthetic": 107.01385304,
+      "shuffled": 126.471086006
+     },
+     "case6495rte": {
+      "pred": 100.277430287,
+      "clipped": 99.479946024,
+      "synthetic": 99.999836444,
+      "shuffled": 118.125958131
+     },
+     "case6515rte": {
+      "pred": 94.256574141,
+      "clipped": 92.821407479,
+      "synthetic": 88.895866056,
+      "shuffled": 107.93788778
+     }
+    },
+    "2": {
+     "case1888rte": {
+      "pred": 37.195474221,
+      "clipped": 39.258513038,
+      "synthetic": 55.715882634,
+      "shuffled": 43.776046492
+     },
+     "case1951rte": {
+      "pred": 67.919302245,
+      "clipped": 76.883564193,
+      "synthetic": 104.401020463,
+      "shuffled": 84.014042964
+     },
+     "case2848rte": {
+      "pred": 139.855322735,
+      "clipped": 151.979795398,
+      "synthetic": 211.47733408,
+      "shuffled": 153.705588696
+     },
+     "case2868rte": {
+      "pred": 126.209667514,
+      "clipped": 124.788149684,
+      "synthetic": 195.493145096,
+      "shuffled": 148.981256953
+     },
+     "case6468rte": {
+      "pred": 116.011387048,
+      "clipped": 116.754768553,
+      "synthetic": 182.000633859,
+      "shuffled": 144.483728751
+     },
+     "case6470rte": {
+      "pred": 105.038137632,
+      "clipped": 107.419162591,
+      "synthetic": 156.087497027,
+      "shuffled": 124.902947664
+     },
+     "case6495rte": {
+      "pred": 99.118752971,
+      "clipped": 99.002322374,
+      "synthetic": 141.737887536,
+      "shuffled": 114.678968244
+     },
+     "case6515rte": {
+      "pred": 96.940969691,
+      "clipped": 91.84979811,
+      "synthetic": 128.525835008,
+      "shuffled": 109.713302317
+     }
+    },
+    "3": {
+     "case1888rte": {
+      "pred": 27.439357497,
+      "clipped": 32.002155542,
+      "synthetic": 38.590547359,
+      "shuffled": 42.310059833
+     },
+     "case1951rte": {
+      "pred": 47.230870558,
+      "clipped": 53.63552382,
+      "synthetic": 83.614420514,
+      "shuffled": 72.920385817
+     },
+     "case2848rte": {
+      "pred": 84.734399495,
+      "clipped": 108.128434606,
+      "synthetic": 165.505006763,
+      "shuffled": 143.213155984
+     },
+     "case2868rte": {
+      "pred": 86.101803899,
+      "clipped": 101.286766323,
+      "synthetic": 158.186668229,
+      "shuffled": 151.38196153
+     },
+     "case6468rte": {
+      "pred": 96.438894502,
+      "clipped": 103.213820365,
+      "synthetic": 127.47032243,
+      "shuffled": 150.596545893
+     },
+     "case6470rte": {
+      "pred": 85.449894743,
+      "clipped": 91.549746751,
+      "synthetic": 110.360236936,
+      "shuffled": 133.207080751
+     },
+     "case6495rte": {
+      "pred": 79.738489167,
+      "clipped": 85.473055318,
+      "synthetic": 101.382627403,
+      "shuffled": 120.618986499
+     },
+     "case6515rte": {
+      "pred": 80.945966005,
+      "clipped": 80.064707011,
+      "synthetic": 90.858174646,
+      "shuffled": 113.312970672
+     }
+    },
+    "4": {
+     "case1888rte": {
+      "pred": 33.608154051,
+      "clipped": 39.490579856,
+      "synthetic": 53.218673819,
+      "shuffled": 41.535511301
+     },
+     "case1951rte": {
+      "pred": 64.13872096,
+      "clipped": 74.671032607,
+      "synthetic": 119.775054705,
+      "shuffled": 83.103528401
+     },
+     "case2848rte": {
+      "pred": 133.978917293,
+      "clipped": 142.141430576,
+      "synthetic": 238.677361965,
+      "shuffled": 165.754026093
+     },
+     "case2868rte": {
+      "pred": 116.870228892,
+      "clipped": 122.924849254,
+      "synthetic": 218.80772666,
+      "shuffled": 142.540113779
+     },
+     "case6468rte": {
+      "pred": 112.82120936,
+      "clipped": 110.808894541,
+      "synthetic": 178.695415373,
+      "shuffled": 143.72535528
+     },
+     "case6470rte": {
+      "pred": 100.41447671,
+      "clipped": 99.982054422,
+      "synthetic": 150.856898453,
+      "shuffled": 125.107395725
+     },
+     "case6495rte": {
+      "pred": 91.819504343,
+      "clipped": 94.060201472,
+      "synthetic": 136.633753275,
+      "shuffled": 114.524455062
+     },
+     "case6515rte": {
+      "pred": 84.364451159,
+      "clipped": 86.93732629,
+      "synthetic": 122.595384857,
+      "shuffled": 103.594223451
+     }
+    },
+    "5": {
+     "case1888rte": {
+      "pred": 33.272349912,
+      "clipped": 38.191888154,
+      "synthetic": 35.693815379,
+      "shuffled": 42.40935306
+     },
+     "case1951rte": {
+      "pred": 67.095036532,
+      "clipped": 76.522321157,
+      "synthetic": 78.032044188,
+      "shuffled": 85.587473355
+     },
+     "case2848rte": {
+      "pred": 124.596515741,
+      "clipped": 161.587695584,
+      "synthetic": 145.205634242,
+      "shuffled": 164.17339327
+     },
+     "case2868rte": {
+      "pred": 111.954167886,
+      "clipped": 148.501650661,
+      "synthetic": 136.245219086,
+      "shuffled": 143.331754852
+     },
+     "case6468rte": {
+      "pred": 106.137451306,
+      "clipped": 125.179893131,
+      "synthetic": 117.654817149,
+      "shuffled": 139.256276465
+     },
+     "case6470rte": {
+      "pred": 95.927022772,
+      "clipped": 113.721617551,
+      "synthetic": 101.623094987,
+      "shuffled": 123.807873005
+     },
+     "case6495rte": {
+      "pred": 88.929363394,
+      "clipped": 104.802785222,
+      "synthetic": 93.687309521,
+      "shuffled": 113.250297966
+     },
+     "case6515rte": {
+      "pred": 83.439526318,
+      "clipped": 98.371578847,
+      "synthetic": 83.837436943,
+      "shuffled": 105.302930583
+     }
+    },
+    "6": {
+     "case1888rte": {
+      "pred": 44.129426678,
+      "clipped": 45.940339759,
+      "synthetic": 42.830932724,
+      "shuffled": 45.552481952
+     },
+     "case1951rte": {
+      "pred": 85.865210367,
+      "clipped": 89.688549887,
+      "synthetic": 86.042257006,
+      "shuffled": 84.293589147
+     },
+     "case2848rte": {
+      "pred": 180.87037934,
+      "clipped": 185.012183486,
+      "synthetic": 180.825652259,
+      "shuffled": 167.003763225
+     },
+     "case2868rte": {
+      "pred": 162.859147675,
+      "clipped": 159.019919381,
+      "synthetic": 165.526194616,
+      "shuffled": 150.873786901
+     },
+     "case6468rte": {
+      "pred": 144.265670618,
+      "clipped": 142.484118696,
+      "synthetic": 143.948634982,
+      "shuffled": 145.709804427
+     },
+     "case6470rte": {
+      "pred": 131.465924744,
+      "clipped": 128.827825247,
+      "synthetic": 129.573069656,
+      "shuffled": 128.279840629
+     },
+     "case6495rte": {
+      "pred": 124.687350473,
+      "clipped": 121.074850264,
+      "synthetic": 119.761948155,
+      "shuffled": 119.908276401
+     },
+     "case6515rte": {
+      "pred": 120.79033342,
+      "clipped": 117.463571272,
+      "synthetic": 109.358700174,
+      "shuffled": 109.354153543
+     }
+    },
+    "7": {
+     "case1888rte": {
+      "pred": 43.487303106,
+      "clipped": 46.712852219,
+      "synthetic": 41.305395016,
+      "shuffled": 40.846434455
+     },
+     "case1951rte": {
+      "pred": 83.304447972,
+      "clipped": 94.594427871,
+      "synthetic": 91.608721381,
+      "shuffled": 76.935703495
+     },
+     "case2848rte": {
+      "pred": 175.418421347,
+      "clipped": 194.186130069,
+      "synthetic": 180.310227605,
+      "shuffled": 146.752299956
+     },
+     "case2868rte": {
+      "pred": 161.934185811,
+      "clipped": 176.619173565,
+      "synthetic": 175.219653317,
+      "shuffled": 153.573372251
+     },
+     "case6468rte": {
+      "pred": 156.999595821,
+      "clipped": 164.482236113,
+      "synthetic": 141.504430327,
+      "shuffled": 154.322148034
+     },
+     "case6470rte": {
+      "pred": 144.623559901,
+      "clipped": 151.009996869,
+      "synthetic": 127.092775688,
+      "shuffled": 125.746552568
+     },
+     "case6495rte": {
+      "pred": 141.210051957,
+      "clipped": 143.227082311,
+      "synthetic": 117.231422794,
+      "shuffled": 124.373880716
+     },
+     "case6515rte": {
+      "pred": 134.409933735,
+      "clipped": 137.345322843,
+      "synthetic": 106.48986809,
+      "shuffled": 119.051367586
+     }
+    },
+    "8": {
+     "case1888rte": {
+      "pred": 38.609268131,
+      "clipped": 39.917086472,
+      "synthetic": 36.240449055,
+      "shuffled": 43.80431183
+     },
+     "case1951rte": {
+      "pred": 79.930719702,
+      "clipped": 80.415303558,
+      "synthetic": 75.496087557,
+      "shuffled": 86.180525583
+     },
+     "case2848rte": {
+      "pred": 155.065017637,
+      "clipped": 155.819931889,
+      "synthetic": 145.72209597,
+      "shuffled": 166.564418045
+     },
+     "case2868rte": {
+      "pred": 137.796471473,
+      "clipped": 140.358135354,
+      "synthetic": 131.109536781,
+      "shuffled": 146.892421124
+     },
+     "case6468rte": {
+      "pred": 126.596388688,
+      "clipped": 121.838393692,
+      "synthetic": 116.553409184,
+      "shuffled": 146.1888919
+     },
+     "case6470rte": {
+      "pred": 114.744005102,
+      "clipped": 111.31206701,
+      "synthetic": 101.931106642,
+      "shuffled": 122.899870464
+     },
+     "case6495rte": {
+      "pred": 108.672367463,
+      "clipped": 105.429791182,
+      "synthetic": 94.098027003,
+      "shuffled": 113.092503372
+     },
+     "case6515rte": {
+      "pred": 98.140014885,
+      "clipped": 100.899381834,
+      "synthetic": 85.545386813,
+      "shuffled": 100.195915951
+     }
+    },
+    "9": {
+     "case1888rte": {
+      "pred": 44.164146608,
+      "clipped": 42.670226889,
+      "synthetic": 46.068106889,
+      "shuffled": 40.6565562
+     },
+     "case1951rte": {
+      "pred": 80.586732746,
+      "clipped": 86.442055561,
+      "synthetic": 97.74181538,
+      "shuffled": 86.502674468
+     },
+     "case2848rte": {
+      "pred": 160.425157564,
+      "clipped": 172.673255686,
+      "synthetic": 209.908847164,
+      "shuffled": 151.213701157
+     },
+     "case2868rte": {
+      "pred": 149.730102132,
+      "clipped": 158.150414879,
+      "synthetic": 189.517364076,
+      "shuffled": 156.263420105
+     },
+     "case6468rte": {
+      "pred": 139.898576797,
+      "clipped": 133.118184941,
+      "synthetic": 159.909609,
+      "shuffled": 137.598782189
+     },
+     "case6470rte": {
+      "pred": 124.944904461,
+      "clipped": 119.469591367,
+      "synthetic": 142.99885242,
+      "shuffled": 125.671520598
+     },
+     "case6495rte": {
+      "pred": 120.215635425,
+      "clipped": 112.319942423,
+      "synthetic": 132.960067141,
+      "shuffled": 118.678031053
+     },
+     "case6515rte": {
+      "pred": 109.995544577,
+      "clipped": 103.879296087,
+      "synthetic": 125.77991688,
+      "shuffled": 108.613849455
+     }
+    }
+   }
+  },
+  "0.1 FR->PL": {
+   "fixed": {
+    "case2383wp": {
+     "uniform": 20.61426792,
+     "oracle": 5.170574768,
+     "hop": 31.119832916,
+     "size": 17.539089327
+    },
+    "case2736sp": {
+     "uniform": 35.163415566,
+     "oracle": 6.744809633,
+     "hop": 50.682994019,
+     "size": 29.265013788
+    },
+    "case2737sop": {
+     "uniform": 40.127297792,
+     "oracle": 6.661880869,
+     "hop": 57.527779954,
+     "size": 37.181408768
+    },
+    "case2746wop": {
+     "uniform": 28.935735378,
+     "oracle": 6.359351302,
+     "hop": 42.207869361,
+     "size": 26.812003418
+    },
+    "case2746wp": {
+     "uniform": 37.317310589,
+     "oracle": 7.004148891,
+     "hop": 54.982399071,
+     "size": 31.849898825
+    },
+    "case3012wp": {
+     "uniform": 24.901352782,
+     "oracle": 6.51136731,
+     "hop": 37.783192332,
+     "size": 22.776982533
+    },
+    "case3375wp": {
+     "uniform": 63.200164215,
+     "oracle": 9.972709136,
+     "hop": 70.550772269,
+     "size": 56.975646618
+    }
+   },
+   "spent": {
+    "case2383wp": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 0.9999
+    },
+    "case2736sp": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case2737sop": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case2746wop": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 0.9999
+    },
+    "case2746wp": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case3012wp": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case3375wp": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    }
+   },
+   "trained": {
+    "0": {
+     "case2383wp": {
+      "pred": 27.525339665,
+      "clipped": 24.584522165,
+      "synthetic": 18.683859635,
+      "shuffled": 25.900073796
+     },
+     "case2736sp": {
+      "pred": 42.508748731,
+      "clipped": 38.752584528,
+      "synthetic": 33.151332749,
+      "shuffled": 37.813598695
+     },
+     "case2737sop": {
+      "pred": 48.985268389,
+      "clipped": 43.947566348,
+      "synthetic": 41.173921156,
+      "shuffled": 43.681379708
+     },
+     "case2746wop": {
+      "pred": 38.684243619,
+      "clipped": 35.193502276,
+      "synthetic": 30.349984416,
+      "shuffled": 33.534227666
+     },
+     "case2746wp": {
+      "pred": 43.270672333,
+      "clipped": 41.041242847,
+      "synthetic": 35.04271812,
+      "shuffled": 37.894611148
+     },
+     "case3012wp": {
+      "pred": 34.64421624,
+      "clipped": 31.21497175,
+      "synthetic": 24.031571741,
+      "shuffled": 29.226190015
+     },
+     "case3375wp": {
+      "pred": 56.112002231,
+      "clipped": 47.923786142,
+      "synthetic": 51.03725892,
+      "shuffled": 57.657611951
+     }
+    },
+    "1": {
+     "case2383wp": {
+      "pred": 27.873293783,
+      "clipped": 27.485880156,
+      "synthetic": 17.049460038,
+      "shuffled": 28.801208245
+     },
+     "case2736sp": {
+      "pred": 45.367020257,
+      "clipped": 43.061304242,
+      "synthetic": 28.217915215,
+      "shuffled": 39.389051167
+     },
+     "case2737sop": {
+      "pred": 50.016539669,
+      "clipped": 48.029959249,
+      "synthetic": 34.284693198,
+      "shuffled": 48.987660737
+     },
+     "case2746wop": {
+      "pred": 42.097704063,
+      "clipped": 39.475272671,
+      "synthetic": 27.626467506,
+      "shuffled": 37.379859619
+     },
+     "case2746wp": {
+      "pred": 48.25304808,
+      "clipped": 44.189286458,
+      "synthetic": 30.873877201,
+      "shuffled": 42.600733046
+     },
+     "case3012wp": {
+      "pred": 38.181538311,
+      "clipped": 34.682546435,
+      "synthetic": 25.228911698,
+      "shuffled": 33.559678923
+     },
+     "case3375wp": {
+      "pred": 53.464271891,
+      "clipped": 48.711308896,
+      "synthetic": 47.429375594,
+      "shuffled": 57.757143836
+     }
+    },
+    "2": {
+     "case2383wp": {
+      "pred": 27.41012245,
+      "clipped": 22.806049248,
+      "synthetic": 18.215172103,
+      "shuffled": 24.538323258
+     },
+     "case2736sp": {
+      "pred": 33.670811986,
+      "clipped": 33.473500274,
+      "synthetic": 32.904210739,
+      "shuffled": 37.271712794
+     },
+     "case2737sop": {
+      "pred": 39.882179761,
+      "clipped": 38.079587835,
+      "synthetic": 41.265537877,
+      "shuffled": 47.382601564
+     },
+     "case2746wop": {
+      "pred": 33.60681834,
+      "clipped": 30.13124523,
+      "synthetic": 30.044187016,
+      "shuffled": 32.053757082
+     },
+     "case2746wp": {
+      "pred": 37.082601484,
+      "clipped": 33.119175959,
+      "synthetic": 33.812415895,
+      "shuffled": 39.414238212
+     },
+     "case3012wp": {
+      "pred": 27.525571544,
+      "clipped": 24.676548972,
+      "synthetic": 23.844429514,
+      "shuffled": 29.993934233
+     },
+     "case3375wp": {
+      "pred": 49.935509327,
+      "clipped": 41.544045142,
+      "synthetic": 55.238528405,
+      "shuffled": 53.916057445
+     }
+    },
+    "3": {
+     "case2383wp": {
+      "pred": 28.857924981,
+      "clipped": 23.177028296,
+      "synthetic": 18.942378339,
+      "shuffled": 24.372211172
+     },
+     "case2736sp": {
+      "pred": 39.501865376,
+      "clipped": 37.748917361,
+      "synthetic": 32.190267276,
+      "shuffled": 37.816240728
+     },
+     "case2737sop": {
+      "pred": 45.130052432,
+      "clipped": 44.048983221,
+      "synthetic": 39.005343861,
+      "shuffled": 49.195790473
+     },
+     "case2746wop": {
+      "pred": 36.969194699,
+      "clipped": 32.966616707,
+      "synthetic": 27.191600135,
+      "shuffled": 38.441531563
+     },
+     "case2746wp": {
+      "pred": 40.721327401,
+      "clipped": 38.413941557,
+      "synthetic": 32.968663369,
+      "shuffled": 44.363501292
+     },
+     "case3012wp": {
+      "pred": 33.793715366,
+      "clipped": 31.26126079,
+      "synthetic": 25.415087101,
+      "shuffled": 31.203316027
+     },
+     "case3375wp": {
+      "pred": 56.783649593,
+      "clipped": 49.751062307,
+      "synthetic": 53.558692336,
+      "shuffled": 54.851416913
+     }
+    },
+    "4": {
+     "case2383wp": {
+      "pred": 22.707877972,
+      "clipped": 23.189100639,
+      "synthetic": 17.66892567,
+      "shuffled": 24.504708496
+     },
+     "case2736sp": {
+      "pred": 37.669920577,
+      "clipped": 33.63596942,
+      "synthetic": 28.910544925,
+      "shuffled": 36.177418447
+     },
+     "case2737sop": {
+      "pred": 43.357674396,
+      "clipped": 40.414968902,
+      "synthetic": 37.282337647,
+      "shuffled": 41.98454727
+     },
+     "case2746wop": {
+      "pred": 32.124155679,
+      "clipped": 33.404663929,
+      "synthetic": 25.629893122,
+      "shuffled": 32.909602679
+     },
+     "case2746wp": {
+      "pred": 37.959469564,
+      "clipped": 39.12502658,
+      "synthetic": 31.028885078,
+      "shuffled": 37.579996727
+     },
+     "case3012wp": {
+      "pred": 28.326376832,
+      "clipped": 28.371627524,
+      "synthetic": 23.034329842,
+      "shuffled": 28.782171044
+     },
+     "case3375wp": {
+      "pred": 43.337452668,
+      "clipped": 44.662067386,
+      "synthetic": 51.880969374,
+      "shuffled": 53.558494296
+     }
+    },
+    "5": {
+     "case2383wp": {
+      "pred": 21.745297544,
+      "clipped": 20.868765183,
+      "synthetic": 22.212522985,
+      "shuffled": 24.02715746
+     },
+     "case2736sp": {
+      "pred": 34.89401994,
+      "clipped": 28.192702817,
+      "synthetic": 38.497770995,
+      "shuffled": 33.958830491
+     },
+     "case2737sop": {
+      "pred": 39.749202717,
+      "clipped": 33.688501595,
+      "synthetic": 45.591590477,
+      "shuffled": 41.168685932
+     },
+     "case2746wop": {
+      "pred": 33.766621352,
+      "clipped": 32.063758875,
+      "synthetic": 33.53065146,
+      "shuffled": 31.936335006
+     },
+     "case2746wp": {
+      "pred": 37.389213662,
+      "clipped": 32.144476629,
+      "synthetic": 40.043502248,
+      "shuffled": 38.150623795
+     },
+     "case3012wp": {
+      "pred": 29.776115658,
+      "clipped": 25.55777589,
+      "synthetic": 27.881714481,
+      "shuffled": 28.259590975
+     },
+     "case3375wp": {
+      "pred": 49.394499481,
+      "clipped": 45.100578174,
+      "synthetic": 55.60247533,
+      "shuffled": 55.834020617
+     }
+    },
+    "6": {
+     "case2383wp": {
+      "pred": 22.620689391,
+      "clipped": 20.931273408,
+      "synthetic": 18.653269837,
+      "shuffled": 20.880005153
+     },
+     "case2736sp": {
+      "pred": 35.502242023,
+      "clipped": 37.776086897,
+      "synthetic": 29.968678351,
+      "shuffled": 37.466875915
+     },
+     "case2737sop": {
+      "pred": 43.137816926,
+      "clipped": 44.286268741,
+      "synthetic": 37.764900964,
+      "shuffled": 40.136670814
+     },
+     "case2746wop": {
+      "pred": 32.105843324,
+      "clipped": 32.856944364,
+      "synthetic": 27.527708411,
+      "shuffled": 34.190696382
+     },
+     "case2746wp": {
+      "pred": 37.472447599,
+      "clipped": 38.041029305,
+      "synthetic": 31.510946099,
+      "shuffled": 40.026498253
+     },
+     "case3012wp": {
+      "pred": 29.596277364,
+      "clipped": 28.39568285,
+      "synthetic": 23.710593817,
+      "shuffled": 26.931415164
+     },
+     "case3375wp": {
+      "pred": 47.026505985,
+      "clipped": 44.74927356,
+      "synthetic": 49.904661297,
+      "shuffled": 53.172287907
+     }
+    },
+    "7": {
+     "case2383wp": {
+      "pred": 26.505291686,
+      "clipped": 21.037969113,
+      "synthetic": 17.644651044,
+      "shuffled": 27.369266104
+     },
+     "case2736sp": {
+      "pred": 36.231601734,
+      "clipped": 28.492793183,
+      "synthetic": 31.634518115,
+      "shuffled": 41.132666862
+     },
+     "case2737sop": {
+      "pred": 42.439737205,
+      "clipped": 32.805609352,
+      "synthetic": 40.369865178,
+      "shuffled": 42.405728748
+     },
+     "case2746wop": {
+      "pred": 33.172465716,
+      "clipped": 26.009867744,
+      "synthetic": 27.366970475,
+      "shuffled": 37.807224697
+     },
+     "case2746wp": {
+      "pred": 37.670741007,
+      "clipped": 30.592493612,
+      "synthetic": 33.228831438,
+      "shuffled": 40.909745047
+     },
+     "case3012wp": {
+      "pred": 34.834385453,
+      "clipped": 25.563157111,
+      "synthetic": 24.020091596,
+      "shuffled": 31.961135077
+     },
+     "case3375wp": {
+      "pred": 52.517884112,
+      "clipped": 39.750453975,
+      "synthetic": 51.813628699,
+      "shuffled": 60.210608051
+     }
+    },
+    "8": {
+     "case2383wp": {
+      "pred": 27.056966781,
+      "clipped": 23.452168024,
+      "synthetic": 19.455532557,
+      "shuffled": 25.556182503
+     },
+     "case2736sp": {
+      "pred": 37.465287518,
+      "clipped": 38.462039376,
+      "synthetic": 34.322638037,
+      "shuffled": 37.809723435
+     },
+     "case2737sop": {
+      "pred": 45.658548349,
+      "clipped": 45.106366878,
+      "synthetic": 41.484460789,
+      "shuffled": 46.263921984
+     },
+     "case2746wop": {
+      "pred": 37.837237739,
+      "clipped": 34.247580778,
+      "synthetic": 29.452894423,
+      "shuffled": 32.193147814
+     },
+     "case2746wp": {
+      "pred": 40.53430031,
+      "clipped": 39.21075993,
+      "synthetic": 36.095885263,
+      "shuffled": 37.90369109
+     },
+     "case3012wp": {
+      "pred": 30.444144345,
+      "clipped": 28.548902277,
+      "synthetic": 26.722452008,
+      "shuffled": 31.215325784
+     },
+     "case3375wp": {
+      "pred": 45.630654431,
+      "clipped": 44.622606154,
+      "synthetic": 53.342941509,
+      "shuffled": 56.381819631
+     }
+    },
+    "9": {
+     "case2383wp": {
+      "pred": 24.571012578,
+      "clipped": 23.805182435,
+      "synthetic": 17.293884928,
+      "shuffled": 23.779249524
+     },
+     "case2736sp": {
+      "pred": 37.26976389,
+      "clipped": 37.80453214,
+      "synthetic": 27.764462249,
+      "shuffled": 37.513015908
+     },
+     "case2737sop": {
+      "pred": 44.54788018,
+      "clipped": 47.553254177,
+      "synthetic": 35.708623046,
+      "shuffled": 45.009004022
+     },
+     "case2746wop": {
+      "pred": 35.435155382,
+      "clipped": 34.326101278,
+      "synthetic": 26.857397701,
+      "shuffled": 28.694791321
+     },
+     "case2746wp": {
+      "pred": 38.219415454,
+      "clipped": 38.838060682,
+      "synthetic": 31.083479479,
+      "shuffled": 34.97522935
+     },
+     "case3012wp": {
+      "pred": 31.530309411,
+      "clipped": 29.651568124,
+      "synthetic": 23.517859787,
+      "shuffled": 28.854333611
+     },
+     "case3375wp": {
+      "pred": 49.885005799,
+      "clipped": 47.521480501,
+      "synthetic": 49.71958226,
+      "shuffled": 50.352139254
+     }
+    }
+   }
+  },
+  "0.03 PL->FR": {
+   "fixed": {
+    "case1888rte": {
+     "uniform": 21.492073245,
+     "oracle": 1.204531017,
+     "hop": 22.413427721,
+     "size": 45.272473919
+    },
+    "case1951rte": {
+     "uniform": 48.623725285,
+     "oracle": 1.599527979,
+     "hop": 51.198328928,
+     "size": 100.775773002
+    },
+    "case2848rte": {
+     "uniform": 89.296432027,
+     "oracle": 2.3028921,
+     "hop": 93.609178004,
+     "size": 190.08336716
+    },
+    "case2868rte": {
+     "uniform": 84.252543965,
+     "oracle": 2.457412951,
+     "hop": 90.493510908,
+     "size": 166.727992993
+    },
+    "case6468rte": {
+     "uniform": 66.480034794,
+     "oracle": 4.281125419,
+     "hop": 68.359695065,
+     "size": 116.35265832
+    },
+    "case6470rte": {
+     "uniform": 58.984614581,
+     "oracle": 4.201071221,
+     "hop": 60.796481991,
+     "size": 101.241639691
+    },
+    "case6495rte": {
+     "uniform": 53.7904328,
+     "oracle": 4.27162197,
+     "hop": 56.230317432,
+     "size": 90.950415215
+    },
+    "case6515rte": {
+     "uniform": 49.01369305,
+     "oracle": 4.132971493,
+     "hop": 51.366210169,
+     "size": 79.809646198
+    }
+   },
+   "spent": {
+    "case1888rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case1951rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case2848rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case2868rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case6468rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case6470rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case6495rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case6515rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    }
+   },
+   "trained": {
+    "0": {
+     "case1888rte": {
+      "pred": 10.665272595,
+      "clipped": 6.838649477,
+      "synthetic": 28.008455023,
+      "shuffled": 26.516988094
+     },
+     "case1951rte": {
+      "pred": 18.124121383,
+      "clipped": 11.291372235,
+      "synthetic": 63.606318215,
+      "shuffled": 45.666405712
+     },
+     "case2848rte": {
+      "pred": 28.634512223,
+      "clipped": 15.121052813,
+      "synthetic": 120.909099994,
+      "shuffled": 76.692832822
+     },
+     "case2868rte": {
+      "pred": 32.586230746,
+      "clipped": 18.022835679,
+      "synthetic": 107.672488886,
+      "shuffled": 79.644667924
+     },
+     "case6468rte": {
+      "pred": 42.718499891,
+      "clipped": 31.118654416,
+      "synthetic": 80.617083163,
+      "shuffled": 68.551908763
+     },
+     "case6470rte": {
+      "pred": 36.25487698,
+      "clipped": 26.276634194,
+      "synthetic": 69.880750175,
+      "shuffled": 66.78513769
+     },
+     "case6495rte": {
+      "pred": 33.25482653,
+      "clipped": 24.606617764,
+      "synthetic": 63.444203586,
+      "shuffled": 58.137965951
+     },
+     "case6515rte": {
+      "pred": 31.28040847,
+      "clipped": 22.37221479,
+      "synthetic": 56.795487791,
+      "shuffled": 52.363108889
+     }
+    },
+    "1": {
+     "case1888rte": {
+      "pred": 15.566945615,
+      "clipped": 19.010572622,
+      "synthetic": 27.693637226,
+      "shuffled": 19.883468768
+     },
+     "case1951rte": {
+      "pred": 35.034487882,
+      "clipped": 35.744334685,
+      "synthetic": 60.632387334,
+      "shuffled": 44.461937343
+     },
+     "case2848rte": {
+      "pred": 57.321432233,
+      "clipped": 68.444337688,
+      "synthetic": 114.180803344,
+      "shuffled": 91.840561296
+     },
+     "case2868rte": {
+      "pred": 58.777918224,
+      "clipped": 60.865401392,
+      "synthetic": 94.123365536,
+      "shuffled": 82.524657782
+     },
+     "case6468rte": {
+      "pred": 53.283100969,
+      "clipped": 50.771422966,
+      "synthetic": 72.445370413,
+      "shuffled": 77.1510111
+     },
+     "case6470rte": {
+      "pred": 47.012011959,
+      "clipped": 48.067004856,
+      "synthetic": 63.159703922,
+      "shuffled": 61.816165104
+     },
+     "case6495rte": {
+      "pred": 44.413636512,
+      "clipped": 45.807656771,
+      "synthetic": 56.587810063,
+      "shuffled": 56.922436065
+     },
+     "case6515rte": {
+      "pred": 39.992590716,
+      "clipped": 41.930057746,
+      "synthetic": 49.73670758,
+      "shuffled": 50.20323318
+     }
+    },
+    "2": {
+     "case1888rte": {
+      "pred": 15.454154008,
+      "clipped": 18.710297207,
+      "synthetic": 32.652930763,
+      "shuffled": 24.67034287
+     },
+     "case1951rte": {
+      "pred": 24.85905227,
+      "clipped": 29.080360203,
+      "synthetic": 72.589378199,
+      "shuffled": 41.575407652
+     },
+     "case2848rte": {
+      "pred": 44.603105682,
+      "clipped": 64.181382209,
+      "synthetic": 135.817534778,
+      "shuffled": 76.39754077
+     },
+     "case2868rte": {
+      "pred": 44.44544894,
+      "clipped": 45.939659136,
+      "synthetic": 121.387215897,
+      "shuffled": 69.674280429
+     },
+     "case6468rte": {
+      "pred": 45.500080633,
+      "clipped": 45.71771678,
+      "synthetic": 81.665162931,
+      "shuffled": 72.854860626
+     },
+     "case6470rte": {
+      "pred": 41.557448959,
+      "clipped": 43.828165578,
+      "synthetic": 73.446850948,
+      "shuffled": 61.243691734
+     },
+     "case6495rte": {
+      "pred": 38.641682481,
+      "clipped": 40.507546785,
+      "synthetic": 67.630031503,
+      "shuffled": 54.314186154
+     },
+     "case6515rte": {
+      "pred": 40.207054623,
+      "clipped": 35.77382472,
+      "synthetic": 62.096772835,
+      "shuffled": 55.938431044
+     }
+    },
+    "3": {
+     "case1888rte": {
+      "pred": 7.388602601,
+      "clipped": 10.704050918,
+      "synthetic": 29.435056339,
+      "shuffled": 21.578480079
+     },
+     "case1951rte": {
+      "pred": 12.405037227,
+      "clipped": 17.750719723,
+      "synthetic": 64.155839913,
+      "shuffled": 32.748342231
+     },
+     "case2848rte": {
+      "pred": 22.350685873,
+      "clipped": 37.842360441,
+      "synthetic": 124.280657046,
+      "shuffled": 58.781141974
+     },
+     "case2868rte": {
+      "pred": 27.460235102,
+      "clipped": 36.815195875,
+      "synthetic": 103.678463703,
+      "shuffled": 68.192372403
+     },
+     "case6468rte": {
+      "pred": 33.815817626,
+      "clipped": 43.072428128,
+      "synthetic": 76.854329647,
+      "shuffled": 68.294581397
+     },
+     "case6470rte": {
+      "pred": 27.710925312,
+      "clipped": 36.456458671,
+      "synthetic": 66.768360757,
+      "shuffled": 60.221910746
+     },
+     "case6495rte": {
+      "pred": 25.867765231,
+      "clipped": 34.352952621,
+      "synthetic": 61.16958801,
+      "shuffled": 55.236438653
+     },
+     "case6515rte": {
+      "pred": 30.256827745,
+      "clipped": 36.772575156,
+      "synthetic": 54.986357848,
+      "shuffled": 49.641413772
+     }
+    },
+    "4": {
+     "case1888rte": {
+      "pred": 14.225373611,
+      "clipped": 15.735936643,
+      "synthetic": 41.912633873,
+      "shuffled": 23.308083982
+     },
+     "case1951rte": {
+      "pred": 25.450975165,
+      "clipped": 28.27304327,
+      "synthetic": 96.826919164,
+      "shuffled": 45.766054425
+     },
+     "case2848rte": {
+      "pred": 43.058695964,
+      "clipped": 53.141185977,
+      "synthetic": 181.782755793,
+      "shuffled": 89.071047522
+     },
+     "case2868rte": {
+      "pred": 38.873824579,
+      "clipped": 47.750882277,
+      "synthetic": 158.573428823,
+      "shuffled": 86.192911018
+     },
+     "case6468rte": {
+      "pred": 43.066545136,
+      "clipped": 45.746331309,
+      "synthetic": 111.116337077,
+      "shuffled": 77.163496192
+     },
+     "case6470rte": {
+      "pred": 39.001485661,
+      "clipped": 42.249213015,
+      "synthetic": 93.675616478,
+      "shuffled": 65.87583592
+     },
+     "case6495rte": {
+      "pred": 33.065473849,
+      "clipped": 39.473353736,
+      "synthetic": 84.191373674,
+      "shuffled": 57.474971766
+     },
+     "case6515rte": {
+      "pred": 30.83980113,
+      "clipped": 35.4309769,
+      "synthetic": 73.470920672,
+      "shuffled": 52.329525442
+     }
+    },
+    "5": {
+     "case1888rte": {
+      "pred": 14.886222262,
+      "clipped": 18.087349293,
+      "synthetic": 28.306474467,
+      "shuffled": 24.034941869
+     },
+     "case1951rte": {
+      "pred": 27.658725185,
+      "clipped": 36.60027383,
+      "synthetic": 54.430007684,
+      "shuffled": 48.910227644
+     },
+     "case2848rte": {
+      "pred": 49.666223851,
+      "clipped": 66.359712127,
+      "synthetic": 92.137752372,
+      "shuffled": 89.585349786
+     },
+     "case2868rte": {
+      "pred": 46.674139698,
+      "clipped": 60.005451386,
+      "synthetic": 83.581234096,
+      "shuffled": 75.586842812
+     },
+     "case6468rte": {
+      "pred": 48.208028367,
+      "clipped": 52.265829082,
+      "synthetic": 65.257549543,
+      "shuffled": 73.951178521
+     },
+     "case6470rte": {
+      "pred": 42.535106612,
+      "clipped": 48.395957418,
+      "synthetic": 56.261163156,
+      "shuffled": 63.623916356
+     },
+     "case6495rte": {
+      "pred": 38.409007336,
+      "clipped": 45.302588402,
+      "synthetic": 51.274422295,
+      "shuffled": 55.844360716
+     },
+     "case6515rte": {
+      "pred": 35.205252882,
+      "clipped": 42.344088982,
+      "synthetic": 46.230166665,
+      "shuffled": 52.50692429
+     }
+    },
+    "6": {
+     "case1888rte": {
+      "pred": 24.928510395,
+      "clipped": 24.224963718,
+      "synthetic": 29.626473292,
+      "shuffled": 25.280301954
+     },
+     "case1951rte": {
+      "pred": 48.997066572,
+      "clipped": 40.387525777,
+      "synthetic": 63.199313633,
+      "shuffled": 46.043468166
+     },
+     "case2848rte": {
+      "pred": 103.881071845,
+      "clipped": 84.168669649,
+      "synthetic": 119.61243316,
+      "shuffled": 91.761035453
+     },
+     "case2868rte": {
+      "pred": 87.294480804,
+      "clipped": 71.584623861,
+      "synthetic": 102.278933174,
+      "shuffled": 70.970471802
+     },
+     "case6468rte": {
+      "pred": 67.606108701,
+      "clipped": 67.004172632,
+      "synthetic": 79.705091274,
+      "shuffled": 72.794712847
+     },
+     "case6470rte": {
+      "pred": 62.601725138,
+      "clipped": 61.890432367,
+      "synthetic": 71.230253543,
+      "shuffled": 61.007677498
+     },
+     "case6495rte": {
+      "pred": 60.216598848,
+      "clipped": 59.873191499,
+      "synthetic": 65.685018008,
+      "shuffled": 58.378443338
+     },
+     "case6515rte": {
+      "pred": 60.206862556,
+      "clipped": 53.796878329,
+      "synthetic": 58.422652282,
+      "shuffled": 51.750132586
+     }
+    },
+    "7": {
+     "case1888rte": {
+      "pred": 21.304758911,
+      "clipped": 24.114821277,
+      "synthetic": 29.65030452,
+      "shuffled": 19.675148364
+     },
+     "case1951rte": {
+      "pred": 39.710785305,
+      "clipped": 51.068992229,
+      "synthetic": 67.743245032,
+      "shuffled": 33.232038363
+     },
+     "case2848rte": {
+      "pred": 79.021271697,
+      "clipped": 111.978700317,
+      "synthetic": 128.822909669,
+      "shuffled": 81.434725453
+     },
+     "case2868rte": {
+      "pred": 76.191557897,
+      "clipped": 94.079624018,
+      "synthetic": 118.968048926,
+      "shuffled": 73.450109329
+     },
+     "case6468rte": {
+      "pred": 67.595033465,
+      "clipped": 76.484646058,
+      "synthetic": 80.7338029,
+      "shuffled": 68.843735208
+     },
+     "case6470rte": {
+      "pred": 62.817336977,
+      "clipped": 71.995194633,
+      "synthetic": 70.611657011,
+      "shuffled": 52.543048924
+     },
+     "case6495rte": {
+      "pred": 58.077272739,
+      "clipped": 70.483981665,
+      "synthetic": 64.992857296,
+      "shuffled": 54.9124367
+     },
+     "case6515rte": {
+      "pred": 59.888664668,
+      "clipped": 69.311748726,
+      "synthetic": 57.917522765,
+      "shuffled": 54.432395605
+     }
+    },
+    "8": {
+     "case1888rte": {
+      "pred": 17.655635073,
+      "clipped": 19.495509274,
+      "synthetic": 27.580195562,
+      "shuffled": 25.962591649
+     },
+     "case1951rte": {
+      "pred": 36.273405555,
+      "clipped": 37.812982147,
+      "synthetic": 52.973619846,
+      "shuffled": 49.750409762
+     },
+     "case2848rte": {
+      "pred": 72.123201474,
+      "clipped": 81.037260382,
+      "synthetic": 98.419688246,
+      "shuffled": 91.76994597
+     },
+     "case2868rte": {
+      "pred": 68.754070116,
+      "clipped": 69.067241557,
+      "synthetic": 86.075408356,
+      "shuffled": 79.87641977
+     },
+     "case6468rte": {
+      "pred": 55.368706457,
+      "clipped": 59.476733159,
+      "synthetic": 65.179787749,
+      "shuffled": 74.878686472
+     },
+     "case6470rte": {
+      "pred": 50.255042891,
+      "clipped": 56.279470989,
+      "synthetic": 57.970093339,
+      "shuffled": 60.882783902
+     },
+     "case6495rte": {
+      "pred": 48.812670955,
+      "clipped": 53.465476699,
+      "synthetic": 52.63942313,
+      "shuffled": 57.35916096
+     },
+     "case6515rte": {
+      "pred": 43.650337513,
+      "clipped": 53.952043734,
+      "synthetic": 46.82792642,
+      "shuffled": 49.970458294
+     }
+    },
+    "9": {
+     "case1888rte": {
+      "pred": 23.628515715,
+      "clipped": 19.617176511,
+      "synthetic": 34.373000423,
+      "shuffled": 24.40567689
+     },
+     "case1951rte": {
+      "pred": 38.399580711,
+      "clipped": 32.431169598,
+      "synthetic": 74.290844435,
+      "shuffled": 49.091504794
+     },
+     "case2848rte": {
+      "pred": 66.475413163,
+      "clipped": 56.354535327,
+      "synthetic": 139.954515785,
+      "shuffled": 89.124306271
+     },
+     "case2868rte": {
+      "pred": 61.262946468,
+      "clipped": 48.681975009,
+      "synthetic": 121.193970428,
+      "shuffled": 90.138406544
+     },
+     "case6468rte": {
+      "pred": 54.136675714,
+      "clipped": 43.63258111,
+      "synthetic": 89.000981404,
+      "shuffled": 71.370432671
+     },
+     "case6470rte": {
+      "pred": 49.037943678,
+      "clipped": 40.126570179,
+      "synthetic": 80.433728032,
+      "shuffled": 60.948132837
+     },
+     "case6495rte": {
+      "pred": 45.905870323,
+      "clipped": 36.326351303,
+      "synthetic": 77.428263975,
+      "shuffled": 56.157307438
+     },
+     "case6515rte": {
+      "pred": 41.709339078,
+      "clipped": 33.666331545,
+      "synthetic": 74.096499709,
+      "shuffled": 54.475025256
+     }
+    }
+   }
+  },
+  "0.03 FR->PL": {
+   "fixed": {
+    "case2383wp": {
+     "uniform": 8.900203888,
+     "oracle": 0.941678757,
+     "hop": 18.471696335,
+     "size": 7.884816177
+    },
+    "case2736sp": {
+     "uniform": 15.985898019,
+     "oracle": 1.246452883,
+     "hop": 31.945605033,
+     "size": 14.918361968
+    },
+    "case2737sop": {
+     "uniform": 23.584921298,
+     "oracle": 1.225221919,
+     "hop": 39.31476871,
+     "size": 20.409256974
+    },
+    "case2746wop": {
+     "uniform": 16.126417841,
+     "oracle": 1.208515623,
+     "hop": 29.605840684,
+     "size": 14.636494271
+    },
+    "case2746wp": {
+     "uniform": 16.876623223,
+     "oracle": 1.273981962,
+     "hop": 33.648937508,
+     "size": 15.503754337
+    },
+    "case3012wp": {
+     "uniform": 14.298035657,
+     "oracle": 1.211911021,
+     "hop": 26.189854122,
+     "size": 12.275332614
+    },
+    "case3375wp": {
+     "uniform": 33.693418671,
+     "oracle": 1.66988913,
+     "hop": 47.439753749,
+     "size": 35.447149398
+    }
+   },
+   "spent": {
+    "case2383wp": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case2736sp": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case2737sop": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case2746wop": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case2746wp": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case3012wp": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case3375wp": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    }
+   },
+   "trained": {
+    "0": {
+     "case2383wp": {
+      "pred": 12.837841383,
+      "clipped": 10.680243423,
+      "synthetic": 9.327015852,
+      "shuffled": 11.270312366
+     },
+     "case2736sp": {
+      "pred": 25.291272063,
+      "clipped": 22.814556497,
+      "synthetic": 18.355385937,
+      "shuffled": 17.672515912
+     },
+     "case2737sop": {
+      "pred": 32.693314234,
+      "clipped": 29.102564467,
+      "synthetic": 25.366512682,
+      "shuffled": 21.363646707
+     },
+     "case2746wop": {
+      "pred": 21.793442132,
+      "clipped": 18.058617816,
+      "synthetic": 17.457183943,
+      "shuffled": 15.430520925
+     },
+     "case2746wp": {
+      "pred": 24.68379777,
+      "clipped": 20.357378616,
+      "synthetic": 19.053308492,
+      "shuffled": 18.614026344
+     },
+     "case3012wp": {
+      "pred": 18.73184801,
+      "clipped": 14.474570374,
+      "synthetic": 13.361835074,
+      "shuffled": 12.530620087
+     },
+     "case3375wp": {
+      "pred": 29.963773045,
+      "clipped": 22.41162772,
+      "synthetic": 33.321389726,
+      "shuffled": 30.229960145
+     }
+    },
+    "1": {
+     "case2383wp": {
+      "pred": 10.023932533,
+      "clipped": 9.541250399,
+      "synthetic": 7.662072723,
+      "shuffled": 11.745859871
+     },
+     "case2736sp": {
+      "pred": 21.713689396,
+      "clipped": 23.453001137,
+      "synthetic": 13.866796456,
+      "shuffled": 16.83470164
+     },
+     "case2737sop": {
+      "pred": 26.345540398,
+      "clipped": 27.203991335,
+      "synthetic": 19.064382724,
+      "shuffled": 22.82887116
+     },
+     "case2746wop": {
+      "pred": 19.771197986,
+      "clipped": 20.693696325,
+      "synthetic": 12.04354803,
+      "shuffled": 16.309605668
+     },
+     "case2746wp": {
+      "pred": 21.769238165,
+      "clipped": 20.94947655,
+      "synthetic": 14.155283557,
+      "shuffled": 20.345693657
+     },
+     "case3012wp": {
+      "pred": 15.461482689,
+      "clipped": 14.994236178,
+      "synthetic": 11.725463994,
+      "shuffled": 16.168360114
+     },
+     "case3375wp": {
+      "pred": 23.909829465,
+      "clipped": 21.675133525,
+      "synthetic": 27.437418614,
+      "shuffled": 25.810669343
+     }
+    },
+    "2": {
+     "case2383wp": {
+      "pred": 12.858174589,
+      "clipped": 11.093249073,
+      "synthetic": 8.935288761,
+      "shuffled": 11.449905462
+     },
+     "case2736sp": {
+      "pred": 17.305623151,
+      "clipped": 17.131861672,
+      "synthetic": 17.064990679,
+      "shuffled": 16.751795282
+     },
+     "case2737sop": {
+      "pred": 21.109098756,
+      "clipped": 19.969775084,
+      "synthetic": 21.885090184,
+      "shuffled": 28.555297632
+     },
+     "case2746wop": {
+      "pred": 16.574790844,
+      "clipped": 14.249396004,
+      "synthetic": 15.387700727,
+      "shuffled": 16.021406644
+     },
+     "case2746wp": {
+      "pred": 19.720781075,
+      "clipped": 15.115528198,
+      "synthetic": 16.900886735,
+      "shuffled": 20.164762105
+     },
+     "case3012wp": {
+      "pred": 14.19203532,
+      "clipped": 11.685923225,
+      "synthetic": 12.401513306,
+      "shuffled": 16.156902955
+     },
+     "case3375wp": {
+      "pred": 24.136237912,
+      "clipped": 20.121533681,
+      "synthetic": 33.974899567,
+      "shuffled": 24.848061523
+     }
+    },
+    "3": {
+     "case2383wp": {
+      "pred": 13.366629041,
+      "clipped": 13.223568587,
+      "synthetic": 9.722179598,
+      "shuffled": 10.890850934
+     },
+     "case2736sp": {
+      "pred": 18.548389596,
+      "clipped": 22.334094465,
+      "synthetic": 18.302856059,
+      "shuffled": 17.630815943
+     },
+     "case2737sop": {
+      "pred": 22.473264334,
+      "clipped": 26.967775415,
+      "synthetic": 23.232362859,
+      "shuffled": 24.232439467
+     },
+     "case2746wop": {
+      "pred": 19.669148892,
+      "clipped": 20.265750245,
+      "synthetic": 15.742945492,
+      "shuffled": 18.9884608
+     },
+     "case2746wp": {
+      "pred": 20.680433296,
+      "clipped": 24.537376699,
+      "synthetic": 18.192154965,
+      "shuffled": 21.458417391
+     },
+     "case3012wp": {
+      "pred": 15.669756453,
+      "clipped": 15.745173125,
+      "synthetic": 13.443738754,
+      "shuffled": 14.983317362
+     },
+     "case3375wp": {
+      "pred": 22.046271761,
+      "clipped": 22.002306601,
+      "synthetic": 34.211104232,
+      "shuffled": 24.48021979
+     }
+    },
+    "4": {
+     "case2383wp": {
+      "pred": 9.138032407,
+      "clipped": 11.328521917,
+      "synthetic": 7.384809392,
+      "shuffled": 10.922492323
+     },
+     "case2736sp": {
+      "pred": 18.761689264,
+      "clipped": 21.242358929,
+      "synthetic": 13.682776688,
+      "shuffled": 18.527423227
+     },
+     "case2737sop": {
+      "pred": 22.914439036,
+      "clipped": 26.04764187,
+      "synthetic": 17.432354495,
+      "shuffled": 19.533797435
+     },
+     "case2746wop": {
+      "pred": 18.426290264,
+      "clipped": 19.562015326,
+      "synthetic": 13.336827416,
+      "shuffled": 16.557610451
+     },
+     "case2746wp": {
+      "pred": 20.481769945,
+      "clipped": 23.07785039,
+      "synthetic": 14.063363925,
+      "shuffled": 18.617116818
+     },
+     "case3012wp": {
+      "pred": 13.296399575,
+      "clipped": 17.06253746,
+      "synthetic": 10.698894929,
+      "shuffled": 12.757754202
+     },
+     "case3375wp": {
+      "pred": 21.232159075,
+      "clipped": 23.436761507,
+      "synthetic": 31.870186662,
+      "shuffled": 25.295930775
+     }
+    },
+    "5": {
+     "case2383wp": {
+      "pred": 9.755190074,
+      "clipped": 8.947827616,
+      "synthetic": 12.297678157,
+      "shuffled": 10.571870155
+     },
+     "case2736sp": {
+      "pred": 15.214257165,
+      "clipped": 14.152565588,
+      "synthetic": 22.440892115,
+      "shuffled": 18.36185418
+     },
+     "case2737sop": {
+      "pred": 17.858621748,
+      "clipped": 16.162680594,
+      "synthetic": 28.817442345,
+      "shuffled": 22.620516936
+     },
+     "case2746wop": {
+      "pred": 17.115039247,
+      "clipped": 11.773987099,
+      "synthetic": 21.055774029,
+      "shuffled": 16.143605303
+     },
+     "case2746wp": {
+      "pred": 16.043761213,
+      "clipped": 15.176050308,
+      "synthetic": 24.043828626,
+      "shuffled": 20.510566211
+     },
+     "case3012wp": {
+      "pred": 14.010943242,
+      "clipped": 12.214803349,
+      "synthetic": 16.890107584,
+      "shuffled": 15.748337161
+     },
+     "case3375wp": {
+      "pred": 25.444860015,
+      "clipped": 21.054217639,
+      "synthetic": 36.02439497,
+      "shuffled": 26.978508925
+     }
+    },
+    "6": {
+     "case2383wp": {
+      "pred": 10.142727009,
+      "clipped": 9.750267662,
+      "synthetic": 8.350283787,
+      "shuffled": 8.846503581
+     },
+     "case2736sp": {
+      "pred": 21.891951063,
+      "clipped": 20.866821756,
+      "synthetic": 15.817584283,
+      "shuffled": 20.443531193
+     },
+     "case2737sop": {
+      "pred": 28.73857254,
+      "clipped": 26.085866063,
+      "synthetic": 20.588111689,
+      "shuffled": 20.303482174
+     },
+     "case2746wop": {
+      "pred": 18.83470367,
+      "clipped": 19.044446444,
+      "synthetic": 13.851999742,
+      "shuffled": 14.755492447
+     },
+     "case2746wp": {
+      "pred": 20.519290175,
+      "clipped": 20.67201337,
+      "synthetic": 15.035439936,
+      "shuffled": 17.63512934
+     },
+     "case3012wp": {
+      "pred": 16.543024809,
+      "clipped": 13.201589094,
+      "synthetic": 11.778443026,
+      "shuffled": 12.146732363
+     },
+     "case3375wp": {
+      "pred": 25.012958068,
+      "clipped": 20.395708377,
+      "synthetic": 31.55794951,
+      "shuffled": 26.48686574
+     }
+    },
+    "7": {
+     "case2383wp": {
+      "pred": 10.443221914,
+      "clipped": 8.327634877,
+      "synthetic": 7.832178885,
+      "shuffled": 10.997364475
+     },
+     "case2736sp": {
+      "pred": 14.797553031,
+      "clipped": 12.1293829,
+      "synthetic": 14.549442411,
+      "shuffled": 19.588975551
+     },
+     "case2737sop": {
+      "pred": 16.990705236,
+      "clipped": 14.023207171,
+      "synthetic": 19.453076064,
+      "shuffled": 23.023245714
+     },
+     "case2746wop": {
+      "pred": 12.765354538,
+      "clipped": 11.187104374,
+      "synthetic": 14.093628854,
+      "shuffled": 17.608544265
+     },
+     "case2746wp": {
+      "pred": 16.23203723,
+      "clipped": 14.112992899,
+      "synthetic": 15.586150928,
+      "shuffled": 16.995602985
+     },
+     "case3012wp": {
+      "pred": 14.806296859,
+      "clipped": 10.968859328,
+      "synthetic": 11.4497343,
+      "shuffled": 14.563787943
+     },
+     "case3375wp": {
+      "pred": 23.467629511,
+      "clipped": 17.461198901,
+      "synthetic": 30.758138508,
+      "shuffled": 29.915445356
+     }
+    },
+    "8": {
+     "case2383wp": {
+      "pred": 12.556785942,
+      "clipped": 10.502484313,
+      "synthetic": 10.347333728,
+      "shuffled": 10.351429047
+     },
+     "case2736sp": {
+      "pred": 21.237509983,
+      "clipped": 23.09906255,
+      "synthetic": 19.216830851,
+      "shuffled": 17.190878872
+     },
+     "case2737sop": {
+      "pred": 26.018882132,
+      "clipped": 29.967761274,
+      "synthetic": 23.665777457,
+      "shuffled": 26.037710817
+     },
+     "case2746wop": {
+      "pred": 20.169964111,
+      "clipped": 20.500452865,
+      "synthetic": 17.97822234,
+      "shuffled": 14.436894942
+     },
+     "case2746wp": {
+      "pred": 21.875398986,
+      "clipped": 22.751376664,
+      "synthetic": 20.161514898,
+      "shuffled": 18.998026792
+     },
+     "case3012wp": {
+      "pred": 14.823943722,
+      "clipped": 13.047259031,
+      "synthetic": 14.855936294,
+      "shuffled": 13.591066301
+     },
+     "case3375wp": {
+      "pred": 22.768012704,
+      "clipped": 20.188767162,
+      "synthetic": 30.601167364,
+      "shuffled": 29.055478312
+     }
+    },
+    "9": {
+     "case2383wp": {
+      "pred": 11.719112809,
+      "clipped": 10.111057802,
+      "synthetic": 7.912925957,
+      "shuffled": 11.025283532
+     },
+     "case2736sp": {
+      "pred": 19.588250228,
+      "clipped": 18.825436286,
+      "synthetic": 14.699692332,
+      "shuffled": 18.657403101
+     },
+     "case2737sop": {
+      "pred": 23.896235732,
+      "clipped": 26.778060568,
+      "synthetic": 19.493090399,
+      "shuffled": 27.721264808
+     },
+     "case2746wop": {
+      "pred": 20.201801262,
+      "clipped": 18.874042156,
+      "synthetic": 13.974751161,
+      "shuffled": 15.460133617
+     },
+     "case2746wp": {
+      "pred": 21.653457421,
+      "clipped": 20.355134796,
+      "synthetic": 15.085898726,
+      "shuffled": 19.133635349
+     },
+     "case3012wp": {
+      "pred": 15.89951504,
+      "clipped": 14.96918444,
+      "synthetic": 11.96313641,
+      "shuffled": 12.868885788
+     },
+     "case3375wp": {
+      "pred": 24.710374318,
+      "clipped": 23.763536209,
+      "synthetic": 30.952141229,
+      "shuffled": 24.539388288
+     }
+    }
+   }
+  },
+  "0.3 PL->FR": {
+   "fixed": {
+    "case1888rte": {
+     "uniform": 69.091495195,
+     "oracle": 32.688425634,
+     "hop": 69.091495195,
+     "size": 77.981401808
+    },
+    "case1951rte": {
+     "uniform": 116.848433481,
+     "oracle": 52.95907712,
+     "hop": 116.848433481,
+     "size": 183.098737712
+    },
+    "case2848rte": {
+     "uniform": 226.599605699,
+     "oracle": 72.924478228,
+     "hop": 226.599605699,
+     "size": 367.2370355
+    },
+    "case2868rte": {
+     "uniform": 225.322902867,
+     "oracle": 81.664136577,
+     "hop": 225.322902867,
+     "size": 362.078504934
+    },
+    "case6468rte": {
+     "uniform": 221.082869535,
+     "oracle": 105.244090664,
+     "hop": 221.082869535,
+     "size": 303.882115984
+    },
+    "case6470rte": {
+     "uniform": 196.02644187,
+     "oracle": 102.726795848,
+     "hop": 196.02644187,
+     "size": 262.998211491
+    },
+    "case6495rte": {
+     "uniform": 181.420339492,
+     "oracle": 100.112336056,
+     "hop": 181.420339492,
+     "size": 246.96259444
+    },
+    "case6515rte": {
+     "uniform": 168.868546123,
+     "oracle": 97.136299129,
+     "hop": 168.868546123,
+     "size": 229.115817557
+    }
+   },
+   "spent": {
+    "case1888rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case1951rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case2848rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case2868rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case6468rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case6470rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case6495rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case6515rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    }
+   },
+   "trained": {
+    "0": {
+     "case1888rte": {
+      "pred": 72.146067278,
+      "clipped": 70.609833391,
+      "synthetic": 77.473515506,
+      "shuffled": 72.853264801
+     },
+     "case1951rte": {
+      "pred": 134.101606012,
+      "clipped": 150.077722667,
+      "synthetic": 156.297263805,
+      "shuffled": 146.785958405
+     },
+     "case2848rte": {
+      "pred": 268.269202413,
+      "clipped": 300.533377316,
+      "synthetic": 286.835245957,
+      "shuffled": 272.225042885
+     },
+     "case2868rte": {
+      "pred": 243.277288845,
+      "clipped": 280.427096904,
+      "synthetic": 288.515319827,
+      "shuffled": 272.692828182
+     },
+     "case6468rte": {
+      "pred": 241.443176412,
+      "clipped": 253.704874007,
+      "synthetic": 299.41525138,
+      "shuffled": 260.647664499
+     },
+     "case6470rte": {
+      "pred": 213.908305954,
+      "clipped": 223.034622201,
+      "synthetic": 253.098384205,
+      "shuffled": 228.220727027
+     },
+     "case6495rte": {
+      "pred": 203.251207202,
+      "clipped": 206.974979221,
+      "synthetic": 234.83382284,
+      "shuffled": 221.685442073
+     },
+     "case6515rte": {
+      "pred": 190.031178415,
+      "clipped": 190.962321444,
+      "synthetic": 216.740828462,
+      "shuffled": 201.752548103
+     }
+    },
+    "1": {
+     "case1888rte": {
+      "pred": 82.466035998,
+      "clipped": 78.845347878,
+      "synthetic": 72.151666074,
+      "shuffled": 71.314832525
+     },
+     "case1951rte": {
+      "pred": 162.054268805,
+      "clipped": 164.510507948,
+      "synthetic": 138.691026663,
+      "shuffled": 144.279934925
+     },
+     "case2848rte": {
+      "pred": 306.673898662,
+      "clipped": 324.445596427,
+      "synthetic": 257.655753649,
+      "shuffled": 269.384272186
+     },
+     "case2868rte": {
+      "pred": 301.914531027,
+      "clipped": 312.131457886,
+      "synthetic": 253.615103488,
+      "shuffled": 263.837847591
+     },
+     "case6468rte": {
+      "pred": 294.911646708,
+      "clipped": 279.288244751,
+      "synthetic": 264.555239023,
+      "shuffled": 274.766908709
+     },
+     "case6470rte": {
+      "pred": 256.433317107,
+      "clipped": 244.184150825,
+      "synthetic": 231.541304476,
+      "shuffled": 247.299584266
+     },
+     "case6495rte": {
+      "pred": 238.649383324,
+      "clipped": 229.90328371,
+      "synthetic": 215.758207079,
+      "shuffled": 231.54618865
+     },
+     "case6515rte": {
+      "pred": 221.453532001,
+      "clipped": 212.232217051,
+      "synthetic": 200.374960441,
+      "shuffled": 217.336569134
+     }
+    },
+    "2": {
+     "case1888rte": {
+      "pred": 83.406713596,
+      "clipped": 78.065862779,
+      "synthetic": 80.277013871,
+      "shuffled": 74.917556816
+     },
+     "case1951rte": {
+      "pred": 164.18743806,
+      "clipped": 169.442117689,
+      "synthetic": 174.27051988,
+      "shuffled": 142.657414314
+     },
+     "case2848rte": {
+      "pred": 325.297899438,
+      "clipped": 359.433202901,
+      "synthetic": 351.576166089,
+      "shuffled": 279.237041853
+     },
+     "case2868rte": {
+      "pred": 318.47508114,
+      "clipped": 339.446176689,
+      "synthetic": 341.810200189,
+      "shuffled": 267.668657971
+     },
+     "case6468rte": {
+      "pred": 286.02162823,
+      "clipped": 282.723626601,
+      "synthetic": 311.579226418,
+      "shuffled": 272.018291631
+     },
+     "case6470rte": {
+      "pred": 253.071738427,
+      "clipped": 250.169179921,
+      "synthetic": 269.892460891,
+      "shuffled": 246.685772269
+     },
+     "case6495rte": {
+      "pred": 235.844551222,
+      "clipped": 235.132199188,
+      "synthetic": 253.550378086,
+      "shuffled": 225.990528329
+     },
+     "case6515rte": {
+      "pred": 223.376968909,
+      "clipped": 220.169935353,
+      "synthetic": 233.748330332,
+      "shuffled": 218.619674498
+     }
+    },
+    "3": {
+     "case1888rte": {
+      "pred": 79.010684268,
+      "clipped": 80.144014651,
+      "synthetic": 66.657996119,
+      "shuffled": 74.484630147
+     },
+     "case1951rte": {
+      "pred": 149.18640316,
+      "clipped": 161.533068571,
+      "synthetic": 133.138237089,
+      "shuffled": 147.616506092
+     },
+     "case2848rte": {
+      "pred": 292.875628102,
+      "clipped": 323.572998381,
+      "synthetic": 248.831225044,
+      "shuffled": 261.463640667
+     },
+     "case2868rte": {
+      "pred": 281.834966018,
+      "clipped": 314.517550923,
+      "synthetic": 244.59764421,
+      "shuffled": 267.197480977
+     },
+     "case6468rte": {
+      "pred": 275.720708014,
+      "clipped": 293.89057934,
+      "synthetic": 257.908824147,
+      "shuffled": 276.085955762
+     },
+     "case6470rte": {
+      "pred": 249.588857944,
+      "clipped": 261.14643753,
+      "synthetic": 228.609263228,
+      "shuffled": 247.769605357
+     },
+     "case6495rte": {
+      "pred": 236.909578012,
+      "clipped": 245.155396308,
+      "synthetic": 214.415569418,
+      "shuffled": 235.450960907
+     },
+     "case6515rte": {
+      "pred": 222.553170475,
+      "clipped": 231.449529722,
+      "synthetic": 202.815905478,
+      "shuffled": 216.687790719
+     }
+    },
+    "4": {
+     "case1888rte": {
+      "pred": 81.085184134,
+      "clipped": 78.786359032,
+      "synthetic": 75.606344598,
+      "shuffled": 73.143429189
+     },
+     "case1951rte": {
+      "pred": 160.048689628,
+      "clipped": 172.366306616,
+      "synthetic": 166.447594534,
+      "shuffled": 144.645276014
+     },
+     "case2848rte": {
+      "pred": 317.209622305,
+      "clipped": 343.932821956,
+      "synthetic": 325.494796997,
+      "shuffled": 287.493766789
+     },
+     "case2868rte": {
+      "pred": 302.526630765,
+      "clipped": 335.967384463,
+      "synthetic": 318.767665097,
+      "shuffled": 263.246787438
+     },
+     "case6468rte": {
+      "pred": 294.786410306,
+      "clipped": 292.697238732,
+      "synthetic": 303.605865784,
+      "shuffled": 270.845042868
+     },
+     "case6470rte": {
+      "pred": 259.245632495,
+      "clipped": 257.004997797,
+      "synthetic": 264.008015932,
+      "shuffled": 235.562914435
+     },
+     "case6495rte": {
+      "pred": 240.872176651,
+      "clipped": 239.363282215,
+      "synthetic": 242.417144711,
+      "shuffled": 224.281412127
+     },
+     "case6515rte": {
+      "pred": 220.609448501,
+      "clipped": 223.234264397,
+      "synthetic": 222.814079189,
+      "shuffled": 209.235591293
+     }
+    },
+    "5": {
+     "case1888rte": {
+      "pred": 75.455961913,
+      "clipped": 79.078034676,
+      "synthetic": 62.502012932,
+      "shuffled": 72.344280624
+     },
+     "case1951rte": {
+      "pred": 147.840602818,
+      "clipped": 165.159196172,
+      "synthetic": 121.596229858,
+      "shuffled": 145.717807003
+     },
+     "case2848rte": {
+      "pred": 300.094850618,
+      "clipped": 321.004585976,
+      "synthetic": 216.892600205,
+      "shuffled": 280.103837902
+     },
+     "case2868rte": {
+      "pred": 282.750289901,
+      "clipped": 305.83279081,
+      "synthetic": 213.325630937,
+      "shuffled": 260.093938394
+     },
+     "case6468rte": {
+      "pred": 273.901117531,
+      "clipped": 277.622054963,
+      "synthetic": 231.204056421,
+      "shuffled": 260.032723622
+     },
+     "case6470rte": {
+      "pred": 241.405267776,
+      "clipped": 245.836081967,
+      "synthetic": 206.589383574,
+      "shuffled": 237.158916153
+     },
+     "case6495rte": {
+      "pred": 226.978956228,
+      "clipped": 234.400927723,
+      "synthetic": 196.686672003,
+      "shuffled": 223.044210455
+     },
+     "case6515rte": {
+      "pred": 211.002741727,
+      "clipped": 215.091205567,
+      "synthetic": 188.098465216,
+      "shuffled": 209.945807534
+     }
+    },
+    "6": {
+     "case1888rte": {
+      "pred": 84.902596394,
+      "clipped": 82.552211775,
+      "synthetic": 79.163521822,
+      "shuffled": 78.406803182
+     },
+     "case1951rte": {
+      "pred": 168.960832432,
+      "clipped": 182.177169472,
+      "synthetic": 143.714944534,
+      "shuffled": 147.194893835
+     },
+     "case2848rte": {
+      "pred": 343.396252003,
+      "clipped": 361.224927011,
+      "synthetic": 292.087869461,
+      "shuffled": 284.078356387
+     },
+     "case2868rte": {
+      "pred": 332.973259593,
+      "clipped": 352.697483305,
+      "synthetic": 277.164723978,
+      "shuffled": 278.683220475
+     },
+     "case6468rte": {
+      "pred": 287.965290802,
+      "clipped": 310.003844603,
+      "synthetic": 285.517540862,
+      "shuffled": 276.990000637
+     },
+     "case6470rte": {
+      "pred": 259.068419998,
+      "clipped": 273.18841767,
+      "synthetic": 253.059688724,
+      "shuffled": 243.794099043
+     },
+     "case6495rte": {
+      "pred": 252.269954808,
+      "clipped": 256.750504659,
+      "synthetic": 239.416131032,
+      "shuffled": 241.263727662
+     },
+     "case6515rte": {
+      "pred": 237.975605834,
+      "clipped": 240.221978022,
+      "synthetic": 228.607167645,
+      "shuffled": 218.84609474
+     }
+    },
+    "7": {
+     "case1888rte": {
+      "pred": 87.328939853,
+      "clipped": 82.920695686,
+      "synthetic": 71.792922495,
+      "shuffled": 77.865210785
+     },
+     "case1951rte": {
+      "pred": 175.623323829,
+      "clipped": 184.481474657,
+      "synthetic": 143.157758431,
+      "shuffled": 144.260851502
+     },
+     "case2848rte": {
+      "pred": 343.126846475,
+      "clipped": 361.468733918,
+      "synthetic": 292.114191975,
+      "shuffled": 277.098177492
+     },
+     "case2868rte": {
+      "pred": 338.253847918,
+      "clipped": 339.088018245,
+      "synthetic": 279.016489983,
+      "shuffled": 285.498659377
+     },
+     "case6468rte": {
+      "pred": 328.724970657,
+      "clipped": 314.757063312,
+      "synthetic": 271.012903229,
+      "shuffled": 299.422074291
+     },
+     "case6470rte": {
+      "pred": 290.758055628,
+      "clipped": 278.232218007,
+      "synthetic": 244.778492716,
+      "shuffled": 257.154514018
+     },
+     "case6495rte": {
+      "pred": 277.119502651,
+      "clipped": 260.536580145,
+      "synthetic": 230.859369918,
+      "shuffled": 252.34856627
+     },
+     "case6515rte": {
+      "pred": 260.899659447,
+      "clipped": 244.683073843,
+      "synthetic": 217.73444231,
+      "shuffled": 238.575035845
+     }
+    },
+    "8": {
+     "case1888rte": {
+      "pred": 84.347838709,
+      "clipped": 81.061851002,
+      "synthetic": 67.800363969,
+      "shuffled": 74.954687466
+     },
+     "case1951rte": {
+      "pred": 165.835787371,
+      "clipped": 180.220269188,
+      "synthetic": 123.682562288,
+      "shuffled": 147.386874268
+     },
+     "case2848rte": {
+      "pred": 318.115200508,
+      "clipped": 345.265978644,
+      "synthetic": 228.648868442,
+      "shuffled": 281.411006428
+     },
+     "case2868rte": {
+      "pred": 317.248402426,
+      "clipped": 335.439292903,
+      "synthetic": 216.960152253,
+      "shuffled": 260.676352425
+     },
+     "case6468rte": {
+      "pred": 292.829038257,
+      "clipped": 305.139379613,
+      "synthetic": 240.740619755,
+      "shuffled": 276.033953497
+     },
+     "case6470rte": {
+      "pred": 259.309933875,
+      "clipped": 266.43224839,
+      "synthetic": 215.191170329,
+      "shuffled": 240.811533877
+     },
+     "case6495rte": {
+      "pred": 248.993784784,
+      "clipped": 249.620548974,
+      "synthetic": 204.849215501,
+      "shuffled": 229.789087878
+     },
+     "case6515rte": {
+      "pred": 226.564457283,
+      "clipped": 228.535024109,
+      "synthetic": 197.31646746,
+      "shuffled": 213.735446527
+     }
+    },
+    "9": {
+     "case1888rte": {
+      "pred": 80.503027754,
+      "clipped": 82.920247648,
+      "synthetic": 74.360031694,
+      "shuffled": 73.086443209
+     },
+     "case1951rte": {
+      "pred": 174.731666159,
+      "clipped": 183.8612422,
+      "synthetic": 152.713631706,
+      "shuffled": 145.056071408
+     },
+     "case2848rte": {
+      "pred": 344.764682799,
+      "clipped": 354.609205532,
+      "synthetic": 320.902927974,
+      "shuffled": 263.690566136
+     },
+     "case2868rte": {
+      "pred": 340.995914948,
+      "clipped": 351.215187877,
+      "synthetic": 293.440045396,
+      "shuffled": 265.049755007
+     },
+     "case6468rte": {
+      "pred": 297.358486315,
+      "clipped": 311.731071659,
+      "synthetic": 292.758583209,
+      "shuffled": 272.611717086
+     },
+     "case6470rte": {
+      "pred": 272.043701732,
+      "clipped": 274.849821672,
+      "synthetic": 262.858689096,
+      "shuffled": 242.945744666
+     },
+     "case6495rte": {
+      "pred": 254.220211245,
+      "clipped": 261.635439472,
+      "synthetic": 248.331679306,
+      "shuffled": 230.923957152
+     },
+     "case6515rte": {
+      "pred": 233.887544301,
+      "clipped": 247.674340026,
+      "synthetic": 235.893062017,
+      "shuffled": 216.661270807
+     }
+    }
+   }
+  },
+  "0.3 FR->PL": {
+   "fixed": {
+    "case2383wp": {
+     "uniform": 44.129613264,
+     "oracle": 22.91133228,
+     "hop": 54.737577804,
+     "size": 38.290645372
+    },
+    "case2736sp": {
+     "uniform": 66.045274313,
+     "oracle": 30.215097738,
+     "hop": 79.757030263,
+     "size": 57.002078284
+    },
+    "case2737sop": {
+     "uniform": 76.552584067,
+     "oracle": 29.7114652,
+     "hop": 86.456635156,
+     "size": 67.439360031
+    },
+    "case2746wop": {
+     "uniform": 61.006506802,
+     "oracle": 27.971759706,
+     "hop": 67.689607336,
+     "size": 50.53038537
+    },
+    "case2746wp": {
+     "uniform": 68.652001455,
+     "oracle": 31.397209094,
+     "hop": 84.634294553,
+     "size": 59.674173798
+    },
+    "case3012wp": {
+     "uniform": 56.496873031,
+     "oracle": 28.779336737,
+     "hop": 61.467894893,
+     "size": 45.901847788
+    },
+    "case3375wp": {
+     "uniform": 94.762597465,
+     "oracle": 43.347302333,
+     "hop": 120.449967082,
+     "size": 90.033618752
+    }
+   },
+   "spent": {
+    "case2383wp": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case2736sp": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 0.9999
+    },
+    "case2737sop": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    },
+    "case2746wop": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 0.9999
+    },
+    "case2746wp": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 0.9999
+    },
+    "case3012wp": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 0.9999
+    },
+    "case3375wp": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0,
+     "size": 1.0
+    }
+   },
+   "trained": {
+    "0": {
+     "case2383wp": {
+      "pred": 53.857180402,
+      "clipped": 52.023190327,
+      "synthetic": 46.606476608,
+      "shuffled": 49.693612124
+     },
+     "case2736sp": {
+      "pred": 78.652899349,
+      "clipped": 77.118057224,
+      "synthetic": 69.753031857,
+      "shuffled": 68.736049721
+     },
+     "case2737sop": {
+      "pred": 87.187976706,
+      "clipped": 83.101667209,
+      "synthetic": 79.375218373,
+      "shuffled": 77.207697961
+     },
+     "case2746wop": {
+      "pred": 71.860755674,
+      "clipped": 68.34743072,
+      "synthetic": 61.881179333,
+      "shuffled": 62.635145515
+     },
+     "case2746wp": {
+      "pred": 79.242661348,
+      "clipped": 78.778473062,
+      "synthetic": 71.750316216,
+      "shuffled": 72.20956248
+     },
+     "case3012wp": {
+      "pred": 64.823779135,
+      "clipped": 64.619385068,
+      "synthetic": 56.469027795,
+      "shuffled": 56.424651596
+     },
+     "case3375wp": {
+      "pred": 107.332922741,
+      "clipped": 104.5424149,
+      "synthetic": 95.659706808,
+      "shuffled": 103.470388791
+     }
+    },
+    "1": {
+     "case2383wp": {
+      "pred": 57.746474527,
+      "clipped": 53.626750483,
+      "synthetic": 45.513818182,
+      "shuffled": 50.518505448
+     },
+     "case2736sp": {
+      "pred": 83.60933297,
+      "clipped": 76.770051437,
+      "synthetic": 67.86901219,
+      "shuffled": 69.548948324
+     },
+     "case2737sop": {
+      "pred": 92.230505957,
+      "clipped": 85.507987367,
+      "synthetic": 75.464857361,
+      "shuffled": 83.461360614
+     },
+     "case2746wop": {
+      "pred": 75.039895615,
+      "clipped": 71.200164339,
+      "synthetic": 59.495176751,
+      "shuffled": 65.359667103
+     },
+     "case2746wp": {
+      "pred": 85.899548599,
+      "clipped": 81.211508306,
+      "synthetic": 71.882508607,
+      "shuffled": 75.534663716
+     },
+     "case3012wp": {
+      "pred": 68.022837799,
+      "clipped": 65.071158314,
+      "synthetic": 57.109708794,
+      "shuffled": 58.760824985
+     },
+     "case3375wp": {
+      "pred": 110.085412823,
+      "clipped": 105.03112729,
+      "synthetic": 99.981674728,
+      "shuffled": 106.934229449
+     }
+    },
+    "2": {
+     "case2383wp": {
+      "pred": 50.511559285,
+      "clipped": 48.856826336,
+      "synthetic": 43.810992634,
+      "shuffled": 47.812700228
+     },
+     "case2736sp": {
+      "pred": 66.585524192,
+      "clipped": 66.465268475,
+      "synthetic": 72.005866634,
+      "shuffled": 67.877494812
+     },
+     "case2737sop": {
+      "pred": 76.406472875,
+      "clipped": 74.902120758,
+      "synthetic": 82.230522817,
+      "shuffled": 81.795145054
+     },
+     "case2746wop": {
+      "pred": 62.101234204,
+      "clipped": 61.355680904,
+      "synthetic": 62.047665916,
+      "shuffled": 61.504073089
+     },
+     "case2746wp": {
+      "pred": 70.417249202,
+      "clipped": 69.458429693,
+      "synthetic": 72.694105867,
+      "shuffled": 72.837004519
+     },
+     "case3012wp": {
+      "pred": 56.629180862,
+      "clipped": 57.803780047,
+      "synthetic": 56.82662629,
+      "shuffled": 54.945082636
+     },
+     "case3375wp": {
+      "pred": 97.224255783,
+      "clipped": 95.954682363,
+      "synthetic": 101.253123491,
+      "shuffled": 102.808407019
+     }
+    },
+    "3": {
+     "case2383wp": {
+      "pred": 53.235626529,
+      "clipped": 49.460407754,
+      "synthetic": 49.248694139,
+      "shuffled": 47.006259538
+     },
+     "case2736sp": {
+      "pred": 72.990325844,
+      "clipped": 74.199403086,
+      "synthetic": 70.539959415,
+      "shuffled": 68.09206679
+     },
+     "case2737sop": {
+      "pred": 84.893162883,
+      "clipped": 84.559406859,
+      "synthetic": 77.370587746,
+      "shuffled": 79.295904357
+     },
+     "case2746wop": {
+      "pred": 66.200272286,
+      "clipped": 66.105999673,
+      "synthetic": 61.529130023,
+      "shuffled": 63.191426708
+     },
+     "case2746wp": {
+      "pred": 74.901101984,
+      "clipped": 75.307073879,
+      "synthetic": 72.190983185,
+      "shuffled": 73.118095713
+     },
+     "case3012wp": {
+      "pred": 61.58273585,
+      "clipped": 61.096317143,
+      "synthetic": 60.168917767,
+      "shuffled": 57.23995129
+     },
+     "case3375wp": {
+      "pred": 105.343254149,
+      "clipped": 100.908837652,
+      "synthetic": 100.369935659,
+      "shuffled": 99.641281795
+     }
+    },
+    "4": {
+     "case2383wp": {
+      "pred": 50.085373434,
+      "clipped": 47.738930478,
+      "synthetic": 44.392797191,
+      "shuffled": 47.891042323
+     },
+     "case2736sp": {
+      "pred": 73.333678679,
+      "clipped": 75.165592926,
+      "synthetic": 63.983769605,
+      "shuffled": 70.27416173
+     },
+     "case2737sop": {
+      "pred": 82.892426186,
+      "clipped": 84.075069007,
+      "synthetic": 72.612275482,
+      "shuffled": 79.37298056
+     },
+     "case2746wop": {
+      "pred": 68.799643148,
+      "clipped": 65.437744857,
+      "synthetic": 57.518439303,
+      "shuffled": 60.892835437
+     },
+     "case2746wp": {
+      "pred": 75.653903501,
+      "clipped": 76.1590472,
+      "synthetic": 66.246426986,
+      "shuffled": 70.355009084
+     },
+     "case3012wp": {
+      "pred": 63.384239816,
+      "clipped": 59.543011848,
+      "synthetic": 53.255775307,
+      "shuffled": 55.874398104
+     },
+     "case3375wp": {
+      "pred": 99.641090823,
+      "clipped": 101.714521934,
+      "synthetic": 92.99820761,
+      "shuffled": 100.714094346
+     }
+    },
+    "5": {
+     "case2383wp": {
+      "pred": 48.012301063,
+      "clipped": 46.222420763,
+      "synthetic": 51.122328789,
+      "shuffled": 46.671423655
+     },
+     "case2736sp": {
+      "pred": 71.817482168,
+      "clipped": 67.453273438,
+      "synthetic": 77.270294744,
+      "shuffled": 68.515982754
+     },
+     "case2737sop": {
+      "pred": 81.687298517,
+      "clipped": 77.417136668,
+      "synthetic": 85.282963214,
+      "shuffled": 74.093108499
+     },
+     "case2746wop": {
+      "pred": 67.481360607,
+      "clipped": 61.770893367,
+      "synthetic": 67.984448824,
+      "shuffled": 62.148790903
+     },
+     "case2746wp": {
+      "pred": 76.088102903,
+      "clipped": 69.693591043,
+      "synthetic": 79.535116684,
+      "shuffled": 72.133329708
+     },
+     "case3012wp": {
+      "pred": 60.917915783,
+      "clipped": 57.718560603,
+      "synthetic": 61.194594693,
+      "shuffled": 55.943675452
+     },
+     "case3375wp": {
+      "pred": 99.53585711,
+      "clipped": 96.657105506,
+      "synthetic": 101.595424662,
+      "shuffled": 100.271416571
+     }
+    },
+    "6": {
+     "case2383wp": {
+      "pred": 47.788571485,
+      "clipped": 45.922774585,
+      "synthetic": 45.754836347,
+      "shuffled": 46.684485182
+     },
+     "case2736sp": {
+      "pred": 64.316186743,
+      "clipped": 70.432322751,
+      "synthetic": 66.151216043,
+      "shuffled": 69.286895455
+     },
+     "case2737sop": {
+      "pred": 72.079711647,
+      "clipped": 80.232961797,
+      "synthetic": 73.467934523,
+      "shuffled": 76.360754207
+     },
+     "case2746wop": {
+      "pred": 59.593114268,
+      "clipped": 61.684664164,
+      "synthetic": 58.33031283,
+      "shuffled": 62.473662417
+     },
+     "case2746wp": {
+      "pred": 67.913567502,
+      "clipped": 70.403748805,
+      "synthetic": 68.083651462,
+      "shuffled": 72.14873808
+     },
+     "case3012wp": {
+      "pred": 58.462827442,
+      "clipped": 58.892521301,
+      "synthetic": 55.140964099,
+      "shuffled": 54.159695174
+     },
+     "case3375wp": {
+      "pred": 95.198722646,
+      "clipped": 97.76299641,
+      "synthetic": 94.225267764,
+      "shuffled": 97.719402932
+     }
+    },
+    "7": {
+     "case2383wp": {
+      "pred": 51.107705401,
+      "clipped": 47.276997837,
+      "synthetic": 42.57503397,
+      "shuffled": 49.394052773
+     },
+     "case2736sp": {
+      "pred": 81.228313022,
+      "clipped": 71.620614337,
+      "synthetic": 67.706657941,
+      "shuffled": 73.70051338
+     },
+     "case2737sop": {
+      "pred": 89.300072094,
+      "clipped": 80.632026827,
+      "synthetic": 73.751195022,
+      "shuffled": 76.747369928
+     },
+     "case2746wop": {
+      "pred": 69.43015535,
+      "clipped": 66.121595653,
+      "synthetic": 59.380866071,
+      "shuffled": 63.485384009
+     },
+     "case2746wp": {
+      "pred": 80.635684394,
+      "clipped": 75.50434844,
+      "synthetic": 69.78401263,
+      "shuffled": 72.546500989
+     },
+     "case3012wp": {
+      "pred": 67.660664325,
+      "clipped": 61.699295677,
+      "synthetic": 51.95773942,
+      "shuffled": 56.978953173
+     },
+     "case3375wp": {
+      "pred": 106.889849134,
+      "clipped": 99.623553898,
+      "synthetic": 93.965407377,
+      "shuffled": 103.753100776
+     }
+    },
+    "8": {
+     "case2383wp": {
+      "pred": 49.021308477,
+      "clipped": 48.538424387,
+      "synthetic": 47.709977089,
+      "shuffled": 45.361849472
+     },
+     "case2736sp": {
+      "pred": 70.088451042,
+      "clipped": 72.591703511,
+      "synthetic": 73.685229492,
+      "shuffled": 69.044623913
+     },
+     "case2737sop": {
+      "pred": 81.598547074,
+      "clipped": 81.148328827,
+      "synthetic": 82.460223843,
+      "shuffled": 77.783040965
+     },
+     "case2746wop": {
+      "pred": 62.501884069,
+      "clipped": 63.415113505,
+      "synthetic": 64.286272505,
+      "shuffled": 61.129495515
+     },
+     "case2746wp": {
+      "pred": 74.250823584,
+      "clipped": 74.693147538,
+      "synthetic": 73.91705006,
+      "shuffled": 71.503793258
+     },
+     "case3012wp": {
+      "pred": 60.923713292,
+      "clipped": 60.031436264,
+      "synthetic": 60.072167005,
+      "shuffled": 56.544425606
+     },
+     "case3375wp": {
+      "pred": 100.965602921,
+      "clipped": 99.883531496,
+      "synthetic": 98.113109644,
+      "shuffled": 100.708680115
+     }
+    },
+    "9": {
+     "case2383wp": {
+      "pred": 51.770264443,
+      "clipped": 50.274127215,
+      "synthetic": 45.53201955,
+      "shuffled": 47.64874918
+     },
+     "case2736sp": {
+      "pred": 73.248653943,
+      "clipped": 72.80169268,
+      "synthetic": 65.776761658,
+      "shuffled": 71.344110698
+     },
+     "case2737sop": {
+      "pred": 83.086085257,
+      "clipped": 81.838807215,
+      "synthetic": 75.03064549,
+      "shuffled": 82.695475654
+     },
+     "case2746wop": {
+      "pred": 67.114063538,
+      "clipped": 65.223658261,
+      "synthetic": 61.123659439,
+      "shuffled": 59.663767039
+     },
+     "case2746wp": {
+      "pred": 73.580855485,
+      "clipped": 73.945849781,
+      "synthetic": 68.295914473,
+      "shuffled": 70.183938385
+     },
+     "case3012wp": {
+      "pred": 60.823645807,
+      "clipped": 58.738188278,
+      "synthetic": 55.999942835,
+      "shuffled": 56.836788752
+     },
+     "case3375wp": {
+      "pred": 102.482680325,
+      "clipped": 100.198471505,
+      "synthetic": 95.402429613,
+      "shuffled": 99.696785255
+     }
+    }
+   }
+  },
+  "planted PL->FR": {
+   "fixed": {
+    "case1888rte": {
+     "uniform": 133.7413183,
+     "oracle": 0.0,
+     "hop": 133.7413183
+    },
+    "case1951rte": {
+     "uniform": 136.012851755,
+     "oracle": 0.0,
+     "hop": 136.012851755
+    },
+    "case2848rte": {
+     "uniform": 186.194897287,
+     "oracle": 0.0,
+     "hop": 186.194897287
+    },
+    "case2868rte": {
+     "uniform": 186.792582733,
+     "oracle": 0.0,
+     "hop": 186.792582733
+    },
+    "case6468rte": {
+     "uniform": 380.264591166,
+     "oracle": 0.0,
+     "hop": 380.264591166
+    },
+    "case6470rte": {
+     "uniform": 379.147754731,
+     "oracle": 0.0,
+     "hop": 379.147754731
+    },
+    "case6495rte": {
+     "uniform": 379.959243504,
+     "oracle": 0.0,
+     "hop": 379.959243504
+    },
+    "case6515rte": {
+     "uniform": 382.454224206,
+     "oracle": 0.0,
+     "hop": 382.454224206
+    }
+   },
+   "spent": {
+    "case1888rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0
+    },
+    "case1951rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0
+    },
+    "case2848rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0
+    },
+    "case2868rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0
+    },
+    "case6468rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0
+    },
+    "case6470rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0
+    },
+    "case6495rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0
+    },
+    "case6515rte": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0
+    }
+   },
+   "trained": {
+    "0": {
+     "case1888rte": {
+      "pred": 34.930734483,
+      "shuffled": 200.936434532
+     },
+     "case1951rte": {
+      "pred": 42.004314191,
+      "shuffled": 186.826180289
+     },
+     "case2848rte": {
+      "pred": 52.094017175,
+      "shuffled": 264.027782445
+     },
+     "case2868rte": {
+      "pred": 55.100095551,
+      "shuffled": 266.59508389
+     },
+     "case6468rte": {
+      "pred": 111.481843159,
+      "shuffled": 595.071787956
+     },
+     "case6470rte": {
+      "pred": 111.368905944,
+      "shuffled": 583.521179481
+     },
+     "case6495rte": {
+      "pred": 114.913182724,
+      "shuffled": 583.277749737
+     },
+     "case6515rte": {
+      "pred": 116.777557822,
+      "shuffled": 595.604196412
+     }
+    },
+    "1": {
+     "case1888rte": {
+      "pred": 40.729861102,
+      "shuffled": 184.4537742
+     },
+     "case1951rte": {
+      "pred": 45.238046016,
+      "shuffled": 189.302020487
+     },
+     "case2848rte": {
+      "pred": 55.907388456,
+      "shuffled": 275.034283545
+     },
+     "case2868rte": {
+      "pred": 62.608526606,
+      "shuffled": 278.298437507
+     },
+     "case6468rte": {
+      "pred": 136.419975762,
+      "shuffled": 594.870903284
+     },
+     "case6470rte": {
+      "pred": 139.028553457,
+      "shuffled": 581.690981432
+     },
+     "case6495rte": {
+      "pred": 142.607560259,
+      "shuffled": 593.172891999
+     },
+     "case6515rte": {
+      "pred": 144.733564522,
+      "shuffled": 585.158256334
+     }
+    },
+    "2": {
+     "case1888rte": {
+      "pred": 25.999736491,
+      "shuffled": 182.088104627
+     },
+     "case1951rte": {
+      "pred": 29.500923694,
+      "shuffled": 186.123169507
+     },
+     "case2848rte": {
+      "pred": 39.69752255,
+      "shuffled": 252.956829435
+     },
+     "case2868rte": {
+      "pred": 46.818131504,
+      "shuffled": 259.375288926
+     },
+     "case6468rte": {
+      "pred": 89.819602718,
+      "shuffled": 569.125475267
+     },
+     "case6470rte": {
+      "pred": 91.812867916,
+      "shuffled": 569.807105284
+     },
+     "case6495rte": {
+      "pred": 93.728302379,
+      "shuffled": 569.443434611
+     },
+     "case6515rte": {
+      "pred": 95.159309334,
+      "shuffled": 565.815663972
+     }
+    },
+    "3": {
+     "case1888rte": {
+      "pred": 35.213593715,
+      "shuffled": 186.456900015
+     },
+     "case1951rte": {
+      "pred": 42.302857932,
+      "shuffled": 185.541963945
+     },
+     "case2848rte": {
+      "pred": 48.773574042,
+      "shuffled": 267.991210302
+     },
+     "case2868rte": {
+      "pred": 55.978970767,
+      "shuffled": 272.840356688
+     },
+     "case6468rte": {
+      "pred": 109.469608935,
+      "shuffled": 580.385491802
+     },
+     "case6470rte": {
+      "pred": 110.41011506,
+      "shuffled": 577.838470017
+     },
+     "case6495rte": {
+      "pred": 113.411947977,
+      "shuffled": 575.48078118
+     },
+     "case6515rte": {
+      "pred": 119.519994123,
+      "shuffled": 587.743822456
+     }
+    },
+    "4": {
+     "case1888rte": {
+      "pred": 27.833855357,
+      "shuffled": 184.051994654
+     },
+     "case1951rte": {
+      "pred": 32.456892726,
+      "shuffled": 184.349613481
+     },
+     "case2848rte": {
+      "pred": 38.435832258,
+      "shuffled": 275.62446634
+     },
+     "case2868rte": {
+      "pred": 41.016900884,
+      "shuffled": 279.775700804
+     },
+     "case6468rte": {
+      "pred": 93.174450341,
+      "shuffled": 593.735726339
+     },
+     "case6470rte": {
+      "pred": 93.878049684,
+      "shuffled": 588.990581817
+     },
+     "case6495rte": {
+      "pred": 92.637816843,
+      "shuffled": 587.148144616
+     },
+     "case6515rte": {
+      "pred": 94.969227809,
+      "shuffled": 592.994731194
+     }
+    },
+    "5": {
+     "case1888rte": {
+      "pred": 31.318411396,
+      "shuffled": 182.975113737
+     },
+     "case1951rte": {
+      "pred": 38.037536363,
+      "shuffled": 188.377713041
+     },
+     "case2848rte": {
+      "pred": 43.933873514,
+      "shuffled": 266.924007714
+     },
+     "case2868rte": {
+      "pred": 52.264754108,
+      "shuffled": 275.06618684
+     },
+     "case6468rte": {
+      "pred": 108.364220658,
+      "shuffled": 573.897744699
+     },
+     "case6470rte": {
+      "pred": 106.718871199,
+      "shuffled": 571.639404164
+     },
+     "case6495rte": {
+      "pred": 107.29606434,
+      "shuffled": 571.011017467
+     },
+     "case6515rte": {
+      "pred": 112.737816364,
+      "shuffled": 573.912599788
+     }
+    },
+    "6": {
+     "case1888rte": {
+      "pred": 23.355296209,
+      "shuffled": 188.442606215
+     },
+     "case1951rte": {
+      "pred": 25.610105098,
+      "shuffled": 186.641075586
+     },
+     "case2848rte": {
+      "pred": 31.321458137,
+      "shuffled": 276.787357683
+     },
+     "case2868rte": {
+      "pred": 37.726030905,
+      "shuffled": 266.600156358
+     },
+     "case6468rte": {
+      "pred": 77.623979995,
+      "shuffled": 585.78762913
+     },
+     "case6470rte": {
+      "pred": 74.732516532,
+      "shuffled": 581.353739743
+     },
+     "case6495rte": {
+      "pred": 75.01394778,
+      "shuffled": 568.463769304
+     },
+     "case6515rte": {
+      "pred": 78.419098747,
+      "shuffled": 582.405157368
+     }
+    },
+    "7": {
+     "case1888rte": {
+      "pred": 26.780284983,
+      "shuffled": 179.544679193
+     },
+     "case1951rte": {
+      "pred": 43.700886694,
+      "shuffled": 193.259829599
+     },
+     "case2848rte": {
+      "pred": 37.114817293,
+      "shuffled": 266.241300889
+     },
+     "case2868rte": {
+      "pred": 46.03917264,
+      "shuffled": 275.845665498
+     },
+     "case6468rte": {
+      "pred": 91.748583773,
+      "shuffled": 580.673383526
+     },
+     "case6470rte": {
+      "pred": 92.249885522,
+      "shuffled": 582.639846697
+     },
+     "case6495rte": {
+      "pred": 95.106191885,
+      "shuffled": 593.267467548
+     },
+     "case6515rte": {
+      "pred": 102.955786708,
+      "shuffled": 577.788591981
+     }
+    },
+    "8": {
+     "case1888rte": {
+      "pred": 29.314232479,
+      "shuffled": 181.934671666
+     },
+     "case1951rte": {
+      "pred": 34.021626958,
+      "shuffled": 175.084475759
+     },
+     "case2848rte": {
+      "pred": 40.940901201,
+      "shuffled": 266.214029389
+     },
+     "case2868rte": {
+      "pred": 50.203225382,
+      "shuffled": 268.381250213
+     },
+     "case6468rte": {
+      "pred": 101.595660373,
+      "shuffled": 583.02056343
+     },
+     "case6470rte": {
+      "pred": 103.450238424,
+      "shuffled": 563.306255017
+     },
+     "case6495rte": {
+      "pred": 104.705457692,
+      "shuffled": 584.255983175
+     },
+     "case6515rte": {
+      "pred": 106.299538881,
+      "shuffled": 567.186822469
+     }
+    },
+    "9": {
+     "case1888rte": {
+      "pred": 34.441532029,
+      "shuffled": 196.896488268
+     },
+     "case1951rte": {
+      "pred": 43.96890083,
+      "shuffled": 194.023794289
+     },
+     "case2848rte": {
+      "pred": 47.079589981,
+      "shuffled": 274.171257609
+     },
+     "case2868rte": {
+      "pred": 55.803397532,
+      "shuffled": 279.694062886
+     },
+     "case6468rte": {
+      "pred": 107.143028187,
+      "shuffled": 609.933618249
+     },
+     "case6470rte": {
+      "pred": 106.390667229,
+      "shuffled": 609.785513457
+     },
+     "case6495rte": {
+      "pred": 110.92144966,
+      "shuffled": 599.238852619
+     },
+     "case6515rte": {
+      "pred": 114.396260347,
+      "shuffled": 602.939563354
+     }
+    }
+   }
+  },
+  "planted FR->PL": {
+   "fixed": {
+    "case2383wp": {
+     "uniform": 158.453639426,
+     "oracle": 0.0,
+     "hop": 158.453639426
+    },
+    "case2736sp": {
+     "uniform": 174.12428997,
+     "oracle": 0.0,
+     "hop": 174.12428997
+    },
+    "case2737sop": {
+     "uniform": 173.546556338,
+     "oracle": 0.0,
+     "hop": 173.546556338
+    },
+    "case2746wop": {
+     "uniform": 174.401300597,
+     "oracle": 0.0,
+     "hop": 174.401300597
+    },
+    "case2746wp": {
+     "uniform": 176.059749311,
+     "oracle": 0.0,
+     "hop": 176.059749311
+    },
+    "case3012wp": {
+     "uniform": 183.637832832,
+     "oracle": 0.0,
+     "hop": 183.637832832
+    },
+    "case3375wp": {
+     "uniform": 229.927169293,
+     "oracle": 0.0,
+     "hop": 229.927169293
+    }
+   },
+   "spent": {
+    "case2383wp": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0
+    },
+    "case2736sp": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0
+    },
+    "case2737sop": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0
+    },
+    "case2746wop": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0
+    },
+    "case2746wp": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0
+    },
+    "case3012wp": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0
+    },
+    "case3375wp": {
+     "uniform": 1.0,
+     "oracle": 1.0,
+     "hop": 1.0
+    }
+   },
+   "trained": {
+    "0": {
+     "case2383wp": {
+      "pred": 8.846219607,
+      "shuffled": 194.935801231
+     },
+     "case2736sp": {
+      "pred": 9.530396308,
+      "shuffled": 198.547385078
+     },
+     "case2737sop": {
+      "pred": 9.418232038,
+      "shuffled": 205.619346591
+     },
+     "case2746wop": {
+      "pred": 9.563441935,
+      "shuffled": 208.542517456
+     },
+     "case2746wp": {
+      "pred": 10.009289563,
+      "shuffled": 208.038921303
+     },
+     "case3012wp": {
+      "pred": 7.959550416,
+      "shuffled": 213.041404927
+     },
+     "case3375wp": {
+      "pred": 11.032674702,
+      "shuffled": 259.548682093
+     }
+    },
+    "1": {
+     "case2383wp": {
+      "pred": 10.121109004,
+      "shuffled": 191.613924188
+     },
+     "case2736sp": {
+      "pred": 9.470829959,
+      "shuffled": 204.037998152
+     },
+     "case2737sop": {
+      "pred": 9.447004739,
+      "shuffled": 216.146315677
+     },
+     "case2746wop": {
+      "pred": 9.690018031,
+      "shuffled": 210.073387416
+     },
+     "case2746wp": {
+      "pred": 9.509608067,
+      "shuffled": 209.344127045
+     },
+     "case3012wp": {
+      "pred": 8.814820024,
+      "shuffled": 218.05534213
+     },
+     "case3375wp": {
+      "pred": 12.390004206,
+      "shuffled": 262.988634333
+     }
+    },
+    "2": {
+     "case2383wp": {
+      "pred": 11.15055615,
+      "shuffled": 188.170682524
+     },
+     "case2736sp": {
+      "pred": 11.076247691,
+      "shuffled": 197.990058267
+     },
+     "case2737sop": {
+      "pred": 10.854536191,
+      "shuffled": 197.628182753
+     },
+     "case2746wop": {
+      "pred": 11.968108272,
+      "shuffled": 199.677882101
+     },
+     "case2746wp": {
+      "pred": 11.792946134,
+      "shuffled": 201.9910784
+     },
+     "case3012wp": {
+      "pred": 10.450667546,
+      "shuffled": 212.594186677
+     },
+     "case3375wp": {
+      "pred": 14.553482957,
+      "shuffled": 253.319900585
+     }
+    },
+    "3": {
+     "case2383wp": {
+      "pred": 5.72337888,
+      "shuffled": 188.698390266
+     },
+     "case2736sp": {
+      "pred": 6.01409742,
+      "shuffled": 204.873365822
+     },
+     "case2737sop": {
+      "pred": 6.388917979,
+      "shuffled": 202.779242947
+     },
+     "case2746wop": {
+      "pred": 4.850888269,
+      "shuffled": 205.750831698
+     },
+     "case2746wp": {
+      "pred": 4.813101156,
+      "shuffled": 206.07938345
+     },
+     "case3012wp": {
+      "pred": 6.83836897,
+      "shuffled": 215.06374936
+     },
+     "case3375wp": {
+      "pred": 9.189924866,
+      "shuffled": 262.092713199
+     }
+    },
+    "4": {
+     "case2383wp": {
+      "pred": 5.029852308,
+      "shuffled": 186.96804563
+     },
+     "case2736sp": {
+      "pred": 3.43884344,
+      "shuffled": 194.680168606
+     },
+     "case2737sop": {
+      "pred": 3.315924984,
+      "shuffled": 195.000572154
+     },
+     "case2746wop": {
+      "pred": 4.16276979,
+      "shuffled": 204.699394171
+     },
+     "case2746wp": {
+      "pred": 4.019218685,
+      "shuffled": 203.353647638
+     },
+     "case3012wp": {
+      "pred": 3.948125751,
+      "shuffled": 209.087885718
+     },
+     "case3375wp": {
+      "pred": 8.68860728,
+      "shuffled": 250.49813341
+     }
+    },
+    "5": {
+     "case2383wp": {
+      "pred": 5.451428771,
+      "shuffled": 188.413062129
+     },
+     "case2736sp": {
+      "pred": 10.184880933,
+      "shuffled": 202.157624103
+     },
+     "case2737sop": {
+      "pred": 9.760063734,
+      "shuffled": 195.610135847
+     },
+     "case2746wop": {
+      "pred": 9.559497475,
+      "shuffled": 196.765684916
+     },
+     "case2746wp": {
+      "pred": 9.704850251,
+      "shuffled": 196.231059471
+     },
+     "case3012wp": {
+      "pred": 9.070928029,
+      "shuffled": 206.7696327
+     },
+     "case3375wp": {
+      "pred": 13.427142401,
+      "shuffled": 253.147715079
+     }
+    },
+    "6": {
+     "case2383wp": {
+      "pred": 8.936092906,
+      "shuffled": 194.171242557
+     },
+     "case2736sp": {
+      "pred": 7.691572205,
+      "shuffled": 202.776858053
+     },
+     "case2737sop": {
+      "pred": 7.691572205,
+      "shuffled": 200.440738093
+     },
+     "case2746wop": {
+      "pred": 8.511441724,
+      "shuffled": 201.664989909
+     },
+     "case2746wp": {
+      "pred": 8.46457988,
+      "shuffled": 199.084617056
+     },
+     "case3012wp": {
+      "pred": 6.797279342,
+      "shuffled": 222.846034022
+     },
+     "case3375wp": {
+      "pred": 9.541331736,
+      "shuffled": 261.20726481
+     }
+    },
+    "7": {
+     "case2383wp": {
+      "pred": 8.361376195,
+      "shuffled": 194.830565364
+     },
+     "case2736sp": {
+      "pred": 5.704506388,
+      "shuffled": 202.767992859
+     },
+     "case2737sop": {
+      "pred": 5.448842607,
+      "shuffled": 201.574430417
+     },
+     "case2746wop": {
+      "pred": 6.033842144,
+      "shuffled": 202.342633491
+     },
+     "case2746wp": {
+      "pred": 5.883086145,
+      "shuffled": 201.390977351
+     },
+     "case3012wp": {
+      "pred": 6.189043428,
+      "shuffled": 217.601253659
+     },
+     "case3375wp": {
+      "pred": 8.405206687,
+      "shuffled": 259.304591626
+     }
+    },
+    "8": {
+     "case2383wp": {
+      "pred": 7.378586423,
+      "shuffled": 194.297296752
+     },
+     "case2736sp": {
+      "pred": 7.388639858,
+      "shuffled": 198.015250331
+     },
+     "case2737sop": {
+      "pred": 7.269800847,
+      "shuffled": 206.228722997
+     },
+     "case2746wop": {
+      "pred": 7.846838905,
+      "shuffled": 199.189040577
+     },
+     "case2746wp": {
+      "pred": 7.112256819,
+      "shuffled": 197.889048989
+     },
+     "case3012wp": {
+      "pred": 8.415341281,
+      "shuffled": 208.870861959
+     },
+     "case3375wp": {
+      "pred": 10.606514569,
+      "shuffled": 259.204859802
+     }
+    },
+    "9": {
+     "case2383wp": {
+      "pred": 6.99840674,
+      "shuffled": 188.104884242
+     },
+     "case2736sp": {
+      "pred": 8.09573918,
+      "shuffled": 208.855635878
+     },
+     "case2737sop": {
+      "pred": 7.988749072,
+      "shuffled": 197.172803598
+     },
+     "case2746wop": {
+      "pred": 7.931731802,
+      "shuffled": 211.844241251
+     },
+     "case2746wp": {
+      "pred": 7.905830179,
+      "shuffled": 209.76718577
+     },
+     "case3012wp": {
+      "pred": 8.270970569,
+      "shuffled": 210.418492798
+     },
+     "case3375wp": {
+      "pred": 10.673152022,
+      "shuffled": 263.154661099
+     }
+    }
+   }
+  }
+ }
+}
