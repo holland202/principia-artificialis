@@ -1,0 +1,1 @@
+{"field":"entry/title","format":"atom","key":"api_field:https://export.arxiv.org/api/query?id_list=2612.22030","older":[],"sha256":"af5bb1ad47a2f775b830ffc955edf41b6b9ae0b999883b732a29c4d5226fcff4","status":200,"value":"Beyond Pooled AUC: Diagnosing Label Circularity, Background Dilution, and Low-FPR Calibration Collapse in LOTL Telemetry","version":1}

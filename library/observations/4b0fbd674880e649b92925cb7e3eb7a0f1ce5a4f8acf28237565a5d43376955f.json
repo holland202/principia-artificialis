@@ -1,0 +1,1 @@
+{"field":"tags","format":"json","key":"api_field:https://huggingface.co/api/models/Comfy-Org/Wan-2.2","sha256":"b98c223df71ab631389afeba4289fb6b97b7699017b12e5c6c0aa184bd5983e1","status":200,"value":["diffusion-single-file","comfyui","image-to-video","base_model:Wan-AI/Wan2.2-Animate-14B","base_model:finetune:Wan-AI/Wan2.2-Animate-14B","license:apache-2.0","region:us"]}

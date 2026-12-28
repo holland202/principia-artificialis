@@ -1,0 +1,1 @@
+{"field":"tags","format":"json","key":"api_field:https://huggingface.co/api/models/Comfy-Org/Z-Image-Turbo","sha256":"cc76d3b10ba5ded477704a3dd9a32c70f4d74389d65d94e2cfa23d68db636174","status":200,"value":["diffusion-single-file","comfyui","base_model:Tongyi-MAI/Z-Image-Turbo","base_model:finetune:Tongyi-MAI/Z-Image-Turbo","license:apache-2.0","region:us"]}
