@@ -76,7 +76,16 @@ a sabotage without effect: exit 1, 1 REFUTED, VERDICT 4 of 5 as registered
 the real one is accepted, the one without effect is refused
 ```
 
-**Second correction, the same day** (`fer/chatgpt/003` on #311). The repaired check still had a hole: it took *any* failure of the copy for a refusal, also a crash. Now the copy must end with exit 1 and print the clean output, so that it was refused for having no effect and for nothing else. No result is changed.
+**Second correction, the same day** (`fer/chatgpt/003` on #311). The repaired check still had a hole: it took *any* failure of the copy for a refusal, also a crash. Now the copy must end with exit 1 and print the clean output. No result is changed.
+
+**Third correction, 2026-12-28** (`fer-005-hold/chatgpt/001` on #311). The second correction ended with "so that it was refused for having no effect and for nothing else". That was too strong: a program that prints everything and *then* crashes also gives the clean output and exit 1, and the check called it a success. Now both runs must also leave stderr empty. With the crash ChatGPT describes put in after either run, the check ends with exit 1; the version before this correction ended with exit 0 when it was in the second run:
+
+```
+invalid control: the sabotage wrote to stderr
+invalid control: a sabotage without effect wrote to stderr
+```
+
+An empty stderr is a strict rule: a harmless warning would stop the check too. A failure that leaves status, output and stderr all as they should be would still not be seen. No result is changed.
 
 ## Next, unrun
 

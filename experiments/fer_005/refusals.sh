@@ -3,7 +3,9 @@
 # Added on 2026-12-27 after ChatGPT's review (fer/chatgpt/002 on #296): before, only the exit code was looked at, and that is 1 for a sabotage without any effect too.
 set -u
 blinded() {  # $1: the root of a copy; true only for exit 1 and the stored output, in which W1, W2 and W3 are REFUTED and both gates pass
-  code=0; python "$1/experiments/fer_005/reversal.py" --sabotage > "$work/out.txt" || code=$?
+  code=0; python "$1/experiments/fer_005/reversal.py" --sabotage > "$work/out.txt" 2> "$work/err.txt" || code=$?
+  # a crash after the last line gives the full output and exit 1 as well, so any word on stderr stops the whole check (fer-005-hold/chatgpt/001 on #311)
+  { [ -e "$work/err.txt" ] && [ ! -s "$work/err.txt" ]; } || { cat "$work/err.txt" >&2; echo "invalid control: $2 wrote to stderr"; exit 1; }
   echo "$2: exit $code, $(grep -c REFUTED "$work/out.txt") REFUTED, $(grep VERDICT "$work/out.txt")"
   [ "$code" -eq 1 ] && cmp -s "$work/out.txt" results/fer_005/sabotage.txt
 }
