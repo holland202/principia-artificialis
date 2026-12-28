@@ -1,0 +1,10 @@
+weight bytes each 3958080
+64/64 identical paths
+copies 541
+shared 541
+hybrid 730.640625
+trained 742.046875
+rule 739.984375
+hybrid trained -11.40625 +/- 7.893498566418793
+trained shared 201.046875 +/- 11.27679756126921
+trained rule 2.0625 +/- 8.26937291892331
