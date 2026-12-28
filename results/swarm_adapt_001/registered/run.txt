@@ -1,0 +1,25 @@
+SWARM-ADAPT-001, both registered panels. EVERY NUMBER BELOW IS A CHECK OR A COUNT, NOTHING IS JUDGED HERE
+command   python experiments/swarm_adapt_001/panels.py results/swarm_adapt_001/registered
+commit    f3b8a8cf797f43ec93a14775f61b18285eef079b, changed files: 0
+platform  Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39, Python 3.13.18, numpy 2.5.3
+compiler  cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0, -O3
+frozen    b036d824b8d765f730bf7686ea0e6a7e56a820d80f3080df6bbd8b43a8256041  docs/SWARM-ADAPT-001_PREREG.md
+frozen    2d786ff733454ef16c7224cc92ec12ff7563051f36397a2ce22c8eff86a64f1a  experiments/swarm_adapt_001/explore.c
+frozen    b3228d6b1d617bd14b8a9fc7d39d460e1451db2f8a28a38ee1740bc30e16895f  experiments/swarm_adapt_001/room.c
+frozen    37bb857b8270e6d4ee253637c0ac54dcdbb282a7931fde167b467aa6ba692b09  experiments/swarm_adapt_001/explore.py
+frozen    b45c063eb036dbff508f27bf65993f4f2eabf38b102b117853aec89dccf397e2  experiments/swarm_adapt_001/room.py
+frozen    dc889d9e48957966693c25017fac5341914b0ea3c0477460dc860eb74a2b7206  experiments/swarm_plan_001/run.py
+frozen    4bffc6ab24c3934ab881f948d5b4a72ef7d39fe136c140f25d2cbc47c0952f0c  experiments/swarm_001/pilot.py
+new       60542d69b3261126cd875b90f4278c6d11dc321b33f2f75ffec465f79c2d7cc3  experiments/swarm_adapt_001/panels.c
+new       189ffa8c6a0027e6d30d0da5e05ea42fb1d40b149475a8e9ee7c4e8bcef3777a  experiments/swarm_adapt_001/panels.py
+new       5f4a133c3fccf272f68169636f81b9c7f54e588cc6a36968f0616678196e43f6  experiments/swarm_adapt_001/score.py
+new       e5e21c488d282776cb2200b60338e10b1b29fd704b4184b3ee023021d23d7c93  experiments/swarm_adapt_001/test_score.py
+panel A   8192 maps, two arms each: 16384 walks. 4096 maps compared with the old generator, all the same. 128 walks of Call done again by explore.py's second implementation, all the same
+panel B   8192 maps, three arms each: 24576 walks. 8192 maps compared with the old generator, all the same. 8192 maps: all three walks as in room.c, turn 0 as Call and turn T as the plan in explore.c, plan and delayed Call the same up to the turn
+          128 maps walked again by room.py's second implementation up to the turn and on the branch taken, and by SWARM-PLAN-001's own plan, all the same
+out       49be21f03afe7e75644eb3d7fc460ba77e9306fa0661881feca2c2461416b776  raw_a.csv
+out       680cdf9111b136082ad779074c093c5991ad02734d17a8f42b9ec67346103793  raw_b.csv
+out       e2c0d7c77907ecdb23f1c8bcaf4c45fc4beed6d07938b6c2d7c6e91da0f6aa5a  maps.jsonl.gz, unpacked
+out       90256374ca9c30a721d56804cd0a34a7adc9e55abe32ba8c9953c0abd43f6821  prefix.jsonl.gz, unpacked
+took      33 s
+exit code 0

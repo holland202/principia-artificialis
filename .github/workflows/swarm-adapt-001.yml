@@ -1,0 +1,45 @@
+name: SWARM-ADAPT-001
+# The registered run again on a clean checkout, and the gate both ways (docs/SWARM-ADAPT-001_RESULTS.md).
+on:
+  pull_request:
+    paths:
+      - 'experiments/swarm_adapt_001/**'
+      - 'experiments/swarm_plan_001/run.py'
+      - 'experiments/swarm_001/pilot.py'
+      - 'results/swarm_adapt_001/registered/**'
+      - 'docs/SWARM-ADAPT-001_RESULTS.md'
+      - 'docs/SWARM-ADAPT-001_PREREG.md'
+      - '.github/workflows/swarm-adapt-001.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  panels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.13']
+    env:
+      STORED: results/swarm_adapt_001/registered
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install numpy
+      - name: The tests
+        working-directory: experiments/swarm_adapt_001
+        run: python -B -m unittest -v test_score
+      - name: The front door, walks everything again, compares the stored files, then the stored verdicts word for word
+        run: |
+          python -B experiments/swarm_adapt_001/verify.py $STORED > "$RUNNER_TEMP/door.txt" || { cat "$RUNNER_TEMP/door.txt"; exit 1; }
+          cat "$RUNNER_TEMP/door.txt"; (tail -n +2 "$RUNNER_TEMP/door.txt"; echo "exit code 0") | diff - $STORED/score.txt
+      - name: Damaged copies are refused by the scorer
+        run: python -B experiments/swarm_adapt_001/damaged_copies.py
+      - name: Wrong finds are refused by walking
+        run: python -B experiments/swarm_adapt_001/damaged_copies.py --door
+      - name: A check that is taken out is noticed
+        working-directory: experiments/swarm_adapt_001
+        run: python -B gate_copies.py

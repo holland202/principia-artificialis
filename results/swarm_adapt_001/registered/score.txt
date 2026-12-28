@@ -1,0 +1,57 @@
+GATE: PASS. 8 fields and 4 pairs with two layouts, 1024 maps each. Every map is there once and was drawn again here from its number, every first part was walked again
+
+PANEL A. Call minus Visits in points, with 3 standard errors each way
+        found by Visits   by Call   minus                              guess   bar     calls per map
+  A1       40.66%       40.07%    -0.592  [ -1.350,  +0.165]    -3.5   <= -1     4.7   REFUTED: too small and not clear of zero
+  A2       42.73%       50.42%    +7.683  [ +6.226,  +9.140]    -2.0   <= -1    17.2   REFUTED: the other way round
+  A3       49.89%       49.37%    -0.516  [ -0.818,  -0.213]    -4.0   <= -1    37.0   REFUTED: too small
+  A4       68.47%       67.90%    -0.577  [ -0.932,  -0.223]    -1.5   <= -1    17.0   REFUTED: too small
+  A5       60.36%       62.63%    +2.271  [ +0.991,  +3.551]    +4.5   >= +1    44.5   HELD
+  A6       44.33%       45.67%    +1.335  [ +0.622,  +2.048]    +5.0   >= +1    49.8   HELD
+  A7       74.40%       77.13%    +2.727  [ +1.534,  +3.920]    +3.0   >= +1    25.1   HELD
+  A8       53.46%       53.14%    -0.325  [ -1.264,  +0.613]    +3.8   >= +1    89.2   REFUTED: the other way round
+  A9    3 of 8 held, 0 where Call should lose and 3 where it should gain: REFUTED
+
+PANEL B. Points over the plan with known position, with 3 standard errors each way
+                   found by the plan   turns on    cue                                turning always at 1/8              Call from the start
+  B1 scattered       75.46%           1.66%    -0.266  [ -0.479,  -0.052]   -20.433  [-21.186, -19.680]   -20.689  [-21.439, -19.940]
+  B1 clustered       75.99%          37.21%    +0.578  [ -0.237,  +1.393]    +5.476  [ +3.988,  +6.965]    +6.636  [ +5.124,  +8.148]
+  B2 scattered       52.17%           1.17%    -0.120  [ -0.237,  -0.003]   -10.410  [-11.007,  -9.812]   -10.155  [-10.794,  -9.516]
+  B2 clustered       51.30%          39.75%    +5.993  [ +4.866,  +7.119]   +16.418  [+14.943, +17.894]   +17.880  [+16.311, +19.449]
+  B3 scattered       76.12%           2.83%    -0.645  [ -1.009,  -0.281]   -21.796  [-22.282, -21.310]   -21.634  [-22.132, -21.137]
+  B3 clustered       76.20%          55.08%    +2.273  [ +1.552,  +2.994]    +5.539  [ +4.521,  +6.556]    +5.457  [ +4.367,  +6.548]
+  B4 scattered       56.03%           0.49%    -0.068  [ -0.163,  +0.027]   -10.226  [-10.920,  -9.533]    -5.696  [ -6.373,  -5.018]
+  B4 clustered       55.29%           8.01%    +0.486  [ +0.010,  +0.963]    +8.017  [ +6.405,  +9.629]   +13.045  [+11.458, +14.633]
+
+  Messages per map: visits told + calls + reports + decision; and what stands in the reports
+  B1 scattered   cue 14.9 + 0.2 + 8.0 + 1.0   turning always 896.0 + 12.4   Call 1024.0 + 13.7   plan 0   entries 136.0 + 4.9
+  B1 clustered   cue 333.4 + 13.0 + 8.0 + 1.0   turning always 896.0 + 37.3   Call 1024.0 + 41.4   plan 0   entries 136.0 + 5.0
+  B2 scattered   cue 11.8 + 0.2 + 8.0 + 1.0   turning always 1008.0 + 14.1   Call 1152.0 + 15.9   plan 0   entries 144.7 + 5.4
+  B2 clustered   cue 400.6 + 18.6 + 8.0 + 1.0   turning always 1008.0 + 47.7   Call 1152.0 + 52.4   plan 0   entries 144.7 + 5.4
+  B3 scattered   cue 57.1 + 0.8 + 16.0 + 1.0   turning always 2016.0 + 29.4   Call 2304.0 + 31.5   plan 0   entries 298.8 + 8.3
+  B3 clustered   cue 1110.4 + 47.9 + 16.0 + 1.0   turning always 2016.0 + 89.0   Call 2304.0 + 94.1   plan 0   entries 298.8 + 8.2
+  B4 scattered   cue 6.6 + 0.1 + 32.0 + 1.0   turning always 1344.0 + 13.8   Call 1536.0 + 15.6   plan 0   entries 224.0 + 1.7
+  B4 clustered   cue 107.6 + 3.2 + 32.0 + 1.0   turning always 1344.0 + 42.6   Call 1536.0 + 46.9   plan 0   entries 224.0 + 1.7
+
+  The same number of turns dealt out at random over both layouts of a pair
+       turns on   cue minus plan   random, expected   difference   random, expected (scattered, clustered)   one shuffle (scattered, clustered)
+  B1    19.43%       +0.156           -1.453          +1.610       -3.971,  +1.064                           -4.190,  +0.908
+  B2    20.46%       +2.936           +0.615          +2.322       -2.130,  +3.359                           -1.896,  +3.577
+  B3    28.96%       +0.814           -2.354          +3.168       -6.311,  +1.604                           -6.206,  +1.731
+  B4     4.25%       +0.209           -0.047          +0.256       -0.434,  +0.341                           -0.475,  +0.460
+
+  B-P1  REFUTED  cue at least 1 point over the plan on clumps, clear of zero
+  B-P2  HELD     the same
+  B-P3  HELD     the same
+  B-S1  HELD     cue loses no more than 1 point on scattered maps
+  B-S2  HELD     the same
+  B-S3  REFUTED  the same
+  B-S4  HELD     the same, in the crowd
+  B-P4  HELD     no more than 1 point to gain on clumps in the crowd
+  B-C   HELD     at least half a point over random turns in three of four pairs: 3
+  B-D   HELD     turns on at least 20% more clumped than scattered maps in two of B1 to B3, and on at most 10% of any scattered ones
+  more than 1 point lost in the crowd: no
+  Registered decision: no follow-up, the switch stays as it is
+
+VERDICTS  held: A5 A6 A7 B-S1 B-P2 B-S2 B-P3 B-P4 B-S4 B-C B-D   refuted: A1 A2 A3 A4 A8 A9 B-P1 B-S3
+exit code 0

@@ -1,0 +1,29 @@
+LOOKING BACK, AFTER THE VERDICTS. NOTHING HERE IS A FINDING
+
+1. Panel A: how much one clump holds, and what calling brings (points)
+   field   targets per clump   share of its cells   Call minus Visits   maps with a call   calls per target found
+   A2           40.0              49%                +7.68               85%               0.85
+   A7           16.7              14%                +2.73              100%               0.65
+   A5           15.0              31%                +2.27              100%               0.79
+   A6           15.0              19%                +1.34              100%               0.73
+   A8           13.3              53%                -0.33              100%               0.84
+   A1      scattered                -                -0.59               98%               0.39
+   A3      scattered                -                -0.52              100%               0.62
+   A4      scattered                -                -0.58              100%               0.31
+
+2. Panel B: does the cue pick the maps where turning pays? Points that turning at 1/8 brings over the plan
+                    maps that turn: number, gain each     the others: number, gain each     a cue that is always right about the layout
+   B1 scattered           17    -15.99                    1007    -20.51                   +0.00
+   B1 clustered          381     +1.55                     643     +7.80                   +5.48
+   B2 scattered           12    -10.24                    1012    -10.41                   +0.00
+   B2 clustered          407    +15.08                     617    +17.30                  +16.42
+   B3 scattered           29    -22.77                     995    -21.77                   +0.00
+   B3 clustered          564     +4.13                     460     +7.27                   +5.54
+   B4 scattered            5    -13.96                    1019    -10.21                   +0.00
+   B4 clustered           82     +6.07                     942     +8.19                   +8.02
+
+3. What the plan itself finds on the clumped maps, in %, where the cue turns and where it does not; and finds before the turn
+   B1   plan  80.63 where it turns,  73.25 where not   finds before the turn   8.5 and  2.9
+   B2   plan  55.14 where it turns,  48.77 where not   finds before the turn   9.2 and  2.9
+   B3   plan  78.41 where it turns,  73.51 where not   finds before the turn  11.8 and  3.6
+   B4   plan  57.62 where it turns,  55.09 where not   finds before the turn   6.9 and  1.3

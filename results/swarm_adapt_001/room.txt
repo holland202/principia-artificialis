@@ -1,0 +1,80 @@
+CHECKS
+   turn at 0 against Call (targets, messages) and turn at the end against the plan, both from explore.c: 96000 of 96000 the same
+   the same walks written a second time: 2240 of 2240 the same
+
+The plan first, then Call: nobody says anything before the turn. Found in %, 4,000 maps per setting from 1,700,000
+                                                fs0     fp0     fs5     fp5     ls0     lp0     cs0     cp0    mean   messages
+   Call from the start                        54.50   86.14   53.34   84.89   47.59   78.12   49.95   66.55   65.14    1643
+   0.125 of the time                          54.91   84.70   53.40   83.51   47.28   76.93   46.90   63.20   63.85    1439
+   0.25 of the time                           54.58   80.03   53.79   79.72   48.73   74.46   47.24   62.24   62.60    1233
+   0.375 of the time                          56.38   77.80   54.06   75.96   49.41   69.42   48.78   60.42   61.53    1025
+   0.5 of the time                            58.07   73.92   55.89   72.47   50.24   65.48   50.67   58.63   60.67     818
+   0.75 of the time                           65.57   71.78   61.27   67.95   57.30   63.53   58.82   59.62   63.23     407
+   the plan to the end                        77.19   77.24   69.83   69.89   66.64   66.58   66.06   65.90   69.92       0
+
+   the same in points over the plan
+                                                fs0     fp0     fs5     fp5     ls0     lp0     cs0     cp0    mean
+   Call from the start                       -22.68   +8.90  -16.49  +15.00  -19.04  +11.54  -16.11   +0.65   -4.78
+   0.125 of the time                         -22.28   +7.46  -16.42  +13.62  -19.35  +10.34  -19.17   -2.70   -6.06
+   0.25 of the time                          -22.60   +2.79  -16.04   +9.83  -17.90   +7.88  -18.83   -3.66   -7.32
+   0.375 of the time                         -20.81   +0.56  -15.77   +6.07  -17.22   +2.84  -17.28   -5.48   -8.39
+   0.5 of the time                           -19.12   -3.32  -13.94   +2.58  -16.40   -1.10  -15.40   -7.27   -9.25
+   0.75 of the time                          -11.62   -5.46   -8.56   -1.93   -9.34   -3.06   -7.24   -6.28   -6.69
+
+The plan first, then Call: visits told from the first tick. Found in %, 4,000 maps per setting from 1,700,000
+                                                fs0     fp0     fs5     fp5     ls0     lp0     cs0     cp0    mean   messages
+   Call from the start                        54.50   86.14   53.34   84.89   47.59   78.12   49.95   66.55   65.14    1643
+   0.125 of the time                          55.02   84.82   53.47   83.90   47.63   76.99   47.68   63.76   64.16    1640
+   0.25 of the time                           54.68   80.17   54.00   79.90   49.09   74.98   49.18   62.67   63.08    1633
+   0.375 of the time                          56.56   78.52   54.20   76.20   49.69   69.91   52.16   61.70   62.37    1625
+   0.5 of the time                            58.14   74.45   55.99   72.72   50.52   65.89   55.32   61.71   61.84    1618
+   0.75 of the time                           65.72   71.99   61.33   68.05   57.65   63.90   61.70   63.08   64.18    1608
+   the plan to the end                        77.19   77.24   69.83   69.89   66.64   66.58   66.06   65.90   69.92    1600
+
+   the same in points over the plan
+                                                fs0     fp0     fs5     fp5     ls0     lp0     cs0     cp0    mean
+   Call from the start                       -22.68   +8.90  -16.49  +15.00  -19.04  +11.54  -16.11   +0.65   -4.78
+   0.125 of the time                         -22.16   +7.58  -16.35  +14.01  -19.00  +10.41  -18.39   -2.14   -5.76
+   0.25 of the time                          -22.50   +2.94  -15.82  +10.01  -17.55   +8.39  -16.88   -3.22   -6.83
+   0.375 of the time                         -20.63   +1.28  -15.63   +6.31  -16.95   +3.33  -13.91   -4.20   -7.55
+   0.5 of the time                           -19.05   -2.79  -13.84   +2.84  -16.11   -0.69  -10.75   -4.19   -8.07
+   0.75 of the time                          -11.47   -5.25   -8.50   -1.84   -8.99   -2.68   -4.37   -2.81   -5.74
+
+What a perfect cue could gain over the plan, on average over the eight settings: it turns exactly where turning pays, always is right, and costs nothing
+   silent before the turn  Call from the start: +4.51  0.125 of the time: +3.93  0.25 of the time: +2.56  0.375 of the time: +1.18  0.5 of the time: +0.32  0.75 of the time: +0.00
+   visits told all along   Call from the start: +4.51  0.125 of the time: +4.00  0.25 of the time: +2.67  0.375 of the time: +1.37  0.5 of the time: +0.35  0.75 of the time: +0.00
+   largest standard error of any difference to the plan: 0.39
+
+ChatGPT's cue: pairs of neighbouring finds beyond chance. Limit picked on the first half of the maps, judged on the second half. Silent before the turn
+
+   after 0.125 of the time: turn if more than 1.5 pairs are left
+                                                fs0     fp0     fs5     fp5     ls0     lp0     cs0     cp0    mean
+   turns on, % of the maps                     2.90   54.75    2.10   50.85    3.65   61.25    0.50   12.55   23.57
+   points over the plan                       -0.59   +2.68   -0.32   +5.26   -0.69   +5.88   -0.10   -0.26   +1.48   standard error of the mean 0.06
+   the same turns dealt out at random         -6.38   +2.28   -4.35   +3.72   -6.28   +3.50   -1.26   -0.16   -1.12
+   a cue that is always right about the kind  +0.00   +7.93   +0.00  +14.04   +0.00  +10.80   +0.00   -2.41   +3.79
+   scattered maps 2.3%, clumped maps 44.9%
+
+   after 0.25 of the time: turn if more than 2.5 pairs are left
+                                                fs0     fp0     fs5     fp5     ls0     lp0     cs0     cp0    mean
+   turns on, % of the maps                     1.10   78.40    0.90   75.15    2.90   92.40    0.45   35.25   35.82
+   points over the plan                       -0.25   +0.39   -0.12   +5.49   -0.51   +6.79   -0.08   -1.02   +1.34   standard error of the mean 0.08
+   the same turns dealt out at random         -9.01   +1.22   -6.06   +3.83   -8.58   +3.89   -3.38   -0.63   -2.34
+   a cue that is always right about the kind  +0.00   +3.07   +0.00  +10.07   +0.00   +8.17   +0.00   -3.51   +2.23
+   scattered maps 1.3%, clumped maps 70.3%
+
+   after 0.375 of the time: turn if more than 4 pairs are left
+                                                fs0     fp0     fs5     fp5     ls0     lp0     cs0     cp0    mean
+   turns on, % of the maps                     0.45   85.40    0.20   81.55    0.85   98.85    0.15   55.60   40.38
+   points over the plan                       -0.10   -0.71   -0.04   +3.61   -0.14   +2.97   -0.02   -2.90   +0.33   standard error of the mean 0.08
+   the same turns dealt out at random         -8.97   +0.38   -6.42   +2.69   -8.62   +1.56   -4.84   -1.49   -3.21
+   a cue that is always right about the kind  +0.00   +0.89   +0.00   +6.58   +0.00   +3.13   +0.00   -5.33   +0.66
+   scattered maps 0.4%, clumped maps 80.3%
+
+   after 0.5 of the time: turn if more than 6 pairs are left
+                                                fs0     fp0     fs5     fp5     ls0     lp0     cs0     cp0    mean
+   turns on, % of the maps                     0.05   92.60    0.05   88.65    0.10   99.55    0.00   70.45   43.93
+   points over the plan                       -0.01   -4.22   -0.01   +1.17   -0.02   -1.12   +0.00   -4.47   -1.08   standard error of the mean 0.07
+   the same turns dealt out at random         -8.86   -1.43   -6.14   +1.26   -8.23   -0.55   -5.40   -2.48   -3.98
+   a cue that is always right about the kind  +0.00   -3.09   +0.00   +2.83   +0.00   -1.10   +0.00   -7.04   -1.05
+   scattered maps 0.1%, clumped maps 87.8%

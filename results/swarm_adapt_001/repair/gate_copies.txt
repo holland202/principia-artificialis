@@ -1,0 +1,79 @@
+noticed  score.py line 39: without "len(a) == 8 and len(b) == 4"   by test_registration
+noticed  score.py line 81: without "len(cells) == U"   by test_target_missing
+noticed  score.py line 81: without "len(set(cells)) == U"   by test_target_twice
+noticed  score.py line 81: without "all(0 <= c < n * n for c in cells)"   by test_target_outside_field
+noticed  score.py line 82: without "len(m['centres']) == p and [len(g) for g in m['parts']] == ([U // p + (c < U % p) for c in"   by test_allocation
+noticed  score.py line 86: without "m['sha'] == short(','.join(map(str, sorted(cells))))"   by test_map_digest
+noticed  score.py line 87: without "spots == m['centres'] and groups == [set(g) for g in m['parts']]"   by test_another_map
+noticed  score.py line 94: without "len(went) == len(p['headed']) == cut * k and set(went + p['headed']) <= set('0123')"   by test_steps_missing
+noticed  score.py line 95: without "p['sha'] == short(json.dumps([went, p['headed'], p['took'], p['at'], p['centre']]))"   by test_first_part_changed
+noticed  score.py line 97: without "p['centre'] == len(hits)"   by test_start_cell
+noticed  score.py line 102: without "took == p['took']"   by test_find_outside_the_map
+noticed  score.py line 102: without "pos == p['at']"   by test_first_part_changed_and_signed
+noticed  score.py line 106: without "[row[x] for x in SETTING] == [0 if x in ('clumps', 'width') and not clustered else s[x] fo"   by test_setting
+noticed  score.py line 109: without "row['map_sha'] == m['sha']"   by test_map_of_another_row_a
+noticed  score.py line 109: without "row['input_sha'] == given(s, targets, row['map'])"   by test_given
+noticed  score.py line 110: without "all(0 <= row[f'{x}_found'] <= U for x in ('visits', 'call'))"   by test_found
+noticed  score.py line 110: without "row['visits_visits'] == row['call_visits'] == s['walkers'] * s['ticks']"   by test_visits_a
+noticed  score.py line 111: without "row['visits_calls'] == 0 and 0 <= row['call_calls'] <= row['call_found']"   by test_calls
+noticed  score.py line 114: without "row['turn'] == s['turn']"   by test_turn
+noticed  score.py line 115: without "row['map_sha'] == m['sha']"   by test_map_of_another_row
+noticed  score.py line 115: without "row['input_sha'] == given(s, targets, row['map'])"   by test_given
+noticed  score.py line 115: without "row['prefix_sha'] == p['sha']"   by test_first_part_of_another_row
+noticed  score.py line 116: without "0 <= row['H'] <= row['V'] and 0 <= row['J'] <= row['E']"   by test_impossible_counts
+noticed  score.py line 116: without "(row['V'], row['H'], row['E'], row['J']) == (V, H, E, J)"   by test_counts
+noticed  score.py line 117: without "row['cue'] in (0, 1) and bool(row['cue']) == turns(V, H, E, J)"   by test_equality_turned_is_refused
+noticed  score.py line 118: without "all(H * (x != 'call') <= row[f'{x}_found'] <= U for x in ('plan', 'call', 'delayed'))"   by test_found
+noticed  score.py line 119: without "row['plan_visits'] == row['plan_calls'] == 0"   by test_plan_that_talks
+noticed  score.py line 119: without "row['call_visits'] == k * T and row['delayed_visits'] == k * (T - s['turn'])"   by test_arm_twice_b
+noticed  score.py line 120: without "all(0 <= row[f'{x}_calls'] <= row[f'{x}_found'] for x in ('call', 'delayed'))"   by test_calls_b
+noticed  score.py line 121: without "all(row[f'cue_{x}'] == row[f"{'delayed' if row['cue'] else 'plan'}_{x}"] for x in ('found'"   by test_chosen_branch
+noticed  score.py line 122: without "row['cue_reports'] == k and row['cue_decisions'] == 1"   by test_decision_not_charged
+noticed  score.py line 122: without "(row['report_cells'], row['report_hits']) == (cells, H)"   by test_report_entries
+noticed  score.py line 45: without "rows and rows[0] == head"   by test_column_twice
+noticed  score.py line 45: without "all(len(r) == len(head) for r in rows)"   by test_row_too_short
+noticed  score.py line 55: without "hashlib.sha256(content(Path(folder) / name)).hexdigest() == want"   by test_scorer_knows_its_files_by_itself
+noticed  score.py line 136: without "not gone"   by test_first_part_missing
+noticed  score.py line 136: without "not more"   by test_stranger
+noticed  score.py line 138: without "len({frozenset(c for g in M[x, y, m]['parts'] for c in g) for m in ids}) == maps"   by test_same_map_twice
+noticed  score.py line 37: without "x[9] in ('≤ −1', '≥ +1')"   by test_registration
+noticed  score.py line 85: without "max(min(a, n - a), min(b, n - b)) <= w // 2"   by test_clump_width
+noticed  score.py line 130: without "q not in got"   by test_row_twice
+noticed  score.py line 145: without "all(P[x, 'scattered', m][z] == P[x, 'clustered', m][z] for z in ('went', 'headed', 'at'))"   by test_layouts_walked_differently
+noticed  score.py line 199: without "hashlib.sha256(text).hexdigest() == PREREG"   by test_registration
+noticed  score.py line 143: without "any(r[f'{u}_found'] != r[f'{v}_found'] for r in out[x, y])"   by test_arm_twice
+noticed  score.py: bound(folder, pins)     except  ->  pass     except   by test_scorer_knows_its_files_by_itself
+noticed  score.py: pins=PINNED):  ->  pins={}):   by test_scorer_knows_its_files_by_itself
+noticed  score.py: EOFError, zlib.error, KeyError  ->  EOFError, KeyError   by test_broken_packing
+noticed  score.py: sign * mean >= 1  ->  sign * mean > 1   by test_panel_a
+noticed  score.py: sign * mean >= 1  ->  sign * mean >= 0   by test_panel_a
+noticed  score.py: d * d > 9 * se2  ->  d * d >= 9 * se2   by test_bands
+noticed  score.py: d * d >= 9 * se2  ->  d * d > 9 * se2   by test_bands
+noticed  score.py: d * d >= 9 * se2  ->  d * d >= 4 * se2   by test_bands
+noticed  score.py: N * N * (N - 1)  ->  N * N * N   by test_statistics
+noticed  score.py: min(down, up) >= 3  ->  min(down, up) >= 2   by test_a9
+noticed  score.py: [0] >= 1 and over(*gain[x, 'clustered'], 0)  ->  [0] >= 0 and over(*gain[x, 'clustered'], 0)   by test_one_weak_field
+noticed  score.py: [0] >= 1 and over(*gain[x, 'clustered'], 0)  ->  [0] >= 1   by test_unsteady_gain
+noticed  score.py: at_most(*gain[x, 'clustered'], 1)  ->  at_most(*gain[x, 'clustered'], 3)   by test_gain_in_the_crowd
+noticed  score.py: at_least(*gain[x, 'scattered'], -1)  ->  at_least(*gain[x, 'scattered'], -2)   by test_loss_on_scattered
+noticed  score.py: at_least(*gain[x, 'scattered'], -1)  ->  at_least(*gain[x, 'clustered'], -1)   by test_harm_in_the_crowd
+noticed  score.py: Fraction(1, 2); deal  ->  Fraction(1, 4); deal   by test_random_turns_nearly_as_good
+noticed  score.py: beats >= 3  ->  beats >= 2   by test_random_turns_nearly_as_good
+noticed  score.py: >= Fraction(1, 5)  ->  >= Fraction(0)   by test_turning_too_rarely
+noticed  score.py: names[:3]) >= 2  ->  names[:3]) >= 1   by test_turning_too_rarely
+noticed  score.py: <= Fraction(1, 10)  ->  <= Fraction(1, 5)   by test_turns_on_scattered
+noticed  score.py: [0] < -1]  ->  [0] < -9]   by test_harm_in_the_crowd
+noticed  score.py: for j in range(1, 4)) >= 2  ->  for j in range(1, 4)) >= 1   by test_two_weak_fields
+noticed  score.py: v['B-C'] and v['B-D'] and not harm  ->  v['B-D'] and not harm   by test_no_better_than_random
+noticed  score.py: v['B-C'] and v['B-D'] and not harm  ->  v['B-C'] and not harm   by test_turning_too_rarely
+noticed  score.py: > 3 * V * (V - 1)  ->  >= 3 * V * (V - 1)   by test_equality_stays
+noticed  verify.py line 25: without "f'```\n{said}\n```' in (ROOT / 'docs/SWARM-ADAPT-001_RESULTS.md').read_text(encoding='utf-"   by test_what_is_written_about_the_run
+noticed  verify.py line 24: without "any(x.split()[:3] in (['out', want, name], ['out', want, name + ',']) for x in lines)"   by test_what_is_written_about_the_run
+noticed  verify.py line 31: without "panels.sha((ROOT / name).read_bytes()) == want"   by test_front_door_wants_the_frozen_programs
+noticed  verify.py: if a == b: continue  ->  continue   by test_front_door_walks
+noticed  verify.py: compare(stored, fresh)  ->  pass   by test_front_door_walks
+noticed  verify.py: told(stored)  ->  nothing   by test_front_door
+noticed  verify.py: return judge(stored)  ->  judge(stored); return 0   by test_front_door_passes_the_verdict_on
+noticed  verify.py: except (*score.BROKEN, panels.Stop)  ->  except score.BROKEN   by test_front_door_stops_with_the_walk
+noticed 77 of 77
+exit code 0
