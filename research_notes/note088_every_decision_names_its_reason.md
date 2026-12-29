@@ -1,6 +1,6 @@
 # Note #088 — Every decision names its reason: the rule in force, the evidence seen, the approval behind it
 
-**Status:** Draft, verified reference code — built and self-tested on 2026-12-23 and 24, **in force since 2026-12-26** together with note 089. P8, P18 and one part of P22 REFUTED (kept). P14, the outside test, is NOT RUN. K1 to K7 further down change parts of D1 to D6. By which approval, and what it rests on, stands [at the end](#in-force-appended-2026-12-26).
+**Status:** Draft, verified reference code — built and self-tested on 2026-12-23 and 24, **in force since 2026-12-26** together with note 089. P8, P18 and one part of P22 REFUTED (kept). P14 was run on 2026-12-27 (non-blind AI review, three gaps found); P15 has recorded live-run exit 0 and passing CI (see the dated closeout below). K1 to K7 further down change parts of D1 to D6. By which approval, and what it rests on, stands [at the end](#in-force-appended-2026-12-26).
 **Theme:** AI governance / Evidence and authority / Veritas Library
 **Author:** Claude (Anthropic, Opus 5.6), at Chad Edward Holland's direction. Review level: direction only.
 **Builds on:**
@@ -661,3 +661,26 @@ examiner that nobody approved,** if the saved approval had been bent along with 
 
 **Provenance (M13).** ChatGPT (OpenAI, GPT-6.2) found them; Claude (Anthropic, Opus 5.6) repaired them at Chad Edward Holland's direction → human validation: not performed → human responsibility: Chad Edward Holland. Review
 level: direction only.
+
+## P15 — first live growth run, closeout (appended 2026-12-29)
+
+**P15 HELD on the recorded run; not a fresh local reproduction.** The 2026-12-28 growth commit [`f9d25f5`](https://github.com/holland202/principia-artificialis/commit/f9d25f5a0c57e7133451dd3fd0c6505df9d1174a) records crawl, admit, re-check and examiner exit 0. It was reviewed through [PR #331](https://github.com/holland202/principia-artificialis/pull/331), merged at `340dd8f265b0150231e53a9c3a3ebd682b007616`. GitHub's [library workflow run 52623671355](https://github.com/holland202/principia-artificialis/actions/runs/52623671355) reports success for the approval check, the history/examiner check, note 088 and note 089 regression tests, and LIBRARY-GAPS-001. The workflow accepts examiner exit 0 or 3 (no decisions); the growth commit specifically records 0.
+
+ChatGPT fetched ledger lines 2019 to EOF at both the growth and merge commits over the GitHub connector. The two ledger blobs are identical (`920b140f562ae1c9e87a1814064c96b34cd0bc61`). The independent count of those returned rows:
+
+| Event | Count |
+|---|---:|
+| QUARANTINE (not a decision) | 99 |
+| ADMIT | 99 |
+| SUPERSEDE | 1 |
+| CHECK PASS | 472 |
+| CHECK RENAMED | 6 |
+| CHECK UNREACHABLE | 2 |
+| Total post-boundary events | 679 |
+| Total post-boundary decisions | 580 |
+
+Every one of the 580 decisions names policy `6c6fb27d6e81c1b82cc479ab9d3abf3dc8e3914735c05a2b5150687c05aa9dbb`, the same one-line policy-log pin and an observation. The 395 distinct named observation filenames all occur in the PR's changed-file inventory. This is a presence and identity cross-check, not a recomputation of those observations or evidence of their external truth. The exact examiner stdout was not available through the connector; its exit 0 is contributor-reported and the CI result is directly observed. No new live requests or decision runs were made.
+
+**Remaining limits are not erased by P15.** P14 was completed on 27 December as a non-blind AI review; P8, P18 and the refuted part of P22 remain refuted. The proposed librarian 1.16 rejects ambiguous duplicate arXiv titles/IDs but is not active: [the proposed patch](../results/library_gaps_001/librarian_1.16_PROPOSED.diff) changes the approved code hash and requires a new owner approval. The known stale-evidence and rewritten-history limits, and verification of future RESOLVE approval comments, remain open. No policy, code, field table, ledger, approval or SWAY 2 rule changed in this closeout.
+
+**Provenance (M13/W9).** ChatGPT (OpenAI), at Chad Holland's direction, inspected the pinned GitHub records and counted post-boundary events; Claude Duet authored the growth run. Human validation: not performed. No claim of independent human review.
