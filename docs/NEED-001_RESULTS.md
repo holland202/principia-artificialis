@@ -68,4 +68,18 @@ With `--sabotage` R1 and R2 fail and the script exits 1: R5 HELD. Seed 5560 was 
 - **For somebody else:** seeds 5301 to 5340 are unused.
 - **NOT RUN:** the same question with needs that depend on the signal and not on the region, for example one hop more wherever a neighbour's value is far away.
 
+## The registered files and these files
+
+The SHA-256 written down before each run, and what the same file hashes to here:
+
+| File | Before the run | As registered, credit line shortened |
+|---|---|---|
+| `docs/NEED-001_PREREG.md` | `6cf16f706b9151af05b9bf4e0fafa85000ae5d22e0d837c1c42a4873a125bdf6` | `b997982fc1cd8070d093d0b1e9351362b80ab95b30935f6cf5f79ef792ddc6f8` |
+| `experiments/need_001/need.py` | `fa323241184ee4a808213fd5534027dd35ef3a9a335e2916b537c0550f50fe60` | `5a523fd1a3d1207d0701b8122bbc890def52a92de5b4259e98e350c445437dcd` |
+| `docs/NEED-002_PREREG.md` | `1a15708fa43b48ead9338e590883ac8bfa3ad74bae7cef3047320351dc424a91` | `6be12787fd35b8b55a0082f52f1e8fe6fc2ea4d946c019a7a75c09ab18bec105` |
+| `experiments/need_002/rival.py` | `3337b31e6d3425174649ba783998fcf6d7bc704e14a1b4ba991c290dfd69d666` | `53ed2b3861223c2879d0bf9bb666befbc47c8acc51fb7339024aaccda30e971d` |
+
+They differ in one line each: before the hand-off the version of the model was taken out of the credit line, in all commits, so the commits have new ids too. Whoever puts it back (it is in the co-author line of each commit) gets the first hash.
+Both registration pages are otherwise untouched. Both scripts changed once more after their run: the outcome was pinned, and `need.py` can leave out the networks. In `rival.py` a rerun may differ by 0.0005.
+
 **Provenance (M13).** Claude Duet (Anthropic) at Chad Edward Holland's direction → human validation: not performed → human responsibility: Chad Edward Holland. The same model wrote the note's program, both registrations and this page. Review level: direction only.
