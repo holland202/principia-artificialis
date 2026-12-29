@@ -228,7 +228,8 @@ def run_reference_experiment(code_revision: str = "ebll-0.1.0") -> dict:
     results["n_evaluations"] = len(store.list_evaluations())
     results["n_promotions"] = len(store.list_promotions())
     results["n_hypotheses"] = len(store.list_hypotheses())
-    results["history_immutable"] = True
+    fps_end = store.fingerprints()
+    results["history_immutable"] = all(fps_end.get(k) == v for k, v in fps_before.items())
     return results
 
 

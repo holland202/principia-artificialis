@@ -6,6 +6,14 @@
 **Date:** 2026-07-30  
 **Related notes:** #042 (Fractal Symphony), #002 / #008 (Topological Defects), #037 (Phase Transitions), #045 (Null Geodesics)
 
+> **Addition, 2026-12-29 (RECHECK-001, exploratory): three sentences of section 4 do not match the script.**
+> 1. "For c = 0 the bounded fraction is essentially 1": the script prints 0.3054. That is the unit disk's share of the picture (0.3068). Inside the disk everything stays bounded, but the picture is bigger than the disk.
+> 2. "Crossing the boundary of M produces a sharp drop": true on the right (0.2847 at c = 0.25, 0.0004 at 0.26). On the left the fraction is gone long before the boundary at −2: 0.0008 at −1.4 and 0.0000 at −1.5, both inside M. So the fraction measures how much area the set has, not
+> whether it is connected.
+> 3. "These observations support the claimed dictionary": no reasoning was measured, so they can't. The dictionary stays an analogy, as section 1 says.
+>
+> [RECHECK-001](../docs/RECHECK-001_RESULTS.md), output in `results/recheck_001/run.txt`. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED. The original text is unchanged.*
+
 ---
 
 ## 1. Hypothesis

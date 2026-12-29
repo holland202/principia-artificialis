@@ -11,6 +11,20 @@
 
 The later illustrative definition \(Z(t)=\exp(\sum_{i=1}^t\kappa(i))\) makes \(F(t)=-T\log Z(t)=-T\sum_{i=1}^t\kappa(i)\) by algebra, regardless of reasoning correctness. A sharp drop or cusp, if present in a constructed trajectory, **does not independently establish a physical first-order phase transition** or a temperature-bearing thermodynamic free energy. In addition, Fisher–Rao/Hellinger and 1-Wasserstein are distinct metrics; the particular coarse-curvature construction needs an explicit, verified ground distance/Markov-kernel definition before any universal sign interpretation can be claimed. The numerical threshold and early-warning predictions below remain **unrun for real models**, not validated results. The original text and limitations are kept.
 
+## Addition, 2026-12-29: what the script prints, and why it says nothing about H1 (RECHECK-001, exploratory)
+
+**The script prints the opposite of H1, and neither path contains its answer.** The correction above did not rerun the script. This one did.
+
+- **What it prints:** the "correct" path ends at −0.1691 ("Negative? YES"), the "hallucination" path never goes below 0.1189 ("Negative? NO"), and the last line is "No phase transition detected".
+- **Why that does not refute H1:** `t_target[5] = 0.8` is overwritten by the next lines, and word 10 of the wrong path likewise. At the last step the right path holds 0.0053 on word 5 (meant: 0.8) and the wrong path 0.0042 on word 10 (meant: 0.9). [[note043_free_energy_of_reasoning]] had the same fault, found on 2026-12-24.
+- **With both answers left standing** the signs turn round: right path 0.6585 at its lowest, wrong path −0.9367. That does not support H1 either, for two reasons:
+  - **The sign follows the numbering of the words.** The distance between two words is the difference of their numbers. With the same two paths and 1000 random numberings, the right path goes negative in 454 and the wrong one in 971.
+  - **The sign follows the step size.** The base distance is fixed at 1.0, so the curvature is 1 minus the length of the step. Cut into 57 steps instead of 15, the wrong path stays positive too (0.0968).
+- **So the sentence "computes coarse Ricci curvature exactly" does not hold for this script.** The formula in the note divides by d(t, t+1), the script by 1.0, and the correction above asked for a verified ground distance.
+
+P1 to P7 are about language models and are still NOT RUN. Before anyone spends a model on them, the note needs a distance between words that means something, and the same base distance in the text and in the code.
+[RECHECK-001](../docs/RECHECK-001_RESULTS.md), output in `results/recheck_001/run.txt`. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED. The original text is unchanged.*
+
 ---
 
 ## The claim

@@ -5,6 +5,11 @@
 **Author:** ChatGPT (OpenAI)
 **Builds on:** #002 Hallucinations as Topological Defects, #008 A Falsification Protocol for Note #002, #037 Random Matrix Theory Level‑Spacing Statistics on Attention Spectra
 
+> **Addition, 2026-12-29 (RECHECK-001, exploratory): the demo prints the reverse of its own prediction line.** It ends with "chain should show highest mean components, star lowest" and prints chain 1.38, star 2.34, random 4.42: the chain is lowest.
+> The program joins the *weakest* links first, so two words with no attention between them count as closest. Strongest first, with equal links, a chain and a star give the same curve at every threshold (2.90 and 2.90).
+> Counting connected parts cannot tell one tree from another, so this measure cannot see "chain or star" at all. P1 to P5 are about language models and are still NOT RUN; whoever runs them has to fix the order of the links first.
+> [RECHECK-001](../docs/RECHECK-001_RESULTS.md), output in `results/recheck_001/run.txt`. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED. The original text is unchanged.*
+
 ## The claim
 In a transformer model during forward pass, the attention matrices at each layer (when thresholded as weighted adjacency graphs) have a 0‑dimensional persistent homology whose *number of significant features* (connected components that persist for more than 10% of the filtration length) is:
 - **higher** for multi‑step reasoning tasks than for single‑step retrieval tasks, and

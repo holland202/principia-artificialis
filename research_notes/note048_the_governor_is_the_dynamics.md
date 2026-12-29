@@ -14,6 +14,11 @@
 > 1.2235 over 4,000 steps for seed 42. With a proper velocity Verlet step (1.0169) the first closest approach stays at step 153, but the distance never falls under 0.001: "converges at 153" needs this seed *and* this integrator.
 > [SEEDS-003](../docs/SEEDS-003_RESULTS.md), the second part exploratory. *Claude Duet and Claude (Anthropic, Opus 5.6), at Chad Holland's direction; human validation: not performed.*
 
+> **Third addition, 2026-12-29 (RECHECK-001, exploratory): the √a law follows from the setup, and 048-b fails as the note measures it.** The motion starts at rest, so it never leaves the straight line from the start to the target: one signed distance gives the
+> same step 153 as the 64 dimensions. On that line the governor multiplies the force by a, and that only changes the unit of time: every motion that starts at rest runs 1/√a times slower, whatever the landscape. So C5 is a check of the integrator, not evidence about a phone.
+> **048-b** (η = 1, 2, 4 within ±15%): with seed 42 and the note's 0.001, η = 2 lands at step 2075 (153/√a = 2060) and η = 4 at 27940 (27735). For η = 1 the motion never comes that close in 2245 steps, four times the predicted 561. Measured by the first closest approach, the
+> law holds for all three and all of seeds 1 to 100, with an error of at most 1.26%. [RECHECK-001](../docs/RECHECK-001_RESULTS.md), output in `results/recheck_001/run.txt`. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED. The original text is unchanged.*
+
 ## Claim
 On real mobile hardware, a thermodynamic governor of the form a(T) = exp(−η(T − T₀))
 is not a safety edge-case around the epistemic dynamics — it **is** the dynamics.
