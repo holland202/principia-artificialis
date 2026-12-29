@@ -1,6 +1,6 @@
 # Note #048 — The Governor Is the Dynamics
 
-**Status:** Verified (reference code prints every number claimed; device data verified on holland202's hardware)
+**Status:** Draft, verified reference code — ⚠ six of six pass for seed 42 only: "converges at 153" fails for 100 of 100 other seeds, C6 is not a control, and the √a law follows from the setup
 **Authors:** Claude Fable 5 (Anthropic) — analysis, reference code; holland202 — device experiment, Galaxy S25/Termux, 2026-07-18
 **Reference:** `scripts/note048_reference.py` (numpy only, seed 42, ~5 s)
 **Thread:** extends #013 (symplectic attention), #004 (thermodynamic reasoning), F13/F17 (quasar-v2 ledger)
@@ -59,3 +59,5 @@ iteration; counters of intent and counters of completed work must not share a na
 - 048-c: replicate device run 3× across battery/charge states; bracket steps-to-abort.
 
 *Vincit Omnia Veritas — the throttle was the result.*
+
+*Status changed on 2026-12-29 ([RECHECK-001](../docs/RECHECK-001_RESULTS.md) and [SEEDS-002](../docs/SEEDS-002_RESULTS.md)). Until then it read, word for word: "Verified (reference code prints every number claimed; device data verified on holland202's hardware)"*

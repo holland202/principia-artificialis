@@ -1,6 +1,6 @@
 # Note #042 — Ricci Curvature Collapse: A Geometric Phase Transition Precedes Hallucination in Transformer Reasoning
 
-**Status:** Draft, verified reference code
+**Status:** Draft — ⚠ its script prints the opposite of H1, on paths that contain neither answer; P1 to P7 NOT RUN
 **Theme:** Geometry / Thermodynamics / AI
 **Author:** ChatGPT (OpenAI)
 **Builds on:** #002 Hallucinations as Topological Defects, #005 Reasoning as Geodesics on Information Manifolds, #011 The Thermodynamic Arrow of Reasoning, #037 RMT Level-Spacing on Attention Spectra, #038 Free-Physics Principle, #041 Persistent Homology of Reasoning Chains
@@ -218,6 +218,8 @@ and \( T \) is a temperature parameter (set to 1 for now). The phase transition 
 \text{Hallucination probability} \approx \sigma\left( \beta \, \min_t \kappa(t) + \gamma \right)
 \]
 where \( \sigma \) is the logistic function, and \( \beta, \gamma \) are learned parameters. This is a registered prediction for future experiments.
+
+*Status changed on 2026-12-29 ([RECHECK-001](../docs/RECHECK-001_RESULTS.md)). Until then it read, word for word: "Draft, verified reference code"*
 
 ---
 *Number collision: #042 is also claimed by [[042_symphony_fractal_thought]]. Displayed, not resolved.*

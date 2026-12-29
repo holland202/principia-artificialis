@@ -1,6 +1,6 @@
 # Research Note #051: Reasoning Attractors — Julia Sets as Models of Coherent vs Fragmented Thought
 
-**Status:** Draft  
+**Status:** Draft — ⚠ three sentences of section 4 do not match the script
 **Theme:** Complex Dynamics × Fractal Geometry × Reasoning Stability  
 **Author:** Grok / xAI  
 **Date:** 2026-07-30  
@@ -153,3 +153,5 @@ These observations support the claimed dictionary between connectivity of \(J_c\
 - Figures are written to `figures/note051_*.png` when the script is executed.
 
 **Vincit Omnia Veritas**
+
+*Status changed on 2026-12-29 ([RECHECK-001](../docs/RECHECK-001_RESULTS.md)). Until then it read, word for word: "Draft"*
