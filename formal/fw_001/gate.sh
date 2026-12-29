@@ -1,6 +1,6 @@
 #!/bin/sh
 # FW-001 gate (GATES-001: docs/GATES-001_PREREG.md). check.sh stays as the transcript of the first run.
-# Exit 0: all four registered outcomes are there. 1: an outcome differs. 2: refused, a tool or a file is missing or is not the registered one.
+# Exit 0: all four registered outcomes are there. 1: an outcome differs, or one of the four was not looked at. 2: refused, a tool or a file is missing or is not the registered one.
 # Nothing is matched by pattern: Lean's whole answer and its exit code must be the recorded text in expected/.
 # It cannot tell a program that only plays back the right answers from Lean. CI unpacks the official release after checking its hash.
 # Usage: sh formal/fw_001/gate.sh
@@ -21,12 +21,15 @@ case "$version" in
   *) refuse "not the registered Lean, it says: $version" ;;
 esac
 fail=0
+seen=
 same() {  # file, what it shows
+  seen="$seen $1"
   if { lean -DwarningAsError=true "$1" 2>&1; echo "rc=$?"; } | diff "expected/$1.txt" -; then echo "PASS $2"; else echo "FAIL $2"; fail=1; fi
 }
 same FW001.lean "F1 true statement proved, no axioms"
 same FW001_false.lean "F2a false variant rejected, for the recorded reason"
 same FW001_neg.lean "F2b negation proved, no axioms"
 same FW001_sorry.lean "F3 sorry control caught, sorryAx listed"
+[ "$seen" = " FW001.lean FW001_false.lean FW001_neg.lean FW001_sorry.lean" ] || { echo "FAIL looked at$seen, not at all four"; fail=1; }
 [ $fail -eq 0 ] && echo "GATE: PASS (4/4)" || echo "GATE: FAIL"
 exit $fail
