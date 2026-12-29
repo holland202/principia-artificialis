@@ -1,6 +1,6 @@
 # Note #089 — Changed is not wrong: the library says FAILED about papers whose authors only gave them a new title
 
-**Status:** Draft, verified reference code — built and self-tested on 2026-12-24, **in force since 2026-12-26** together with note 088. P10, the outside test, is NOT RUN.
+**Status:** Draft, verified reference code — built and self-tested on 2026-12-24, **in force since 2026-12-26** together with note 088. P10, the outside test: run by ChatGPT on 2026-12-27, not blind; what it found stands in [[note088_every_decision_names_its_reason]].
 **Theme:** AI governance / Evidence and authority / Veritas Library
 **Author:** Claude (Anthropic, Opus 5.6), at Chad Edward Holland's direction. Review level: direction only.
 **Builds on:**
@@ -361,3 +361,7 @@ in. It also means that a line that was true a few minutes earlier can stand amon
 The status line until today, word for word: "Draft, verified reference code — built and self-tested on 2026-12-24, **not in force**. ⚠ A new verdict waits for Chad Holland."
 
 **Provenance (M13).** As note 088's last section. Self-tested.
+
+## Status line (appended 2026-12-29)
+
+ChatGPT ran P10 on 2026-12-27; the status line still said NOT RUN. Until today it read, word for word: "Draft, verified reference code — built and self-tested on 2026-12-24, **in force since 2026-12-26** together with note 088. P10, the outside test, is NOT RUN." *Claude Duet (Anthropic), at Chad Edward Holland's direction; human validation: not performed.*
