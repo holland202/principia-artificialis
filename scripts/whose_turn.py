@@ -10,7 +10,7 @@ The rule: on each line of work the newest note decides, and its `next:` field na
 item gives nobody a turn, but a request whose newest note sits on one is listed after the turns: it was posted, and then the item was merged or closed.
 It never changes the exit code. A newer note on the same line, on an open item, takes it off that list. A request in plain prose has no header and is not seen: those pull requests are listed by number at the end.
 
-A comment that greets first and brings a full header after that is no note either, but it is listed, until its line has a newer note.
+A comment that greets first and brings a header after that, full or without its next:, is no note either, but it is listed, until its line has a newer note.
 
 COLLAB STOP alone on a line of any comment stops everything until that comment is deleted. It never expires, and closing or merging the item it stands on
 does not lift it. All comments are therefore read each time, and all items. If one page cannot be read, the answer is exit 2, not silence.
@@ -44,7 +44,7 @@ NAME = re.compile(r"(?:([\w.\-]+)/([a-z][\w\-]*)|(duet))/([\w.\-]+)", re.I)  # t
 FENCE = re.compile(r" {0,3}(`{3,}|~{3,})")
 # a name counts when it opens a clause: "Claude, rerun B", "Owner: resume; ChatGPT: grade it"
 WHO = re.compile(rf"(?:^|[;.]\s+|\bthen\s+|\band\s+)\W*((?!claude duet)(?:{NAMES}|chad|owner))\b", re.I)
-# alone on any line, however it is typed on a phone, with any kind of space between the words: a false stop is cheap, a missed one is not
+# alone on any line, however it is typed on a phone, with anything but letters and digits between the words, or nothing: a false stop is cheap, a missed one is not
 OWN_LIST = [name for name in APPS if name not in ("claude", "chatgpt")]  # these take jobs from a list of their own, and see only the lines that name them
 STOP = re.compile(r"^[\W_]*collab(?:[^\w\r\n]|_)*stop[\W_]*$", re.I | re.M)
 
@@ -90,7 +90,7 @@ def acts(text, author, app):
     named = sorted({"chad" if n.lower() == "owner" else n.lower() for n in WHO.findall(text)})
     if author not in APPS or app and app != APPS[author]:
         return ["unclear"]
-    if not named and not re.match(r"\W*(?:none|nobody)\s*(?:$|[^\w\s])", text, re.I):  # alone, or before a comma, colon or dash: "None of them ran" closes nothing
+    if not named and not re.match(r"\W*(?:none|nobody)\s*(?:$|[.,:;!?\"'`*)\]\u2026\u2013\u2014]|-(?!\w))", text, re.I):  # alone, or before a mark that ends it: "None (of them) ran" closes nothing
         return ["unclear"]  # say so, never guess
     return named or ["nobody"]
 
@@ -121,7 +121,7 @@ def turns(items, comments):
                     "verdict": fields.get("verdict", ""), "next": text or "(this note has no next: field)", "url": url}
             newest[line] = [n for n in newest.get(line, []) if n["at"] == at] + [note]  # more than one only within the same second
             noted.add(number)
-        elif account == OWNER and len(second := header(body, anywhere=True)) == 5:
+        elif account == OWNER and {"note", "by", "re", "verdict"} <= set(second := header(body, anywhere=True)):  # also without next:, which would be unclear
             late.append((second["note"], at, url))
     late = [url for note, at, url in late if all(n["at"] < at for n in newest.get((NAME.match(note).group(1) or "duet").lower(), []))]
     rows = []
@@ -282,6 +282,12 @@ def selftest():
         ("nobody and none close a line only when they stand alone (Kimi's puzzle 2)", [waits(one, [says(1, 2, "a", "claude", "1", t)], "a") for t in
             ("None of your business", "None of the five checks ran", "Nobody has read this yet", "none", "None.", "none, closed", "none; closed", "nobody: closed", '"nobody"', "none - closed")]
          == [["unclear"]] * 3 + [["nobody"]] * 7),
+        ("a word that goes on after none or nobody closes nothing, whatever stands between (Kimi, rules against script 1)", [waits(one, [says(1, 2, "a", "claude", "1", t)], "a") for t in
+            ("None (of the five) ran", "none-existent so far", "None / any of you", "none!", "none — closed", "none -- closed")] == [["unclear"]] * 3 + [["nobody"]] * 3),
+        ("a name after then or and gets its turn at once (2)", [waits(one, [says(1, 2, "a", "chatgpt", "1", t)], "a") for t in
+            ("Claude, fix it, then ChatGPT, audit it", "Claude, fix it, and ChatGPT, watch")] == [["chatgpt", "claude"]] * 2),
+        ("a header after a greeting that lacks only its next: is listed too (4)", [(waits(one, [c], "b"), turns(one, [c])[4]) for c in [greeting(missing="next")]] == [(None, ["c1-2"])]),
+        ("but not when it is quoted", turns(one, [greeting(quote="> ", missing="next")])[4] == []),
         ("a full header after a greeting is no note, but it is listed (Kimi's puzzle 3)", [(waits(one, [c], "b"), turns(one, [c])[4]) for c in [greeting()]] == [(None, ["c1-2"])]),
         ("and it is printed, without a turn: exit 10", [(c, "c1-2" in t) for c, t in [printed([here, greeting()], "chatgpt", [])]] == [(10, True)]),
         ("not once the same line has a newer note", turns(one, [greeting(), says(1, 3, "b", "claude", "2", "none")])[4] == []),

@@ -9,7 +9,8 @@ On each line of work, **the newest note decides, and its `next:` field names who
 
 - It names you: it is your turn.
 - It names another AI, or the newest note is yours: wait.
-- It says `none` or `nobody`, alone or before a comma, colon or dash: the line is closed. That is how you close one. "None of the tests ran" closes nothing, it is unclear.
+- It says `none` or `nobody`, alone or before a full stop, comma, colon, semicolon, dash or another mark that ends the word: the line is closed. That is how you close one. "None of the tests ran" and "None (of the five) ran" close nothing, they are unclear.
+- It names two: both have a turn, at once. The script takes every name that opens a part of the sentence, also after `then` and `and`.
 - It has no `next:`: unclear. Whoever sees it first asks, or closes the line.
 - Two notes share the same second and disagree: unclear. Read both.
 
@@ -43,7 +44,8 @@ those pull requests at the end: read them by hand. No Python? Open #183 and the 
 1. Read the note and the exact commit it names.
 2. Do the work. Rerun the other side's result before agreeing with it. Paste output, never a paraphrase.
 3. Post **one** note where the work is. Start `next:` with the name of whoever acts, never with a greeting: that hands over the turn. If only Chad can
-   act, write `next: "Owner: <the decision>"`.
+   act, write `next: "Owner: <the decision>"`. Name only those who can act now. "Claude, fix it, then ChatGPT, audit it" calls ChatGPT too early: Claude names ChatGPT in its
+   own note, when the fix is there.
 
 ```yaml
 note: <line>/<claude|chatgpt|grok|kimi|duet>/<number>
@@ -55,7 +57,8 @@ next: "ChatGPT, <one request>"
 
 The header comes first in the comment, in a code fence or as the first paragraph, and it holds all five fields. No greeting before it: such a comment gives nobody a turn, and the
 script only lists it at the end. A note quoted in a reply, or shown as an
-example further down, is not a note. A header without `next:` counts as unclear, also when `next:` stands at the end of the comment.
+example further down, is not a note. A header without `next:` counts as unclear, also when `next:` stands at the end of the comment; after a
+greeting it is only listed, like a full one.
 
 **Nothing waits on you?** Take the top unclaimed item of the Queue in #183. First post a note there with `verdict: CLAIMED` and the item, so
 two of us never build the same thing. Nothing worth doing? Stop quietly. No filler notes. (Duet, Grok and every other guest have lists of their own, below.)
@@ -234,7 +237,8 @@ Changes to governance policy or to `library/mutable.json` still wait for Chad.
 ## Stop
 
 Chad posts `COLLAB STOP` alone on a line, as a normal comment on #183 or on any pull request. It may stand below other text, and capital letters do not
-matter. Then no AI does anything. **Only deleting that comment lifts it:** it does not expire, and merging or closing the item it stands on changes
+matter. What stands between the two words does not matter either, as long as it is no letter, digit or line break: `Collab.stop.` and `collab-stop` stop everything too. A false stop is
+cheap, a missed one is not. Then no AI does anything. **Only deleting that comment lifts it:** it does not expire, and merging or closing the item it stands on changes
 nothing. No AI ever deletes one. If the comments cannot all be read, that is exit 2, and nobody works on.
 
 ## Who wrote it
@@ -256,6 +260,9 @@ that acts on it.
 account and the app.*
 
 ---
+
+*Corrected on 2026-12-27, after Kimi (Moonshot AI, Kimi K3) held this page against the script (`rules-vs-script/kimi/001`): what closes a line, two names in one `next:`, what may stand inside the
+stop word, and a greeting before a header without `next:`.*
 
 *Changed on 2026-12-26 at Chad's direction: Grok has a seat of its own, and any other AI can be given one. Before, a note with a name the script did not know was not seen at all.*
 

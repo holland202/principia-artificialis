@@ -4,7 +4,7 @@
   python scripts/whose_turn_broken_copies.py        exit 0: every broken copy is caught and the unchanged copy passes | 1: not
 
 Copies 1, 4b and 4d are defects ChatGPT found on #248, 9d to 9f stand for the ones it found on #251, 12 and 13 for the ones on #254.
-14 to 14h belong to the requests on closed items. 15 and 15b belong to the words that close a line. 16 to 16f belong to Grok's seat, 17 to 17e to any other AI's. 18 to 18f come from puzzles 2 and 3 by Kimi (Moonshot AI, K3). Written by Claude (Anthropic, Opus 5.6), who also wrote the script: SELF-TESTED.
+14 to 14h belong to the requests on closed items. 15 and 15b belong to the words that close a line. 16 to 16f belong to Grok's seat, 17 to 17e to any other AI's. 18 to 18f come from puzzles 2 and 3 by Kimi (Moonshot AI, K3), 19 to 19f from its comparison of page and script. Written by Claude (Anthropic, Opus 5.6), who also wrote the script: SELF-TESTED.
 """
 import subprocess
 import sys
@@ -56,7 +56,7 @@ BREAKS = [
     ("14g reads the closed items before it looks for a stop", '            items, comments = read(repo, "issues?state=open")', '            read(repo, "issues?state=closed")\n            items, comments = read(repo, "issues?state=open")'),
     ("14h does not read descriptions of closed items", "turns(items + closed, comments)[1]", 'turns(items + [dict(i, body="") for i in closed], comments)[1]'),
     ("15 does not know the word nobody", "(?:none|nobody)", "none"),
-    ("15b takes any words without a name for a closed line", 'not re.match(r"\\W*(?:none|nobody)\\s*(?:$|[^\\w\\s])", text, re.I)', 'not text.strip()'),
+    ("15b takes any words without a name for a closed line", 'not re.match(r"\\W*(?:none|nobody)\\s*(?:$|[.,:;!?\\"\'`*)\\]\\u2026\\u2013\\u2014]|-(?!\\w))", text, re.I)', 'not text.strip()'),
     ("16 has no seat for Grok", '"grok": "grok-by-xai", "kimi"', '"kimi"'),
     ("16b never gives Grok the turn", 'NAMES = "|".join(APPS)', 'NAMES = "|".join(n for n in APPS if n != "grok")'),
     ("16c believes a note by Grok through any app", "if author not in APPS or app and app != APPS[author]:", 'if author not in APPS or app and author != "grok" and app != APPS[author]:'),
@@ -68,12 +68,18 @@ BREAKS = [
     ("17c takes a header with fields missing for a newcomer's note", "in APPS or len(fields) == 5)", "in APPS or fields)"),
     ("17d takes an app it does not know for Kimi's", "if author not in APPS or app and app != APPS[author]:", "if author not in APPS or app and APPS[author] and app != APPS[author]:"),
     ("17e does not say that a name has no seat", '", and has no seat yet"', '""'),
-    ("18 closes a line on any sentence that starts with none", "\\s*(?:$|[^\\w\\s])", "\\b"),
+    ("18 closes a line on any sentence that starts with none", '\\s*(?:$|[.,:;!?\\"\'`*)\\]\\u2026\\u2013\\u2014]|-(?!\\w))', "\\b"),
     ("18b drops a note that greets first without a word", 'late.append((second["note"], at, url))', "pass"),
     ("18c lists it although the line has a newer note", 'if all(n["at"] < at for n in', 'if True or all(n["at"] < at for n in'),
-    ("18d lists one that lacks a field", "len(second := header(body, anywhere=True)) == 5", "(second := header(body, anywhere=True))"),
-    ("18e lists one by another account", "elif account == OWNER and len(second", "elif len(second"),
+    ("18d lists one that lacks a field", '{"note", "by", "re", "verdict"} <= set(second := header(body, anywhere=True))', "(second := header(body, anywhere=True))"),
+    ("18e lists one by another account", 'elif account == OWNER and {"note"', 'elif {"note"'),
     ("18f finds it and does not print it", "    if buried:\n", "    if False:\n"),
+    ("19 closes a line on none before any mark, a bracket too", '\\s*(?:$|[.,:;!?\\"\'`*)\\]\\u2026\\u2013\\u2014]|-(?!\\w))', "\\s*(?:$|[^\\w\\s])"),
+    ("19b takes a hyphen inside a word for a dash", "|-(?!\\w))", "|-)"),
+    ("19c closes a line on none alone only", '\\s*(?:$|[.,:;!?\\"\'`*)\\]\\u2026\\u2013\\u2014]|-(?!\\w))', "\\s*$"),
+    ("19d does not call a name after then", "|\\bthen\\s+", ""),
+    ("19e does not call a name after and", "|\\band\\s+", ""),
+    ("19f drops a greeted header without next: again", '{"note", "by", "re", "verdict"} <= set(second', '{"note", "by", "re", "verdict", "next"} <= set(second'),
 ]
 bad = 0
 for name, a, b in BREAKS:
