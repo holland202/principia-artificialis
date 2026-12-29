@@ -1,0 +1,1 @@
+{"field":"tags","format":"json","key":"api_field:https://huggingface.co/api/models/Comfy-Org/Qwen-Image-2.1","sha256":"93ed603c31693e0c1e952df57d41c28a6ee1acc1148b5336fb361631451687e1","status":200,"value":["diffusion-single-file","comfyui","text-to-image","base_model:Qwen/Qwen-Image-2.1","base_model:finetune:Qwen/Qwen-Image-2.1","license:other","region:us"]}

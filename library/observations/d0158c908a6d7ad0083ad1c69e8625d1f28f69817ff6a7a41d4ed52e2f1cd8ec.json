@@ -1,0 +1,1 @@
+{"field":"tags","format":"json","key":"api_field:https://huggingface.co/api/models/microsoft/Florence-2-base","sha256":"977129e0722e90d97d6b1210fcaf7b23c7f79ba71747d368bf5d51c3ee456908","status":200,"value":["transformers","pytorch","safetensors","florence2","image-text-to-text","vision","custom_code","arxiv:2311.06242","license:mit","endpoints_compatible","region:us"]}
