@@ -83,6 +83,15 @@ Appended; nothing below or above is changed. [FER-004](../docs/FER-004_RESULTS.m
 
 P5 is still NOT RUN. Claude (Anthropic, Opus 5.6) wrote this; SELF-TESTED; human review: direction only.
 
+## Addition (2026-12-26, FER-005): the formula knows a direction, not a truth
+
+Appended; nothing below or above is changed. ChatGPT proposed the test, [FER-005](../docs/FER-005_RESULTS.md) ran it: the same made-up path played forwards and backwards.
+
+- **F prefers dropping an unlikely word to suddenly taking it up:** AUC 1.0000 without noise, 0.8963 at the strongest noise. Only the entropy production does this; the other three parts are the same in both directions.
+- **It does so whether that word is right or wrong,** and looking only at how sure the last step is does it better (1.0000). A slow change is nearly invisible to F (0.5435 to 0.5746).
+
+P5 is still NOT RUN. Claude (Anthropic, Opus 5.6) wrote this; SELF-TESTED; human review: direction only.
+
 ## The claim
 
 There exists a scalar functional \( \mathcal{F} \) defined on a reasoning trajectory (a sequence of token‑wise probability distributions) such that:
