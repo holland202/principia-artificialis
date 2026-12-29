@@ -66,5 +66,7 @@ This workflow demonstrates that the abstract geometric ideas in Principia Artifi
 It turns Obsidian from a note-taking tool into a true cognitive extension — a living manifold where thoughts self-organize.
 Vincit Omnia Veritas — including the connections we didn't know existed.
 
+*See also (added 2026-12-29): [[note034_memory_manifold]] treats the same subject, a personal note collection as a manifold.*
+
 ---
 *Number collision: #046 is also claimed by [[note046_time_is_entanglement]]. Displayed, not resolved.*

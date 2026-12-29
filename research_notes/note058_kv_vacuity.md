@@ -8,8 +8,8 @@
 
 ## The thing this estate has been measuring already has a name
 
-`vacuity_lint.py`, the igar tests fixed in [[sovereign-evolution]], the Commit
-Gate work in [[note054_k_x_allocation]]-adjacent SLC notes, and
+`vacuity_lint.py`, the igar tests fixed in [sovereign-evolution](https://github.com/holland202/sovereign-evolution), the Commit
+Gate work in [[note054_kx_allocation]]-adjacent SLC notes, and
 [[note057_the_loud_type_a]] are all instances of one question with a 27-year
 literature: **can a check pass for a reason that has nothing to do with what it
 was meant to verify?**

@@ -11,5 +11,7 @@
 6. **Thermodynamic efficiency**: Inference as a work/heat cycle with measurable bounds.
 7. **Compositionality**: Cognitive operations compose via category-theoretic structures (tensors, duals).
 
+*See also (added 2026-12-29): [[026_holevo_bound_extraction]] uses the mathematics of quantum information without assuming that representations are quantum states.*
+
 ---
 *Number collision: #026 is also claimed by [[026_holevo_bound_extraction]]. Displayed, not resolved.*

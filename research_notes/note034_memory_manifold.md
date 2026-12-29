@@ -174,5 +174,7 @@ A simple figure:
 
 This can be implemented as `figures/note034_memory_manifold.png` in a follow‑up commit.
 
+*See also (added 2026-12-29): [[046_obsidian_living_information_manifold]] treats the same subject.*
+
 ---
 *Number collision: #034 is also claimed by [[034_fisher_bures_hybrid]]. Displayed, not resolved.*
