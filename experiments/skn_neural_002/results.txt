@@ -1,0 +1,10 @@
+3.12.16 2.3.5
+rule_local [7.10531250e+02 1.79891463e-01]
+rule_hub [7.42757812e+02 1.76271126e-01]
+trained_local [7.09739583e+02 1.77194009e-01]
+trained_hub [7.46117188e+02 1.76011446e-01]
+untrained_hub [5.40494792e+02 2.79617418e-01]
+trained_hub minus rule_hub finds 3.359375 +/- 5.083629508409344
+trained_hub minus trained_local finds 36.37760416666667 +/- 3.8777694587762204
+trained_hub minus untrained_hub finds 205.62239583333331 +/- 8.766268247630565
+trained_hub minus rule_hub Brier -0.00025968029630946306 +/- 0.000656365967166431
