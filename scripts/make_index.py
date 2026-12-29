@@ -13,7 +13,8 @@ from collections import Counter
 
 paths = sorted(set(glob.glob("research_notes/note[0-9][0-9][0-9]_*.md")
                    + glob.glob("research_notes/[0-9][0-9][0-9]_*.md")
-                   + glob.glob("notes/[0-9][0-9][0-9]_*.md")))
+                   + glob.glob("notes/[0-9][0-9][0-9]_*.md")
+                   + glob.glob("notes/note[0-9][0-9][0-9]_*.md")))
 
 rows = []
 for path in paths:
