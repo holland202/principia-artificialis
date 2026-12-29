@@ -29,9 +29,10 @@ jobs:
       - name: Checker refuses planted broken link
         run: |
           set +e
-          python scripts/doc_evidence_check.py --sabotage
+          python scripts/doc_evidence_check.py --sabotage 2> "$RUNNER_TEMP/err.txt"
           rc=$?
-          test "$rc" -eq 1
+          test "$rc" -eq 1 || exit 1
+          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
       - name: Broken links in changed Markdown (PR only)
         if: github.event_name == 'pull_request'
         env:
