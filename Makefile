@@ -4,7 +4,7 @@ help:
 	@echo "Principia Artificialis — Makefile"
 	@echo ""
 	@echo "Targets:"
-	@echo "  synthetic   — Run all synthetic demos (Notes #041, #042, #043)"
+	@echo "  synthetic   — Replay recorded reference outputs (offline checks)"
 	@echo "  real        — Attempt real model evaluation (requires GPU/transformers)"
 	@echo "  report      — Show last saved report"
 	@echo "  clean       — Remove temporary files"
@@ -14,8 +14,8 @@ help:
 	@echo "  test        — Governance suite (expect 33/33)"
 
 synthetic:
-	@echo "Running all synthetic demos..."
-	python scripts/run_all_notes.py
+	@echo "Replaying recorded reference outputs (live repository scan excluded)..."
+	python scripts/check_reference_outputs.py
 
 real: synthetic
 	@echo "Attempting real model evaluation..."
@@ -25,7 +25,7 @@ real-test: real
 	@echo "Real model test complete (if dependencies installed)."
 
 report:
-	@cat results/last_run_report.json 2>/dev/null || echo "No report found. Run 'make synthetic' first."
+	@cat results/last_run_report.json 2>/dev/null || echo "No legacy report found. 'make synthetic' now reports directly to the terminal."
 
 clean:
 	rm -f results/last_run_report.json
