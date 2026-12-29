@@ -12,15 +12,19 @@ def normalize(x: np.ndarray) -> np.ndarray:
     Normalize vector x to unit norm.
 
     Invariant (M1):
-        For any non‑zero x, np.isclose(np.linalg.norm(normalize(x)), 1.0).
+        For any non‑zero x with finite entries, np.isclose(np.linalg.norm(normalize(x)), 1.0).
+
+    Dividing by the largest entry first keeps the squares inside the range of a float. Until 2026‑12‑29 this
+    step was missing, and [1e-200, 0] and [1e200, 1] came back as zeros.
 
     Envelope status: Verified‑w.r.t‑M1 (subject to tests in test_utils.py).
     """
     x = np.asarray(x, dtype=float)
-    norm = np.linalg.norm(x)
-    if norm == 0:
+    largest = np.max(np.abs(x), initial=0.0)
+    if largest == 0:
         return np.zeros_like(x)
-    return x / norm
+    x = x / largest
+    return x / np.linalg.norm(x)
 
 
 def safe_div(a: float, b: float) -> float:
