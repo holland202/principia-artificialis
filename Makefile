@@ -1,10 +1,11 @@
-.PHONY: help synthetic real real-test clean report check index test notes
+.PHONY: help synthetic real real-test clean report check index test notes replay
 
 help:
 	@echo "Principia Artificialis — Makefile"
 	@echo ""
 	@echo "Targets:"
-	@echo "  synthetic   — Replay recorded reference outputs (offline checks)"
+	@echo "  synthetic   — Run all synthetic demos (Notes #041, #042, #043)"
+	@echo "  replay      — Full recorded-output replay (slow; note-specific dependencies required)"
 	@echo "  real        — Attempt real model evaluation (requires GPU/transformers)"
 	@echo "  report      — Show last saved report"
 	@echo "  clean       — Remove temporary files"
@@ -14,6 +15,11 @@ help:
 	@echo "  test        — Governance suite (expect 33/33)"
 
 synthetic:
+	@echo "Running all synthetic demos..."
+	python scripts/run_all_notes.py
+
+# Full replay is separate from the phone-friendly quick check.
+replay:
 	@echo "Replaying recorded reference outputs (live repository scan excluded)..."
 	python scripts/check_reference_outputs.py
 
@@ -25,7 +31,7 @@ real-test: real
 	@echo "Real model test complete (if dependencies installed)."
 
 report:
-	@cat results/last_run_report.json 2>/dev/null || echo "No legacy report found. 'make synthetic' now reports directly to the terminal."
+	@cat results/last_run_report.json 2>/dev/null || echo "No report found. Run 'make synthetic' first."
 
 clean:
 	rm -f results/last_run_report.json
