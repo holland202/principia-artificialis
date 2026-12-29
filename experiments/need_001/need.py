@@ -35,7 +35,7 @@ GRAPHS, HELD_OUT, EPOCHS = 240, 36, 400
 KEEPS = (1.0, 0.5, 0.0)
 NOTE_NEED = {0: 3, 1: 2, 2: 1}
 BALLS = [3, 4, 5]  # columns nbhd_r1, nbhd_r2, nbhd_r3
-RECORDED = None    # (predictions that held, digest), pinned after the one registered run
+RECORDED = (["S1", "S2", "S4", "S6", "S7"], "e644c98f95ad7e125a58f814a9473da2dd1cd51d4bdb53c5f4ccc7ce706c9461")  # pinned after the one registered run
 
 
 def table(keys, eta):
@@ -48,7 +48,7 @@ def table(keys, eta):
     return lambda ks: np.array([total[k] / count[k] if k in count else rest for k in map(tuple, ks.tolist())])
 
 
-def one(seed):
+def one(seed, networks=True):
     rng = np.random.default_rng(seed)
     graphs = []
     for _ in range(GRAPHS):
@@ -69,7 +69,7 @@ def one(seed):
         mu, sd = Z.mean(0), Z.std(0) + 1e-8
         scaled = ((Z - mu) / sd).astype(np.float32)
         nets = {name: N.train(scaled[:, cols], E, None, None, 64, EPOCHS, 0.02, seed, quiet=True)
-                for name, cols, worlds in (("nine", slice(None), (1.0, 0.0)), ("forman", slice(0, 1), (1.0,))) if keep in worlds}
+                for name, cols, worlds in (("nine", slice(None), (1.0, 0.0)), ("forman", slice(0, 1), (1.0,))) if networks and keep in worlds}
         tables = {"table_balls": (table(Z[:, BALLS], E), BALLS), "table_forman": (table(Z[:, :1], E), [0])}
         loss, nodes = {}, 0
         for g, (z, L, eta, cost, budget, near) in enumerate(held):
@@ -133,8 +133,6 @@ def main(argv):
     digest = hashlib.sha256(json.dumps(values, sort_keys=True).encode()).hexdigest()
     print("\n" + "\n".join(f"{k}  {'HELD' if ok else 'REFUTED'}  {text}" for k, (ok, text) in held.items()))
     print("VERDICT %d of %d as registered\nDIGEST %s" % (sum(ok for ok, _ in held.values()), len(held), digest))
-    if RECORDED is None:
-        return 0 if all(ok for ok, _ in held.values()) else 1
     return 0 if (sorted(k for k, (ok, _) in held.items() if ok), digest) == RECORDED else 1
 
 
