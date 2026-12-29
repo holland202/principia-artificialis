@@ -42,9 +42,10 @@ jobs:
         shell: bash
         run: |
           set +e
-          python experiments/mem_decay_003_review/recorded.py --sabotage
+          python experiments/mem_decay_003_review/recorded.py --sabotage 2> "$RUNNER_TEMP/err.txt"
           mem_review_sabotage_exit=$?
           set -e
           test "$mem_review_sabotage_exit" -eq 1
+          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
       - name: Exercise the original hidden-field guard with the ID shortcut
         run: python experiments/mem_decay_003_review/probe_existing_guard.py
