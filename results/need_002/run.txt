@@ -1,0 +1,11 @@
+table of ball sizes minus the arm that never sees the shape (medians of 40 seeds, lowest and highest)
+  need tied to shape 100%: +1.6278 [+1.5660, +1.7648], higher in 40
+  need tied to shape  50%: +0.4049 [+0.1692, +0.7424], higher in 40
+  need tied to shape   0%: +0.0093 [-0.0507, +0.0752], higher in 24
+
+R1  HELD  39 of 40  MAIN. shape says nothing: the two differ by less than 0.06
+R2  HELD  24 of 40  shape says nothing: the table is higher in 10 to 30 of 40
+R3  HELD  40 of 40  at 50% the table is ahead by more than 0.10
+R4  HELD  40 of 40  the note's world: the table is ahead by more than 1
+VERDICT 4 of 4 as registered
+DIGEST ed195fcc68ad8881782c5ebf3aa01859b209d7d9f0050db0bea8112d4002a422

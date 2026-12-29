@@ -1,6 +1,6 @@
 # 055 — Geometry predicts marginal compute value. Allocating on it still loses.
 
-**Status:** Draft, verified reference code — ⚠ P2 and P3 refuted, kept
+**Status:** Draft, verified reference code — ⚠ P2 and P3 refuted, kept. With longer training the allocation wins (SEEDS-005), because the shape gives the region away (NEED-001)
 **Reference code:** `scripts/note055_reference.py`
 **Result scope:** DEVICE-VERIFIED on Samsung Galaxy S25 Ultra (Termux, aarch64), 2026-08-08. Bit-identical to two prior x86_64 container runs.
 **Credit:** Chad Edward Holland. Implementation with Claude (Anthropic). The
@@ -13,6 +13,11 @@ posed it in a box and did not run it.
 > **Addition, 2026-12-24: the headline holds for this note's seed, and not for most others.** [SEEDS-002](../docs/SEEDS-002_RESULTS.md) ran this program with 100 other seeds. Allocating on predicted value **beat** uniform in 83 of 100 and
 > passed P2's bar (> +0.10) in 67. The median was +0.1850. This note's −0.29 is close to the worst of all 100 (−0.3022). So "allocating on it still loses" is a statement about seed 20260808, not about the method.
 > P0, P1 and P3 came out as recorded in 100 of 100. Not tested: whether the two scales in the table below differ for other seeds. *Claude (Anthropic, Opus 5.6), at Chad Holland's direction; human validation: not performed. The registered result below is unchanged.*
+
+> **Addition, 2026-12-29: the ball sizes give the region away, and the region is the answer.** [NEED-001 and NEED-002](../docs/NEED-001_RESULTS.md): in this note's world a plain table of the three ball sizes, with no network, gains +1.0000 over uniform in 40 of 40 new seeds. When the need of each
+> region is drawn at random, the same table differs from an arm that never sees the shape by less than 0.06 in 39 of 40. So "geometry predicts marginal compute value" holds here because the generator ties the need to the shape. Leaving the region out of Z, as defect 2 below says, did not keep the answer out.
+> My main prediction in NEED-001 was REFUTED (34 of 40, bar 36), because I had compared with uniform instead of with that arm; NEED-002 asked again on new seeds. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED. The registered result below is unchanged.
+> Status line until today, word for word: "Draft, verified reference code — ⚠ P2 and P3 refuted, kept"*
 
 ## What failed
 
