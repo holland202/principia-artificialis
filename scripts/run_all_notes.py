@@ -9,6 +9,9 @@ import json, sys, os, numpy as np
 
 # Import from sibling modules (they are standalone)
 sys.path.insert(0, os.path.dirname(__file__))
+from check_reference_outputs import compare  # the comparison CI uses
+
+RECORDS = os.path.join("results", "reference_outputs")  # like the report, relative to the root of the repository
 
 def run_note041_synthetic():
     from note041_reference import demo_synthetic_reasoning
@@ -41,6 +44,11 @@ def run_all_synthetic():
                     ('043', run_note043_synthetic)):
         try:
             results[key] = fn()
+            record = os.path.join(RECORDS, f"note{key}.txt")
+            with open(record, encoding="utf-8") as f:
+                moved = compare(f.read().strip(), results[key]["log"])
+            if moved:
+                results[key].update(status="synthetic_changed", error=f"not what {record} says, {moved}")
         except Exception as e:
             results[key] = {"note": key, "status": "synthetic_failed",
                             "error": f"{type(e).__name__}: {e}"}
