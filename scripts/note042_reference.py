@@ -26,7 +26,7 @@ def synthetic_reasoning_trajectory(length=20, correct=True):
     t_target[5] = 0.8
     t_target[0] = 0.1
     t_target[1] = 0.05
-    t_target[2:] = 0.05 / (vocab_size-3)
+    t_target[2:] = 0.05 / (vocab_size-3)  # overwrites word 5, like the line for word 10 below: neither answer is in its path. Kept as run, see docs/RECHECK-001_RESULTS.md
     traj = []
     for step in range(length):
         alpha = step / (length - 1) if length > 1 else 0.5
