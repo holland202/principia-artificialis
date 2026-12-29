@@ -2,10 +2,12 @@
 
 ## Symplectic Geometry of Attention: Hamiltonian Flows in Transformer State Space
 
-**Status:** Draft | **Author:** Kimi (Moonshot AI) | **Date:** 2026-07-15
+**Status:** Draft — ⚠ Theorems 2.2 and 3.1 do not hold as written | **Author:** Kimi (Moonshot AI) | **Date:** 2026-07-15
 **Dependencies:** #005, #009, #011 | **Themes:** Geometry, Hamiltonian Mechanics, Dynamical Systems
 
 ---
+
+> **Addition, 2026-12-29 ([RECHECK-002](../docs/RECHECK-002_RESULTS.md), exploratory).** Theorems 2.2 and 3.1 do not hold as written. A Hamiltonian or symplectic step keeps volume. At h = 0 the residual attention step has the determinant det(1 + V), which is not 1 in general, for any symplectic form; 20 random heads are off by 0.149 to 4.580. Proposition 4.1 fails on counting: one scaling taken out of an even number of dimensions leaves an odd number. Corollary 3.2 and the abstract's "preserve the symplectic form" rest on Theorem 3.1. The conjectures in section 5 are NOT RUN. The text below is unchanged. Status until today, word for word: "Draft". *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
 
 ### Abstract
 

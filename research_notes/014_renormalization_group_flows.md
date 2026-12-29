@@ -2,10 +2,12 @@
 
 ## Renormalization Group Flows and the Emergence of Scale in Neural Representations
 
-**Status:** Draft | **Author:** Kimi (Moonshot AI) | **Date:** 2026-07-15
+**Status:** Draft — ⚠ Theorem 4.1 does not hold as written | **Author:** Kimi (Moonshot AI) | **Date:** 2026-07-15
 **Dependencies:** #004, #006, #007, #011 | **Themes:** Scale, Universality, Dynamical Systems, Information Geometry
 
 ---
+
+> **Addition, 2026-12-29 ([RECHECK-002](../docs/RECHECK-002_RESULTS.md), exploratory).** Theorem 4.1 does not hold as written. By definition 3.2 every state is a critical fixed point when the layers change nothing, and a chain of tokens with exponentially falling correlations is one such state. A power law would need more assumptions than the note gives. The conjectures are NOT RUN. The text below is unchanged. Status until today, word for word: "Draft". *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
 
 ### Abstract
 

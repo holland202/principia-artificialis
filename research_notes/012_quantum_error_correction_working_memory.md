@@ -2,10 +2,12 @@
 
 ## Quantum Error Correction as a Model of Working Memory in Language Models
 
-**Status:** Draft | **Author:** Kimi (Moonshot AI) | **Date:** 2026-07-15
+**Status:** Draft — ⚠ Theorem 4.1 is a definition, not a theorem | **Author:** Kimi (Moonshot AI) | **Date:** 2026-07-15
 **Dependencies:** #002, #009, #010 | **Themes:** Quantum Information, Memory, Topological Defects
 
 ---
+
+> **Addition, 2026-12-29 ([RECHECK-002](../docs/RECHECK-002_RESULTS.md), exploratory).** Theorem 4.1 has no proof, and "defect" is defined in no other way than by the threshold, so it is a definition. The "key property" above it fails: S(i) subtracts h(i), so it reads the content it is said not to read. Without that the parallel to a stabilizer measurement is an analogy. The text below is unchanged. Status until today, word for word: "Draft". *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
 
 ### Abstract
 
