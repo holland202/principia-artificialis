@@ -24,4 +24,5 @@ jobs:
       - name: --sabotage (normalisation offset set to zero) must exit 1
         run: |
           set +e
-          python scripts/note085_reference.py --sabotage; test "$?" -eq 1 || exit 1
+          python scripts/note085_reference.py --sabotage 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
+          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
