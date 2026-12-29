@@ -1,7 +1,7 @@
 name: FER-002
 on:
   pull_request:
-    paths: ['experiments/fer_002/**', 'results/fer_002/**', 'scripts/note043_reference.py', '.github/workflows/fer-002.yml']
+    paths: ['experiments/fer_002/**', 'results/fer_002/**', 'scripts/note043_reference.py', 'experiments/fer_003/refusals.sh', 'experiments/fer_004/refusals.sh', '.github/workflows/fer-002.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,3 +20,5 @@ jobs:
           diff again.txt results/fer_002/run.txt
       - name: with shuffled labels no verdict, with a formula that works by construction another one, with a line missing exit 2
         run: bash experiments/fer_002/refusals.sh
+      - name: the three scripts notice a control that crashed, was swapped or was never run (FER-002 to FER-004)
+        run: python experiments/fer_002/faults.py
