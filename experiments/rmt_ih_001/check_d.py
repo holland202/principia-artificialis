@@ -27,7 +27,7 @@ def one(rows):
             "t10": A.t_change(st, acc, 0.1), "t50": A.t_change(st, acc, 0.5), "layer1": float(np.mean(per[:n])), "layer2": float(np.mean(per[n:]))}
 
 
-RECORDED = {}      # filled in after the registered run
+RECORDED = dict.fromkeys(("D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8"), True)      # RESULTS_D.md
 
 
 def verdicts(R, cuts, need=5):
@@ -72,4 +72,7 @@ if __name__ == "__main__":
         V = verdicts(R, cuts)
         for k, (ok, n) in V.items():
             print(f"{k}: {'HELD' if ok else 'FAILED'} ({n} of {len(R['repeat'])})")
+        # Added after the run: D5 as registered also holds for models that never copy (both points are then step 0).
+        n = sum(r["acc"] >= 0.3 and r["t10"] is not None and abs(r["peak"] - r["t10"]) <= 60 for r in R["repeat"].values())
+        print(f"D5, asked only of models that copy (not registered): {n} of {len(R['repeat'])}")
         sys.exit(0 if {k: ok for k, (ok, _) in V.items()} == RECORDED else 1)
