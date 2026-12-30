@@ -124,7 +124,7 @@ def main(argv=None):
         print('INSTRUMENT_SELFTEST ' + ('PASS' if passed else 'FAIL'))
         if args.sabotage:
             print('BROKEN_LOCAL_LINK planted; gate refuses success' if passed else 'Sabotage not detected')
-            return 1  # planted defect must yield nonzero status
+            return 1 if passed else 2  # only a detected planted defect is the expected refusal
         return 0 if passed else 1
     if not args.paths and not args.changed_base:
         p.error('supply --paths, --changed-base, --selftest, or --sabotage')
