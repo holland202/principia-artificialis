@@ -30,7 +30,7 @@ The verdicts are the same in both, except on how far 054 P4 reaches. Three other
 - **065, half a witness.** The first program found 9 harmful changes in 100 batches. The second finds 2 in its first 100 and 18 in 400 others. Together that is 29 of 600, about 5%.
 - **040 R7.** In the first program the fragment term had a slightly better accuracy than the tuned dropout. In the second it is slightly worse (−0.0012). Nothing speaks for the term.
 - **039 D4, second half.** +0.290 in the first program, −0.042 in the second. Both are under the bar.
-- **054 P4.** The first program won on 39 of 40 random graphs, the second on 17 of 24. The two draw their graphs differently. The second varies the sizes more, and most of its wins are small (median +0.1108).
+- **054 P4.** The first program won on 39 of 40 random graphs, the second on 17 of 24. The two draw their graphs differently. The second varies the sizes more, and most of its wins are small (median +0.1108). An earlier state of the second program had left out the walk that stays put and said "refuted". That was wrong, and the commits show both.
 - **038 P6.** The first program saw a 5% gap for correlated inputs and took it as lasting. For a truth well inside the constraint the gap closes almost fully (the formula gives 0.996). It lasts when the truth lies on an edge.
 
 ## Controls
