@@ -214,6 +214,14 @@ def note037():
     print(f'  with 144 matrices in each group: the difference of 0.012 at the edge would be seen in {small(144, .012, mean["edge"][1]):.3f} of cases, one of 0.05 in {small(144, .05, mean["edge"][1]):.3f}; smallest difference with power 0.8 is {2.8016 * mean["edge"][1] * math.sqrt(2 / 144):.3f} at the edge and {2.8016 * mean["bulk"][1] * math.sqrt(2 / 144):.3f} in the bulk')
     check('037 144 matrices are too few to see 0.012 at the edge', small(14400 if SAB else 144, .012, mean['edge'][1]) < .5, 'HELD')
     print(f'  neighbouring ratios share a gap. Real scatter of the mean of one matrix divided by the scatter for independent ratios, as RMT-037 counted: bulk {factor["bulk"]:.3f}, edge {factor["edge"]:.3f}')
+    half = lambda: np.linalg.qr(r.standard_normal((200, 256, 64)), mode='r')
+    head = np.concatenate([np.sort(np.linalg.svd(half() @ half().transpose(0, 2, 1), compute_uv=False), 1) for _ in range(10)])  # the random counterpart of a QK circuit
+    again = {}
+    for part in ('bulk', 'edge'):
+        a = ratio(head, part)
+        c = a - a.mean()
+        again[part] = a.mean(1).std() / (a.std() / math.sqrt(a.shape[1])), (c[:, 1:] * c[:, :-1]).mean() / (c * c).mean()
+    print(f'  the same for the singular values of 2000 products of two random factors, as in a QK circuit: bulk {again["bulk"][0]:.3f}, edge {again["edge"][0]:.3f}; correlation of neighbouring ratios {again["bulk"][1]:.3f} and {again["edge"][1]:.3f}')
     print('  distances stated there in standard errors, and what is left of them: ' + '; '.join(f'{n} {v} becomes {v / factor[q]:.1f}' for n, v, q in (('GPT-2 medium, edge', 4.6, 'edge'), ('OPT-125m, edge, shuffled less trained', 2.0, 'edge'), ('the other registered margins, lowest', 4.5, 'edge'), ('highest', 5.5, 'edge'), ('OPT-125m, bulk', 2.5, 'bulk'))))
     check('037 error bars that treat the ratios as independent are too small', factor['bulk'] > 1.1 and factor['edge'] > 1.05, 'HELD')
 

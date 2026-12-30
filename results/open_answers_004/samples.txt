@@ -42,6 +42,7 @@ note 037, question 2: how many matrices does the comparison of spacings need? 64
   with 144 matrices in each group: the difference of 0.012 at the edge would be seen in 0.118 of cases, one of 0.05 in 0.897; smallest difference with power 0.8 is 0.043 at the edge and 0.015 in the bulk
   => 037 144 matrices are too few to see 0.012 at the edge: HELD
   neighbouring ratios share a gap. Real scatter of the mean of one matrix divided by the scatter for independent ratios, as RMT-037 counted: bulk 1.216, edge 1.155
+  the same for the singular values of 2000 products of two random factors, as in a QK circuit: bulk 1.231, edge 1.184; correlation of neighbouring ratios 0.243 and 0.219
   distances stated there in standard errors, and what is left of them: GPT-2 medium, edge 4.6 becomes 4.0; OPT-125m, edge, shuffled less trained 2.0 becomes 1.7; the other registered margins, lowest 4.5 becomes 3.9; highest 5.5 becomes 4.8; OPT-125m, bulk 2.5 becomes 2.1
   => 037 error bars that treat the ratios as independent are too small: HELD
 
