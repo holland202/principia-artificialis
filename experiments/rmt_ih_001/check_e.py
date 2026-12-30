@@ -1,5 +1,6 @@
-"""RMT-IH-001 part E: the verdicts of REGISTRATION_E.md. Usage: python3 check_e.py FILE.json [FILE.json ...] [--sabotage]
-Exit 0 only if the outcomes are the recorded ones. Written by Claude Duet (Anthropic), 2026-12-30. SELF-TESTED only."""
+"""Part E candidate scorer. See REVIEW_E.md for modes and proposed changes."""
+import argparse
+import math
 import json
 import sys
 
@@ -23,17 +24,79 @@ def one(rows):
     for k in heads:
         size, i = fall(top[:, k]); on = next(j for j in range(len(st)) if F[j, k] >= 0.15)
         near.append(size >= 0.5 and abs(st[i] - st[on]) <= 60)
-    return dict(content=content, follow=follow, heads=heads, near=near, acc=end["acc"], fixed=end["fixed_acc"], gain=end.get("gain", 0.0), blind=end["blind"], borrowed=end["borrowed"]["layer 2"],
+    return dict(content=content, follow=follow, heads=heads, near=near, acc=end["acc"], fixed=end["fixed_acc"], gain=end["gain"], blind=end["blind"], borrowed=end["borrowed"]["layer 2"],
                 fall=fall(top.mean(1))[0], last=float(top[-1, 2:].mean()))
 
 
-def verdicts(R, need=5):
+ARMS = ("repeat", "fixed", "shuffled")
+SEEDS = frozenset(range(27, 33))
+DEV = frozenset((901, 902))
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def number(x, low=-math.inf, high=math.inf):
+    require(type(x) in (float, int) and math.isfinite(x) and low <= x <= high,
+            "out-of-range or nonnumeric measurement")
+
+
+def vector(x, size, low=0, high=1):
+    require(type(x) is list and len(x) == size, "wrong vector shape")
+    for v in x:
+        number(v, low, high)
+
+
+def validate(d, exploration):
+    number(d["gap"], 0, 1e-4)
+    rows = d["rows"]
+    require(type(rows) is list and len(rows) == 41, "expected 41 checkpoints")
+    for i, r in enumerate(rows):
+        require(type(r["step"]) is int and r["step"] == 20*i, "checkpoint order")
+        number(r["acc"], 0, 1)
+        vector(r["top"], 4, 1, 128)
+        for field in ("follow", "content"):
+            # Earlier exploration logs have only the final content probe.
+            if exploration and field == "content" and i < 40 and field not in r:
+                continue
+            m = r[field]
+            require(type(m) is list and len(m) == 2, "expected two layers")
+            for layer in m:
+                vector(layer, 2, -1 if field == "content" else 0)
+    end = rows[-1]
+    number(end["gain"])
+    number(end["fixed_acc"], 0, 1)
+    number(end["blind"]["acc"], 0, 1)
+    vector(end["blind"]["follow"], 2)
+    for key in ("own", "same length", "other length"):
+        number(end["borrowed"]["layer 2"][key], 0, 1)
+
+
+def collect(docs, exploration=False):
+    seeds = DEV if exploration else SEEDS
+    R = {arm: {} for arm in ARMS}
+    for d in docs:
+        a, s = d["arm"], d["seed"]
+        require(a in R and type(s) is int and s in seeds, "unexpected arm or seed")
+        require(s not in R[a], "duplicate arm and seed")
+        validate(d, exploration)
+        R[a][s] = one(d["rows"])
+    require(all(set(group) == seeds for group in R.values()), "incomplete panel")
+    return R
+
+
+def verdicts(R):
+    require(set(R) == set(ARMS) and all(set(g) == SEEDS and
+            all(type(s) is int for s in g) for g in R.values()), "invalid verdict panel")
+    need = 5
     rep, fix, shu = (list(R[a].values()) for a in ("repeat", "fixed", "shuffled")); n = lambda xs: sum(bool(x) for x in xs)
     c = dict(
         E1=n(r["acc"] >= 0.7 and r["heads"] and min(r["heads"]) >= 2 for r in rep),
         E2=n(r["fixed"] >= 0.95 and max(r["content"]) < 0.1 for r in fix),
         E3=n(r["gain"] >= 0.8 and max(r["content"]) < 0.1 for r in shu),
-        E4=n(r["acc"] >= 0.7 and r["borrowed"]["same length"] >= 0.9 * r["borrowed"]["own"] and r["borrowed"]["other length"] <= 0.15 for r in rep),
+        E4=n(r["acc"] >= 0.7 and r["borrowed"]["own"] >= 0.7 and r["borrowed"]["same length"] >= 0.9 * r["borrowed"]["own"] and r["borrowed"]["other length"] <= 0.15 for r in rep),
         E5=n(r["acc"] >= 0.7 and r["blind"]["acc"] <= 0.15 and max(r["blind"]["follow"]) <= 0.15 for r in rep),
         E6=n(r["heads"] and all(r["near"]) for r in rep),
         E7=n(r["fall"] >= 0.5 and max(r["content"]) < 0.1 and r["fixed"] >= 0.95 for r in fix))
@@ -43,21 +106,50 @@ def verdicts(R, need=5):
     return out
 
 
-def main():
-    R = {}
-    for f in [f for f in sys.argv[1:] if not f.startswith("--")]:
-        d = json.load(open(f)); R.setdefault(d["arm"], {})[d["seed"]] = one(d["rows"])
-    if "--sabotage" in sys.argv: R["repeat"], R["fixed"], R["shuffled"] = R["fixed"], R["repeat"], R["repeat"]        # planted fault: the wrong models in every arm
-    for a in R:
-        for s, r in sorted(R[a].items()):
-            print(f"{a:9s} seed {s}: accuracy {r['acc']:.2f}, at the fixed distance {r['fixed']:.2f} | content " + " ".join(f"{v:.2f}" for v in r["content"]) + " | follow " + " ".join(f"{v:.2f}" for v in r["follow"])
-                  + f" | borrowed attention: same length {r['borrowed']['same length']:.2f}, other {r['borrowed']['other length']:.2f} | layer 2 blind to layer 1 {r['blind']['acc']:.2f} | fall {r['fall']:.2f}, last value in layer 2 {r['last']:.2f}")
-    if set(R) >= {"repeat", "fixed", "shuffled"}:
-        V = verdicts(R)
-        for k, (ok, why) in V.items(): print(f"{k}: {'HELD' if ok else 'FAILED'} ({why})")
-        print(f"{sum(ok for ok, _ in V.values())} of {len(V)} held")
-        return 0 if {k: bool(ok) for k, (ok, _) in V.items()} == RECORDED else 1
-    return 1
+def unique(pairs):
+    obj = dict(pairs)
+    require(len(obj) == len(pairs), "duplicate JSON key")
+    return obj
 
 
-if __name__ == "__main__": sys.exit(main())
+def read(path):
+    with open(path, encoding="utf8") as stream:
+        return json.load(stream, object_pairs_hook=unique)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser()
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--exploration", action="store_true")
+    mode.add_argument("--sabotage", action="store_true")
+    parser.add_argument("files", nargs="+")
+    args = parser.parse_args(argv)
+    try:
+        R = collect(map(read, args.files), args.exploration)
+    except (ValueError, KeyError, IndexError, TypeError, OSError, OverflowError, RecursionError) as exc:
+        print("INVALID", exc, file=sys.stderr)
+        return 2
+    if args.exploration:
+        print("EXPLORATION ONLY — no registered verdicts")
+        for a in ARMS:
+            for seed, row in sorted(R[a].items()):
+                print(a, seed, json.dumps(row, default=bool, sort_keys=True))
+        return 0
+    if args.sabotage:
+        R["repeat"], R["fixed"], R["shuffled"] = R["fixed"], R["repeat"], R["repeat"]
+        survivors = [k for k, (ok, _) in verdicts(R).items() if ok]
+        if survivors:
+            print("CONTROL FAILED", survivors, file=sys.stderr)
+            return 3
+        print("SABOTAGE DETECTED — all eight failed", file=sys.stderr)
+        return 1
+    V = verdicts(R)
+    print("REPLAY" if RECORDED else "FIRST SCORE — unpinned")
+    for k, (ok, why) in V.items():
+        print(f"{k}: {'HELD' if ok else 'FAILED'} ({why})")
+    actual = {k: bool(ok) for k, (ok, _) in V.items()}
+    return int(bool(RECORDED) and actual != RECORDED)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
