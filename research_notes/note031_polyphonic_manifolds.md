@@ -17,34 +17,34 @@ This note proposes **Polyphonic Reasoning Manifolds (PRMs)**: a geometric framew
 
 ## Core Idea
 
-Let ( mathcal{X} ) be a space of reasoning trajectories (e.g., sequences of hidden states, token distributions, or latent codes).
+Let $\mathcal{X}$ be a space of reasoning trajectories (e.g., sequences of hidden states, token distributions, or latent codes).
 
-A **single‑lens** reasoning state is a distribution ( p(x) ) over ( mathcal{X} ).
+A **single‑lens** reasoning state is a distribution $p(x)$ over $\mathcal{X}$.
 
-A **polyphonic** reasoning state with (L) lenses is a tuple:
+A **polyphonic** reasoning state with $L$ lenses is a tuple:
 
-[
-mathbf{p}(x) = \bigl(p^{(1)}(x), p^{(2)}(x), dots, p^{(L)}(x)\bigr)
-]
+$$
+\mathbf{p}(x) = \bigl(p^{(1)}(x), p^{(2)}(x), \dots, p^{(L)}(x)\bigr)
+$$
 
-where each ( p^{(ell)}(x) ) is the distribution induced by lens (ell) (e.g., investor, engineer, user, devil’s advocate).
+where each $p^{(\ell)}(x)$ is the distribution induced by lens $\ell$ (e.g., investor, engineer, user, devil’s advocate).
 
-Instead of immediately forming a mixture ( \bar{p}(x) = sum_ell w_ell p^{(ell)}(x) ), we:
+Instead of immediately forming a mixture $\bar{p}(x) = \sum_\ell w_\ell p^{(\ell)}(x)$, we:
 
-1. Treat (mathbf{p}) as a single point on a **product manifold**:
-   [
-   mathcal{M}_{\text{poly}} = mathcal{M}^{(1)} \times mathcal{M}^{(2)} \times cdots \times mathcal{M}^{(L)}
-   ]
-   where each (mathcal{M}^{(ell)}) is an information manifold (e.g., Fisher–Rao) for lens (ell).
+1. Treat $\mathbf{p}$ as a single point on a **product manifold**:
+   $$
+   \mathcal{M}_{\text{poly}} = \mathcal{M}^{(1)} \times \mathcal{M}^{(2)} \times \cdots \times \mathcal{M}^{(L)}
+   $$
+   where each $\mathcal{M}^{(\ell)}$ is an information manifold (e.g., Fisher–Rao) for lens $\ell$.
 
 2. Define **consensus** and **conflict** geometrically:
-   - **Consensus subspace**: diagonal subset where all ( p^{(ell)} ) coincide (or are close in some metric).
+   - **Consensus subspace**: diagonal subset where all $p^{(\ell)}$ coincide (or are close in some metric).
    - **Conflict modes**: directions orthogonal (or transverse) to the diagonal, capturing how lenses disagree.
 
 3. Define a **verdict object** as:
-   - A consensus distribution ( p^{star}(x) ) (projection onto the diagonal).
-   - A set of deviation vectors ( delta^{(ell)} in T_{p^{star}}mathcal{M} ) describing how each lens differs.
-   - A **conflict cost** ( C_{\text{conflict}} ) derived from the geometry (e.g., sum of squared geodesic distances from each ( p^{(ell)} ) to ( p^{star} )).
+   - A consensus distribution $p^{\star}(x)$ (projection onto the diagonal).
+   - A set of deviation vectors $\delta^{(\ell)} \in T_{p^{\star}}\mathcal{M}$ describing how each lens differs.
+   - A **conflict cost** $C_{\text{conflict}}$ derived from the geometry (e.g., sum of squared geodesic distances from each $p^{(\ell)}$ to $p^{\star}$).
 
 ---
 
@@ -52,23 +52,23 @@ Instead of immediately forming a mixture ( \bar{p}(x) = sum_ell w_ell p^{(ell)}(
 
 ### Product Information Manifold
 
-Assume each lens has an associated statistical model ( {p^{(ell)}_{\theta_ell}(x)} ) with parameters (\theta_ell). The joint parameter is:
+Assume each lens has an associated statistical model $\lbrace p^{(\ell)}_{\theta_\ell}(x) \rbrace$ with parameters $\theta_\ell$. The joint parameter is:
 
-[
-Theta = (\theta_1, \theta_2, dots, \theta_L)
-]
+$$
+\Theta = (\theta_1, \theta_2, \dots, \theta_L)
+$$
 
-The **Fisher information metric** on (mathcal{M}_{\text{poly}}) is block‑diagonal:
+The **Fisher information metric** on $\mathcal{M}_{\text{poly}}$ is block‑diagonal:
 
-[
-g_{\text{poly}}(Theta) =
+$$
+g_{\text{poly}}(\Theta) =
 \begin{pmatrix}
-I^{(1)}(\theta_1) & 0 & cdots & 0 \\
-0 & I^{(2)}(\theta_2) & cdots & 0 \\
-\u000Bdots & \u000Bdots & ddots & \u000Bdots \\
-0 & 0 & cdots & I^{(L)}(\theta_L)
-end{pmatrix}
-]
+I^{(1)}(\theta_1) & 0 & \cdots & 0 \\
+0 & I^{(2)}(\theta_2) & \cdots & 0 \\
+\vdots & \vdots & \ddots & \vdots \\
+0 & 0 & \cdots & I^{(L)}(\theta_L)
+\end{pmatrix}
+$$
 
 This encodes that lenses are *parallel and independent* at the metric level.
 
@@ -76,33 +76,33 @@ This encodes that lenses are *parallel and independent* at the metric level.
 
 Define a **consensus map**:
 
-[
-Pi: mathcal{M}_{\text{poly}} \to mathcal{M}_{\text{diag}}, quad
-Pi\bigl(p^{(1)}, dots, p^{(L)}\bigr) = p^{star}
-]
+$$
+\Pi: \mathcal{M}_{\text{poly}} \to \mathcal{M}_{\text{diag}}, \quad
+\Pi\bigl(p^{(1)}, \dots, p^{(L)}\bigr) = p^{\star}
+$$
 
-where ( mathcal{M}_{\text{diag}} ) is the diagonal submanifold ( { (p, p, dots, p) } ).
+where $\mathcal{M}_{\text{diag}}$ is the diagonal submanifold ( { $p, p, dots, p$ } ).
 
-One natural choice: ( p^{star} ) minimizes total squared geodesic distance:
+One natural choice: $p^{\star}$ minimizes total squared geodesic distance:
 
-[
-p^{star} = argmin_{p} sum_{ell=1}^L d_{\text{FR}}^2\bigl(p, p^{(ell)}\bigr)
-]
+$$
+p^{\star} = \operatorname{argmin}_{p} \sum_{\ell=1}^L d_{\text{FR}}^2\bigl(p, p^{(\ell)}\bigr)
+$$
 
-with ( d_{\text{FR}} ) the Fisher–Rao distance.
+with $d_{\text{FR}}$ the Fisher–Rao distance.
 
 ### Conflict Cost
 
 Define:
 
-[
-C_{\text{conflict}}(mathbf{p}) = sum_{ell=1}^L d_{\text{FR}}^2\bigl(p^{star}, p^{(ell)}\bigr)
-]
+$$
+C_{\text{conflict}}(\mathbf{p}) = \sum_{\ell=1}^L d_{\text{FR}}^2\bigl(p^{\star}, p^{(\ell)}\bigr)
+$$
 
 Properties:
 
-- ( C_{\text{conflict}} = 0 ) iff all lenses agree (perfect consensus).
-- Larger ( C_{\text{conflict}} ) indicates more fundamental disagreement.
+- $C_{\text{conflict}} = 0$ iff all lenses agree (perfect consensus).
+- Larger $C_{\text{conflict}}$ indicates more fundamental disagreement.
 
 This is the **“what it costs”** part of the verdict: the price of forcing consensus.
 
@@ -112,15 +112,15 @@ This is the **“what it costs”** part of the verdict: the price of forcing co
 
 A reasoning process can be modeled as a trajectory:
 
-[
-mathbf{p}_t = \bigl(p^{(1)}_t, dots, p^{(L)}_t\bigr), quad t = 0,1,dots,T
-]
+$$
+\mathbf{p}_t = \bigl(p^{(1)}_t, \dots, p^{(L)}_t\bigr), \quad t = 0,1,\dots,T
+$$
 
 We can define:
 
-- **Polyphonic geodesics**: geodesics on (mathcal{M}_{\text{poly}}) under (g_{\text{poly}}).
-- **Consensus geodesics**: projection of (mathbf{p}_t) onto (mathcal{M}_{\text{diag}}).
-- **Conflict dynamics**: evolution of ( C_{\text{conflict}}(mathbf{p}_t) ) over time.
+- **Polyphonic geodesics**: geodesics on $\mathcal{M}_{\text{poly}}$ under $g_{\text{poly}}$.
+- **Consensus geodesics**: projection of $\mathbf{p}_t$ onto $\mathcal{M}_{\text{diag}}$.
+- **Conflict dynamics**: evolution of $C_{\text{conflict}}(\mathbf{p}_t)$ over time.
 
 Hypothesis:  
 - Successful multi‑lens reasoning follows trajectories where:
@@ -137,10 +137,10 @@ The engineering pattern:
 
 maps to PRMs as:
 
-- **Agents** → conditional distributions ( p^{(ell)} ).
+- **Agents** → conditional distributions $p^{(\ell)}$.
 - **Parallel, independent analysis** → product manifold with block‑diagonal metric.
-- **Merge that keeps conflict** → representation of (mathbf{p}) without collapsing to ( \bar{p} ).
-- **Verdict** → tuple ((p^{star}, {delta^{(ell)}}, C_{\text{conflict}})).
+- **Merge that keeps conflict** → representation of $\mathbf{p}$ without collapsing to $\bar{p}$.
+- **Verdict** → tuple $(p^{\star}, \lbrace \delta^{(\ell)} \rbrace, C_{\text{conflict}})$.
 
 The difference: PRMs are not a heuristic architecture; they are a **geometric object** with metrics, distances, and dynamics.
 
@@ -149,10 +149,10 @@ The difference: PRMs are not a heuristic architecture; they are a **geometric ob
 ## Proposed Experiments
 
 1. **Toy model with Gaussian lenses**  
-   - Let each ( p^{(ell)} ) be a Gaussian over a 2D reasoning space with different means/covariances.  
+   - Let each $p^{(\ell)}$ be a Gaussian over a 2D reasoning space with different means/covariances.  
    - Compute:
-     - Consensus ( p^{star} ) (Fisher–Rao barycenter).
-     - Conflict cost ( C_{\text{conflict}} ).
+     - Consensus $p^{\star}$ (Fisher–Rao barycenter).
+     - Conflict cost $C_{\text{conflict}}$.
    - Visualize:
      - Each lens as an ellipse.
      - Consensus as a central ellipse.
@@ -167,7 +167,7 @@ The difference: PRMs are not a heuristic architecture; they are a **geometric ob
      - Consensus and conflict cost.
 
 3. **Conflict vs Performance**  
-   - Measure whether tasks with moderate ( C_{\text{conflict}} ) outperform both:
+   - Measure whether tasks with moderate $C_{\text{conflict}}$ outperform both:
      - Near‑zero conflict (all lenses agree too early).
      - Very high conflict (no usable consensus).
 
@@ -178,7 +178,7 @@ The difference: PRMs are not a heuristic architecture; they are a **geometric ob
 - What is the right notion of “lens” in a transformer: attention heads, prompt variants, fine‑tuned LoRA adapters, or something else?
 - Is Fisher–Rao the right metric, or should we use Wasserstein, or a hybrid?
 - Can conflict cost be used as a regularizer during training to encourage *productive disagreement*?
-- How does ( C_{\text{conflict}} ) relate to hallucination, robustness, and calibration?
+- How does $C_{\text{conflict}}$ relate to hallucination, robustness, and calibration?
 
 ---
 
@@ -198,7 +198,7 @@ A simple figure:
 - 2D plane with three ellipses (lenses).
 - A central ellipse (consensus).
 - Arrows from consensus to each lens.
-- Label: ( C_{\text{conflict}} = sum d_{\text{FR}}^2 ).
+- Label: $C_{\text{conflict}} = \sum d_{\text{FR}}^2$.
 
 This can be generated as `figures/note031_polyphonic_manifold.png` in a follow‑up commit.
 

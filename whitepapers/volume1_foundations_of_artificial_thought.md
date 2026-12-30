@@ -10,7 +10,7 @@
 
 **Status: Draft synthesis; not a verified theory.** This file previously contained sixteen unresolved Git conflict blocks, an initial placeholder, and a Python code fence without its closing delimiter. For the conflicts involving duplicate mathematical prose, the alternative containing inline mathematics was retained (though further typesetting work may still be needed). The stray branch-only appendix inserted inside Python was moved to a separate attribution note below; original Git history is unchanged. No new experiment or full reference-code validation is claimed.
 
-The toy free-energy sketch is not empirical evidence that neural networks obey a physical free-energy law or that an intermediate attention regime is optimal. For its uniform prior and constants, the script's form obeys \(F=\log 20-0.5S\) and has no accuracy measurements. Likewise “Verified Model” in the historical title describes a research ambition; the work is **Draft** and not independently validated as a physical model.
+The toy free-energy sketch is not empirical evidence that neural networks obey a physical free-energy law or that an intermediate attention regime is optimal. For its uniform prior and constants, the script's form obeys $F=\log 20-0.5S$ and has no accuracy measurements. Likewise “Verified Model” in the historical title describes a research ambition; the work is **Draft** and not independently validated as a physical model.
 
 Some later prose uses unresolved citation tokens such as `[web:72]`. These are **unverified placeholders**, not usable external references; the associated claims are not independently sourced by this document. The citation gap is retained visibly for subsequent provenance work rather than replaced with invented citations.
 
@@ -59,30 +59,29 @@ The structure is intentional: each note is a hypothesis; each experiment is a pr
 
 ## 4. A geometric model of reasoning
 
-Let $mathcal{X}$ denote the space of possible reasoning states. A reasoning trajectory is a curve
+Let $\mathcal{X}$ denote the space of possible reasoning states. A reasoning trajectory is a curve
 
-[
-gamma: [0,T] \to mathcal{X}, quad t mapsto x_t.
-]
+$$
+\gamma: [0,T] \to \mathcal{X}, \quad t \mapsto x_t.
+$$
 
-If $mathcal{X}$ is endowed with a Riemannian metric $g$, then the instantaneous “effort” or “nonlinearity” of the trajectory can be characterized by its covariant acceleration
+If $\mathcal{X}$ is endowed with a Riemannian metric $g$, then the instantaneous “effort” or “nonlinearity” of the trajectory can be characterized by its covariant acceleration
 
-[
-a(t) = 
-abla_{dotgamma}dotgamma.
-]
+$$
+a(t) = \nabla_{\dot\gamma}\dot\gamma.
+$$
 
 The curvature magnitude is
 
-[
-kappa(t) = sqrt{g_{x_t}(a(t), a(t))}.
-]
+$$
+\kappa(t) = \sqrt{g_{x_t}(a(t), a(t))}.
+$$
 
 The integrated curvature is
 
-[
-K[gamma] = int_0^T kappa(t),dt.
-]
+$$
+K[\gamma] = \int_0^T \kappa(t) \thinspace dt.
+$$
 
 This quantity is not a theory of intelligence by itself. It is a candidate observable. In a toy setting, a low-curvature path corresponds to a direct, nearly geodesic trajectory through latent state space. A high-curvature path may correspond to repeated correction, backtracking, or unstable internal updates. The question is whether a useful signal survives the messiness of real networks.
 
@@ -90,34 +89,33 @@ This quantity is not a theory of intelligence by itself. It is a candidate obser
 
 Suppose the AI state at time $t$ induces a categorical distribution $p_t(y)$ over outcomes. Then the Fisher information metric is a natural local metric on the manifold of such distributions. For a parametric family $p(y mid \theta)$,
 
-[
-I_{ij}(\theta) = mathbb{E}_{y sim p(cdot mid \theta)}left[\frac{partial log p(ymid\theta)}{partial \theta_i}\frac{partial log p(ymid\theta)}{partial \theta_j}
-ight].
-]
+$$
+I_{ij}(\theta) = \mathbb{E}_{y \sim p(\cdot \mid \theta)}\left[\frac{\partial \log p(y \mid \theta)}{\partial \theta_i}\frac{\partial \log p(y \mid \theta)}{\partial \theta_j} \right].
+$$
 
 This suggests a way to measure the geometry of reasoning: not in Euclidean latent space, but in the statistical manifold induced by the model’s own uncertainty. Several notes in the repository already work in this direction: geodesics, optimal transport, and Fisher-information views of confidence.
 
 ### 4.2 The polyphonic case
 
-Reasoning is often multi-lens rather than single-path. Let there be $L$ lenses, each producing a distribution $p^{(ell)}$. Then the state is a tuple
+Reasoning is often multi-lens rather than single-path. Let there be $L$ lenses, each producing a distribution $p^{(\ell)}$. Then the state is a tuple
 
-[
-mathbf{p} = \bigl(p^{(1)}, dots, p^{(L)}\bigr),
-]
+$$
+\mathbf{p} = \bigl(p^{(1)}, \dots, p^{(L)}\bigr),
+$$
 
 living in a product manifold. The important point is that we do not average away disagreement too early. Disagreement itself is information. A “verdict” should therefore include the consensus component and the residual conflict.
 
 One can define a consensus distribution $p^*$ as a barycenter under a metric such as Fisher–Rao or Wasserstein:
 
-[
-p^* = argmin_p sum_{ell=1}^L w_ell d^2(p, p^{(ell)}).
-]
+$$
+p^* = \operatorname{argmin}_p \sum_{\ell=1}^L w_\ell d^2(p, p^{(\ell)}).
+$$
 
 Then a conflict cost is
 
-[
-C_{mathrm{conflict}}(mathbf{p}) = sum_{ell=1}^L d^2\bigl(p^*, p^{(ell)}\bigr).
-]
+$$
+C_{\mathrm{conflict}}(\mathbf{p}) = \sum_{\ell=1}^L d^2\bigl(p^*, p^{(\ell)}\bigr).
+$$
 
 The repository’s polyphonic manifold notes use this logic to keep different lenses visible rather than collapsing them into a single average.
 
@@ -127,33 +125,33 @@ Thermodynamics is useful because it gives us a vocabulary for tradeoffs. If a re
 
 For a distribution $p$, define entropy
 
-[
-S(p) = -sum_i p_i log p_i.
-]
+$$
+S(p) = -\sum_i p_i \log p_i.
+$$
 
 If $p_0$ is a reference or prior distribution, define a free-energy-like functional
 
-[
-F(p) = lambda D_{mathrm{KL}}(p | p_0) + \beta^{-1} S(p),
-]
+$$
+F(p) = \lambda D_{\mathrm{KL}}(p | p_0) + \beta^{-1} S(p),
+$$
 
-where $lambda > 0$ and $\beta^{-1}$ is a temperature-like scale. In the toy interpretation used in the repository, high entropy corresponds to diffuse attention or uncertainty, while high divergence from the prior captures focus or specialization. The interesting regime is not “minimize everything” but rather the band where a system is focused enough to solve the task without collapsing into brittle certainty.
+where $\lambda > 0$ and $\beta^{-1}$ is a temperature-like scale. In the toy interpretation used in the repository, high entropy corresponds to diffuse attention or uncertainty, while high divergence from the prior captures focus or specialization. The interesting regime is not “minimize everything” but rather the band where a system is focused enough to solve the task without collapsing into brittle certainty.
 
-This is the logic behind the entropic elasticity of attention note. One can parameterize attention distributions by a focus parameter $alpha$:
+This is the logic behind the entropic elasticity of attention note. One can parameterize attention distributions by a focus parameter $\alpha$:
 
-[
-a_i(alpha) = \frac{e^{alpha s_i}}{sum_j e^{alpha s_j}},
-]
+$$
+a_i(\alpha) = \frac{e^{\alpha s_i}}{\sum_j e^{\alpha s_j}},
+$$
 
-with scores $s_i$. Then one measures entropy, KL divergence, and free energy as functions of $alpha$. The point is to see whether there is a Goldilocks band where performance is best and pathology least likely.
+with scores $s_i$. Then one measures entropy, KL divergence, and free energy as functions of $\alpha$. The point is to see whether there is a Goldilocks band where performance is best and pathology least likely.
 
 ### 5.1 Entropy production and depth
 
-A deeper inference process may not just be low entropy; it may produce entropy in structured ways. Let $Delta S_t$ be the entropy change across a step and let $w_t$ be a relevance weight. Then a thermodynamic depth observable can be written as
+A deeper inference process may not just be low entropy; it may produce entropy in structured ways. Let $\Delta S_t$ be the entropy change across a step and let $w_t$ be a relevance weight. Then a thermodynamic depth observable can be written as
 
-[
-D_{mathrm{th}} = sum_{t=1}^T w_t Delta S_t.
-]
+$$
+D_{\mathrm{th}} = \sum_{t=1}^T w_t \Delta S_t.
+$$
 
 This is deliberately analogous to logical depth, but expressed in physical terms. A shallow guess may have low thermodynamic depth; a noisy, thrashing process may have high depth but low quality; a useful inference may live in the middle. The point is not the exact formula but the discipline of writing down the cost of changing state.
 
@@ -165,11 +163,11 @@ Given a point cloud of states ${x_i}$, persistent homology can detect features s
 
 A toy risk score can be written as
 
-[
-R_{mathrm{topo}}(gamma) = sum_{ell} w_ell, mathrm{wind}_ell(gamma), e^{-d_ell/sigma},
-]
+$$
+R_{\mathrm{topo}}(\gamma) = \sum_{\ell} w_\ell \thinspace \mathrm{wind}_\ell(\gamma) \thinspace e^{-d_\ell/\sigma},
+$$
 
-where $mathrm{wind}_ell$ is a winding measure around a loop or defect and $d_ell$ is distance to the defect core. The precise definition can vary. The important point is that repeated circling of a conceptual region can be scored and compared across tasks.
+where $\mathrm{wind}_\ell$ is a winding measure around a loop or defect and $d_\ell$ is distance to the defect core. The precise definition can vary. The important point is that repeated circling of a conceptual region can be scored and compared across tasks.
 
 ## 7. A verified model discipline
 
@@ -177,9 +175,9 @@ AI-generated code is easy to produce and easy to misdescribe. The repository the
 
 For a component $C$ and model $M$, define a verification envelope
 
-[
-E(C, M) = {\text{properties checked for } C \text{ under } M}.
-]
+$$
+E(C, M) = \lbrace \text{properties checked for } C \text{ under } M \rbrace.
+$$
 
 The envelope is not the same as “verification” in the absolute sense. It is a scoped claim: these properties, under this model, have been checked. If the model changes, the envelope changes. That is what the drift ledger records.
 
@@ -191,17 +189,19 @@ The repository already includes simple scripts that generate CSV files and plots
 
 ### 8.1 Curvature toy model
 
-A synthetic reasoning trajectory may be represented as a sequence of points in $mathbb{R}^2$ or $mathbb{R}^d$. The discrete curvature can be approximated by
+A synthetic reasoning trajectory may be represented as a sequence of points in $\mathbb{R}^2$ or $\mathbb{R}^d$. The discrete curvature can be approximated by
 
-[
-kappa_t approx \frac{|Delta^2 x_t|}{|Delta x_t|^3}
-]
+$$
+\kappa_t \approx \frac{|\Delta^2 x_t|}{|\Delta x_t|^3}
+$$
 
 when the discretization is well behaved. A script can generate “geodesic,” “meandering,” and “corrective” paths and compare curvature profiles.
 
+> **Addition, 2026-12-29 ([RECHECK-003](../docs/RECHECK-003_RESULTS.md)).** The formula above must divide by the square of the step, not the cube. As written, it gives a different answer for the same curve each time the steps get finer. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ### 8.2 Entropic attention toy model
 
-A focus parameter $alpha$ generates attention distributions by softmaxing a score vector. The script computes entropy, KL divergence, and free energy across $alpha$ and writes both a CSV and a PNG. The point is to have a completely reproducible example whose numerical values are exactly the ones in the plot.
+A focus parameter $\alpha$ generates attention distributions by softmaxing a score vector. The script computes entropy, KL divergence, and free energy across $\alpha$ and writes both a CSV and a PNG. The point is to have a completely reproducible example whose numerical values are exactly the ones in the plot.
 
 ### 8.3 Memory manifold toy model
 

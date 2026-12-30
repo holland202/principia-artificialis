@@ -38,7 +38,7 @@ This makes the framework applicable to current models, future architectures, and
 ## Proposed Monograph Structure
 
 ### Volume I: Foundations of Artificial Cognition
-- Inference Manifold \( \mathcal{M} \)
+- Inference Manifold $\mathcal{M}$
 - Information Geometry foundations
 - Core state vector definitions
 
@@ -60,7 +60,7 @@ This makes the framework applicable to current models, future architectures, and
 
 ### Volume V: Gauge Theory of Artificial Thought
 - Prompt invariance as gauge symmetry
-- Reasoning Gauge Group \( \mathcal{G} \)
+- Reasoning Gauge Group $\mathcal{G}$
 
 ### Volume VI: Ricci Flow & Knowledge Self-Organization
 - Knowledge networks evolving via Ricci flow
@@ -76,10 +76,10 @@ This makes the framework applicable to current models, future architectures, and
 
 ## New Mathematical Objects (Selected Highlights)
 
-- **Memory Tension Tensor** \( T_{ij} \)
-- **Reasoning Curvature Tensor** \( \mathcal{C} \)
-- **Cognitive Coherence Operator** \( \mathcal{K} \)
-- **Synthetic Knowledge Potential** \( \Psi \)
+- **Memory Tension Tensor** $T_{ij}$
+- **Reasoning Curvature Tensor** $\mathcal{C}$
+- **Cognitive Coherence Operator** $\mathcal{K}$
+- **Synthetic Knowledge Potential** $\Psi$
 - **Scar Curvature Tensor**, **Epistemic Stress Tensor**, **Curiosity Potential Field**, etc.
 
 Each object comes with:

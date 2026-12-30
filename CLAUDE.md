@@ -94,13 +94,13 @@ are M1, M2, M3, M8, M6, M15 and M8 there.
 
 | Path | Contents | Notes |
 |---|---|---|
-| `research_notes/` | 109 top-level `.md` files: 106 notes matching the index patterns, plus `QFI_THERMO_AGENDA.md`, `README.md`, `TEMPLATE.md`; `archive/` holds 1 moved original | **Canonical home for all notes** |
+| `research_notes/` | 112 top-level `.md` files: 109 notes matching the index patterns, plus `QFI_THERMO_AGENDA.md`, `README.md`, `TEMPLATE.md`; `archive/` holds 1 moved original | **Canonical home for all notes** |
 | `notes/` | 2 stray `.md` files | Colliding duplicates — see Known defects |
-| `scripts/` | 88 files, 39 of them `noteNNN_reference.py`; also figure generators, `make_index.py`, checkers | Reference scripts do not yet cover every note |
+| `scripts/` | 120 files, 41 of them `noteNNN_reference.py`; also figure generators, `make_index.py`, checkers | Reference scripts do not yet cover every note |
 | `whitepapers/` | 24 files | |
 | `sovereign_core/` | Governance engine + `test_sovereign.py` | 33/33 deterministic on device |
 | `experiments/`, `simulations/` | Experiment code | |
-| `figures/` | 49 generated images | Regenerate via `scripts/generate_*.py` |
+| `figures/` | 51 images and 3 scripts | Regenerate via `scripts/generate_*.py` |
 | `results/` | `last_run_report.json` | Written by `make synthetic` |
 | `formal/`, `references/`, `discussions/`, `datasets/`, `data/` | Supporting material | |
 
@@ -115,13 +115,12 @@ Governing documents at root: `NOTE_TEMPLATE.md`, `NOTES_INDEX.md`,
 Two conventions are in use and both are live:
 
 - `NNN_short_title.md` — 51 files in `research_notes/` (earlier series)
-- `noteNNN_short_title.md` — 55 files in `research_notes/` (later series)
+- `noteNNN_short_title.md` — 58 files in `research_notes/` (later series)
 
 `scripts/make_index.py` matches both patterns in `research_notes/` (top level
-only), plus `notes/NNN_*.md`. The committed `NOTES_INDEX.md` lists **107**
-(regenerated 2026-12-08). A generated index goes stale until someone re-runs it. Files matching neither pattern are invisible to the
-index: `research_notes/QFI_THERMO_AGENDA.md`, `README.md`, `TEMPLATE.md`,
-`notes/note048_grok_contribution_manifesto.md`, and
+only), plus `notes/NNN_*.md` and `notes/noteNNN_*.md`. The committed `NOTES_INDEX.md` lists **111**
+(regenerated 2026-12-29). A generated index goes stale until someone re-runs it. Files matching neither pattern are invisible to the
+index: `research_notes/QFI_THERMO_AGENDA.md`, `README.md`, `TEMPLATE.md`, and
 `research_notes/archive/chrono_geometric_reasoning_original.md` (the original 038,
 moved there by `98bb47a` when note 086 replaced it). Before adding a note, match one
 of the two patterns exactly or it will not appear in `NOTES_INDEX.md`.
@@ -136,7 +135,7 @@ Reference code convention: `scripts/noteNNN_reference.py`, dependency-light
 These are recorded, not hidden. Do not paper over them.
 
 1. **Number collisions are real and intentional to display.** `NOTES_INDEX.md`
-   reports 22 numbers claimed by multiple notes, marked ⚡. Collisions are
+   reports 23 numbers claimed by multiple notes, marked ⚡. Collisions are
    *shown*, not resolved by silent renumbering. Example: `#041` is claimed by
    both `041_retrocausal_self_consistency.md` and
    `note041_persistent_homology.md`.
@@ -155,11 +154,11 @@ These are recorded, not hidden. Do not paper over them.
    archived the old guide to `whitepapers/` with a provenance header. This entry
    kept describing the old file until the 2026-10-16 correction below.
 
-4. **Cross-links are still sparse.** Across the 92 index-matched files there are
-   **101 `[[…]]` occurrences** outside code blocks. 58 files have at least one; 34
-   have none. 91 resolve to a file; 10 do not, and some of those are not meant as
-   links (for example `[[5,1,3]]` in note047). The full graph topology has not
-   been remeasured. Adding real cross-links is still high value, and the 22 ⚡
+4. **Cross-links are still sparse.** Across the 111 index-matched files there are
+   **159 `[[…]]` occurrences** outside code blocks. 78 files have at least one; 33
+   have none. 155 resolve to a file; the other 4 are not meant as links
+   (`[[5,1,3]]` in note047, a quantum code, and the word `[[links]]` in 046). The full graph topology has not
+   been remeasured. Adding real cross-links is still high value, and the 23 ⚡
    collisions are the obvious first candidates — notes that collide on a number
    are usually topically adjacent.
 
@@ -263,3 +262,14 @@ the `sovereign_core` 33/33 claim. No index was regenerated (regeneration changed
 Provenance: Claude (Anthropic, Opus 5.5), daily evolution run, at Chad Holland's direction → human validation: not
 performed → human editing/curation: direction by Chad Holland → human responsibility: Chad Holland. Review level:
 direction only.
+
+**2026-12-29.** Counts were recounted on the branch of RECHECK-003 (docs/RECHECK-003_RESULTS.md) with `git ls-files`, `[[…]]` occurrences
+included. `NOTES_INDEX.md` was regenerated: 111 notes, 23 shared numbers. The index now also finds
+`notes/note048_grok_contribution_manifesto.md`, which is where the 23rd comes from. Not rechecked: the `sovereign_core` 33/33 claim on the
+device. Superseded, verbatim:
+- Directory map: "109 top-level `.md` files: 106 notes matching the index patterns"; "88 files, 39 of them `noteNNN_reference.py`"; "49 generated images".
+- Naming: "`noteNNN_short_title.md` — 55 files in `research_notes/`"; "plus `notes/NNN_*.md`. The committed `NOTES_INDEX.md` lists **107** (regenerated 2026-12-08)"; files the index does not see: "`notes/note048_grok_contribution_manifesto.md`".
+- Defect 1: "22 numbers claimed by multiple notes". Defect 4: "Across the 92 index-matched files there are **101 `[[…]]` occurrences** outside code blocks. 58 files have at least one; 34 have none. 91 resolve to a file; 10 do not"; "the 22 ⚡ collisions".
+
+Provenance: Claude Duet (Anthropic) at Chad Holland's direction → human validation: not performed → human
+responsibility: Chad Holland. Review level: direction only.

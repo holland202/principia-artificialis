@@ -199,3 +199,5 @@ from sovereign_core import SovereignCore
 core = SovereignCore()
 result = core.run("What is AI?")
 print(f"✓ System working: {result.response[:50]}...")
+EOF
+```

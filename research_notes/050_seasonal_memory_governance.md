@@ -12,22 +12,22 @@ On resource-constrained devices (phones, edge hardware), the optimal memory capa
 
 ## Mathematical Sketch
 
-Let \( C(t) \) be the instantaneous maximum cache size (in entries or bytes).  
+Let $C(t)$ be the instantaneous maximum cache size (in entries or bytes).  
 Define a time- and thermal-dependent capacity schedule:
 
-\[
+$$
 C(t, T) = C_{\min} + (C_{\max} - C_{\min}) \cdot \sigma\!\left( \frac{T_{\text{crit}} - T(t)}{\Delta T} \right) \cdot f_{\text{season}}(t)
-\]
+$$
 
-where \( \sigma \) is a smooth sigmoid, \( T(t) \) is device temperature, and \( f_{\text{season}}(t) \) is a daily curve (inspired by mnemo-cache style seasonality).
+where $\sigma$ is a smooth sigmoid, $T(t)$ is device temperature, and $f_{\text{season}}(t)$ is a daily curve (inspired by mnemo-cache style seasonality).
 
-The thermodynamic cost of maintaining a cached state \(\rho\) can be approximated by the free-energy difference:
+The thermodynamic cost of maintaining a cached state $\rho$ can be approximated by the free-energy difference:
 
-\[
+$$
 \Delta F = \operatorname{Tr}(\rho H) - T\, S(\rho)
-\]
+$$
 
-When \(\Delta F\) exceeds a budget set by current thermal headroom, the state is preferentially evicted.
+When $\Delta F$ exceeds a budget set by current thermal headroom, the state is preferentially evicted.
 
 ## Connection to Existing Notes
 

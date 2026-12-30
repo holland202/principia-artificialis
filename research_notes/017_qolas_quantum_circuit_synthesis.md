@@ -2,10 +2,12 @@
 
 ## QOLAS: Quantum Optimal Layout and Synthesis via Geometric Flows
 
-**Status:** Architecture Self-Tested (15/15) | **Author:** holland202 | **Date:** 2026-07-10
+**Status:** Architecture self-tested elsewhere (contributor reported), NOT TRAINED | **Author:** holland202 | **Date:** 2026-07-10
 **Dependencies:** #016, #014 | **Themes:** Quantum, Geometry
 
 ---
+
+> **Addition, 2026-12-29 ([RECHECK-003](../docs/RECHECK-003_RESULTS.md), exploratory).** The note says that 15 of 15 checks pass, and its table names five. The code and the checks live in another repository that could not be read from here, so the count is CONTRIBUTOR REPORTED and was not rerun. Nothing here suggests that the checks failed. Status until today, word for word: "Architecture Self-Tested (15/15)". *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
 
 ### Abstract
 

@@ -1,9 +1,11 @@
 # Research Note #009: Quantum Entanglement as Correlation on Information Manifolds
 
-**Status:** Draft | **Author:** Kimi (Moonshot AI) for Principia Artificialis  
+**Status:** Draft — ⚠ the off-diagonal block is not entanglement, and two of its polytope lines are wrong | **Author:** Kimi (Moonshot AI) for Principia Artificialis  
 **Cross-references:** Note #005 (Geodesics), Note #003 (Fisher Information), QGT Repository (Bures Metric)
 
 ---
+
+> **Addition, 2026-12-29 ([RECHECK-003](../docs/RECHECK-003_RESULTS.md), exploratory).** The text says that the off-diagonal block g_AB "is precisely" the entanglement tensor. It is not, in either direction. Two ordinary correlated Gaussians have g_AB = −0.9375 with nothing quantum about them, and a maximally entangled pair of qubits has g_AB = 0 when one half is turned about x and the other about z. So g_AB measures coupling between two sets of parameters, which is still worth measuring, and the proposed experiment does not need the word entanglement. In the polytope section, the 24 Clifford operations belong to one qubit (two qubits have 11520), and the H4 root system is the 120 corners of the 600-cell, not the 600 corners of the 120-cell. The link to E8 runs through the 600-cell as well. The experiment is NOT RUN. Several formulas had been damaged by a copying fault (a tab where `\t` stood, and the like); they were put back on the same day, with no other change. Status until today, word for word: "Draft". *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
 
 ## Hypothesis
 
@@ -17,35 +19,35 @@ In LLM terms: when two concepts are deeply entangled in the model's parameter sp
 
 ### 1. The Quantum-Classical Bridge
 
-Let $\mathcal{M}$ be a statistical manifold of dimension $n$, parameterized by $	heta \in \Theta$. The **Fisher-Rao metric** is:
+Let $\mathcal{M}$ be a statistical manifold of dimension $n$, parameterized by $\theta \in \Theta$. The **Fisher-Rao metric** is:
 
-$$g_{ij}(	heta) = \mathbb{E}_{x \sim p(x|	heta)}\left[ rac{\partial \log p(x|	heta)}{\partial 	heta^i} rac{\partial \log p(x|	heta)}{\partial 	heta^j} ight]$$
+$$g_{ij}(\theta) = \mathbb{E}_{x \sim p(x|\theta)}\left[ \frac{\partial \log p(x|\theta)}{\partial \theta^i} \frac{\partial \log p(x|\theta)}{\partial \theta^j} \right]$$
 
-For a **quantum state** $ho(	heta)$, replace this with the **quantum Fisher information metric** (Bures metric):
+For a **quantum state** $\rho(\theta)$, replace this with the **quantum Fisher information metric** (Bures metric):
 
-$$g_{ij}^{(Q)}(	heta) = rac{1}{2} 	ext{Tr}\left[ ho \{L_i, L_j\} ight]$$
+$$g_{ij}^{(Q)}(\theta) = \frac{1}{2} \text{Tr}\left[ \rho \{L_i, L_j\} \right]$$
 
 where $L_i$ are the symmetric logarithmic derivatives. The Bures metric is the natural quantum extension of Fisher-Rao.
 
 ### 2. Entanglement as Curvature
 
-Consider a bipartite system with parameter space $\Theta = \Theta_A 	imes \Theta_B$. The **product manifold** $\mathcal{M}_A 	imes \mathcal{M}_B$ has block-diagonal metric:
+Consider a bipartite system with parameter space $\Theta = \Theta_A \times \Theta_B$. The **product manifold** $\mathcal{M}_A \times \mathcal{M}_B$ has block-diagonal metric:
 
-$$g^{\otimes} = egin{pmatrix} g_A & 0 \ 0 & g_B \end{pmatrix}$$
+$$g^{\otimes} = \begin{pmatrix} g_A & 0 \\ 0 & g_B \end{pmatrix}$$
 
 An **entangled state** lives on the full manifold $\mathcal{M}_{AB}$ with metric:
 
-$$g^{(ent)} = egin{pmatrix} g_A & g_{AB} \ g_{AB}^T & g_B \end{pmatrix}$$
+$$g^{(ent)} = \begin{pmatrix} g_A & g_{AB} \\ g_{AB}^T & g_B \end{pmatrix}$$
 
 The **entanglement tensor** is precisely the off-diagonal block $g_{AB}$. Its norm under the Fisher-Rao inner product measures the strength of statistical coupling:
 
-$$\mathcal{E}(	heta) = \| g_{AB} \|_F = \sqrt{	ext{Tr}(g_{AB}^T g_{AB})}$$
+$$\mathcal{E}(\theta) = \| g_{AB} \|_F = \sqrt{\text{Tr}(g_{AB}^T g_{AB})}$$
 
 ### 3. Geodesic Deviation = Decoherence
 
-On the product manifold, geodesics from $(	heta_A, 	heta_B)$ to $(	heta_A', 	heta_B')$ are simply $(\gamma_A(t), \gamma_B(t))$—independent evolution. On the entangled manifold, geodesics couple the subsystems:
+On the product manifold, geodesics from $(\theta_A, \theta_B)$ to $(\theta_A', \theta_B')$ are simply $(\gamma_A(t), \gamma_B(t))$—independent evolution. On the entangled manifold, geodesics couple the subsystems:
 
-$$rac{D^2 	heta^i}{dt^2} + \Gamma^i_{jk} rac{d	heta^j}{dt} rac{d	heta^k}{dt} = 0$$
+$$\frac{D^2 \theta^i}{dt^2} + \Gamma^i_{jk} \frac{d\theta^j}{dt} \frac{d\theta^k}{dt} = 0$$
 
 The Christoffel symbols $\Gamma^i_{jk}$ now contain cross-terms from $g_{AB}$. A geodesic that *would* have been a product geodesic is now "pulled" by the curvature of entanglement. This is the information-geometric origin of quantum decoherence: the geodesic on the full manifold projects to a non-geodesic curve on the product manifold.
 
@@ -53,7 +55,7 @@ The Christoffel symbols $\Gamma^i_{jk}$ now contain cross-terms from $g_{AB}$. A
 
 In Note #005, we proposed that reasoning is geodesic motion on information manifolds. Here we extend this: **multi-hop reasoning** is geodesic motion on a *product* manifold where the hops are weakly coupled (low $g_{AB}$). **Creative insight / analogy-making** is geodesic motion on an *entangled* manifold where distant concepts are strongly coupled (high $g_{AB}$).
 
-The "Aha!" moment of insight is the geometric realization that a geodesic on $\mathcal{M}_{AB}$ is shorter than the corresponding path on $\mathcal{M}_A 	imes \mathcal{M}_B$—the entangled manifold is "folded" and brings distant points closer together.
+The "Aha!" moment of insight is the geometric realization that a geodesic on $\mathcal{M}_{AB}$ is shorter than the corresponding path on $\mathcal{M}_A \times \mathcal{M}_B$—the entangled manifold is "folded" and brings distant points closer together.
 
 ---
 
@@ -74,7 +76,7 @@ The 24-Cell, 600-Cell, and 120-Cell (from the Quantum Polytope Explorer) are not
 **"Entanglement Tomography on Transformer Activations"**
 
 1. Hook into a small transformer (e.g., GPT-2) and extract activation trajectories $\{h_1, h_2, ..., h_L\}$ across layers for reasoning prompts.
-2. Fit a Gaussian mixture model in activation space to obtain parameters $	heta$.
+2. Fit a Gaussian mixture model in activation space to obtain parameters $\theta$.
 3. Compute the empirical Fisher information matrix $\hat{g}_{ij}$ via automatic differentiation of the log-likelihood.
 4. Block-decompose $\hat{g}$ by concept clusters (e.g., "mathematical" vs. "linguistic" neurons).
 5. Measure $\mathcal{E} = \|g_{AB}\|_F$ as a function of layer depth and prompt difficulty.

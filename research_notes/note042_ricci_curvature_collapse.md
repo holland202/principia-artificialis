@@ -9,7 +9,7 @@
 
 **Historical status is “Draft, verified reference code,” not verified real-transformer behavior.** This correction did **not** rerun the original Python reference script, independently reproduce its outputs, or test any GPT-2/GSM8K prediction. The mathematical example and synthetic trajectory are **not** evidence that real hallucinations cause a Ricci-curvature zero crossing or phase transition.
 
-The later illustrative definition \(Z(t)=\exp(\sum_{i=1}^t\kappa(i))\) makes \(F(t)=-T\log Z(t)=-T\sum_{i=1}^t\kappa(i)\) by algebra, regardless of reasoning correctness. A sharp drop or cusp, if present in a constructed trajectory, **does not independently establish a physical first-order phase transition** or a temperature-bearing thermodynamic free energy. In addition, Fisher–Rao/Hellinger and 1-Wasserstein are distinct metrics; the particular coarse-curvature construction needs an explicit, verified ground distance/Markov-kernel definition before any universal sign interpretation can be claimed. The numerical threshold and early-warning predictions below remain **unrun for real models**, not validated results. The original text and limitations are kept.
+The later illustrative definition $Z(t)=\exp(\sum_{i=1}^t\kappa(i))$ makes $F(t)=-T\log Z(t)=-T\sum_{i=1}^t\kappa(i)$ by algebra, regardless of reasoning correctness. A sharp drop or cusp, if present in a constructed trajectory, **does not independently establish a physical first-order phase transition** or a temperature-bearing thermodynamic free energy. In addition, Fisher–Rao/Hellinger and 1-Wasserstein are distinct metrics; the particular coarse-curvature construction needs an explicit, verified ground distance/Markov-kernel definition before any universal sign interpretation can be claimed. The numerical threshold and early-warning predictions below remain **unrun for real models**, not validated results. The original text and limitations are kept.
 
 ## Addition, 2026-12-29: what the script prints, and why it says nothing about H1 (RECHECK-001, exploratory)
 
@@ -33,8 +33,8 @@ In a transformer processing a multi‑step reasoning task, the **Ricci curvature
 
 Specifically:
 
-- **H1:** Let \( \mathcal{M}_t \) be the statistical manifold of token probability distributions at layer \( L \) and position \( t \). The coarse Ricci curvature \( \text{Ric}_t \) (computed from the Wasserstein–Fisher–Rao metric) satisfies \( \text{Ric}_t > 0 \) for correctly answered tokens and \( \text{Ric}_t < 0 \) for incorrect ones.
-- **H2:** The cumulative Ricci curvature \( \sum_{i=1}^t \text{Ric}_i \) (over reasoning steps) shows a **sharp phase transition** (i.e., a discontinuous drop) at the first hallucination token, analogous to a first‑order phase transition in a thermodynamic system.
+- **H1:** Let $\mathcal{M}_t$ be the statistical manifold of token probability distributions at layer $L$ and position $t$. The coarse Ricci curvature $\text{Ric}_t$ (computed from the Wasserstein–Fisher–Rao metric) satisfies $\text{Ric}_t > 0$ for correctly answered tokens and $\text{Ric}_t < 0$ for incorrect ones.
+- **H2:** The cumulative Ricci curvature $\sum_{i=1}^t \text{Ric}_i$ (over reasoning steps) shows a **sharp phase transition** (i.e., a discontinuous drop) at the first hallucination token, analogous to a first‑order phase transition in a thermodynamic system.
 - **H3:** The **winding number** of the reasoning trajectory around the zero‑curvature hyperplane in the space of logits predicts the hallucination probability with AUC > 0.85.
 
 If false, then either (a) no monotonic decrease exists, (b) Ricci curvature is not predictive of correctness, or (c) the phase transition is never sharp (continuous decay only).
@@ -55,11 +55,11 @@ The mathematics of Ricci curvature on metric measure spaces (Ollivier, 2009) is 
 
 ## Known mathematics / prior art
 
-1. **Ollivier Ricci curvature** for discrete metric spaces: For a Markov chain \( p_x \), the curvature along edge \( (x,y) \) is  
-   \[
+1. **Ollivier Ricci curvature** for discrete metric spaces: For a Markov chain $p_x$, the curvature along edge $(x,y)$ is  
+   $$
    \kappa(x,y) = 1 - \frac{W_1(p_x, p_y)}{d(x,y)},
-   \]  
-   where \( W_1 \) is the 1‑Wasserstein distance. Positive curvature means that probability distributions “contract” toward each other compared to the base distance (Ollivier, 2009).
+   $$  
+   where $W_1$ is the 1‑Wasserstein distance. Positive curvature means that probability distributions “contract” toward each other compared to the base distance (Ollivier, 2009).
 
 2. **Fisher‑Rao metric** on the simplex: The natural metric for probability distributions, which becomes the Wasserstein distance under the Hellinger‑type transform (Chizat et al., 2018).
 
@@ -76,17 +76,17 @@ The mathematics of Ricci curvature on metric measure spaces (Ollivier, 2009) is 
 ### Setup
 - **Model:** GPT‑2 small (12 layers, 768 hidden) or LLaMA‑7B (quantized if needed).
 - **Dataset:** GSM8K (arithmetic reasoning), with known correct reasoning chains. We inject systematic errors by corrupting intermediate steps (e.g., swapping numbers or operators).
-- **Measurement:** For each token position \( t \) in the generated output, we extract the probability distribution over the vocabulary from the final layer softmax. Define the “token manifold” as points on the simplex, and compute pairwise distances \( d(t, t+1) \) using the Hellinger distance (equivalent to Fisher‑Rao up to a factor). Then compute coarse Ricci curvature:
-  \[
+- **Measurement:** For each token position $t$ in the generated output, we extract the probability distribution over the vocabulary from the final layer softmax. Define the “token manifold” as points on the simplex, and compute pairwise distances $d(t, t+1)$ using the Hellinger distance (equivalent to Fisher‑Rao up to a factor). Then compute coarse Ricci curvature:
+  $$
   \kappa(t) = 1 - \frac{W_1(p_t, p_{t+1})}{d(t, t+1)},
-  \]
-  where \( p_t \) is the distribution at token \( t \), and \( W_1 \) is approximated via linear programming on the vocabulary (vocab size ~50k, but we restrict to top‑100 logits for tractability).
+  $$
+  where $p_t$ is the distribution at token $t$, and $W_1$ is approximated via linear programming on the vocabulary (vocab size ~50k, but we restrict to top‑100 logits for tractability).
 
 ### Registered predictions
 
-**P1:** For all correctly answered test examples (n≥100), the Ricci curvature \( \kappa(t) \) remains **strictly positive** for every token \( t \) (99% confidence, one‑tailed test).  
-**P2:** For hallucinated examples, there exists at least one token where \( \kappa(t) < 0 \), and **the first such token** occurs **before** the token that causes semantic error (i.e., curvature crosses zero, then the error appears later, with a lag of at least 1 token).  
-**P3:** The cumulative Ricci curvature \( K(t) = \sum_{i=1}^t \kappa(i) \) exhibits a **drop** of more than 2 standard deviations from its mean value within a window of 3 tokens surrounding the hallucination onset (phase transition sharpness).  
+**P1:** For all correctly answered test examples (n≥100), the Ricci curvature $\kappa(t)$ remains **strictly positive** for every token $t$ (99% confidence, one‑tailed test).  
+**P2:** For hallucinated examples, there exists at least one token where $\kappa(t) < 0$, and **the first such token** occurs **before** the token that causes semantic error (i.e., curvature crosses zero, then the error appears later, with a lag of at least 1 token).  
+**P3:** The cumulative Ricci curvature $K(t) = \sum_{i=1}^t \kappa(i)$ exhibits a **drop** of more than 2 standard deviations from its mean value within a window of 3 tokens surrounding the hallucination onset (phase transition sharpness).  
 **P4 (anti‑vacuity control):** Randomly shuffling the probability distributions across token positions (preserving marginals) yields no negative curvature values (mean < 0.05) and no phase transitions.
 
 ## Reference code
@@ -207,17 +207,17 @@ The cumulative Ricci curvature drop resembles a **first‑order phase transition
 
 Define the **free‑energy‑like quantity**:
 
-\[
+$$
 F(t) = -T \log Z(t) \quad \text{where} \quad Z(t) = \exp\left(\sum_{i=1}^t \kappa(i)\right)
-\]
+$$
 
-and \( T \) is a temperature parameter (set to 1 for now). The phase transition appears as a cusp in \( F(t) \) at the hallucination onset. This is speculative but opens a direct bridge to statistical physics of reasoning.
+and $T$ is a temperature parameter (set to 1 for now). The phase transition appears as a cusp in $F(t)$ at the hallucination onset. This is speculative but opens a direct bridge to statistical physics of reasoning.
 
 **Predictive formula:**  
-\[
+$$
 \text{Hallucination probability} \approx \sigma\left( \beta \, \min_t \kappa(t) + \gamma \right)
-\]
-where \( \sigma \) is the logistic function, and \( \beta, \gamma \) are learned parameters. This is a registered prediction for future experiments.
+$$
+where $\sigma$ is the logistic function, and $\beta, \gamma$ are learned parameters. This is a registered prediction for future experiments.
 
 *Status changed on 2026-12-29 ([RECHECK-001](../docs/RECHECK-001_RESULTS.md)). Until then it read, word for word: "Draft, verified reference code"*
 

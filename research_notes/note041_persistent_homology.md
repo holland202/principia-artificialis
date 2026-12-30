@@ -111,7 +111,10 @@ def demo_synthetic_reasoning():
 
 if __name__ == "__main__":
     demo_synthetic_reasoning()
+```
+
 ## Falsifiable next predictions
+
 **P4:** On a BERT‑like model (e.g., BERT‑base) answering multi‑hop questions from HotpotQA, the average number of persistent components (for the final layer) will be at least 1.5 times that for single‑hop SQuAD questions, after controlling for input length (p < 0.01).
 **P5:** The correlation with reasoning steps (**P2**) will hold across different model scales (GPT‑2 small, medium, large) with consistent slope.
 

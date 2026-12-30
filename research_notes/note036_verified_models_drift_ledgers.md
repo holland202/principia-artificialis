@@ -39,10 +39,10 @@ Concretely:
    - Tests and checkers explicitly linked to specific notes or properties.
 
 2. **Verification envelopes**  
-   For each component (C) and model (M), define an envelope:
-   [
-   E(C, M) = { \text{properties checked for } C \text{ under model } M }
-   ]
+   For each component $C$ and model $M$, define an envelope:
+   $$
+   E(C, M) = \lbrace \text{properties checked for } C \text{ under model } M \rbrace
+   $$
    Properties can include:
    - Type safety / static checks.
    - Invariants (e.g., conservation laws, monotonicity, boundedness).
@@ -52,11 +52,11 @@ Concretely:
    Each component is then labeled as:
    - *Prototype*: no claims beyond “it runs”.
    - *Candidate*: intended to satisfy some properties, not yet checked.
-   - *Verified w.r.t. model M*: specific properties in (E(C, M)) have been checked.
+   - *Verified w.r.t. model M*: specific properties in $E(C, M)$ have been checked.
 
 3. **Drift ledger**  
    A simple log that tracks **model changes** and their impact on prior verification claims:
-   - When the model (M) changes to (M'):
+   - When the model $M$ changes to $M'$:
      - Which components’ envelopes are now invalid or weakened?
      - What must be re‑verified?
    - This is a **conceptual version control** layer on top of Git:

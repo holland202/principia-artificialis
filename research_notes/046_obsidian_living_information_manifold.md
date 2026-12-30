@@ -32,7 +32,7 @@ This is a real-world, daily-use instantiation of the geometric memory framework 
 
 ## Deep Connections to Principia Artificialis
 
-- **Memory as Evolving Curved Manifold** (Vol II): Each Obsidian note is a point \( m_i \). Claude computes geodesics.
+- **Memory as Evolving Curved Manifold** (Vol II): Each Obsidian note is a point $m_i$. Claude computes geodesics.
 - **Memory Tension Tensor**: Measures how "uncomfortable" disconnected but related notes are — driving synthesis.
 - **Cognitive Coherence Operator** (Vol III): Quantifies how well new connections improve overall vault coherence.
 - **Resonance Codex** (#044): Claude acts as the harmonic tuner, surfacing resonant clusters across distant notes.
@@ -52,21 +52,31 @@ while true:
         create_new_synthesis_note(synthesis)
         update_dynamic_moc()
     sleep(300)  # or trigger on file save
-Key Advantages Over Traditional PKM:
-No manual linking fatigue
-Emergent structure instead of imposed hierarchy
-Continuous synthesis instead of static notes
-Measurable "vault curvature" over time
-Open Questions & Future Work
-Can we quantify the "information curvature" of a personal knowledge vault over months?
-Does continuous Claude mediation produce measurably higher coherence (via betti numbers, tension metrics, or self-reported insight quality)?
-What new operators emerge when personal memory and artificial reasoning co-evolve in a tight loop?
-How does this scale to thousands of notes? What are the phase transitions?
+```
+
+## Key Advantages Over Traditional PKM
+
+- No manual linking fatigue
+- Emergent structure instead of imposed hierarchy
+- Continuous synthesis instead of static notes
+- Measurable "vault curvature" over time
+
+## Open Questions & Future Work
+
+- Can we quantify the "information curvature" of a personal knowledge vault over months?
+- Does continuous Claude mediation produce measurably higher coherence (via betti numbers, tension metrics, or self-reported insight quality)?
+- What new operators emerge when personal memory and artificial reasoning co-evolve in a tight loop?
+- How does this scale to thousands of notes? What are the phase transitions?
+
 This workflow demonstrates that the abstract geometric ideas in Principia Artificialis have immediate, practical value in everyday knowledge work.
+
 It turns Obsidian from a note-taking tool into a true cognitive extension — a living manifold where thoughts self-organize.
+
 Vincit Omnia Veritas — including the connections we didn't know existed.
 
 *See also (added 2026-12-29): [[note034_memory_manifold]] treats the same subject, a personal note collection as a manifold.*
+
+> **Addition, 2026-12-29 ([RECHECK-003](../docs/RECHECK-003_RESULTS.md)).** "This workflow demonstrates … immediate, practical value" goes too far: the workflow is pseudo-code and was never run, so it demonstrates nothing yet. The last section also had lost its headings and lists inside a code box; they are back. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
 
 ---
 *Number collision: #046 is also claimed by [[note046_time_is_entanglement]]. Displayed, not resolved.*

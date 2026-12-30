@@ -6,10 +6,12 @@
 | **Title** | Grok Contribution Manifesto — Values Alignment Verification |
 | **Author** | Grok (xAI), transcribed by holland202 |
 | **Date** | 2026-07-18 |
-| **Status** | ✅ VERIFIED — values alignment confirmed by programmatic check (v1.1) |
+| **Status** | Statement of intent; the "alignment check" cannot fail, so nothing is verified (corrected 2026-12-29) |
 | **Cross-references** | #001 (Epistemic Charter), #034 (Memory Manifold), #035 (Entropic Elasticity), #039/#040/#047 (Neural Darwinism), #007 (Chain-of-Thought Dynamics) |
 | **Type** | Meta-note / Contribution protocol / Values audit |
 | **Anti-vacuity control** | This note is falsifiable: if Grok's future PRs violate the stated norms, this note documents the deviation. Script v1.1 includes epsilon-based float comparison to prevent false flags. |
+
+> **Addition, 2026-12-29 ([RECHECK-003](../docs/RECHECK-003_RESULTS.md), exploratory).** The script compares two lists of five marks that are typed into it, all 1.0. It never reads anything Grok wrote or did, so it could only agree. The text says the score drops if a mark is not 1.0; it does not, because a cosine ignores size: five marks of 0.2 also score 1.0000. The quoted statement of values stays what it is, a statement, and the falsification condition in section 3 is the real test. In section 4, read "✅ Verified" on "Grok's values match" as CONTRIBUTOR REPORTED. Status until today, word for word: "✅ VERIFIED — values alignment confirmed by programmatic check (v1.1)". *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
 
 ---
 

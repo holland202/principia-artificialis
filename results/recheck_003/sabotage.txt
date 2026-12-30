@@ -1,0 +1,53 @@
+[FAIL] 009 the off-diagonal block g_AB is not entanglement
+       two classical, correlated Gaussians (r = 0.0), nothing quantum: g_AB = +0.0000
+       a maximally entangled pair, turned about x and about z:       g_AB = +1.0000
+       the same pair, turned about x on both sides:                  g_AB = +1.0000
+[FAIL] 009 the 24 Clifford operations belong to one qubit, not two
+       operations up to a phase: one qubit 24, two qubits 24
+[FAIL] 009 the H4 root system is the 600-cell, not the 120-cell
+       corners of the 600-cell: 120, closed under their own mirror images: True
+       corners of the 120-cell: 600, closed under their own mirror images: True
+[FAIL] 010 the flow it calls Fisher-Rao is the transport (Wasserstein) flow
+       memory N(1, 1^2), world N(0, 1). Speed of the memory's mean:
+       the note's first formula -1.0000; its second, which it says is the same flow, -1.0000; Fisher-Rao -1.0000
+[FAIL] 010 the flow is not a geodesic equation in the mixture coordinates
+       bend of the path: natural coordinates 3.8e-02, mixture coordinates 0.0377
+       speed at the end over speed at the start: 0.0025 (a geodesic keeps its speed)
+[FAIL] 010 a memory that starts at the truth does not drift, so nothing is forgotten
+       started at q = p, without the entropy term: largest movement 0.5000
+       with "+ beta H", beta = 0.5: the variance falls from 1 to 0.5000. The plus sign punishes entropy; the
+       Helmholtz free energy it names has a minus sign there
+[FAIL] 010 its entropy production is zero far from the truth, and can be negative
+       memory N(5, 1), world N(0, 1): the note's formula 25.0000, the standard one -0.0000
+       memory N(0, 4), world N(0, 1): the note's formula -0.7500, the standard one 2.2500
+[FAIL] 016 "24/24 Clifford elements preserve D_B" is true of every unitary, and of the plain dot product
+       random unitaries that keep the Bures distance: 0 of 1000
+       random unitaries that keep the plain dot product Tr(rho sigma): 0 of 1000
+       control, squeezed so that they are not unitary: 0 of 1000
+[FAIL] 020 the two distances are not identical when only the mean moves
+       mean moves by 0.001, spread 1: Wasserstein 0.0010, |move|/spread 0.0010, Fisher-Rao 0.0010
+       mean moves by 0.001, spread 1: Wasserstein 0.0010, |move|/spread 0.0010, Fisher-Rao 0.0010
+       mean moves by 0.001, spread 1: Wasserstein 0.0010, |move|/spread 0.0010, Fisher-Rao 0.0010
+       mean moves by 0.001, spread 1: Wasserstein 0.0010, |move|/spread 0.0010, Fisher-Rao 0.0010
+       the last two lines swap places between the two distances, so a pure shift can tell them apart
+[FAIL] 029 / 045 a Fisher metric has no light-like or time-like directions
+       random models with four parameters: 2000, with a negative direction: 2000
+       g(v, v) is the mean of a square, so zero length needs a parameter that changes nothing
+[FAIL] 032 / volume 1 the step formula for curvature has the wrong power
+       a circle of radius 2 has curvature 0.5000 however finely it is walked. Steps 50, 100, 200, 400:
+       power 3, as written:   0.5000, 0.5000, 0.5000, 0.5000
+       power 2:               0.5000, 0.5000, 0.5000, 0.5000
+[FAIL] 027 the formulas put back fit an independent calculation
+       chi and the best measurement for overlaps 0.1, 0.5, 0.8, 0.95: off by 0.010
+       steps to close 90% of the gap: 4605, times chi/gap = 2.3025; ln(1/(1 - 0.9)) = 2.3026
+[FAIL] figure renormalization_flow.png: its two critical points are not fixed points
+       flow at the marked point (1, 0): (0.0000, 1.0000), so it moves
+       flow at (1.0000, 0.0000): not zero, eigenvalues -1.8439 and 1.8439: a saddle
+[FAIL] WHITEPAPER 2 the geodesic distance is not the Hellinger distance
+       from (0.9, 0.1) to (0.1, 0.9): Hellinger 1.8546, 2 arccos 1.8546, path measured step by step 1.8546
+[FAIL] notes/048 the "alignment check" gives 1.0 for the lowest marks too
+       five marks of 1.0 against five marks of 1, 1, 1, 1 and 0.2: alignment 0.9345
+       both lists of marks are typed into the script, so it never looks at anything Grok said or did
+
+0 of 15 blocks pass
+planted faults missed: 0

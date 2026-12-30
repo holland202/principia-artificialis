@@ -25,11 +25,11 @@ Model: W1 is 4×4, W2 is 2×4 (24 parameters). Inputs are the four identity-basi
 
 The expected Fisher is the sample average over these four inputs of the probability-weighted outer products of score vectors for each of two classes:
 
-\[
+$$
 F(\theta) = \frac{1}{4}\sum_{i=1}^{4}\sum_{c=1}^{2}
 p_\theta(c\mid x_i)\,\nabla_\theta\log p_\theta(c\mid x_i)
 \nabla_\theta\log p_\theta(c\mid x_i)^\top.
-\]
+$$
 
 The reported metric is the after/before condition-number ratio, retaining only eigenvalues greater than 1e-5.
 

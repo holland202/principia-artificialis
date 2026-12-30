@@ -2,10 +2,12 @@
 
 ## Quantum Geometric Transformer: Bures-Metric Attention on the Bloch Ball
 
-**Status:** Architecture Verified (Gradients + Constraints) | **Author:** holland202 | **Date:** 2026-07-11
+**Status:** Architecture self-tested elsewhere; not rerun from this repository — ⚠ the "24/24 Clifford" check cannot fail | **Author:** holland202 | **Date:** 2026-07-11
 **Dependencies:** #009, #005, #013 | **Themes:** Geometry, Quantum
 
 ---
+
+> **Addition, 2026-12-29 ([RECHECK-003](../docs/RECHECK-003_RESULTS.md), exploratory).** The check "24/24 Clifford group elements preserve D_B" cannot fail: the Bures distance is kept by every unitary (1000 of 1000 random ones), and so is the plain dot product that the note wants to replace (also 1000 of 1000). So it says nothing about this architecture. The code lives in another repository that could not be read from here, so the gradient check, the 9.6% loss drop and the parameter count are CONTRIBUTOR REPORTED. Status until today, word for word: "Architecture Verified (Gradients + Constraints)". *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
 
 ### Abstract
 

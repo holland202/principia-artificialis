@@ -15,6 +15,7 @@
 
 Note #026 imported Holevo's theorem into the program: any single measurement of a quantum-encoded representation can extract at most
 
+$$\chi = S(\bar\rho) - \sum_x p_x S(\rho_x) \qquad (1)$$
 
 bits of classical information, where ρ̄ = Σ_x p_x ρ_x. Holevo's bound is *per measurement*. Chain-of-thought reasoning is *sequential*: each step is a fresh interaction with the hidden state. This note asks the natural follow-up:
 
@@ -28,6 +29,7 @@ bits of classical information, where ρ̄ = Σ_x p_x ρ_x. Holevo's bound is *pe
 
 In the quantum-inspired reading (Note #009), h_t labels an ensemble of density operators, and (1) caps χ_t by the Holevo quantity of that ensemble. Panel A of the figure shows the bound is real and strict: for an equiprobable two-pure-state ensemble with overlap c,
 
+$$\chi = h_2\left(\tfrac{1-c}{2}\right) \ge I_{\text{acc}} = 1 - h_2\left(\tfrac{1-\sqrt{1-c^2}}{2}\right),$$
 
 with equality only at c ∈ {0, 1}. Non-orthogonal internal representations *provably* hide information from any single extraction. A finite per-step budget is a theorem of quantum information theory — the open question is whether anything like it governs artificial reasoning.
 
@@ -35,11 +37,13 @@ with equality only at c ∈ {0, 1}. Non-orthogonal internal representations *pro
 
 **Extractability Budget Conjecture (EBC).** For a fixed architecture and task family there exists a per-step budget χ_step (bits/step) such that the number of steps needed to extract a fraction θ of the gap obeys
 
+$$N \ge \frac{\Delta I}{\chi_{\text{step}}} \ln\frac{1}{1-\theta} \qquad (2)$$
 
 Reasoning length should scale *at least linearly* with the information gap, with slope set by the per-step budget.
 
 *Heuristic derivation (not a proof).* Assume diminishing returns: the closer the posterior is to the answer, the less new information a step can add,
 
+$$\frac{dI}{dt} = \chi_{\text{step}}\left(1 - \frac{I}{\Delta I}\right).$$
 
 Integrating with I(0) = 0 gives I(t) = ΔI(1 − e^{−χ_step · t / ΔI}); solving I(N) = θΔI yields (2). The assumption — not the integration — is the conjecture.
 

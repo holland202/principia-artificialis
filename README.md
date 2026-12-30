@@ -28,27 +28,7 @@ Principia Artificialis is an exploratory open AI research program focused on rep
 
 # Principia Artificialis
 
-> **Inventory correction — 2026-10-16.** At repository revision
-> [`05078579b674f8a93cc56de4eba3d5fa6511d159`](https://github.com/holland202/principia-artificialis/tree/05078579b674f8a93cc56de4eba3d5fa6511d159),
-> 92 files match the existing index generator's discovery rules. The committed
-> index lists 88; matching files 068–071 are absent. These are file-discovery
-> counts, not counts of validated research findings; the matched set includes
-> a handoff document. The matched set contains 22 duplicated note numbers.
-> There are 27 reference-script files; this inventory did not execute them.
-> Historical statistics below are preserved and are not a current census.
->
-> Inventory basis: the complete Git tree at that revision, using
-> `research_notes/note[0-9][0-9][0-9]_*.md`,
-> `research_notes/[0-9][0-9][0-9]_*.md`, and
-> `notes/[0-9][0-9][0-9]_*.md`, compared with the committed index links.
-> `notes/note048_grok_contribution_manifesto.md` falls outside these patterns;
-> inclusion policy and index regeneration remain separate review items.
->
-> Correction provenance (W9 / M13): ChatGPT (OpenAI; model identifier not
-> available in this session) assisted with inventory and drafting → human
-> validation: not performed → human editing/curation: scope and wording direction
-> by Chad Holland → human responsibility: Chad Holland. Human review level:
-> direction only. This correction is not independent research validation.
+> **Counts on this page are historical.** The current list is [NOTES_INDEX.md](NOTES_INDEX.md); CI warns when it falls behind the notes. The inventory correction of 2026-10-16 that stood here is [at the end of this page](#inventory-correction-of-2026-10-16).
 
 <!-- 30s-demo -->
 > **Status labels.** Every note carries its own label: `Speculative`, `Draft`, `Draft, verified reference
@@ -59,10 +39,10 @@ Principia Artificialis is an exploratory open AI research program focused on rep
 > with [WORKFLOW.md](WORKFLOW.md) and [CONTROLS.md](CONTROLS.md). It is on trial, not validated. The full label list is METHOD.md's
 > vocabulary map.
 
-**Historical headline (recorded audit, `python scripts/check_numbers.py`, 2026-09-30; not rerun for this correction):** of 216 measured numbers written in
-the notes' prose, **145 appear in their reference script's output**. The other 71 are listed line by line in
+**Number check (`python scripts/check_numbers.py`, 2026-12-29):** of 1149 measured numbers written in
+the notes' prose, **809 appear in their reference script's output**. The other 340 (121 of them in note 082) are listed line by line in
 [results/NUMBER_CHECK.md](results/NUMBER_CHECK.md). A number there is a lead, not a verdict: it may be a
-parameter, a number from another note, or a typed value that drifted from the code.
+parameter, a number from another note, or a typed value that drifted from the code. *Earlier audit, 2026-09-30: 145 of 216.*
 
 ### 30-second demo: one note's reference script
 
@@ -117,7 +97,7 @@ flowchart LR
 ### Why this is not just a blog of ideas or a paper repo
 
 Each note's numbers are meant to be printed by a script anyone can run. A checker counts how often
-they are (the recorded 2026-09-30 audit reported 145 of 216). Failed predictions stay in the record. Where a note is only an analogy,
+they are (809 of 1149 in the audit of 2026-12-29, 145 of 216 in that of 2026-09-30). Failed predictions stay in the record. Where a note is only an analogy,
 it says `Speculative`.
 <!-- /30s-demo -->
 
@@ -367,3 +347,29 @@ notes, and every refutation still on the page.*
 ## Related AI governance research
 
 Principia Artificialis is a mathematics and research-methodology program, not an AI action gate. Sovereign Veritas separately implements a research prototype of fail-closed AI agent authorization and deterministic offline recorded-decision verification. Neither should be mistaken for a production-certified system. See [Sovereign Veritas — experimental AI governance and action permission gate](https://github.com/holland202/sovereign-veritas) for its current development status, recorded failures, test contract, and explicit limitations. This cross-reference is for research navigation, not an integrated-system or independent-verification claim.
+
+## Inventory correction of 2026-10-16
+
+*Moved here from the top of the page on 2026-12-29, text unchanged. Its counts are for the revision it names.*
+
+> **Inventory correction — 2026-10-16.** At repository revision
+> [`05078579b674f8a93cc56de4eba3d5fa6511d159`](https://github.com/holland202/principia-artificialis/tree/05078579b674f8a93cc56de4eba3d5fa6511d159),
+> 92 files match the existing index generator's discovery rules. The committed
+> index lists 88; matching files 068–071 are absent. These are file-discovery
+> counts, not counts of validated research findings; the matched set includes
+> a handoff document. The matched set contains 22 duplicated note numbers.
+> There are 27 reference-script files; this inventory did not execute them.
+> Historical statistics below are preserved and are not a current census.
+>
+> Inventory basis: the complete Git tree at that revision, using
+> `research_notes/note[0-9][0-9][0-9]_*.md`,
+> `research_notes/[0-9][0-9][0-9]_*.md`, and
+> `notes/[0-9][0-9][0-9]_*.md`, compared with the committed index links.
+> `notes/note048_grok_contribution_manifesto.md` falls outside these patterns;
+> inclusion policy and index regeneration remain separate review items.
+>
+> Correction provenance (W9 / M13): ChatGPT (OpenAI; model identifier not
+> available in this session) assisted with inventory and drafting → human
+> validation: not performed → human editing/curation: scope and wording direction
+> by Chad Holland → human responsibility: Chad Holland. Human review level:
+> direction only. This correction is not independent research validation.

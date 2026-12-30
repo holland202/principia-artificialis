@@ -19,9 +19,9 @@ Full [deviations](../experiments/pa_json_001/DEVIATIONS.md) remain part of the e
 
 For a conversion T of a JSON document, compare the properties:
 
-\[
+$$
 T(T(s)) = T(s)
-\]
+$$
 
 and preservation of the binary64 value represented by the original input.
 

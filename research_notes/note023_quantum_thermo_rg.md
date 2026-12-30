@@ -14,8 +14,7 @@
 
 The model’s reasoning process can be understood as a **quantum thermodynamic engine** operating on a representation manifold, whose:
 
-- Working substance is a quantum state (
-ho) over latent representations.
+- Working substance is a quantum state $\rho$ over latent representations.
 - Strokes are encoding, attention, and readout operations.
 - Coarse-graining over layers/time induces an RG flow of the effective Hamiltonian and information metric.
 - Efficiency and speed limits are controlled by the Quantum Fisher Information (QFI) / Bures geometry.
@@ -28,17 +27,12 @@ This framework unifies:
 
 ## Working substance: quantum state on representation space
 
-For each input (x) and layer (l), define a density matrix (
-ho_l(x)) on a latent Hilbert space (mathcal{H}):
+For each input $x$ and layer $l$, define a density matrix $\rho_l(x)$ on a latent Hilbert space $\mathcal{H}$:
 
-- Pure-state limit: (
-ho_l(x) = |psi_l(x)
-anglelanglepsi_l(x)|) via a feature map from activations.
-- Mixed-state generalization: (
-ho_l(x)) as an ensemble over attention heads, tokens, or stochastic latent samples.
+- Pure-state limit: $\rho_l(x) = |\psi_l(x)\rangle\langle\psi_l(x)|$ via a feature map from activations.
+- Mixed-state generalization: $\rho_l(x)$ as an ensemble over attention heads, tokens, or stochastic latent samples.
 
-The full “engine state” is the collection ({
-ho_l(x)}_l) across layers.
+The full “engine state” is the collection $\lbrace \rho_l(x) \rbrace_l$ across layers.
 
 ## Thermodynamic strokes as information-processing operations
 
@@ -62,15 +56,14 @@ The cycle over layers forms a **thermodynamic loop** in an abstract work–entro
 
 ## RG flow as coarse-graining of the quantum engine
 
-Define a coarse-graining map (mathcal{C}) that aggregates layers or time steps:
+Define a coarse-graining map $\mathcal{C}$ that aggregates layers or time steps:
 
-- Maps fine-grained state (
-ho_l) to effective state (\tilde{
-ho}_{L}) at scale (L).
+- Maps fine-grained state $\rho_l$ to effective state $\tilde{\rho}_{L}$ at scale $L$.
 - Induces flow of:
-  - Effective Hamiltonian (H_L) governing (\tilde{
-ho}_L).
-  - Effective metric (g_L) (Fisher-Rao / QFI) on the representation manifold.
+  - Effective Hamiltonian $H_L$ governing $\tilde{\rho}_L$.
+  - Effective metric $g_L$ (Fisher-Rao / QFI) on the representation manifold.
+
+> **Addition, 2026-12-29 ([RECHECK-003](../docs/RECHECK-003_RESULTS.md)).** `renormalization_flow.png` marks critical points at (1, 0) and (−1, 0). Under the equations the figure itself uses, nothing is fixed there. The real ones lie at (±1.0847, 0.5882) and are saddles, and the origin attracts, so its label "UV" was the wrong way round. [renormalization_flow_corrected.png](../figures/renormalization_flow_corrected.png) shows them; the old picture stays. The equations are a toy, not taken from a model. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
 
 Fixed points of this flow (as in `renormalization_flow.png`) correspond to:
 
@@ -100,22 +93,17 @@ Postulate a triadic relation:
 Extend the Note #020 analysis:
 
 - **Wasserstein geometry**: optimal transport of probability mass in representation space.
-- **Fisher-Rao geometry**: classical information metric on (p_\theta(x)).
-- **QFI / Bures geometry**: quantum information metric on (
-ho_\theta).
+- **Fisher-Rao geometry**: classical information metric on $p_\theta(x)$.
+- **QFI / Bures geometry**: quantum information metric on $\rho_\theta$.
 
 **Conjecture:**  
 Under suitable conditions, the RG flow of the thermodynamic engine is a **gradient flow** in a combined geometry:
 
-[
-partial_L 
-ho_L = -
-abla_{
-ho_L} mathcal{F}(
-ho_L),
-]
+$$
+\partial_L \rho_L = -\nabla_{\rho_L} \mathcal{F}(\rho_L),
+$$
 
-where (mathcal{F}) is a free-energy-like functional that interpolates between Wasserstein, Fisher-Rao, and QFI contributions depending on the entanglement structure.
+where $\mathcal{F}$ is a free-energy-like functional that interpolates between Wasserstein, Fisher-Rao, and QFI contributions depending on the entanglement structure.
 
 ## Proposed experiments
 
@@ -141,6 +129,6 @@ where (mathcal{F}) is a free-energy-like functional that interpolates between Wa
 
 ## Open questions
 
-- Can we derive an explicit form for the free-energy functional (mathcal{F}) in realistic models?
+- Can we derive an explicit form for the free-energy functional $\mathcal{F}$ in realistic models?
 - Do different architectures (transformers, RNNs, etc.) fall into distinct universality classes of quantum thermodynamic engines?
 - Is there a measurable “Carnot-like” bound on task performance given entanglement and curvature constraints?

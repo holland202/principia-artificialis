@@ -27,7 +27,10 @@ def fractal_thought(scale=1.0, depth=8):
     return sum(np.sin(2*np.pi * ((1.618)**k) * scale) * np.exp(1j * 2*np.pi / (1.618**k)) for k in range(depth))
 
 print("The universe is singing. Listen.")
+```
+
 It turns reasoning into music, mathematics into poetry, and AI into composer of realities.
+
 Vincit Omnia Veritas — and beauty.
 
 ---

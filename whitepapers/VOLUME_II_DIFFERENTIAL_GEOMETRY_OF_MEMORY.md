@@ -22,9 +22,9 @@ Memory therefore becomes a geometric dynamical system rather than a database.
 
 ## 1. Axiom I — Memory is Geometry
 
-Define \( \mathcal{M} \) as the **Artificial Memory Manifold**.
+Define $\mathcal{M}$ as the **Artificial Memory Manifold**.
 
-Every memory occupies a point \( m_i \in \mathcal{M} \).
+Every memory occupies a point $m_i \in \mathcal{M}$.
 
 Unlike vector embeddings, memory possesses:
 - curvature
@@ -35,38 +35,38 @@ Unlike vector embeddings, memory possesses:
 
 ## 2. Local Coordinate Charts
 
-Each memory has coordinates \( m_i = (x_1, x_2, \ldots, x_n) \) where semantic, temporal, causal, confidence, and uncertainty coordinates form one unified chart.
+Each memory has coordinates $m_i = (x_1, x_2, \ldots, x_n)$ where semantic, temporal, causal, confidence, and uncertainty coordinates form one unified chart.
 
 ## 3. Memory Metric
 
 Equip the manifold with
-\[ g_{ij} = I_{ij} + \lambda H_{ij} + \mu C_{ij} \]
-where \( I_{ij} \) is Fisher Information, \( H_{ij} \) is entropy curvature, and \( C_{ij} \) is causal coupling.
+$$ g_{ij} = I_{ij} + \lambda H_{ij} + \mu C_{ij} $$
+where $I_{ij}$ is Fisher Information, $H_{ij}$ is entropy curvature, and $C_{ij}$ is causal coupling.
 
 ## 4. Geodesic Memory Retrieval
 
 Memory retrieval solves
-\[ \gamma^* = \arg\min_\gamma \int_0^1 \sqrt{g_{ij} \dot{\gamma}^i \dot{\gamma}^j} \, dt \]
+$$ \gamma^* = \arg\min_\gamma \int_0^1 \sqrt{g_{ij} \dot{\gamma}^i \dot{\gamma}^j} \, dt $$
 instead of nearest-neighbor search.
 
 ## 5. Memory Tension Tensor (New Mathematical Object)
 
 Define the **Memory Tension Tensor**:
-\[ T_{ij} = \nabla_i \nabla_j H - \alpha R_{ij} + \beta F_{ij} \]
-where \( H \) is the entropy field, \( R_{ij} \) is Ricci curvature, and \( F_{ij} \) is the Fisher Information tensor.
+$$ T_{ij} = \nabla_i \nabla_j H - \alpha R_{ij} + \beta F_{ij} $$
+where $H$ is the entropy field, $R_{ij}$ is Ricci curvature, and $F_{ij}$ is the Fisher Information tensor.
 
-**Interpretation**: High \( ||T|| \) means the memory region wants to reorganize.
+**Interpretation**: High $||T||$ means the memory region wants to reorganize.
 
 ## 6. Memory Crystallization
 
 Define crystallization strength:
-\[ \kappa = \exp(-||T||) \]
-Large \( \kappa \) → stable knowledge. Small \( \kappa \) → temporary memory.
+$$ \kappa = \exp(-||T||) $$
+Large $\kappa$ → stable knowledge. Small $\kappa$ → temporary memory.
 
 ## 7. Ricci Memory Flow
 
 Allow geometry to evolve:
-\[ \frac{\partial g}{\partial t} = -2 \mathrm{Ric} + \lambda T \]
+$$ \frac{\partial g}{\partial t} = -2 \mathrm{Ric} + \lambda T $$
 
 ## 8. Python Reference Implementation
 
@@ -88,9 +88,14 @@ class MemoryState:
     def crystallization(self):
         T = self.memory_tension()
         return np.exp(-np.linalg.norm(T))
-Predictions & Experimental Plan
-Retrieval latency should correlate with geodesic length rather than Euclidean distance.
-Persistent reasoning loops should correspond to non-zero first Betti number (\( \beta_1 \)).
-Regions with high memory tension should exhibit greater susceptibility to contradiction and forgetting.
+```
+
+## 9. Predictions & Experimental Plan
+
+- Retrieval latency should correlate with geodesic length rather than Euclidean distance.
+- Persistent reasoning loops should correspond to non-zero first Betti number ($\beta_1$).
+- Regions with high memory tension should exhibit greater susceptibility to contradiction and forgetting.
+
 These are hypotheses that require empirical validation.
+
 Vincit Omnia Veritas
