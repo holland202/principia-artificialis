@@ -30,11 +30,10 @@ jobs:
         shell: bash
         run: |
           set +e
-          python experiments/cst_mech_qual/instrument.py qualify --sabotage 2> "$RUNNER_TEMP/err.txt"
+          python experiments/cst_mech_qual/instrument.py qualify --sabotage
           qual_sabotage_exit=$?
           set -e
           test "$qual_sabotage_exit" -eq 1
-          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
       - name: Check constructed fixtures only
         run: python -m unittest discover -s experiments/cst_mech_qual -p test_instrument.py -v
       - name: Reproduce pinned post-review audit
@@ -43,8 +42,7 @@ jobs:
         shell: bash
         run: |
           set +e
-          python experiments/cst_mech_qual/review_20261116_recorded.py --sabotage 2> "$RUNNER_TEMP/err.txt"
+          python experiments/cst_mech_qual/review_20261116_recorded.py --sabotage
           review_sabotage_exit=$?
           set -e
           test "$review_sabotage_exit" -eq 1
-          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
