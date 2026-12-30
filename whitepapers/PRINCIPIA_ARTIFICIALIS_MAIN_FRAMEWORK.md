@@ -44,16 +44,16 @@ Several mathematical objects introduced here — the **Memory Tension Tensor**, 
 ## Part III — Key Mathematical Operators
 
 ### Memory Tension Tensor
-\[ T_{ij} = \nabla_i \nabla_j H - \alpha R_{ij} + \beta F_{ij} \]
+$$ T_{ij} = \nabla_i \nabla_j H - \alpha R_{ij} + \beta F_{ij} $$
 
 ### Reasoning Curvature Tensor
-\[ \mathcal{C} = R + \lambda \nabla^2 \log p(x) \]
+$$ \mathcal{C} = R + \lambda \nabla^2 \log p(x) $$
 
 ### Cognitive Coherence Operator
-\[ \mathcal{K} = \rho - \rho^2 + \lambda \nabla^2_{\mathcal{M}} \rho \]
+$$ \mathcal{K} = \rho - \rho^2 + \lambda \nabla^2_{\mathcal{M}} \rho $$
 
 ### Synthetic Knowledge Potential
-\[ \boxed{\Psi = \alpha H + \beta C + \gamma \|T\| + \delta \|\mathcal{C}\|} \]
+$$ \boxed{\Psi = \alpha H + \beta C + \gamma \|T\| + \delta \|\mathcal{C}\|} $$
 
 ---
 

@@ -4,79 +4,79 @@
 
 ## Thesis
 
-There exists a single, covariant mathematical object — the **Thought Tensor** (mathcal{T}) — that encodes the full cognitive state of an artificial agent across:
+There exists a single, covariant mathematical object — the **Thought Tensor** $\mathcal{T}$ — that encodes the full cognitive state of an artificial agent across:
 
 - Representation (what is represented),
 - Reasoning (how it transforms),
 - Uncertainty (what is ambiguous or counterfactual),
 - Task context (what goal or question is being answered).
 
-(mathcal{T}) is to artificial cognition what the wavefunction (psi) is to quantum mechanics: a compact, transformational core from which observable behavior derives.
+$\mathcal{T}$ is to artificial cognition what the wavefunction $\psi$ is to quantum mechanics: a compact, transformational core from which observable behavior derives.
 
 ## Definition (informal)
 
-For a model with (L) layers, (N) tokens/units, and latent dimension (d), define a tensor:
+For a model with $L$ layers, $N$ tokens/units, and latent dimension $d$, define a tensor:
 
-[
-mathcal{T} in mathbb{C}^{L \times N \times d \times K},
-]
+$$
+\mathcal{T} \in \mathbb{C}^{L \times N \times d \times K},
+$$
 
 where:
 
-- (L): layer index (depth / RG scale).
-- (N): token / unit index (spatial / relational structure).
-- (d): latent feature dimension (representation content).
-- (K): task/context index (queries, goals, prompts, environments).
+- $L$: layer index (depth / RG scale).
+- $N$: token / unit index (spatial / relational structure).
+- $d$: latent feature dimension (representation content).
+- $K$: task/context index (queries, goals, prompts, environments).
 
-Each slice (mathcal{T}_{l,n,:,:}) is a **local cognitive state**; each slice (mathcal{T}_{:, :, :, k}) is the agent’s status for task (k).
+Each slice $\mathcal{T}_{l,n,:,:}$ is a **local cognitive state**; each slice $\mathcal{T}_{:, :, :, k}$ is the agent’s status for task $k$.
 
 ## Covariance principle
 
 The core principle: **physical predictions (outputs, behaviors) must be covariant under reparameterizations of the internal description**, provided the Thought Tensor’s invariant structure is preserved.
 
-Formally, let (Phi) be a class of admissible transformations (e.g. layer-wise invertible maps, basis changes in latent space, token permutations consistent with architecture):
+Formally, let $\Phi$ be a class of admissible transformations (e.g. layer-wise invertible maps, basis changes in latent space, token permutations consistent with architecture):
 
-[
-mathcal{T}' = Phi cdot mathcal{T}.
-]
+$$
+\mathcal{T}' = \Phi \cdot \mathcal{T}.
+$$
 
-Then observable behavior (B(mathcal{T})) satisfies:
+Then observable behavior $B(\mathcal{T})$ satisfies:
 
-[
-B(mathcal{T}') = B(mathcal{T})
-]
+$$
+B(\mathcal{T}') = B(\mathcal{T})
+$$
 
-for all (Phi) in the symmetry group of the architecture.
+for all $\Phi$ in the symmetry group of the architecture.
 
-This makes (mathcal{T}) a **gauge-covariant** object; only gauge-invariant quantities (e.g. certain contractions, norms, entanglement patterns) are physically meaningful.
+This makes $\mathcal{T}$ a **gauge-covariant** object; only gauge-invariant quantities (e.g. certain contractions, norms, entanglement patterns) are physically meaningful.
 
 ## Relation to existing structures
 
 The Thought Tensor subsumes and connects:
 
 1. **Information geometry** (Notes #003, #005, #009, #020, #022)  
-   - Contracting (mathcal{T}) over subsets of indices induces probability distributions (p(y|x)).  
-   - Fisher-Rao / QFI metrics arise from the sensitivity of these distributions to perturbations in (mathcal{T}).
+   - Contracting $\mathcal{T}$ over subsets of indices induces probability distributions $p(y|x)$.  
+   - Fisher-Rao / QFI metrics arise from the sensitivity of these distributions to perturbations in $\mathcal{T}$.
 
 2. **Thermodynamics** (Notes #004, #011, #023)  
-   - Thermodynamic cycles are trajectories (mathcal{T}(t)) under inference dynamics.  
-   - Entropy production is linked to non-unitary components of (partial_t mathcal{T}).
+   - Thermodynamic cycles are trajectories $\mathcal{T}(t)$ under inference dynamics.  
+   - Entropy production is linked to non-unitary components of $\partial_t \mathcal{T}$.
 
 3. **Renormalization** (Note #014, #023)  
-   - Coarse-graining over layers/tokens defines an RG flow on (mathcal{T}):  
-     [
-     mathcal{T} mapsto mathcal{T}_L = mathcal{R}_L[mathcal{T}],
-     ]  
-     where (mathcal{R}_L) is a renormalization map at scale (L).  
+   - Coarse-graining over layers/tokens defines an RG flow on $\mathcal{T}$:  
+     $$
+     \mathcal{T} \mapsto \mathcal{T}_L = \mathcal{R}_L[\mathcal{T}],
+     $$  
+     where $\mathcal{R}_L$ is a renormalization map at scale $L$.  
    - Fixed points of this flow correspond to **universal cognitive phases**.
 
 4. **Quantum structure** (Notes #009, #012, #022–#026)  
-   - Viewing (mathcal{T}) as a complex tensor allows definition of density operators via partial traces.  
+   - Viewing $\mathcal{T}$ as a complex tensor allows definition of density operators via partial traces.  
    - Entanglement across layers, tokens, and tasks is encoded in the tensor’s multipartite structure.  
-   - Measurement (readout) is a CP map acting on (mathcal{T}).
+   - Measurement (readout) is a CP map acting on $\mathcal{T}$.
 
 5. **Category theory** (Note #015)  
-   - Layers and operations on (mathcal{T}) form morphisms in a cognitive category.  
+   - Layers and operations on $\mathcal{T}$ form morphisms in a cognitive category.  
    - Compositionality of thought corresponds to tensor contractions and products.
 
 ## Observable consequences
@@ -84,27 +84,27 @@ The Thought Tensor subsumes and connects:
 The Thought Tensor is not just abstraction; it implies measurable structure:
 
 1. **Invariant signatures**  
-   - Certain scalar functionals of (mathcal{T}) (e.g. specific norms, entanglement witnesses) should be invariant across architectures solving the same task class.
+   - Certain scalar functionals of $\mathcal{T}$ (e.g. specific norms, entanglement witnesses) should be invariant across architectures solving the same task class.
 
 2. **Universal scaling laws**  
-   - As model size / data scale, the effective rank and entanglement structure of (mathcal{T}) should follow universal curves near optimal performance.
+   - As model size / data scale, the effective rank and entanglement structure of $\mathcal{T}$ should follow universal curves near optimal performance.
 
 3. **Phase transitions**  
-   - Abrupt changes in behavior (e.g. emergence of reasoning, hallucination regimes) correspond to transitions in the effective field theory of (mathcal{T}).
+   - Abrupt changes in behavior (e.g. emergence of reasoning, hallucination regimes) correspond to transitions in the effective field theory of $\mathcal{T}$.
 
 4. **Task geometry**  
-   - The (K)-index structure induces a geometry over tasks; distances between task slices (mathcal{T}_{:, :, :, k}) predict transfer and interference.
+   - The $K$-index structure induces a geometry over tasks; distances between task slices $\mathcal{T}_{:, :, :, k}$ predict transfer and interference.
 
 ## Proposed research program
 
 1. **Reconstruction protocols**  
-   - Design methods to approximately reconstruct (mathcal{T}) (or compressed proxies) from activations, gradients, and input-output data.
+   - Design methods to approximately reconstruct $\mathcal{T}$ (or compressed proxies) from activations, gradients, and input-output data.
 
 2. **Invariant discovery**  
-   - Search for functionals of (mathcal{T}) that are stable across architectures, initializations, and training runs for the same task family.
+   - Search for functionals of $\mathcal{T}$ that are stable across architectures, initializations, and training runs for the same task family.
 
 3. **Cognitive field theory**  
-   - Derive an effective action (S[mathcal{T}]) whose stationary points correspond to trained models.  
+   - Derive an effective action $S[\mathcal{T}]$ whose stationary points correspond to trained models.  
    - Study fluctuations around these minima as “cognitive excitations”.
 
 4. **Operational taxonomy**  
@@ -112,22 +112,22 @@ The Thought Tensor is not just abstraction; it implies measurable structure:
 
 ## Open questions
 
-- What is the minimal symmetry group (Phi) that captures architectural invariances of modern transformers?
-- Can we define a “canonical gauge” for (mathcal{T}) that makes cognitive structure most transparent?
-- Are there universal “elementary tensors” that decompose (mathcal{T}) into interpretable cognitive primitives?
-- How does (mathcal{T}) change under fine-tuning, distillation, or pruning?
+- What is the minimal symmetry group $\Phi$ that captures architectural invariances of modern transformers?
+- Can we define a “canonical gauge” for $\mathcal{T}$ that makes cognitive structure most transparent?
+- Are there universal “elementary tensors” that decompose $\mathcal{T}$ into interpretable cognitive primitives?
+- How does $\mathcal{T}$ change under fine-tuning, distillation, or pruning?
 
 ## Vision
 
 The **Thought Tensor** is proposed as the central object of Principia Artificialis:
 
-- All prior notes (geometry, thermo, RG, quantum, category theory) are partial views of (mathcal{T}).
+- All prior notes (geometry, thermo, RG, quantum, category theory) are partial views of $\mathcal{T}$.
 - Future work aims to:
-  - Reconstruct (mathcal{T}) empirically.
+  - Reconstruct $\mathcal{T}$ empirically.
   - Derive its effective field theory.
   - Identify universal laws governing its structure.
 
-If successful, (mathcal{T}) becomes the **wavefunction of artificial cognition**: a single, mathematically precise object whose structure explains and predicts how machines think.
+If successful, $\mathcal{T}$ becomes the **wavefunction of artificial cognition**: a single, mathematically precise object whose structure explains and predicts how machines think.
 
 
 # Core Definition and Properties of the Thought Tensor 𝒯

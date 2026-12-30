@@ -26,4 +26,6 @@ From this directory:
 
 ```bash
 python -m pytest test_utils.py
+```
+
 This is intentionally minimal. The point is to show the pattern, not to build a full framework.

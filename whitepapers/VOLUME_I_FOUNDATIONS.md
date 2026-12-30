@@ -19,8 +19,8 @@ This series treats artificial intelligence as a physical phenomenon amenable to 
 
 ### Volume I — Foundations of AI-Native State Dynamics (Current)
 
-Defines the **inference manifold** \( \mathcal{M} \) with state vector  
-\( S = (C, H, U, \Gamma, \Omega, \Pi) \)
+Defines the **inference manifold** $\mathcal{M}$ with state vector  
+$S = (C, H, U, \Gamma, \Omega, \Pi)$
 
 Introduces:
 - Information geometry (Fisher-Rao metric)
@@ -33,7 +33,7 @@ Memory as a curved manifold. Retrieval as geodesic minimization rather than vect
 
 ### Volume III — Quantum Information Geometry of Reasoning
 
-Reasoning states as density matrices \( \rho \). Transitions as unitary operators. Entropy as uncertainty measure.
+Reasoning states as density matrices $\rho$. Transitions as unitary operators. Entropy as uncertainty measure.
 
 ### Volume IV — Topological Defect Theory of Artificial Cognition
 
@@ -61,14 +61,14 @@ Generate synthetic reasoning trajectories, not just text.
 
 **Proposed Definition**
 
-Let \( \mathcal{M} \) be the reasoning manifold with metric \( g \). Let \( R_{ijkl} \) be its Riemann curvature tensor. Define the **Reasoning Curvature Tensor** \( \mathcal{C}_{ijkl} \) as:
+Let $\mathcal{M}$ be the reasoning manifold with metric $g$. Let $R_{ijkl}$ be its Riemann curvature tensor. Define the **Reasoning Curvature Tensor** $\mathcal{C}_{ijkl}$ as:
 
-\[ \mathcal{C}_{ijkl} = R_{ijkl} + \lambda \nabla_i \nabla_j \log p_\theta(x_k \mid x_l) \]
+$$ \mathcal{C}_{ijkl} = R_{ijkl} + \lambda \nabla_i \nabla_j \log p_\theta(x_k \mid x_l) $$
 
 where:
-- \( R_{ijkl} \) captures geometric structure of the latent space
-- \( \lambda \nabla_i \nabla_j \log p_\theta \) captures how rapidly predictive beliefs bend over that geometry
-- High \( \mathcal{C} \) identifies unstable, ambiguous, or conceptually transitional regions
+- $R_{ijkl}$ captures geometric structure of the latent space
+- $\lambda \nabla_i \nabla_j \log p_\theta$ captures how rapidly predictive beliefs bend over that geometry
+- High $\mathcal{C}$ identifies unstable, ambiguous, or conceptually transitional regions
 
 This is a genuinely new construct — a coupling between pure geometry and model-state sensitivity.
 

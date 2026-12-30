@@ -17,15 +17,15 @@ This note proposes a **Memory Manifold**: a geometric representation of a person
 
 ## Core Idea
 
-Let (mathcal{D} = {d_1, dots, d_N}) be a corpus of personal notes (full notes or note fragments). Each item (d_i) is embedded into a vector (x_i in mathbb{R}^d) using a fixed embedding model.
+Let $\mathcal{D} = \lbrace d_1, \dots, d_N \rbrace$ be a corpus of personal notes (full notes or note fragments). Each item $d_i$ is embedded into a vector $x_i \in \mathbb{R}^d$ using a fixed embedding model.
 
-The set ({x_i}) forms a point cloud that approximates a **memory manifold** (mathcal{M}).
+The set $\lbrace x_i \rbrace$ forms a point cloud that approximates a **memory manifold** $\mathcal{M}$.
 
-- **Topics** correspond to regions of (mathcal{M}).
+- **Topics** correspond to regions of $\mathcal{M}$.
 - **Views / clusters** correspond to dense subregions.
 - **Time** is an additional coordinate or label on each point.
 
-A current question (q) is also embedded as (x_q). Retrieval is not just “nearest neighbors”, but **geodesic search** on (mathcal{M}): which past notes lie along natural paths from (x_q)?
+A current question $q$ is also embedded as $x_q$. Retrieval is not just “nearest neighbors”, but **geodesic search** on $\mathcal{M}$: which past notes lie along natural paths from $x_q$?
 
 ---
 
@@ -41,34 +41,34 @@ In a topic region (e.g., “pricing”), we may observe multiple clusters:
 
 Contradictions appear as **distinct clusters with opposing semantic polarity** but similar topical coordinates.
 
-Define a **conflict cost** in region (R subset mathcal{M}):
+Define a **conflict cost** in region $R \subset \mathcal{M}$:
 
-[
-C_{\text{conflict}}(R) = sum_{i,j in R} w_{ij} cdot \text{contrast}(d_i, d_j)
-]
+$$
+C_{\text{conflict}}(R) = \sum_{i,j \in R} w_{ij} \cdot \text{contrast}(d_i, d_j)
+$$
 
 where contrast can be sentiment‑based or label‑based.
 
 ### Curvature and Loops
 
-- **Curvature** of a reasoning path through (mathcal{M}) (as in Note #032) indicates how directly the user moves between ideas.
+- **Curvature** of a reasoning path through $\mathcal{M}$ (as in Note #032) indicates how directly the user moves between ideas.
 - **Loops**: sequences of notes that return to the same question. If the endpoint belief differs from the start, there is **non‑trivial holonomy**.
 
-Define holonomy magnitude for a loop (L):
+Define holonomy magnitude for a loop $L$:
 
-[
+$$
 H(L) = d_{\text{belief}}(p_{\text{start}}, p_{\text{end}})
-]
+$$
 
-Large (H(L)) means the user’s “same question” actually changed their stance.
+Large $H(L)$ means the user’s “same question” actually changed their stance.
 
 ### Unresolved Holes
 
-Some questions are circled repeatedly but never resolved. Topologically, these resemble **holes** or persistent 1‑cycles in (mathcal{M}).
+Some questions are circled repeatedly but never resolved. Topologically, these resemble **holes** or persistent 1‑cycles in $\mathcal{M}$.
 
 Using persistent homology on the point cloud:
 
-- Persistent (H_1) generators in a topic region indicate **unresolved loops**.
+- Persistent $H_1$ generators in a topic region indicate **unresolved loops**.
 - These are candidate “topological risks” in the user’s thinking.
 
 ---
@@ -79,12 +79,12 @@ Using persistent homology on the point cloud:
 
 - Plain markdown notes in a PKS (e.g., Obsidian).
 - Nightly or weekly job:
-  - Embed each note/fragment → (x_i).
+  - Embed each note/fragment → $x_i$.
   - Store vectors + metadata (timestamp, tags) in an index file.
 
 ### Manifold Construction
 
-- Use a manifold learning method (UMAP, custom metric learning) to define distances and geodesics on ({x_i}).
+- Use a manifold learning method (UMAP, custom metric learning) to define distances and geodesics on $\lbrace x_i \rbrace$.
 - Optionally maintain:
   - Cluster labels
   - Graph of nearest neighbors
@@ -92,10 +92,10 @@ Using persistent homology on the point cloud:
 
 ### Query Interface
 
-For a query (q):
+For a query $q$:
 
-1. Compute embedding (x_q).
-2. Find local neighborhood on (mathcal{M}).
+1. Compute embedding $x_q$.
+2. Find local neighborhood on $\mathcal{M}$.
 3. Identify:
    - Clusters (distinct views).
    - Temporal drift.
@@ -149,7 +149,7 @@ Instead of “top 5 notes”, produce:
 
 - **#031:** Polyphonic reasoning manifolds are a special case where lenses are replaced by time‑slices of a single thinker.
 - **#032:** Curvature of reasoning applies directly to paths on the memory manifold.
-- **#002 / #008:** Topological defects in (mathcal{M}) correspond to persistent uncertainties or blind spots.
+- **#002 / #008:** Topological defects in $\mathcal{M}$ correspond to persistent uncertainties or blind spots.
 - **#010:** Gradient flow on statistical manifolds can model how a user’s thinking evolves under feedback.
 
 ---

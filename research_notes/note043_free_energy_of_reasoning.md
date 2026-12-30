@@ -94,31 +94,31 @@ P5 is still NOT RUN. Claude (Anthropic, Opus 5.6) wrote this; SELF-TESTED; human
 
 ## The claim
 
-There exists a scalar functional \( \mathcal{F} \) defined on a reasoning trajectory (a sequence of token‑wise probability distributions) such that:
+There exists a scalar functional $\mathcal{F}$ defined on a reasoning trajectory (a sequence of token‑wise probability distributions) such that:
 
-1. **Correct reasoning trajectories** are local minima of \( \mathcal{F} \).
-2. **Hallucinated trajectories** lie at saddle points or local maxima of \( \mathcal{F} \).
-3. The **value** of \( \mathcal{F} \) at the end of generation predicts the **probability of correctness** via a Boltzmann‑like law:
+1. **Correct reasoning trajectories** are local minima of $\mathcal{F}$.
+2. **Hallucinated trajectories** lie at saddle points or local maxima of $\mathcal{F}$.
+3. The **value** of $\mathcal{F}$ at the end of generation predicts the **probability of correctness** via a Boltzmann‑like law:
 
-\[
+$$
 p(\text{correct}) \propto \exp\left(-\beta \, \mathcal{F}[\text{trajectory}]\right),
-\]
+$$
 
-with a universal temperature \( \beta \) (to be estimated empirically).
+with a universal temperature $\beta$ (to be estimated empirically).
 
 The functional is defined as:
 
-\[
+$$
 \mathcal{F} = \underbrace{-\sum_{t} \kappa(t)}_{\text{curvature term}} \;+\; \underbrace{\lambda_1 \sum_{t} \Delta S(t)}_{\text{entropy production}} \;+\; \underbrace{\lambda_2 \, \tau_{\text{pers}}}_{\text{topological persistence}} \;+\; \underbrace{\lambda_3 \, \text{Var}(\text{spectral gaps})}_{\text{RMT regularization}},
-\]
+$$
 
 where:
-- \( \kappa(t) \) = coarse Ricci curvature (Note #042),
-- \( \Delta S(t) \) = entropy production rate (KL divergence between consecutive distributions) (Note #011),
-- \( \tau_{\text{pers}} \) = sum of persistent lifespans of 0‑dimensional homology features (Note #041),
-- \( \text{Var}(\text{spectral gaps}) \) = variance of nearest‑neighbor spacing of the attention matrix eigenvalues (Note #037).
+- $\kappa(t)$ = coarse Ricci curvature (Note #042),
+- $\Delta S(t)$ = entropy production rate (KL divergence between consecutive distributions) (Note #011),
+- $\tau_{\text{pers}}$ = sum of persistent lifespans of 0‑dimensional homology features (Note #041),
+- $\text{Var}(\text{spectral gaps})$ = variance of nearest‑neighbor spacing of the attention matrix eigenvalues (Note #037).
 
-The coefficients \( \lambda_1, \lambda_2, \lambda_3 \) are positive scalars to be fitted on a training set, but the sign pattern (curvature negative contribution, entropy positive, persistence negative, RMT variance positive) is fixed by theory.
+The coefficients $\lambda_1, \lambda_2, \lambda_3$ are positive scalars to be fitted on a training set, but the sign pattern (curvature negative contribution, entropy positive, persistence negative, RMT variance positive) is fixed by theory.
 
 If this claim is false, then either (a) no such functional exists (i.e., there is no scalar whose minimization selects correct trajectories), (b) the functional does not generalize across model scales or datasets, or (c) the Boltzmann law is not exponential (e.g., power‑law instead).
 
@@ -134,7 +134,7 @@ This is a **synthesis** of conjectures from four separate notes, each with its o
 **What is speculative:**  
 - That these four terms are the *only* relevant terms (others may be needed).  
 - That the functional is convex near correct trajectories.  
-- That the temperature \( \beta \) is universal (model‑ and task‑independent).
+- That the temperature $\beta$ is universal (model‑ and task‑independent).
 
 ## Known mathematics / prior art
 
@@ -154,20 +154,20 @@ This is a **synthesis** of conjectures from four separate notes, each with its o
 - **Model:** GPT‑2 small or LLaMA‑7B, generating answers to GSM8K and TriviaQA.
 - **Dataset:** 1000 reasoning problems (500 arithmetic, 500 multi‑hop QA), each with known correct/incorrect classification.
 - **Measurement:** For each generated trajectory (sequence of logits or probability vectors), compute:
-  1. \( \kappa(t) \) for each adjacent pair (as in Note #042).
-  2. \( \Delta S(t) = D_{\text{KL}}(p_{t+1} \| p_t) \) (entropy production).
-  3. \( \tau_{\text{pers}} \) = sum of persistence lengths of 0‑D features from the attention matrix (final layer).
-  4. \( \text{Var}(\text{spectral gaps}) \) = variance of level spacings of the attention matrix (final layer).
+  1. $\kappa(t)$ for each adjacent pair (as in Note #042).
+  2. $\Delta S(t) = D_{\text{KL}}(p_{t+1} \| p_t)$ (entropy production).
+  3. $\tau_{\text{pers}}$ = sum of persistence lengths of 0‑D features from the attention matrix (final layer).
+  4. $\text{Var}(\text{spectral gaps})$ = variance of level spacings of the attention matrix (final layer).
   
-  Combine with fitted \( \lambda \)’s to compute \( \mathcal{F} \).
+  Combine with fitted $\lambda$’s to compute $\mathcal{F}$.
 
 ### Registered predictions
 
-**P1:** \( \mathcal{F} \) is strictly lower for correct trajectories than for incorrect ones (mean difference > 2 standard deviations, n=500 each, p < 0.001).  
-**P2:** The probability of correctness follows the Boltzmann form: \( \log p(\text{correct}) = -\beta \mathcal{F} + \text{const} \) with \( R^2 > 0.7 \) across held‑out examples.  
-**P3 (anti‑vacuity control):** A random trajectory (uniformly random token sequences) has \( \mathcal{F} \) values indistinguishable from hallucinated trajectories (p > 0.1), confirming that low \( \mathcal{F} \) is specific to correct reasoning, not just any structured output.
+**P1:** $\mathcal{F}$ is strictly lower for correct trajectories than for incorrect ones (mean difference > 2 standard deviations, n=500 each, p < 0.001).  
+**P2:** The probability of correctness follows the Boltzmann form: $\log p(\text{correct}) = -\beta \mathcal{F} + \text{const}$ with $R^2 > 0.7$ across held‑out examples.  
+**P3 (anti‑vacuity control):** A random trajectory (uniformly random token sequences) has $\mathcal{F}$ values indistinguishable from hallucinated trajectories (p > 0.1), confirming that low $\mathcal{F}$ is specific to correct reasoning, not just any structured output.
 
-**P4:** The fitted coefficients satisfy: \( \lambda_1 > 0, \lambda_2 > 0, \lambda_3 > 0 \) (all positive, as expected from theory). The curvature coefficient is implicitly negative (since \( -\sum \kappa \) enters positively when curvature is positive).
+**P4:** The fitted coefficients satisfy: $\lambda_1 > 0, \lambda_2 > 0, \lambda_3 > 0$ (all positive, as expected from theory). The curvature coefficient is implicitly negative (since $-\sum \kappa$ enters positively when curvature is positive).
 
 ## Reference code
 

@@ -11,31 +11,23 @@ Extend the classical Fisher-Rao geometry (Note #020) to quantum states, enabling
 
 ## Definition
 
-For a parametric family of density matrices (
-ho_\theta) (e.g., latent states induced by model representations), the **Quantum Fisher Information metric** is:
+For a parametric family of density matrices $\rho_\theta$ (e.g., latent states induced by model representations), the **Quantum Fisher Information metric** is:
 
-[
-g_{ij}^Q(\theta) = \frac{1}{2} operatorname{Tr}left[ 
-ho_\theta { L_i, L_j } 
-ight]
-]
+$$
+g_{ij}^Q(\theta) = \frac{1}{2} \operatorname{Tr}\left[ \rho_\theta \lbrace L_i, L_j \rbrace \right]
+$$
 
-where (L_i) is the symmetric logarithmic derivative satisfying (partial_i 
-ho_\theta = \frac{1}{2}(
-ho_\theta L_i + L_i 
-ho_\theta)).
+where $L_i$ is the symmetric logarithmic derivative satisfying $\partial_i \rho_\theta = \frac{1}{2}(\rho_\theta L_i + L_i \rho_\theta)$.
 
 ## Key properties
 
-1. **Classical limit**: If all (
-ho_\theta) commute, QFI reduces to classical Fisher-Rao.
+1. **Classical limit**: If all $\rho_\theta$ commute, QFI reduces to classical Fisher-Rao.
 2. **Entanglement sensitivity**: QFI detects quantum correlations invisible to classical metrics.
 3. **Quantum speed limit**: The Bures distance (induced by QFI) bounds the minimum time for state evolution under unitary dynamics.
 
 ## Proposed experiments
 
-1. **Construct (
-ho_\theta) from activations**  
+1. **Construct $\rho_\theta$ from activations**  
    - Map layer activations to density matrices via feature maps or attention-weighted ensembles.
    - Compute QFI numerically for small latent dimensions.
 

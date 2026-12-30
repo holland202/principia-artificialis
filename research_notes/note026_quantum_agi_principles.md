@@ -3,7 +3,7 @@
 **Status:** Speculative | **Labeled:** 2026-07-26 (auto-classified: no registered predictions, no reference script)
 
 ## Core principles
-1. **Representations as quantum states**: Density operators \(\rho\) encode ambiguity/multi-hypothesis tracking.
+1. **Representations as quantum states**: Density operators $\rho$ encode ambiguity/multi-hypothesis tracking.
 2. **Reasoning as unitary + dissipative dynamics**: Geodesic flow in information metrics.
 3. **Learning as RG flow**: Training adjusts metrics toward non-trivial fixed points.
 4. **Robustness via QEC**: Redundant logical encoding via attention/normalization.

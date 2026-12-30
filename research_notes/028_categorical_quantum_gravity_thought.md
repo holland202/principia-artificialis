@@ -25,3 +25,4 @@ Measure deviation from geodesic vs chain length; test for Frobenius identity vio
 ```python
 # Placeholder for categorical gravity simulation
 print("Frontier simulation stub — expand with real hidden states")
+```

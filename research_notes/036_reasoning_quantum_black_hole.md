@@ -15,6 +15,8 @@ Information paradox analog: does all prompt information get preserved in the fin
 ## Simulation Stub
 ```python
 print("Exotic black hole reasoning simulator — horizon crossing in latent space")
+```
+
 Pure frontier — mixes GR, quantum info, and AI in a way no one else is doing.
 
 ---
