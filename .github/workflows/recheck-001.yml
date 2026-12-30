@@ -1,0 +1,29 @@
+name: RECHECK-001
+# docs/RECHECK-001_RESULTS.md: notes 041, 042, 048, 051 and 063 against what their own programs print
+on:
+  pull_request:
+    paths: ['experiments/recheck_001/**', 'results/recheck_001/**', 'ebll/**', 'scripts/note041_reference.py', 'scripts/note042_reference.py',
+            'scripts/note048_reference.py', 'scripts/note051_reference.py', 'scripts/note063_reference.py', '.github/workflows/recheck-001.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install numpy
+      - name: the five notes still print what the additions say
+        run: |
+          python experiments/recheck_001/recheck.py > run.txt
+          diff -u results/recheck_001/run.txt run.txt
+      - name: with planted faults it must exit 1, with its own output and nothing on stderr
+        run: |
+          rc=0
+          python experiments/recheck_001/recheck.py --sabotage > sabotage.txt 2> err.txt || rc=$?
+          test "$rc" -eq 1
+          test ! -s err.txt
+          diff -u results/recheck_001/sabotage.txt sabotage.txt

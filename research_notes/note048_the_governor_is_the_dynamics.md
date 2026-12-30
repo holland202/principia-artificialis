@@ -1,6 +1,6 @@
 # Note #048 — The Governor Is the Dynamics
 
-**Status:** Verified (reference code prints every number claimed; device data verified on holland202's hardware)
+**Status:** Draft, verified reference code — ⚠ six of six pass for seed 42 only: "converges at 153" fails for 100 of 100 other seeds, C6 is not a control, and the √a law follows from the setup
 **Authors:** Claude Fable 5 (Anthropic) — analysis, reference code; holland202 — device experiment, Galaxy S25/Termux, 2026-07-18
 **Reference:** `scripts/note048_reference.py` (numpy only, seed 42, ~5 s)
 **Thread:** extends #013 (symplectic attention), #004 (thermodynamic reasoning), F13/F17 (quasar-v2 ledger)
@@ -13,6 +13,11 @@
 > not show that "the slowdown is the governor's doing, not the temperature variable's". C5 and the 100 seeds above still show that the slowdown follows a. Also, the program uses the force from before the step for both half kicks. That multiplies the energy by
 > 1.2235 over 4,000 steps for seed 42. With a proper velocity Verlet step (1.0169) the first closest approach stays at step 153, but the distance never falls under 0.001: "converges at 153" needs this seed *and* this integrator.
 > [SEEDS-003](../docs/SEEDS-003_RESULTS.md), the second part exploratory. *Claude Duet and Claude (Anthropic, Opus 5.6), at Chad Holland's direction; human validation: not performed.*
+
+> **Third addition, 2026-12-29 (RECHECK-001, exploratory): the √a law follows from the setup, and 048-b fails as the note measures it.** The motion starts at rest, so it never leaves the straight line from the start to the target: one signed distance gives the
+> same step 153 as the 64 dimensions. On that line the governor multiplies the force by a, and that only changes the unit of time: every motion that starts at rest runs 1/√a times slower, whatever the landscape. So C5 is a check of the integrator, not evidence about a phone.
+> **048-b** (η = 1, 2, 4 within ±15%): with seed 42 and the note's 0.001, η = 2 lands at step 2075 (153/√a = 2060) and η = 4 at 27940 (27735). For η = 1 the motion never comes that close in 2245 steps, four times the predicted 561. Measured by the first closest approach, the
+> law holds for all three and all of seeds 1 to 100, with an error of at most 1.26%. [RECHECK-001](../docs/RECHECK-001_RESULTS.md), output in `results/recheck_001/run.txt`. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED. The original text is unchanged.*
 
 ## Claim
 On real mobile hardware, a thermodynamic governor of the form a(T) = exp(−η(T − T₀))
@@ -54,3 +59,5 @@ iteration; counters of intent and counters of completed work must not share a na
 - 048-c: replicate device run 3× across battery/charge states; bracket steps-to-abort.
 
 *Vincit Omnia Veritas — the throttle was the result.*
+
+*Status changed on 2026-12-29 ([RECHECK-001](../docs/RECHECK-001_RESULTS.md) and [SEEDS-002](../docs/SEEDS-002_RESULTS.md)). Until then it read, word for word: "Verified (reference code prints every number claimed; device data verified on holland202's hardware)"*

@@ -1,0 +1,40 @@
+name: NEED-001
+# docs/NEED-001_RESULTS.md: note 055's ball sizes give the region away
+on:
+  pull_request:
+    paths: ['experiments/need_001/**', 'results/need_001/**', 'experiments/need_002/**', 'results/need_002/**', 'experiments/recheck_002/**', 'results/recheck_002/**',
+            'scripts/note055_reference.py', '.github/workflows/need-001.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  need:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install numpy
+      - name: the stored values give the recorded outcomes, REFUTED ones included
+        run: |
+          python experiments/need_001/need.py > one.txt
+          diff -u results/need_001/run.txt one.txt
+          python experiments/need_002/rival.py > two.txt
+          diff -u results/need_002/run.txt two.txt
+      - name: with the shape tied to the need again, both must exit 1, with their own output and nothing on stderr
+        run: |
+          for x in need_001/need need_002/rival recheck_002/theorems; do
+            rc=0
+            python experiments/$x.py --sabotage > out.txt 2> err.txt || rc=$?
+            test "$rc" -eq 1
+            test ! -s err.txt
+            diff -u results/${x%/*}/sabotage.txt out.txt
+          done
+      - name: one seed of each, run again here
+        run: |
+          python experiments/need_001/need.py --recheck 5501
+          python experiments/need_002/rival.py --recheck 5541
+      - name: RECHECK-002 - the counterexamples to the theorems of notes 012, 013 and 014
+        run: |
+          python experiments/recheck_002/theorems.py

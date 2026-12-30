@@ -1,0 +1,19 @@
+gain over uniform; 1 is the best possible (medians of 40 seeds, lowest and highest)
+arm            need tied to shape: 100%     need tied to shape: 50%      need tied to shape: 0%       
+oracle         +1.0000 [+1.0000, +1.0000]   +1.0000 [+1.0000, +1.0000]   +1.0000 [+1.0000, +1.0000]
+table_balls    +1.0000 [+1.0000, +1.0000]   +1.0000 [+1.0000, +1.0000]   +1.0000 [+1.0000, +1.0000]
+nine           +0.8394 [+0.4986, +0.9191]   +0.8394 [+0.4986, +0.9191]   +0.8394 [+0.4986, +0.9191]
+table_forman   +0.7768 [+0.6638, +0.8591]   +0.7768 [+0.6638, +0.8591]   +0.7768 [+0.6638, +0.8591]
+forman         +0.4463 [-0.0360, +0.6818]   +0.4463 [-0.0360, +0.6818]   +0.4463 [-0.0360, +0.6818]
+no_hint        -0.6225 [-0.7230, -0.4904]   -0.6225 [-0.7230, -0.4904]   -0.6225 [-0.7230, -0.4904]
+shuffled_balls -2.7015 [-3.0168, -2.4320]   -2.7015 [-3.0168, -2.4320]   -2.7015 [-3.0168, -2.4320]
+
+S1  HELD  40 of 40  control: the true eta is perfect in all three worlds, and a shuffled table does not win in the note's
+S2  HELD  40 of 40  the note's world: a table of ball sizes gains at least 0.99
+S3  REFUTED  0 of 40  MAIN. shape says nothing: the same table gains less than 0.10
+S4  REFUTED  0 of 40  shape says nothing: the nine-feature network gains less than 0.10
+S5  REFUTED  0 of 40  at 50% the table's gain lies between the other two
+S6  HELD  40 of 40  the note's world: a table of Forman values gains more than 0.10
+S7  HELD  40 of 40  the note's world: the nine beat Forman alone after 400 epochs
+VERDICT 4 of 7 as registered
+DIGEST 1ade7a9127613506b4f06f5003d9f5df7217ab4605ede96c2a04c1591a0fffec

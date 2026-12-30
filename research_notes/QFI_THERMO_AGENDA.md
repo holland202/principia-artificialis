@@ -1,5 +1,15 @@
 # QFI & Thermodynamics — Research Agenda
 
+> **State on 2026-12-29.** The list below is from 2026-07-16 and is kept as it was. What changed:
+>
+> - **[[note022_quantum_fisher_metric]] has run one experiment** (QFI-001, pythia-14m): the rotation part of the metric cuts the held-out error by 25.49% on the trained model. The untrained model gives 11.35% and no clear answer. That training makes the difference is NOT ESTABLISHED. Verdict of record: CONTESTED.
+> - **[[note023_quantum_thermo_rg]] is Speculative,** with no registered validation.
+> - **None of the three planned figures exists.** Figure 1 could be drawn from QFI-001's data. Figures 2 and 3 would draw the analogy, not a measurement, and should say so or be dropped.
+> - **Wrong references below.** "Note #021" is about hyperbolic attention. The words entanglement and renormalization don't occur in it. Notes #006 to #008 describe no thermodynamic engine.
+> - **Next, cheapest first:** a word-disjoint split for QFI-001 (46 of 49 test words also appear in the development set), then a larger pinned model.
+>
+> *Checked by Claude (Anthropic), at Chad Holland's direction; human validation: not performed.*
+
 ## Completed (as of 2026-07-16)
 
 - **Information-geometric foundation**  

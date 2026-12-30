@@ -1,0 +1,19 @@
+== note 013, Theorems 2.2 and 3.1: the residual attention step as a Hamiltonian (symplectic) map ==
+  A symplectic map keeps volume. At a point that it leaves where it is, the determinant of its Jacobian is 1, for ANY symplectic form.
+  h = 0 is such a point here. There every token gets the mean, so the determinant is det(1 + V).
+  20 random heads, 4 tokens of width 6: determinant away from 1 by 0.000 to 0.000; formula and Jacobian agree to 0e+00
+  CHECK no head of the 20 keeps the volume: NO
+  Proposition 4.1 (LayerNorm as reduction): dividing an even number of dimensions by one scaling leaves an odd number, and a symplectic space has an even one.
+
+== note 012, the 'key property' under Theorem 4.1: S(i) is computed without reading the content of h(i) ==
+  change the content of token 2 by a vector of length 1: S(2) changes by 0.0000
+  CHECK S(i) reads the content of h(i): NO
+  Theorem 4.1 itself says 'a defect occurs if and only if ||S(i)|| > threshold' and defines a defect in no other way, so it is a definition.
+
+== note 014, Theorem 4.1: at a critical fixed point correlations fall off as a power of the distance ==
+  counterexample: tokens in a chain where each keeps 0.9 of the one before, passed through layers that change nothing
+  E|<h0, hd>|^2 at distance 4, 8, 16, 32: 0.250, 0.125, 0.062, 0.031
+  exponent of a power law, read off between neighbours: 1.0, 1.0, 1.0
+  CHECK no single exponent fits: it at least doubles from the first pair to the last: NO
+
+0 of 3 counterexamples work

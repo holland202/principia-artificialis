@@ -5,6 +5,14 @@
 **Author:** Chad Edward Holland, with Grok (xAI)
 **Builds on:** METHOD_SWAY.md, METHOD_SWAY_AMENDMENT_1.md, PROVENANCE.md
 
+> **Addition, 2026-12-29 (RECHECK-001, exploratory): "hold by construction" is too strong, and the printed claims could not fail.**
+> 1. The frozen records refuse a plain assignment. `object.__setattr__` in the same program changes a stored decision from ALLOW to REFUSE, and the store's append log stays the same. Fingerprints taken before the change do notice it. So the store guards against accidents. Against a program
+> that wants to change history it needs fingerprints that are kept somewhere else.
+> 2. The block "claimed numbers" at the end of `scripts/note063_reference.py` was ten lines of fixed text, and `history_immutable: True` was a fixed value too, set after the asserts. A number check that reads them found every claim whatever the experiment did. Since this addition the ten lines
+> print what the experiment returned, `history_immutable` compares the fingerprints at the end with those from before, and the script exits 1 if a value differs from the claim. The output is the same, byte for byte.
+>
+> [RECHECK-001](../docs/RECHECK-001_RESULTS.md), output in `results/recheck_001/run.txt`. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED. The original text is unchanged.*
+
 ## The claim
 
 There exists a mechanically checkable architectural boundary between

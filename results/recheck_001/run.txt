@@ -1,0 +1,41 @@
+== note 041: its demo prints the reverse of its own prediction line ==
+  as the note measures it: chain 1.38, star 2.34 (predicted: chain highest, star lowest)
+  CHECK the chain has the lower mean, against the prediction: yes
+  strongest link first, all links 0.9: chain 2.90, star 2.90
+  the two curves are equal at every threshold: True
+
+== note 042: neither path contains its answer, and the sign follows the numbering and the step size ==
+  as the note runs it, lowest curvature: right path -0.1691, wrong path 0.1189
+  last step, right path: weight on word 5 (meant 0.8) 0.0053, on word 0 0.4974
+  last step, wrong path: weight on word 10 (meant 0.9) 0.0042, on word 0 0.4979
+  CHECK neither answer is in its path: yes
+  CHECK the right path goes negative and the wrong one does not: yes
+  with both answers left standing: right path 0.6585 (weight on word 5 0.8000), wrong path -0.9367 (weight on word 10 0.9000)
+  the same two paths with the 50 words numbered in 1000 random orders: right path negative in 454, wrong path negative in 971
+  the same two paths cut into  15 steps: right  0.6585, wrong -0.9367
+  the same two paths cut into  29 steps: right  0.8292, wrong -0.3188
+  the same two paths cut into  57 steps: right  0.9146, wrong  0.0968
+  the same two paths cut into 113 steps: right  0.9573, wrong  0.3756
+
+== note 048: the 1/sqrt(a) law is a change of time units, and the yardstick is too fine for eta = 1 ==
+  seed 42, governor off: the note's 64 dimensions reach 0.001 at step 153, one signed distance at step 153
+  CHECK the 64 dimensions are one: yes
+  eta 1: a = 0.074274; 153/sqrt(a) = 561; first step under 0.001 with seed 42: none in 2245 steps; first closest approach, seeds 1 to 100: largest error 1.03%, within 15% in 100
+  eta 2: a = 0.005517; 153/sqrt(a) = 2060; first step under 0.001 with seed 42: 2075; first closest approach, seeds 1 to 100: largest error 1.19%, within 15% in 100
+  eta 4: a = 0.000030; 153/sqrt(a) = 27735; first step under 0.001 with seed 42: 27940; first closest approach, seeds 1 to 100: largest error 1.26%, within 15% in 100
+  CHECK as the note measures it, 048-b fails for one of the three: yes
+
+== note 051: the bounded fraction is the size of the set in the picture, not its connectedness ==
+  c = 0: bounded fraction 0.3054; the unit disk's share of the 3.2 x 3.2 picture is 0.3068
+  CHECK the fraction at c = 0 is not 'essentially 1': yes
+  right edge of M (0.25): c = 0.20: 0.2945, c = 0.25: 0.2847, c = 0.26: 0.0004, c = 0.30: 0.0000
+  left part of M (down to -2): c = -1.00: 0.1377, c = -1.25: 0.0638, c = -1.40: 0.0008, c = -1.50: 0.0000, c = -1.75: 0.0054, c = -2.00: 0.0000
+
+== note 063: what the store keeps from being changed, and what it does not ==
+  record.gate_decision = ...                 : refused
+  object.__setattr__(record, ...)            : the stored decision went from ALLOW to REFUSE
+  the store's own append log noticed it      : False
+  fingerprints taken before noticed it       : True
+  CHECK a stored decision was changed and the log is the same: yes
+
+7 of 7 checks came out as the additions say

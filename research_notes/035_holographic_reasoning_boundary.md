@@ -8,5 +8,7 @@
 
 The "surface" of reasoning (prompt tokens) holographically encodes the bulk (deep hidden states).
 
+*See also (added 2026-12-29): [[040_holographic_ads_cft_thought]] states nearly the same idea.*
+
 ---
 *Number collision: #035 is also claimed by [[note035_entropic_elasticity]]. Displayed, not resolved.*

@@ -4,13 +4,13 @@
 **Reference code:** `scripts/note056_reference.py`
 **Result scope:** DEVICE-VERIFIED on Samsung Galaxy S25 Ultra (Termux, aarch64), 2026-08-09. Bit-identical to the container run.
 **Credit:** Chad Edward Holland. Note #032 by Perplexity. Implementation and defect analysis with Claude (Anthropic).
-**Related:** [[032_curvature_of_reasoning]] · [[note054_kx_allocation]] · [[note055_kx_marginal_utility]]
+**Related:** [[note032_curvature_of_reasoning]] · [[note054_kx_allocation]] · [[note055_kx_marginal_utility]]
 
 ---
 
 ## What this is
 
-[[032_curvature_of_reasoning]] proposes reasoning curvature as a measurable
+[[note032_curvature_of_reasoning]] proposes reasoning curvature as a measurable
 quantity: a trajectory on a statistical manifold, straight where inference is
 efficient, curved where the model corrects itself. Its *definition* is right —
 κ(t) = √(g(a,a)) with a the covariant acceleration. Its Experiment 2 then
@@ -43,7 +43,7 @@ A trajectory with small-amplitude jitter scores **3.6× higher than one that
 deliberately meanders**. Because κ goes as 1/|v|², noise makes tiny erratic
 steps and those dominate the integral. Integrated curvature measures step-scale
 noise, not trajectory shape. That is a direct obstacle to hypotheses 1–4 of
-[[032_curvature_of_reasoning]], all of which assume K tracks reasoning quality.
+[[note032_curvature_of_reasoning]], all of which assume K tracks reasoning quality.
 
 ## The two defects, confirmed
 
@@ -114,7 +114,7 @@ properties — which is defect P2 stated positively.
 ## What this does not do
 
 It does not test whether curvature predicts accuracy, calibration, or
-hallucination. Those are hypotheses 1–4 of [[032_curvature_of_reasoning]] and
+hallucination. Those are hypotheses 1–4 of [[note032_curvature_of_reasoning]] and
 all four remain entirely unrun. What is settled here is narrower and prior:
 whether the proposed instrument can return zero when the answer is zero.
 
