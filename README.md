@@ -39,10 +39,10 @@ Principia Artificialis is an exploratory open AI research program focused on rep
 > with [WORKFLOW.md](WORKFLOW.md) and [CONTROLS.md](CONTROLS.md). It is on trial, not validated. The full label list is METHOD.md's
 > vocabulary map.
 
-**Number check (`python scripts/check_numbers.py`, 2026-12-29):** of 1149 measured numbers written in
-the notes' prose, **809 appear in their reference script's output**. The other 340 (121 of them in note 082) are listed line by line in
+**Number check (`python scripts/check_numbers.py`, 2026-12-29):** of 1185 measured numbers written in
+the notes' prose, **811 appear in their reference script's output**. The other 374 (121 of them in note 082) are listed line by line in
 [results/NUMBER_CHECK.md](results/NUMBER_CHECK.md). A number there is a lead, not a verdict: it may be a
-parameter, a number from another note, or a typed value that drifted from the code. *Earlier audit, 2026-09-30: 145 of 216.*
+parameter, a number from another note or from the program of a later addition, or a typed value that drifted from the code. *Earlier audit, 2026-09-30: 145 of 216.*
 
 ### 30-second demo: one note's reference script
 
@@ -97,7 +97,7 @@ flowchart LR
 ### Why this is not just a blog of ideas or a paper repo
 
 Each note's numbers are meant to be printed by a script anyone can run. A checker counts how often
-they are (809 of 1149 in the audit of 2026-12-29, 145 of 216 in that of 2026-09-30). Failed predictions stay in the record. Where a note is only an analogy,
+they are (811 of 1185 in the audit of 2026-12-29, 145 of 216 in that of 2026-09-30). Failed predictions stay in the record. Where a note is only an analogy,
 it says `Speculative`.
 <!-- /30s-demo -->
 

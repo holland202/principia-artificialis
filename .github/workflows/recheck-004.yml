@@ -1,0 +1,28 @@
+name: RECHECK-004
+# docs/RECHECK-004_RESULTS.md: formulas and readings in the whitepapers against plain mathematics
+on:
+  pull_request:
+    paths: ['whitepapers/**', 'experiments/recheck_004/**', 'results/recheck_004/**', '.github/workflows/recheck-004.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install numpy
+      - name: the formulas still fail and the corrections still hold
+        run: |
+          python experiments/recheck_004/recheck.py > run.txt
+          diff -u results/recheck_004/run.txt run.txt
+      - name: with planted faults it must exit 1, with its own output and nothing on stderr
+        run: |
+          rc=0
+          python experiments/recheck_004/recheck.py --sabotage > sabotage.txt 2> err.txt || rc=$?
+          test "$rc" -eq 1
+          test ! -s err.txt
+          diff -u results/recheck_004/sabotage.txt sabotage.txt

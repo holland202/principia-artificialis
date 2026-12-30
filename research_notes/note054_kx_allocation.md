@@ -119,6 +119,8 @@ distinguished by anything in this note. [[note055_kx_marginal_utility]]
 reframes the target from required radius to marginal utility per unit cost and
 does not close this either.
 
+> **Addition, 2026-12-29 ([OPEN-ANSWERS-001](../docs/OPEN-ANSWERS-001_RESULTS.md), exploratory).** P4 was tried with exact transport. The answer depends on the walk behind the curvature, which this note does not fix. **With a walk that stays put half of the time Ollivier-Ricci beats uniform here,** by +0.1800, when the hops go where the curvature is *low*. Its means on grid, tree and cliques (+0.02, +0.11, +0.43) then run against the needed 3, 2 and 1 hops. Forman loses both ways on the same signals (−1.2443 and −3.1272), and so does Ollivier-Ricci with a walk that never stays put (−1.3091 and −0.5120). So a degree proxy failed, and curvature did not fail altogether. The gain is modest: on 24 other graphs of the kind the rule wins in 17 (median +0.1108), and with shuffled needs it is gone. Forman's values do hold the answer, only not in order. A table of the needed radius per value, learned on half of the nodes and spent under the same budget, gains +0.9294 on the other half (Ollivier-Ricci +0.8387, plain degree +0.6391). Whoever registers P4 has to fix the walk and the direction first. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ## Reproduce
 
 ```bash

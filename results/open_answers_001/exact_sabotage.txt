@@ -1,0 +1,25 @@
+note 062, on the stored outputs: reading both ends of a range adds 10 numbers, in note 067; 0 of them found
+  => 062 P11, both ends of a range add only numbers that are found: REFUTED
+note 064, 100 new seeds; 99 changes reach the probe
+  after the drift, where the change does harm: 100 fresh cases stop 0 of 99, 5 fresh cases stop 0
+  without a drift, where the change is good: 100 cases block 0 of 99, 200 cases block 0
+  => 064 D2, 100 fresh cases stop the harmful change in at least 90%: REFUTED
+note 065, 100 new seeds
+  harmful changes: visible audit (R3v) 91, committed reports (R3c) 0
+  share of the reports that a witness saw, and harmful changes: 0%: 91, 10%: 58, 20%: 31, 50%: 2, 80%: 1, 100%: 0
+  => 065 D1, without a witness the commitment is as weak as R3v: REFUTED
+  (true by construction: a source that may revise everything is R3v. The rates in between are the news)
+  half a witness on 400 more seeds: 18 harmful changes
+  honest sources, wrong in 2, 20 and 35%: wrong labels, majority 10.45%, Dawid-Skene 10.58%, better in 31 and worse in 35 of 100; trust 0.80 0.80 0.80
+  => 065 D2, Dawid-Skene beats majority when honest sources differ: REFUTED
+  two sources share a hidden fault: wrong labels, majority 10.63%, Dawid-Skene 11.60%, better in 0 and worse in 89 of 100; trust 0.95 0.95 0.89
+note 067, exact sums
+  evaluator catches 90%, 1% false alarms, true rate 0.005: composed bound misses 0.00%, simple bound 54.86%, median of the composed bound 0.0109
+  evaluator catches 90%, 1% false alarms, true rate 0.04: composed bound misses 91.95%, simple bound 100.00%, median of the composed bound 0.0273
+  => 067 D1, both bounds still cover with 1% false alarms: REFUTED
+  canaries caught at 0.95, real cases at 0.6, true rate 0.04: the composed bound misses 0.14% (promised: 5%)
+  with 20, 100 and 500 canaries: 0.14%, 0.44%, 0.92%. More canaries make it worse
+  real cases caught at 0.70 and 0.65: 0.03%, 0.06%
+  => 067 D2, canaries that are easier than real cases break the bound: REFUTED
+
+0 of 6 outcomes as recorded

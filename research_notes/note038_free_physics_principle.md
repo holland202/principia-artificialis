@@ -95,6 +95,8 @@ improve this note (that is what add-only means).
   differ only in the scarce-data regime (weak evidence for this already
   in F12 vs F14; not yet a controlled comparison).
 
+> **Addition, 2026-12-29 ([OPEN-ANSWERS-001](../docs/OPEN-ANSWERS-001_RESULTS.md), exploratory).** All three were tried. **P4 held:** with the truth 0.1, 0.2 and 0.4 outside the simplex, the constraint starts to hurt at about 72, 31 and 17 samples. **P5 is refuted as written:** the benefit falls like 1/n for a flat constraint, or a truth on its border (slopes −1.00 to −1.01). For a solid constraint with the truth inside, it is gone after some thousand samples. The violations go with it (94%, 5%, 0% of the draws), so the dissociation of P3 belongs to constraints like "the sum is exactly 1", which every noisy estimate breaks. **P6 holds for this note's independent inputs** (error ratio 1.000 at n = 10240) **and fails in general:** with neighbouring inputs correlated 0.9 and a truth on an edge, projecting at every step keeps an error about 17% lower (ratio 0.822 at n = 1280, 0.835 at n = 10240). *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 *Vincit omnia veritas — and constraints are truth you get to use before
 you've paid for it.*
 

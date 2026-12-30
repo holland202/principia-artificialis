@@ -108,6 +108,8 @@ gap against it. If the gap closes, P1 failed against a bad reference. If it
 holds, the mass-weighting diagnosis above is the whole story. Nothing in this
 note distinguishes those two, and it should not pretend to.
 
+> **Addition, 2026-12-29 ([OPEN-ANSWERS-001](../docs/OPEN-ANSWERS-001_RESULTS.md), exploratory).** P4 was tried. In the Klein disk every border is a straight line, so the graph can be found exactly. It has 45 edges. The grid finds 46: it misses one and invents two. **The gap holds:** 0.0646 to the exact graph, 0.0617 to the grid. So the relaxation is the cause, as diagnosed above. With a finer grid and smaller tau the soft score goes to 0.9508, the share when every border counts by its length and by how fast the distances change across it. It never goes to the count of edges (0.8667). Over 100 other sets of points the gap is above 0.05 in 83. The exact score also drops twice while the clusters move apart, so that is not the grid's doing. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ## Reproduce
 
 ```bash
