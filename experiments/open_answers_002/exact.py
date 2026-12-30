@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""OPEN-ANSWERS-002, part 1: note 038 on compression distance (its experiment) and note 047 (Q4, Q5).
+"""OPEN-ANSWERS-002, part 1: notes 038 (compression distance, its experiment), 047 (Q4, Q5), 048 (048-a) and 059 (P12).
 
-The compression distances use stored answers of FER-002 (one small model, 656 finished answers). Note 047 is computed
-exactly, no random draws. Standard library and NumPy.
+The compression distances use stored answers of FER-002 (one small model, 656 finished answers). The other
+three are computed exactly, no random draws. Standard library and NumPy.
     python experiments/open_answers_002/exact.py [--sabotage]
 """
 import bz2
@@ -111,8 +111,47 @@ def note047_q5():
     check('047 Q5, the coded cell keeps a state better under weak noise', .05 < a < .2 and fail(.01) < .01 / 5 and not SAB, 'HELD'); check('047 Q5, a correction as noisy as the waiting takes more than half of the break-even point away', b < a / 2, 'HELD')
 
 
+# ---------------------------------------------------------------- note 059 P12 and note 048-a
+def splits(n, k, big=None):
+    """every way to put n sites, k of them killed, into functions: tuples of (sites, killed), largest first"""
+    if n == 0: yield (); return
+    for s in range(n, 0, -1):
+        for q in range(min(s, k), -1, -1):
+            if (big is None or (s, q) <= big) and k - q <= n - s: yield from (((s, q),) + r for r in splits(n - s, k - q, (s, q)))
+
+
+def spread(fs):
+    """exact 95% percentile interval of the score when whole functions are drawn again with replacement"""
+    m = len(fs); w = {}
+    def go(i, left, n, k, p):
+        if i == m - 1: n, k = n + left * fs[i][0], k + left * fs[i][1]; w[k / n] = w.get(k / n, 0) + p / math.factorial(left); return
+        for c in range(left + 1): go(i + 1, left - c, n + c * fs[i][0], k + c * fs[i][1], p / math.factorial(c))
+    go(0, m, 0, 0, math.factorial(m) / m ** m); v = sorted(w); c = np.cumsum([w[x] for x in v]); return v[int(np.searchsorted(c, .025 - 1e-12))], v[int(np.searchsorted(c, .975 - 1e-12))]
+
+
+def note059():
+    one = spread(((1, 0),)) if not SAB else (0, .975); before = {spread(f) for f in splits(7, 0)}; every = list(splits(7, 2)); apart = [f for f in every if spread(f)[0] > max(hi for _, hi in before)]
+    print('\nnote 059 P12: whole functions are drawn again. The table by function is not stored, so every possible one is tried'); print(f'  0 of 1 killed: interval {one[0]:.1%} to {one[1]:.1%}, where Clopper-Pearson gives 0.0% to 97.5%. 0 of 7 killed: {" ".join(f"{a:.1%} to {b:.1%}" for a, b in before)} for all {len(list(splits(7, 0)))} ways')
+    print(f'  2 of 7 killed: {len(every)} ways; the interval lies apart from that of 0 of 7 in {len(apart)}: ' + '; '.join(' '.join(f'{q}/{s}' for s, q in f) for f in apart))
+    check('059 P12, no verdict changes (P9: 0 of 1 still spans more than 90%)', one[1] - one[0] > .9, 'REFUTED')
+
+
+def note048a():
+    r = np.random.default_rng(42); truth = r.normal(0, 1, 64); truth /= np.linalg.norm(truth); start = float(np.linalg.norm(np.random.default_rng(42).normal(0, .5, 64) - truth))
+    def closest(a):
+        x, p, s = start, 0.0, 0
+        while True:
+            f = -(x + .4 * math.pi * math.cos(4 * math.pi * abs(x)) * math.copysign(1, x)) * a; h = p + .005 * f; y = x + .01 * h; p = h + .005 * f; s += 1
+            if y * x <= 0 or abs(y) > abs(x): return s - 1 if abs(y) < abs(x) or y * x > 0 else s
+            x = y
+    gov = lambda T, T0: math.exp(-2 * max(0, T - T0)); n = {T0: closest(gov(41.1, T0)) for T0 in (38.5, 40.5, 41.1)}
+    if SAB: n[40.5] = n[38.5]
+    print('\nnote 048-a: steps to the first closest approach at the mean temperature of 41.1 degrees, by threshold: ' + ', '.join(f'{k} degrees {v}' for k, v in n.items())); print(f'  the phone read 40.5 at rest and stopped at step 253, so with that threshold it would {"have arrived" if n[40.5] < 253 else "still have stopped first"}')
+    check('048-a, a threshold at the idle temperature brings the steps back under twice 153', n[40.5] < 306, 'HELD')
+
+
 if __name__ == '__main__':
-    note038(); note047_q4(); note047_q5(); bad = [n for n, o, r in RES if o != r]
+    note038(); note047_q4(); note047_q5(); note059(); note048a(); bad = [n for n, o, r in RES if o != r]
     print(f'\n{len(RES) - len(bad)} of {len(RES)} outcomes as recorded')
     if SAB: sys.exit(1 if len(bad) == len(RES) else 2)  # 1: every planted fault turned its answer; 2: one was missed
     sys.exit(1 if bad else 0)

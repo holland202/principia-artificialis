@@ -28,4 +28,13 @@ note 047 Q5: the five-qubit code as a memory cell; each round every qubit takes 
   => 047 Q5, the coded cell keeps a state better under weak noise: REFUTED
   => 047 Q5, a correction as noisy as the waiting takes more than half of the break-even point away: REFUTED
 
-0 of 8 outcomes as recorded
+note 059 P12: whole functions are drawn again. The table by function is not stored, so every possible one is tried
+  0 of 1 killed: interval 0.0% to 97.5%, where Clopper-Pearson gives 0.0% to 97.5%. 0 of 7 killed: 0.0% to 0.0% for all 15 ways
+  2 of 7 killed: 47 ways; the interval lies apart from that of 0 of 7 in 4: 2/7; 1/6 1/1; 1/5 1/2; 1/4 1/3
+  => 059 P12, no verdict changes (P9: 0 of 1 still spans more than 90%): HELD
+
+note 048-a: steps to the first closest approach at the mean temperature of 41.1 degrees, by threshold: 38.5 degrees 2075, 40.5 degrees 2075, 41.1 degrees 153
+  the phone read 40.5 at rest and stopped at step 253, so with that threshold it would still have stopped first
+  => 048-a, a threshold at the idle temperature brings the steps back under twice 153: REFUTED
+
+0 of 10 outcomes as recorded

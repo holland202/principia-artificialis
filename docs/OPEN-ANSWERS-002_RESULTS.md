@@ -1,8 +1,8 @@
-# OPEN-ANSWERS-002: compression distance, forgetting, and a code as a memory cell
+# OPEN-ANSWERS-002: compression distance, forgetting, a code as a memory cell, and a cut approval
 
-**Status: EXPLORATORY, SELF-TESTED. Not registered.** 2026-12-29. Scripts and outputs: [exact.py](../experiments/open_answers_002/exact.py) ([output](../results/open_answers_002/exact.txt)), [nets.py](../experiments/open_answers_002/nets.py) ([output](../results/open_answers_002/nets.txt)).
+**Status: EXPLORATORY, SELF-TESTED. Not registered.** 2026-12-29. Scripts and outputs: [exact.py](../experiments/open_answers_002/exact.py) ([output](../results/open_answers_002/exact.txt)), [nets.py](../experiments/open_answers_002/nets.py) ([output](../results/open_answers_002/nets.txt)), [library.py](../experiments/open_answers_002/library.py) ([output](../results/open_answers_002/library.txt)).
 
-This goes on where [OPEN-ANSWERS-001](OPEN-ANSWERS-001_RESULTS.md) stopped. Guesses were written down before each program. Unlike there, each question was tried with one program only.
+This goes on where [OPEN-ANSWERS-001](OPEN-ANSWERS-001_RESULTS.md) stopped. Guesses were written down before each program. For 048-a, 059 and 088 they came out as expected. Unlike there, each question was tried with one program only.
 
 ## My guesses that failed
 
@@ -24,6 +24,9 @@ This goes on where [OPEN-ANSWERS-001](OPEN-ANSWERS-001_RESULTS.md) stopped. Gues
 | 045 U6 | does forgetting redundant knowledge break more of the rest? | **REFUTED as a strong effect**: +0.226 over 120 networks, and none inside a way of training (−0.08, −0.01, −0.24) |
 | [047](../research_notes/note047_cloister_and_chorus.md) Q4 | is a store most vulnerable at middling fragment information? | **REFUTED for two classical families**, as long as fewer than half of the carriers are lost or seen. The risk is then lowest in the middle. Above half it turns round |
 | 047 Q5 | does the five-qubit code keep a state better than a bare qubit? | **HELD** below an error chance of 0.1376 for each qubit and round. After 100 rounds at 0.01 the cell keeps 0.908 against 0.446. If the correction adds the same noise once more, the limit falls to 0.0297 |
+| [048](../research_notes/note048_the_governor_is_the_dynamics.md) 048-a | does a threshold at the idle temperature bring the steps back to the order of 153? | **HELD** by the note's own formula: 280 steps at 41.1 °C instead of 2075. The phone stopped at step 253, so that run would still not have arrived |
+| [059](../research_notes/note059_mutation_score_denominator.md) P12 | do the verdicts stay when whole functions are drawn again? | **REFUTED, whatever the missing data are.** Where nothing was killed the new interval has no width, so P9 changes. P11's overlap breaks in 4 of 47 possible tables |
+| [088](../research_notes/note088_every_decision_names_its_reason.md), last test of K6 | does the examiner notice when an approval is cut off the log after decisions were made under it? | **HELD: it does.** The 100 decisions under the cut approval are called TAMPERED, the other 480 stay RECONSTRUCTED. It does not notice when those decisions are cut off too, or rewritten under the older rule. For that the library has `approve.py history` (K7), which was not run again here |
 
 ## What to make of 038
 
@@ -31,8 +34,8 @@ The good result is real in the sense that it survives other problems, other comp
 
 ## Controls
 
-With `--sabotage` every question gets one planted fault, for example random distances, an answer that leaks into the distances, or weight decay that does nothing. All answers then turn (0 of 8 and 0 of 4 as recorded) and the scripts exit 1. With shuffled labels the compression distance gives 0.498 and 0.501, as a coin does. The code table is checked too: 16 syndromes, every single-qubit error corrected, the three logical errors equally likely.
+With `--sabotage` every question gets one planted fault, for example random distances, an answer that leaks into the distances, weight decay that does nothing, or a cut that is undone. All answers then turn (0 of 10, 0 of 4 and 0 of 6 as recorded) and the scripts exit 1. With shuffled labels the compression distance gives 0.498 and 0.501, as a coin does. The code table is checked too: 16 syndromes, every single-qubit error corrected, the three logical errors equally likely.
 
-**What this does not say.** 038 rests on 656 stored answers of one small model. 039 and 045 are networks with 20 hidden units and four inputs, and in fragments of 5 units their redundancy is close to its ceiling of 1 bit. The bars of +0.4 and 0.75 are ours. 047 Q4 was computed for classical shares and noisy copies, not for quantum codes, and "risk" is our sum of bits lost and bits leaked at equal rates. 047 Q5 is the code alone with perfect timing, not a pipeline with a language model around it. NOT RUN: 039 D6, 045 U5, 047 Q6, which need larger models.
+**What this does not say.** 038 rests on 656 stored answers of one small model. 039 and 045 are networks with 20 hidden units and four inputs, and in fragments of 5 units their redundancy is close to its ceiling of 1 bit. The bars of +0.4 and 0.75 are ours. 047 Q4 was computed for classical shares and noisy copies, not for quantum codes, and "risk" is our sum of bits lost and bits leaked at equal rates. 047 Q5 is the code alone with perfect timing, not a pipeline with a language model around it. 048-a is arithmetic on the note's own model, not a run on a phone. 088 uses a second policy that was built for the test, on a temporary copy. Nobody approved it, and the library itself was not touched. NOT RUN: 039 D6, 045 U5, 047 Q6, which need larger models.
 
 **Provenance (M13).** Claude Duet (Anthropic) at Chad Edward Holland's direction → human validation: not performed → human responsibility: Chad Edward Holland. Review level: direction only.

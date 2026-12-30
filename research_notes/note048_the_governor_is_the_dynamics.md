@@ -19,6 +19,8 @@
 > **048-b** (η = 1, 2, 4 within ±15%): with seed 42 and the note's 0.001, η = 2 lands at step 2075 (153/√a = 2060) and η = 4 at 27940 (27735). For η = 1 the motion never comes that close in 2245 steps, four times the predicted 561. Measured by the first closest approach, the
 > law holds for all three and all of seeds 1 to 100, with an error of at most 1.26%. [RECHECK-001](../docs/RECHECK-001_RESULTS.md), output in `results/recheck_001/run.txt`. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED. The original text is unchanged.*
 
+> **Fourth addition, 2026-12-29 ([OPEN-ANSWERS-002](../docs/OPEN-ANSWERS-002_RESULTS.md), exploratory): 048-a holds, by the note's own formula.** With the threshold at the idle reading of 40.5 °C the first closest approach comes at step 280 instead of 2075, for the mean temperature of 41.1 °C. That is under twice 153. With the threshold at 41.1 °C it is 153 again, because the governor is then off. It would not have saved the run on the phone, which stopped at step 253. No device was used. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ## Claim
 On real mobile hardware, a thermodynamic governor of the form a(T) = exp(−η(T − T₀))
 is not a safety edge-case around the epistemic dynamics — it **is** the dynamics.

@@ -1,8 +1,8 @@
 name: OPEN-ANSWERS-002
-# docs/OPEN-ANSWERS-002_RESULTS.md: open questions of notes 038 (compression distance), 039, 045 and 047
+# docs/OPEN-ANSWERS-002_RESULTS.md: open questions of notes 038 (compression distance), 039, 045, 047, 048, 059 and 088
 on:
   pull_request:
-    paths: ['experiments/open_answers_002/**', 'experiments/open_answers_001/nets.py', 'results/open_answers_002/**', 'results/fer_002/**', '.github/workflows/open-answers-002.yml']
+    paths: ['experiments/open_answers_002/**', 'experiments/open_answers_001/nets.py', 'results/open_answers_002/**', 'results/fer_002/**', 'library/*.py', 'library/*.json*', '.github/workflows/open-answers-002.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [exact, nets]
+        part: [exact, nets, library]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
