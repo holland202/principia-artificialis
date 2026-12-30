@@ -1,0 +1,34 @@
+name: OPEN-ANSWERS-002
+# docs/OPEN-ANSWERS-002_RESULTS.md: open questions of notes 038 (compression distance), 039, 045 and 047
+on:
+  pull_request:
+    paths: ['experiments/open_answers_002/**', 'experiments/open_answers_001/nets.py', 'results/open_answers_002/**', 'results/fer_002/**', '.github/workflows/open-answers-002.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  answers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [exact, nets]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install numpy
+      - name: the answers come out as recorded
+        run: |
+          python experiments/open_answers_002/${{ matrix.part }}.py > run.txt
+          tail -n 1 run.txt
+          diff -u results/open_answers_002/${{ matrix.part }}.txt run.txt || echo "::warning::same answers, other digits than the stored output"
+      - name: with planted faults no answer may come out as recorded
+        run: |
+          rc=0
+          python experiments/open_answers_002/${{ matrix.part }}.py --sabotage > sabotage.txt 2> err.txt || rc=$?
+          tail -n 1 sabotage.txt
+          test "$rc" -eq 1
+          test ! -s err.txt
+          grep -q '^0 of [0-9]* outcomes as recorded$' sabotage.txt

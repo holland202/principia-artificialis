@@ -1,0 +1,20 @@
+note 039 D5: 40 seeds per arm; accuracy plain 0.9966, dropout 0.4 0.9967, weight decay 0.001 0.9958, weight decay 0.003 0.9949, weight decay 0.01 0.9928
+  redundancy in fragments of 5 units, same order: 0.9480 0.9480 0.9480 0.9480 0.9480
+    less plain: dropout +0.0000 [+0.0000, +0.0000]; weight decay +0.0000 [+0.0000, +0.0000], +0.0000 [+0.0000, +0.0000], +0.0000 [+0.0000, +0.0000]
+  redundancy in fragments of 2 units, same order: 0.7554 0.7554 0.7554 0.7554 0.7554
+    less plain: dropout +0.0000 [+0.0000, +0.0000]; weight decay +0.0000 [+0.0000, +0.0000], +0.0000 [+0.0000, +0.0000], +0.0000 [+0.0000, +0.0000]
+  => 039 D5, dropout raises the redundancy: REFUTED
+  => 039 D5, weight decay raises it by less than half as much, at every strength: HELD
+
+note 045 U4: 60 networks with 60 examples each, 4 of them wrongly labelled; one wrong label is learned, then forgotten by gradient ascent
+  wrong labels learned: sparse 0.79, plain 1.00, dropout 0.60; 57 networks learned at least one
+  steps to forget it 1 to 782; correlation with the redundancy of the task +0.951, with how sure the network was of that example +0.255; accuracy on fresh cases 0.893 before, 0.904 after
+  the redundancy of the task inside one way of training: sparse -0.14 (of 19) plain +0.06 (of 20) dropout -0.04 (of 18)
+  => 045 U4, redundancy of the task tells how hard one example is to forget (at least +0.4): HELD
+
+note 045 U6: 120 networks that answer two questions; the first is forgotten (accuracy under 0.6), the second should stay. Accuracy at the start at least 0.990
+  accuracy lost on the second: sparse 0.672 (redundancy 0.67, steps 289), plain 0.897 (redundancy 0.90, steps 314), dropout 0.930 (redundancy 0.93, steps 312)
+  correlation of that loss with the redundancy of the forgotten answer +1.000, inside one way of training +1.00 +1.00 +1.00; with the steps taken +0.210; with how far both answers share units +0.486
+  => 045 U6, forgetting the more redundant knowledge breaks more of the rest (at least +0.4): HELD
+
+0 of 4 outcomes as recorded

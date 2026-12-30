@@ -42,6 +42,8 @@ Not established. A weaker, true statement: *at 20 neurons on a 1-bit task, redun
 
 > **Addition, 2026-12-29 ([OPEN-ANSWERS-001](../docs/OPEN-ANSWERS-001_RESULTS.md), exploratory).** U1 was tried again with 60 networks, 20 for each way of training, and **is refuted again**: redundancy goes with the steps to forget at +0.587, under the bar of +0.7. The mean size of the output does nearly as well (+0.553). Inside one way of training redundancy gives +0.45, +0.21 and −0.00, so most of the link is that dropout networks forget later than sparse ones. U4 to U6 are unrun. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
 
+> **Second addition, 2026-12-29 ([OPEN-ANSWERS-002](../docs/OPEN-ANSWERS-002_RESULTS.md), exploratory).** **U4,** forgetting one example: 60 networks learned some wrong labels and then had to forget one. Redundancy of the task does not tell how long that takes (+0.255, and −0.14, +0.06 and −0.04 inside each way of training). How sure the network was of that example does (+0.951). **U6,** what forgetting breaks: 120 networks learned two answers and forgot one. The more redundant the forgotten answer, the slightly more accuracy the other one loses (+0.226), but the loss is small (2 to 3 points) and the link is gone inside each way of training. So the predicted strong effect is refuted at this size. U5 rested on U1, which failed. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 *Reference code: `scripts/note045_reference.py` — prints every number above, including both failures.*
 
 ---

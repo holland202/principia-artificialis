@@ -1,0 +1,32 @@
+note 038 (compression distance): 463 finished answers of one small model, and 193 to other problems
+  easy (at most 2 calculations) 183, hard (5 or more) 67; among the other problems 70 and 31
+  distance across less distance within +0.0152; labels shuffled: p = 0.0005; shuffled only among answers of like length (mean +0.0057): p = 0.0005
+  => 038 experiment as written, like difficulty is closer (p < 0.01): HELD
+  => 038 with length held fixed, still closer (p < 0.05): HELD
+  hard against easy, chance that the pair is put in order: compression distance 0.861 (labels shuffled 0.498), on the other problems 0.857
+    length 0.669 and 0.724; count of numbers 0.793 and 0.835; unsureness of the model 0.517 and 0.558; best of five geometric measures 0.713 and 0.776
+  wrong against right, chance that the pair is put in order: compression distance 0.666 (labels shuffled 0.501), on the other problems 0.632
+    length 0.612 and 0.636; count of numbers 0.629 and 0.633; unsureness of the model 0.726 and 0.636; best of five geometric measures 0.729 and 0.658
+  other compressors, hard against easy on the other problems: zlib 0.857, bz2 0.852, lzma 0.846
+  => 038 on problems it has not seen, hard against easy at least 0.75: HELD
+  => 038, for difficulty the text does as well as the geometry (both sets): HELD
+  => 038, for wrong against right the text does as well as the geometry (both sets): REFUTED
+
+note 047 Q4: each of n carriers is lost with chance r, and each is seen by a stranger with chance r. Risk = bits lost + bits leaked
+  any k of 5 tell all, r = 0.1: 0.410 0.082 0.017 0.082 0.410 for k = 1 to 5
+  any k of 5 tell all, r = 0.3: 0.834 0.503 0.326 0.503 0.834 for k = 1 to 5
+  any k of 5 tell all, r = 0.5: 1.000 1.000 1.000 1.000 1.000 for k = 1 to 5
+  any k of 5 tell all, r = 0.7: 1.166 1.497 1.674 1.497 1.166 for k = 1 to 5
+  loss alone is worst at k = n, leak alone at k = 1. At r = 0.5 every k has the same risk
+  5 noisy copies, r = 0.1: 0.410 0.321 0.299 0.405 0.645 0.892 0.972 1.000 for error chance 0 0.05 0.1 0.2 0.3 0.4 0.45 0.5
+  5 noisy copies, r = 0.3: 0.834 0.733 0.691 0.713 0.824 0.946 0.986 1.000 for error chance 0 0.05 0.1 0.2 0.3 0.4 0.45 0.5
+  => 047 Q4, risk is highest at middling fragment information: REFUTED
+
+note 047 Q5: the five-qubit code as a memory cell; each round every qubit takes a random error with chance p, then one correction
+  chance of a wrong cell after one round, bare against coded: p = 0.01: 0.0100 0.0010, p = 0.05: 0.0500 0.0223, p = 0.1: 0.1000 0.0795, p = 0.2: 0.2000 0.2491
+  kept after 100 rounds, bare against coded: p = 0.001: 0.906 0.999, p = 0.01: 0.446 0.908, p = 0.05: 0.251 0.286
+  the code helps below p = 0.1376. If the correction itself adds the same noise once more, below p = 0.0297
+  => 047 Q5, the coded cell keeps a state better under weak noise: HELD
+  => 047 Q5, a correction as noisy as the waiting takes more than half of the break-even point away: HELD
+
+8 of 8 outcomes as recorded
