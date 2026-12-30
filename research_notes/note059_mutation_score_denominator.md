@@ -421,6 +421,8 @@ P1–P8 are claimed above; these continue the series.
   no verdict above changes, because correlation widens intervals and every
   current verdict is an overlap.
 
+> **Addition, 2026-12-29 ([OPEN-ANSWERS-002](../docs/OPEN-ANSWERS-002_RESULTS.md), exploratory). P12 is REFUTED, and its reason is wrong.** The kills by function are not stored in this repository, so every possible table was tried. Drawing whole functions again does not always widen an interval: where nothing was killed every draw gives zero, and the interval has no width at all. So 0 of 1 goes from [0.00%, 97.50%] to [0%, 0%], and P9 ("spans more than 90%") changes. P11's overlap survives in 43 of the 47 ways to spread 2 kills over 7 sites. It breaks in the other 4, where every function holds a kill. For counts this small the bootstrap is the wrong tool, and the Clopper-Pearson intervals above are the ones to keep. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ### Anti-vacuity control
 
 Four gates, all of which can fail, proven by `--sabotage-a4` — which collapses

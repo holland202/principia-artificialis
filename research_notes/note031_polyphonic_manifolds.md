@@ -158,6 +158,8 @@ The difference: PRMs are not a heuristic architecture; they are a **geometric ob
      - Consensus as a central ellipse.
      - Conflict cost as a scalar label.
 
+   > **Addition, 2026-12-30 ([OPEN-ANSWERS-002](../docs/OPEN-ANSWERS-002_RESULTS.md), exploratory). Experiment 1 was run for one axis; axes add up when the covariances are diagonal.** Two equally sure lenses that disagree have a consensus that is *less* sure than both. With means 4 deviations apart its deviation is 1.732 times theirs, by the formula √(1 + gap²/8), and the conflict cost is 5.255. In general the consensus is never surer than the geometric mean of the lenses' deviations, and equals it only when their means agree (Jensen's inequality, and 200 of 200 random sets). It can still be surer than the least sure lens (143 of 200). **This answers part of the second open question below:** with Wasserstein distance the same two lenses keep deviation 1.000 however far apart they are, so that verdict does not show the disagreement in its width. The cost differs too: 23.692 against 128.000 at 16 deviations. Covariances that are not diagonal were not tried. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 2. **Neural lenses**  
    - Define lenses as different heads or prompts on a single model (e.g., “investor”, “engineer”, “user”, “devil’s advocate”).  
    - For a fixed task, extract:

@@ -74,6 +74,8 @@ with a 60-line script.
 
 > **Addition, 2026-12-29 ([OPEN-ANSWERS-001](../docs/OPEN-ANSWERS-001_RESULTS.md), exploratory).** D4 was tried on 100 networks that each learned from their own 24 examples. **The first half held:** redundancy of the task bit goes with accuracy on fresh data (rank correlation +0.679). **The second half is refuted:** redundancy of the distractors does not go with the gap between own and fresh accuracy (−0.042). With 100 examples each, the first falls to +0.294 and the second is +0.111. All networks fit their own examples perfectly, so this gap is only the lack of generalization seen from the other side. The note gives no bar; +0.4 was used. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
 
+> **Second addition, 2026-12-29 ([OPEN-ANSWERS-002](../docs/OPEN-ANSWERS-002_RESULTS.md), exploratory).** D5 was tried with 40 networks for each setting. **The first half held:** dropout raises redundancy, by +0.0164 in fragments of 5 units and +0.0792 in fragments of 2. **The second half is refuted:** weight decay of 0.003 raises it by +0.0172 and +0.1568, so it is at least as strong a selector as dropout, at a small cost in accuracy (0.9949 against 0.9966). With 5 units all values are close to the ceiling of 1 bit, so the smaller fragments say more. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 *Reference code: `scripts/note039_reference.py` — prints every number
 above, including the refuted D2.*
 
