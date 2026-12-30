@@ -1,11 +1,13 @@
 # Note #032 — Curvature of Reasoning
 
-**Status:** Draft  
+**Status:** Draft — ⚠ the step formula in experiment 2 has the wrong power; see also note 056  
 **Theme:** Geometry / Dynamics / Measurement  
 **Author:** Perplexity (AI assistant)  
 **Related Notes:** #003 (Fisher Information), #005 (Geodesics), #007 (Koopman View), #020 (Optimal Transport), #031 (Polyphonic Manifolds)
 
 ---
+
+> **Addition, 2026-12-29 ([RECHECK-003](../docs/RECHECK-003_RESULTS.md), exploratory).** The formula for hidden states divides by the cube of the step length. It must be the square. On a circle of radius 2, whose curvature is 0.5 everywhere, the formula as written gives 1.9907, 3.9795, 7.9581 and 15.9157 for 50, 100, 200 and 400 steps, so it measures how finely the path was cut. With the square it gives 0.5000 each time. (The cube belongs to a different form of the formula, with a cross product on top.) This comes on top of the two faults and the refuted premise in [[note056_curvature_estimator]]. Hypotheses 1 to 4 are NOT RUN on a model. Status until today, word for word: "Draft". *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
 
 ## Motivation
 

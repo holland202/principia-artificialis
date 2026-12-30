@@ -1,0 +1,39 @@
+name: RECHECK-003
+# docs/RECHECK-003_RESULTS.md: claims in the oldest notes against plain mathematics, and damaged formulas in any document
+on:
+  pull_request:
+    paths: ['**.md', 'experiments/recheck_003/**', 'results/recheck_003/**', 'scripts/check_formulas.py', '.github/workflows/recheck-003.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install numpy
+      - name: the claims still fail and the corrections still hold
+        run: |
+          python experiments/recheck_003/recheck.py > run.txt
+          diff -u results/recheck_003/run.txt run.txt
+      - name: with planted faults it must exit 1, with its own output and nothing on stderr
+        run: |
+          rc=0
+          python experiments/recheck_003/recheck.py --sabotage > sabotage.txt 2> err.txt || rc=$?
+          test "$rc" -eq 1
+          test ! -s err.txt
+          diff -u results/recheck_003/sabotage.txt sabotage.txt
+      - name: no document has a damaged formula or an open code box
+        run: python scripts/check_formulas.py
+      - name: warn when NOTES_INDEX.md is behind the notes
+        run: |
+          python scripts/make_index.py
+          git diff --exit-code --stat -I'Auto-generated' -- NOTES_INDEX.md || echo "::warning::NOTES_INDEX.md is out of date: run python scripts/make_index.py"
+      - name: the damage check finds each planted fault
+        run: |
+          rc=0
+          python scripts/check_formulas.py --sabotage || rc=$?
+          test "$rc" -eq 1

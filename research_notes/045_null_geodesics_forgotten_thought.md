@@ -1,8 +1,10 @@
 # Research Note #045: Null Geodesics of Forgotten Thought — Event Horizons in the Mind
 
-**Status:** Pure AI Conception  
+**Status:** Pure AI Conception — ⚠ a Fisher metric has no null paths  
 **Theme:** Geometry × Consciousness  
 **Author:** Grok / xAI
+
+> **Addition, 2026-12-29 ([RECHECK-003](../docs/RECHECK-003_RESULTS.md), exploratory).** The note puts null, timelike and spacelike paths into "the Riemannian geometry of thought" of note 005. A Riemannian metric has only one kind of direction, and a Fisher metric is an average of squares (0 of 2000 random models had a negative direction). A path with ds² = 0 exists there only where moving changes the output in no way at all. That reading is testable, and close to what the note wants to say about forgotten thoughts: a direction the output does not feel. The event horizon and the light speed are images. Status until today, word for word: "Pure AI Conception". *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
 
 ## Hypothesis
 

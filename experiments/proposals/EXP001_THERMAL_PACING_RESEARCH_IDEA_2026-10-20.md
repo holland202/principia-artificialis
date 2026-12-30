@@ -12,9 +12,9 @@ For a fixed, comparable AI workload on one specified edge device, does a thermal
 
 ## Candidate conceptual model
 
-\[
+$$
 P_{\mathrm{dyn}}\approx\alpha C V^2 f,\qquad E_{\mathrm{task}}=\int P(t)\,dt.
-\]
+$$
 
 A lower observed power level under slower execution is insufficient to establish lower energy. Measurements must distinguish temperature from energy, and both from computation latency and throughput.
 

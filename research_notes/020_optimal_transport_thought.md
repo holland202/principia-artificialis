@@ -1,6 +1,8 @@
 # Research Note #020: Optimal Transport as a Model for "Thought Transport"
 
-**Status:** Speculative | **Labeled:** 2026-07-26 (auto-classified: no registered predictions, no reference script)
+**Status:** Speculative — ⚠ the preliminary result is wrong except at spread 1 | **Labeled:** 2026-07-26 (auto-classified: no registered predictions, no reference script)
+
+> **Addition, 2026-12-29 ([RECHECK-003](../docs/RECHECK-003_RESULTS.md), exploratory).** The section "Preliminary Result" says that the two distances are "exactly identical" when only the mean changes. They are not. The Wasserstein distance is the move itself, |Δmean|, with no division by σ, as the closed form higher up in this note shows. The Fisher-Rao distance is √2·arccosh(1 + Δ²/(4σ²)), because the shortest path widens the distribution on the way; |Δmean|/σ is the length of the path that keeps σ fixed. For a move of 2 at σ = 1, 2 and 4, Wasserstein gives 2.0000 each time and Fisher-Rao gives 1.8625, 0.9803 and 0.4974. The two can even rank two moves in opposite order. **So the change made to the experiment falls:** a pure shift of the mean can tell the two apart, and layers with the same variance need not be left out. The answer to the last open question is yes, note 010 did mix up the two flows. Status until today, word for word: "Speculative". *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
 
 *Directly follows up on Note #005's Open Question: "Links to optimal
 transport and Wasserstein geometry for 'thought transport'?"*

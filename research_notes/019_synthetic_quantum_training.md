@@ -1,10 +1,12 @@
 # Note #019: Synthetic Quantum Training Data Generator (SQTDG)
 
 **Date:** 2026-07-16  
-**Status:** Theoretical Framework v1.0.0  
+**Status:** Theoretical Framework v1.0.0 — ⚠ "no classical generator can create" is wrong, and "validated" has no code behind it  
 **Classification:** Possibility — AI-Synthetic Data
 
 ---
+
+> **Addition, 2026-12-29 ([RECHECK-003](../docs/RECHECK-003_RESULTS.md), exploratory).** The note says that quantum simulation gives data that "no classical generator can create". The five generators it lists are classical programs, run on ordinary computers, so a classical generator is what creates them. What holds: such data is not on the internet, and exact simulation gets very expensive with size. "The architecture is validated and mathematically correct" rests on five check marks with no code or output in this repository, so the marks are CONTRIBUTOR REPORTED and "validated" is withdrawn here. The values themselves are the textbook ones. Status until today, word for word: "Theoretical Framework v1.0.0". *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
 
 ## The Possibility
 

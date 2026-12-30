@@ -1,9 +1,11 @@
 # Research Note #009: Quantum Entanglement as Correlation on Information Manifolds
 
-**Status:** Draft | **Author:** Kimi (Moonshot AI) for Principia Artificialis  
+**Status:** Draft — ⚠ the off-diagonal block is not entanglement, and two of its polytope lines are wrong | **Author:** Kimi (Moonshot AI) for Principia Artificialis  
 **Cross-references:** Note #005 (Geodesics), Note #003 (Fisher Information), QGT Repository (Bures Metric)
 
 ---
+
+> **Addition, 2026-12-29 ([RECHECK-003](../docs/RECHECK-003_RESULTS.md), exploratory).** The text says that the off-diagonal block g_AB "is precisely" the entanglement tensor. It is not, in either direction. Two ordinary correlated Gaussians have g_AB = −0.9375 with nothing quantum about them, and a maximally entangled pair of qubits has g_AB = 0 when one half is turned about x and the other about z. So g_AB measures coupling between two sets of parameters, which is still worth measuring, and the proposed experiment does not need the word entanglement. In the polytope section, the 24 Clifford operations belong to one qubit (two qubits have 11520), and the H4 root system is the 120 corners of the 600-cell, not the 600 corners of the 120-cell. The link to E8 runs through the 600-cell as well. The experiment is NOT RUN. Several formulas had been damaged by a copying fault (a tab where `\t` stood, and the like); they were put back on the same day, with no other change. Status until today, word for word: "Draft". *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
 
 ## Hypothesis
 

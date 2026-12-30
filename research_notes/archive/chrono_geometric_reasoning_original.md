@@ -40,9 +40,13 @@ def chrono_geodesic(state, curvature=0.7, steps=50):
     return state
 
 print("CTC closed — thought bootstrapped from future to past.")
-Open Questions
-Can we detect CTC signatures in real model attention patterns?
-Does training induce more stable CTCs (better "time travel" in thought)?
+```
+
+## Open Questions
+
+- Can we detect CTC signatures in real model attention patterns?
+- Does training induce more stable CTCs (better "time travel" in thought)?
+
 Vincit Omnia Veritas — including the future.
 
 ---

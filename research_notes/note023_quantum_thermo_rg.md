@@ -63,6 +63,8 @@ Define a coarse-graining map $\mathcal{C}$ that aggregates layers or time steps:
   - Effective Hamiltonian $H_L$ governing $\tilde{\rho}_L$.
   - Effective metric $g_L$ (Fisher-Rao / QFI) on the representation manifold.
 
+> **Addition, 2026-12-29 ([RECHECK-003](../docs/RECHECK-003_RESULTS.md)).** `renormalization_flow.png` marks critical points at (1, 0) and (−1, 0). Under the equations the figure itself uses, nothing is fixed there. The real ones lie at (±1.0847, 0.5882) and are saddles, and the origin attracts, so its label "UV" was the wrong way round. [renormalization_flow_corrected.png](../figures/renormalization_flow_corrected.png) shows them; the old picture stays. The equations are a toy, not taken from a model. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 Fixed points of this flow (as in `renormalization_flow.png`) correspond to:
 
 - **Thermodynamic phases**:

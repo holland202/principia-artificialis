@@ -13,28 +13,28 @@ Can a thermally responsive computation schedule reduce device peak temperature o
 
 For CMOS logic, a simplified dynamic power model is
 
-\[
+$$
 P_{\mathrm{dynamic}} \approx \alpha C V^2 f,
-\]
+$$
 
-where switching activity \(\alpha\), switched capacitance \(C\), voltage \(V\), and frequency \(f\) are implementation-dependent. Device energy must account for time and additional contributions (e.g., leakage, memory, radio, and system overhead):
+where switching activity $\alpha$, switched capacitance $C$, voltage $V$, and frequency $f$ are implementation-dependent. Device energy must account for time and additional contributions (e.g., leakage, memory, radio, and system overhead):
 
-\[
+$$
 E_{\mathrm{task}}=\int_0^{t_f}P_{\mathrm{device}}(t)\,dt.
-\]
+$$
 
 A possible *design objective*, not an implemented optimizer, is
 
-\[
+$$
 \min_{\pi}\left\{E_{\mathrm{task}}(\pi)+\lambda_T\int_0^{t_f}[T_{\pi}(t)-T_{\max}]_+^2\,dt\right\}
-\]
+$$
 
-subject to \(L(\pi)\leq L_{\max}\) and \(Q(\pi)\geq Q_{\min}\), for scheduling policy \(\pi\). Operational definitions of temperature, latency, quality, and energy, and actual permitted thresholds, must be fixed before confirmatory tests.
+subject to $L(\pi)\leq L_{\max}$ and $Q(\pi)\geq Q_{\min}$, for scheduling policy $\pi$. Operational definitions of temperature, latency, quality, and energy, and actual permitted thresholds, must be fixed before confirmatory tests.
 
 ## Distinctions and caveats
 
 - Lower instantaneous power does **not** necessarily imply lower energy per task; a longer run can incur more leakage and overhead.
-- Landauer's \(k_B T\ln 2\) lower bound concerns logically irreversible erasure of information, not every ordinary bit flip, and does not establish achievable power savings from slowing a standard smartphone processor.
+- Landauer's $k_B T\ln 2$ lower bound concerns logically irreversible erasure of information, not every ordinary bit flip, and does not establish achievable power savings from slowing a standard smartphone processor.
 - This idea concerns scheduling/dispatch pacing and workload selection, **not** direct control of transistor pulse transitions or near-reversible hardware.
 - Thermal throttling may interact with pacing; equal tasks and comparable initial device conditions are essential.
 

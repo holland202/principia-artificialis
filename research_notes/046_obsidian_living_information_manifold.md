@@ -76,5 +76,7 @@ Vincit Omnia Veritas — including the connections we didn't know existed.
 
 *See also (added 2026-12-29): [[note034_memory_manifold]] treats the same subject, a personal note collection as a manifold.*
 
+> **Addition, 2026-12-29 ([RECHECK-003](../docs/RECHECK-003_RESULTS.md)).** "This workflow demonstrates … immediate, practical value" goes too far: the workflow is pseudo-code and was never run, so it demonstrates nothing yet. The last section also had lost its headings and lists inside a code box; they are back. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ---
 *Number collision: #046 is also claimed by [[note046_time_is_entanglement]]. Displayed, not resolved.*

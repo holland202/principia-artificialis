@@ -11,7 +11,7 @@
 ---
 
 ## Objective
-Measure the Free Energy of Reasoning \(\mathcal{F}\) on **real transformer outputs** (GPT‑2 small) with GSM8K arithmetic problems. Confirm the ordering: \(\mathcal{F}_{\text{correct}} < \mathcal{F}_{\text{hallucinated}}\) and AUC > 0.80.
+Measure the Free Energy of Reasoning $\mathcal{F}$ on **real transformer outputs** (GPT‑2 small) with GSM8K arithmetic problems. Confirm the ordering: $\mathcal{F}_{\text{correct}} < \mathcal{F}_{\text{hallucinated}}$ and AUC > 0.80.
 
 ## Hardware Requirements
 - GPU (optional, CPU possible for GPT‑2 small)
@@ -30,17 +30,17 @@ Measure the Free Energy of Reasoning \(\mathcal{F}\) on **real transformer outpu
    - Entropy production (Note #011)
    - Topological persistence of attention (Note #041)
    - RMT variance of attention spectra (Note #037)
-   - Combined free energy \(\mathcal{F}\) (Note #043)
+   - Combined free energy $\mathcal{F}$ (Note #043)
 5. **Classify** correct/incorrect using exact‑match answer
-6. **Fit** \(\lambda_1, \lambda_2, \lambda_3, \beta\) on training set via logistic regression
-7. **Evaluate** — AUC on test set, report mean \(\mathcal{F}\) per class, phase transition detection
+6. **Fit** $\lambda_1, \lambda_2, \lambda_3, \beta$ on training set via logistic regression
+7. **Evaluate** — AUC on test set, report mean $\mathcal{F}$ per class, phase transition detection
 
 ## Expected Results (from synthetic benchmarks)
 | Metric | Synthetic | Real (projected) |
 |--------|-----------|------------------|
 | AUC | > 0.99 | > 0.80 |
-| Mean \(\mathcal{F}_{\text{correct}}\) | −8.79 | −3.0 to −0.5 |
-| Mean \(\mathcal{F}_{\text{hallucinated}}\) | +3.67 | +0.5 to +2.0 |
+| Mean $\mathcal{F}_{\text{correct}}$ | −8.79 | −3.0 to −0.5 |
+| Mean $\mathcal{F}_{\text{hallucinated}}$ | +3.67 | +0.5 to +2.0 |
 | Phase transition sharpness | 2σ drop | > 1.5σ drop |
 
 ## Files

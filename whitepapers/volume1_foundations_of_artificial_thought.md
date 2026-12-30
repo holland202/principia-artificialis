@@ -197,6 +197,8 @@ $$
 
 when the discretization is well behaved. A script can generate “geodesic,” “meandering,” and “corrective” paths and compare curvature profiles.
 
+> **Addition, 2026-12-29 ([RECHECK-003](../docs/RECHECK-003_RESULTS.md)).** The formula above must divide by the square of the step, not the cube. As written, it gives a different answer for the same curve each time the steps get finer. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ### 8.2 Entropic attention toy model
 
 A focus parameter $\alpha$ generates attention distributions by softmaxing a score vector. The script computes entropy, KL divergence, and free energy across $\alpha$ and writes both a CSV and a PNG. The point is to have a completely reproducible example whose numerical values are exactly the ones in the plot.
