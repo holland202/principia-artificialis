@@ -1,0 +1,39 @@
+300 networks, 100 for each way of training, accuracy at least 0.992
+redundancy, mean and range: sparse 0.728 (0.476 to 0.902), plain 0.954 (0.916 to 0.981), dropout 0.968 (0.947 to 0.980)
+
+rank correlation, 95% interval, and in brackets how well the two measures agree with themselves when taken again
+  lost neurons as in the note: 40 fragments, 24 draws, last share still at 0.9
+    all networks +0.778
+    sparse   +0.566 [+0.404, +0.693]   (+0.700 and +0.666)
+    plain    +0.085 [-0.120, +0.286]   (+0.620 and +0.131)
+    dropout  +0.141 [-0.057, +0.318]   (+0.556 and +0.084)
+  lost neurons, finely: 300 fragments, 400 draws, mean accuracy over all shares
+    all networks +0.942
+    sparse   +0.888 [+0.832, +0.925]   (+0.940 and +0.971)
+    plain    +0.748 [+0.630, +0.827]   (+0.892 and +0.952)
+    dropout  +0.720 [+0.609, +0.810]   (+0.812 and +0.929)
+  the same damage, redundancy from 40 fragments
+    all networks +0.894
+    sparse   +0.784 [+0.656, +0.864]   (+0.700 and +0.971)
+    plain    +0.544 [+0.374, +0.675]   (+0.620 and +0.952)
+    dropout  +0.578 [+0.421, +0.711]   (+0.556 and +0.929)
+  the same damage, plain test: 40 draws with a quarter of the neurons left
+    all networks +0.921
+    sparse   +0.793 [+0.701, +0.854]   (+0.696 and +0.971)
+    plain    +0.575 [+0.426, +0.692]   (+0.523 and +0.952)
+    dropout  +0.386 [+0.187, +0.574]   (+0.465 and +0.929)
+  flipped weights, finely: 300 fragments, 60 draws, shares up to 0.4
+    all networks +0.834
+    sparse   +0.576 [+0.416, +0.701]   (+0.940 and +0.800)
+    plain    +0.438 [+0.271, +0.578]   (+0.892 and +0.569)
+    dropout  +0.244 [+0.054, +0.416]   (+0.812 and +0.229)
+
+lost neurons, finely, over all networks: knowing only the way of training +0.903, redundancy +0.942
+
+  => G1 as in the note, inside the sparse way redundancy predicts lost neurons (at least +0.3): HELD
+  => G5 finely, it does so inside every way (at least +0.5): HELD
+  => G6 finely, it beats knowing only the way of training: HELD
+  => G7 a plain test of the same size does better inside every way: REFUTED
+  => G8 for flipped weights it stays under +0.4 inside every way: REFUTED
+
+5 of 5 outcomes as recorded

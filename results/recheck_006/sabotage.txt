@@ -26,7 +26,7 @@
 [FAIL] note040_dividend.png: it still shows the numbers from before the correction
        read from the picture by eye: +0.78 and +0.43; the program prints +0.78 and +0.43
 [FAIL] README: "every figure below is produced by checked-in code" does not hold
-       0 of 14 have no script here that draws them: 
+       0 of 15 have no script here that draws them: 
 [FAIL] simulations/geodesic_approximation.py: a wrong metric
        at sigma = 1.4 it uses 1.0204 for sigma, the metric is 1.0204: too small by a factor of 1.0
        its best path ends up to 0.3528 beside the points asked for; it calls the length 1.7721, the distance is 2.2662

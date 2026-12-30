@@ -70,6 +70,10 @@ increasable at training time with zero inference-cost overhead.
 ![the redundancy dividend](../figures/note040_dividend.png)
 
 > **Addition, 2026-12-30 ([RECHECK-006](../docs/RECHECK-006_RESULTS.md)).** The picture is older than the correction above and still shows +0.71, +0.40 and +0.56. The program prints +0.78, +0.36 and +0.43. No verdict differs. The script that drew the picture is not in this repository, so it was not drawn again.
+>
+> **Later the same day** it was drawn anew, by a [script](../scripts/generate_note040_figure.py) that reads every number from the reference program:
+
+![the redundancy dividend, corrected numbers](../figures/note040_dividend_corrected.png)
 
 ## Honest prior art
 Fault-tolerant neural networks are an old field (1990s fault-injection
@@ -92,6 +96,8 @@ that scoop any component are invited by issue — that improves the note.
   hardness — physics-selected, not noise-selected, proliferation.
 
 > **Addition, 2026-12-29 ([OPEN-ANSWERS-001](../docs/OPEN-ANSWERS-001_RESULTS.md), exploratory).** **R4 with 60 networks:** redundancy reaches +0.767 for sign flips. Drawn 12 at a time, as in this note, the same networks fall under +0.7 in 25.6% of draws, so the small sample alone can produce the refutation above, without a "lying observer". **R5 held** (+0.725), but measuring redundancy under flips is no better than plain redundancy. Inside one way of training both say little (+0.06 to +0.47). **R7 held as written and falls in a fair test:** a term that makes random fragments name the answer survives more lost units than dropout at 0.4 (+0.0162 [+0.0074, +0.0251]). Dropout at 0.85, tuned on the same seeds as the term, survives more still (−0.0162 [−0.0236, −0.0089] for the term). R6 is unrun. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
+> **Addition, 2026-12-30 ([OPEN-ANSWERS-003](../docs/OPEN-ANSWERS-003_RESULTS.md), exploratory).** **R1 is stronger than this note shows.** In 300 new networks, 100 for each way of training, redundancy predicts the survival of dead neurons also among networks trained the same way (+0.888 sparse, +0.748 plain, +0.720 dropout), and in 300 others again (+0.897, +0.798, +0.727). The note's own damage measure is too rough to see that: it hardly agrees with itself when taken twice. The sentence above that redundancy says little inside one way of training rests on that rough measure. **Flipped weights:** measured finely, redundancy reaches +0.834 over all networks. R4 stays REFUTED as registered. **The limit:** a plain damage test with as many draws does about as well. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
 
 *Reference code: `scripts/note040_reference.py` — 12 models trained,
 measured, and fault-injected; prints every number above including the
