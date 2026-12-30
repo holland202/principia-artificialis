@@ -683,4 +683,13 @@ Every one of the 580 decisions names policy `6c6fb27d6e81c1b82cc479ab9d3abf3dc8e
 
 **Remaining limits are not erased by P15.** P14 was completed on 27 December as a non-blind AI review; P8, P18 and the refuted part of P22 remain refuted. The proposed librarian 1.16 rejects ambiguous duplicate arXiv titles/IDs but is not active: [the proposed patch](../results/library_gaps_001/librarian_1.16_PROPOSED.diff) changes the approved code hash and requires a new owner approval. The known stale-evidence and rewritten-history limits, and verification of future RESOLVE approval comments, remain open. No policy, code, field table, ledger, approval or SWAY 2 rule changed in this closeout.
 
-**Provenance (M13/W9).** ChatGPT (OpenAI), at Chad Holland's direction, inspected the pinned GitHub records and counted post-boundary events; Claude Duet authored the growth run. Human validation: not performed. No claim of independent human review.
+**Provenance (M13/W9).** ChatGPT (OpenAI), at Chad Holland's direction, inspected the pinned GitHub records and counted post-boundary events; the automated `library-grow` workflow produced the growth commit, using the configured Git identity `veritas-library-bot`. Claude wrote the librarian and examiner. Human validation: not performed. No claim of independent human review.
+
+
+### Provenance correction and replay (appended 2026-12-29)
+
+The preceding provenance sentence originally said "Claude Duet authored the growth run." That was inaccurate. The growth commit is marked automated; the workflow config sets the Git identity to `veritas-library-bot` and GitHub identifies the author/committer account as `actions`. Whether a schedule or a human dispatch initiated that particular run remains UNKNOWN. The next scheduled run is Monday, 2027-01-04 at 09:17 UTC.
+
+Claude Duet's subsequent review of PR #334 at `863e8e3` reports a replay of the examiner (exit 0; 580 RECONSTRUCTED, 99 RECORD, 2018 UNPINNED; digest `af8d1ebbd7875c1afc4786707542f47ebc35c9aebd3651936b5231ced57f1d00`), and SHA-256 verification of all 395 named observation files. This supports the recorded result, but is SELF-TESTED by the author of the examiner, not independent human validation. The original workflow's exact stdout and actual trigger are still not independently established. The examiner verifies stored answers, not their external truth.
+
+Older NOT RUN statements in the historical limits and result table describe the earlier state and are retained. The reference script's printed verdict is a separate code/record correction, not changed here. No approved code, policy, ledger, observation or methodology changes.
