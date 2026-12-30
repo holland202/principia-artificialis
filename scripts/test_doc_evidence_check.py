@@ -1,5 +1,10 @@
 """No repo writes, no scientific runs: adversarial synthetic fixtures for doc_evidence_check."""
 import tempfile
+import contextlib
+import io
+import os
+import subprocess
+from unittest.mock import patch
 import unittest
 from pathlib import Path
 
@@ -73,6 +78,33 @@ class DocumentaryEvidenceTests(unittest.TestCase):
         self.assertTrue(checker.selftest())
         self.assertEqual(0, checker.main(['--selftest']))
         self.assertEqual(1, checker.main(['--sabotage']))
+
+    def test_unnoticed_plant_is_not_a_refusal(self):
+        with patch.object(checker, 'selftest', return_value=False), contextlib.redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(2, checker.main(['--sabotage']))
+        self.assertIn('Sabotage not detected', output.getvalue())
+
+    def test_sabotage_wrapper_requires_specific_outcome(self):
+        good = 'INSTRUMENT_SELFTEST PASS\nBROKEN_LOCAL_LINK planted; gate refuses success\n'
+        cases = [
+            (1, good, '', 0),
+            (1, '', '', 1),
+            (1, 'INSTRUMENT_SELFTEST FAIL\nSabotage not detected\n', '', 1),
+            (1, 'INSTRUMENT_SELFTEST PASS\n', '', 1),
+            (1, good, 'traceback\n', 1),
+            (1, good + 'extra\n', '', 1),
+            (0, good, '', 1), (2, good, '', 1), (137, good, '', 1),
+        ]
+        wrapper = Path(__file__).with_name('check_doc_sabotage.sh')
+        stub = self.root / 'python'
+        stub.write_text('#!/bin/sh\nprintf %s "$FIX_OUT"\nprintf %s "$FIX_ERR" >&2\nexit "$FIX_RC"\n')
+        stub.chmod(0o700)
+        for rc, out, err, want in cases:
+            with self.subTest(rc=rc, out=out, err=err):
+                env = dict(os.environ, PATH=str(self.root) + os.pathsep + os.environ['PATH'],
+                           FIX_OUT=out, FIX_ERR=err, FIX_RC=str(rc))
+                got = subprocess.run(['bash', str(wrapper)], env=env, capture_output=True)
+                self.assertEqual(want, got.returncode)
 
     def test_check_file_in_subfolder(self):
         (self.root / 'docs' / 'new.md').write_text('[repo](../README.md)', encoding='utf-8')
