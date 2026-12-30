@@ -40,6 +40,8 @@ Not established. A weaker, true statement: *at 20 neurons on a 1-bit task, redun
 - **U5** If U1 then passes: redundancy becomes a pre-audit for erasure requests — "this fact is woven too objectively to remove without retraining," measurable in advance.
 - **U6** Safety inversion: does *targeted* unlearning of high-redundancy knowledge cause more collateral damage to unrelated capabilities than unlearning concentrated knowledge? (Predicted: yes — you cannot silence a redundant chorus without silencing the room.)
 
+> **Addition, 2026-12-29 ([OPEN-ANSWERS-001](../docs/OPEN-ANSWERS-001_RESULTS.md), exploratory).** U1 was tried again with 60 networks, 20 for each way of training, and **is refuted again**: redundancy goes with the steps to forget at +0.587, under the bar of +0.7. The mean size of the output does nearly as well (+0.553). Inside one way of training redundancy gives +0.45, +0.21 and −0.00, so most of the link is that dropout networks forget later than sparse ones. U4 to U6 are unrun. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 *Reference code: `scripts/note045_reference.py` — prints every number above, including both failures.*
 
 ---

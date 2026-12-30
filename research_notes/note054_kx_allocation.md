@@ -119,6 +119,8 @@ distinguished by anything in this note. [[note055_kx_marginal_utility]]
 reframes the target from required radius to marginal utility per unit cost and
 does not close this either.
 
+> **Addition, 2026-12-29 ([OPEN-ANSWERS-001](../docs/OPEN-ANSWERS-001_RESULTS.md), exploratory).** P4 was tried with exact transport between neighbourhoods. **Ollivier-Ricci loses to uniform as well** (−1.3091, Forman −1.2443 on these signals), so the failure is not only that of a degree proxy. The rule "more curvature, more hops" is the fault, because the needed radius does not rise with either curvature. A table of the needed radius per curvature value, learned on half of the nodes and spent under the same budget, wins on the other half: Forman +0.9294, Ollivier +0.4304, and plain degree +0.6391. With shuffled needs all three lose (−0.0624 to −0.1423). *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ## Reproduce
 
 ```bash

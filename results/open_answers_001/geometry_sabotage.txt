@@ -1,0 +1,38 @@
+note 038 P4: the truth lies a distance d outside the simplex
+  sum too large: the constraint starts to hurt at no single n for d = 0.1, no single n for d = 0.2, no single n for d = 0.4
+  one entry below zero: the constraint starts to hurt at no single n for d = 0.1, no single n for d = 0.2, no single n for d = 0.4
+  => 038 P4, there is a sample size from which a wrong constraint hurts, and it measures the distance: REFUTED
+
+note 038 P5: does the benefit fall like 1/n for every convex K? Averages of n draws, 8 numbers, spread 1
+  plane, truth on it: benefit at n = 100 9.84e-03, 1600 6.19e-04, 102400 9.75e-06; slope -1.00; K is broken in 100, 100 and 100% of the draws
+  simplex, truth on an edge: benefit at n = 100 2.86e-02, 1600 1.66e-03, 102400 2.62e-05; slope -1.01; K is broken in 100, 100 and 100% of the draws
+  simplex, truth in a corner: benefit at n = 100 6.21e-02, 1600 3.91e-03, 102400 6.10e-05; slope -1.00; K is broken in 100, 100 and 100% of the draws
+  solid ball, truth inside: benefit at n = 100 7.52e-03, 1600 0.00e+00, 102400 0.00e+00; no benefit left; K is broken in 27, 0 and 0% of the draws
+  solid simplex, truth inside: benefit at n = 100 3.05e-02, 1600 6.35e-05, 102400 0.00e+00; no benefit left; K is broken in 94, 5 and 0% of the draws
+  => 038 P5 for a flat K, or a truth on its border: slope within 0.1 of -1: REFUTED
+  => 038 P5 as written, for any convex K: HELD
+
+note 038 P6: projecting at every step against projecting once at the end, error of the first over error of the second (the note's truth has a smallest entry of 0.001)
+  independent inputs, the note's truth: n = 10: 1.000, n = 80: 1.000, n = 1280: 1.000, n = 10240: 1.000
+  independent, truth on an edge: n = 10: 1.000, n = 80: 1.000, n = 1280: 1.000, n = 10240: 1.000
+  correlated, truth well inside: n = 10: 1.000, n = 80: 1.000, n = 1280: 1.000, n = 10240: 1.000
+  correlated, the note's truth: n = 10: 1.000, n = 80: 1.000, n = 1280: 1.000, n = 10240: 1.000
+  correlated, truth on an edge: n = 10: 1.000, n = 80: 1.000, n = 1280: 1.000, n = 10240: 1.000
+  formula for large n, correlated, truth well inside: 0.996
+  => 038 P6 for the note's independent inputs: the two meet within 1%: REFUTED
+  => 038 P6 in general, also for correlated inputs and a truth on an edge: HELD
+note 053 P4: the exact hyperbolic Delaunay graph
+  45 exact edges, 46 on the note's grid; the grid misses [(9, 17)] and invents [(3, 6), (11, 16)]
+  score: exact 0.9312, grid 0.8696, soft 0.9312; the gap is 0.0000 to the exact graph and 0.0617 to the grid
+  => 053 P4, a better reference closes the gap: HELD
+  soft score on a finer grid (700 x 700), tau 0.01, 0.003 and 0.001: 0.9312, 0.9466, 0.9502; the borders' own weights give 0.9508
+  exact score while the clusters move apart: 0.717 0.826 0.826 0.867 0.867 0.864 0.884 0.881
+  100 other sets of points: the gap to the exact graph is above 0.05 in 83, median 0.0843; the soft score is the higher one in 99
+
+note 054 P4: Ollivier-Ricci in place of Forman
+  known values: ring of 8 gives +0.000 (0), complete graph of 5 gives +0.750 (+0.750)
+  the note's rule, more curvature more hops, gain over uniform: Forman -4.7421, Ollivier +1.0000
+  => 054 P4, Ollivier-Ricci beats uniform where Forman did not: HELD
+  a table learned on half of the nodes, gain on the other half: Forman +1.0000, Ollivier +1.0000, degree +1.0000; with shuffled needs: Forman -0.7734, Ollivier -0.7734, degree -0.7734
+
+0 of 7 outcomes as recorded

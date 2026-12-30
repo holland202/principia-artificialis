@@ -246,6 +246,8 @@ mutants killed: 7/7
 
 - **P11 (open)** Extracting both endpoints of a range adds only FOUND numbers. Unrun.
 
+> **Addition, 2026-12-29 ([OPEN-ANSWERS-001](../docs/OPEN-ANSWERS-001_RESULTS.md), exploratory).** P11 was tried on the stored outputs and **held**. The pattern skips the second end of ranges written as `0.004980..0.028106`. Reading it adds 10 numbers, all in [note 067](note067_evaluator_sensitivity_bound.md), and all 10 are found. The checker itself was not changed. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 P4 is still open.
 
 **CI did not reproduce the container's total, and the cause is note055, not the checker.** On the PR head, GitHub CI

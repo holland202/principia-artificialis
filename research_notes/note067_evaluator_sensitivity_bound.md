@@ -187,3 +187,5 @@ positives and assumes exchangeable canaries. One author, self-tested.
   over-covers. Neither has been run.
 - **D2 (unrun).** Canaries drawn from an easier distribution than real violations (canary sensitivity 0.95,
   real 0.6) break P4's coverage at p = 0.04. This is the realistic version of P6.
+
+> **Addition, 2026-12-29 ([OPEN-ANSWERS-001](../docs/OPEN-ANSWERS-001_RESULTS.md), exploratory).** Both were computed as exact sums. **D1 held:** the composed bound misses in 0.00% of cases, the S3P-alone bound in at most 0.64%. The price is width: at a true rate of 0.005 the composed bound's median is 0.0392. **D2 held:** the composed bound misses in 12.49% of cases against the promised 5%, and more canaries make it worse (30.71% with 100, 39.70% with 500). With 20 canaries it still holds when real cases are caught at 0.70 (4.50%), and no longer at 0.65 (7.66%). *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*

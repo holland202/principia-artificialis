@@ -89,6 +89,8 @@ that scoop any component are invited by issue — that improves the note.
   during training) beats dropout at matched accuracy for knockout
   hardness — physics-selected, not noise-selected, proliferation.
 
+> **Addition, 2026-12-29 ([OPEN-ANSWERS-001](../docs/OPEN-ANSWERS-001_RESULTS.md), exploratory).** **R4 with 60 networks:** redundancy reaches +0.767 for sign flips. Drawn 12 at a time, as in this note, the same networks fall under +0.7 in 25.6% of draws, so the small sample alone can produce the refutation above, without a "lying observer". **R5 held** (+0.725), but measuring redundancy under flips is no better than plain redundancy. Inside one way of training both say little (+0.06 to +0.47). **R7 held as written and falls in a fair test:** a term that makes random fragments name the answer survives more lost units than dropout at 0.4 (+0.0162 [+0.0074, +0.0251]). Dropout at 0.85, tuned on the same seeds as the term, survives more still (−0.0162 [−0.0236, −0.0089] for the term). R6 is unrun. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 *Reference code: `scripts/note040_reference.py` — 12 models trained,
 measured, and fault-injected; prints every number above including the
 refutation.*
