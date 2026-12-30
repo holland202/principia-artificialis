@@ -41,6 +41,18 @@ def write(name, text):
     return change
 
 
+def without(name, twice=None):
+    """Take one of the four checks out of the gate itself. twice: look at that file a second time instead, so the number stays four."""
+    def change(folder, _tools, _real):
+        g = folder / "gate.sh"
+        lines = g.read_text(encoding="utf-8").splitlines(keepends=True)
+        mine = [k for k, line in enumerate(lines) if line.startswith(f"same {name} ")]
+        assert len(mine) == 1
+        lines[mine[0]] = next(line for line in lines if line.startswith(f"same {twice} ")) if twice else ""
+        g.write_text("".join(lines), encoding="utf-8")
+    return change
+
+
 def stand_in(body):
     """Put a program named `lean` in front of the real one. It notes every call. REAL in its text is the real Lean."""
     def change(_folder, tools, real):
@@ -82,6 +94,11 @@ FAULTS = {  # name: (what is broken, exit code of the new gate, exit code of the
     "names sorryAx": (stand_in('[ "$2" = FW001_sorry.lean ] && { echo "error: could not prepare the sorryAx audit"; exit 1; }\nexec REAL "$@"'), 1, 0),
     "extra line": (stand_in('[ "$2" = FW001.lean ] && { REAL "$@"; rc=$?; echo "one line more"; exit $rc; }\nexec REAL "$@"'), 1, 0),
     "knows the answers": (plays_back, 0, 0),
+    "proof not looked at": (without("FW001.lean"), 1, None),  # None: the old gate has other lines, so it is not asked
+    "false variant not looked at": (without("FW001_false.lean"), 1, None),
+    "negation not looked at": (without("FW001_neg.lean"), 1, None),
+    "sorry not looked at": (without("FW001_sorry.lean"), 1, None),
+    "one looked at twice": (without("FW001_neg.lean", twice="FW001.lean"), 1, None),
 }
 
 
@@ -114,14 +131,15 @@ def main():
         print("the unbroken run is not clean, so nothing below would mean anything")
         return 1
     good = 0
-    for fault, row in FAULTS.items():
+    asked = {k: row for k, row in FAULTS.items() if row[column] is not None}
+    for fault, row in asked.items():
         rc, last, calls = run(folder, a.lean_home, row[0])
         ok = rc == row[column] and calls != 0
         good += ok
         print(f"{fault:23} exit {rc}  {last[:88]}{'' if calls is None else f'  [stand-in called {calls} times]'}"
               f"{'' if ok else f'  NOT AS REGISTERED ({row[column]})'}")
-    print(f"{'OLD' if a.old else 'NEW'} GATE {good} of {len(FAULTS)} as registered -> {name} {'HELD' if good == len(FAULTS) else 'REFUTED'}")
-    return 0 if good == len(FAULTS) else 1
+    print(f"{'OLD' if a.old else 'NEW'} GATE {good} of {len(asked)} as registered -> {name} {'HELD' if good == len(asked) else 'REFUTED'}")
+    return 0 if good == len(asked) else 1
 
 
 if __name__ == "__main__":
