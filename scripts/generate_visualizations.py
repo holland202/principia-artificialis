@@ -328,7 +328,12 @@ M = np.sqrt(Beta_g**2 + Beta_h**2); M[M == 0] = 1
 Bg, Bh = Beta_g/M, Beta_h/M
 ax.quiver(G, H, Bg, Bh, M, cmap='plasma', scale=30, width=0.004, alpha=0.8)
 
-fixed = [(0, 0, 'Trivial\\n(UV)', '#f85149', 300), (1, 0, 'Critical\\n(IR)', '#3fb950', 400), (-1, 0, 'Critical\\n(IR)', '#3fb950', 400)]
+# Corrected 2026-12-29 (docs/RECHECK-003_RESULTS.md). Until then the crosses stood at (1, 0) and (-1, 0), where
+# Beta_h = 1, so nothing is fixed there, and the origin was labelled UV although every nearby path runs into it.
+# Beta_h = 0 gives h = g^2/2; then Beta_g = 0 gives g^2 = 1/0.85.
+g_star = np.sqrt(1/0.85); h_star = g_star**2/2
+fixed = [(0, 0, 'Trivial\n(attracting)', '#f85149', 300), (g_star, h_star, 'Critical\n(saddle)', '#3fb950', 400), (-g_star, h_star, 'Critical\n(saddle)', '#3fb950', 400)]
+assert all(abs(-x + x**3 - 0.3*x*y) < 1e-12 and abs(-2*y + x**2) < 1e-12 for x, y, *_ in fixed)
 for gx, hy, label, color, size in fixed:
     ax.scatter([gx], [hy], c=color, s=size, zorder=6, marker='X', edgecolors='white', linewidths=2)
     ax.annotate(label, xy=(gx, hy), xytext=(gx+0.2, hy+0.3), fontsize=11, color=color, fontweight='bold',
@@ -343,18 +348,23 @@ def simple_rg(y, t):
 
 for i, (g0, h0) in enumerate(traj_starts):
     t = np.linspace(0, 8, 300)
-    sol = odeint(simple_rg, [g0, h0], t)
+    # paths that start at |g| = 2 reach infinity in finite time, so each path stops once it leaves the picture
+    sol = [np.array([g0, h0], float)]
+    for t0, t1 in zip(t[:-1], t[1:]):
+        if np.abs(sol[-1]).max() > 3: break
+        sol.append(odeint(simple_rg, sol[-1], [t0, t1])[-1])
+    sol = np.array(sol)
     ax.plot(sol[:,0], sol[:,1], color=colors_t[i], lw=2, alpha=0.7)
     ax.scatter([g0], [h0], c=colors_t[i], s=80, zorder=5, marker='o', edgecolors='white', linewidths=1)
 
 ax.set_xlabel('g — Interaction Strength', fontsize=12, fontweight='bold')
 ax.set_ylabel('h — External Field Coupling', fontsize=12, fontweight='bold')
-ax.set_title('Renormalization Group Flow in Representation Space\\n(β-function Trajectories to Fixed Points)', fontsize=16, fontweight='bold', color='#f0f6fc', pad=20)
+ax.set_title('Renormalization Group Flow in Representation Space\n(β-function Trajectories to Fixed Points)', fontsize=16, fontweight='bold', color='#f0f6fc', pad=20)
 ax.grid(True, alpha=0.2, color='#30363d'); ax.set_xlim(-2.5, 2.5); ax.set_ylim(-2.5, 2.5); ax.set_aspect('equal')
 plt.tight_layout()
-plt.savefig('figures/renormalization_flow.png', dpi=150, facecolor='#0d1117', edgecolor='none', bbox_inches='tight')
+plt.savefig('figures/renormalization_flow_corrected.png', dpi=150, facecolor='#0d1117', edgecolor='none', bbox_inches='tight')
 plt.close()
-print("  ✓ renormalization_flow.png")
+print("  ✓ renormalization_flow_corrected.png")
 
 print("\nAll 5 figures generated successfully in figures/")
 import numpy as np
@@ -414,7 +424,7 @@ def coarse_grain_norms(T, block=2):
         # simple block averaging over layers
         T_cg = T.copy()
         # not rigorous, just illustrative
-        norm = np.linalg.norm(T_cg, axis=(1,2,3))
+        norm = np.sqrt((T_cg**2).sum(axis=(1,2,3)))  # numpy.linalg.norm takes at most two axes and stopped here
         norms.append(norm[::b])
     return norms
 
