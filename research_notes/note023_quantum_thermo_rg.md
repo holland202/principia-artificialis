@@ -121,6 +121,8 @@ where $\mathcal{F}$ is a free-energy-like functional that interpolates between W
 
 ## Relation to existing figures
 
+> **Addition, 2026-12-30 ([RECHECK-006](../docs/RECHECK-006_RESULTS.md)).** The word "empirical" in the first line below is wrong. None of these figures holds a measurement. All are drawn from typed formulas, and several contradict the mathematics they name: the "Carnot" cycle is none, the "Bell state" circuit ends without entanglement, the "geodesics" are not geodesics, and two "entanglement" curves pass the line marked as their maximum.
+
 - `thermodynamic_engine.png`, `sim001_thermo_engine.png`: empirical thermodynamic cycles and phase boundaries.
 - `renormalization_flow.png`: RG flow of effective couplings / metrics.
 - `quantum_frontiers.png`: entanglement entropy and Bell-inequality analogies across layers.

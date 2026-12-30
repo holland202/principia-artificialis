@@ -48,6 +48,8 @@ approximate the Koopman spectrum restricted to the observed data.
    correctness, and eigenvalues well inside/outside (fast convergence/divergence)
    correlate with errors, that is a real, testable finding -- not assumed here.
 
+> **Addition, 2026-12-30 ([RECHECK-006](../docs/RECHECK-006_RESULTS.md)).** `figures/note007_dmd_eigenvalues.png` belongs to this note. It is a toy example, as its title says. But all eigenvalues of its "divergent" trajectory lie inside the unit circle (the largest has size 0.80, like the largest of the convergent one). By step 4 that is fast convergence, not divergence. So the picture does not show that the method can tell the two apart. Its script is not in this repository.
+
 ## Open Questions
 
 - How many reasoning steps are needed for DMD to be numerically stable (it is data-hungry)?
