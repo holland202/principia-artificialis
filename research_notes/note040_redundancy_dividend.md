@@ -69,6 +69,8 @@ increasable at training time with zero inference-cost overhead.
 
 ![the redundancy dividend](../figures/note040_dividend.png)
 
+> **Addition, 2026-12-30 ([RECHECK-006](../docs/RECHECK-006_RESULTS.md)).** The picture is older than the correction above and still shows +0.71, +0.40 and +0.56. The program prints +0.78, +0.36 and +0.43. No verdict differs. The script that drew the picture is not in this repository, so it was not drawn again.
+
 ## Honest prior art
 Fault-tolerant neural networks are an old field (1990s fault-injection
 studies; dropout-robustness folklore; TMR for inference). What I have

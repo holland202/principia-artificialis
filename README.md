@@ -296,6 +296,8 @@ shows why that assurance was incorrect.
 Every figure below is produced by checked-in code; the numbers on the
 plot are the numbers the code prints.
 
+> **Correction, 2026-12-30 ([RECHECK-006](docs/RECHECK-006_RESULTS.md)).** That sentence does not hold for all of them. Ten of the pictures below have no script here that draws them: notes 006, 007, 008, 020, 026, 038, 039, 040, 046 and 047. The one of note 040 still shows +0.71, +0.40 and +0.56, where the program prints +0.78, +0.36 and +0.43 since the correction of note 040. The one of note 020 shows a wrong geodesic length. [figures/README.md](figures/README.md) says for every picture what it is.
+
 | Figure | From | Shows |
 |---|---|---|
 | `figures/note052_p10_ci_vs_checks.png` | #052 (`scripts/generate_note052_p10_figure.py`) | P10: projects without CI had no more checks that cannot fail (refuted), but far fewer checks (confirmed) |

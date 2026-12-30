@@ -1,0 +1,11 @@
+LOOSE 10.3389/fnins.2026.1892212: DISCOVERY_SHORTLIST_2026-11-15.md | the paper has one network whose units are split into two groups by the training penalty; its architecture is not compartmentalized
+WRONG 10.1016/j.tics.2016.05.004: 2026_drive_historical_volume_XI.md | another title, issue and pages
+WRONG conf/isca/SkadronSHVST03: 2026_drive_historical_volume_XIII.md | the year is 2003
+WRONG conf/mmsys/HanhirovaKSSHY18: 2026_drive_historical_volume_XIII.md | the third author is Sipi Seppälä, the pages are 204-215
+WRONG 1506.06430: note042_ricci_curvature_collapse.md | the paper builds a metric between the two; it does not say that one becomes the other
+WRONG 10.2969/aspm/05710343: 2026_drive_historical_volume_V.md | the year is 2010
+LOOSE web.cs.umass.edu/publication/docs/2015/UM-CS-2015-007: NOVELTY_AUDIT_2026-11-10.md | the linked report is by Smith, Barr, Le Goues and Brun, 2015
+TITLE 2612.32716: INTAKE.md | only number and title were seen; the intake page says itself that it did not open the paper
+
+85 looked up: {'RIGHT': 77, 'LOOSE': 2, 'WRONG': 5, 'TITLE': 1}; 0 with a problem
+note 042: outcomes 1 apart and 10 apart. Fisher-Rao 3.1416 and 3.1416, Wasserstein 1.0000 and 10.0000
