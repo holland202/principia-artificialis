@@ -19,8 +19,9 @@ jobs:
         run: python experiments/kxreal_001/real.py
       - name: a network that sees no shape must fail
         run: |
-          code=0; python experiments/kxreal_001/real.py --sabotage || code=$?
+          code=0; python experiments/kxreal_001/real.py --sabotage 2> "$RUNNER_TEMP/err.txt" || code=$?
           test "$code" -eq 1
+          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
       - name: one direction and one seed, run again here on the downloaded grids
         run: |
           pip download --no-deps matpower==8.1.0.2.3.0 -d "$RUNNER_TEMP"

@@ -19,13 +19,15 @@ jobs:
         run: python experiments/seeds_004/size.py
       - name: with every size replaced by one size, the outcome must break
         run: |
-          code=0; python experiments/seeds_004/size.py --sabotage || code=$?
+          code=0; python experiments/seeds_004/size.py --sabotage 2> "$RUNNER_TEMP/err.txt" || code=$?
           test "$code" -eq 1
+          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
       - name: one of the 40 seeds, run again here at all five sizes
         run: python experiments/seeds_004/size.py --recheck 601000
       - name: SEEDS-005 - more data or more training - the stored values give the recorded outcome
         run: python experiments/seeds_005/factorial.py
       - name: SEEDS-005 - with the new cells replaced, the outcome must break
         run: |
-          code=0; python experiments/seeds_005/factorial.py --sabotage || code=$?
+          code=0; python experiments/seeds_005/factorial.py --sabotage 2> "$RUNNER_TEMP/err.txt" || code=$?
           test "$code" -eq 1
+          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1

@@ -6,6 +6,7 @@ on:
       - '**/*.md'
       - 'scripts/doc_evidence_check.py'
       - 'scripts/test_doc_evidence_check.py'
+      - 'scripts/check_doc_sabotage.sh'
       - '.github/workflows/doc-evidence-check.yml'
   workflow_dispatch:
 
@@ -27,11 +28,7 @@ jobs:
       - name: Checker can pass clean fixture
         run: python scripts/doc_evidence_check.py --selftest
       - name: Checker refuses planted broken link
-        run: |
-          set +e
-          python scripts/doc_evidence_check.py --sabotage
-          rc=$?
-          test "$rc" -eq 1
+        run: bash scripts/check_doc_sabotage.sh
       - name: Broken links in changed Markdown (PR only)
         if: github.event_name == 'pull_request'
         env:

@@ -21,8 +21,10 @@ jobs:
       - name: --sabotage (gate disabled) must exit 1, both runs
         run: |
           set +e
-          python scripts/note082_reference.py --sabotage; test "$?" -eq 1 || exit 1
-          python scripts/note082_reference.py --set a1 --sabotage; test "$?" -eq 1 || exit 1
+          python scripts/note082_reference.py --sabotage 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
+          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+          python scripts/note082_reference.py --set a1 --sabotage 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
+          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
       - name: the committed catalogue is the fold of the committed ledger
         run: |
           python - <<'PY'
@@ -75,7 +77,8 @@ jobs:
       - name: Amendment 4 replays to RECORDED; --sabotage (A2 grammar) must exit 1
         run: |
           python scripts/note082_a4.py
-          set +e; python scripts/note082_a4.py --sabotage; test "$?" -eq 1 || exit 1
+          set +e; python scripts/note082_a4.py --sabotage 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
+          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
       - name: A4 fix 1 control - the 1.6 int() comparison raises on a 4,301-digit count
         run: |
           python - <<'PY'
@@ -100,27 +103,32 @@ jobs:
       - name: Amendment 5 replays to RECORDED; --sabotage (1.7 fold) must exit 1
         run: |
           python scripts/note082_a5.py
-          set +e; python scripts/note082_a5.py --sabotage; test "$?" -eq 1 || exit 1
+          set +e; python scripts/note082_a5.py --sabotage 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
+          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
       - name: growth guard can fire (self-test)
         run: python library/growth_guard.py --selftest
       - name: Amendment 6 constructed cases hold; --sabotage (rival classifier) must exit 1
         run: |
           python scripts/note082_a6.py --selftest
-          set +e; python scripts/note082_a6.py --selftest --sabotage; test "$?" -eq 1 || exit 1
+          set +e; python scripts/note082_a6.py --selftest --sabotage 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
+          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
       - name: Amendment 7 (librarian 1.9) constructed cases hold; --sabotage (1.8 behaviour) must exit 1
         run: |
           python scripts/note082_a7.py --selftest
-          set +e; python scripts/note082_a7.py --selftest --sabotage; test "$?" -eq 1 || exit 1
+          set +e; python scripts/note082_a7.py --selftest --sabotage 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
+          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
       - name: Amendment 8 (librarian 1.10 guard) constructed cases hold; --sabotage (guard off) must exit 1
         run: |
           python scripts/note082_a8.py --selftest
-          set +e; python scripts/note082_a8.py --selftest --sabotage; test "$?" -eq 1 || exit 1
+          set +e; python scripts/note082_a8.py --selftest --sabotage 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
+          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
       - name: Amendment 9 (librarian 1.11 strict class) constructed cases hold; --sabotage (1.10) must exit 1; planted defects caught
         run: |
           python scripts/note082_a9.py --selftest
           python scripts/note082_a9.py --mutants
           python scripts/note082_a9.py --attack
-          set +e; python scripts/note082_a9.py --selftest --sabotage; test "$?" -eq 1 || exit 1
+          set +e; python scripts/note082_a9.py --selftest --sabotage 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
+          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
       - name: Amendments 7-9 full replays hold on the ledger as registered, whatever has been landed since
         run: |
           python scripts/note082_a7.py
@@ -130,29 +138,34 @@ jobs:
         run: |
           python scripts/note082_a10_c8_run.py
           python scripts/note082_a10_c8_run.py --mutants
-          set +e; python scripts/note082_a10_c8_run.py --sabotage > /dev/null; test "$?" -eq 1 || exit 1
+          set +e; python scripts/note082_a10_c8_run.py --sabotage > /dev/null 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
+          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
       - name: Amendment 10 C9 (P16-P14, P16-P16) on S36-S41, the fixture inventory, planted defects M39-M49; --sabotage must exit 1
         run: |
           python scripts/note082_a10_c94.py --check
           python scripts/note082_a10_c95.py --check
           python scripts/note082_a10_c9_run.py
           python scripts/note082_a10_c9_run.py --mutants
-          set +e; python scripts/note082_a10_c9_run.py --sabotage > /dev/null; test "$?" -eq 1 || exit 1
+          set +e; python scripts/note082_a10_c9_run.py --sabotage > /dev/null 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
+          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
       - name: Amendment 10 (P16) gives its recorded outcome, P16-P3 REFUTED included (no policy log); --sabotage must exit 1
         run: |
           python scripts/note082_a10.py
           python scripts/note082_a10.py --mutants
-          set +e; python scripts/note082_a10.py --sabotage; test "$?" -eq 1 || exit 1
+          set +e; python scripts/note082_a10.py --sabotage 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
+          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
       - name: note 088 (librarian 1.14, examiner 6, approve.py) as registered; planted defects caught; --sabotage must exit 1
         run: |
           python scripts/note088_reference.py
           python scripts/note088_reference.py --mutants
-          set +e; python scripts/note088_reference.py --sabotage; test "$?" -eq 1 || exit 1
+          set +e; python scripts/note088_reference.py --sabotage 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
+          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
       - name: note 089 (librarian 1.15, examiner 7) as registered, note 088's predictions on this code included; planted defects caught; --sabotage must exit 1
         run: |
           python scripts/note089_reference.py
           python scripts/note089_reference.py --mutants
-          set +e; python scripts/note089_reference.py --sabotage; test "$?" -eq 1 || exit 1
+          set +e; python scripts/note089_reference.py --sabotage 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
+          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
       - name: note 088 - the gaps that ChatGPT found (LIBRARY-GAPS-001) stay closed; planted defects caught; --sabotage must exit 1
         run: |
           python scripts/library_gaps_reference.py | tee gaps.txt
