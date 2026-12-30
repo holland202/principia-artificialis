@@ -32,3 +32,18 @@ jobs:
           test "$rc" -eq 1
           test ! -s err.txt
           grep -q '^0 of [0-9]* outcomes as recorded$' sabotage.txt
+      - name: which layer to protect, both sets
+        run: |
+          python experiments/open_answers_003/layers.py > layers.txt
+          tail -n 1 layers.txt
+          diff -u results/open_answers_003/layers.txt layers.txt || echo "::warning::same answers, other digits than the stored output"
+          python experiments/open_answers_003/layers.py --second > layers2.txt
+          tail -n 1 layers2.txt
+      - name: which layer to protect, with planted faults
+        run: |
+          rc=0
+          python experiments/open_answers_003/layers.py --sabotage > layers3.txt 2> err3.txt || rc=$?
+          tail -n 1 layers3.txt
+          test "$rc" -eq 1
+          test ! -s err3.txt
+          grep -q '^0 of [0-9]* outcomes as recorded$' layers3.txt

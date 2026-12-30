@@ -4,6 +4,8 @@
 
 [Note 040](../research_notes/note040_redundancy_dividend.md) says that redundancy, measured in an undamaged network, predicts how many dead neurons the network survives. Drawing its picture again raised a doubt. The twelve networks come from three ways of training, and most of the order in the picture lies between the sparse ones and the rest. So does redundancy say anything beyond "this one was trained to be sparse"?
 
+**Part 2, below:** redundancy does not say which layer to protect, except where it is obvious.
+
 **In short: yes, for dead neurons.** Among 100 networks trained the same way the rank correlation is +0.888 (sparse), +0.748 (plain) and +0.720 (dropout). With 300 other networks it is +0.897, +0.798 and +0.727.
 
 ## What went wrong first
@@ -34,5 +36,29 @@ Rank correlation of redundancy with the damage survived, first 300 networks and 
 - The thresholds were set after the first program had been seen. The 300 other networks were run once, with nothing changed.
 
 With `--sabotage` every network gets the damage of another one, and the plain test and the label know the answer. All five outcomes then turn, and the script exits 1.
+
+## Part 2: which layer to protect? (R6, at toy size)
+
+R6 says that the layer with the lowest redundancy is where protection should be spent. It speaks of CNNs and transformers. This is a smaller question that a laptop answers in a minute: 240 networks with four hidden layers of 24 units, four tasks, faults in one layer at a time ([script](../experiments/open_answers_003/layers.py), [output](../results/open_answers_003/layers.txt), [240 other networks](../results/open_answers_003/layers_second.txt), [with planted faults](../results/open_answers_003/layers_sabotage.txt)).
+
+**In short: only where the answer is trivial.**
+
+| second set in brackets | one layer is enough for the task | product tasks |
+|---|---|---|
+| lowest redundancy marks the worst layer (chance 0.250) | 0.983 (1.000) | 0.525 (0.542) |
+| always naming the layer that is worst on average | 0.992 (1.000) | 0.550 (0.400) |
+| a short damage test | 0.975 (0.992) | 0.733 (0.608) |
+| accuracy gained by protecting the layer that redundancy names | +0.0059 (+0.0062) | +0.0198 (+0.0215) |
+| by protecting a random layer | +0.0017 (+0.0018) | +0.0210 (+0.0213) |
+| by protecting the best layer | +0.0059 (+0.0062) | +0.0310 (+0.0325) |
+
+- **Where one layer can solve the task,** the first layer is both the least redundant and the most fragile. "Protect the first layer" says the same without measuring anything.
+- **For products redundancy misleads.** In the first layer little is known about the answer because it has not been worked out yet, not because the layer is fragile. Redundancy names the first layer in 0.842 (0.833) of these networks. Protecting it gains no more than protecting a layer at random.
+- **A guess that failed:** I expected protection by redundancy to reach 80% of the best gain. For products it reaches 64% (66%).
+- The second product task was added after the first run had shown the problem. The thresholds were set after that run too. The 240 other networks were run once.
+
+R6 as written stays **NOT RUN**: no CNN, no transformer, no edge NPU.
+
+With `--sabotage` all three outcomes turn, and the script exits 1.
 
 **Provenance (M13).** Claude Duet (Anthropic) at Chad Edward Holland's direction → human validation: not performed → human responsibility: Chad Edward Holland. Review level: direction only.
