@@ -1,0 +1,88 @@
+RIGHT 1603.01533: KXREAL-001_PREREG.md  PROBLEM: names ['Josz'] are not all authors
+RIGHT 2305.04091: CALC-001_RESULTS.md  PROBLEM: our words are not in the title
+RIGHT 2402.15390: note085_layernorm_offset_backup_heads.md  PROBLEM: names ['Rushing', 'Nanda'] are not all authors
+RIGHT 2509.01170: KXREAL-001_PREREG.md  PROBLEM: our words are not in the title
+RIGHT 2602.05358: KXREAL-001_PREREG.md  PROBLEM: our words are not in the title
+RIGHT 2608.16822: SWARM-SHARE-001_RESULTS.md  PROBLEM: names ['Pena-Caballero'] are not all authors
+RIGHT 2610.12582: LOOP-FLIPS-001_PROPOSAL_2026-12-26.md  PROBLEM: our words are not in the title
+RIGHT 2610.19768: LOOP-FLIPS-001_PROPOSAL_2026-12-26.md  PROBLEM: our words are not in the title
+RIGHT 2610.30200: LOOP-FLIPS-001_PROPOSAL_2026-12-26.md  PROBLEM: our words are not in the title
+RIGHT 2610.31372: SWAY-BOUNDARY-001_PROPOSAL_2026-12-26.md  PROBLEM: our words are not in the title
+RIGHT 2610.33958: CALC-001_PREREG.md  PROBLEM: our words are not in the title
+RIGHT 2610.36709: FER-002_PREREG.md | the abstract confirms this sentence; the figure 0.636 is not in the abstract and was not looked up again  PROBLEM: our words are not in the title
+RIGHT 2611.11201: CALC-001_PREREG.md  PROBLEM: our words are not in the title
+RIGHT 2611.31165: CALC-001_RESULTS.md  PROBLEM: our words are not in the title
+RIGHT 2611.38395: CALC-001_PREREG.md  PROBLEM: our words are not in the title
+RIGHT 2612.02507: INTAKE.md  PROBLEM: our words are not in the title
+RIGHT 2612.02531: INTAKE.md  PROBLEM: names ['Zhang'] are not all authors
+RIGHT 2612.02770: SWAY-BOUNDARY-001_PROPOSAL_2026-12-26.md  PROBLEM: our words are not in the title
+RIGHT 2612.12564: INTAKE.md  PROBLEM: names ['Xu'] are not all authors
+RIGHT 2612.15554: SWAY-BOUNDARY-001_PROPOSAL_2026-12-26.md  PROBLEM: our words are not in the title
+RIGHT 2612.15967: INTAKE.md  PROBLEM: our words are not in the title
+RIGHT 2612.25599: LOOP-FLIPS-001_PROPOSAL_2026-12-26.md  PROBLEM: our words are not in the title
+RIGHT 2612.31089: INTAKE.md  PROBLEM: names ['Zheng'] are not all authors
+RIGHT 2612.32947: INTAKE.md  PROBLEM: our words are not in the title
+RIGHT 2612.36359: INTAKE.md  PROBLEM: our words are not in the title
+RIGHT 2612.40886: FER-002_PREREG.md  PROBLEM: our words are not in the title
+RIGHT 10.1007/s11721-015-0104-z: SWARM-PLAN-001_RESULTS.md  PROBLEM: names ['Hecker', 'Moses'] are not all authors; the year is 2026
+RIGHT 10.1016/j.jprocont.2022.06.002: PA-REPLAY-001_PREREG.md  PROBLEM: names ['Ahmed', 'Palleti', 'Mishra'] are not all authors
+RIGHT 10.1016/j.shpsa.2025.102102: PA_QM_OBS_001_AUDIT_2026-10-22.md  PROBLEM: names ['Eren', 'Beni'] are not all authors
+RIGHT 10.1038/nphys1202: PA_QM_OBS_001_AUDIT_2026-10-22.md  PROBLEM: our words are not in the title
+RIGHT 10.1038/s41567-020-0990-x: PA_QM_OBS_001_AUDIT_2026-10-22.md  PROBLEM: names ['Bong'] are not all authors
+RIGHT 10.1038/s41567-020-1008-4: PA_QM_OBS_001_AUDIT_2026-10-22.md | online 2020, in print 2021 as our text says  PROBLEM: names ['Donadi'] are not all authors
+RIGHT 10.1038/s41586-025-08888-1: PA_QM_OBS_001_AUDIT_2026-10-22.md  PROBLEM: our words are not in the title
+RIGHT 10.1093/schbul/sbaa095: MEMAUTH-001_PREREG.md | online 2020, volume 47(1) is 2021  PROBLEM: names ['Alderson-Day'] are not all authors; the year is 2025
+RIGHT 10.1098/rsif.2021.0915: SWARM-SHARE-001_RESULTS.md  PROBLEM: names ['Garg'] are not all authors; the year is 2020
+RIGHT 10.1109/ACCESS.2026.3733578: 068_undermind_evidence_bound_agent_literature_intake_2026-10-12.md  PROBLEM: our words are not in the title
+RIGHT 10.1109/ICRA.2019.8794240: SWARM-PLAN-001_RESULTS.md  PROBLEM: names ['Lu'] are not all authors; the year is 2026
+RIGHT 10.1109/IROS.2016.7759652: SWARM-PLAN-001_RESULTS.md  PROBLEM: the year is 2019
+RIGHT 10.1109/TCC.2026.3674888: external_ml_evidence_catalog_2026-10-21.md  PROBLEM: our words are not in the title
+RIGHT 10.1111/brv.12883: SWARM-SHARE-001_RESULTS.md  PROBLEM: our words are not in the title
+RIGHT 10.1145/2463372.2463389: SWARM-SHARE-001_RESULTS.md  PROBLEM: names ['Letendre', 'Moses'] are not all authors; the year is 2022
+RIGHT 10.1145/3701716.3715240: 070_rag_cag_kag_evidence_architecture_intake_2026-10-12.md  PROBLEM: our words are not in the title
+RIGHT 10.1145/3701716.3715490: 070_rag_cag_kag_evidence_architecture_intake_2026-10-12.md  PROBLEM: our words are not in the title
+RIGHT 10.1145/3772318.3790459: note074_conversational_style_transfer.md  PROBLEM: our words are not in the title
+RIGHT 10.1371/journal.pcbi.1011465: PA_QM_OBS_001_AUDIT_2026-10-22.md  PROBLEM: names ['Albantakis'] are not all authors
+RIGHT 10.1371/journal.pone.0167475: note089_changed_is_not_wrong.md  PROBLEM: names ['Jones'] are not all authors; the year is 2023
+LOOSE 10.3389/fnins.2026.1892212: DISCOVERY_SHORTLIST_2026-11-15.md | the paper has one network whose units are split into two groups by the training penalty; its architecture is not compartmentalized  PROBLEM: our words are not in the title
+RIGHT 10.3389/fpsyg.2026.1730965: PA_QM_OBS_001_AUDIT_2026-10-22.md  PROBLEM: names ['Ma', 'Wang'] are not all authors
+RIGHT 10.3390/e28040394: PA_QM_OBS_001_AUDIT_2026-10-22.md  PROBLEM: names ['McQueen', 'Durham', 'Müller'] are not all authors
+RIGHT 2105.02314: PA_QM_OBS_001_AUDIT_2026-10-22.md | the OUP chapter behind 10.1093/oso/9780197501665.003.0002; the chapter page itself was not opened  PROBLEM: names ['Chalmers', 'McQueen'] are not all authors
+WRONG 10.1016/j.tics.2016.05.004: 2026_drive_historical_volume_XI.md | another title, issue and pages  PROBLEM: our words are not in the title
+WRONG conf/isca/SkadronSHVST03: 2026_drive_historical_volume_XIII.md | the year is 2003  PROBLEM: our words are not in the title
+WRONG conf/mmsys/HanhirovaKSSHY18: 2026_drive_historical_volume_XIII.md | the third author is Sipi Seppälä, the pages are 204-215  PROBLEM: our words are not in the title
+WRONG 1506.06430: note042_ricci_curvature_collapse.md | the paper builds a metric between the two; it does not say that one becomes the other  PROBLEM: our words are not in the title
+WRONG 10.2969/aspm/05710343: 2026_drive_historical_volume_V.md | the year is 2010  PROBLEM: our words are not in the title
+RIGHT aclanthology.org/2025.sigdial-1.16: note074_conversational_style_transfer.md  PROBLEM: names ['Durandard', 'Dhawan', 'Poibeau'] are not all authors
+RIGHT aclanthology.org/2026.emnlp-main.509: CST_MECH_REVIEW_2026-11-16.md  PROBLEM: our words are not in the title
+RIGHT aclanthology.org/2026.blackboxnlp-1.15: DISCOVERY_SHORTLIST_2026-11-15.md  PROBLEM: names ['Huryn'] are not all authors
+RIGHT aclanthology.org/2023.acl-long.99: HYDE_RETRIEVAL_EXPLORATORY_2026-10-21.md  PROBLEM: names ['Gao', 'Ma', 'Lin', 'Callan'] are not all authors
+RIGHT aclanthology.org/2023.acl-short.161: TINY_ENGINE_REVIEW_AND_IMPROVEMENTS_2026-11-17.md  PROBLEM: names ['Ruoss'] are not all authors
+RIGHT aclanthology.org/2025.findings-emnlp.866: CST_MECH_001_SOURCE_DEPTH_INTERACTION.md | in the Findings volume of EMNLP 2025  PROBLEM: our words are not in the title
+RIGHT aclanthology.org/2025.acl-short.68: note074_conversational_style_transfer.md  PROBLEM: names ['Kandra', 'Demberg', 'Koller'] are not all authors
+RIGHT aclanthology.org/2026.eacl-long.34: note074_conversational_style_transfer.md  PROBLEM: names ['Blevins', 'Schmalwieser', 'Roth'] are not all authors
+RIGHT aclanthology.org/2025.sigdial-1.50: note074_conversational_style_transfer.md  PROBLEM: names ['Durandard', 'Dhawan', 'Poibeau'] are not all authors
+RIGHT proceedings.mlr.press/v267/liu25t: CST_MECH_001_SOURCE_DEPTH_INTERACTION.md  PROBLEM: our words are not in the title
+RIGHT proceedings.mlr.press/v267/kim25e: DISCOVERY_SHORTLIST_2026-11-15.md  PROBLEM: names ['Kim'] are not all authors
+RIGHT proceedings.mlr.press/v202/nguyen23c: NOVELTY_AUDIT_2026-11-10.md  PROBLEM: names ['Nguyen'] are not all authors
+RIGHT proceedings.mlr.press/v306/thaman26a: PA-MASS-001_Research_Dossier_2026-10-15.md  PROBLEM: our words are not in the title
+RIGHT iclr.cc/virtual/2026/poster/10009576: NOVELTY_AUDIT_2026-11-10.md  PROBLEM: our words are not in the title
+RIGHT neurips.cc/virtual/2026/poster/153801: note083_causal_path_replication.md  PROBLEM: names ['Jo', 'Kwon', 'Baek', 'Kang', 'Choi'] are not all authors
+RIGHT papers.nips.cc/paper_files/paper/2025/hash/706338a08f9378b708f21cbf5686e617: CST_MECH_001_SOURCE_DEPTH_INTERACTION.md  PROBLEM: our words are not in the title
+RIGHT proceedings.iclr.cc/paper_files/paper/2025/file/ff414825df833edb8b1839e3d5d495e9: DISCOVERY_SHORTLIST_2026-11-15.md  PROBLEM: names ['Damani'] are not all authors
+RIGHT s41586-026-10319-8: CST_MECH_001_SOURCE_DEPTH_INTERACTION.md  PROBLEM: names ['Cloud'] are not all authors
+RIGHT s41586-024-07566-y: PA-MASS-001_Research_Dossier_2026-10-15.md  PROBLEM: names ['Shumailov'] are not all authors
+RIGHT pubmed.ncbi.nlm.nih.gov/34191732: DISCOVERY_SHORTLIST_2026-11-15.md | the PubMed page itself could not be opened  PROBLEM: names ['Amjad', 'Liu', 'Geiger'] are not all authors
+RIGHT gpbib.cs.ucl.ac.uk/gp-html/Petke_2024_FSEIVR: NOVELTY_AUDIT_2026-11-10.md | the paper finds the problem smaller than thought (a median of 2 plausible patches), which the audit does not say  PROBLEM: names ['Petke'] are not all authors
+LOOSE web.cs.umass.edu/publication/docs/2015/UM-CS-2015-007: NOVELTY_AUDIT_2026-11-10.md | the linked report is by Smith, Barr, Le Goues and Brun, 2015  PROBLEM: our words are not in the title
+RIGHT sape.inf.usi.ch/publications/asplos09: NOVELTY_AUDIT_2026-11-10.md  PROBLEM: names ['Mytkowicz'] are not all authors; the year is 2015
+RIGHT mlsec.tu-berlin.de/docs/2024b-asiaccs: note077_numeric_conversion_stability.md  PROBLEM: names ['Möller'] are not all authors
+RIGHT conf/kr/KatsunoM91: note089_changed_is_not_wrong.md | the linked dblp page could not be opened  PROBLEM: names ['Katsuno', 'Mendelzon'] are not all authors; the year is 2024
+RIGHT hai.stanford.edu/research/optimizing-instructions-and-demonstrations: PA-MASS-001_Research_Dossier_2026-10-15.md  PROBLEM: our words are not in the title
+RIGHT nist.gov/publications/traceability-considerations: exp001_measurement_limitations_20261014.md  PROBLEM: our words are not in the title
+RIGHT cambridge.org/core_title/gb/423213: NOVELTY_AUDIT_2026-11-10.md  PROBLEM: names ['Busemeyer', 'Bruza'] are not all authors
+RIGHT NIST.SP.1500-18r1: exp001_measurement_limitations_20261014.md  PROBLEM: our words are not in the title
+TITLE 2612.32716: INTAKE.md | only number and title were seen; the intake page says itself that it did not open the paper  PROBLEM: our words are not in the title
+
+85 looked up: {'RIGHT': 77, 'LOOSE': 2, 'WRONG': 5, 'TITLE': 1}; 85 with a problem
+note 042: outcomes 1 apart and 1 apart. Fisher-Rao 3.1416 and 3.1416, Wasserstein 1.0000 and 1.0000
