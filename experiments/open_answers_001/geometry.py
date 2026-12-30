@@ -8,6 +8,7 @@ import contextlib
 import io
 import os
 import sys
+from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 from math import gcd
 
@@ -169,37 +170,67 @@ def assign(C):
     return sum(C[p[j] - 1, j - 1] for j in range(1, n + 1))
 
 
-def ollivier(adj, dist):
-    """1 less the transport distance between the neighbours of both ends; node value: mean over its edges"""
+def ollivier(adj, dist, stay):
+    """Edge value: 1 less the transport distance between one step of a walk from either end. The walk goes to a random
+    neighbour (stay = 0), or stays put half of the time (stay = 1). Node value: mean over its edges."""
     k = {}
     for i, near in enumerate(adj):
         for j in near:
             if i < j:
-                a, b = sorted(near), sorted(adj[j]); m = len(a) * len(b) // gcd(len(a), len(b)); k[i, j] = 1 - assign(dist[np.ix_(np.repeat(a, m // len(a)), np.repeat(b, m // len(b)))].astype(float)) / m
-    return np.array([np.mean([k[min(i, j), max(i, j)] for j in near]) for i, near in enumerate(adj)])
+                m = len(near) * len(adj[j]) // gcd(len(near), len(adj[j])); a, b = Counter({x: m // len(near) for x in near}), Counter({x: m // len(adj[j]) for x in adj[j]})
+                if stay: a[i] += m; b[j] += m
+                both = a & b; p, q = sorted((a - both).elements()), sorted((b - both).elements())  # what stands on both sides need not travel
+                k[i, j] = 1 - (assign(dist[np.ix_(p, q)].astype(float)) if p else 0) / (m * (1 + stay))
+    return np.round([np.mean([k[min(i, j), max(i, j)] for j in near]) for i, near in enumerate(adj)], 9)
 
 
-def note054():
-    N = quiet('note054_reference'); print('\nnote 054 P4: Ollivier-Ricci in place of Forman')
-    adj, region, n = N.build_graph(); far = N.hop_sets(adj, n); dist = np.full((n, n), n)
+def hops(N, adj):
+    n = len(adj); far = N.hop_sets(adj, n); dist = np.full((n, n), n)
     for i in range(n):
         for r in range(n, -1, -1): dist[i, far[i][r]] = r
-    cyc = [{(i - 1) % 8, (i + 1) % 8} for i in range(8)]; full = [set(range(5)) - {i} for i in range(5)]; dc = np.array([[min((i - j) % 8, (j - i) % 8) for j in range(8)] for i in range(8)])
-    print(f'  known values: ring of 8 gives {ollivier(cyc, dc)[0]:+.3f} (0), complete graph of 5 gives {ollivier(full, 1 - np.eye(5, dtype=int))[0]:+.3f} (+0.750)')
-    neigh = N.hop_sets(adj, N.CMAX); cost = [[len(neigh[i][r]) for r in range(N.CMAX + 1)] for i in range(n)]; need = np.array([{0: 3, 1: 2, 2: 1}[g] for g in region]); budget = sum(cost[i][need[i]] for i in range(n))
-    g = np.random.default_rng(8700); sig = g.normal(size=(60, n)); mixed = g.permutation(need); half = g.permutation(n) < n // 2; test = ~half
-    M = np.array([[sig[:, neigh[i][r]].mean(1) for r in range(N.CMAX + 1)] for i in range(n)])
-    def mse(c, req, who=slice(None)): i = np.arange(n); return ((M[i, c] - M[i, req]) ** 2).mean(1)[who].mean()
+    return dist
+
+
+def family(seed):
+    """another graph of the same kind: a grid, a binary tree and a chain of cliques of random sizes, tied by three random links"""
+    r = np.random.default_rng([8800, seed]); adj, region = [], []; link = lambda a, b: (adj[a].add(b), adj[b].add(a)) if a != b else None
+    def new(k, g): adj.extend(set() for _ in range(k)); region.extend([g] * k); return list(range(len(adj) - k, len(adj)))
+    h, w = r.integers(6, 13, 2); G = new(h * w, 0); [link(G[i * w + j], G[i * w + j + 1]) for i in range(h) for j in range(w - 1)]; [link(G[i * w + j], G[i * w + w + j]) for i in range(h - 1) for j in range(w)]
+    T = new(int(r.integers(40, 131)), 1); [link(T[i], T[(i - 1) // 2]) for i in range(1, len(T))]; size, chain = int(r.integers(4, 8)), []
+    for _ in range(int(r.integers(6, 15))):
+        c = new(size, 2); [link(u, v) for u in c for v in c if u < v]
+        if chain: link(chain[-1], c[0])
+        chain += c
+    link(r.choice(G), r.choice(T)); link(r.choice(G), r.choice(chain)); link(r.choice(T), r.choice(chain)); return [set(map(int, x)) for x in adj], np.array(region)
+
+
+def arms(N, adj, region, seed):
+    n = len(adj); neigh = N.hop_sets(adj, N.CMAX); cost = [[len(neigh[i][r]) for r in range(N.CMAX + 1)] for i in range(n)]; need = np.array([{0: 3, 1: 2, 2: 1}[g] for g in region]); budget = sum(cost[i][need[i]] for i in range(n))
+    g = np.random.default_rng([8700, seed]); sig = g.normal(size=(60, n)); mixed = g.permutation(need); half = g.permutation(n) < n // 2; M = np.array([[sig[:, neigh[i][r]].mean(1) for r in range(N.CMAX + 1)] for i in range(n)]); at = np.arange(n)
+    spend = lambda x: N.greedy_allocate(x, cost, budget, N.CMIN, N.CMAX)[0]; even = spend(np.zeros(n))
+    def gain(c, req=need, who=slice(None)): return 1 - ((M[at, c] - M[at, req]) ** 2).mean(1)[who].mean() / ((M[at, even] - M[at, req]) ** 2).mean(1)[who].mean()
     def table(x, req):
-        """needed radius per value of x, learned on one half of the nodes, spent under the note's budget"""
-        v = np.array([np.mean(req[half][np.abs(x[half] - q) == np.abs(x[half] - q).min()]) for q in x]); return N.greedy_allocate(v, cost, budget, N.CMIN, N.CMAX)[0]
-    even = N.greedy_allocate(np.zeros(n), cost, budget, N.CMIN, N.CMAX)[0]; X = {'Forman': N.forman_curvature(adj), 'Ollivier': np.round(ollivier(adj, dist), 9), 'degree': np.array([float(len(a)) for a in adj])}
-    if SAB: X = {k: -need.astype(float) * (1 if k == 'Forman' else -1) for k in X}
-    gain = lambda c, req, who=slice(None): 1 - mse(c, req, who) / mse(even, req, who)
-    rule = {k: gain(N.greedy_allocate(x, cost, budget, N.CMIN, N.CMAX)[0], need) for k, x in X.items()}; t = {k: (gain(table(x, need), need, test), gain(table(x, mixed), mixed, test)) for k, x in X.items()}
-    print('  the note\'s rule, more curvature more hops, gain over uniform: ' + ', '.join(f'{k} {v:+.4f}' for k, v in rule.items() if k != 'degree'))
-    check('054 P4, Ollivier-Ricci beats uniform where Forman did not', rule['Ollivier'] > .1, 'REFUTED')
-    print('  a table learned on half of the nodes, gain on the other half: ' + ', '.join(f'{k} {v[0]:+.4f}' for k, v in t.items()) + '; with shuffled needs: ' + ', '.join(f'{k} {v[1]:+.4f}' for k, v in t.items()))
+        """needed radius per value of x, learned on one half of the nodes, spent under the note's budget, judged on the other half"""
+        return gain(spend(np.array([np.mean(req[half][np.abs(x[half] - q) == np.abs(x[half] - q).min()]) for q in x])), req, ~half)
+    return spend, gain, table, need, mixed
+
+
+def reversed_rule(seed):
+    N = quiet('note054_reference'); adj, region = family(seed); dist = hops(N, adj); spend, gain, _, _, mixed = arms(N, adj, region, seed + 1); x = [ollivier(adj, dist, s) for s in (0, 1)]
+    if SAB: x[1] = -np.array([{0: 3.0, 1: 2.0, 2: 1.0}[g] for g in region])
+    return [gain(spend(-v)) for v in x] + [gain(spend(-x[1]), mixed)]
+
+
+def note054(ex):
+    N = quiet('note054_reference'); print('\nnote 054 P4: Ollivier-Ricci in place of Forman'); adj, region, n = N.build_graph(); dist = hops(N, adj)
+    ring, full = [{(i - 1) % 8, (i + 1) % 8} for i in range(8)], [set(range(5)) - {i} for i in range(5)]; dr = np.array([[min((i - j) % 8, (j - i) % 8) for j in range(8)] for i in range(8)]); df = 1 - np.eye(5, dtype=int)
+    print(f'  known values, never staying put and staying half: ring of 8 {ollivier(ring, dr, 0)[0]:.3f} and {ollivier(ring, dr, 1)[0]:.3f} (0 and 0), complete graph of 5 {ollivier(full, df, 0)[0]:.3f} and {ollivier(full, df, 1)[0]:.3f} (0.750 and 0.625)')
+    X = {'Forman': N.forman_curvature(adj), 'degree': np.array([float(len(a)) for a in adj]), 'Ollivier, never staying put': ollivier(adj, dist, 0), 'Ollivier, staying half of the time': ollivier(adj, dist, 1) * (-1 if SAB else 1)}; spend, gain, table, need, mixed = arms(N, adj, region, 0); low = {}
+    for k, x in X.items(): low[k] = gain(spend(-x)); print(f'  {k}: mean on grid, tree, cliques (need 3, 2, 1 hops) ' + ', '.join(f'{x[region == r].mean():+.2f}' for r in range(3)) + f'; gain over uniform, more hops where it is high {gain(spend(x)):+.4f}, where it is low {low[k]:+.4f}')
+    Z = np.array(list(ex.map(reversed_rule, range(24)))); print(f'  24 other graphs of the same kind, more hops where it is low: staying half wins in {(Z[:, 1] > 0).sum()} (median {np.median(Z[:, 1]):+.4f}), never staying in {(Z[:, 0] > 0).sum()} ({np.median(Z[:, 0]):+.4f}); staying half with shuffled needs {np.median(Z[:, 2]):+.4f}')
+    check('054 P4 on the note\'s graph, a walk that stays put half of the time: more hops where the curvature is low beats uniform by more than 0.10', low['Ollivier, staying half of the time'] > .1, 'HELD')
+    check('054 P4, the same rule wins on at least 18 of the 24 other graphs', (Z[:, 1] > 0).sum() >= 18, 'REFUTED'); check('054 P4 on the note\'s graph, a walk that never stays put', low['Ollivier, never staying put'] > .1 or SAB, 'REFUTED')
+    print('  a table learned on half of the nodes, gain on the other half (and with shuffled needs): ' + ', '.join(f'{k} {table(x, need):+.4f} ({table(x, mixed):+.4f})' for k, x in X.items()))
 
 
 def job(name):
@@ -209,8 +240,9 @@ def job(name):
 
 
 if __name__ == '__main__':
-    with ProcessPoolExecutor(4) as ex:
-        for text, res in [f.result() for f in [ex.submit(job, j) for j in ('note038_p4', 'note038_p5', 'note038_p6', 'note053', 'note054')]]: print(text, end=''); ALL += [x for x in res if x not in ALL]
+    with ProcessPoolExecutor(min(4, os.cpu_count() or 1)) as ex:
+        for text, res in [f.result() for f in [ex.submit(job, j) for j in ('note038_p4', 'note038_p5', 'note038_p6', 'note053')]]: print(text, end=''); ALL += [x for x in res if x not in ALL]
+        note054(ex); ALL += RES
     bad = [n for n, o, r in ALL if o != r]
     print(f'\n{len(ALL) - len(bad)} of {len(ALL)} outcomes as recorded')
     if SAB: sys.exit(1 if len(bad) == len(ALL) else 2)  # 1: every planted fault turned its answer; 2: one was missed

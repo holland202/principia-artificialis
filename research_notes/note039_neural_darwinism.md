@@ -72,7 +72,7 @@ with a 60-line script.
   head fragments are exactly the ones the model can answer consistently
   under paraphrase. Ambitious; unrun; would connect this to Note #037.
 
-> **Addition, 2026-12-29 ([OPEN-ANSWERS-001](../docs/OPEN-ANSWERS-001_RESULTS.md), exploratory).** D4 was tried on 100 networks that each learned from their own 24 examples. **The first half held:** redundancy of the task bit goes with accuracy on fresh data (rank correlation +0.679). **The second half is refuted:** redundancy of the distractors does not go with the gap between own and fresh accuracy (−0.042). With 100 examples each, the first falls to +0.294 and the second is +0.111. The note gives no bar; +0.4 was used. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+> **Addition, 2026-12-29 ([OPEN-ANSWERS-001](../docs/OPEN-ANSWERS-001_RESULTS.md), exploratory).** D4 was tried on 100 networks that each learned from their own 24 examples. **The first half held:** redundancy of the task bit goes with accuracy on fresh data (rank correlation +0.679). **The second half is refuted:** redundancy of the distractors does not go with the gap between own and fresh accuracy (−0.042). With 100 examples each, the first falls to +0.294 and the second is +0.111. All networks fit their own examples perfectly, so this gap is only the lack of generalization seen from the other side. The note gives no bar; +0.4 was used. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
 
 *Reference code: `scripts/note039_reference.py` — prints every number
 above, including the refuted D2.*
