@@ -22,7 +22,7 @@ One more, on volume 1, section 5: with an even prior its free energy rises or fa
 
 **Prior art for the curvature tensor.** The main framework writes it with two indices, R + λ∇² log p. With λ = −1 that is the Bakry-Émery-Ricci tensor, Ric − Hess(ln φ) for a space with density φ (D. Bakry and M. Émery, "Diffusions hypercontractives", 1985; definition checked in J. Lott, [arXiv:math/0211065](https://arxiv.org/pdf/math/0211065v1), equation 1.1). It has a large theory. That makes the proposal more useful, not less, but it is not new. The sign matters: with positive λ the usual bell curve counts as negatively curved.
 
-**What this does not say.** Nothing here tests the pictures behind the papers. A corrected operator can still turn out to measure nothing about real models. The archived volumes IV to XV were not checked. They are kept as history.
+**What this does not say.** Nothing here tests the pictures behind the papers. A corrected operator can still turn out to measure nothing about real models. The archived volumes IV to XV were not checked here. They are kept as history, and [RECHECK-005](RECHECK-005_RESULTS.md) looks at them.
 
 [whitepapers/README.md](../whitepapers/README.md) held a stray example entry for a drift ledger and no list of the papers. It now lists them. The old text stands at its end.
 

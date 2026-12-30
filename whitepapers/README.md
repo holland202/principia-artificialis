@@ -13,7 +13,7 @@ Longer writeups. All are drafts and proposals. None has been validated on a real
 | [SECP deployment notes](secp_deployment_notes.md) | an old deployment guide, not part of the notes program |
 | [archive](archive) | volumes IV to XV and two legacy notes, kept as history |
 
-[RECHECK-004](../docs/RECHECK-004_RESULTS.md) checked the formulas of the first seven.
+[RECHECK-004](../docs/RECHECK-004_RESULTS.md) checked the formulas of the first seven. [RECHECK-005](../docs/RECHECK-005_RESULTS.md) ran the programs in the archive and checked its claims: do not use the programs as they are.
 
 ## What stood here before 2026-12-29
 
