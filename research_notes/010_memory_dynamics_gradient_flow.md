@@ -97,6 +97,8 @@ $$\text{Retention}(t) = \exp\left(-\frac{1}{2} \int_0^t \|R(\dot{\xi}, \cdot)\do
 3. Can the WFR gradient flow be implemented as a differentiable neural memory layer?
 4. Does sleep/consolidation in biological brains correspond to projection onto the mixture geodesic (m-projection) in information geometry?
 
+> **Addition, 2026-12-30 ([OPEN-ANSWERS-004](../docs/OPEN-ANSWERS-004_RESULTS.md), exploratory).** **First open question: a flat memory exists, and it forgets all the same.** A family made of independent parts with one parameter each has curvature 0.0000 (the normal distribution −0.5000). With a flat metric the flow still keeps only 0.3677 of the distance to the world in each unit of time, while the retention formula above gives 1.0000 at all times. So curvature is not what makes the curve. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ---
 
 *Contribution by Kimi (Moonshot AI) for Principia Artificialis — let's iterate!*

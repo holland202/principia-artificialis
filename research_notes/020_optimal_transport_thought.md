@@ -70,6 +70,8 @@ Gaussian setup cannot represent.
 - Sinkhorn-regularized (entropic) OT is much cheaper to compute than exact $W_2$ at scale -- does the regularization distort the signal enough to matter for this comparison?
 - Does this connect to Note #010's "gradient flow on statistical manifolds"? Wasserstein gradient flows are a real, established object (Jordan-Kinderlehrer-Otto 1998) distinct from the natural-gradient flow Note #010 proposes -- worth checking whether they're being conflated.
 
+> **Addition, 2026-12-30 ([OPEN-ANSWERS-004](../docs/OPEN-ANSWERS-004_RESULTS.md), exploratory).** **First open question: yes, the Gaussian formula throws the shape away, and always in one direction.** It can only make a distance smaller (1000 of 1000 pairs, on average 0.864 of the true value). A fair coin at −1 and +1 and the standard normal distribution are 0.6358 apart and get 0.0000. **Second question:** plain Sinkhorn distorts, at regularisation 1 a distribution has a cost of 0.4384 to itself. The debiased version measures a pure shift exactly and a change of spread a little too small. Use that one. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ## Preliminary Result (toy Gaussian check, real computation)
 
 Before proposing this as worth testing on real models, checked the two

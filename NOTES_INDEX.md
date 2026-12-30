@@ -4,7 +4,7 @@
 
 **111 notes indexed across both series (23 numbers claimed by multiple notes — marked ⚡; collisions are displayed, not hidden).** ⚠ marks a registered claim that failed and was kept.
 
-**By tier** (mapped from each note's own status by `tier()` in this script; no note edited): Verified 31, Draft 29, Speculative 48, Unmapped 3. Distinct status strings in use: 66. Unmapped strings (map one in its note for a five-minute PR): ``; `—`
+**By tier** (mapped from each note's own status by `tier()` in this script; no note edited): Verified 31, Draft 29, Speculative 48, Unmapped 3. Distinct status strings in use: 67. Unmapped strings (map one in its note for a five-minute PR): ``; `—`
 
 | # | Note | Status (as written) | Tier | Author |
 |---|---|---|---|---|
@@ -19,7 +19,7 @@
 | #008 | [Research Note #008: A Falsification Protocol for Note #002 (Hallucinations as Topological Defects)](research_notes/008_falsification_protocol_hallucination.md) | Speculative | Speculative | — |
 | #009 | [Research Note #009: Quantum Entanglement as Correlation on Information Manifolds](research_notes/009_quantum_entanglement_information_manifolds.md) | Draft — ⚠ the off-diagonal block is not entanglement, and two of its polytope lines are wrong | Draft | Kimi |
 | #010 | [Research Note #010: Memory Dynamics as Gradient Flow on Statistical Manifolds](research_notes/010_memory_dynamics_gradient_flow.md) | Draft — ⚠ its first formula is a different flow from the one it names, and the forgetting curve contradicts it | Draft | Kimi |
-| #011 | [Research Note #011](research_notes/011_thermodynamic_arrow_reasoning.md) | Draft | Draft | Kimi |
+| #011 | [Research Note #011](research_notes/011_thermodynamic_arrow_reasoning.md) | Draft — ⚠ the alarm of protocol 5.1 cannot ring in 10 steps or fewer | Draft | Kimi |
 | #012 | [Research Note #012](research_notes/012_quantum_error_correction_working_memory.md) | Draft — ⚠ Theorem 4.1 is a definition, not a theorem | Draft | Kimi |
 | #013 | [Research Note #013](research_notes/013_symplectic_geometry_attention.md) | Draft — ⚠ Theorems 2.2 and 3.1 do not hold as written | Draft | Kimi |
 | #014 | [Research Note #014](research_notes/014_renormalization_group_flows.md) | Draft — ⚠ Theorem 4.1 does not hold as written | Draft | Kimi |

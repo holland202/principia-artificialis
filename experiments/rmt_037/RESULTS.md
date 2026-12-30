@@ -12,6 +12,8 @@ refuted. 4 of 4 controls held.**
 - **Environment:** Python 3.13.18, NumPy 2.5.3, SciPy 1.18.1, x86_64 container. About 34 s for both models.
 - **Not in CI:** it needs a 2 GB weight download.
 
+> **Addition, 2026-12-30 ([OPEN-ANSWERS-004](../../docs/OPEN-ANSWERS-004_RESULTS.md), exploratory).** **The error bars on this page are too small.** They count neighbouring spacing ratios as independent, but two neighbours share a gap. For random matrices the real scatter is 1.216 times larger in the bulk and 1.155 times at the edge. The "roughly 4.6 standard errors" for GPT-2 medium's edge become 4.0. No verdict changes, because the registration decides by fixed thresholds. With 144 heads the smallest difference that can be seen at the edge is 0.043, so 0.012 in GPT-2 small says nothing either way. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ## Failures first
 
 1. **R4 REFUTED.** At the edge (the top 10% of singular values), GPT-2 small's trained ⟨r̃⟩ differed from its random
