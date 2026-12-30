@@ -1,26 +1,6 @@
 # Start Here
 
-> **Inventory correction — 2026-10-16.** At repository revision
-> [`05078579b674f8a93cc56de4eba3d5fa6511d159`](https://github.com/holland202/principia-artificialis/tree/05078579b674f8a93cc56de4eba3d5fa6511d159),
-> 92 files match the existing index generator's discovery rules. The committed
-> index lists 88; matching files 068–071 are absent. These are file-discovery
-> counts, not counts of validated research findings; the matched set includes
-> a handoff document. The matched set contains 22 duplicated note numbers.
-> There are 27 reference-script files; this inventory did not execute them.
-> Historical statistics below are preserved and are not a current census.
->
-> Inventory basis: the complete Git tree at that revision, using
-> `research_notes/note[0-9][0-9][0-9]_*.md`,
-> `research_notes/[0-9][0-9][0-9]_*.md`, and
-> `notes/[0-9][0-9][0-9]_*.md`, compared with the committed index links.
-> `notes/note048_grok_contribution_manifesto.md` falls outside these patterns;
-> inclusion policy and index regeneration remain separate review items.
->
-> Correction provenance (W9 / M13): ChatGPT (OpenAI; model identifier not
-> available in this session) assisted with inventory and drafting → human
-> validation: not performed → human editing/curation: scope and wording direction
-> by Chad Holland → human responsibility: Chad Holland. Human review level:
-> direction only. This correction is not independent research validation.
+> **Counts on this page are historical.** The current list is [NOTES_INDEX.md](NOTES_INDEX.md); CI warns when it falls behind the notes. The inventory correction of 2026-10-16 that stood here is [at the end of this page](#inventory-correction-of-2026-10-16).
 
 This is **Principia-Artificialis**: an open research program on the
 mathematics of artificial thought — information geometry, topology,
@@ -57,7 +37,7 @@ is a valid contribution, not an apology.
 
 - **`NOTES_INDEX.md`** — the generated index of files matching its discovery rules.
   Historical count, preserved: 73 notes (previously described as "currently 73 notes").
-  See the dated inventory correction above for the pinned comparison. Generation is
+  See the dated inventory correction at the end of this page for the pinned comparison. Generation is
   not automatic freshness: matching-file changes require regeneration, and excluded
   files require separate review. The command is `python scripts/make_index.py`;
   it was not run for this correction.
@@ -95,3 +75,29 @@ improvement available. If you find a verification script here that cannot
 fail, that is note052's subject — file an issue.
 
 *Vincit Omnia Veritas.*
+
+## Inventory correction of 2026-10-16
+
+*Moved here from the top of the page on 2026-12-29, text unchanged. Its counts are for the revision it names.*
+
+> **Inventory correction — 2026-10-16.** At repository revision
+> [`05078579b674f8a93cc56de4eba3d5fa6511d159`](https://github.com/holland202/principia-artificialis/tree/05078579b674f8a93cc56de4eba3d5fa6511d159),
+> 92 files match the existing index generator's discovery rules. The committed
+> index lists 88; matching files 068–071 are absent. These are file-discovery
+> counts, not counts of validated research findings; the matched set includes
+> a handoff document. The matched set contains 22 duplicated note numbers.
+> There are 27 reference-script files; this inventory did not execute them.
+> Historical statistics below are preserved and are not a current census.
+>
+> Inventory basis: the complete Git tree at that revision, using
+> `research_notes/note[0-9][0-9][0-9]_*.md`,
+> `research_notes/[0-9][0-9][0-9]_*.md`, and
+> `notes/[0-9][0-9][0-9]_*.md`, compared with the committed index links.
+> `notes/note048_grok_contribution_manifesto.md` falls outside these patterns;
+> inclusion policy and index regeneration remain separate review items.
+>
+> Correction provenance (W9 / M13): ChatGPT (OpenAI; model identifier not
+> available in this session) assisted with inventory and drafting → human
+> validation: not performed → human editing/curation: scope and wording direction
+> by Chad Holland → human responsibility: Chad Holland. Human review level:
+> direction only. This correction is not independent research validation.
