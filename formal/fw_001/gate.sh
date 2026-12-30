@@ -14,6 +14,10 @@ f068fcaf7aa1b64b9561470bdae9d58b6454a0b4abf7963f359775586da43804  FW001.lean
 0f13c2248f340736bfab36f065c0ce8a44916ee6d77e37743959add5b20d60ac  FW001_neg.lean
 7c1db9c44143f1ec628a2c1dbf7d0f9d11fb673ba9f6f1f9e1a8ff17bf8df5d2  FW001_sorry.lean
 8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205  lean-toolchain
+5d317d6a85aee2b760b48c0492a49d23d03844fc662110f0f579cf0ced383523  expected/FW001.lean.txt
+1bbcd1842afd3109ce0267a8d4e403a58dbdaa5535156a2afda1f32b5c9fc139  expected/FW001_false.lean.txt
+b6c195988bee191627c0f9670e83212d1b2e36f66f963324cd4e168c1ffcf791  expected/FW001_neg.lean.txt
+33929b97aa8ff53b5d130abc4bc5e581ce2440558ecd05aa5c37f07e101dc98b  expected/FW001_sorry.lean.txt
 PINS
 version=$(lean --version 2>&1) || refuse "lean --version failed"
 case "$version" in
