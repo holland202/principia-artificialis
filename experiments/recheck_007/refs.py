@@ -30,7 +30,7 @@ bad = 0
 count = {}
 for r in rows:
     text = (ROOT / r['file']).read_text(encoding='utf-8')
-    linked = r['verdict'] != 'WRONG'
+    linked = r['verdict'] != 'WRONG' and not r.get('no_address')  # an entry without an address has no number to find
     problem = []
     if plain(r['our_words']) not in plain(text):
         problem.append('our words no longer stand in the file')
@@ -53,6 +53,8 @@ for r in rows:
     if problem or r['verdict'] != 'RIGHT':
         print(f"{r['verdict']:5} {r['id']}: {r['file'].split('/')[-1]}" + (f" | {r['note']}" if r.get('note') else '') + (f"  PROBLEM: {'; '.join(problem)}" if problem else ''))
 print(f'\n{len(rows)} looked up: {count}; {bad} with a problem')
+late = [r for r in rows if r.get('added')]
+print(f"second batch: {len(late)}, of which {sum(bool(r.get('no_address')) for r in late)} without an address in our file")
 
 # note 042, "the Fisher-Rao metric ... becomes the Wasserstein distance": two certain outcomes, a near and a far pair
 fisher_rao = lambda p, q: 2 * math.acos(sum(math.sqrt(a * b) for a, b in zip(p, q)))

@@ -83,6 +83,27 @@ RIGHT nist.gov/publications/traceability-considerations: exp001_measurement_limi
 RIGHT cambridge.org/core_title/gb/423213: NOVELTY_AUDIT_2026-11-10.md  PROBLEM: names ['Busemeyer', 'Bruza'] are not all authors
 RIGHT NIST.SP.1500-18r1: exp001_measurement_limitations_20261014.md  PROBLEM: our words are not in the title
 TITLE 2612.32716: INTAKE.md | only number and title were seen; the intake page says itself that it did not open the paper  PROBLEM: our words are not in the title
+RIGHT 10.1073/pnas.17.5.315: 2026_drive_historical_volume_VIII.md  PROBLEM: names ['Koopman'] are not all authors; the year is 2026
+RIGHT 10.1007/s11071-005-2824-x: 2026_drive_historical_volume_VIII.md  PROBLEM: names ['Mezić'] are not all authors; the year is 1931
+RIGHT 10.1007/s00332-015-9258-5: 2026_drive_historical_volume_VIII.md  PROBLEM: names ['Williams', 'Kevrekidis', 'Rowley'] are not all authors; the year is 2005
+RIGHT 10.1063/1.4772195: 2026_drive_historical_volume_VIII.md  PROBLEM: names ['Budišić', 'Mohr', 'Mezić'] are not all authors; the year is 2015
+RIGHT 10.1109/JPROC.2006.887293: 2026_drive_historical_volume_XII.md  PROBLEM: names ['Olfati-Saber', 'Fax', 'Murray'] are not all authors; the year is 2012
+RIGHT 10.1109/TIT.2006.874516: 2026_drive_historical_volume_XII.md | the record is the edition in IEEE Transactions on Information Theory 52(6), with the same pages; our journal, IEEE/ACM Transactions on Networking 14(SI), was not opened  PROBLEM: names ['Boyd', 'Ghosh', 'Prabhakar', 'Shah'] are not all authors; the year is 2007
+RIGHT 10.1016/S0167-2789(00)00094-4: 2026_drive_historical_volume_XII.md  PROBLEM: names ['Strogatz'] are not all authors; the year is 2006
+RIGHT 10.1145/321738.321743: 2026_drive_historical_volume_XIII.md  PROBLEM: names ['Liu', 'Layland'] are not all authors; the year is 2000
+RIGHT 10.1023/B:TIME.0000045315.61234.1e: 2026_drive_historical_volume_XIII.md  PROBLEM: names ['Sha', 'Abdelzaher', 'Arzen'] are not all authors; the year is 1973
+RIGHT 10.1109/HPCA.2019.00048: 2026_drive_historical_volume_XIII.md  PROBLEM: names ['Wu', 'Brooks', 'Chen'] are not all authors; the year is 2004
+RIGHT 10.1609/aaai.v32i1.11694: 2026_drive_historical_volume_XIV.md | the record has no page numbers, so ours were not compared  PROBLEM: names ['Henderson', 'Islam', 'Bachman'] are not all authors; the year is 2019
+RIGHT 10.1038/nrn.2016.44: 2026_drive_historical_volume_XV.md  PROBLEM: names ['Tononi', 'Boly', 'Massimini', 'Koch'] are not all authors; the year is 2018
+RIGHT 10.1007/s00454-002-2885-2: note041_persistent_homology.md  PROBLEM: names ['Edelsbrunner', 'Letscher', 'Zomorodian'] are not all authors; the year is 2016
+RIGHT 10.1038/nrn2787: note043_free_energy_of_reasoning.md  PROBLEM: names ['Friston'] are not all authors; the year is 2002
+RIGHT 10.1090/S0273-0979-09-01249-X: 2026_drive_historical_volume_IV.md  PROBLEM: names ['Carlsson'] are not all authors; the year is 2010
+RIGHT 10.1090/S0273-0979-07-01191-3: 2026_drive_historical_volume_IV.md  PROBLEM: names ['Ghrist'] are not all authors; the year is 2009
+RIGHT 10.1090/S0002-9947-1969-0236719-2: 016_quantum_geometric_transformer.md  PROBLEM: names ['Bures'] are not all authors; the year is 2008
+RIGHT 1606.06565: 2026_drive_historical_volume_X.md  PROBLEM: names ['Amodei', 'Olah', 'Steinhardt'] are not all authors; the year is 1969
+RIGHT 2001.08361: 2026_drive_historical_volume_XV.md  PROBLEM: names ['Kaplan', 'McCandlish', 'Henighan'] are not all authors; the year is 2016
+RIGHT 1706.03762: 2026_drive_historical_volume_XI.md | the page numbers of the proceedings were not opened  PROBLEM: names ['Vaswani', 'Shazeer', 'Parmar'] are not all authors; the year is 2020
 
-85 looked up: {'RIGHT': 77, 'LOOSE': 2, 'WRONG': 5, 'TITLE': 1}; 85 with a problem
+105 looked up: {'RIGHT': 97, 'LOOSE': 2, 'WRONG': 5, 'TITLE': 1}; 105 with a problem
+second batch: 20, of which 18 without an address in our file
 note 042: outcomes 1 apart and 1 apart. Fisher-Rao 3.1416 and 3.1416, Wasserstein 1.0000 and 1.0000

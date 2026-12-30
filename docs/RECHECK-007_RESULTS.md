@@ -33,4 +33,13 @@ Note 042 has a dated correction. The archived files are unchanged, and the page 
 
 With `--sabotage` every paper gets the data of its neighbour in the list. The script then finds a problem in every row and exits 1.
 
+## Addition, 2026-12-30: 20 more looked up
+
+Of the entries that had only been read, 20 were now looked up: 17 in Crossref by title, 2 at arXiv, 1 in alphaXiv. **All 20 papers exist, and their names, titles and years are right.** 18 of them stand in our files without an address; the other two carry an arXiv number that [CITE-001](CITE-001_RESULTS.md) had already checked. Three small gaps:
+
+- *Randomized Gossip Algorithms*: the record found is the edition in another journal, with the same pages. The journal that our file names was not opened.
+- *Deep Reinforcement Learning that Matters* and *Attention Is All You Need*: the page numbers were not compared.
+
+That leaves 57 entries that I only read. The list, the script and both outputs now hold 105 papers, 97 of them right. The text above is unchanged.
+
 **Provenance (M13).** Claude Duet (Anthropic) at Chad Edward Holland's direction → human validation: not performed → human responsibility: Chad Edward Holland. Review level: direction only.

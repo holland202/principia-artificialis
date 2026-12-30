@@ -7,5 +7,6 @@ WRONG 10.2969/aspm/05710343: 2026_drive_historical_volume_V.md | the year is 201
 LOOSE web.cs.umass.edu/publication/docs/2015/UM-CS-2015-007: NOVELTY_AUDIT_2026-11-10.md | the linked report is by Smith, Barr, Le Goues and Brun, 2015
 TITLE 2612.32716: INTAKE.md | only number and title were seen; the intake page says itself that it did not open the paper
 
-85 looked up: {'RIGHT': 77, 'LOOSE': 2, 'WRONG': 5, 'TITLE': 1}; 0 with a problem
+105 looked up: {'RIGHT': 97, 'LOOSE': 2, 'WRONG': 5, 'TITLE': 1}; 0 with a problem
+second batch: 20, of which 18 without an address in our file
 note 042: outcomes 1 apart and 10 apart. Fisher-Rao 3.1416 and 3.1416, Wasserstein 1.0000 and 10.0000
