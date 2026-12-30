@@ -1,0 +1,34 @@
+note 035, experiment 1: attention a ~ exp(alpha s) over 16 places, from even (alpha 0) to one place
+  with an even prior F = log 16 + (T - 1) S, to 1e-12. F from even to sharp: T = 0.5: 1.386 to 2.773, T = 1: 2.773 to 2.773, T = 2: 5.545 to 2.773
+  cases of 200 in which F turns anywhere on the way: even prior T = 0.5: 0, T = 1: 0, T = 2: 0; random prior T = 0.5: 130, T = 1: 136, T = 2: 102
+  random prior, lowest F strictly between even and sharp: T = 0.5: 105, T = 1: 67, T = 2: 5; highest F strictly between: T = 0.5: 35, T = 1: 79, T = 2: 97
+  => 035 experiment 1, with an even prior F has a band of its own between even and sharp: REFUTED
+
+note 031, experiment 1: lenses as Gaussians, consensus = least sum of squared Fisher-Rao distances. One axis; axes add up when the covariances are diagonal
+  two equally sure lenses, 0 deviations apart: consensus deviation 1.000 (formula 1.000, Wasserstein 1.000, plain mixture 1.000); conflict cost 0.000 (Wasserstein 0.000)
+  two equally sure lenses, 1 deviations apart: consensus deviation 1.061 (formula 1.061, Wasserstein 1.000, plain mixture 1.118); conflict cost 0.480 (Wasserstein 0.500)
+  two equally sure lenses, 2 deviations apart: consensus deviation 1.225 (formula 1.225, Wasserstein 1.000, plain mixture 1.414); conflict cost 1.734 (Wasserstein 2.000)
+  two equally sure lenses, 4 deviations apart: consensus deviation 1.732 (formula 1.732, Wasserstein 1.000, plain mixture 2.236); conflict cost 5.255 (Wasserstein 8.000)
+  two equally sure lenses, 8 deviations apart: consensus deviation 3.000 (formula 3.000, Wasserstein 1.000, plain mixture 4.123); conflict cost 12.429 (Wasserstein 32.000)
+  two equally sure lenses, 16 deviations apart: consensus deviation 5.745 (formula 5.745, Wasserstein 1.000, plain mixture 8.062); conflict cost 23.692 (Wasserstein 128.000)
+  => 031 experiment 1, two equally sure lenses that disagree have a consensus less sure than both: HELD
+  three lenses (-2, 0.5), (0, 1), (3, 2): consensus mean -0.623, deviation 1.574, conflict cost 8.783
+  200 random sets of 2 to 6 lenses: consensus deviation above the geometric mean of theirs in 200, below the least sure lens in 143. The same lenses with equal means: it is the geometric mean, to 1e-6
+  => 031, a consensus is never surer than the geometric mean of its lenses, and equals it only when their means agree: HELD
+
+note 032, experiment 1: paths on the surface of Gaussians with known geometry. K = the note's integrated curvature, Kg = the repaired one
+  geodesic, even: K 0.000, Kg 0.000
+  geodesic, stops and starts: K 61.094, Kg 0.000
+  geodesic, evenly in half the time: K 0.000, Kg 0.000
+  small corrections, even: K 4.382, Kg 1.029
+  small corrections, stops and starts: K 62.728, Kg 1.029
+  small corrections, evenly in half the time: K 8.765, Kg 1.029
+  meandering, even: K 28.412, Kg 5.581
+  meandering, stops and starts: K 92.085, Kg 5.581
+  meandering, evenly in half the time: K 56.823, Kg 5.581
+  => 032 experiment 1, at an even pace K puts the geodesic at 0, small corrections above it and meandering on top: HELD
+  => 032, K near 0 means geodesic whatever the pace: REFUTED
+  => 032, the repaired Kg does not see the pace and keeps the order: HELD
+  geodesic with noise of 0.01 on every step, median of 200, for 50, 100, 200, 400, 800 steps: K 128, 517, 2115, 8439, 33925 (power 2.01); Kg 20, 82, 347, 1102, 2590 (power 1.77)
+
+6 of 6 outcomes as recorded

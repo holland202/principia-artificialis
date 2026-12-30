@@ -1,0 +1,25 @@
+note 062, on the stored outputs: reading both ends of a range adds 10 numbers, in note 067; 10 of them found
+  => 062 P11, both ends of a range add only numbers that are found: HELD
+note 064, 100 new seeds; 99 changes reach the probe
+  after the drift, where the change does harm: 100 fresh cases stop 99 of 99, 5 fresh cases stop 99
+  without a drift, where the change is good: 100 cases block 20 of 99, 200 cases block 0
+  => 064 D2, 100 fresh cases stop the harmful change in at least 90%: HELD
+note 065, 100 new seeds
+  harmful changes: visible audit (R3v) 91, committed reports (R3c) 0
+  share of the reports that a witness saw, and harmful changes: 0%: 91, 10%: 58, 20%: 31, 50%: 2, 80%: 1, 100%: 0
+  => 065 D1, without a witness the commitment is as weak as R3v: HELD
+  (true by construction: a source that may revise everything is R3v. The rates in between are the news)
+  half a witness on 400 more seeds: 18 harmful changes
+  honest sources, wrong in 2, 20 and 35%: wrong labels, majority 7.76%, Dawid-Skene 2.38%, better in 99 and worse in 0 of 100; trust 0.95 0.81 0.65
+  => 065 D2, Dawid-Skene beats majority when honest sources differ: HELD
+  two sources share a hidden fault: wrong labels, majority 10.63%, Dawid-Skene 11.60%, better in 0 and worse in 89 of 100; trust 0.95 0.95 0.89
+note 067, exact sums
+  evaluator catches 90%, 1% false alarms, true rate 0.005: composed bound misses 0.00%, simple bound 0.02%, median of the composed bound 0.0392
+  evaluator catches 90%, 1% false alarms, true rate 0.04: composed bound misses 0.00%, simple bound 0.64%, median of the composed bound 0.0949
+  => 067 D1, both bounds still cover with 1% false alarms: HELD
+  canaries caught at 0.95, real cases at 0.6, true rate 0.04: the composed bound misses 12.49% (promised: 5%)
+  with 20, 100 and 500 canaries: 12.49%, 30.71%, 39.70%. More canaries make it worse
+  real cases caught at 0.70 and 0.65: 4.50%, 7.66%
+  => 067 D2, canaries that are easier than real cases break the bound: HELD
+
+6 of 6 outcomes as recorded

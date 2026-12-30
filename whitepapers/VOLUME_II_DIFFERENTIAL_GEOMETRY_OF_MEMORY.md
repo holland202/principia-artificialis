@@ -43,6 +43,8 @@ Equip the manifold with
 $$ g_{ij} = I_{ij} + \lambda H_{ij} + \mu C_{ij} $$
 where $I_{ij}$ is Fisher Information, $H_{ij}$ is entropy curvature, and $C_{ij}$ is causal coupling.
 
+> **Addition, 2026-12-29 ([RECHECK-004](../docs/RECHECK-004_RESULTS.md)).** This is a metric only for small $\lambda$. For a probability distribution in its own coordinates the second derivative of the entropy is $-I_{ij}$. So without the causal part $g = (1-\lambda) I$, which is zero at $\lambda = 1$ and negative beyond. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ## 4. Geodesic Memory Retrieval
 
 Memory retrieval solves
@@ -56,6 +58,8 @@ $$ T_{ij} = \nabla_i \nabla_j H - \alpha R_{ij} + \beta F_{ij} $$
 where $H$ is the entropy field, $R_{ij}$ is Ricci curvature, and $F_{ij}$ is the Fisher Information tensor.
 
 **Interpretation**: High $||T||$ means the memory region wants to reorganize.
+
+> **Addition, 2026-12-29 ([RECHECK-004](../docs/RECHECK-004_RESULTS.md)).** With $\nabla$ read as the ordinary derivative in those coordinates, the first and the last term here are one for the same reason: $T = (\beta - 1) F - \alpha R$. At $\beta = 1$ only the curvature is left. With the covariant derivative of the metric itself a further term, in the first derivatives of $H$, is added. The text does not say which is meant. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
 
 ## 6. Memory Crystallization
 
@@ -89,6 +93,8 @@ class MemoryState:
         T = self.memory_tension()
         return np.exp(-np.linalg.norm(T))
 ```
+
+> **Addition, 2026-12-29 ([RECHECK-004](../docs/RECHECK-004_RESULTS.md)).** This is a sketch and does not run: `hessian`, `alpha`, `beta` and `np` are never defined. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
 
 ## 9. Predictions & Experimental Plan
 

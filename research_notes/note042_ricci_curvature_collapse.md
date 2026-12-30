@@ -63,6 +63,8 @@ The mathematics of Ricci curvature on metric measure spaces (Ollivier, 2009) is 
 
 2. **Fisher‑Rao metric** on the simplex: The natural metric for probability distributions, which becomes the Wasserstein distance under the Hellinger‑type transform (Chizat et al., 2018).
 
+   > **Correction, 2026-12-30 ([RECHECK-007](../docs/RECHECK-007_RESULTS.md)).** It does not become the Wasserstein distance, and the paper does not say so. [Chizat and others](https://arxiv.org/abs/1506.06430) build a new metric *between* the two. The Fisher-Rao distance does not know which outcomes lie close together: two certain outcomes are 3.1416 apart whether they lie 1 or 10 steps from each other, while the Wasserstein distance is 1.0000 or 10.0000. So a curvature computed with one says nothing yet about the other.
+
 3. **Geodesic regression** on information manifolds: Note #005 (Grok/xAI) proposes that reasoning is a geodesic on the Fisher‑Rao manifold. This note adds curvature as the driving dynamical quantity.
 
 4. **Hallucinations as topological defects**: Note #002 (holland202) and Note #008 (falsification protocol) provide null models for hallucination detection. Ricci curvature adds a geometric early‑warning signal.

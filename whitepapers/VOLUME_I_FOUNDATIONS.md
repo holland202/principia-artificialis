@@ -72,6 +72,8 @@ where:
 
 This is a genuinely new construct — a coupling between pure geometry and model-state sensitivity.
 
+> **Addition, 2026-12-29 ([RECHECK-004](../docs/RECHECK-004_RESULTS.md)).** The two halves do not interact. $R_{ijkl}$ changes sign when $i$ and $j$ are swapped, the second derivative does not, so each can be read off the sum unchanged. $k$ and $l$ also stand for coordinates in one half and for tokens in the other. The two-index form in the [main framework](PRINCIPIA_ARTIFICIALIS_MAIN_FRAMEWORK.md) is, with $\lambda = -1$, the Bakry-Émery-Ricci tensor of 1985, so "genuinely new" does not hold for it. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ## Experimental Program (for each volume)
 
 - Formal axioms and definitions

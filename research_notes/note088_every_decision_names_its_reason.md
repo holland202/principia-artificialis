@@ -509,6 +509,8 @@ change to `library/policy_log.jsonl` is what stands against it.
 
 **The next unrun test (M15).** After a decision under B, cut B's line off and run the examiner: does it notice that the decision names a longer log?
 
+> **Addition, 2026-12-29 ([OPEN-ANSWERS-002](../docs/OPEN-ANSWERS-002_RESULTS.md), exploratory).** It was run, on a copy of the real library with 100 of its 580 decisions put under a second, built policy B. **The examiner notices:** with B's line cut off it calls exactly those 100 TAMPERED and exits 1, and also when A's line is written again in its place. It does *not* notice when the 100 decisions go together with the line, or are rewritten as if A had ruled. Nothing stored in the files then contradicts them. Against that stands `approve.py history` (K7), which compares the log with its own past in git. An examiner that asks only for today's rule notices none of it. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 **Provenance (M13).** Claude (Anthropic, Claude Opus 5.6) found, registered, repaired and tested this in a scheduled run → human validation: not performed → human responsibility: Chad Edward Holland. Review level: direction only.
 
 ## Clarification K7 — the log only grows (appended 2026-12-24, after `74df826`; registered before it is built or run)

@@ -85,6 +85,8 @@ $$
 
 This quantity is not a theory of intelligence by itself. It is a candidate observable. In a toy setting, a low-curvature path corresponds to a direct, nearly geodesic trajectory through latent state space. A high-curvature path may correspond to repeated correction, backtracking, or unstable internal updates. The question is whether a useful signal survives the messiness of real networks.
 
+> **Addition, 2026-12-29 ([RECHECK-004](../docs/RECHECK-004_RESULTS.md)).** The acceleration $a(t)$ also contains changes of speed. A straight line walked faster and faster gives $K = 2.0000$, and a circle gives half as much when it is walked at half the speed. To measure the bend alone, take the part of $a$ at right angles to $\dot\gamma$ and divide by the speed, $\int |a_\perp| / |\dot\gamma| \, dt$. The circle then gives 6.2831 at any speed, the line 0. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ### 4.1 Information geometry as the natural metric
 
 Suppose the AI state at time $t$ induces a categorical distribution $p_t(y)$ over outcomes. Then the Fisher information metric is a natural local metric on the manifold of such distributions. For a parametric family $p(y mid \theta)$,
@@ -144,6 +146,8 @@ a_i(\alpha) = \frac{e^{\alpha s_i}}{\sum_j e^{\alpha s_j}},
 $$
 
 with scores $s_i$. Then one measures entropy, KL divergence, and free energy as functions of $\alpha$. The point is to see whether there is a Goldilocks band where performance is best and pathology least likely.
+
+> **Addition, 2026-12-29 ([RECHECK-004](../docs/RECHECK-004_RESULTS.md)).** With an even prior this free energy cannot show such a band. There $F = \lambda \log n + (\beta^{-1} - \lambda) S$, so its lowest point is always at no focus or at full focus. A band needs a measure of performance beside it. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
 
 ### 5.1 Entropy production and depth
 

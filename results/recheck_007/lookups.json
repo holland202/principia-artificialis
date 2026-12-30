@@ -1,0 +1,1356 @@
+[
+ {
+  "id": "1603.01533",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Josz",
+   "Fliscounakis",
+   "Maeght",
+   "Panciatici"
+  ],
+  "year": 2016,
+  "title": "AC Power Flow Data in MATPOWER and QCQP Format: iTesla, RTE Snapshots, and PEGASE",
+  "file": "docs/KXREAL-001_PREREG.md",
+  "our_words": "Josz and others",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "2305.04091",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Wang",
+   "Xu",
+   "Lan",
+   "Hu",
+   "Lan",
+   "Lee",
+   "Lim"
+  ],
+  "year": 2023,
+  "title": "Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models",
+  "file": "docs/CALC-001_RESULTS.md",
+  "our_words": "Plan-and-Solve",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "2402.15390",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Rushing",
+   "Nanda"
+  ],
+  "year": 2024,
+  "title": "Explorations of Self-Repair in Language Models",
+  "file": "research_notes/note085_layernorm_offset_backup_heads.md",
+  "our_words": "Rushing and Nanda",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "2509.01170",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Abbahaddou",
+   "Malliaros",
+   "Lutzeyer",
+   "Vazirgiannis"
+  ],
+  "year": 2025,
+  "title": "ADMP-GNN: Adaptive Depth Message Passing GNN",
+  "file": "docs/KXREAL-001_PREREG.md",
+  "our_words": "ADMP-GNN",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "2602.05358",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Regmi",
+   "Li",
+   "KC"
+  ],
+  "year": 2026,
+  "title": "Bayesian Neighborhood Adaptation for Graph Neural Networks",
+  "file": "docs/KXREAL-001_PREREG.md",
+  "our_words": "Bayesian Neighborhood Adaptation",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "2608.16822",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Pena-Caballero",
+   "Tarawneh",
+   "Lu"
+  ],
+  "year": 2026,
+  "title": "Adaptive Repulsive Pheromone Clustering for Foraging Robot Swarms",
+  "file": "docs/SWARM-SHARE-001_RESULTS.md",
+  "our_words": "Pena-Caballero and others, 2026",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "2610.12582",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Ladhak",
+   "Acharya",
+   "Akle Serano",
+   "Sun",
+   "Ginsburg",
+   "Puvvada"
+  ],
+  "year": 2026,
+  "title": "One Model to Loop Them All: Elastic Latent Recurrence for Language Models",
+  "file": "docs/proposals/LOOP-FLIPS-001_PROPOSAL_2026-12-26.md",
+  "our_words": "One Model to Loop Them All",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "2610.19768",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Zhou",
+   "Zhang",
+   "Huang",
+   "Li",
+   "Chen",
+   "Wang"
+  ],
+  "year": 2026,
+  "title": "Learning to Compute Is Not Learning to Retain or Reuse in Looped Transformers",
+  "file": "docs/proposals/LOOP-FLIPS-001_PROPOSAL_2026-12-26.md",
+  "our_words": "Learning to Compute Is Not Learning to Retain",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "2610.30200",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Hegde"
+  ],
+  "year": 2026,
+  "title": "Detection Is Not Enough: Targeted Retries Break Correct Answers",
+  "file": "docs/proposals/LOOP-FLIPS-001_PROPOSAL_2026-12-26.md",
+  "our_words": "Detection Is Not Enough",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "2610.31372",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Siow",
+   "Xin",
+   "Wang",
+   "Tang",
+   "Yao",
+   "Qi",
+   "Zhang",
+   "Hou",
+   "Tang",
+   "Li"
+  ],
+  "year": 2026,
+  "title": "RIDAR: Safeguarding Research Integrity in Autonomous Research Agents via Automated Detection and Runtime Intervention",
+  "file": "docs/proposals/SWAY-BOUNDARY-001_PROPOSAL_2026-12-26.md",
+  "our_words": "RIDAR",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "2610.33958",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Bellam"
+  ],
+  "year": 2026,
+  "title": "How Much Do Structural Tools Help Small Coding Agents? A Placebo-Controlled Scale Study of Code Localization",
+  "file": "docs/CALC-001_PREREG.md",
+  "our_words": "a study of small coding models",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "2610.36709",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Mallappa"
+  ],
+  "year": 2026,
+  "title": "Is Token Confidence Just Chain Length? A Signal-Processing Audit of Reasoning Traces",
+  "file": "docs/FER-002_PREREG.md",
+  "our_words": "a well-known confidence score falls to chance once length is removed",
+  "verdict": "RIGHT",
+  "note": "the abstract confirms this sentence; the figure 0.636 is not in the abstract and was not looked up again"
+ },
+ {
+  "id": "2611.11201",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Yang",
+   "Li",
+   "Zhang",
+   "Wojtczak"
+  ],
+  "year": 2026,
+  "title": "When Self-Consistency Hurts: The Hidden Cost of Majority Voting in Small Language Models",
+  "file": "docs/CALC-001_PREREG.md",
+  "our_words": "Voting has a cost",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "2611.31165",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Ma",
+   "Zhang"
+  ],
+  "year": 2026,
+  "title": "When Does Overriding the Majority Vote Help?",
+  "file": "docs/CALC-001_RESULTS.md",
+  "our_words": "running programs repaired more answers than it broke",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "2611.38395",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Agrawal",
+   "Sharma",
+   "Jayshree",
+   "Jiang"
+  ],
+  "year": 2026,
+  "title": "Verification Beats Voting, If the Verifier Is Stronger: Gold-Free Answer Selection Without Re-Solving",
+  "file": "docs/CALC-001_PREREG.md",
+  "our_words": "A checker can beat a vote",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "2612.02507",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Šuppa",
+   "Kopčan"
+  ],
+  "year": 2026,
+  "title": "The Placebo Improvement: Stress-Testing False Claims by Autonomous Research Agents",
+  "file": "references/intake_2026-12-24/INTAKE.md",
+  "our_words": "false improvements claimed by research agents",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "2612.02531",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Zhang",
+   "Xia",
+   "Wu",
+   "Li",
+   "Yue",
+   "Tu"
+  ],
+  "year": 2026,
+  "title": "Forensic Answerability: When Do AI Agent Records Support a Claim?",
+  "file": "references/intake_2026-12-24/INTAKE.md",
+  "our_words": "Zhang et al.",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "2612.02770",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Bacon",
+   "Taboga",
+   "Larouche"
+  ],
+  "year": 2026,
+  "title": "EvidenceTree: An Auditable Confirmation Harness for Adaptive Scientific Agents",
+  "file": "docs/proposals/SWAY-BOUNDARY-001_PROPOSAL_2026-12-26.md",
+  "our_words": "EvidenceTree",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "2612.12564",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Xu",
+   "Su",
+   "Chen",
+   "Xu",
+   "Dai",
+   "Qiu"
+  ],
+  "year": 2026,
+  "title": "LLM Memory After Source Revocation: Claim Persistence and Targeted Invalidation in RAG",
+  "file": "references/intake_2026-12-24/INTAKE.md",
+  "our_words": "Xu et al.",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "2612.15554",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Kassis"
+  ],
+  "year": 2026,
+  "title": "Science Superpowers, tested with itself: a pre-registered ablation of a pre-registration workflow for AI research agents",
+  "file": "docs/proposals/SWAY-BOUNDARY-001_PROPOSAL_2026-12-26.md",
+  "our_words": "5 of 64 without it, 4 of 64 with it",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "2612.15967",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Jalaian",
+   "Dasari"
+  ],
+  "year": 2026,
+  "title": "Your Research Loop Is Measuring Noise: Accept Rules for Autonomous Experimentation",
+  "file": "references/intake_2026-12-24/INTAKE.md",
+  "our_words": "research loops that measure noise",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "2612.25599",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Zhu",
+   "Jin",
+   "Huang",
+   "You"
+  ],
+  "year": 2026,
+  "title": "Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained Looped Language Models",
+  "file": "docs/proposals/LOOP-FLIPS-001_PROPOSAL_2026-12-26.md",
+  "our_words": "Do Loops Count as Reasoning Steps?",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "2612.31089",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Zheng",
+   "Wu",
+   "Dai",
+   "Wang",
+   "Li"
+  ],
+  "year": 2026,
+  "title": "ProvMem: An Authority-to-Commit Monitor for Persistent-Memory LLM Agents",
+  "file": "references/intake_2026-12-24/INTAKE.md",
+  "our_words": "Zheng et al.",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "2612.32947",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Jiao"
+  ],
+  "year": 2026,
+  "title": "Blame Laundering: Log Deletion Attacks on Multi-Agent Failure Attribution",
+  "file": "references/intake_2026-12-24/INTAKE.md",
+  "our_words": "deleted logs that shift the blame between agents",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "2612.36359",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Jalaian",
+   "Dasari"
+  ],
+  "year": 2026,
+  "title": "Measure First: The Noise Floor of an Autonomous Research Loop Dominates Its Accept Rule",
+  "file": "references/intake_2026-12-24/INTAKE.md",
+  "our_words": "research loops that measure noise",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "2612.40886",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Balaji"
+  ],
+  "year": 2026,
+  "title": "Predicting Chain-of-Thought Correctness from Trajectory Geometry",
+  "file": "docs/FER-002_PREREG.md",
+  "our_words": "geometric features of the sentences keep a signal beyond length",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "10.1007/s11721-015-0104-z",
+  "looked_up_at": "Crossref record",
+  "authors": [
+   "Hecker",
+   "Moses"
+  ],
+  "year": 2015,
+  "title": "Beyond pheromones: evolving error-tolerant, flexible, and scalable ant-inspired robot swarms",
+  "file": "docs/SWARM-PLAN-001_RESULTS.md",
+  "our_words": "Hecker and Moses, 2015",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "10.1016/j.jprocont.2022.06.002",
+  "looked_up_at": "Crossref record",
+  "authors": [
+   "Ahmed",
+   "Palleti",
+   "Mishra"
+  ],
+  "year": 2022,
+  "title": "A practical physical watermarking approach to detect replay attacks in a CPS",
+  "file": "docs/PA-REPLAY-001_PREREG.md",
+  "our_words": "Ahmed, Palleti and Mishra",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "10.1016/j.shpsa.2025.102102",
+  "looked_up_at": "METU record",
+  "authors": [
+   "Eren",
+   "Davoody Beni"
+  ],
+  "year": 2026,
+  "title": "Consciousness and the measurement problem",
+  "file": "docs/PA_QM_OBS_001_AUDIT_2026-10-22.md",
+  "our_words": "Eren & Beni",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "10.1038/nphys1202",
+  "looked_up_at": "Crossref record",
+  "authors": [
+   "Zurek"
+  ],
+  "year": 2009,
+  "title": "Quantum Darwinism",
+  "file": "docs/PA_QM_OBS_001_AUDIT_2026-10-22.md",
+  "our_words": "Zurek, *Quantum Darwinism*",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "10.1038/s41567-020-0990-x",
+  "looked_up_at": "Crossref record",
+  "authors": [
+   "Bong",
+   "Utreras-Alarcón",
+   "Ghafari",
+   "Liang",
+   "Tischler",
+   "Cavalcanti",
+   "Pryde",
+   "Wiseman"
+  ],
+  "year": 2020,
+  "title": "A strong no-go theorem on the Wigner's friend paradox",
+  "file": "docs/PA_QM_OBS_001_AUDIT_2026-10-22.md",
+  "our_words": "Bong et al.",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "10.1038/s41567-020-1008-4",
+  "looked_up_at": "Crossref record",
+  "authors": [
+   "Donadi",
+   "Piscicchia",
+   "Curceanu",
+   "Diósi",
+   "Laubenstein",
+   "Bassi"
+  ],
+  "year": 2020,
+  "title": "Underground test of gravity-related wave function collapse",
+  "file": "docs/PA_QM_OBS_001_AUDIT_2026-10-22.md",
+  "our_words": "Donadi et al.",
+  "verdict": "RIGHT",
+  "note": "online 2020, in print 2021 as our text says"
+ },
+ {
+  "id": "10.1038/s41586-025-08888-1",
+  "looked_up_at": "Crossref record",
+  "authors": [
+   "Cogitate Consortium"
+  ],
+  "year": 2025,
+  "title": "Adversarial testing of global neuronal workspace and integrated information theories of consciousness",
+  "file": "docs/PA_QM_OBS_001_AUDIT_2026-10-22.md",
+  "our_words": "Cogitate Consortium",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "10.1093/schbul/sbaa095",
+  "looked_up_at": "Crossref record",
+  "authors": [
+   "Alderson-Day",
+   "Woods",
+   "Moseley",
+   "Common",
+   "Deamer",
+   "Dodgson",
+   "Fernyhough"
+  ],
+  "year": 2020,
+  "title": "Voice-Hearing and Personification: Characterizing Social Qualities of Auditory Verbal Hallucinations in Early Psychosis",
+  "file": "docs/MEMAUTH-001_PREREG.md",
+  "our_words": "Alderson-Day et al. 2021",
+  "verdict": "RIGHT",
+  "note": "online 2020, volume 47(1) is 2021"
+ },
+ {
+  "id": "10.1098/rsif.2021.0915",
+  "looked_up_at": "Crossref record",
+  "authors": [
+   "Garg",
+   "Kello",
+   "Smaldino"
+  ],
+  "year": 2022,
+  "title": "Individual exploration and selective social learning: balancing exploration-exploitation trade-offs in collective foraging",
+  "file": "docs/SWARM-SHARE-001_RESULTS.md",
+  "our_words": "Garg and others, 2022",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "10.1109/ACCESS.2026.3733578",
+  "looked_up_at": "Crossref record",
+  "authors": [
+   "Calboreanu"
+  ],
+  "year": 2026,
+  "title": "TRACE: Runtime Governance, Containment, and Evidence for Autonomous AI Agent Operations",
+  "file": "research_notes/068_undermind_evidence_bound_agent_literature_intake_2026-10-12.md",
+  "our_words": "Elias Calboreanu",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "10.1109/ICRA.2019.8794240",
+  "looked_up_at": "Crossref record",
+  "authors": [
+   "Lu",
+   "Griego",
+   "Fricke",
+   "Moses"
+  ],
+  "year": 2019,
+  "title": "Comparing Physical and Simulated Performance of a Deterministic and a Bio-inspired Stochastic Foraging Strategy for Robot Swarms",
+  "file": "docs/SWARM-PLAN-001_RESULTS.md",
+  "our_words": "Lu and others, 2019",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "10.1109/IROS.2016.7759652",
+  "looked_up_at": "Crossref record",
+  "authors": [
+   "Fricke",
+   "Hecker",
+   "Griego",
+   "Tran",
+   "Moses"
+  ],
+  "year": 2016,
+  "title": "A distributed deterministic spiral search algorithm for swarms",
+  "file": "docs/SWARM-PLAN-001_RESULTS.md",
+  "our_words": "Fricke and others, 2016",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "10.1109/TCC.2026.3674888",
+  "looked_up_at": "Crossref record",
+  "authors": [
+   "Beitsayadeh",
+   "Darbyshire"
+  ],
+  "year": 2026,
+  "title": "Benchmarking AI Inference Efficiency in Public and Private Clouds: An MLPerf-Based Comparative Study",
+  "file": "research/external_ml_evidence_catalog_2026-10-21.md",
+  "our_words": "IEEE inference efficiency study",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "10.1111/brv.12883",
+  "looked_up_at": "PubMed Central page",
+  "authors": [
+   "Dorfman",
+   "Hills",
+   "Scharf"
+  ],
+  "year": 2022,
+  "title": "A guide to area-restricted search: a foundational foraging behaviour",
+  "file": "docs/SWARM-SHARE-001_RESULTS.md",
+  "our_words": "at least 80 years",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "10.1145/2463372.2463389",
+  "looked_up_at": "Crossref record",
+  "authors": [
+   "Letendre",
+   "Moses"
+  ],
+  "year": 2013,
+  "title": "Synergy in ant foraging strategies: memory and communication alone and in combination",
+  "file": "docs/SWARM-SHARE-001_RESULTS.md",
+  "our_words": "Letendre and Moses, 2013",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "10.1145/3701716.3715240",
+  "looked_up_at": "Crossref record",
+  "authors": [
+   "Liang",
+   "Bo",
+   "Gui",
+   "Zhu",
+   "Zhong",
+   "Zhao",
+   "Sun",
+   "Zhang",
+   "Zhou",
+   "Chen",
+   "Zhang",
+   "Chen"
+  ],
+  "year": 2025,
+  "title": "KAG: Boosting LLMs in Professional Domains via Knowledge Augmented Generation",
+  "file": "research_notes/070_rag_cag_kag_evidence_architecture_intake_2026-10-12.md",
+  "our_words": "Lei Liang et al.",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "10.1145/3701716.3715490",
+  "looked_up_at": "Crossref record",
+  "authors": [
+   "Chan",
+   "Chen",
+   "Cheng",
+   "Huang"
+  ],
+  "year": 2025,
+  "title": "Don't Do RAG: When Cache-Augmented Generation is All You Need for Knowledge Tasks",
+  "file": "research_notes/070_rag_cag_kag_evidence_architecture_intake_2026-10-12.md",
+  "our_words": "Brian J. Chan et al.",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "10.1145/3772318.3790459",
+  "looked_up_at": "Crossref record",
+  "authors": [
+   "Awasthi",
+   "Krayer",
+   "Sack"
+  ],
+  "year": 2026,
+  "title": "TurnStyle: A Framework for Analyzing Human Conversational Behaviors to Predict Success in LLM-Assisted Tasks",
+  "file": "research_notes/note074_conversational_style_transfer.md",
+  "our_words": "TurnStyle (CHI 2026)",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "10.1371/journal.pcbi.1011465",
+  "looked_up_at": "Crossref record",
+  "authors": [
+   "Albantakis"
+  ],
+  "year": 2023,
+  "title": "Integrated information theory (IIT) 4.0: Formulating the properties of phenomenal existence in physical terms",
+  "file": "docs/PA_QM_OBS_001_AUDIT_2026-10-22.md",
+  "our_words": "Albantakis et al.",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "10.1371/journal.pone.0167475",
+  "looked_up_at": "PLOS ONE page",
+  "authors": [
+   "Jones",
+   "Van de Sompel",
+   "Shankar",
+   "Klein",
+   "Tobin",
+   "Grover"
+  ],
+  "year": 2016,
+  "title": "Scholarly Context Adrift: Three out of Four URI References Lead to Changed Content",
+  "file": "research_notes/note089_changed_is_not_wrong.md",
+  "our_words": "Jones et al. 2016",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "10.3389/fnins.2026.1892212",
+  "looked_up_at": "Frontiers page",
+  "authors": [
+   "Tomoda",
+   "Yamaguti"
+  ],
+  "year": 2026,
+  "title": "Mutual information minimization enhances noise robustness and induces fault containment in functionally differentiated recurrent neural networks",
+  "file": "docs/DISCOVERY_SHORTLIST_2026-11-15.md",
+  "our_words": "compartmentalized RNN",
+  "verdict": "LOOSE",
+  "note": "the paper has one network whose units are split into two groups by the training penalty; its architecture is not compartmentalized"
+ },
+ {
+  "id": "10.3389/fpsyg.2026.1730965",
+  "looked_up_at": "Frontiers page",
+  "authors": [
+   "Ma",
+   "Wang"
+  ],
+  "year": 2026,
+  "title": "Quantum theories of consciousness: a critical review of feasibility, philosophical sufficiency, and empirical testability",
+  "file": "docs/PA_QM_OBS_001_AUDIT_2026-10-22.md",
+  "our_words": "Ma & Wang",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "10.3390/e28040394",
+  "looked_up_at": "MDPI page",
+  "authors": [
+   "McQueen",
+   "Durham",
+   "Müller"
+  ],
+  "year": 2026,
+  "title": "Quantum Superpositions of Conscious States in a Minimal Integrated Information Model",
+  "file": "docs/PA_QM_OBS_001_AUDIT_2026-10-22.md",
+  "our_words": "McQueen, Durham, Müller",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "2105.02314",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Chalmers",
+   "McQueen"
+  ],
+  "year": 2021,
+  "title": "Consciousness and the Collapse of the Wave Function",
+  "file": "docs/PA_QM_OBS_001_AUDIT_2026-10-22.md",
+  "our_words": "Chalmers & McQueen",
+  "verdict": "RIGHT",
+  "note": "the OUP chapter behind 10.1093/oso/9780197501665.003.0002; the chapter page itself was not opened"
+ },
+ {
+  "id": "10.1016/j.tics.2016.05.004",
+  "looked_up_at": "OUCI record",
+  "authors": [
+   "Kumaran",
+   "Hassabis",
+   "McClelland"
+  ],
+  "year": 2016,
+  "title": "What Learning Systems do Intelligent Agents Need? Complementary Learning Systems Theory Updated. Trends in Cognitive Sciences 20(7), 512-534",
+  "file": "whitepapers/archive/2026_drive_historical_volume_XI.md",
+  "our_words": "What Learning Systems are Intelligent? *Trends in Cognitive Sciences*, 20(8), 615–626",
+  "verdict": "WRONG",
+  "note": "another title, issue and pages"
+ },
+ {
+  "id": "conf/isca/SkadronSHVST03",
+  "looked_up_at": "dblp",
+  "authors": [
+   "Skadron",
+   "Stan",
+   "Huang",
+   "Velusamy",
+   "Sankaranarayanan",
+   "Tarjan"
+  ],
+  "year": 2003,
+  "title": "Temperature-Aware Microarchitecture. ISCA 2003, 2-13",
+  "file": "whitepapers/archive/2026_drive_historical_volume_XIII.md",
+  "our_words": "(2004). Temperature-Aware Microarchitecture. ISCA, 2-13",
+  "verdict": "WRONG",
+  "note": "the year is 2003"
+ },
+ {
+  "id": "conf/mmsys/HanhirovaKSSHY18",
+  "looked_up_at": "researchr",
+  "authors": [
+   "Hanhirova",
+   "Kämäräinen",
+   "Seppälä",
+   "Siekkinen",
+   "Hirvisalo",
+   "Ylä-Jääski"
+  ],
+  "year": 2018,
+  "title": "Latency and throughput characterization of convolutional neural networks for mobile computer vision. MMSys 2018, 204-215",
+  "file": "whitepapers/archive/2026_drive_historical_volume_XIII.md",
+  "our_words": "Seppänen, T., et al. (2018)",
+  "verdict": "WRONG",
+  "note": "the third author is Sipi Seppälä, the pages are 204-215"
+ },
+ {
+  "id": "1506.06430",
+  "looked_up_at": "arxiv.org abstract page",
+  "authors": [
+   "Chizat",
+   "Schmitzer",
+   "Peyré",
+   "Vialard"
+  ],
+  "year": 2018,
+  "title": "An Interpolating Distance between Optimal Transport and Fisher-Rao",
+  "file": "research_notes/note042_ricci_curvature_collapse.md",
+  "our_words": "becomes the Wasserstein distance under the Hellinger",
+  "verdict": "WRONG",
+  "note": "the paper builds a metric between the two; it does not say that one becomes the other"
+ },
+ {
+  "id": "10.2969/aspm/05710343",
+  "looked_up_at": "reference 35 of arXiv:2407.08854",
+  "authors": [
+   "Ollivier"
+  ],
+  "year": 2010,
+  "title": "A survey of Ricci curvature for metric spaces and Markov chains. Advanced Studies in Pure Mathematics 57, 343-381",
+  "file": "whitepapers/archive/2026_drive_historical_volume_V.md",
+  "our_words": "Ollivier, Y. (2019). A Survey of Ricci Curvature",
+  "verdict": "WRONG",
+  "note": "the year is 2010"
+ },
+ {
+  "id": "aclanthology.org/2025.sigdial-1.16",
+  "looked_up_at": "ACL Anthology page",
+  "authors": [
+   "Durandard",
+   "Dhawan",
+   "Poibeau"
+  ],
+  "year": 2025,
+  "title": "LLMs stick to the point, humans to style: Semantic and Stylistic Alignment in Human and LLM Communication",
+  "file": "research_notes/note074_conversational_style_transfer.md",
+  "our_words": "semantic and stylistic alignment differ",
+  "verdict": "RIGHT",
+  "our_names": [
+   "Durandard",
+   "Dhawan",
+   "Poibeau"
+  ]
+ },
+ {
+  "id": "aclanthology.org/2026.emnlp-main.509",
+  "looked_up_at": "ACL Anthology page",
+  "authors": [
+   "Zhou",
+   "Huang",
+   "Zheng",
+   "Luo",
+   "Li",
+   "Liu",
+   "Du"
+  ],
+  "year": 2026,
+  "title": "Evidence Laundering: Deep Research Agents Mistake Correlated Sources for Independent Evidence",
+  "file": "docs/CST_MECH_REVIEW_2026-11-16.md",
+  "our_words": "Evidence Laundering",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "aclanthology.org/2026.blackboxnlp-1.15",
+  "looked_up_at": "ACL Anthology page",
+  "authors": [
+   "Huryn"
+  ],
+  "year": 2026,
+  "title": "Source Marking in Language Models: A Controlled Framework for Acquisition, Cue Sensitivity, and Reasoning",
+  "file": "docs/DISCOVERY_SHORTLIST_2026-11-15.md",
+  "our_words": "Source Marking in Language Models",
+  "verdict": "RIGHT",
+  "our_names": [
+   "Huryn"
+  ]
+ },
+ {
+  "id": "aclanthology.org/2023.acl-long.99",
+  "looked_up_at": "ACL Anthology page",
+  "authors": [
+   "Gao",
+   "Ma",
+   "Lin",
+   "Callan"
+  ],
+  "year": 2023,
+  "title": "Precise Zero-Shot Dense Retrieval without Relevance Labels",
+  "file": "docs/HYDE_RETRIEVAL_EXPLORATORY_2026-10-21.md",
+  "our_words": "Precise Zero-Shot Dense Retrieval",
+  "verdict": "RIGHT",
+  "our_names": [
+   "Gao",
+   "Ma",
+   "Lin",
+   "Callan"
+  ]
+ },
+ {
+  "id": "aclanthology.org/2023.acl-short.161",
+  "looked_up_at": "ACL Anthology page",
+  "authors": [
+   "Ruoss",
+   "Delétang",
+   "Genewein",
+   "Grau-Moya",
+   "Csordás",
+   "Bennani",
+   "Legg",
+   "Veness"
+  ],
+  "year": 2023,
+  "title": "Randomized Positional Encodings Boost Length Generalization of Transformers",
+  "file": "docs/TINY_ENGINE_REVIEW_AND_IMPROVEMENTS_2026-11-17.md",
+  "our_words": "Randomized Positional Encodings",
+  "verdict": "RIGHT",
+  "our_names": [
+   "Ruoss"
+  ]
+ },
+ {
+  "id": "aclanthology.org/2025.findings-emnlp.866",
+  "looked_up_at": "ACL Anthology page",
+  "authors": [
+   "Li",
+   "Cao",
+   "Griggs",
+   "Liu",
+   "Mo",
+   "Tang",
+   "Hegde",
+   "Hakhamaneshi",
+   "Patil",
+   "Zaharia",
+   "Gonzalez",
+   "Stoica"
+  ],
+  "year": 2025,
+  "title": "Language Models Can Easily Learn to Reason from Demonstrations",
+  "file": "docs/proposals/CST_MECH_001_SOURCE_DEPTH_INTERACTION.md",
+  "our_words": "Language Models Can Easily Learn to Reason from Demonstrations",
+  "verdict": "RIGHT",
+  "note": "in the Findings volume of EMNLP 2025"
+ },
+ {
+  "id": "aclanthology.org/2025.acl-short.68",
+  "looked_up_at": "ACL Anthology page",
+  "authors": [
+   "Kandra",
+   "Demberg",
+   "Koller"
+  ],
+  "year": 2025,
+  "title": "LLMs syntactically adapt their language use to their conversational partner",
+  "file": "research_notes/note074_conversational_style_transfer.md",
+  "our_words": "LLMs syntactically adapt",
+  "verdict": "RIGHT",
+  "our_names": [
+   "Kandra",
+   "Demberg",
+   "Koller"
+  ]
+ },
+ {
+  "id": "aclanthology.org/2026.eacl-long.34",
+  "looked_up_at": "ACL Anthology page",
+  "authors": [
+   "Blevins",
+   "Schmalwieser",
+   "Roth"
+  ],
+  "year": 2026,
+  "title": "Do language models accommodate their users? A study of linguistic convergence",
+  "file": "research_notes/note074_conversational_style_transfer.md",
+  "our_words": "16 models, three dialogue corpora",
+  "verdict": "RIGHT",
+  "our_names": [
+   "Blevins",
+   "Schmalwieser",
+   "Roth"
+  ]
+ },
+ {
+  "id": "aclanthology.org/2025.sigdial-1.50",
+  "looked_up_at": "ACL Anthology page",
+  "authors": [
+   "Durandard",
+   "Dhawan",
+   "Poibeau"
+  ],
+  "year": 2025,
+  "title": "Language Style Matching in Large Language Models",
+  "file": "research_notes/note074_conversational_style_transfer.md",
+  "our_words": "Language Style Matching in Large Language Models",
+  "verdict": "RIGHT",
+  "our_names": [
+   "Durandard",
+   "Dhawan",
+   "Poibeau"
+  ]
+ },
+ {
+  "id": "proceedings.mlr.press/v267/liu25t",
+  "looked_up_at": "PMLR page",
+  "authors": [
+   "Liu",
+   "Geng",
+   "Wu",
+   "Sucholutsky",
+   "Lombrozo",
+   "Griffiths"
+  ],
+  "year": 2025,
+  "title": "Mind Your Step (by Step): Chain-of-Thought can Reduce Performance on Tasks where Thinking Makes Humans Worse",
+  "file": "docs/proposals/CST_MECH_001_SOURCE_DEPTH_INTERACTION.md",
+  "our_words": "reasoning prompts can hurt particular tasks",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "proceedings.mlr.press/v267/kim25e",
+  "looked_up_at": "PMLR page",
+  "authors": [
+   "Kim",
+   "Garg",
+   "Peng"
+  ],
+  "year": 2025,
+  "title": "Correlated Errors in Large Language Models",
+  "file": "docs/DISCOVERY_SHORTLIST_2026-11-15.md",
+  "our_words": "Correlated Errors in Large Language Models",
+  "verdict": "RIGHT",
+  "our_names": [
+   "Kim"
+  ]
+ },
+ {
+  "id": "proceedings.mlr.press/v202/nguyen23c",
+  "looked_up_at": "PMLR page",
+  "authors": [
+   "Nguyen",
+   "Hieu",
+   "Ho",
+   "Osher"
+  ],
+  "year": 2023,
+  "title": "Revisiting Over-smoothing and Over-squashing Using Ollivier-Ricci Curvature",
+  "file": "docs/NOVELTY_AUDIT_2026-11-10.md",
+  "our_words": "over-smoothing/over-squashing",
+  "verdict": "RIGHT",
+  "our_names": [
+   "Nguyen"
+  ]
+ },
+ {
+  "id": "proceedings.mlr.press/v306/thaman26a",
+  "looked_up_at": "PMLR page",
+  "authors": [
+   "Thaman"
+  ],
+  "year": 2026,
+  "title": "Reward Hacking Benchmark: Measuring Exploits in LLM Agents with Tool Use",
+  "file": "experiments/pa_mass_001/PA-MASS-001_Research_Dossier_2026-10-15.md",
+  "our_words": "shortcut opportunities in agent/tool pipelines",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "iclr.cc/virtual/2026/poster/10009576",
+  "looked_up_at": "ICLR page",
+  "authors": [
+   "Chen",
+   "Deng",
+   "Zheng"
+  ],
+  "year": 2026,
+  "title": "Rethinking the Gold Standard: Why Discrete Curvature Fails to Fully Capture Over-squashing in GNNs?",
+  "file": "docs/NOVELTY_AUDIT_2026-11-10.md",
+  "our_words": "questioning discrete curvature as the right lens",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "neurips.cc/virtual/2026/poster/153801",
+  "looked_up_at": "NeurIPS page",
+  "authors": [
+   "Jo",
+   "Kwon",
+   "Baek",
+   "Kang",
+   "Choi"
+  ],
+  "year": 2026,
+  "title": "Decision Path Tracing for Causal Analysis in Transformers",
+  "file": "research_notes/note083_causal_path_replication.md",
+  "our_words": "Decision Path Tracing for Causal Analysis in Transformers",
+  "verdict": "RIGHT",
+  "our_names": [
+   "Jo",
+   "Kwon",
+   "Baek",
+   "Kang",
+   "Choi"
+  ]
+ },
+ {
+  "id": "papers.nips.cc/paper_files/paper/2025/hash/706338a08f9378b708f21cbf5686e617",
+  "looked_up_at": "NeurIPS page",
+  "authors": [
+   "Li",
+   "Yu",
+   "Zhang",
+   "Chen",
+   "Zhuang",
+   "Sadagopan",
+   "Beniwal"
+  ],
+  "year": 2025,
+  "title": "When Thinking Fails: The Pitfalls of Reasoning for Instruction-Following in LLMs",
+  "file": "docs/proposals/CST_MECH_001_SOURCE_DEPTH_INTERACTION.md",
+  "our_words": "When Thinking Fails",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "proceedings.iclr.cc/paper_files/paper/2025/file/ff414825df833edb8b1839e3d5d495e9",
+  "looked_up_at": "the paper",
+  "authors": [
+   "Damani",
+   "Shenfeld",
+   "Peng",
+   "Bobu",
+   "Andreas"
+  ],
+  "year": 2025,
+  "title": "Learning How Hard to Think: Input-Adaptive Allocation of LM Computation",
+  "file": "docs/DISCOVERY_SHORTLIST_2026-11-15.md",
+  "our_words": "Learning How Hard to Think",
+  "verdict": "RIGHT",
+  "our_names": [
+   "Damani"
+  ]
+ },
+ {
+  "id": "s41586-026-10319-8",
+  "looked_up_at": "Crossref record",
+  "authors": [
+   "Cloud",
+   "Le",
+   "Chua",
+   "Betley",
+   "Sztyber-Betley",
+   "Mindermann",
+   "Hilton",
+   "Marks",
+   "Evans"
+  ],
+  "year": 2026,
+  "title": "Language models transmit behavioural traits through hidden signals in data",
+  "file": "docs/proposals/CST_MECH_001_SOURCE_DEPTH_INTERACTION.md",
+  "our_words": "Language models transmit behavioural traits",
+  "verdict": "RIGHT",
+  "our_names": [
+   "Cloud"
+  ]
+ },
+ {
+  "id": "s41586-024-07566-y",
+  "looked_up_at": "Crossref record",
+  "authors": [
+   "Shumailov",
+   "Shumaylov",
+   "Zhao",
+   "Papernot",
+   "Anderson",
+   "Gal"
+  ],
+  "year": 2024,
+  "title": "AI models collapse when trained on recursively generated data",
+  "file": "experiments/pa_mass_001/PA-MASS-001_Research_Dossier_2026-10-15.md",
+  "our_words": "generational synthetic-data model-collapse mechanisms",
+  "verdict": "RIGHT",
+  "our_names": [
+   "Shumailov"
+  ]
+ },
+ {
+  "id": "pubmed.ncbi.nlm.nih.gov/34191732",
+  "looked_up_at": "ar5iv copy of arXiv:1804.06679",
+  "authors": [
+   "Amjad",
+   "Liu",
+   "Geiger"
+  ],
+  "year": 2021,
+  "title": "Understanding Neural Networks and Individual Neuron Importance via Information-Ordered Cumulative Ablation",
+  "file": "docs/DISCOVERY_SHORTLIST_2026-11-15.md",
+  "our_words": "Information-Ordered Cumulative Ablation",
+  "verdict": "RIGHT",
+  "our_names": [
+   "Amjad",
+   "Liu",
+   "Geiger"
+  ],
+  "note": "the PubMed page itself could not be opened"
+ },
+ {
+  "id": "gpbib.cs.ucl.ac.uk/gp-html/Petke_2024_FSEIVR",
+  "looked_up_at": "GP bibliography",
+  "authors": [
+   "Petke",
+   "Martinez",
+   "Kechagia",
+   "Aleti",
+   "Sarro"
+  ],
+  "year": 2024,
+  "title": "The Patch Overfitting Problem in Automated Program Repair: Practical Magnitude and a Baseline for Realistic Benchmarking",
+  "file": "docs/NOVELTY_AUDIT_2026-11-10.md",
+  "our_words": "the practical magnitude of patch overfitting",
+  "verdict": "RIGHT",
+  "our_names": [
+   "Petke"
+  ],
+  "note": "the paper finds the problem smaller than thought (a median of 2 plausible patches), which the audit does not say"
+ },
+ {
+  "id": "web.cs.umass.edu/publication/docs/2015/UM-CS-2015-007",
+  "looked_up_at": "the paper",
+  "authors": [
+   "Smith",
+   "Barr",
+   "Le Goues",
+   "Brun"
+  ],
+  "year": 2015,
+  "title": "Is the Cure Worse than the Disease? A Large-Scale Analysis of Overfitting in Automated Program Repair",
+  "file": "docs/NOVELTY_AUDIT_2026-11-10.md",
+  "our_words": "Qi et al.-era analyses",
+  "verdict": "LOOSE",
+  "note": "the linked report is by Smith, Barr, Le Goues and Brun, 2015"
+ },
+ {
+  "id": "sape.inf.usi.ch/publications/asplos09",
+  "looked_up_at": "the group's page",
+  "authors": [
+   "Mytkowicz",
+   "Diwan",
+   "Hauswirth",
+   "Sweeney"
+  ],
+  "year": 2009,
+  "title": "Producing Wrong Data Without Doing Anything Obviously Wrong!",
+  "file": "docs/NOVELTY_AUDIT_2026-11-10.md",
+  "our_words": "Mytkowicz et al., ASPLOS 2009",
+  "verdict": "RIGHT",
+  "our_names": [
+   "Mytkowicz"
+  ]
+ },
+ {
+  "id": "mlsec.tu-berlin.de/docs/2024b-asiaccs",
+  "looked_up_at": "the paper",
+  "authors": [
+   "Möller",
+   "Weißberg",
+   "Pirch",
+   "Eisenhofer",
+   "Rieck"
+  ],
+  "year": 2024,
+  "title": "Cross-Language Differential Testing of JSON Parsers",
+  "file": "research_notes/note077_numeric_conversion_stability.md",
+  "our_words": "semantic discrepancies among JSON parsers",
+  "verdict": "RIGHT",
+  "our_names": [
+   "Möller"
+  ]
+ },
+ {
+  "id": "conf/kr/KatsunoM91",
+  "looked_up_at": "bibtex.github.io",
+  "authors": [
+   "Katsuno",
+   "Mendelzon"
+  ],
+  "year": 1991,
+  "title": "On the Difference between Updating a Knowledge Base and Revising It. KR 1991, 387-394",
+  "file": "research_notes/note089_changed_is_not_wrong.md",
+  "our_words": "Katsuno and Mendelzon 1991",
+  "verdict": "RIGHT",
+  "our_names": [
+   "Katsuno",
+   "Mendelzon"
+  ],
+  "note": "the linked dblp page could not be opened"
+ },
+ {
+  "id": "hai.stanford.edu/research/optimizing-instructions-and-demonstrations",
+  "looked_up_at": "Stanford page",
+  "authors": [
+   "Opsahl-Ong",
+   "Ryan",
+   "Purtell",
+   "Broman",
+   "Potts",
+   "Zaharia",
+   "Khattab"
+  ],
+  "year": 2024,
+  "title": "Optimizing Instructions and Demonstrations for Multi-Stage Language Model Programs",
+  "file": "experiments/pa_mass_001/PA-MASS-001_Research_Dossier_2026-10-15.md",
+  "our_words": "modular programs and metric-guided optimization",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "nist.gov/publications/traceability-considerations",
+  "looked_up_at": "NIST page",
+  "authors": [
+   "Ehrlich"
+  ],
+  "year": 2016,
+  "title": "Traceability Considerations for the Characterization and Use of Measuring Systems",
+  "file": "experiments/exp001_measurement_limitations_20261014.md",
+  "our_words": "Traceability Considerations for the Characterization and Use of Measuring Systems",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "cambridge.org/core_title/gb/423213",
+  "looked_up_at": "Cambridge page",
+  "authors": [
+   "Busemeyer",
+   "Bruza"
+  ],
+  "year": 2014,
+  "title": "Quantum Models of Cognition and Decision",
+  "file": "docs/NOVELTY_AUDIT_2026-11-10.md",
+  "our_words": "Quantum Models of Cognition and Decision",
+  "verdict": "RIGHT",
+  "our_names": [
+   "Busemeyer",
+   "Bruza"
+  ]
+ },
+ {
+  "id": "NIST.SP.1500-18r1",
+  "looked_up_at": "the report",
+  "authors": [
+   "Hanisch",
+   "Kaiser",
+   "Yuan",
+   "Medina-Smith",
+   "Carroll",
+   "Campo"
+  ],
+  "year": 2023,
+  "title": "NIST Research Data Framework (RDaF), version 1.5",
+  "file": "experiments/exp001_measurement_limitations_20261014.md",
+  "our_words": "Research Data Framework",
+  "verdict": "RIGHT"
+ },
+ {
+  "id": "2612.32716",
+  "looked_up_at": "alphaXiv index",
+  "authors": [],
+  "year": 2026,
+  "title": "AuditTraceBench: What Evidence Does an Auditor Need from an Agent Trace?",
+  "file": "references/intake_2026-12-24/INTAKE.md",
+  "our_words": "what an auditor needs from a trace",
+  "verdict": "TITLE",
+  "note": "only number and title were seen; the intake page says itself that it did not open the paper"
+ }
+]

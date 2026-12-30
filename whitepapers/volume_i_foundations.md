@@ -1,5 +1,7 @@
 > **SUPERSEDED** by volume1_foundations_of_artificial_thought.md — kept per add-only norm.
 
+> **Addition, 2026-12-29 ([RECHECK-004](../docs/RECHECK-004_RESULTS.md)).** Five statements below fail as mathematics, apart from being untested. **3.2:** the curvature of the Gaussian family is −0.5000 everywhere, so it has no regions of extreme curvature. **4.2:** a stop on the way never shortens the way. **5.1:** the entropy production as written can be negative; both factors must be $\nabla \log (q_t/p)$. **5.2:** $\mathbb{E}_q[\log q - \log p]$ is $D_{KL}$ alone. **6.1:** the formula is the quantum Fisher information, four times the Bures metric. On the polytopes in 6.3 see [RECHECK-003](../docs/RECHECK-003_RESULTS.md), note 009. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 # Whitepaper Draft: Volume I -- Foundations of Artificial Thought
 
 **Principia Artificialis**  

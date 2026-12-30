@@ -80,6 +80,8 @@ Interpretation:
 - Compute $\kappa(t)$ and $K[\gamma]$ analytically or numerically.
 - Visualize trajectories colored by local curvature.
 
+> **Addition, 2026-12-30 ([OPEN-ANSWERS-002](../docs/OPEN-ANSWERS-002_RESULTS.md), exploratory). Experiment 1 was run on the surface of one-axis Gaussians.** At an even pace K behaves as hoped: 0.000 for the geodesic, 4.382 with small corrections, 28.412 for a meandering path. **But K also measures the pace.** The same geodesic, walked with stops and starts, reads 61.094, more than the meandering path. Any path walked evenly in half the time reads twice as much. So "κ near 0: geodesic, large κ: detour" is REFUTED for κ as defined here, and this answers the second open question below. (The straight line in RECHECK-004, volume 1, shows the same fault.) **The repair:** keep only the part of the acceleration across the path, divide it by the speed squared, and sum over length. That gives 0.000, 1.029 and 5.581 at every pace tried. It does not repair noise. With an error of 0.01 on every step of the geodesic both grow with the number of steps, K about with its square (power 2.01), the repaired one a little slower (1.77). That is the trouble [[note056_curvature_estimator]] found. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ### 2. Transformer Latent Trajectories
 
 - For a fixed prompt, extract hidden states $h_t$ at each reasoning step (e.g., chain‑of‑thought tokens).

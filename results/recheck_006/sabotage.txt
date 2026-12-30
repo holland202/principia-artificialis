@@ -1,0 +1,39 @@
+[FAIL] eleven scripts read no data: their pictures are typed formulas, typed lists or random numbers
+       reading commands found: 11 in 11 scripts; the same search finds 2 in plot_thermal_metrics.py
+[FAIL] reasoning_curvature_graph.png: a typed curve plus random noise, a new one on every run
+       two runs differ by up to 0.00; both follow the typed curve 0.1 x^1.5 (correlation 0.987 and 0.987)
+[FAIL] thermodynamic_engine.png: not a Carnot cycle
+       its "adiabatic" strokes change the entropy by up to 0.00 (a Carnot cycle: 0); the efficiency of the drawn cycle is 0.6250, printed is 0.62
+       the stroke from B ends at temperature 1.50, and C lies at 1.50
+[FAIL] 6 panels, "Geodesic Reasoning Paths": the curves are not geodesics
+       between its own ends the drawn curve is 5.9830 long, the geodesic 5.9898
+[FAIL] 6 panels, "Fisher-Rao Metric Field": the wrong entry for the axis it is drawn on
+       at log sigma = -0.7 the figure uses 2.0000 along that axis; the metric there is 2.0000 everywhere
+[FAIL] 6 panels, "Entanglement Entropy Across Layers": above its own maximum
+       the curves reach 0.4912 and 0.4994, the line called Max lies at 0.6931
+[FAIL] 6 panels, "Memory Gradient Flow": no gradient flow turns like that
+       the spiral turns at rate 0.00; among 2000 random gradient flows with random metrics the largest rate at a rest point is 0e+00
+[FAIL] 6 panels, "RG Flow": the point called unstable attracts
+       slope of beta at g = 0, 1, 2: +2.00, -1.00, +2.00; negative attracts
+[FAIL] quantum_frontiers.png, "Bell State Preparation": the circuit undoes the Bell state again
+       entanglement after the first two gates 1.0000 bits, at the end at most 1.0000 bits, for every angle
+[FAIL] quantum_frontiers.png: the crossover comes from a factor that the legend leaves out
+       "Quantum (n^3)" is drawn as 100 n^3: crossover at 10 qubits, without the factor at 10; and the axis "Subsystem B Purity" changes nothing
+[FAIL] note020_wasserstein_vs_fisherrao.png: its "Fisher-Rao geodesic length" is not the geodesic
+       half way out the drawn line has 0.550 of its end height (a straight line: 0.5), the geodesic 0.550; at mean 3 it is 2.6124, not 3
+[FAIL] note007_dmd_eigenvalues.png: the "divergent" trajectory shrinks
+       its largest eigenvalue has size 1.11, the convergent one 1.10; both lie inside the circle. A growing test path gives 1.10
+[FAIL] note040_dividend.png: it still shows the numbers from before the correction
+       read from the picture by eye: +0.78 and +0.43; the program prints +0.78 and +0.43
+[FAIL] README: "every figure below is produced by checked-in code" does not hold
+       0 of 14 have no script here that draws them: 
+[FAIL] simulations/geodesic_approximation.py: a wrong metric
+       at sigma = 1.4 it uses 1.0204 for sigma, the metric is 1.0204: too small by a factor of 1.0
+       its best path ends up to 0.3528 beside the points asked for; it calls the length 1.7721, the distance is 2.2662
+[FAIL] simulations/information_manifold_topology.py: the "effort saved" is the noise it added
+       saved without noise 6.1%, with its own noise of 0.1 6.1%, with 0.3 6.1%
+       its curvature is typed: -0.50 far away, -2.50 at a "defect" put there by hand
+[FAIL] simulations/sim_001_thermo_engine.py: nothing happens at its "hardware ceiling"
+       the ceiling is not in the formula, only a line in the picture; the boundary lies at 0.3458 for 30 degrees and 0.3272 for 45, and moves by 0.00025 across 38.5
+
+0 of 17 blocks pass
