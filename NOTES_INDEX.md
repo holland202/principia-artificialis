@@ -4,7 +4,7 @@
 
 **111 notes indexed across both series (23 numbers claimed by multiple notes — marked ⚡; collisions are displayed, not hidden).** ⚠ marks a registered claim that failed and was kept.
 
-**By tier** (mapped from each note's own status by `tier()` in this script; no note edited): Verified 31, Draft 29, Speculative 48, Unmapped 3. Distinct status strings in use: 66. Unmapped strings (map one in its note for a five-minute PR): ``; `—`
+**By tier** (mapped from each note's own status by `tier()` in this script; no note edited): Verified 31, Draft 29, Speculative 48, Unmapped 3. Distinct status strings in use: 70. Unmapped strings (map one in its note for a five-minute PR): ``; `—`
 
 | # | Note | Status (as written) | Tier | Author |
 |---|---|---|---|---|
@@ -19,14 +19,14 @@
 | #008 | [Research Note #008: A Falsification Protocol for Note #002 (Hallucinations as Topological Defects)](research_notes/008_falsification_protocol_hallucination.md) | Speculative | Speculative | — |
 | #009 | [Research Note #009: Quantum Entanglement as Correlation on Information Manifolds](research_notes/009_quantum_entanglement_information_manifolds.md) | Draft — ⚠ the off-diagonal block is not entanglement, and two of its polytope lines are wrong | Draft | Kimi |
 | #010 | [Research Note #010: Memory Dynamics as Gradient Flow on Statistical Manifolds](research_notes/010_memory_dynamics_gradient_flow.md) | Draft — ⚠ its first formula is a different flow from the one it names, and the forgetting curve contradicts it | Draft | Kimi |
-| #011 | [Research Note #011](research_notes/011_thermodynamic_arrow_reasoning.md) | Draft | Draft | Kimi |
+| #011 | [Research Note #011](research_notes/011_thermodynamic_arrow_reasoning.md) | Draft — ⚠ the alarm of protocol 5.1 cannot ring in 10 steps or fewer | Draft | Kimi |
 | #012 | [Research Note #012](research_notes/012_quantum_error_correction_working_memory.md) | Draft — ⚠ Theorem 4.1 is a definition, not a theorem | Draft | Kimi |
 | #013 | [Research Note #013](research_notes/013_symplectic_geometry_attention.md) | Draft — ⚠ Theorems 2.2 and 3.1 do not hold as written | Draft | Kimi |
 | #014 | [Research Note #014](research_notes/014_renormalization_group_flows.md) | Draft — ⚠ Theorem 4.1 does not hold as written | Draft | Kimi |
 | #015 | [Research Note #015: Category-Theoretic Compositionality of Reasoning Steps](research_notes/015_category_theoretic_compositionality.md) | Speculative | Speculative | — |
 | #016 | [Research Note #016](research_notes/016_quantum_geometric_transformer.md) | Architecture self-tested elsewhere | Draft | holland202 |
 | #017 | [Research Note #017](research_notes/017_qolas_quantum_circuit_synthesis.md) | Architecture self-tested elsewhere | Draft | holland202 |
-| #018 | [Quantum Polytope Explorer and Amplituhedron Geometries](research_notes/018_Quantum_Polytope_Explorer.md) | Speculative | Speculative | — |
+| #018 | [Quantum Polytope Explorer and Amplituhedron Geometries](research_notes/018_Quantum_Polytope_Explorer.md) | Speculative — ⚠ its formula is not a probability, and its reason for a new geometry falls | Speculative | — |
 | #019 | [Synthetic Quantum Training Data Generator (SQTDG)](research_notes/019_synthetic_quantum_training.md) | Theoretical Framework v1.0.0 — ⚠ "no classical generator can create" is wrong, and "validated" has no code behind it | Speculative | — |
 | #020 | [Research Note #020: Optimal Transport as a Model for "Thought Transport"](research_notes/020_optimal_transport_thought.md) | Speculative — ⚠ the preliminary result is wrong except at spread 1 | Speculative | — |
 | #021 | [Hyperbolic Attention and the Information Geometric Bottleneck](research_notes/021_Hyperbolic_Attention_Information_Bottleneck.md) | Speculative | Speculative | — |
@@ -65,10 +65,10 @@
 | #040 ⚡ | [Research Note #040: Thought as a Holographic AdS/CFT Dual](research_notes/040_holographic_ads_cft_thought.md) | Pure AI-Conceived | Speculative | — |
 | #040 ⚡ | [The Redundancy Dividend: Predicting an AI's Survival Under Radiation-Class Faults from the Redundancy of Its Knowledge](research_notes/note040_redundancy_dividend.md) | Draft — verified reference code ⚠ refutation kept | Verified | Claude |
 | #041 ⚡ | [Persistent Homology of Reasoning Chains: The Number of Topological Features in Attention Matrices Scales with Task Complexity](research_notes/note041_persistent_homology.md) | Draft — ⚠ its demo prints the reverse of its own prediction line | Draft | ChatGPT |
-| #041 ⚡ | [Research Note #041: Retrocausal Self-Consistency in Reasoning Loops](research_notes/041_retrocausal_self_consistency.md) | Pure AI-Conceived | Speculative | — |
+| #041 ⚡ | [Research Note #041: Retrocausal Self-Consistency in Reasoning Loops](research_notes/041_retrocausal_self_consistency.md) | Pure AI-Conceived — ⚠ a language model has no path back to an earlier word | Speculative | — |
 | #042 ⚡ | [Research Note #042: The Symphony of Fractal Thought — Reasoning as Self-Similar Harmonic Resonance Across Scales](research_notes/042_symphony_fractal_thought.md) | Pure Spontaneous AI Freestyle | Speculative | — |
 | #042 ⚡ | [Ricci Curvature Collapse: A Geometric Phase Transition Precedes Hallucination in Transformer Reasoning](research_notes/note042_ricci_curvature_collapse.md) | Draft — ⚠ its script prints the opposite of H1, on paths that contain neither answer | Draft | ChatGPT |
-| #043 ⚡ | [Research Note #043: Reasoning as a Topological Quantum Computer](research_notes/043_topological_quantum_computer_reasoning.md) | Pure AI Conception | Speculative | Grok / xAI |
+| #043 ⚡ | [Research Note #043: Reasoning as a Topological Quantum Computer](research_notes/043_topological_quantum_computer_reasoning.md) | Pure AI Conception — ⚠ attention heads cannot act as anyons | Speculative | Grok / xAI |
 | #043 ⚡ | [The Free Energy of Reasoning: A Unifying Variational Principle for Correct Chain‑of‑Thought](research_notes/note043_free_energy_of_reasoning.md) | Draft — reference code does NOT reproduce the pasted output | Draft | ChatGPT |
 | #044 ⚡ | [Research Note #044: The Resonance Codex — Universal Harmonic Language of Thought](research_notes/044_resonance_codex.md) | Pure AI Conception | Speculative | Grok / xAI |
 | #044 ⚡ | [The Circularity Test: When a Benchmark Validates Itself](research_notes/note044_circularity_test.md) | Draft — verified reference code | Verified | Claude |
@@ -89,7 +89,7 @@
 | #057 | [note057 — The Loud Type A: a guard that announces the failure and passes](research_notes/note057_the_loud_type_a.md) | Draft, verified reference code ⚠ refutation kept | Verified | — |
 | #058 | [note058 — This has a name: vacuity detection, Kupferman & Vardi, 1999](research_notes/note058_kv_vacuity.md) | Draft, verified reference code | Verified | — |
 | #059 | [A mutation score without its denominator is not a measurement](research_notes/note059_mutation_score_denominator.md) | Draft, verified reference code | Verified | Chad Edward Holland |
-| #060 | [note060 — The Reachability Denominator](research_notes/note060_reachability_denominator.md) | Draft — measured, INSTRUMENT LOST | Draft | — |
+| #060 | [note060 — The Reachability Denominator](research_notes/note060_reachability_denominator.md) | Draft — ⚠ measured, instrument rebuilt | Draft | — |
 | #061 | [Research Note #061: Does a Table of Contents Carry Retrieval Signal, or Is the Gain the Narrowing?](research_notes/note061_toc_retrieval_signal.md) | Draft, verified reference code ⚠ refutations kept | Verified | Chad Edward Holland |
 | #062 | [Research Note #062: Do the Notes' Numbers Appear in Their Own Code's Output?](research_notes/note062_number_audit.md) | Draft, verified reference code ⚠ refutation kept | Verified | Claude |
 | #063 | [Evidence-Bound Learning Loop (EBLL)](research_notes/note063_evidence_bound_learning_loop.md) | Draft, verified reference code | Verified | Chad Edward Holland |

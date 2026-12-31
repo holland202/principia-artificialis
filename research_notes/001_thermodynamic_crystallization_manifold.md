@@ -20,6 +20,8 @@ $$\Delta G = \Delta H - T(\Delta S + \lambda_{hope}) < 0$$
 
 If $T \geq 38.5^\circ C$, $\Delta G$ forces an ATOMIC_REDUCTION_COLLAPSE, shrinking the parameter subspace to maintain logic fidelity $F(t) \geq 0.85$.
 
+> **Addition, 2026-12-30 ([RECHECK-008](../docs/RECHECK-008_RESULTS.md), exploratory).** Three statements of this section do not hold. **(1)** A simply connected space has no holes at all (β₁ = 0), so a gate that waits for β₁ > 0 in it can never act. **(2)** The integral of kinetic *plus* potential energy is not the action. The action takes their difference. For a mass on a spring, Newton's path is at 0.5697 halfway, and the formula above puts it at 0.4434. **(3)** As long as the bracket is positive, ΔG falls when T rises. So a hot phone meets ΔG < 0 more easily than a cool one, and this condition can't be what stops it. The limit of 38.5 °C has to stand as a rule of its own, as the diagram below draws it. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ## 2. Pipeline Execution Graph (The Veritas Gate)
 
 The following graph maps the trajectory of a state vector $\vert{}\psi\rangle$ through the Hexagon NPU, restricted by the 12GB LPDDR5X memory envelope.

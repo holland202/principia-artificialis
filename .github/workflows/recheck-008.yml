@@ -1,0 +1,28 @@
+name: RECHECK-008
+# docs/RECHECK-008_RESULTS.md: claims in the notes against plain mathematics. The note 060 part needs another repository and is not run here.
+on:
+  pull_request:
+    paths: ['research_notes/**', 'experiments/recheck_008/**', 'results/recheck_008/**', '.github/workflows/recheck-008.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install numpy
+      - name: the claims still fail and the corrections still hold
+        run: |
+          python experiments/recheck_008/recheck.py > run.txt
+          diff -u results/recheck_008/run.txt run.txt
+      - name: with planted faults it must exit 1, with its own output and nothing on stderr
+        run: |
+          rc=0
+          python experiments/recheck_008/recheck.py --sabotage > sabotage.txt 2> err.txt || rc=$?
+          test "$rc" -eq 1
+          test ! -s err.txt
+          diff -u results/recheck_008/sabotage.txt sabotage.txt

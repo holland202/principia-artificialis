@@ -26,6 +26,8 @@ Where:
 *   $I(Z; Y)$ is the mutual information between latent space and output (Accuracy).
 *   $\beta$ acts as the thermodynamic "temperature" controlling the trade-off.
 
+> **Addition, 2026-12-30 ([RECHECK-008](../docs/RECHECK-008_RESULTS.md), exploratory).** **(1)** β works the other way round, as the inverse of a temperature. In a small example with four inputs the bottleneck keeps 0.0000, 0.4309, 0.9842, 1.9547 and 2.0000 bits at β = 0.5, 2, 5, 50 and 500. A large β keeps every detail and a small one melts everything into one, as [its authors](https://arxiv.org/pdf/physics/0004057) say. **(2)** In section 2 the distance grows without limit from the centre, not between any two points near the edge. At radius 0.9999 two neighbours can be 0.1000 apart, while opposite points are 19.8069 apart. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ## 4. Architectural Graph
 
 ```mermaid

@@ -1352,5 +1352,433 @@
   "our_words": "what an auditor needs from a trace",
   "verdict": "TITLE",
   "note": "only number and title were seen; the intake page says itself that it did not open the paper"
+ },
+ {
+  "id": "10.1073/pnas.17.5.315",
+  "looked_up_at": "api.crossref.org",
+  "authors": [
+   "Koopman"
+  ],
+  "year": 1931,
+  "title": "Hamiltonian Systems and Transformation in Hilbert Space",
+  "file": "whitepapers/archive/2026_drive_historical_volume_VIII.md",
+  "our_words": "Koopman, B. O. (1931). Hamiltonian Systems and Transformation in Hilbert Space. *PNAS*, 17(5), 315–318",
+  "our_names": [
+   "Koopman"
+  ],
+  "verdict": "RIGHT",
+  "added": "2026-12-30, second batch",
+  "no_address": true,
+  "where": "17(5) 315-318"
+ },
+ {
+  "id": "10.1007/s11071-005-2824-x",
+  "looked_up_at": "api.crossref.org",
+  "authors": [
+   "Mezić"
+  ],
+  "year": 2005,
+  "title": "Spectral Properties of Dynamical Systems, Model Reduction and Decompositions",
+  "file": "whitepapers/archive/2026_drive_historical_volume_VIII.md",
+  "our_words": "Mezić, I. (2005). Spectral Properties of Dynamical Systems, Model Reduction and Decompositions. *Nonlinear Dynamics*, 41(1–3), 309–325",
+  "our_names": [
+   "Mezić"
+  ],
+  "verdict": "RIGHT",
+  "added": "2026-12-30, second batch",
+  "no_address": true,
+  "where": "41(1-3) 309-325"
+ },
+ {
+  "id": "10.1007/s00332-015-9258-5",
+  "looked_up_at": "api.crossref.org",
+  "authors": [
+   "Williams",
+   "Kevrekidis",
+   "Rowley"
+  ],
+  "year": 2015,
+  "title": "A Data-Driven Approximation of the Koopman Operator: Extending Dynamic Mode Decomposition",
+  "file": "whitepapers/archive/2026_drive_historical_volume_VIII.md",
+  "our_words": "Williams, M. O., Kevrekidis, I. G., & Rowley, C. W. (2015). A Data-Driven Approximation of the Koopman Operator. *J. Nonlinear Science*, 25(6), 1307–1346",
+  "our_names": [
+   "Williams",
+   "Kevrekidis",
+   "Rowley"
+  ],
+  "verdict": "RIGHT",
+  "added": "2026-12-30, second batch",
+  "no_address": true,
+  "where": "25(6) 1307-1346"
+ },
+ {
+  "id": "10.1063/1.4772195",
+  "looked_up_at": "api.crossref.org",
+  "authors": [
+   "Budišić",
+   "Mohr",
+   "Mezić"
+  ],
+  "year": 2012,
+  "title": "Applied Koopmanism",
+  "file": "whitepapers/archive/2026_drive_historical_volume_VIII.md",
+  "our_words": "Budišić, M., Mohr, R., & Mezić, I. (2012). Applied Koopmanism. *Chaos*, 22(4), 047510",
+  "our_names": [
+   "Budišić",
+   "Mohr",
+   "Mezić"
+  ],
+  "verdict": "RIGHT",
+  "added": "2026-12-30, second batch",
+  "no_address": true,
+  "where": "22(4) 047510"
+ },
+ {
+  "id": "10.1109/JPROC.2006.887293",
+  "looked_up_at": "api.crossref.org",
+  "authors": [
+   "Olfati-Saber",
+   "Fax",
+   "Murray"
+  ],
+  "year": 2007,
+  "title": "Consensus and Cooperation in Networked Multi-Agent Systems",
+  "file": "whitepapers/archive/2026_drive_historical_volume_XII.md",
+  "our_words": "Olfati-Saber, R., Fax, J. A., & Murray, R. M. (2007). Consensus and Cooperation in Networked Multi-Agent Systems. Proceedings of the IEEE, 95(1), 215-233",
+  "our_names": [
+   "Olfati-Saber",
+   "Fax",
+   "Murray"
+  ],
+  "verdict": "RIGHT",
+  "added": "2026-12-30, second batch",
+  "no_address": true,
+  "where": "95(1) 215-233"
+ },
+ {
+  "id": "10.1109/TIT.2006.874516",
+  "looked_up_at": "api.crossref.org",
+  "authors": [
+   "Boyd",
+   "Ghosh",
+   "Prabhakar",
+   "Shah"
+  ],
+  "year": 2006,
+  "title": "Randomized gossip algorithms",
+  "file": "whitepapers/archive/2026_drive_historical_volume_XII.md",
+  "our_words": "Boyd, S., Ghosh, A., Prabhakar, B., & Shah, D. (2006). Randomized Gossip Algorithms.",
+  "our_names": [
+   "Boyd",
+   "Ghosh",
+   "Prabhakar",
+   "Shah"
+  ],
+  "verdict": "RIGHT",
+  "added": "2026-12-30, second batch",
+  "no_address": true,
+  "where": "IEEE Transactions on Information Theory 52(6) 2508-2530",
+  "note": "the record is the edition in IEEE Transactions on Information Theory 52(6), with the same pages; our journal, IEEE/ACM Transactions on Networking 14(SI), was not opened"
+ },
+ {
+  "id": "10.1016/S0167-2789(00)00094-4",
+  "looked_up_at": "api.crossref.org",
+  "authors": [
+   "Strogatz"
+  ],
+  "year": 2000,
+  "title": "From Kuramoto to Crawford: exploring the onset of synchronization in populations of coupled oscillators",
+  "file": "whitepapers/archive/2026_drive_historical_volume_XII.md",
+  "our_words": "Strogatz, S. H. (2000). From Kuramoto to Crawford: Exploring the Onset of Synchronization in Populations of Coupled Oscillators. Physica D, 143(1-4), 1-20",
+  "our_names": [
+   "Strogatz"
+  ],
+  "verdict": "RIGHT",
+  "added": "2026-12-30, second batch",
+  "no_address": true,
+  "where": "143(1-4) 1-20"
+ },
+ {
+  "id": "10.1145/321738.321743",
+  "looked_up_at": "api.crossref.org",
+  "authors": [
+   "Liu",
+   "Layland"
+  ],
+  "year": 1973,
+  "title": "Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment",
+  "file": "whitepapers/archive/2026_drive_historical_volume_XIII.md",
+  "our_words": "Liu, C. L., & Layland, J. W. (1973). Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment. JACM, 20(1), 46-61",
+  "our_names": [
+   "Liu",
+   "Layland"
+  ],
+  "verdict": "RIGHT",
+  "added": "2026-12-30, second batch",
+  "no_address": true,
+  "where": "20(1) 46-61"
+ },
+ {
+  "id": "10.1023/B:TIME.0000045315.61234.1e",
+  "looked_up_at": "api.crossref.org",
+  "authors": [
+   "Sha",
+   "Abdelzaher",
+   "Årzén",
+   "Cervin"
+  ],
+  "year": 2004,
+  "title": "Real Time Scheduling Theory: A Historical Perspective",
+  "file": "whitepapers/archive/2026_drive_historical_volume_XIII.md",
+  "our_words": "(2004). Real Time Scheduling Theory: A Historical Perspective. Real-Time Systems, 28(2-3), 101-155",
+  "our_names": [
+   "Sha",
+   "Abdelzaher",
+   "Arzen"
+  ],
+  "verdict": "RIGHT",
+  "added": "2026-12-30, second batch",
+  "no_address": true,
+  "where": "28(2-3) 101-155"
+ },
+ {
+  "id": "10.1109/HPCA.2019.00048",
+  "looked_up_at": "api.crossref.org",
+  "authors": [
+   "Wu",
+   "Brooks",
+   "Chen"
+  ],
+  "year": 2019,
+  "title": "Machine Learning at Facebook: Understanding Inference at the Edge",
+  "file": "whitepapers/archive/2026_drive_historical_volume_XIII.md",
+  "our_words": "Wu, C. J., Brooks, D., Chen, K., et al. (2019). Machine Learning at Facebook: Understanding Inference at the Edge. HPCA, 331-344",
+  "our_names": [
+   "Wu",
+   "Brooks",
+   "Chen"
+  ],
+  "verdict": "RIGHT",
+  "added": "2026-12-30, second batch",
+  "no_address": true,
+  "where": "331-344"
+ },
+ {
+  "id": "10.1609/aaai.v32i1.11694",
+  "looked_up_at": "api.crossref.org",
+  "authors": [
+   "Henderson",
+   "Islam",
+   "Bachman"
+  ],
+  "year": 2018,
+  "title": "Deep Reinforcement Learning That Matters",
+  "file": "whitepapers/archive/2026_drive_historical_volume_XIV.md",
+  "our_words": "Henderson, P., Islam, R., Bachman, P., et al. (2018). Deep Reinforcement Learning that Matters.",
+  "our_names": [
+   "Henderson",
+   "Islam",
+   "Bachman"
+  ],
+  "verdict": "RIGHT",
+  "added": "2026-12-30, second batch",
+  "no_address": true,
+  "where": "32(1), record has no pages",
+  "note": "the record has no page numbers, so ours were not compared"
+ },
+ {
+  "id": "10.1038/nrn.2016.44",
+  "looked_up_at": "api.crossref.org",
+  "authors": [
+   "Tononi",
+   "Boly",
+   "Massimini",
+   "Koch"
+  ],
+  "year": 2016,
+  "title": "Integrated information theory: from consciousness to its physical substrate",
+  "file": "whitepapers/archive/2026_drive_historical_volume_XV.md",
+  "our_words": "Tononi, G., Boly, M., Massimini, M., & Koch, C. (2016). Integrated Information Theory: From Consciousness to its Physical Substrate. Nature Reviews Neuroscience, 17(7), 450-461",
+  "our_names": [
+   "Tononi",
+   "Boly",
+   "Massimini",
+   "Koch"
+  ],
+  "verdict": "RIGHT",
+  "added": "2026-12-30, second batch",
+  "no_address": true,
+  "where": "17(7) 450-461"
+ },
+ {
+  "id": "10.1007/s00454-002-2885-2",
+  "looked_up_at": "api.crossref.org",
+  "authors": [
+   "Edelsbrunner",
+   "Letscher",
+   "Zomorodian"
+  ],
+  "year": 2002,
+  "title": "Topological Persistence and Simplification",
+  "file": "research_notes/note041_persistent_homology.md",
+  "our_words": "Edelsbrunner, Letscher, Zomorodian (2002)",
+  "our_names": [
+   "Edelsbrunner",
+   "Letscher",
+   "Zomorodian"
+  ],
+  "verdict": "RIGHT",
+  "added": "2026-12-30, second batch",
+  "no_address": true,
+  "where": "28(4) 511-533"
+ },
+ {
+  "id": "10.1038/nrn2787",
+  "looked_up_at": "api.crossref.org",
+  "authors": [
+   "Friston"
+  ],
+  "year": 2010,
+  "title": "The free-energy principle: a unified brain theory?",
+  "file": "research_notes/note043_free_energy_of_reasoning.md",
+  "our_words": "The free energy principle (Friston, 2010)",
+  "our_names": [
+   "Friston"
+  ],
+  "verdict": "RIGHT",
+  "added": "2026-12-30, second batch",
+  "no_address": true,
+  "where": "11(2) 127-138"
+ },
+ {
+  "id": "10.1090/S0273-0979-09-01249-X",
+  "looked_up_at": "api.crossref.org",
+  "authors": [
+   "Carlsson"
+  ],
+  "year": 2009,
+  "title": "Topology and data",
+  "file": "whitepapers/archive/2026_drive_historical_volume_IV.md",
+  "our_words": "Carlsson, G. (2009). Topology and Data. *Bulletin of the American Mathematical Society*, 46(2), 255–308",
+  "our_names": [
+   "Carlsson"
+  ],
+  "verdict": "RIGHT",
+  "added": "2026-12-30, second batch",
+  "no_address": true,
+  "where": "46(2) 255-308"
+ },
+ {
+  "id": "10.1090/S0273-0979-07-01191-3",
+  "looked_up_at": "api.crossref.org",
+  "authors": [
+   "Ghrist"
+  ],
+  "year": 2008,
+  "title": "Barcodes: The persistent topology of data",
+  "file": "whitepapers/archive/2026_drive_historical_volume_IV.md",
+  "our_words": "Ghrist, R. (2008). Barcodes: The Persistent Topology of Data. *Bulletin of the AMS*, 45(1), 61–75",
+  "our_names": [
+   "Ghrist"
+  ],
+  "verdict": "RIGHT",
+  "added": "2026-12-30, second batch",
+  "no_address": true,
+  "where": "45(1) 61-75 (online 2007, print 2008)"
+ },
+ {
+  "id": "10.1090/S0002-9947-1969-0236719-2",
+  "looked_up_at": "api.crossref.org",
+  "authors": [
+   "Bures"
+  ],
+  "year": 1969,
+  "title": "An extension of Kakutani's theorem on infinite product measures to the tensor product of semifinite w*-algebras",
+  "file": "research_notes/016_quantum_geometric_transformer.md",
+  "our_words": "Bures, D. J. C. (1969). \"An extension of Kakutani's theorem on infinite product measures to the tensor product of semifinite",
+  "our_names": [
+   "Bures"
+  ],
+  "verdict": "RIGHT",
+  "added": "2026-12-30, second batch",
+  "no_address": true,
+  "where": "135 199-212"
+ },
+ {
+  "id": "1606.06565",
+  "looked_up_at": "alphaXiv, page 1",
+  "authors": [
+   "Amodei",
+   "Olah",
+   "Steinhardt",
+   "Christiano",
+   "Schulman",
+   "Mané"
+  ],
+  "year": 2016,
+  "title": "Concrete Problems in AI Safety",
+  "file": "whitepapers/archive/2026_drive_historical_volume_X.md",
+  "our_words": "Amodei, D., Olah, C., Steinhardt, J., et al. (2016). Concrete Problems in AI Safety",
+  "our_names": [
+   "Amodei",
+   "Olah",
+   "Steinhardt"
+  ],
+  "verdict": "RIGHT",
+  "added": "2026-12-30, second batch"
+ },
+ {
+  "id": "2001.08361",
+  "looked_up_at": "arxiv.org abstract page (stored copy of 2026-12-01)",
+  "authors": [
+   "Kaplan",
+   "McCandlish",
+   "Henighan",
+   "Brown",
+   "Chess",
+   "Child",
+   "Gray",
+   "Radford",
+   "Wu",
+   "Amodei"
+  ],
+  "year": 2020,
+  "title": "Scaling Laws for Neural Language Models",
+  "file": "whitepapers/archive/2026_drive_historical_volume_XV.md",
+  "our_words": "Kaplan, J., McCandlish, S., Henighan, T., et al. (2020). Scaling Laws for Neural Language Models",
+  "our_names": [
+   "Kaplan",
+   "McCandlish",
+   "Henighan"
+  ],
+  "verdict": "RIGHT",
+  "added": "2026-12-30, second batch"
+ },
+ {
+  "id": "1706.03762",
+  "looked_up_at": "arxiv.org abstract page (stored copy of 2026-12-15)",
+  "authors": [
+   "Vaswani",
+   "Shazeer",
+   "Parmar",
+   "Uszkoreit",
+   "Jones",
+   "Gomez",
+   "Kaiser",
+   "Polosukhin"
+  ],
+  "year": 2017,
+  "title": "Attention Is All You Need",
+  "file": "whitepapers/archive/2026_drive_historical_volume_XI.md",
+  "our_words": "Vaswani, A., Shazeer, N., Parmar, N., et al. (2017). Attention Is All You Need",
+  "our_names": [
+   "Vaswani",
+   "Shazeer",
+   "Parmar"
+  ],
+  "verdict": "RIGHT",
+  "added": "2026-12-30, second batch",
+  "no_address": true,
+  "note": "the page numbers of the proceedings were not opened"
  }
 ]

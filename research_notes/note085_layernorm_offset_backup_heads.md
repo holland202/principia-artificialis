@@ -215,6 +215,9 @@ implementations: R = 0 in every cell, and P4 is refuted.
 - **The backup in layer 1 is not plain redundancy.** Removing one head costs the correct token a direct margin.
   The final LayerNorm then re-scales the remaining residual and gives back **34–70%** of that loss, in all 36
   cells. Recall cells give back the most (0.47–0.70).
+
+  > **Addition, 2026-12-30 ([RECHECK-008](../docs/RECHECK-008_RESULTS.md), wording only).** The bold sentence needs care, because [[note084_tiny_engine_exhaustive_paths]] had set two meanings against each other. In self-repair the surviving head changes what it does. In redundancy both heads already did the job. P1 rules out the first: the surviving head changed by exactly 0. So what is left *is* redundancy, for the answer: either head alone keeps the right word ahead at 96.5–100% of positions. It is not idle duplication, because each head adds margin. That settles the first open question of note 084 for these models. It could also have been read off the design: these heads sit side by side in the last layer, so neither can see that the other is gone. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 - **No head adapts.** The retained head's output changed by exactly 0 (P1). The give-back is the LayerNorm
   re-scaling the whole residual stream, the mechanism Rushing and Nanda (2024) describe. It is not a head
   doing something new.

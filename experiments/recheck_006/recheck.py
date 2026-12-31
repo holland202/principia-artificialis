@@ -235,7 +235,8 @@ block('note040_dividend.png: it still shows the numbers from before the correcti
       f'read from the picture by eye: {old[0]:+.2f} and {old[1]:+.2f}; the program prints {now[0]:+.2f} and {now[1]:+.2f}' if now else 'no stored output')
 
 # ---- README, "Computed figures (evidence-grade)"
-part = text('README.md').split('## Computed figures (evidence-grade)')[1].split('\n## ')[0]
+# 2026-12-31: that section moved to README_HISTORY.md with its words unchanged
+part = text('README_HISTORY.md').split('## Computed figures (evidence-grade)')[1].split('\n## ')[0]
 named = sorted(set(re.findall(r'figures/([\w.]+\.(?:png|webp))', part)) | {p.name for p in (ROOT / 'figures').glob('note0[02][0-9]_*.png') if 'note027' not in p.name})
 code = '\n'.join(p.read_text(encoding='utf-8', errors='replace') for p in ROOT.rglob('*.py') if p != Path(__file__).resolve())
 orphan = [q for q in named if q not in code] if not BAD else []

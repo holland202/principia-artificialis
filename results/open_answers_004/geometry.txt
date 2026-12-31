@@ -1,0 +1,37 @@
+note 011, protocol 5.1 step 5: a step is a defect if it lies more than 3 standard deviations above the mean of all steps
+  the largest score that any single step can reach, (n - 1)/sqrt(n): 6 steps 2.041, 10 steps 2.846, 11 steps 3.015, 12 steps 3.175, 24 steps 4.695
+  a jump a million times larger than all other steps scores 2.041 with 6 steps, 2.846 with 10, 3.175 with 12, 4.695 with 24; first length that can ring: 11 steps
+  with the other usual deviation (divided by n) the largest score is sqrt(n - 1): 6 steps 2.236, 10 steps 3.000, 11 steps 3.162; the rule asks for more than 3
+  => 011 the alarm cannot ring in a chain of 10 steps or fewer: HELD
+  jump, in units of the noise, that is caught half of the time: 12 steps 9.50, 24 steps 4.00, 48 steps 3.50; false alarms without any jump: 12 steps 0.0000, 24 steps 0.0098, 48 steps 0.0386
+  24 steps, jumps a thousand times the noise: two of them ring in 1.000 of runs, three of them in 0.000
+  => 011 several large jumps hide each other: HELD
+note 010, question 1: can the metric of a memory be flat, and does the forgetting curve then vanish?
+  curvature: normal, mean and spread free -0.5000; two independent coins +0.0000; two independent waiting times +0.0000; one draw with three outcomes +0.2502
+  => 010 there are flat memories: independent parts with one parameter each: HELD
+  flat metric, distance to the world after 0, 1, 2 and 5 units of time: 3.0000, 1.1031, 0.4056, 0.0202; each unit keeps 0.3677 of it (e^-1 = 0.3679). The formula of the note, exp(-1/2 of the squared curvature term), gives 1.0000 at all times
+  => 010 a flat memory has a curve all the same: HELD
+note 020, question 1: what does the Gaussian formula throw away?
+  a fair coin at -1 and +1 against the standard normal (same mean, same spread): true distance 0.6358 (closed form 0.6358), Gaussian formula 0.0000
+  1000 random pairs of mixtures with three humps: the formula is too small or equal in 1000, on average 0.864 of the true distance, in the worst case 0.052
+  => 020 the Gaussian formula can only make a distance smaller: HELD
+note 020, question 2: does the cheap (Sinkhorn) version distort the comparison? One dimension, normal distributions, closed form
+  check of the closed form at regularisation 1: cost of the plan 1.3486, by the algorithm on a grid 1.3486
+  regularisation 0.1, 1, 10. Plain, squared distance of a normal to itself: 0.0494, 0.4384, 1.6148 (true value 0)
+  Debiased: to itself 0.0000, 0.0000, 0.0000; shift of the mean by 2 2.0000, 2.0000, 2.0000 (true 2); spread 1 against 3 2.0000, 1.9966, 1.7921 (true 2)
+  => 020 debiased, a pure shift is measured exactly: HELD
+  => 020 debiased, a change of spread is measured too small: HELD
+  300 random pairs of pairs, put in the true order: plain 1.000, 1.000, 0.880; debiased 1.000, 0.997, 0.953
+  => 020 strong regularisation spoils the order of the plain version more than of the debiased one: HELD
+note 003, question 2: how does the Fisher information relate to the Hessian of the loss?
+  softmax on top of a linear map: relative difference between Hessian and Fisher matrix with random labels 0.0000, the surest labels 0.0000, the least likely labels 0.0000, the model's own labels, averaged 0.0000; lowest eigenvalue of the Hessian with the least likely labels -0.000, of the Fisher matrix -0.000
+  one hidden layer in between: relative difference between Hessian and Fisher matrix with random labels 0.8360, the surest labels 0.4866, the least likely labels 2.0883, the model's own labels, averaged 0.0000; lowest eigenvalue of the Hessian with the least likely labels -51.292, of the Fisher matrix -0.000
+  => 003 the two are one matrix when the parameters enter linearly, whatever the labels: HELD
+  => 003 with a hidden layer they differ, except on average over the labels the model itself would draw: HELD
+note 009, question 1: does the Bures metric give the same geometry as the Fisher metric?
+  real positive amplitudes, 500 random families with six outcomes: four times the Bures metric divided by the Fisher metric, lowest 1.0000, middle 1.0000, highest 1.0000
+  phases that move with the parameter, 500 random families with six outcomes: four times the Bures metric divided by the Fisher metric, lowest 1.0246, middle 5.2159, highest 139.2794
+  => 009 equal up to the factor 4 for real positive amplitudes: HELD
+  => 009 moving phases add to the Bures metric and never take away: HELD
+
+12 of 12 as recorded

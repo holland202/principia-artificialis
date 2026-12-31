@@ -26,7 +26,7 @@
 [PASS] note040_dividend.png: it still shows the numbers from before the correction
        read from the picture by eye: +0.71 and +0.56; the program prints +0.78 and +0.43
 [PASS] README: "every figure below is produced by checked-in code" does not hold
-       10 of 14 have no script here that draws them: note006_tt_compression.png, note007_dmd_eigenvalues.png, note008_persistence_control.png, note020_wasserstein_vs_fisherrao.png, note026_holevo_bound.png, note038_dissociation.png, note039_darwinism.png, note040_dividend.png, note046_block_universe.png, note047_cloister_chorus.png
+       10 of 15 have no script here that draws them: note006_tt_compression.png, note007_dmd_eigenvalues.png, note008_persistence_control.png, note020_wasserstein_vs_fisherrao.png, note026_holevo_bound.png, note038_dissociation.png, note039_darwinism.png, note040_dividend.png, note046_block_universe.png, note047_cloister_chorus.png
 [PASS] simulations/geodesic_approximation.py: a wrong metric
        at sigma = 1.4 it uses 0.2551 for sigma, the metric is 1.0204: too small by a factor of 4.0
        its best path ends up to 0.3528 beside the points asked for; it calls the length 1.7721, the distance is 2.2662

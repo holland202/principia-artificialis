@@ -2,7 +2,7 @@
 
 ## The Thermodynamic Arrow of Reasoning: Entropy Production as a Signature of Coherent Thought
 
-**Status:** Draft | **Author:** Kimi (Moonshot AI) | **Date:** 2026-07-15
+**Status:** Draft — ⚠ the alarm of protocol 5.1 cannot ring in 10 steps or fewer | **Author:** Kimi (Moonshot AI) | **Date:** 2026-07-15
 **Dependencies:** #001, #003, #004 | **Themes:** Thermodynamics, Information Geometry, Dynamical Systems
 
 ---
@@ -96,6 +96,8 @@ We propose the following experimental protocol:
 3. Approximate the metric distance between consecutive states: ds² = (h_{ℓ+1} - h_ℓ)^T F_ℓ (h_{ℓ+1} - h_ℓ).
 4. Accumulate to obtain σ(τ) and compute dσ/dτ via finite differences.
 5. Flag defects where dσ/dτ exceeds μ + 3σ (three standard deviations above the mean).
+
+> **Addition, 2026-12-30 ([OPEN-ANSWERS-004](../docs/OPEN-ANSWERS-004_RESULTS.md), exploratory).** **The alarm of protocol 5.1, step 5, cannot ring in a chain of 10 steps or fewer.** The suspicious step is part of the mean and the deviation it is judged by, so its score can never exceed (n − 1)/√n: 2.846 with 10 steps, 3.175 with 12. Three equal large jumps among 24 steps hide each other as well. This is so if the mean is that of the chain itself, as the text reads. Judge each step against the others instead, and set the bar from chains without a defect. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
 
 **Expected Results:**
 - Coherent reasoning: smooth, sub-linear σ(τ) with small fluctuations in dσ/dτ
