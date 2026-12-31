@@ -1,0 +1,24 @@
+R7, picking the strength on seeds 2000 to 2009
+    accuracy, tolerance (note's p_crit), accuracy with 8 of 20 lost, with 14 lost, redundancy
+   plain    [0.9977 0.85   0.9944 0.9871 0.945 ]
+   dropout  [0.9977 0.87   0.9961 0.9943 0.971 ]
+   0.3      [0.9976 0.88   0.9972 0.9956 0.9855]
+   1        [0.9979 0.89   0.9977 0.9966 0.987 ]
+   3        [0.998  0.9    0.9975 0.9964 0.985 ]
+   10       [0.9974 0.895  0.9969 0.9953 0.9812]
+picked 3
+judged on seeds 2010 to 2029
+   plain    [0.9972 0.8525 0.9941 0.9857 0.9559] min accuracy 0.995
+   dropout  [0.997  0.87   0.9962 0.9941 0.9707] min accuracy 0.994
+   3        [0.9977 0.895  0.9973 0.9963 0.9857] min accuracy 0.994
+   term minus dropout ['+0.0008 [-0.0004, +0.0019]', '+0.0250 [+0.0108, +0.0392]', '+0.0011 [+0.0004, +0.0018]', '+0.0022 [+0.0015, +0.0028]', '+0.0150 [+0.0105, +0.0195]']
+   term minus plain ['+0.0005 [-0.0006, +0.0016]', '+0.0425 [+0.0339, +0.0511]', '+0.0032 [+0.0027, +0.0037]', '+0.0106 [+0.0090, +0.0121]', '+0.0298 [+0.0232, +0.0364]']
+R5, 60 networks; rho with tolerance to sign flips
+   redundancy                   all +0.708 | inside sparse +0.44 plain +0.29 dropout +0.11
+   redundancy under 20% flips   all +0.722 | inside sparse +0.46 plain +0.02 dropout +0.44
+   accuracy                     all +0.255 | inside sparse +0.36 plain +0.14 dropout +0.30
+   distinct tolerance values [0.05 0.1  0.15 0.2  0.25 0.3  0.35]
+
+real	0m36.112s
+user	1m53.791s
+sys	0m0.068s

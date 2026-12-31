@@ -1,0 +1,15 @@
+   dropout 0.2 [0.9971 0.86   0.9958 0.9927 0.9644]
+   dropout 0.4 [0.9977 0.87   0.9961 0.9943 0.971 ]
+   dropout 0.6 [0.9973 0.865  0.9958 0.9942 0.9744]
+   dropout 0.75 [0.9962 0.875  0.9951 0.9933 0.9728]
+   dropout 0.85 [0.995  0.895  0.9942 0.9922 0.9738]
+picked 0.85
+    0.85 [0.9952 0.9    0.9949 0.9929 0.9741]
+    term [0.9977 0.895  0.9973 0.9963 0.9857]
+   term minus tuned dropout ['+0.0026 [+0.0012, +0.0040]', '-0.0050 [-0.0122, +0.0022]', '+0.0024 [+0.0015, +0.0032]', '+0.0034 [+0.0027, +0.0040]', '+0.0116 [+0.0097, +0.0136]']
+60 networks: redundancy with lost units +0.861, with sign flips +0.708
+12 networks as in the note, share under +0.7: lost units 0.0%, sign flips 43.3%, corrected redundancy on flips 40.8% medians [0.86  0.726 0.731]
+
+real	0m25.177s
+user	1m34.226s
+sys	0m0.207s

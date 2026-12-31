@@ -1,0 +1,19 @@
+the note's points: exact edges 45 (inside the note's radius 0.985: 45), grid edges 46; grid misses [(9, 17)], grid invents [(np.int64(3), np.int64(6)), (np.int64(11), np.int64(16))]
+   shortest exact borders: [np.float64(0.0011), np.float64(0.0098), np.float64(0.0105), np.float64(0.0202), np.float64(0.0258)]  grid step 0.0110
+   score: grid 0.8696  exact 0.8667  exact in 0.985 0.8667  soft(0.01) 0.9312  gap to grid 0.0617  gap to exact 0.0646
+   soft on a 1000 grid, tau 0.01 0.003 0.001: 0.9312 0.9465 0.9502  predicted limit 0.9508, plain length ratio 0.8009
+pulling apart
+   sep 0.05 soft 0.7133 grid 0.7111 exact 0.7174
+   sep 0.13 soft 0.8242 grid 0.8222 exact 0.8261
+   sep 0.21 soft 0.8806 grid 0.8222 exact 0.8261
+   sep 0.29 soft 0.9125 grid 0.8667 exact 0.8667
+   sep 0.36 soft 0.9311 grid 0.8667 exact 0.8667
+   sep 0.44 soft 0.9428 grid 0.8605 exact 0.8636
+   sep 0.52 soft 0.9500 grid 0.8837 exact 0.8837
+   sep 0.60 soft 0.9540 grid 0.8810 exact 0.8810
+   drops: soft 0, grid 2, exact 2
+100 other point sets: gap above 0.05: to exact 82, to grid 81; median gap 0.0794 and 0.0790; soft above exact in 98; grid misses edges in 32 sets, invents in 13; exact score drops somewhere in the sweep in 14; soft(0.01) within 0.02 of the predicted limit in 67
+
+real	0m14.615s
+user	0m38.062s
+sys	0m0.668s

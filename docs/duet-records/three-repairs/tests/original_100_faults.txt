@@ -1,0 +1,102 @@
+no fault: before 0 after 0  places to break: 255
+note041 line  70 compare    __name__ == '__main__'                       -> __name__ != '__main__'                       before green after green
+note041 line  56 number     0                                            -> 1                                            before green after red
+note041 line   7 number     0                                            -> 1                                            before green after red
+note041 line  10 arithmetic t_min - eps                                  -> t_min + eps                                  before green after red
+note041 line  22 compare    rx == ry                                     -> rx != ry                                     before green after red
+note041 line  31 True/False True                                         -> False                                        before green after red
+note041 line  53 number     0.9                                          -> 1.9                                          before green after green
+note041 line  54 number     2                                            -> 3                                            before green after green
+note041 line  60 number     0.3                                          -> 1.3                                          before green after green
+note041 line  61 number     2                                            -> 3                                            before green after green
+note041 line  23 True/False False                                        -> True                                         before green after red
+note041 line  33 number     1                                            -> 2                                            before green after red
+note041 line  40 compare    edges[idx, 2] <= t                           -> edges[idx, 2] < t                            before green after green
+note041 line  65 compare    comps > 1                                    -> comps >= 1                                   before green after red
+note041 line  65 number     1                                            -> 2                                            before green after red
+note041 line  40 number     2                                            -> 3                                            before red after red
+note041 line  41 number     2                                            -> 3                                            before red after red
+note041 line  41 number     0                                            -> 1                                            before green after red
+note041 line  41 number     1                                            -> 2                                            before green after red
+note042 line  11 arithmetic q / q.sum()                                  -> q * q.sum()                                  before green after green
+note042 line  19 True/False True                                         -> False                                        before green after green
+note042 line  23 number     0.9                                          -> 1.9                                          before green after red
+note042 line  12 arithmetic p - q                                        -> p + q                                        before green after red
+note042 line  20 number     42                                           -> 43                                           before green after green
+note042 line  24 arithmetic vocab_size - 1                               -> vocab_size + 1                               before green after red
+note042 line  27 number     0                                            -> 1                                            before green after red
+note042 line  52 True/False True                                         -> False                                        before green after red
+note042 line  35 number     0.9                                          -> 1.9                                          before green after green
+note042 line  36 number     0.05                                         -> 1.05                                         before green after red
+note042 line  37 number     0.03                                         -> 1.03                                         before green after red
+note042 line  40 arithmetic (step - length // 2) / (length // 2)         -> (step - length // 2) * (length // 2)         before green after red
+note042 line  65 number     15                                           -> 16                                           before green after red
+note042 line  73 compare    diffs[i] < -threshold                        -> diffs[i] <= -threshold                       before green after green
+note042 line  32 number     1                                            -> 2                                            before green after green
+note042 line  36 number     0                                            -> 1                                            before green after red
+note042 line  38 arithmetic vocab_size - 3                               -> vocab_size + 3                               before green after red
+note042 line  45 arithmetic alpha * t_target                             -> alpha / t_target                             before green after red
+note042 line  32 number     1                                            -> 2                                            before green after red
+note042 line  33 number     2                                            -> 3                                            before green after red
+note042 line  38 number     2                                            -> 3                                            before green after red
+note042 line  38 number     3                                            -> 4                                            before green after red
+note042 line  41 arithmetic 1 - beta                                     -> 1 + beta                                     before green after red
+note042 line  54 arithmetic len(traj) - 1                                -> len(traj) + 1                                before red after red
+note042 line  66 number     1                                            -> 2                                            before green after red
+note042 line  70 arithmetic i + 1                                        -> i - 1                                        before green after red
+note042 line  40 number     2                                            -> 3                                            before green after red
+note042 line  45 number     1                                            -> 2                                            before green after red
+note042 line  70 number     1                                            -> 2                                            before green after red
+note042 line  63 number     0                                            -> 1                                            before green after red
+note043 line   8 number     1.0                                          -> 2.0                                          before green after green
+note043 line   9 arithmetic 1 - wasserstein_1(p_t, p_tplus1) / base_dist -> 1 + wasserstein_1(p_t, p_tplus1) / base_dist before green after red
+note043 line  36 arithmetic spacings / mean_spacing                      -> spacings * mean_spacing                      before green after red
+note043 line  39 number     1.0                                          -> 2.0                                          before green after red
+note043 line  41 number     0.0                                          -> 1.0                                          before green after red
+note043 line  42 number     0.0                                          -> 1.0                                          before green after red
+note043 line  53 arithmetic lambda_curv * curv_term + lambda_ent * ent_t -> lambda_curv * curv_term + lambda_ent * ent_t before green after red
+note043 line  55 number     15                                           -> 16                                           before green after green
+note043 line  59 number     0.9                                          -> 1.9                                          before green after red
+note043 line  62 number     0.8                                          -> 1.8                                          before green after green
+note043 line  63 number     0.1                                          -> 1.1                                          before green after red
+note043 line  64 number     0.05                                         -> 1.05                                         before green after red
+note043 line 105 number     200                                          -> 201                                          before green after green
+note043 line 111 arithmetic count / (n * n)                              -> count * (n * n)                              before green after red
+note043 line  12 arithmetic p_t + eps                                    -> p_t - eps                                    before green after green
+note043 line  30 compare    spacings > 1e-06                             -> spacings >= 1e-06                            before green after green
+note043 line  31 number     2                                            -> 3                                            before green after red
+note043 line  32 number     0.0                                          -> 1.0                                          before green after red
+note043 line  39 number     0.1                                          -> 1.1                                          before green after red
+note043 line  39 number     1.0                                          -> 2.0                                          before green after red
+note043 line  39 number     1.0                                          -> 2.0                                          before green after red
+note043 line  43 arithmetic len(trajectory) - 1                          -> len(trajectory) + 1                          before red after red
+note043 line  53 arithmetic lambda_rmt * rmt_term                        -> lambda_rmt / rmt_term                        before red after red
+note043 line  56 number     42                                           -> 43                                           before green after green
+note043 line  59 number     0                                            -> 1                                            before green after red
+note043 line  60 number     0.1                                          -> 1.1                                          before green after red
+note043 line  64 number     1                                            -> 2                                            before green after red
+note043 line  65 number     0.05                                         -> 1.05                                         before green after red
+note043 line  88 True/False False                                        -> True                                         before green after red
+note043 line  94 arithmetic np.exp(-beta * F) / (np.exp(-beta * F) + 1.0 -> np.exp(-beta * F) * (np.exp(-beta * F) + 1.0 before green after red
+note043 line  68 compare    length > 1                                   -> length >= 1                                  before green after green
+note043 line  68 arithmetic step / (length - 1)                          -> step * (length - 1)                          before green after red
+note043 line  68 number     0.5                                          -> 1.5                                          before green after green
+note043 line  71 number     0.9                                          -> 1.9                                          before green after green
+note043 line  99 number     0.5                                          -> 1.5                                          before green after red
+note043 line 110 number     1                                            -> 2                                            before green after red
+note043 line   6 arithmetic p - q                                        -> p + q                                        before green after red
+note043 line  46 arithmetic i + 1                                        -> i - 1                                        before green after red
+note043 line  68 arithmetic length - 1                                   -> length + 1                                   before green after red
+note043 line  73 number     1                                            -> 2                                            before green after red
+note043 line  77 arithmetic beta * wrong_target                          -> beta / wrong_target                          before green after red
+note043 line  81 arithmetic (1 - alpha) * t0                             -> (1 - alpha) / t0                             before green after red
+note043 line  81 arithmetic alpha * t_target                             -> alpha / t_target                             before green after red
+note043 line 100 number     15                                           -> 16                                           before green after red
+note043 line 110 compare    fc < fi                                      -> fc <= fi                                     before green after green
+note043 line  46 number     1                                            -> 2                                            before red after red
+note043 line  74 number     2                                            -> 3                                            before green after red
+note043 line  75 number     1                                            -> 2                                            before green after red
+note043 line 108 True/False True                                         -> False                                        before green after red
+note043 line 109 number     15                                           -> 16                                           before green after green
+note043 line 109 True/False False                                        -> True                                         before green after red
+noticed: before 6, after 76
