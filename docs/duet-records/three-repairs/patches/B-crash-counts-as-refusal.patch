@@ -1,0 +1,386 @@
+diff --git a/.github/workflows/cst-mech-qualification.yml b/.github/workflows/cst-mech-qualification.yml
+index f27452c..2e87693 100644
+--- a/.github/workflows/cst-mech-qualification.yml
++++ b/.github/workflows/cst-mech-qualification.yml
+@@ -30,10 +30,11 @@ jobs:
+         shell: bash
+         run: |
+           set +e
+-          python experiments/cst_mech_qual/instrument.py qualify --sabotage
++          python experiments/cst_mech_qual/instrument.py qualify --sabotage 2> "$RUNNER_TEMP/err.txt"
+           qual_sabotage_exit=$?
+           set -e
+           test "$qual_sabotage_exit" -eq 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: Check constructed fixtures only
+         run: python -m unittest discover -s experiments/cst_mech_qual -p test_instrument.py -v
+       - name: Reproduce pinned post-review audit
+@@ -42,7 +43,8 @@ jobs:
+         shell: bash
+         run: |
+           set +e
+-          python experiments/cst_mech_qual/review_20261116_recorded.py --sabotage
++          python experiments/cst_mech_qual/review_20261116_recorded.py --sabotage 2> "$RUNNER_TEMP/err.txt"
+           review_sabotage_exit=$?
+           set -e
+           test "$review_sabotage_exit" -eq 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+diff --git a/.github/workflows/doc-evidence-check.yml b/.github/workflows/doc-evidence-check.yml
+index de1d829..d64d172 100644
+--- a/.github/workflows/doc-evidence-check.yml
++++ b/.github/workflows/doc-evidence-check.yml
+@@ -29,9 +29,10 @@ jobs:
+       - name: Checker refuses planted broken link
+         run: |
+           set +e
+-          python scripts/doc_evidence_check.py --sabotage
++          python scripts/doc_evidence_check.py --sabotage 2> "$RUNNER_TEMP/err.txt"
+           rc=$?
+-          test "$rc" -eq 1
++          test "$rc" -eq 1 || exit 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: Broken links in changed Markdown (PR only)
+         if: github.event_name == 'pull_request'
+         env:
+diff --git a/.github/workflows/kxreal-001.yml b/.github/workflows/kxreal-001.yml
+index 74362d1..5ef4a41 100644
+--- a/.github/workflows/kxreal-001.yml
++++ b/.github/workflows/kxreal-001.yml
+@@ -19,8 +19,9 @@ jobs:
+         run: python experiments/kxreal_001/real.py
+       - name: a network that sees no shape must fail
+         run: |
+-          code=0; python experiments/kxreal_001/real.py --sabotage || code=$?
++          code=0; python experiments/kxreal_001/real.py --sabotage 2> "$RUNNER_TEMP/err.txt" || code=$?
+           test "$code" -eq 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: one direction and one seed, run again here on the downloaded grids
+         run: |
+           pip download --no-deps matpower==8.1.0.2.3.0 -d "$RUNNER_TEMP"
+diff --git a/.github/workflows/mem-decay-003-historical-review.yml b/.github/workflows/mem-decay-003-historical-review.yml
+index 1a32eb8..040bee6 100644
+--- a/.github/workflows/mem-decay-003-historical-review.yml
++++ b/.github/workflows/mem-decay-003-historical-review.yml
+@@ -42,9 +42,10 @@ jobs:
+         shell: bash
+         run: |
+           set +e
+-          python experiments/mem_decay_003_review/recorded.py --sabotage
++          python experiments/mem_decay_003_review/recorded.py --sabotage 2> "$RUNNER_TEMP/err.txt"
+           mem_review_sabotage_exit=$?
+           set -e
+           test "$mem_review_sabotage_exit" -eq 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: Exercise the original hidden-field guard with the ID shortcut
+         run: python experiments/mem_decay_003_review/probe_existing_guard.py
+diff --git a/.github/workflows/note081-receipt.yml b/.github/workflows/note081-receipt.yml
+index dcfb603..2a4d1c2 100644
+--- a/.github/workflows/note081-receipt.yml
++++ b/.github/workflows/note081-receipt.yml
+@@ -19,8 +19,9 @@ jobs:
+       - name: note081 --sabotage (mutator disabled) must exit 1
+         run: |
+           set +e
+-          python scripts/note081_reference.py --sabotage
+-          test "$?" -eq 1
++          python scripts/note081_reference.py --sabotage 2> "$RUNNER_TEMP/err.txt"
++          test "$?" -eq 1 || exit 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: receipt_batch self-test (FINALE-001 runner; toy items only) must pass 12 of 12
+         run: python scripts/receipt_batch.py --selftest
+       - name: receipt CLI exit codes (0 can fail, 1 cannot be shown to fail, 2 nothing ran)
+@@ -45,5 +46,6 @@ jobs:
+       - name: page check --sabotage (one operator disabled in the engine) must exit 1
+         run: |
+           set +e
+-          NODE_PATH="$RUNNER_TEMP/pyo/node_modules" node scripts/note081_page_check.js receipt.html . --sabotage
+-          test "$?" -eq 1
++          NODE_PATH="$RUNNER_TEMP/pyo/node_modules" node scripts/note081_page_check.js receipt.html . --sabotage 2> "$RUNNER_TEMP/err.txt"
++          test "$?" -eq 1 || exit 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+diff --git a/.github/workflows/note082-library.yml b/.github/workflows/note082-library.yml
+index e52e6ff..f28e1cc 100644
+--- a/.github/workflows/note082-library.yml
++++ b/.github/workflows/note082-library.yml
+@@ -21,8 +21,10 @@ jobs:
+       - name: --sabotage (gate disabled) must exit 1, both runs
+         run: |
+           set +e
+-          python scripts/note082_reference.py --sabotage; test "$?" -eq 1 || exit 1
+-          python scripts/note082_reference.py --set a1 --sabotage; test "$?" -eq 1 || exit 1
++          python scripts/note082_reference.py --sabotage 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
++          python scripts/note082_reference.py --set a1 --sabotage 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: the committed catalogue is the fold of the committed ledger
+         run: |
+           python - <<'PY'
+@@ -75,7 +77,8 @@ jobs:
+       - name: Amendment 4 replays to RECORDED; --sabotage (A2 grammar) must exit 1
+         run: |
+           python scripts/note082_a4.py
+-          set +e; python scripts/note082_a4.py --sabotage; test "$?" -eq 1 || exit 1
++          set +e; python scripts/note082_a4.py --sabotage 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: A4 fix 1 control - the 1.6 int() comparison raises on a 4,301-digit count
+         run: |
+           python - <<'PY'
+@@ -100,27 +103,32 @@ jobs:
+       - name: Amendment 5 replays to RECORDED; --sabotage (1.7 fold) must exit 1
+         run: |
+           python scripts/note082_a5.py
+-          set +e; python scripts/note082_a5.py --sabotage; test "$?" -eq 1 || exit 1
++          set +e; python scripts/note082_a5.py --sabotage 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: growth guard can fire (self-test)
+         run: python library/growth_guard.py --selftest
+       - name: Amendment 6 constructed cases hold; --sabotage (rival classifier) must exit 1
+         run: |
+           python scripts/note082_a6.py --selftest
+-          set +e; python scripts/note082_a6.py --selftest --sabotage; test "$?" -eq 1 || exit 1
++          set +e; python scripts/note082_a6.py --selftest --sabotage 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: Amendment 7 (librarian 1.9) constructed cases hold; --sabotage (1.8 behaviour) must exit 1
+         run: |
+           python scripts/note082_a7.py --selftest
+-          set +e; python scripts/note082_a7.py --selftest --sabotage; test "$?" -eq 1 || exit 1
++          set +e; python scripts/note082_a7.py --selftest --sabotage 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: Amendment 8 (librarian 1.10 guard) constructed cases hold; --sabotage (guard off) must exit 1
+         run: |
+           python scripts/note082_a8.py --selftest
+-          set +e; python scripts/note082_a8.py --selftest --sabotage; test "$?" -eq 1 || exit 1
++          set +e; python scripts/note082_a8.py --selftest --sabotage 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: Amendment 9 (librarian 1.11 strict class) constructed cases hold; --sabotage (1.10) must exit 1; planted defects caught
+         run: |
+           python scripts/note082_a9.py --selftest
+           python scripts/note082_a9.py --mutants
+           python scripts/note082_a9.py --attack
+-          set +e; python scripts/note082_a9.py --selftest --sabotage; test "$?" -eq 1 || exit 1
++          set +e; python scripts/note082_a9.py --selftest --sabotage 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: Amendments 7-9 full replays hold on the ledger as registered, whatever has been landed since
+         run: |
+           python scripts/note082_a7.py
+@@ -130,29 +138,34 @@ jobs:
+         run: |
+           python scripts/note082_a10_c8_run.py
+           python scripts/note082_a10_c8_run.py --mutants
+-          set +e; python scripts/note082_a10_c8_run.py --sabotage > /dev/null; test "$?" -eq 1 || exit 1
++          set +e; python scripts/note082_a10_c8_run.py --sabotage > /dev/null 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: Amendment 10 C9 (P16-P14, P16-P16) on S36-S41, the fixture inventory, planted defects M39-M49; --sabotage must exit 1
+         run: |
+           python scripts/note082_a10_c94.py --check
+           python scripts/note082_a10_c95.py --check
+           python scripts/note082_a10_c9_run.py
+           python scripts/note082_a10_c9_run.py --mutants
+-          set +e; python scripts/note082_a10_c9_run.py --sabotage > /dev/null; test "$?" -eq 1 || exit 1
++          set +e; python scripts/note082_a10_c9_run.py --sabotage > /dev/null 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: Amendment 10 (P16) gives its recorded outcome, P16-P3 REFUTED included (no policy log); --sabotage must exit 1
+         run: |
+           python scripts/note082_a10.py
+           python scripts/note082_a10.py --mutants
+-          set +e; python scripts/note082_a10.py --sabotage; test "$?" -eq 1 || exit 1
++          set +e; python scripts/note082_a10.py --sabotage 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: note 088 (librarian 1.14, examiner 6, approve.py) as registered; planted defects caught; --sabotage must exit 1
+         run: |
+           python scripts/note088_reference.py
+           python scripts/note088_reference.py --mutants
+-          set +e; python scripts/note088_reference.py --sabotage; test "$?" -eq 1 || exit 1
++          set +e; python scripts/note088_reference.py --sabotage 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: note 089 (librarian 1.15, examiner 7) as registered, note 088's predictions on this code included; planted defects caught; --sabotage must exit 1
+         run: |
+           python scripts/note089_reference.py
+           python scripts/note089_reference.py --mutants
+-          set +e; python scripts/note089_reference.py --sabotage; test "$?" -eq 1 || exit 1
++          set +e; python scripts/note089_reference.py --sabotage 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: note 088 - the gaps that ChatGPT found (LIBRARY-GAPS-001) stay closed; planted defects caught; --sabotage must exit 1
+         run: |
+           python scripts/library_gaps_reference.py | tee gaps.txt
+diff --git a/.github/workflows/note083-cpt.yml b/.github/workflows/note083-cpt.yml
+index 01049e2..f2508ae 100644
+--- a/.github/workflows/note083-cpt.yml
++++ b/.github/workflows/note083-cpt.yml
+@@ -19,4 +19,5 @@ jobs:
+       - name: --sabotage (CPT arms replaced by the R0 seed-0 rival) must exit 1
+         run: |
+           set +e
+-          python scripts/note083_reference.py --sabotage; test "$?" -eq 1 || exit 1
++          python scripts/note083_reference.py --sabotage 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+diff --git a/.github/workflows/note084-tiny-engine.yml b/.github/workflows/note084-tiny-engine.yml
+index a729c26..3594b8b 100644
+--- a/.github/workflows/note084-tiny-engine.yml
++++ b/.github/workflows/note084-tiny-engine.yml
+@@ -21,4 +21,5 @@ jobs:
+       - name: --sabotage (ablation as a no-op) must exit 1
+         run: |
+           set +e
+-          python scripts/note084_reference.py --sabotage; test "$?" -eq 1 || exit 1
++          python scripts/note084_reference.py --sabotage 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+diff --git a/.github/workflows/note085-layernorm.yml b/.github/workflows/note085-layernorm.yml
+index 285d650..0963b24 100644
+--- a/.github/workflows/note085-layernorm.yml
++++ b/.github/workflows/note085-layernorm.yml
+@@ -24,4 +24,5 @@ jobs:
+       - name: --sabotage (normalisation offset set to zero) must exit 1
+         run: |
+           set +e
+-          python scripts/note085_reference.py --sabotage; test "$?" -eq 1 || exit 1
++          python scripts/note085_reference.py --sabotage 2> "$RUNNER_TEMP/err.txt"; test "$?" -eq 1 || exit 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+diff --git a/.github/workflows/seeds-001.yml b/.github/workflows/seeds-001.yml
+index 5cabb65..8544af9 100644
+--- a/.github/workflows/seeds-001.yml
++++ b/.github/workflows/seeds-001.yml
+@@ -31,44 +31,51 @@ jobs:
+         run: python experiments/seeds_003/blind_spot.py
+       - name: SEEDS-003 - with one recorded verdict flipped, the outcome must break
+         run: |
+-          code=0; python experiments/seeds_003/blind_spot.py --sabotage || code=$?
++          code=0; python experiments/seeds_003/blind_spot.py --sabotage 2> "$RUNNER_TEMP/err.txt" || code=$?
+           test "$code" -eq 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: SEEDS-006 - the stored lines whose words moved give the recorded outcome
+         run: python experiments/seeds_006/words.py
+       - name: SEEDS-006 - with the comparison of words off, the outcome must break
+         run: |
+-          code=0; python experiments/seeds_006/words.py --sabotage || code=$?
++          code=0; python experiments/seeds_006/words.py --sabotage 2> "$RUNNER_TEMP/err.txt" || code=$?
+           test "$code" -eq 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: SEEDS-007 - the three closest calls, run again here
+         run: python experiments/seeds_007/close_calls.py
+       - name: SEEDS-007 - with one arm swapped, the outcome must break
+         run: |
+-          code=0; python experiments/seeds_007/close_calls.py --sabotage || code=$?
++          code=0; python experiments/seeds_007/close_calls.py --sabotage 2> "$RUNNER_TEMP/err.txt" || code=$?
+           test "$code" -eq 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: SEEDS-008 - swapped claims are noticed, and the stored classes give the recorded outcome
+         run: python experiments/seeds_008/by_name.py
+       - name: SEEDS-008 - with the names blanked out again, the outcome must break
+         run: |
+-          code=0; python experiments/seeds_008/by_name.py --sabotage || code=$?
++          code=0; python experiments/seeds_008/by_name.py --sabotage 2> "$RUNNER_TEMP/err.txt" || code=$?
+           test "$code" -eq 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: SEEDS-009 - in no made-up pair are different answers called the same
+         run: python experiments/seeds_009/pairs.py
+       - name: SEEDS-009 - with the old reorder check put back, the outcome must break
+         run: |
+-          code=0; python experiments/seeds_009/pairs.py --sabotage || code=$?
++          code=0; python experiments/seeds_009/pairs.py --sabotage 2> "$RUNNER_TEMP/err.txt" || code=$?
+           test "$code" -eq 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: SEEDS-010 - nothing different is called the same, also between sections
+         run: python experiments/seeds_010/sections.py
+       - name: SEEDS-010 - with the dropped step back, the outcome must break
+         run: |
+-          code=0; python experiments/seeds_010/sections.py --sabotage || code=$?
++          code=0; python experiments/seeds_010/sections.py --sabotage 2> "$RUNNER_TEMP/err.txt" || code=$?
+           test "$code" -eq 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: SEEDS-011 - every line is compared with everything on it, numbers aside
+         run: python experiments/seeds_011/one_key.py
+       - name: SEEDS-011 - with spaces and slots as before, the outcome must break
+         run: |
+-          code=0; python experiments/seeds_011/one_key.py --sabotage || code=$?
++          code=0; python experiments/seeds_011/one_key.py --sabotage 2> "$RUNNER_TEMP/err.txt" || code=$?
+           test "$code" -eq 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: the saved sabotage outputs are what the tool prints today
+         run: |
+           for x in 009/pairs 010/sections 011/one_key; do
+diff --git a/.github/workflows/seeds-004.yml b/.github/workflows/seeds-004.yml
+index 4472491..f5ffa8a 100644
+--- a/.github/workflows/seeds-004.yml
++++ b/.github/workflows/seeds-004.yml
+@@ -19,13 +19,15 @@ jobs:
+         run: python experiments/seeds_004/size.py
+       - name: with every size replaced by one size, the outcome must break
+         run: |
+-          code=0; python experiments/seeds_004/size.py --sabotage || code=$?
++          code=0; python experiments/seeds_004/size.py --sabotage 2> "$RUNNER_TEMP/err.txt" || code=$?
+           test "$code" -eq 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: one of the 40 seeds, run again here at all five sizes
+         run: python experiments/seeds_004/size.py --recheck 601000
+       - name: SEEDS-005 - more data or more training - the stored values give the recorded outcome
+         run: python experiments/seeds_005/factorial.py
+       - name: SEEDS-005 - with the new cells replaced, the outcome must break
+         run: |
+-          code=0; python experiments/seeds_005/factorial.py --sabotage || code=$?
++          code=0; python experiments/seeds_005/factorial.py --sabotage 2> "$RUNNER_TEMP/err.txt" || code=$?
+           test "$code" -eq 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+diff --git a/.github/workflows/verify-notes.yml b/.github/workflows/verify-notes.yml
+index 8ac31d3..84f9f86 100644
+--- a/.github/workflows/verify-notes.yml
++++ b/.github/workflows/verify-notes.yml
+@@ -16,9 +16,10 @@ jobs:
+       - name: method lint sabotage (a planted duplicate must exit 1, not 0 or 2)
+         run: |
+           set +e
+-          python scripts/method_lint.py --sabotage
++          python scripts/method_lint.py --sabotage 2> "$RUNNER_TEMP/err.txt"
+           rc=$?
+-          test "$rc" -eq 1
++          test "$rc" -eq 1 || exit 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: dashboard status sections match their sources (drift exits 1)
+         run: python scripts/make_dashboard.py --check
+       - name: dashboard generator tests (planted defects must stop the build)
+@@ -79,8 +80,9 @@ jobs:
+         run: |
+           python scripts/check_reference_outputs.py --selftest
+           rc=0
+-          python scripts/check_reference_outputs.py --sabotage || rc=$?
+-          test "$rc" -eq 1
++          python scripts/check_reference_outputs.py --sabotage 2> "$RUNNER_TEMP/err.txt" || rc=$?
++          test "$rc" -eq 1 || exit 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+           python experiments/refpin_001/broken_copies.py
+       - name: CALC-001 scored again from the stored tries, with its blind-deal sabotage and its planted checker (no model needed)
+         run: |
+@@ -114,24 +116,27 @@ jobs:
+       - name: note022 / QFI-001 record check - sabotage (one recorded SSE perturbed by 1%) must exit 1
+         run: |
+           set +e
+-          python scripts/note022_reference.py --sabotage
++          python scripts/note022_reference.py --sabotage 2> "$RUNNER_TEMP/err.txt"
+           rc=$?
+-          test "$rc" -eq 1
++          test "$rc" -eq 1 || exit 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: note080 / CGS-001 checker - sabotage (sorting check disabled) must exit 1
+         run: |
+           set +e
+-          python scripts/note080_reference.py --sabotage
++          python scripts/note080_reference.py --sabotage 2> "$RUNNER_TEMP/err.txt"
+           rc=$?
+-          test "$rc" -eq 1
++          test "$rc" -eq 1 || exit 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: note080 / CGS-001 checker - every non-equivalent mutant must be killed
+         run: python experiments/cgs_001/mutants.py
+       - name: CGS-001 scorer - every truth-table row and file fault; inverted table (sabotage) must exit 1
+         run: |
+           python experiments/cgs_001/score.py --selftest
+           set +e
+-          python experiments/cgs_001/score.py --selftest --sabotage
++          python experiments/cgs_001/score.py --selftest --sabotage 2> "$RUNNER_TEMP/err.txt"
+           rc=$?
+-          test "$rc" -eq 1
++          test "$rc" -eq 1 || exit 1
++          test ! -s "$RUNNER_TEMP/err.txt" || { cat "$RUNNER_TEMP/err.txt"; exit 1; }  # a crash also ends with exit 1
+       - name: CGS-001 receipts - recorder and verifier self-test (local bare remote, fake API)
+         run: python experiments/cgs_001/receipt.py --selftest
+       - name: CGS-001 scorer - --sabotage must be refused (exit 2) outside the self-test

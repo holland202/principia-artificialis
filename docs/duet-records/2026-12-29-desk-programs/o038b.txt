@@ -1,0 +1,9 @@
+P6: note's regression, 400 trials; mean squared error
+rho 0.9 n    10 raw 14.96613 once at the end 0.58537 every step 0.32183  every/once 0.550  (difference -2.6e-01 +- 3.2e-02)
+rho 0.9 n    20 raw 1.46087 once at the end 0.34122 every step 0.23839  every/once 0.699  (difference -1.0e-01 +- 1.7e-02)
+rho 0.9 n    40 raw 0.53712 once at the end 0.19782 every step 0.16215  every/once 0.820  (difference -3.6e-02 +- 7.3e-03)
+rho 0.9 n    80 raw 0.23876 once at the end 0.11570 every step 0.09884  every/once 0.854  (difference -1.7e-02 +- 3.8e-03)
+rho 0.9 n   160 raw 0.11487 once at the end 0.06250 every step 0.05505  every/once 0.881  (difference -7.4e-03 +- 1.9e-03)
+rho 0.9 n   320 raw 0.05578 once at the end 0.03623 every step 0.03374  every/once 0.931  (difference -2.5e-03 +- 6.3e-04)
+rho 0.9 n   640 raw 0.02657 once at the end 0.01946 every step 0.01874  every/once 0.963  (difference -7.2e-04 +- 3.3e-04)
+rho 0.9 n  1280 raw 0.01398 once at the end 0.01102 every step 0.01048  every/once 0.951  (difference -5.4e-04 +- 1.6e-04)

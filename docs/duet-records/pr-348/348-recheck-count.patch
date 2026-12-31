@@ -1,0 +1,10 @@
+diff --git a/.github/workflows/recheck-007.yml b/.github/workflows/recheck-007.yml
+index 4a36166..e99f0dd 100644
+--- a/.github/workflows/recheck-007.yml
++++ b/.github/workflows/recheck-007.yml
+@@ -24,4 +24,4 @@ jobs:
+           python experiments/recheck_007/refs.py --sabotage > sabotage.txt 2> err.txt || rc=$?
+           test "$rc" -eq 1
+           test ! -s err.txt
+-          grep -q '; 85 with a problem$' sabotage.txt
++          grep -q '; 105 with a problem$' sabotage.txt

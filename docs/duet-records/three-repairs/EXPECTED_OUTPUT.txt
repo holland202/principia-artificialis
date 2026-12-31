@@ -1,0 +1,25 @@
+A-quick-check applies
+B-crash-counts-as-refusal applies
+C-proof-gate applies
+== A
+no fault: before 0 after 0  places to break: 255
+noticed: before 6, after 76
+== B, before
+58 steps with --sabotage; 37 accept, with 38 calls; 20 refuse; 1 not reached
+== B, after
+58 steps with --sabotage; 1 accept, with 1 calls; 56 refuse; 1 not reached
+== B, after, honest exit 1 with an empty stderr
+58 steps with --sabotage; 37 accept, with 38 calls; 20 refuse; 1 not reached
+== C, with a stand-in for Lean
+old, complete: GATE: PASS (4/4)
+old, without FW001: exit 0
+old, without FW001_false: exit 0
+old, without FW001_neg: exit 0
+old, without FW001_sorry: exit 0
+NEW GATE 15 of 15 as registered -> G2 HELD
+new, complete: GATE: PASS (4/4)
+new, without FW001: exit 1
+new, without FW001_false: exit 1
+new, without FW001_neg: exit 1
+new, without FW001_sorry: exit 1
+NEW GATE 20 of 20 as registered -> G2 HELD

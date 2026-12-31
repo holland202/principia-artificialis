@@ -1,0 +1,15 @@
+diff --git a/scripts/library_gaps_reference.py b/scripts/library_gaps_reference.py
+index 1cd053e..5c02dd4 100644
+--- a/scripts/library_gaps_reference.py
++++ b/scripts/library_gaps_reference.py
+@@ -193,7 +193,9 @@ def t_all(librarian, want, show=True):
+ 
+ 
+ def proposed():
+-    return R.edited(R.read(R.LIB, "librarian.py"), PROPOSED)
++    """The librarian with PROPOSED in it. Once the owner has approved it and it is the one in use, there is nothing left to edit."""
++    raw = R.read(R.LIB, "librarian.py")
++    return raw if all(raw.decode().count(new) == 1 for _, new in PROPOSED) else R.edited(raw, PROPOSED)
+ 
+ 
+ def main(argv):

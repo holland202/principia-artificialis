@@ -1,0 +1,26 @@
+known cases: clique edge 0.800 (theory 0.8 for a lone K6), inner grid edge 0.000 (theory 0), inner tree edge -0.667 (theory -0.667)
+   grid     needs radius 3 | Forman mean -3.40 | Ollivier mean -0.004 | degree 3.68
+   tree     needs radius 2 | Forman mean -0.68 | Ollivier mean -0.224 | degree 2.00
+   cliques  needs radius 1 | Forman mean -6.69 | Ollivier mean +0.612 | degree 5.33
+coupled: uniform 0.022744; rank correlation with the needed radius: Forman +0.1480, Ollivier -0.3839, degree -0.2082
+   Forman                       0.048930  gain -1.1513
+   Ollivier                     0.048766  gain -1.1441
+   minus Ollivier               0.033163  gain -0.4581
+   degree                       0.082245  gain -2.6161
+   minus degree                 0.053055  gain -1.3327
+   table on Forman              gain +0.9359 (+0.9036 to +0.9510 over 20 splits), 17 values
+   table on Ollivier            gain +0.4570 (+0.4305 to +0.4662 over 20 splits), 11 values
+   table on degree              gain +0.6751 (+0.6670 to +0.6859 over 20 splits), 6 values
+decoupled: uniform 0.051194; rank correlation with the needed radius: Forman +0.0743, Ollivier +0.0288, degree -0.0709
+   Forman                       0.067811  gain -0.3246
+   Ollivier                     0.056879  gain -0.1111
+   minus Ollivier               0.057744  gain -0.1279
+   degree                       0.084268  gain -0.6461
+   minus degree                 0.064600  gain -0.2619
+   table on Forman              gain -0.0341 (-0.2929 to +0.1307 over 20 splits), 17 values
+   table on Ollivier            gain +0.0125 (-0.0620 to +0.0538 over 20 splits), 11 values
+   table on degree              gain -0.3497 (-0.7348 to -0.1136 over 20 splits), 6 values
+
+real	0m9.508s
+user	0m9.508s
+sys	0m0.032s

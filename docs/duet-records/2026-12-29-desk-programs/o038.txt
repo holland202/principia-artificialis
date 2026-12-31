@@ -1,0 +1,39 @@
+benefit (raw minus projected error)           10        30       100       300      1000      3000     10000     30000    100000   slope 100->1000, 10000->100000
+plane sum=1, any truth                  9.88e-02  3.34e-02  9.97e-03  3.38e-03  9.92e-04  3.27e-04  1.01e-04  3.33e-05  9.97e-06   -1.00 -1.01
+   violated, %                             100.0     100.0     100.0     100.0     100.0     100.0     100.0     100.0     100.0
+simplex, note's truth (min 0.001)       5.64e-01  1.49e-01  3.47e-02  8.52e-03  1.93e-03  5.55e-04  1.49e-04  4.90e-05  1.44e-05   -1.26 -1.01
+   violated, %                             100.0     100.0     100.0     100.0     100.0     100.0     100.0     100.0     100.0
+simplex, truth on a face                5.51e-01  1.38e-01  3.34e-02  1.13e-02  3.31e-03  1.09e-03  3.30e-04  1.11e-04  3.35e-05   -1.00 -0.99
+   violated, %                             100.0     100.0     100.0     100.0     100.0     100.0     100.0     100.0     100.0
+simplex, truth on a corner              6.23e-01  2.08e-01  6.25e-02  2.08e-02  6.23e-03  2.08e-03  6.19e-04  2.07e-04  6.25e-05   -1.00 -1.00
+   violated, %                             100.0     100.0     100.0     100.0     100.0     100.0     100.0     100.0     100.0
+ball, truth on the edge                 3.11e-01  6.33e-02  1.18e-02  2.94e-03  6.86e-04  2.08e-04  5.57e-05  1.75e-05  5.24e-06   -1.24 -1.03
+   violated, %                              86.7      74.0      63.6      58.2      54.6      53.2      51.2      51.2      50.7
+ball, truth inside (0.5)                1.71e-01  2.88e-03  0.00e+00  0.00e+00  0.00e+00  0.00e+00  0.00e+00  0.00e+00  0.00e+00   none left none left
+   violated, %                              48.0       3.4       0.0       0.0       0.0       0.0       0.0       0.0       0.0
+w>=0 and sum<=1, truth on a corner      6.28e-01  2.08e-01  6.20e-02  2.08e-02  6.24e-03  2.07e-03  6.25e-04  2.07e-04  6.22e-05   -1.00 -1.00
+   violated, %                             100.0     100.0     100.0     100.0     100.0     100.0     100.0     100.0     100.0
+w>=0 and sum<=1, truth inside           5.86e-01  1.48e-01  2.58e-02  2.96e-03  3.84e-05  0.00e+00  0.00e+00  0.00e+00  0.00e+00   -2.83 none left
+   violated, %                             100.0      99.5      89.1      43.2       1.9       0.0       0.0       0.0       0.0
+
+P6: note's regression, 400 trials; mean squared error
+rho 0.0 n    10 raw 1.82159 once at the end 0.26518 every step 0.13464  every/once 0.508  (difference -1.3e-01 +- 1.8e-02)
+rho 0.0 n    20 raw 0.18333 once at the end 0.08425 every step 0.06818  every/once 0.809  (difference -1.6e-02 +- 3.5e-03)
+rho 0.0 n    40 raw 0.06591 once at the end 0.03895 every step 0.03551  every/once 0.912  (difference -3.4e-03 +- 9.3e-04)
+rho 0.0 n    80 raw 0.02780 once at the end 0.01849 every step 0.01775  every/once 0.960  (difference -7.4e-04 +- 2.9e-04)
+rho 0.0 n   160 raw 0.01323 once at the end 0.00972 every step 0.00962  every/once 0.990  (difference -1.0e-04 +- 8.5e-05)
+rho 0.0 n   320 raw 0.00658 once at the end 0.00503 every step 0.00499  every/once 0.992  (difference -3.8e-05 +- 2.7e-05)
+rho 0.0 n   640 raw 0.00324 once at the end 0.00258 every step 0.00257  every/once 0.998  (difference -5.9e-06 +- 8.7e-06)
+rho 0.0 n  1280 raw 0.00150 once at the end 0.00121 every step 0.00121  every/once 1.000  (difference -9.4e-08 +- 3.1e-06)
+rho 0.9 n    10 raw 157.87599 once at the end 0.63030 every step 0.40849  every/once 0.648  (difference -2.2e-01 +- 3.3e-02)
+rho 0.9 n    20 raw 1.63383 once at the end 0.33421 every step 0.29030  every/once 0.869  (difference -4.4e-02 +- 1.6e-02)
+rho 0.9 n    40 raw 0.57506 once at the end 0.21250 every step 0.19613  every/once 0.923  (difference -1.6e-02 +- 5.8e-03)
+rho 0.9 n    80 raw 0.25466 once at the end 0.11899 every step 0.11373  every/once 0.956  (difference -5.3e-03 +- 2.2e-03)
+rho 0.9 n   160 raw 0.11657 once at the end 0.06597 every step 0.06465  every/once 0.980  (difference -1.3e-03 +- 6.7e-04)
+rho 0.9 n   320 raw 0.05768 once at the end 0.03768 every step 0.03733  every/once 0.991  (difference -3.5e-04 +- 2.5e-04)
+rho 0.9 n   640 raw 0.02775 once at the end 0.02135 every step 0.02132  every/once 0.998  (difference -3.5e-05 +- 8.5e-05)
+rho 0.9 n  1280 raw 0.01373 once at the end 0.01163 every step 0.01160  every/once 0.997  (difference -3.2e-05 +- 3.1e-05)
+
+real	1m1.280s
+user	1m2.493s
+sys	0m0.041s

@@ -1,0 +1,12 @@
+24 examples: training accuracy 1.000, fresh 0.921 (0.751 to 0.982), redundancy task 0.665 distractors 0.256
+   redundancy of the task bit     rho with fresh accuracy +0.786, with the gap -0.786
+   redundancy of the distractors  rho with fresh accuracy -0.290, with the gap +0.290
+   share of the weights on x1     rho with fresh accuracy +0.483, with the gap -0.483
+100 examples: training accuracy 1.000, fresh 0.978 (0.946 to 0.992), redundancy task 0.795 distractors 0.243
+   redundancy of the task bit     rho with fresh accuracy +0.449, with the gap -0.426
+   redundancy of the distractors  rho with fresh accuracy -0.080, with the gap +0.064
+   share of the weights on x1     rho with fresh accuracy +0.180, with the gap -0.158
+
+real	0m24.765s
+user	1m17.691s
+sys	0m0.105s

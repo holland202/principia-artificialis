@@ -1,0 +1,19 @@
+case                                 should be    main today   prototype    comment says it    size is 0kb    asked
+one version                          PASS         PASS         PASS         PASS               PASS           0
+two versions                         PASS         PASS         PASS         PASS               PASS           1
+withdrawn                            WITHDRAWN    PASS         WITHDRAWN    WITHDRAWN          WITHDRAWN      1
+withdrawn, no word of it             WITHDRAWN    PASS         WITHDRAWN    PASS               WITHDRAWN      1
+withdrawn and back                   PASS         PASS         PASS         PASS               PASS           1
+comment speaks of a workshop         PASS         PASS         PASS         WITHDRAWN          PASS           1
+one version, comment speaks of it    PASS         PASS         PASS         WITHDRAWN          PASS           0
+withdrawn under a new title          WITHDRAWN    RENAMED      WITHDRAWN    WITHDRAWN          WITHDRAWN      1
+renamed, not withdrawn               RENAMED      RENAMED      RENAMED      RENAMED            RENAMED        1
+never our title, withdrawn           FAIL         FAIL         FAIL         FAIL               FAIL           1
+harvest a day behind                 UNREACHABLE  PASS         UNREACHABLE  WITHDRAWN          PASS           1
+harvest does not answer              UNREACHABLE  PASS         UNREACHABLE  PASS               PASS           1
+harvest has no such paper            UNREACHABLE  PASS         UNREACHABLE  PASS               PASS           1
+harvest answers about another        UNREACHABLE  PASS         UNREACHABLE  PASS               PASS           1
+size 0kb without the mark            UNREACHABLE  PASS         UNREACHABLE  PASS               WITHDRAWN      1
+the mark with a size                 UNREACHABLE  PASS         UNREACHABLE  PASS               PASS           1
+garbage                              UNREACHABLE  PASS         UNREACHABLE  PASS               PASS           1
+wrong of 17: main today 10, prototype 0, comment rule 10, size rule 7
