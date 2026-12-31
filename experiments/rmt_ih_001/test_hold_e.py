@@ -2,7 +2,12 @@
 stand-in inside the test and never reaches the folder."""
 import datetime
 import json
+import os
+import shutil
+import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 import hold_e as H
@@ -42,6 +47,32 @@ class Hold(unittest.TestCase):
         """The case ChatGPT found in amendment 1: an approving line, a contradicting one and a date that does not exist. No text is read any more."""
         self.assertNotIn("Status", (H.HERE / "hold_e.py").read_text(encoding="utf8"))
         with patch.object(H, "APPROVAL", H.HERE / "no such file"), self.assertRaises(ValueError): H.approval()
+
+
+    def test_lock(self):
+        """The approval counts only on the main line of the real repository, once, with the files of that commit."""
+        def git(root, *words):
+            env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
+            subprocess.run(["git", "-C", str(root), "-c", "init.defaultBranch=main", *words], env=env, check=True, capture_output=True)
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder); here = root / "experiments" / "rmt_ih_001"; here.mkdir(parents=True); (root / "experiments" / "rmt_037").mkdir()
+            for name in H.FILES: shutil.copy(H.HERE / name, here / name)
+            git(root, "init", "-q"); git(root, "remote", "add", "origin", "https://github.com/holland202/principia-artificialis.git"); git(root, "add", "-A"); git(root, "commit", "-qm", "plan")
+            with patch.object(H, "HERE", here), patch.object(H, "APPROVAL", here / "APPROVAL_E.json"), patch.object(H, "PLANNED", min(TODAY, H.PLANNED)):
+                def stops(words):
+                    with self.assertRaisesRegex(ValueError, words): H.held()
+                stops("there is no")
+                H.APPROVAL.write_text(H.draft(str(TODAY))); git(root, "checkout", "-qb", "x"); git(root, "add", "-A"); git(root, "commit", "-qm", "approval"); self.assertEqual(len(H.approval()), 64)
+                stops("origin/main|unknown revision|ambiguous"); git(root, "update-ref", "refs/remotes/origin/main", "main"); stops("main holds 0 commits")
+                git(root, "checkout", "-q", "main"); git(root, "merge", "-q", "--no-ff", "-m", "merge", "x"); git(root, "update-ref", "refs/remotes/origin/main", "main")
+                self.assertEqual([len(v) for v in H.held()], [64, 40])
+                old = {n: (here / n).read_bytes() for n in ("check_e.py", "../rmt_037/rmt037.py", H.APPROVAL.name)}
+                for name in ("check_e.py", "../rmt_037/rmt037.py"):                     # changed program and a fresh approval that nobody merged
+                    (here / name).write_bytes(old[name] + b"#"); stops("not the one that was approved"); H.APPROVAL.write_text(H.draft(str(TODAY))); stops("not the file of the lock commit")
+                    for n, raw in old.items(): (here / n).write_bytes(raw)
+                self.assertTrue(H.held()); git(root, "remote", "set-url", "origin", "https://github.com/somebody/principia-artificialis.git"); stops("not a clone")
+                git(root, "remote", "set-url", "origin", "git@github.com:holland202/principia-artificialis.git"); self.assertTrue(H.held())
+                H.APPROVAL.write_text(H.APPROVAL.read_text() + " "); git(root, "commit", "-qam", "again"); git(root, "update-ref", "refs/remotes/origin/main", "main"); stops("main holds 2 commits")
 
 
 if __name__ == "__main__": unittest.main()

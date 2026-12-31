@@ -87,12 +87,15 @@ def validate(d, exploration):
     number(end["fixed_acc"], 0, 1)
     number(end["blind"]["acc"], 0, 1)
     vector(end["blind"]["follow"], 2)
+    if not exploration:                                                  # measured and reported, no prediction hangs on it (amendment 2)
+        number(end["relabel"]["acc"], 0, 1)
+        vector(end["relabel"]["follow"], 2)
     for key in ("own", "same length", "other length"):
         number(end["borrowed"]["layer 2"][key], 0, 1)
 
 
 def collect(docs, exploration=False, plan=None):
-    """plan: SHA-256 of the approval. Every scored trace has to carry it."""
+    """plan: (SHA-256 of the approval, lock commit). Every scored trace has to carry both."""
     seeds = DEV if exploration else SEEDS
     R = {arm: {} for arm in ARMS}
     traces, places = set(), set()
@@ -105,7 +108,7 @@ def collect(docs, exploration=False, plan=None):
         require(trace not in traces, "the same trace under two labels")
         traces.add(trace)
         if not exploration:
-            require(type(plan) is str and d["made"]["plan"] == plan, "trace made without the approval in this folder")
+            require(type(plan) is tuple and None not in plan and (d["made"]["plan"], d["made"]["lock"]) == plan, "trace made without the approval in this folder")
             places.add((d["made"]["torch"], d["made"]["numpy"]))
         R[a][s] = one(d["rows"])
     require(len(places) <= 1, "traces made with different versions of torch or numpy")
@@ -148,7 +151,7 @@ def main(argv=None):
     parser.add_argument("files", nargs="+")
     args = parser.parse_args(argv)
     try:
-        plan = None if args.exploration else hold_e.approval()
+        plan = None if args.exploration else hold_e.held()
         docs, shas = zip(*map(read, args.files))
         R = collect(docs, args.exploration, plan)
         first = json.loads(FIRST.read_text(encoding="utf8"), object_pairs_hook=hold_e.unique) if FIRST.exists() and not args.exploration else None
@@ -173,7 +176,7 @@ def main(argv=None):
         print("SABOTAGE DETECTED — all eight failed", file=sys.stderr)
         return 1
     V = {k: [bool(ok), why] for k, (ok, why) in verdicts(R).items()}
-    now = dict(approval=plan, traces=sorted(shas), verdicts=V)
+    now = dict(approval=plan[0], lock=plan[1], traces=sorted(shas), verdicts=V)
     if args.first:
         try:                                                                      # recorded before anything is shown; a second first score finds the file
             FIRST.parent.mkdir(parents=True, exist_ok=True)

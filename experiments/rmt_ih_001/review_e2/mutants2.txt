@@ -9,9 +9,21 @@ seen   [1, 0] hold_e.py: if not PLANNED <= day <= datetime.datetime.now(datetime
 seen   [1, 0] hold_e.py: if not PLANNED <= day <=  -> if not day <= 
 seen   [1, 0] hold_e.py: or doc["files"] != {name: digest(name) for name in FILES} -> or set(doc["files"]) != set(FILES)
 seen   [1, 0] hold_e.py: or doc["files"] != {name: digest(name) for name in FILES} -> or any(doc["files"].get(n, digest(n)) != digest(n)
-seen   [1, 0] check_e.py: plan = None if args.exploration else hold_e.approval() -> plan = 'a' * 64
-seen   [1, 0] check_e.py: d["made"]["plan"] == plan -> True
-seen   [1, 0] check_e.py: type(plan) is str and  -> 
+seen   [1, 0] check_e.py: plan = None if args.exploration else hold_e.held() -> plan = ('a' * 64, 'c' * 40)
+seen   [1, 0] check_e.py: (d["made"]["plan"], d["made"]["lock"]) == plan -> True
+seen   [1, 0] check_e.py: (d["made"]["plan"], d["made"]["lock"]) == plan -> d["made"]["plan"] == plan[0]
+seen   [1, 0] check_e.py: type(plan) is tuple and None not in plan and  -> 
+seen   [1, 0] check_e.py: number(end["relabel"]["acc"], 0, 1) -> pass
+seen   [1, 0] check_e.py: lock=plan[1],  -> lock=None, 
+seen   [1, 0] hold_e.py: return approval(), lock() -> return approval(), 'c' * 40
+seen   [1, 0] hold_e.py: return approval(), lock() -> return 'a' * 64, lock()
+seen   [1, 0] hold_e.py: if len(commits) != 1 -> if len(commits) < 1
+seen   [1, 0] hold_e.py: if not re.fullmatch(REPOSITORY, -> if False and not re.fullmatch(REPOSITORY,
+seen   [1, 0] hold_e.py: if git("show", f"{commits[0]}:./{name}") != (HERE / name).re -> if False
+seen   [1, 0] hold_e.py: "origin/main" -> "main"
+seen   [0, 1] heads_e.py: ln(start + keys) if keys is not None and li == 1 -> ln(h + keys) if keys is not None and li == 1
+seen   [0, 1] heads_e.py: (x - 1 + by) % n + 1 -> (x + by) % n
+seen   [0, 1] heads_e.py: y.transpose(1, 2).reshape(b, t, h * d) -> y.reshape(b, t, h * d)
 seen   [1, 0] check_e.py: require(len(places) <= 1, -> require(True,
 seen   [1, 0] check_e.py: if (first is None) != args.first: -> if False:
 seen   [1, 0] check_e.py: if (first is None) != args.first: -> if args.first and first is not None:
@@ -25,9 +37,9 @@ seen   [1, 1] check_e.py: a < b and out["E1"][0] and out["E2"][0] -> a < b and o
 seen   [0, 1] check_e.py: a < b and out["E1"][0] and out["E2"][0] -> a < b and out["E2"][0]
 seen   [0, 1] check_e.py: a < b and out["E1"][0] -> out["E1"][0]
 seen   [0, 1] heads_e.py: if a.seed not in C.SEEDS: return None -> return None
-seen   [0, 1] heads_e.py: approved = hold_e.approval() -> approved = 'a' * 64
+seen   [0, 1] heads_e.py: approved = hold_e.held() -> approved = ('a' * 64, 'c' * 40)
 seen   [0, 1] heads_e.py: C.require(a.arm in C.ARMS, -> C.require(True,
 seen   [0, 1] heads_e.py: C.require({k: getattr(a, k) for k in C.SETTINGS} == C.SETTIN -> C.require(True,
 seen   [0, 1] heads_e.py: a.out.endswith(".json") and not Path(a.out).exists() -> a.out.endswith(".json")
 seen   [0, 1] heads_e.py: a.out.endswith(".json") and not Path(a.out).exists() -> not Path(a.out).exists()
-31 of 31 seen
+43 of 43 seen

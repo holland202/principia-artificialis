@@ -9,7 +9,7 @@ from unittest.mock import patch
 import check_e as c
 import hold_e
 
-APPROVED = "a" * 64          # stand-in for the SHA-256 of an approval
+APPROVED, LOCK = "a" * 64, "c" * 40          # stand-ins for the SHA-256 of an approval and for the lock commit
 
 
 def panel():
@@ -23,10 +23,10 @@ def panel():
                 rows.append(dict(step=t, acc=int(rep), top=[3 if t == 40 else 2 if rep else 2.5]*4,
                                  follow=[[0, 0], [signal, 0]], content=[[0, 0], [signal, 0]]))
             rows[-1].update(gain=int(arm == "shuffled"), fixed_acc=int(arm == "fixed"),
-                            blind=dict(acc=0, follow=[0, 0]),
+                            blind=dict(acc=0, follow=[0, 0]), relabel=dict(acc=0, follow=[0, 0]),
                             borrowed={"layer 2": {"own": 1, "same length": 1, "other length": 0}})
             rows[0]["acc"] = seed / 1000        # no two models give the same trace
-            docs.append(dict(arm=arm, seed=seed, rows=rows, gap=0, gap64=0, made=dict(c.SETTINGS, sources=c.sources(), plan=APPROVED, torch="t", numpy="n")))
+            docs.append(dict(arm=arm, seed=seed, rows=rows, gap=0, gap64=0, made=dict(c.SETTINGS, sources=c.sources(), plan=APPROVED, lock=LOCK, torch="t", numpy="n")))
     return docs
 
 
@@ -34,7 +34,7 @@ def run(docs, *options, first=None):
     """first: the file of the first score. Without one, every call starts with an empty folder of its own."""
     out = io.StringIO()
     with tempfile.TemporaryDirectory() as folder, patch.object(c, "read", side_effect=[(d, f"{i:064x}") for i, d in enumerate(docs)]), \
-            patch.object(hold_e, "approval", return_value=APPROVED), patch.object(c, "FIRST", first or Path(folder) / "new" / "FIRST_SCORE.json"), \
+            patch.object(hold_e, "held", return_value=(APPROVED, LOCK)), patch.object(c, "FIRST", first or Path(folder) / "new" / "FIRST_SCORE.json"), \
             contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
         rc = c.main([*options, *map(str, range(len(docs)))])
     return rc, out.getvalue()
@@ -67,8 +67,8 @@ class Check(unittest.TestCase):
             self.assertEqual(rc, 1)
             self.assertIn("E4: FAILED", output)
             record = json.loads(kept)
-            self.assertEqual((record["approval"], len(record["traces"]), len(record["verdicts"])), (APPROVED, 18, 8))
-            for change in (lambda r: r.update(approval="b" * 64), lambda r: r["traces"].pop(), lambda r: r["verdicts"]["E1"].__setitem__(0, False)):
+            self.assertEqual((record["approval"], record["lock"], len(record["traces"]), len(record["verdicts"])), (APPROVED, LOCK, 18, 8))
+            for change in (lambda r: r.update(approval="b" * 64), lambda r: r.update(lock="d" * 40), lambda r: r["traces"].pop(), lambda r: r["verdicts"]["E1"].__setitem__(0, False)):
                 other = json.loads(kept)
                 change(other)
                 first.write_text(json.dumps(other))
@@ -79,7 +79,7 @@ class Check(unittest.TestCase):
     def test_hold(self):
         """No approval, no verdict; a trace needs the approval of this folder, and None is none (ChatGPT's second finding)."""
         out = io.StringIO()
-        with patch.object(c, "read", side_effect=[(d, "") for d in panel()]), patch.object(hold_e, "approval", side_effect=ValueError("there is no approval")), \
+        with patch.object(c, "read", side_effect=[(d, "") for d in panel()]), patch.object(hold_e, "held", side_effect=ValueError("there is no approval")), \
                 contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
             self.assertEqual(c.main(["--first", *map(str, range(18))]), 2)
         self.assertNotIn("E8:", out.getvalue())
@@ -88,8 +88,14 @@ class Check(unittest.TestCase):
             for d in docs:
                 d["made"]["plan"] = value
             self.assertEqual(run(docs, "--first")[0], 2)
-            with self.assertRaises(ValueError):
-                c.collect(docs, plan=None)
+            for plan in (None, (value, LOCK), (None, None)):
+                if plan != ("b" * 64, LOCK) and plan != ("", LOCK):
+                    with self.assertRaises(ValueError):
+                        c.collect(docs, plan=plan)
+        for value in (None, "", "d" * 40):                                 # the right approval, but another lock
+            docs = panel()
+            docs[0]["made"]["lock"] = value
+            self.assertEqual(run(docs, "--first")[0], 2)
 
     def test_largest_fall(self):
         """E6 goes by the largest fall (ChatGPT's third finding): an earlier fall that would fit does not count. Equal falls: the earliest one, and its earliest maximum."""
@@ -140,7 +146,7 @@ class Check(unittest.TestCase):
                        lambda d: d["rows"][0].update(top=[float("nan")]*4),
                        lambda d: d["rows"][1].update(follow=[[0, 1]]),
                        lambda d: d["rows"][1].update(acc=True),
-                       lambda d: d["rows"][-1].pop("gain"),
+                       lambda d: d["rows"][-1].pop("gain"), lambda d: d["rows"][-1].pop("relabel"), lambda d: d["rows"][-1]["relabel"].update(acc=1.2),
                        lambda d: d["rows"][-1]["blind"].update(acc=1.2),
                        lambda d: d.update(gap64=1e-6), lambda d: d.pop("gap64"), lambda d: d.pop("made"),
                        lambda d: d["made"].update(lr=1e-3), lambda d: d["made"].update(steps=1600),

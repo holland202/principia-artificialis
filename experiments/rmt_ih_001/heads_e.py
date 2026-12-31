@@ -22,16 +22,17 @@ import tinyih as T
 
 
 @torch.no_grad()
-def run(m, x, flat=(), blind=False, means=None, swap=None):
+def run(m, x, flat=(), blind=False, means=None, swap=None, keys=None):
     """Forward pass by hand. Returns logits, attention [layer][batch, head, query, key] and the head outputs.
     flat: heads (layer, head) whose output is replaced by its mean over all sequences and positions, taken from `means`.
     swap: {(layer, head): attention to use in place of the head's own}.
-    blind: the keys of layer 2 are computed as if layer 1 had written nothing."""
+    blind: the keys of layer 2 are computed as if layer 1 had written nothing.
+    keys: what layer 1 wrote in another run (batch, position, d); the keys of layer 2 are computed as if layer 1 had written that."""
     h = m.emb(x) + m.pos(torch.arange(x.shape[1])); start = h; att, outs = [], []
     tri = torch.ones(x.shape[1], x.shape[1], dtype=torch.bool).tril()
     for li, (ln, at) in enumerate(zip(m.lns, m.attn)):
         b, t, d = h.shape; sh = lambda z: z.view(b, t, at.h, at.dh).transpose(1, 2)
-        key = ln(start) if blind and li == 1 else ln(h)
+        key = ln(start) if blind and li == 1 else ln(start + keys) if keys is not None and li == 1 else ln(h)
         s = sh(at.q(ln(h))) @ sh(at.k(key)).transpose(2, 3) / at.dh ** 0.5
         a = s.masked_fill(~tri, float("-inf")).softmax(-1)
         for (l, k), other in (swap or {}).items():
@@ -87,6 +88,19 @@ def borrowed(m, seed, cfg, heads, n=256):
     return out
 
 
+@torch.no_grad()
+def first_layer(m, x):
+    """What layer 1 writes into the stream."""
+    y = run(m, x)[2][0]; b, h, t, d = y.shape
+    return m.attn[0].o(y.transpose(1, 2).reshape(b, t, h * d))
+
+
+def relabel(x, cfg, by=31):
+    """Every token replaced by another one, always by the same: the repeats stay where they are, no place keeps its token. The start sign stays."""
+    n = cfg["vocab"] - 1
+    return torch.where(x > 0, (x - 1 + by) % n + 1, x)
+
+
 def measure(m, seed, cfg, full=True, arm="repeat"):
     rng = np.random.default_rng(30_000 + seed); x, mask = P.periodic(rng, 256, P.HELD, cfg); k = mask[:, 1:]
     acc = lambda lg: float((lg[:, :-1].argmax(-1) == x[:, 1:])[k].float().mean())
@@ -102,6 +116,7 @@ def measure(m, seed, cfg, full=True, arm="repeat"):
         r["without_layer2"] = acc(run(m, x, heads[2:], means=means)[0])
         r["borrowed"] = {"layer 2": borrowed(m, seed, cfg, heads[2:]), **{f"{l}{h}": borrowed(m, seed, cfg, [(l, h)]) for l, h in heads[2:]}}
         lb, ab, _ = run(m, x, blind=True); r["blind"] = {"acc": acc(lb), "follow": follow(x, ab[1])[0]}
+        lr, ar, _ = run(m, x, keys=first_layer(m, relabel(x, cfg))); r["relabel"] = {"acc": acc(lr), "follow": follow(x, ar[1])[0]}
         fx = T.batch(rng, "repeat", dict(cfg, batch=256)); r["fixed_acc"] = float((m(fx)[:, 33:-1].argmax(-1) == fx[:, 34:]).float().mean())
     return r
 
@@ -115,11 +130,11 @@ def gaps(m, x):
 
 
 def plan(a):
-    """SHA-256 of the approval, None for seeds that are not registered. For a registered seed anything but the registered run ends the program
+    """(SHA-256 of the approval, lock commit), None for seeds that are not registered. For a registered seed anything but the registered run ends the program
     before a number is drawn: no approval of these very files, another arm, other settings, or a trace that is there already."""
     if a.seed not in C.SEEDS: return None
     try:
-        approved = hold_e.approval()
+        approved = hold_e.held()
         C.require(a.arm in C.ARMS, "not an arm of part E")
         C.require({k: getattr(a, k) for k in C.SETTINGS} == C.SETTINGS, "not the registered settings")
         C.require(a.out.endswith(".json") and not Path(a.out).exists(), "the trace is there already, or does not end in .json")
@@ -138,7 +153,7 @@ def main():
         loss = F.cross_entropy(m(x)[:, :-1].transpose(1, 2), x[:, 1:]); opt.zero_grad(); loss.backward(); opt.step()
         if step % a.every == 0: rows.append(dict(step=step, **measure(m, a.seed, cfg, step == a.steps, a.arm)))
     gap, gap64 = gaps(m, P.periodic(np.random.default_rng(1), 8, P.HELD, cfg)[0])        # the hand-made pass is the model's own
-    made = dict(steps=a.steps, lr=a.lr, every=a.every, torch=torch.__version__, numpy=np.__version__, sources=C.sources(), plan=approved)
+    made = dict(steps=a.steps, lr=a.lr, every=a.every, torch=torch.__version__, numpy=np.__version__, sources=C.sources(), plan=approved and approved[0], lock=approved and approved[1])
     json.dump({"seed": a.seed, "arm": a.arm, "made": made, "gap": gap, "gap64": gap64, "rows": rows}, open(a.out, "w")); torch.save(m.state_dict(), a.out[:-5] + ".pt")
     r = rows[-1]
     if approved: print(a.arm, a.seed, "done, measurements are not shown before the first score"); return

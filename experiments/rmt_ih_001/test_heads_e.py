@@ -39,6 +39,28 @@ def passes():
     assert torch.allclose(H.run(c, x, blind=True)[0], H.run(c, x)[0], atol=1e-5) and not torch.allclose(H.run(m, x, blind=True)[1][1], att[1], atol=1e-4)
 
 
+def relabelled():
+    """Keys of layer 2 from a sequence with other tokens and the same repeats: what goes by place alone stays, what goes by token does not."""
+    torch.manual_seed(3); m = T.TinyAttnOnly(T.CFG); x, _ = P.periodic(np.random.default_rng(2), 8, P.HELD); y = H.relabel(x, T.CFG); same = lambda z: z[:, :, None] == z[:, None, :]
+    assert (y[:, 0] == 0).all() and (y[:, 1:] != x[:, 1:]).all() and y.min() == 0 and y.max() < T.CFG["vocab"] and (same(x) == same(y)).all()
+    lg, att, _ = H.run(m, x); assert torch.allclose(H.run(m, x, keys=H.first_layer(m, x))[0], lg, atol=1e-5)          # its own keys back: nothing changes
+    assert not torch.allclose(H.run(m, x, keys=H.first_layer(m, y))[1][1], att[1], atol=1e-4)
+    assert torch.allclose(H.run(m, x, keys=torch.zeros(1))[0], H.run(m, x, blind=True)[0], atol=1e-5)                    # nothing from layer 1: the blind keys
+
+
+def two_routers():
+    """Gemini's counterexample to E5, in one-hot vectors: layer 2 looks for the place after the earlier copy either by the token that stood before (an induction head) or by the place alone, where layer 1 has
+    found the distance and written every place's predecessor into the keys. Both lose everything with blind keys, so E5 cannot tell them apart. Keys from relabelled tokens can."""
+    x, mask = P.periodic(np.random.default_rng(4), 64, P.HELD); b, t = x.shape; v = T.CFG["vocab"]; period = mask.int().argmax(1) - 1; y = H.relabel(x, T.CFG)
+    hot, tri = (lambda z, n: torch.nn.functional.one_hot(z, n).float()), torch.ones(t, t, dtype=torch.bool).tril(); back = torch.arange(t)[None].expand(b, t)
+    before = lambda z: torch.cat([torch.zeros(b, 1, z.shape[2]), z[:, :-1]], 1)                                          # what layer 1 writes: something about the place before
+    def share(q, k): return H.follow(x, (50 * q @ k.transpose(1, 2)).masked_fill(~tri, float("-inf")).softmax(-1)[:, None])[0][0]
+    token = lambda z: share(hot(x, v), before(hot(z, v))); place = share(hot((back - period[:, None]).clamp(min=0), t) * (back > period[:, None])[..., None], before(hot(back, t)))
+    blind, even = share(hot(x, v), torch.zeros(b, t, v)), H.follow(x, (tri / tri.sum(-1, keepdim=True))[None, None].expand(b, 1, t, t))[0][0]
+    assert token(x) > 0.99 and place > 0.95 and abs(blind - even) < 1e-6 and blind < 0.15 and token(y) < 0.15, (token(x), place, blind, token(y))
+    return dict(token=token(x), place=place, blind=blind, token_relabelled=token(y), place_relabelled=place)          # the place router's keys hold no token: relabelling cannot change them
+
+
 def faults():
     """A wrong pass is told from rounding in double precision; the hold works. Seed 1 stands for a registered seed here."""
     torch.manual_seed(3); m = T.TinyAttnOnly(T.CFG); x, _ = P.periodic(np.random.default_rng(2), 8, P.HELD)
@@ -46,17 +68,17 @@ def faults():
     kept = H.run; H.run = lambda m, x: (kept(m, x)[0] * (1 + 1e-6),)
     try: assert H.gaps(m, x)[0] < 1e-4 and H.gaps(m, x)[1] > 1e-9                       # a fault that the bar in single precision lets through
     finally: H.run = kept
-    seeds, real = C.SEEDS, hold_e.approval; C.SEEDS = frozenset((1,)); hold_e.approval = lambda: "a" * 64
+    seeds, real, approve = C.SEEDS, hold_e.held, hold_e.approval; C.SEEDS = frozenset((1,)); hold_e.held = lambda: ("a" * 64, "c" * 40)
     ask = lambda **k: H.plan(argparse.Namespace(**{**dict(seed=1, arm="repeat", out="no such trace.json", steps=800, lr=1e-4, every=20), **k}))
     def stops(**k):
         try: ask(**k); return False
         except SystemExit: return True
     try:
         kept = str(next((hold_e.HERE / "../../results/rmt_ih_001/partE_exploration").glob("*.json"), hold_e.HERE / "none"))          # a trace that is there already
-        assert ask() == "a" * 64 and ask(seed=2, arm="norepeat", steps=5) is None
+        assert ask() == ("a" * 64, "c" * 40) and ask(seed=2, arm="norepeat", steps=5) is None
         assert all(stops(**k) for k in (dict(arm="norepeat"), dict(steps=20), dict(lr=1e-3), dict(every=10), dict(out="trace"), dict(out=kept)))
-        hold_e.approval = lambda: real(b"**Status: APPROVED by Chad Holland on 2026-99-99** NOT APPROVED"); assert stops()
-    finally: C.SEEDS, hold_e.approval = seeds, real
+        hold_e.held = real; hold_e.approval = lambda: approve(b"**Status: APPROVED by Chad Holland on 2026-99-99** NOT APPROVED"); assert stops()
+    finally: C.SEEDS, hold_e.held, hold_e.approval = seeds, real, approve
 
 
 def model(arm):
@@ -103,4 +125,4 @@ def judge():
 
 
 if __name__ == "__main__":
-    stand_ins(); passes(); faults(); n = judge(); print(f"stand-in heads, hand-made pass and interventions, {n} planted wrong facts: all as expected")
+    stand_ins(); passes(); relabelled(); two_routers(); faults(); n = judge(); print(f"stand-in heads, hand-made pass and interventions, {n} planted wrong facts: all as expected")
