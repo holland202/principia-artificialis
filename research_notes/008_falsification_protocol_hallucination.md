@@ -57,6 +57,8 @@ lifetimes are ~300x shorter than the genuine loop's, but a naive "count of
 H1 features > 0" -- which is what a literal reading of Note #002 proposes --
 would have scored the noise trajectory as having a topological defect too.
 
+> **Addition, 2026-12-30 ([RECHECK-008](../docs/RECHECK-008_RESULTS.md), exploratory).** By the table, "~300x" is 262 for the longer of the two noise loops and 1837 for the shorter. The program behind the table is not in this repository, so its numbers are CONTRIBUTOR REPORTED. The point does not depend on them: a bare count of loops takes noise for a defect. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 This means Note #002's detector, as originally stated, needs a lifetime
 threshold, not a raw count, or it will read noise as hallucination-shaped
 structure. That's a concrete, testable refinement this synthetic check

@@ -1,0 +1,3 @@
+at 50 degrees, no arguments: 91 sites, 25 reached, stopped by the heat: True
+at 40 degrees, 40 cycles: 91 sites, more than 40 reached, stopped by the heat: False
+PASS - 25 is the count of a run that the heat stopped before its first cycle

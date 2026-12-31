@@ -30,6 +30,8 @@ This is a real, published, widely-used compression technique -- the open
 question below is specific to using it as a *diagnostic*, which is not
 established.
 
+> **Addition, 2026-12-30 ([RECHECK-008](../docs/RECHECK-008_RESULTS.md), exploratory).** In the count $O(d \cdot r^2 \cdot \max(m,n)/d)$ the d cancels, so it gives the same number however many cores there are. The right count is about $d \cdot r^2 \cdot (mn)^{1/d}$, with r in place of r² for the two cores at the ends. For a 1024 × 1024 matrix at rank 8 that is 16384, 3328 and 2112 parameters with 2, 5 and 10 cores. The formula above says 65536 each time. The experiment below was not touched. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ## Experiment
 
 1. Take a small open model (e.g. GPT-2 small) and TT-decompose each attention/FFN
