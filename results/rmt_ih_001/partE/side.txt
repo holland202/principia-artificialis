@@ -1,0 +1,57 @@
+REPEAT, last checkpoint. Heads: 0 and 1 in layer 1, 2 and 3 in layer 2
+27: accuracy 0.834 content [-0.00, 0.00, 0.40, 0.39] share on the right places [0.07, 0.06, 0.79, 0.78] heads that count [2, 3]
+    E1 accuracy without one head {'00': 0.741, '01': 0.274, '10': 0.74, '11': 0.756}, without layer 2 0.049
+    E4 borrowed: own 0.837, same length 0.840, other length 0.025
+    E5 blind keys: accuracy 0.058, share [0.07, 0.06] | relabelled keys: accuracy 0.054, share [0.05, 0.05]
+    E6 head 2: falls 2.13 from its maximum at step 440, 0.5 lower after 60 steps, share reaches 0.15 at step 460
+    E6 head 3: falls 1.97 from its maximum at step 420, 0.5 lower after 80 steps, share reaches 0.15 at step 480
+28: accuracy 0.833 content [-0.00, -0.00, 0.35, 0.35] share on the right places [0.06, 0.07, 0.78, 0.74] heads that count [2, 3]
+    E1 accuracy without one head {'00': 0.106, '01': 0.822, '10': 0.705, '11': 0.771}, without layer 2 0.048
+    E4 borrowed: own 0.830, same length 0.824, other length 0.027
+    E5 blind keys: accuracy 0.055, share [0.07, 0.06] | relabelled keys: accuracy 0.054, share [0.05, 0.05]
+    E6 head 2: falls 2.48 from its maximum at step 400, 0.5 lower after 60 steps, share reaches 0.15 at step 440
+    E6 head 3: falls 1.24 from its maximum at step 420, 0.5 lower after 80 steps, share reaches 0.15 at step 460
+29: accuracy 0.832 content [0.00, 0.00, 0.34, 0.38] share on the right places [0.05, 0.06, 0.74, 0.79] heads that count [2, 3]
+    E1 accuracy without one head {'00': 0.427, '01': 0.56, '10': 0.768, '11': 0.72}, without layer 2 0.037
+    E4 borrowed: own 0.824, same length 0.825, other length 0.024
+    E5 blind keys: accuracy 0.053, share [0.06, 0.06] | relabelled keys: accuracy 0.051, share [0.05, 0.04]
+    E6 head 2: falls 1.87 from its maximum at step 460, 0.5 lower after 60 steps, share reaches 0.15 at step 520
+    E6 head 3: falls 1.87 from its maximum at step 440, 0.5 lower after 80 steps, share reaches 0.15 at step 480
+30: accuracy 0.827 content [0.00, 0.00, 0.40, 0.39] share on the right places [0.06, 0.06, 0.76, 0.78] heads that count [2, 3]
+    E1 accuracy without one head {'00': 0.094, '01': 0.835, '10': 0.767, '11': 0.721}, without layer 2 0.042
+    E4 borrowed: own 0.829, same length 0.832, other length 0.027
+    E5 blind keys: accuracy 0.063, share [0.06, 0.06] | relabelled keys: accuracy 0.055, share [0.06, 0.06]
+    E6 head 2: falls 1.68 from its maximum at step 420, 0.5 lower after 60 steps, share reaches 0.15 at step 460
+    E6 head 3: falls 0.97 from its maximum at step 460, 0.5 lower after 100 steps, share reaches 0.15 at step 440
+31: accuracy 0.837 content [0.00, 0.00, 0.35, 0.34] share on the right places [0.07, 0.06, 0.76, 0.77] heads that count [2, 3]
+    E1 accuracy without one head {'00': 0.683, '01': 0.356, '10': 0.762, '11': 0.728}, without layer 2 0.051
+    E4 borrowed: own 0.833, same length 0.820, other length 0.023
+    E5 blind keys: accuracy 0.060, share [0.07, 0.07] | relabelled keys: accuracy 0.067, share [0.06, 0.06]
+    E6 head 2: falls 1.78 from its maximum at step 460, 0.5 lower after 80 steps, share reaches 0.15 at step 520
+    E6 head 3: falls 2.09 from its maximum at step 480, 0.5 lower after 60 steps, share reaches 0.15 at step 500
+32: accuracy 0.830 content [0.00, -0.00, 0.37, 0.35] share on the right places [0.06, 0.05, 0.76, 0.78] heads that count [2, 3]
+    E1 accuracy without one head {'00': 0.119, '01': 0.827, '10': 0.754, '11': 0.721}, without layer 2 0.048
+    E4 borrowed: own 0.830, same length 0.830, other length 0.022
+    E5 blind keys: accuracy 0.060, share [0.07, 0.07] | relabelled keys: accuracy 0.059, share [0.05, 0.05]
+    E6 head 2: falls 1.45 from its maximum at step 460, 0.5 lower after 80 steps, share reaches 0.15 at step 520
+    E6 head 3: falls 1.79 from its maximum at step 480, 0.5 lower after 60 steps, share reaches 0.15 at step 520
+FIXED
+27: accuracy at the fixed distance 1.000, gain from the context -2.78, largest content at the end 0.000, at any checkpoint 0.001 (41 measured), fall of all heads 1.09, layer 1 0.91, layer 2 1.41, last top value of layer 2 6.35
+28: accuracy at the fixed distance 1.000, gain from the context -2.70, largest content at the end 0.000, at any checkpoint 0.001 (41 measured), fall of all heads 0.93, layer 1 0.66, layer 2 1.45, last top value of layer 2 7.73
+29: accuracy at the fixed distance 1.000, gain from the context -2.79, largest content at the end 0.001, at any checkpoint 0.001 (41 measured), fall of all heads 1.38, layer 1 1.39, layer 2 1.37, last top value of layer 2 6.96
+30: accuracy at the fixed distance 1.000, gain from the context -2.79, largest content at the end 0.000, at any checkpoint 0.001 (41 measured), fall of all heads 0.74, layer 1 0.65, layer 2 0.96, last top value of layer 2 6.93
+31: accuracy at the fixed distance 1.000, gain from the context -2.70, largest content at the end 0.001, at any checkpoint 0.001 (41 measured), fall of all heads 0.78, layer 1 1.51, layer 2 0.56, last top value of layer 2 6.42
+32: accuracy at the fixed distance 1.000, gain from the context -2.81, largest content at the end 0.000, at any checkpoint 0.001 (41 measured), fall of all heads 1.24, layer 1 1.19, layer 2 1.30, last top value of layer 2 7.37
+SHUFFLED
+27: accuracy at the fixed distance 0.074, gain from the context 1.07, largest content at the end 0.001, at any checkpoint 0.002 (41 measured), fall of all heads 0.00, layer 1 0.00, layer 2 0.00, last top value of layer 2 10.57
+28: accuracy at the fixed distance 0.065, gain from the context 1.07, largest content at the end 0.001, at any checkpoint 0.001 (41 measured), fall of all heads 0.00, layer 1 0.00, layer 2 0.02, last top value of layer 2 10.83
+29: accuracy at the fixed distance 0.067, gain from the context 1.10, largest content at the end 0.000, at any checkpoint 0.002 (41 measured), fall of all heads 0.00, layer 1 0.00, layer 2 0.01, last top value of layer 2 10.65
+30: accuracy at the fixed distance 0.063, gain from the context 1.12, largest content at the end 0.001, at any checkpoint 0.002 (41 measured), fall of all heads 0.00, layer 1 0.00, layer 2 0.02, last top value of layer 2 10.39
+31: accuracy at the fixed distance 0.062, gain from the context 1.07, largest content at the end 0.001, at any checkpoint 0.003 (41 measured), fall of all heads 0.00, layer 1 0.00, layer 2 0.00, last top value of layer 2 10.63
+32: accuracy at the fixed distance 0.068, gain from the context 1.12, largest content at the end 0.001, at any checkpoint 0.002 (41 measured), fall of all heads 0.00, layer 1 0.01, layer 2 0.00, last top value of layer 2 11.80
+Claude's guess for the relabelled keys (accuracy 0.15 or less in at least 5 of 6): 6 of 6
+LAST TOP VALUE of layer 2, repeat [5.14, 5.26, 5.27, 5.42, 5.48, 5.50]
+repeat: average of all four heads, last top value [5.79, 5.88, 6.20, 6.30, 6.41, 6.64], last value minus the earlier maximum before the largest fall [-1.26, -1.20, -1.18, -1.10, -0.88, -0.74]
+fixed: average of all four heads, last top value [5.28, 5.56, 5.64, 5.76, 5.89, 5.99], last value minus the earlier maximum before the largest fall [0.41, 0.54, 0.73, 0.92, 1.05, 1.25]
+shuffled: average of all four heads, last top value [10.75, 10.82, 11.16, 11.21, 11.35, 11.73], last value minus the earlier maximum before the largest fall [8.36, 8.48, 8.80, 8.85, 9.00, 9.37]
+REPEAT ranges: accuracy [0.83, 0.84] content of layer 2 [0.34, 0.40] share of layer 2 [0.74, 0.79]
