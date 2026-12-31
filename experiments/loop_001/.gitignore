@@ -1,0 +1,19 @@
+# Only reviewed source, documentation and anonymous synthetic fixtures belong here.
+*.log
+*.gguf
+*.gguf.part
+*.parquet
+*.jsonl
+*.safetensors
+*.tar
+*.tar.gz
+*.zip
+.env*
+build/
+loop_probe
+loop001-preflight/
+loop001-private*/
+smoke.*/
+private/
+build-manifest.sha256
+__pycache__/
