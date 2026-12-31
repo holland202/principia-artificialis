@@ -1,0 +1,16 @@
+{
+ "approved_by": "Chad Holland",
+ "date": "2026-12-31",
+ "files": {
+  "REGISTRATION_E.md": "90af3e58bf5fdf18548518011c777f8c206ca9d77282ddc9ef134300e087f099",
+  "AMENDMENT_E1.md": "1389ec65c2681e33a409865bdd4fcf26177beba959a8710a4a106f73bf2a5a45",
+  "AMENDMENT_E2.md": "7b6d4c42583eaf7f67ddd1eda739b961eded7094bf937b3de4353a60182b82f7",
+  "check_e.py": "2de2d7221536afd5c9ed6c3879aebe9e8699d13acf0a923336bba7ffa9745042",
+  "hold_e.py": "5b61b5cfc9910bca9edce6c50bad96d8f80bb8d50b338c6340588269fc00448a",
+  "heads_e.py": "2a85937deeb8702b827417a97d88b6ab4ce672eefa9a935b27310ebb24d5f501",
+  "dip_d.py": "b2fe2bc06db2d41910bd7d9e2e850ea4ccdb2890ea2036cfaf0c29c14d46590b",
+  "explore_c2.py": "6c1637ba4b02063c6ccc3ee85d44726f8860017b361e18d9c30aa3dfd625bdcc",
+  "tinyih.py": "272c3b476d806788c1c12297c8abfe2fd1b6de2377d4d069b4ca5f43bbcac859",
+  "../rmt_037/rmt037.py": "d970be35676942e91cd3a3b7c4c204ae82e9770cc0e59dbfd714b790fbf9235f"
+ }
+}
