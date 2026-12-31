@@ -1,0 +1,3 @@
+at 40 degrees, 40 cycles: 91 sites, more than 40 reached, stopped by the heat: False
+at 40 degrees, 40 cycles: 91 sites, more than 40 reached, stopped by the heat: False
+FAIL - 25 is the count of a run that the heat stopped before its first cycle

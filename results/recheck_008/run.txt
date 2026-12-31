@@ -1,0 +1,52 @@
+[PASS] 001 kinetic plus potential is not the action
+       a mass on a spring from 0 to 1 in unit time: Newton puts the middle of the path at 0.5697
+       stationary path of the integral of kinetic minus potential: 0.5697
+       stationary path of the note's integral, kinetic plus potential: 0.4434
+[PASS] 001, 050 a free-energy limit gets looser on a hot device
+       F = E - T*S of the stale state in scripts/note050_reference.py: -116.46 at 30 C, -121.66 at 43 C
+       with a fixed budget of -120 it is thrown out at 30 C and kept at 43 C, because dF/dT = -S is never positive
+[PASS] 006 the parameter count of a tensor train
+       1024 x 1024 matrix,  2 cores, rank 8:  16384 parameters; the note's formula gives 65536 for every number of cores
+       1024 x 1024 matrix,  5 cores, rank 8:   3328 parameters; the note's formula gives 65536 for every number of cores
+       1024 x 1024 matrix, 10 cores, rank 8:   2112 parameters; the note's formula gives 65536 for every number of cores
+       cores of size (mn)^(1/d): two at the ends with r*(mn)^(1/d), the others with r^2*(mn)^(1/d)
+[PASS] 008 how much shorter the noise loops live
+       from the note's own table: 262 and 1837 times shorter, where the text says about 300
+[PASS] 014 low tensor-train rank does not mean near a fixed point
+       twice the identity: ranks [1, 1, 1, 1, 1], the size of the state after 10 layers grows 1024 times
+       a random rotation:  ranks [4, 16, 64, 16, 4], the size of the state after 10 layers is 1.0000 times the first
+       an exact tensor train gives the matrix back (largest error below 1e-12: True), so it integrates nothing out
+[PASS] 018 a sum over all paths is cheap, and a canonical form is not a probability
+       five layers over 6 tokens: 46656 paths added one by one, or four matrix products; largest difference below 1e-12: True
+       canonical form of the interval from 0 to 1, dx/x + dx/(1-x), kept 0.01, 0.0001 and 0.00000001 away from its ends: 9.19, 18.42, 36.84, without a limit
+[PASS] 021 beta is an inverse temperature
+       bits kept about the input at beta = 0.5, 2, 5, 50, 500: 0.0000, 0.4309, 0.9842, 1.9547, 2.0000
+       a large beta keeps every detail, a small one melts all inputs into one, so 1/beta is what behaves like a temperature
+[PASS] 021 two points near the edge can be close
+       both at radius 0.9999: 0.1000 apart if they are neighbours, 19.8069 if they are opposite; the centre is 9.9034 away
+[PASS] 025 the Frobenius identity has no handle
+       both equalities hold for the note's algebra and for weights 1 and 2 (the note's code tests one of them); a spoiled one misses by 0.3
+       split, then merge again (the handle): factors 1.0 and 1.0 in the note's algebra, 1.0 and 0.5 with weights 1 and 2
+       so the note's example cannot tell a handle from a plain tube
+[PASS] 041 a later word cannot reach an earlier one
+       word 7 of 10 changed in a three-layer model: words 1 to 6 change by 0.0 with the causal mask of a language model, and by more than 0.001 without it: True
+[PASS] 042 the sum settles for the exact golden ratio at scale 1, not for 1.618 and not for other scales
+       largest of the terms 40 to 59, all weights 1: below 0.000001 with the exact ratio at scale 1: True; 0.9983 with 1.618; 0.8660 with the exact ratio at scale 1/3
+       one step up in scale turns the terms by 2.4000, 1.4833, 0.9167 radians, not by one common angle, so the sum is not a copy of itself
+[PASS] 043 two heads that change places leave no trace
+       four heads, two of them exchanged: the output changes by less than 1e-12: True. An exchange of anyons would leave a phase
+[PASS] 044 ratios near the golden ratio turn up by chance
+       two random lengths, longer over shorter, within 10% of the golden ratio: 0.1249 by the formula, 0.125 of 200000 pairs
+[PASS] 025 every table of probabilities is a quantum measurement
+       50 random tables rebuilt as Tr[M rho] with a diagonal state and the seven plainest effects: exact, so the form alone says nothing
+       halfway between two activations the softmax is not halfway between the two answers (off by more than 0.01: True), so rho is not the activation itself
+[PASS] 027 symmetric plus antisymmetric leaves nothing over in a matrix
+       the part left for Q: nothing in a matrix (below 1e-12: True); in a tensor with three indices of size 4 it is 40 of 64 dimensions
+       that rest has mixed symmetry. It appears in any table of numbers and has nothing quantum in it
+[PASS] 043 the pasted output contradicts its own formula
+       F = -8.7883 gives p = 0.9998, pasted 0.7333; F = +3.6652 gives p = 0.0250, pasted 0.2561
+       F = -1.0232 gives p = 0.7356, printed 0.7356; F = -0.6320 gives p = 0.6529, printed 0.6529
+[PASS] 059 how many mutants the masked crash was one of
+       the note's own table: 178 mutants over two versions, 177 of them with a verdict; the text says 176
+
+17 of 17 blocks pass
