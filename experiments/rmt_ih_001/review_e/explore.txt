@@ -1,0 +1,16 @@
+fixed 901 acc 0.022 own 0.022 fixed 1.000 gain -2.709 gap 3.81e-06
+fixed 902 acc 0.035 own 0.034 fixed 1.000 gain -2.823 gap 2.86e-06
+repeat 901 acc 0.827 own 0.826 fixed 0.541 gain 3.528 gap 8.58e-06
+   head 2: largest fall 1.74, maximum at step 400, share first at 0.15 at step 440, difference -40, lowest point at step 800
+   head 3: largest fall 2.33, maximum at step 420, share first at 0.15 at step 440, difference -20, lowest point at step 760
+repeat 902 acc 0.828 own 0.833 fixed 0.564 gain 3.485 gap 8.58e-06
+   head 2: largest fall 1.51, maximum at step 440, share first at 0.15 at step 480, difference -40, lowest point at step 800
+   head 3: largest fall 1.65, maximum at step 420, share first at 0.15 at step 460, difference -40, lowest point at step 600
+shuffled 901 acc 0.128 own 0.133 fixed 0.069 gain 1.107 gap 2.86e-06
+shuffled 902 acc 0.124 own 0.125 fixed 0.072 gain 1.085 gap 3.10e-06
+bar 5, arms as trained: held ['E8']
+bar 5, arms swapped: held []
+bar 2, arms as trained: held ['E1', 'E2', 'E3', 'E4', 'E5', 'E6', 'E7', 'E8']
+bar 2, arms swapped: held []
+chance that 5 of 6 or more hold if one seed holds with p: {0.3: 0.011, 0.5: 0.109, 0.7: 0.42, 0.9: 0.886}
+95 percent lower limit for the share of seeds: 5 of 6 -> 0.418  6 of 6 -> 0.607 | E8 if the two arms did not differ: 1 in 924

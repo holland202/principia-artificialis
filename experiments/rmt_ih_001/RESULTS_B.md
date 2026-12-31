@@ -10,6 +10,9 @@
 > score, are computed correctly. What they time is a different mechanism from the one the question names. A real
 > test needs repeats at varying offsets and positions; see part C, unrun, in `RESULTS_B.md`.
 
+> **Added 2026-12-30:** the test that this box asks for has been run, see [RESULTS_D.md](RESULTS_D.md). With repeats of varying length the fall appears again, and it does not appear in
+> two controls that cannot learn to copy.
+
 **Status:** run as registered at `2702574` ([REGISTRATION_B.md](REGISTRATION_B.md)), on fresh seeds 7–12. Self-tested.
 **P6a HELD, P6b HELD, P6c FAILED.**
 

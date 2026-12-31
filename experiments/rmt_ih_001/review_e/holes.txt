@@ -1,0 +1,12 @@
+untouched                                     (0, 8, 'E8: HELD (largest with copying by content 2.00, smallest with a fixed ')
+the same trace under two seed labels          (0, 8, 'E8: HELD (largest with copying by content 2.00, smallest with a fixed ')
+another learning rate noted in the files      (0, 8, 'E8: HELD (largest with copying by content 2.00, smallest with a fixed ')
+a share of 1.0000001 from rounding            (2, 0, 'INVALID out-of-range or nonnumeric measurement')
+a value nobody scores is NaN                  (0, 8, 'E8: HELD (largest with copying by content 2.00, smallest with a fixed ')
+arm is a list                                 (2, 0, "INVALID unhashable type: 'list'")
+rows missing                                  (2, 0, 'INVALID expected 41 checkpoints')
+gap exactly at the bar                        (0, 8, 'E8: HELD (largest with copying by content 2.00, smallest with a fixed ')
+gap just above it                             (2, 0, 'INVALID out-of-range or nonnumeric measurement')
+one model without own accuracy                (0, 8, 'E8: HELD (largest with copying by content 2.00, smallest with a fixed ')
+pins that are incomplete, first score all held: (1, 8, 'E8: HELD (largest with copying by content 2.00, smallest with a fixed ')
+never pinned: (0, 8, 'E8: HELD (largest with copying by content 2.00, smallest with a fixed ') -> exit 0, so a test run stays green although nothing was written down
