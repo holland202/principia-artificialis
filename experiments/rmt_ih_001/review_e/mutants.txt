@@ -1,0 +1,14 @@
+seen   [1, 0] check_e.py: number(d["gap64"], 0, 1e-9)
+seen   [1, 0] check_e.py: require({k: made[k] for k in SETTINGS} == SETTINGS,
+seen   [1, 0] check_e.py: require(made["sources"] == sources(),
+seen   [1, 0] check_e.py: require(trace not in traces,
+seen   [1, 0] check_e.py: require(len(plans) <= 1,
+seen   [1, 0] check_e.py: if bool(RECORDED) == args.first:
+seen   [1, 0] check_e.py: TINY = 1e-6 
+seen   [0, 1] check_e.py: CONTENT, FOLLOW = 0.3, 0.5
+seen   [1, 1] check_e.py:  and r["borrowed"]["own"] >= 0.7
+seen   [0, 1] heads_e.py: if seed not in C.SEEDS: return None
+seen   [0, 1] heads_e.py: APPROVED by Chad Holland on
+seen   [0, 1] heads_e.py: d = copy.deepcopy(m).double()
+seen   [1, 0] check_e.py: number(d["gap"], 0, 1e-4)
+seen   [1, 0] check_e.py: require(set(R) == set(ARMS)

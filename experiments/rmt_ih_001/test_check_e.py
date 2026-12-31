@@ -20,7 +20,8 @@ def panel():
             rows[-1].update(gain=int(arm == "shuffled"), fixed_acc=int(arm == "fixed"),
                             blind=dict(acc=0, follow=[0, 0]),
                             borrowed={"layer 2": {"own": 1, "same length": 1, "other length": 0}})
-            docs.append(dict(arm=arm, seed=seed, rows=rows, gap=0))
+            rows[0]["acc"] = seed / 1000        # no two models give the same trace
+            docs.append(dict(arm=arm, seed=seed, rows=rows, gap=0, gap64=0, made=dict(c.SETTINGS, sources=c.sources(), plan="x")))
     return docs
 
 
@@ -34,11 +35,14 @@ def run(docs, *options):
 class Check(unittest.TestCase):
     def test_modes(self):
         docs = panel()
-        self.assertEqual(run(docs)[0], 0)
-        self.assertEqual(run(docs)[1].count("HELD"), 8)
+        self.assertEqual(run(docs, "--first")[0], 0)
+        self.assertEqual(run(docs, "--first")[1].count("HELD"), 8)
+        self.assertEqual(run(docs)[0], 4)                                  # never recorded: not a silent success
+        self.assertNotIn("E8:", run(docs)[1])
         self.assertEqual(run(docs, "--sabotage"), (1, "SABOTAGE DETECTED — all eight failed\n"))
         with patch.object(c, "RECORDED", dict.fromkeys(c.verdicts(c.collect(docs)), True)):
             self.assertEqual(run(docs)[0], 0)
+            self.assertEqual(run(docs, "--first")[0], 4)
             for d in docs[:2]:
                 d["rows"][-1]["borrowed"]["layer 2"]["own"] = 0
             rc, output = run(docs)
@@ -49,7 +53,7 @@ class Check(unittest.TestCase):
         docs = panel()
         for bad in [docs[:-1], docs + docs[:1], docs[1:]+docs[1:2],
                     [dict(docs[0], seed=901)]+docs[1:], [dict(docs[0], arm="other")]+docs[1:]]:
-            rc, out = run(bad)
+            rc, out = run(bad, "--first")
             self.assertEqual(rc, 2)
             self.assertIn("INVALID", out)
             self.assertNotIn("E8:", out)
@@ -63,10 +67,19 @@ class Check(unittest.TestCase):
                        lambda d: d["rows"][1].update(follow=[[0, 1]]),
                        lambda d: d["rows"][1].update(acc=True),
                        lambda d: d["rows"][-1].pop("gain"),
-                       lambda d: d["rows"][-1]["blind"].update(acc=1.2)]:
+                       lambda d: d["rows"][-1]["blind"].update(acc=1.2),
+                       lambda d: d.update(gap64=1e-6), lambda d: d.pop("gap64"), lambda d: d.pop("made"),
+                       lambda d: d["made"].update(lr=1e-3), lambda d: d["made"].update(steps=1600),
+                       lambda d: d["made"].update(sources={}), lambda d: d["made"].update(plan="y")]:
             docs = panel()
             change(docs[0])
-            self.assertEqual(run(docs)[0], 2)
+            self.assertEqual(run(docs, "--first")[0], 2)
+        docs = panel()
+        docs[1]["rows"] = docs[0]["rows"]                                  # one model handed in twice
+        self.assertEqual(run(docs, "--first")[0], 2)
+        docs = panel()
+        docs[0]["rows"][-1]["follow"][1][0] = 1.0000001                    # rounding is no reason to refuse a model
+        self.assertEqual(run(docs, "--first")[0], 0)
         with self.assertRaises(ValueError):
             json.loads('{"seed":1,"seed":2}', object_pairs_hook=c.unique)
 

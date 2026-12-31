@@ -1,0 +1,10 @@
+none                                                 smallest 7.2e-07 largest 1.4e-04 refused in 1 of 5
+scale of the attention scores off by 1 percent       smallest 1.1e-03 largest 3.6e-01 refused in 5 of 5
+scale of the attention scores off by 0.01 percent    smallest 1.1e-05 largest 3.8e-03 refused in 2 of 5
+mask one step too strict                             smallest 3.5e-01 largest 1.7e+01 refused in 5 of 5
+values without the layer norm                        smallest 1.6e-01 largest 1.8e+01 refused in 5 of 5
+keys without the layer norm                          smallest 4.7e-02 largest 2.4e+01 refused in 5 of 5
+residual connection from the start                   smallest 2.9e-01 largest 2.2e+01 refused in 5 of 5
+no last layer norm                                   smallest 1.1e+00 largest 8.2e+01 refused in 5 of 5
+layer 2 always blind                                 smallest 9.7e-03 largest 2.0e+01 refused in 5 of 5
+positions shifted by one                             smallest 2.2e+00 largest 3.0e+01 refused in 5 of 5

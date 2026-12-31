@@ -1,12 +1,14 @@
-"""Part E candidate scorer. See REVIEW_E.md for modes and proposed changes."""
+"""Part E candidate scorer. Rules: REGISTRATION_E.md with AMENDMENT_E1.md (proposed, not approved). Modes: REVIEW_E.md."""
 import argparse
-import math
+import hashlib
 import json
+import math
 import sys
+from pathlib import Path
 
 import numpy as np
 
-CONTENT, FOLLOW = 0.3, 0.3        # what a head needs to count as an induction head (REGISTRATION_E.md)
+CONTENT, FOLLOW = 0.3, 0.5        # what a head needs to count as an induction head (REGISTRATION_E.md, amendment item 2)
 RECORDED = {}                      # empty until the registered run has been made
 
 
@@ -31,6 +33,15 @@ def one(rows):
 ARMS = ("repeat", "fixed", "shuffled")
 SEEDS = frozenset(range(27, 33))
 DEV = frozenset((901, 902))
+SETTINGS = dict(steps=800, lr=1e-4, every=20)
+SOURCES = ("heads_e.py", "dip_d.py", "explore_c2.py", "tinyih.py", "../rmt_037/rmt037.py")
+TINY = 1e-6                        # a share worked out in single precision may come out a hair above 1
+
+
+def sources():
+    """SHA-256 of every program that makes or measures a model of part E."""
+    here = Path(__file__).resolve().parent
+    return {name: hashlib.sha256((here / name).read_bytes()).hexdigest() for name in SOURCES}
 
 
 def require(condition, message):
@@ -43,7 +54,7 @@ def number(x, low=-math.inf, high=math.inf):
             "out-of-range or nonnumeric measurement")
 
 
-def vector(x, size, low=0, high=1):
+def vector(x, size, low=0, high=1 + TINY):
     require(type(x) is list and len(x) == size, "wrong vector shape")
     for v in x:
         number(v, low, high)
@@ -51,6 +62,11 @@ def vector(x, size, low=0, high=1):
 
 def validate(d, exploration):
     number(d["gap"], 0, 1e-4)
+    if not exploration:
+        number(d["gap64"], 0, 1e-9)
+        made = d["made"]
+        require({k: made[k] for k in SETTINGS} == SETTINGS, "trained with other settings than the registered ones")
+        require(made["sources"] == sources(), "made with other programs than the ones in this folder")
     rows = d["rows"]
     require(type(rows) is list and len(rows) == 41, "expected 41 checkpoints")
     for i, r in enumerate(rows):
@@ -64,7 +80,7 @@ def validate(d, exploration):
             m = r[field]
             require(type(m) is list and len(m) == 2, "expected two layers")
             for layer in m:
-                vector(layer, 2, -1 if field == "content" else 0)
+                vector(layer, 2, -1 - TINY if field == "content" else 0)
     end = rows[-1]
     number(end["gain"])
     number(end["fixed_acc"], 0, 1)
@@ -77,12 +93,19 @@ def validate(d, exploration):
 def collect(docs, exploration=False):
     seeds = DEV if exploration else SEEDS
     R = {arm: {} for arm in ARMS}
+    traces, plans = set(), set()
     for d in docs:
         a, s = d["arm"], d["seed"]
         require(a in R and type(s) is int and s in seeds, "unexpected arm or seed")
         require(s not in R[a], "duplicate arm and seed")
         validate(d, exploration)
+        trace = json.dumps(d["rows"], sort_keys=True)
+        require(trace not in traces, "the same trace under two labels")
+        traces.add(trace)
+        if not exploration:
+            plans.add(d["made"]["plan"])
         R[a][s] = one(d["rows"])
+    require(len(plans) <= 1, "traces made under different versions of the plan")
     require(all(set(group) == seeds for group in R.values()), "incomplete panel")
     return R
 
@@ -122,6 +145,7 @@ def main(argv=None):
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--exploration", action="store_true")
     mode.add_argument("--sabotage", action="store_true")
+    mode.add_argument("--first", action="store_true", help="the one first score, while no outcome is recorded")
     parser.add_argument("files", nargs="+")
     args = parser.parse_args(argv)
     try:
@@ -143,6 +167,9 @@ def main(argv=None):
             return 3
         print("SABOTAGE DETECTED — all eight failed", file=sys.stderr)
         return 1
+    if bool(RECORDED) == args.first:
+        print("NOTHING RECORDED: use --first once, then write the verdicts into RECORDED" if args.first is False else "ALREADY RECORDED: score again without --first", file=sys.stderr)
+        return 4
     V = verdicts(R)
     print("REPLAY" if RECORDED else "FIRST SCORE — unpinned")
     for k, (ok, why) in V.items():

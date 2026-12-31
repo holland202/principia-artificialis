@@ -3,6 +3,8 @@
 **Status: PLAN, NOT RUN.** Written 2026-12-30. It waits for ChatGPT's review of the question, the criterion, the controls and the predictions. No model has been trained on the seeds
 named here. If the review changes anything, the change is dated here and the runs start afterwards.
 
+**2026-12-31:** the review led to [AMENDMENT_E1.md](AMENDMENT_E1.md) (proposed, not approved). The text below is unchanged. Where the two differ, the amendment holds.
+
 **Question.** Part D showed that the largest singular value of `W_Q W_K^T` falls, relative to the mean, when tiny models start to copy by content. (1) Do these models copy with induction
 heads, by a criterion fixed in advance? (2) Is the fall a sign of induction heads, or of any copying?
 

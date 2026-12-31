@@ -37,6 +37,23 @@ def passes():
     assert torch.allclose(H.run(c, x, blind=True)[0], H.run(c, x)[0], atol=1e-5) and not torch.allclose(H.run(m, x, blind=True)[1][1], att[1], atol=1e-4)
 
 
+def faults():
+    """A wrong pass is told from rounding in double precision; the hold works. Seed 1 stands for a registered seed here."""
+    torch.manual_seed(3); m = T.TinyAttnOnly(T.CFG); x, _ = P.periodic(np.random.default_rng(2), 8, P.HELD)
+    assert H.gaps(m, x)[1] < 1e-12
+    kept = H.run; H.run = lambda m, x: (kept(m, x)[0] * (1 + 1e-6),)
+    try: assert H.gaps(m, x)[0] < 1e-4 and H.gaps(m, x)[1] > 1e-9                       # a fault that the bar in single precision lets through
+    finally: H.run = kept
+    seeds = C.SEEDS; C.SEEDS = frozenset((1,))
+    try:
+        for text, stops in (("**Status: PROPOSED**", True), ("**Status: APPROVED by somebody on 2026-12-31", True), ("**Status: APPROVED by Chad Holland on 2026-12-31**", False)):
+            try: got = H.plan(1, text); stopped = False
+            except SystemExit: stopped = True
+            assert stopped == stops and (stops or len(got) == 64)
+        assert H.plan(2, "") is None
+    finally: C.SEEDS = seeds
+
+
 def model(arm):
     """A made-up trace in which every prediction about this arm is true."""
     good = arm == "repeat"; st = range(0, 801, 20); rows = []
@@ -52,8 +69,8 @@ def model(arm):
 def judge():
     """All true gives 8 of 8; one wrong fact in two seeds turns exactly the predictions it concerns; in one seed it turns none but E8."""
     def R(change=None, seeds=2):
-        out = {a: {s: model(a) for s in range(6)} for a in ("repeat", "fixed", "shuffled")}
-        for s in range(seeds): change and change(out, s)
+        labels = sorted(C.SEEDS); out = {a: {s: model(a) for s in labels} for a in ("repeat", "fixed", "shuffled")}        # labels of made-up traces, nothing is drawn
+        for s in labels[:seeds]: change and change(out, s)
         return {k: ok for k, (ok, _) in C.verdicts({a: {s: C.one(r) for s, r in v.items()} for a, v in out.items()}).items()}
     end = lambda o, a, s: o[a][s][-1]
     def late(o, s):
@@ -67,6 +84,8 @@ def judge():
              ("nothing learned in the scrambled arm", lambda o, s: end(o, "shuffled", s).update(gain=0.1), {"E3"}),
              ("right places do not help", lambda o, s: end(o, "repeat", s)["borrowed"].update({"layer 2": {"own": 0.83, "same length": 0.4, "other length": 0.03}}), {"E4"}),
              ("wrong places do no harm", lambda o, s: end(o, "repeat", s)["borrowed"].update({"layer 2": {"own": 0.83, "same length": 0.82, "other length": 0.8}}), {"E4"}),
+             ("the borrowing test starts from a model that hardly copies", lambda o, s: end(o, "repeat", s)["borrowed"].update({"layer 2": {"own": 0.69, "same length": 0.69, "other length": 0.03}}), {"E4"}),
+             ("a head that only goes by position on the repeats", lambda o, s: end(o, "repeat", s).update(follow=[[0.07, 0.07], [0.31, 0.31]]), {"E1", "E6"}),
              ("layer 1 is not needed", lambda o, s: end(o, "repeat", s).update(blind=dict(acc=0.8, follow=[0.7, 0.7])), {"E5"}),
              ("the fall comes much later", late, {"E6"}), ("no fall at the fixed distance", flat, {"E7"})]
     full = set(R()); assert all(R().values()) and full == {f"E{i}" for i in range(1, 9)}, R()
@@ -79,4 +98,4 @@ def judge():
 
 
 if __name__ == "__main__":
-    stand_ins(); passes(); n = judge(); print(f"stand-in heads, hand-made pass and interventions, {n} planted wrong facts: all as expected")
+    stand_ins(); passes(); faults(); n = judge(); print(f"stand-in heads, hand-made pass and interventions, {n} planted wrong facts: all as expected")

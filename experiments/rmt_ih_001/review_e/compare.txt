@@ -1,0 +1,4 @@
+panels: 2000
+held / failed in the new scorer: {'E1': (1800, 200), 'E2': (1690, 310), 'E3': (1692, 308), 'E4': (1382, 618), 'E5': (1728, 272), 'E6': (1243, 757), 'E7': (1231, 769), 'E8': (1480, 520)}
+new differs from old: {'E1': 0, 'E2': 0, 'E3': 0, 'E4': 323, 'E5': 0, 'E6': 0, 'E7': 0, 'E8': 0} | of these E4 held before and fails now: 323
+third scorer differs (against old without the floor, against new with it): {'E1': 0, 'E2': 0, 'E3': 0, 'E4': 0, 'E5': 0, 'E6': 0, 'E7': 0, 'E8': 0}
