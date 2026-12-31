@@ -35,7 +35,7 @@ Inspect the script before use. Keep the private working copy in Termux home. Com
 | `bash "$HOME/LOOP-001-Termux.sh" weights` | Verify the existing checkpoint or download 4.64 GB from NVIDIA and verify it |
 | `bash "$HOME/LOOP-001-Termux.sh" smoke` | Use a built-in question at each loop setting three times. A valid log still needs review |
 
-The proposed data repository is `holland202/loop-001` on Hugging Face. Its draft format is separate from code and host fixtures. Keep device logs, build artifacts, absolute paths and identifiers in the operator’s private local workspace. Keep checkpoints at their upstream source. No study data are included here.
+The proposed measurement dataset belongs in a separate release. [Claude’s handoff](../../docs/handoffs/2027-01-01_LOOP-001_CLAUDE.md) maps the materials for the next review. Keep device logs, build artifacts, absolute paths and identifiers in the operator’s private local workspace. Keep checkpoints at their upstream source. No study data are included here.
 
 ## Before a study
 
