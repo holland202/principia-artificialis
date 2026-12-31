@@ -12,6 +12,8 @@
 Three defects, all found by running the instrument rather than reading it.
 Two of them were in the instrument.
 
+> **Addition, 2026-12-30 ([RECHECK-008](../docs/RECHECK-008_RESULTS.md), wording only).** Five are listed, not three. And under Result, "P2 CONFIRMED but VOID as evidence. See defect 2" means defect 4, the control that was not load-bearing. Defect 2 is the sorting of ties. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 1. **The experiment measured a corpus its own publication changed.** The
    script globbed `research_notes/`, and this note lands in
    `research_notes/`. Staging it took the corpus from 83 notes to 84 and

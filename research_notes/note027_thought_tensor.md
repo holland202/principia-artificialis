@@ -146,6 +146,8 @@ where V is the information manifold (equipped with Fisher-Rao or quantum Fisher 
 - **Geodesic Interpretation**: Reasoning trajectories are geodesics ∇_𝒯 = 0 on the manifold induced by 𝒯.
 - **Phase Transitions**: Critical points of det(𝒯) signal shifts between coherent reasoning and hallucinatory regimes.
 
+> **Addition, 2026-12-30 ([RECHECK-008](../docs/RECHECK-008_RESULTS.md), exploratory).** Four points for whoever builds on this. **(1)** The note defines 𝒯 twice, as two different things: a table of complex numbers with four indices, and a tensor on the manifold. Only the second changes with the coordinates in the way that "covariant" means. **(2)** $B(\mathcal{T}') = B(\mathcal{T})$, further up, is invariance, not covariance. **(3)** For a matrix, S + A is already everything, so Q = 0. With three indices of size 4 a rest remains, 40 of 64 dimensions, but it has mixed symmetry and appears in any table of numbers. Nothing in it is quantum. **(4)** det(𝒯) exists for square matrices only. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ## Relation to Existing Notes
 - Links to #005 (geodesics), #009–#013 (quantum geometry), #004/#011 (thermodynamics), and #014 (RG flows).
 - Serves as the central object whose contractions recover Fisher information, entanglement entropy, and optimal transport costs.

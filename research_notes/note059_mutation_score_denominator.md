@@ -228,6 +228,8 @@ defect in the instrument and worth having fixed; it was not concealing a
 population of missed kills. Recording this because the opposite would have
 been the more flattering finding and is not what the numbers say.
 
+> **Addition, 2026-12-30 ([RECHECK-008](../docs/RECHECK-008_RESULTS.md), exploratory).** "176 mutants" is a slip. The table above adds up to 178 (87 and 91), and 177 of them got a verdict. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 **One mutant unresolved.** Post-fix line 513, `was_rejected=True → False`,
 exceeded the 180 s timeout and is reported `ERROR`, not a verdict. The 3.3%
 is therefore computed over 90 resolved mutants, not 91. The same site
@@ -317,6 +319,8 @@ The corpus row that changes most is one already flagged as weak.
 that single site is *reachable* was never asked. If it is not, the row is
 not weak evidence — it is none.
 
+> **Addition, 2026-12-30 ([RECHECK-008](../docs/RECHECK-008_RESULTS.md), exploratory).** **The 25 belongs to a hot phone, not to the file.** The instrument was rebuilt and run for note 060 (P13). The target stops before its first cycle when the phone is at 48 °C or more. With a simulated 50 °C exactly 25 of the 91 sites are reached. On a machine without a thermometer it is 44, and with a simulated 40 °C it is 46. The phone runs of 0.20 to 0.45 seconds with every counter at 0 fit a stop by heat; nobody wrote the temperature down. So 66 of 91 and 12.0% hold for a run that was stopped, and they are no property of the file. **P8: the single site is reached** (1 of 1), so that row is weak evidence, not none. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 **What the tool already said, and what it did not.** `mutation_probe.py`
 prints, after any surviving mutant, that the mutation may have landed
 "somewhere unreachable from the verdict path," and that a low score is a
@@ -390,6 +394,8 @@ measured at 25 of 91 on `calibrate_governance.py`. That run has not happened.
 Resolving an existing forward reference to different work would be exactly the
 drift this note exists to prevent, so intervals take the next free slot and
 Amendment 3 stays reserved.
+
+> **Addition, 2026-12-30 ([RECHECK-008](../docs/RECHECK-008_RESULTS.md), wording only).** Amendment 3 is not reserved: it stands above, dated 27 August, with exactly this measurement. What has not run is the same count for the other targets. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
 
 ### Measured intervals
 

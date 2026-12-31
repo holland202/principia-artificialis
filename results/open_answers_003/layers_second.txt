@@ -1,0 +1,43 @@
+30 networks for each line, 4 layers of 24 units
+
+                          accuracy   redundancy of layers 1 to 4    accuracy with damage in that layer only
+plain  one input         0.997     0.871 0.977 0.984 0.984        0.973 0.992 0.994 0.996
+plain  two sums          0.995     0.764 0.962 0.978 0.976        0.951 0.987 0.990 0.993
+plain  product           0.994     0.628 0.824 0.908 0.966        0.911 0.913 0.909 0.978
+plain  product of sums   0.989     0.548 0.770 0.861 0.940        0.902 0.905 0.902 0.972
+mixed  one input         0.996     0.949 0.983 0.984 0.982        0.978 0.992 0.994 0.995
+mixed  two sums          0.995     0.930 0.979 0.980 0.977        0.977 0.990 0.993 0.994
+mixed  product           0.994     0.795 0.857 0.941 0.968        0.929 0.937 0.959 0.978
+mixed  product of sums   0.990     0.795 0.821 0.909 0.947        0.932 0.933 0.952 0.972
+
+share of networks in which the layer is found that takes damage worst (chance 0.250), and the order of all four layers (rank correlation inside a network)
+plain  one input         lowest redundancy 1.000, place alone 1.000, damage test 1.000   order: redundancy +0.740, place +0.893, damage test +0.807
+plain  two sums          lowest redundancy 1.000, place alone 1.000, damage test 1.000   order: redundancy +0.780, place +0.880, damage test +0.773
+plain  product           lowest redundancy 0.367, place alone 0.400, damage test 0.567   order: redundancy +0.567, place +0.667, damage test +0.747
+plain  product of sums   lowest redundancy 0.367, place alone 0.300, damage test 0.467   order: redundancy +0.627, place +0.633, damage test +0.767
+mixed  one input         lowest redundancy 1.000, place alone 1.000, damage test 1.000   order: redundancy +0.667, place +0.753, damage test +0.687
+mixed  two sums          lowest redundancy 1.000, place alone 1.000, damage test 0.967   order: redundancy +0.514, place +0.832, damage test +0.745
+mixed  product           lowest redundancy 0.733, place alone 0.600, damage test 0.733   order: redundancy +0.827, place +0.767, damage test +0.913
+mixed  product of sums   lowest redundancy 0.700, place alone 0.300, damage test 0.667   order: redundancy +0.827, place +0.753, damage test +0.780
+
+accuracy gained by protecting one layer while all others are hit
+plain  one input         random layer +0.0017, lowest redundancy +0.0061, place alone +0.0061, damage test +0.0061, best +0.0061
+plain  two sums          random layer +0.0040, lowest redundancy +0.0150, place alone +0.0150, damage test +0.0150, best +0.0150
+plain  product           random layer +0.0286, lowest redundancy +0.0260, place alone +0.0435, damage test +0.0387, best +0.0445
+plain  product of sums   random layer +0.0295, lowest redundancy +0.0297, place alone +0.0433, damage test +0.0397, best +0.0437
+mixed  one input         random layer +0.0006, lowest redundancy +0.0014, place alone +0.0014, damage test +0.0014, best +0.0014
+mixed  two sums          random layer +0.0009, lowest redundancy +0.0023, place alone +0.0023, damage test +0.0023, best +0.0023
+mixed  product           random layer +0.0140, lowest redundancy +0.0161, place alone +0.0203, damage test +0.0185, best +0.0223
+mixed  product of sums   random layer +0.0130, lowest redundancy +0.0142, place alone +0.0174, damage test +0.0157, best +0.0193
+
+one layer is enough: worst layer found by redundancy 1.000, by place 1.000, by a damage test 0.992; redundancy picks the first layer in 1.000
+  gain from protecting: random +0.0018, by redundancy +0.0062, by place +0.0062, by a damage test +0.0062, best +0.0062
+
+products: worst layer found by redundancy 0.542, by place 0.400, by a damage test 0.608; redundancy picks the first layer in 0.833
+  gain from protecting: random +0.0213, by redundancy +0.0215, by place +0.0311, by a damage test +0.0282, best +0.0325
+
+  => R6 where one layer is enough: the lowest redundancy marks the worst layer (at least 0.9): HELD
+  => R6 for products: it marks the worst layer as often as a damage test does (within 0.05): REFUTED
+  => R6 for products: protecting that layer gains at least 80% of the best choice: REFUTED
+
+3 of 3 outcomes as recorded

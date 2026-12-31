@@ -24,4 +24,4 @@ jobs:
           python experiments/recheck_007/refs.py --sabotage > sabotage.txt 2> err.txt || rc=$?
           test "$rc" -eq 1
           test ! -s err.txt
-          grep -q '; 85 with a problem$' sabotage.txt
+          grep -q '; 105 with a problem$' sabotage.txt

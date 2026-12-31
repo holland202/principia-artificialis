@@ -1,0 +1,41 @@
+# scripts/note060_reference.py on sovereign-suite/tools/calibrate_governance.py at 33ad55e (sha256 88e104e9...), 2026-12-30
+# container, Python 3.13.18, no thermometer. Lines picked from the full output.
+Completed 500 cycles in 103.9s (4.8 cyc/s)
+VERDICT: UNHEALTHY — 3 issue(s). Exit 1.
+invocation  : python3 calibrate_governance.py
+eligible    : 91
+reachable   : 44
+reachable   : 48.35% of eligible
+
+# the same with a simulated 40 degrees
+Completed 500 cycles in 103.5s (4.8 cyc/s)
+VERDICT: UNHEALTHY — 3 issue(s). Exit 1.
+invocation  : python3 calibrate_governance.py
+eligible    : 91
+reachable   : 46
+reachable   : 50.55% of eligible
+
+# the same with a simulated 50 degrees
+THERMAL ABORT 50.0°C
+Completed 500 cycles in 0.0s (2172335.7 cyc/s)
+VERDICT: UNHEALTHY — 3 issue(s). Exit 1.
+invocation  : python3 cg_50000.py
+eligible    : 91
+reachable   : 25
+reachable   : 27.47% of eligible
+
+# the same with --sweep
+invocation  : python3 calibrate_governance.py --sweep
+eligible    : 91
+reachable   : 30
+reachable   : 32.97% of eligible
+
+# line 513 changed (was_rejected=True to False), no thermometer: exit code 1
+Completed 500 cycles in 103.4s (4.8 cyc/s)
+VERDICT: UNHEALTHY — 3 issue(s). Exit 1.
+
+# tools/engine_diagnostic_patch.py at 33ad55e (sha256 5869cfa8...)
+invocation  : python3 engine_diagnostic_patch.py
+eligible    : 1
+reachable   : 1
+reachable   : 100.00% of eligible

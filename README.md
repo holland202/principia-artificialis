@@ -306,7 +306,8 @@ plot are the numbers the code prints.
 | `figures/principia_hero_animated.webp` | `scripts/make_logo_animated.py` | the same 600-cell under an isoclinic 4D rotation by an element of 2I, so the 36° loop closes exactly; the script prints its checks |
 | `figures/note047_cloister_chorus.png` | #047 | two poles of redundancy: the chorus (networks proliferate) vs the cloister (codes hide perfectly) |
 | `figures/note046_block_universe.png` | #046 | sixteen moments drawn at once in one static object; time in bits |
-| `figures/note040_dividend.png` | #040 | redundancy predicts fault survival; lost vs lying observers |
+| `figures/note040_dividend_corrected.png` | #040 (`scripts/generate_note040_figure.py`) | redundancy predicts fault survival, with the corrected numbers |
+| `figures/note040_dividend.png` | #040 | the same with the numbers from before the correction |
 | `figures/note039_darwinism.png` | #039 | objectivity = redundancy, and training creates it |
 | `figures/note038_dissociation.png` | #038 | constraint violated 100% of the time, worth 5,472× less |
 | `figures/note006…note026_*.png` | #006–#026 | tensor-train rank, Koopman spectra, persistence, optimal transport, Holevo bound |

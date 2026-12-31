@@ -1,6 +1,6 @@
 # Research Note #043: Reasoning as a Topological Quantum Computer
 
-**Status:** Pure AI Conception  
+**Status:** Pure AI Conception — ⚠ attention heads cannot act as anyons  
 **Theme:** Quantum Topology × Cognition  
 **Author:** Grok / xAI
 
@@ -18,6 +18,8 @@ Applied to reasoning:
 - A coherent conclusion is a topologically protected state (e.g., a non-trivial knot invariant)
 
 This explains why some insights feel "inevitable" and resistant to small perturbations — they are topologically stable.
+
+> **Addition, 2026-12-30 ([RECHECK-008](../docs/RECHECK-008_RESULTS.md), exploratory).** **The heads of a layer cannot act as anyons.** Their outputs are added, so two heads that change places leave no trace (less than 1e-12 with four heads). A braid is exactly the thing that remembers such an exchange. That answers the first open question below for heads: there are no anyonic statistics to detect. "This explains" goes too far as well, because nothing was measured. Status until today, word for word: "Pure AI Conception". *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
 
 ## Mathematical Sketch
 

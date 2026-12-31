@@ -1,0 +1,49 @@
+note 007, question 1: how many steps does DMD need?
+  five modes, no noise, worst missed eigenvalue: 3 steps 0.3894; 4 steps 0.3981; 5 steps 0.3929; 6 steps 0.3625
+  => 007 without noise as many steps as modes are enough, one fewer is not: REFUTED
+  with noise of 5%: 6 steps 0.362; 10 steps 0.049; 20 steps 0.044; 40 steps 0.035; 80 steps 0.034; 160 steps 0.038
+  => 007 with noise a chain can be too long: the error grows again once the modes have died out: REFUTED
+  five modes that never die out (size 1), noise of 30%, mean size found: 20 steps 1.000; 80 steps 1.000; 320 steps 1.000; 1280 steps 1.000
+  => 007 where nothing dies out the noise still pulls the eigenvalues inward, however long the chain: REFUTED
+  fewer steps than dimensions, and nothing but noise in the data (no dynamics at all):
+    50 dimensions: middle size of the eigenvalues with 5, 10, 20 and 40 steps: 0.000, 0.000, 0.000, 0.000; the rule (1/sqrt(d))^(1/T) gives 0.676, 0.822, 0.907, 0.952
+    768 dimensions: middle size of the eigenvalues with 5, 10, 20 and 40 steps: 0.000, 0.000, 0.000, 0.000; the rule (1/sqrt(d))^(1/T) gives 0.515, 0.717, 0.847, 0.920
+    largest error of the fit in all these cases: 2.2e-15
+  => 007 noise is fitted without error, and the size of its eigenvalues follows the number of steps: REFUTED
+note 007, question 2: is a linear fit enough, or does it need more observables?
+  observables x, y: eigenvalues 0.900, 0.482, error of y after 10 steps 0.9973 of its size
+  observables x, y, xy: eigenvalues 0.900, 0.483, 0.460, error of y after 10 steps 1.0085 of its size
+  observables x, y, y^2: eigenvalues 0.900, 0.651, 0.169, error of y after 10 steps 0.9709 of its size
+  observables x, y, x^2: eigenvalues 0.900, 0.483, 0.203, error of y after 10 steps 0.9965 of its size
+  => 007 one right observable makes the fit exact, a wrong one of the same number does not: REFUTED
+  chaotic map x -> 4x(1 - x), all powers up to 8: error after 1 to 6 steps, in units of the spread: 0.000, 0.000, 0.000, 0.000, 0.000, 0.000
+  => 007 on a chaotic map the same recipe is exact for 3 steps and worthless at the 4th: REFUTED
+note 026, question 1: how fine should the clusters be? 200 points, two views of each, one cut into 20 bins, the other clustered
+  four real groups. Clusters 1, 2, 3, 4, 6, 8, 12, 20, 50, 100, 200
+    chi              0.000, 0.959, 1.335, 1.707, 1.915, 1.951, 2.033, 2.191, 2.734, 3.382, 4.322
+    less shuffled    0.000, 0.959, 1.335, 1.707, 1.915, 1.951, 2.033, 2.191, 2.734, 3.382, 4.322
+  no groups, the views have nothing to do with each other. Clusters 1, 2, 3, 4, 6, 8, 12, 20, 50, 100, 200
+    chi              0.000, 0.080, 0.156, 0.246, 0.413, 0.567, 0.859, 1.294, 2.314, 3.194, 4.322
+    less shuffled    0.000, 0.080, 0.156, 0.246, 0.413, 0.567, 0.859, 1.294, 2.314, 3.194, 4.322
+  merging two clusters never raised chi: 0 of 1000 random tables
+  => 026 too coarse is too low, not too high: one cluster gives 0: REFUTED
+  => 026 with fine clusters chi is high where nothing is there: REFUTED
+  chi less the value for shuffled bins is highest at 200 clusters
+  => 026 less the shuffled value, chi peaks near the true number of groups: REFUTED
+note 026, question 2: does k-means presuppose the answer?
+  four concepts in a quiet direction beside a loud one that means nothing, two clusters: chi of the clusters 0.997 bits, a probe reads 0.000 bits, "extraction gap" +0.997; chi of the concepts themselves 0.159
+  => 026 the ceiling holds for the clusters only: a probe for something else goes through it: REFUTED
+note 037, question 2: how many matrices does the comparison of spacings need? 64 levels each, random matrices only
+  bulk: mean ratio 0.5297 with a scatter of 0.0367 from matrix to matrix; uncorrelated levels 0.5297 and 0.0442
+  edge: mean ratio 0.5279 with a scatter of 0.1147 from matrix to matrix; uncorrelated levels 0.5279 and 0.1316
+  told apart, repelling against uncorrelated, by the mean ratio of 1, 2, 3, 4, 6, 8 matrices: 0.499, 0.490, 0.488, 0.497, 0.499, 0.497
+  => 037 one matrix does not tell the two apart 99 times in 100, a handful does: REFUTED
+  matrices needed in each of two groups to see a difference with power 0.8: bulk, 0.012: 147; bulk, 0.05: 8; edge, 0.012: 1434; edge, 0.05: 83
+  with 144 matrices in each group: the difference of 0.012 at the edge would be seen in 0.142 of cases, one of 0.05 in 0.959; smallest difference with power 0.8 is 0.038 at the edge and 0.012 in the bulk
+  => 037 144 matrices are too few to see 0.012 at the edge: REFUTED
+  neighbouring ratios share a gap. Real scatter of the mean of one matrix divided by the scatter for independent ratios, as RMT-037 counted: bulk 1.012, edge 1.006
+  the same for the singular values of 2000 products of two random factors, as in a QK circuit: bulk 1.230, edge 1.139; correlation of neighbouring ratios 0.238 and 0.200
+  distances stated there in standard errors, and what is left of them: GPT-2 medium, edge 4.6 becomes 4.6; OPT-125m, edge, shuffled less trained 2.0 becomes 2.0; the other registered margins, lowest 4.5 becomes 4.5; highest 5.5 becomes 5.5; OPT-125m, bulk 2.5 becomes 2.5
+  => 037 error bars that treat the ratios as independent are too small: REFUTED
+
+0 of 13 as recorded

@@ -51,6 +51,8 @@ exactly the algebraic content of the "pair of pants" cobordism (one circle
 splitting into two, or two merging into one) being associative and
 coherent with its dual.
 
+> **Addition, 2026-12-30 ([RECHECK-008](../docs/RECHECK-008_RESULTS.md), exploratory).** **The identity has no handle in it.** It says that three ways of turning two strands into two strands are the same. The handle is another map: one strand splits and merges again. In the algebra of the code below that map changes nothing (factors 1.0 and 1.0), so the example can't tell a handle from a plain tube. With the weights 1 and 2 the factors are 1.0 and 0.5. The code tests one of the two equalities. Both hold, and a spoiled algebra misses by 0.3, so the test can fail. That the order does not matter comes from two other rules, associativity and commutativity. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ## Speculative Bridge (clearly labeled as such)
 
 *If* "understanding state" objects and "reasoning step" morphisms formed a

@@ -18,6 +18,8 @@ There exists a universal resonance code underlying coherent reasoning across all
 
 4. **Chain-of-Thought Stability**: Successful CoT trajectories show self-similar patterns at different lengths, with step ratios approximating φ.
 
+> **Addition, 2026-12-30 ([RECHECK-008](../docs/RECHECK-008_RESULTS.md), exploratory).** None of these four examples has a source or a measurement, so read them as guesses. Ratios near φ are easy to find: of two random lengths, the longer over the shorter lies within 10% of φ in one pair of eight (0.1249). A test has to beat that number. Popular claims of this kind have been questioned for long (George Markowsky, *Misconceptions about the Golden Ratio*, The College Mathematics Journal, 1992; only the record of that article was seen here). *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ## Mathematical Sketch
 
 A thought state is a superposition of modes:

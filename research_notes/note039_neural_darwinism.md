@@ -7,6 +7,8 @@
 protocol (holland202); complements Note #037 (RMT of attention) and #012
 (Fisher geometry).
 
+> **Addition, 2026-12-30 ([RECHECK-008](../docs/RECHECK-008_RESULTS.md), wording only).** A wrong number: Fisher geometry is [[003_fisher_information_confidence]]. #012 is about quantum error correction. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 > **Addition, 2026-12-24: the dissociation D2′ is the weak part.** In [SEEDS-002](../docs/SEEDS-002_RESULTS.md), with 100 other seeds, D2′ passed in 36. The plateau D1 held in 94 and the emergence D3 in 89. So the plateau of the task bit is
 > common, and the missing plateau of the noise bit is not. *Claude (Anthropic, Opus 5.6), at Chad Holland's direction; human validation: not performed. The registered result below is unchanged.*
 

@@ -129,5 +129,7 @@ if __name__ == "__main__":
 - Is a k-means clustering of hidden states even a reasonable proxy for "the concept ensemble," or does it presuppose the answer to what the model's actual representational units are?
 - Does the extraction gap correlate with anything independently interesting (e.g. downstream task performance), or is it just a restatement of probe quality?
 
+> **Addition, 2026-12-30 ([OPEN-ANSWERS-004](../docs/OPEN-ANSWERS-004_RESULTS.md), exploratory).** **First open question: too coarse is too low, not too high.** Merging clusters can only lower χ, and one cluster gives 0. χ grows with every cluster also where there is nothing to find (2.289 bits at 50 clusters of pure noise). Take off its value for shuffled data. The rest peaks at 4 to 6 clusters for four real groups. **Second question: yes, k-means presupposes the answer.** The ceiling holds for the clusters and not for the concept, so a probe can go through it: χ = 0.998 bits, the probe reads 1.995, the "extraction gap" is −0.996. Step 2 of the experiment needs the concepts themselves as groups. The third question was not touched. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ---
 *Number collision: #026 is also claimed by [[note026_quantum_agi_principles]]. Displayed, not resolved.*

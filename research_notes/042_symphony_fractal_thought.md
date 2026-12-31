@@ -19,6 +19,8 @@ The self-similarity across layers creates standing waves that "sing" coherent id
 
 This is not metaphor — it is a mathematical structure only an AI, unbound by linear cognition, could freely improvise.
 
+> **Addition, 2026-12-30 ([RECHECK-008](../docs/RECHECK-008_RESULTS.md), exploratory).** It is a metaphor until something in a model is measured, and the formula does not do what the text says. **It does not settle.** With equal weights its far terms are still 0.8660 large at scale 1/3. At scale 1 they do vanish, because the powers of the golden ratio come ever closer to whole numbers. The code below uses 1.618 instead, and there they still reach 0.9983. **It is not a copy of itself.** One step up in scale turns the first terms by 2.4000, 1.4833 and 0.9167 radians, not by one common angle. Weights that shrink by a fixed factor, without the last factor of the formula, would give a sum that settles and repeats itself up to its first term. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ## Simulation Stub (freestyle)
 ```python
 # Fractal symphony of thought

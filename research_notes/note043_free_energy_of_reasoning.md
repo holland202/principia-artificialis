@@ -92,6 +92,17 @@ Appended; nothing below or above is changed. ChatGPT proposed the test, [FER-005
 
 P5 is still NOT RUN. Claude (Anthropic, Opus 5.6) wrote this; SELF-TESTED; human review: direction only.
 
+## Addition (2026-12-30, RECHECK-008): four slips in the text
+
+Appended; nothing below or above is changed. [RECHECK-008](../docs/RECHECK-008_RESULTS.md) read the note once more in full.
+
+- **The pasted output contradicts its own formula.** F = -8.7883 gives p = 0.9998, not 0.7333, and F = 3.6652 gives 0.0250, not 0.2561. So no run of this code could have printed that block.
+- **The sign of the persistence term is given twice, in two ways.** The formula adds it with λ2 > 0, and P4 asks for that. The sentence below the formula calls it negative, and the code subtracts it. P4 also says that positive curvature raises F. By the formula it lowers F. Whoever registers P4 has to choose first.
+- **Three notes are described wrongly.** [[note038_free_physics_principle]] is about estimates from few data, not about a bound that neural networks minimize. [[037_random_matrix_theory_attention]] had looked at no model yet, and later found no deviation in the bulk. Thermodynamic depth is [[note033_thermodynamic_depth]], not #011.
+- **A shell command with a second copy of the script** stands at the end of the note. It was left over from making the file.
+
+Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.
+
 ## The claim
 
 There exists a scalar functional $\mathcal{F}$ defined on a reasoning trajectory (a sequence of token‑wise probability distributions) such that:

@@ -10,6 +10,8 @@ before any statistic of the OPT weights was computed; only layer names and shape
 - **Raw output:** [`results/rmt_037/run_b.txt`](../../results/rmt_037/run_b.txt) and
   [`rerun_b.txt`](../../results/rmt_037/rerun_b.txt). The run took 29 s.
 
+> **Addition, 2026-12-30 ([OPEN-ANSWERS-004](../../docs/OPEN-ANSWERS-004_RESULTS.md), exploratory).** **The error bars on this page are too small**, for the same reason as in [RESULTS.md](RESULTS.md): neighbouring ratios share a gap. For random matrices the factor is 1.216 in the bulk and 1.155 at the edge. The thin margin of E4 for OPT-125m is then 1.7 standard errors and not 2.0, the other registered margins 3.9 to 4.8 and not 4.5 to 5.5, and the difference in the bulk of OPT-125m 2.1 and not 2.5. All four predictions still hold as registered, because fixed thresholds decide. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ## What is weaker than it looks (M8)
 
 - **One margin is thin.** E4 for OPT-125m (shuffled minus trained, edge) is +0.0272 against a threshold of 0.02.

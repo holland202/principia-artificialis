@@ -1,0 +1,3 @@
+sparse   redundancy with lost neurons survived +0.567; the damage measure with itself, taken again +0.613
+plain    redundancy with lost neurons survived +0.289; the damage measure with itself, taken again +0.155
+dropout  redundancy with lost neurons survived +0.206; the damage measure with itself, taken again +0.263

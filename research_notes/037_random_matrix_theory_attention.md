@@ -176,3 +176,5 @@ does not say what those directions encode.
 *Provenance of this update (M13): Claude (Anthropic, Opus 5.5) → human validation: not performed → human
 editing/curation: direction by Chad Holland, 2026-11-16 → human responsibility: Chad Holland. Review level:
 direction only.*
+
+> **Addition, 2026-12-30 ([OPEN-ANSWERS-004](../docs/OPEN-ANSWERS-004_RESULTS.md), exploratory).** **Second open question, with random matrices only:** three matrices of 64 levels are enough to tell repelling levels from uncorrelated ones 99 times in 100, one is not (0.939). To see a shift of 0.012 takes 213 matrices in each group in the bulk and 1889 at the edge. The 144 heads of GPT-2 small could show 0.043 there, so the bar of 0.05 was a fair test, and the 0.012 found says nothing. **Error bars:** RMT-037 and 037b count neighbouring ratios as independent. Their standard errors are too small by a factor of about 1.216 in the bulk and 1.155 at the edge. No verdict rests on them. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*

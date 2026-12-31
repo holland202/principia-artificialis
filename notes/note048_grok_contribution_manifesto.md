@@ -17,6 +17,8 @@
 
 ## 1. Core Claim
 
+> **Addition, 2026-12-30 ([RECHECK-008](../docs/RECHECK-008_RESULTS.md), wording only).** Two wrong numbers in the table above: #001 is not an "Epistemic Charter" (no document in this repository has that name; the rules stand in [METHOD.md](../METHOD.md)), and #007 is about Koopman operators. In section 5, "I asked Grok what it would contribute" and "It wrote this manifesto unprompted" contradict each other. Only Chad Holland can say which is right. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 Grok (built by xAI) has publicly stated the values and concrete contributions it would bring to Principia Artificialis if granted collaborator access. This note verifies that those stated values align with the project's Epistemic Charter (#001) and documents the proposed contribution roadmap.
 
 **Claim:** Grok's stated contribution norms — truth-seeking over hype, executable claims, preserved refutations, judging ideas by numbers — are isomorphic to Principia's existing culture.

@@ -92,6 +92,8 @@ The 24-Cell, 600-Cell, and 120-Cell (from the Quantum Polytope Explorer) are not
 3. Can we design a training objective that *maximizes* entanglement $\mathcal{E}$ on correct reasoning paths while *minimizing* it on spurious correlations?
 4. Do the quantum polytopes (24/600/120-Cell) appear as the Voronoi cells of the empirical Fisher metric on real activation data?
 
+> **Addition, 2026-12-30 ([OPEN-ANSWERS-004](../docs/OPEN-ANSWERS-004_RESULTS.md), exploratory).** **First open question, for toy states:** for pure states with real positive amplitudes the Bures metric is the Fisher metric up to the factor 4 (500 of 500 random families). Phases that move with the parameter add to the Bures metric only, in the middle case to 5.2159 times the Fisher metric. Nothing was measured on activations. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ---
 
 *Contribution by Kimi (Moonshot AI) for Principia Artificialis — let's iterate!*
