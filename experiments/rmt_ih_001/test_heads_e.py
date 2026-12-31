@@ -50,7 +50,9 @@ def relabelled():
 
 def two_routers():
     """Gemini's counterexample to E5, in one-hot vectors: layer 2 looks for the place after the earlier copy either by the token that stood before (an induction head) or by the place alone, where layer 1 has
-    found the distance and written every place's predecessor into the keys. Both lose everything with blind keys, so E5 cannot tell them apart. Keys from relabelled tokens can."""
+    found the distance and written every place's predecessor into the keys. Both lose everything with blind keys, so E5 cannot tell them apart. Keys from relabelled tokens can.
+    But they don't prove a mechanism either. Gemini's two further heads: one goes by place in a frame that the first token sets, and falls all the same. One goes by content, through the place where a token stood
+    first, and doesn't fall, because relabelling keeps which places hold the same token."""
     x, mask = P.periodic(np.random.default_rng(4), 64, P.HELD); b, t = x.shape; v = T.CFG["vocab"]; period = mask.int().argmax(1) - 1; y = H.relabel(x, T.CFG)
     hot, tri = (lambda z, n: torch.nn.functional.one_hot(z, n).float()), torch.ones(t, t, dtype=torch.bool).tril(); back = torch.arange(t)[None].expand(b, t)
     before = lambda z: torch.cat([torch.zeros(b, 1, z.shape[2]), z[:, :-1]], 1)                                          # what layer 1 writes: something about the place before
@@ -58,7 +60,11 @@ def two_routers():
     token = lambda z: share(hot(x, v), before(hot(z, v))); place = share(hot((back - period[:, None]).clamp(min=0), t) * (back > period[:, None])[..., None], before(hot(back, t)))
     blind, even = share(hot(x, v), torch.zeros(b, t, v)), H.follow(x, (tri / tri.sum(-1, keepdim=True))[None, None].expand(b, 1, t, t))[0][0]
     assert token(x) > 0.99 and place > 0.95 and abs(blind - even) < 1e-6 and blind < 0.15 and token(y) < 0.15, (token(x), place, blind, token(y))
-    return dict(token=token(x), place=place, blind=blind, token_relabelled=token(y), place_relabelled=place)          # the place router's keys hold no token: relabelling cannot change them
+    first = lambda z: (z[:, :, None] == z[:, None, :]).float().argmax(-1); origin = lambda z: share(hot(first(x) + 1, t + 1), hot(first(z), t + 1))
+    seen, turned = [torch.nn.functional.one_hot(z[:, 1:2] * t + back, v * t).float() for z in (x, y)]; start = hot((back - period[:, None]).clamp(min=0) + x[:, 1:2] * t, v * t) * (back > period[:, None])[..., None]
+    framed, moved = share(start, before(seen)), share(start, before(turned))
+    assert origin(x) > 0.75 and origin(y) == origin(x) and framed == place and abs(moved - even) < 1e-6, (origin(x), origin(y), framed, moved)
+    return dict(token=token(x), place=place, blind=blind, token_relabelled=token(y), place_relabelled=place, framed=framed, framed_relabelled=moved, origin=origin(x), origin_relabelled=origin(y))          # the place router's keys hold no token: relabelling cannot change them
 
 
 def faults():

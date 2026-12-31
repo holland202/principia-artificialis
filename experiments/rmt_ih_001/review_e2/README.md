@@ -17,3 +17,5 @@ Two of the 31 rules were replaced in that step, because a second lock behind the
 The programs in `review_e/` belong to amendment 1 (commit 1fa197b) and are not kept in step with the current scorer.
 
 **Second text, same day.** Gemini's counterexample to the first text's sentence on E5 is rebuilt as a small calculation in `test_heads_e.py` (`two_routers`). Its two heads are vectors made by hand, not trained models.
+
+**Third text, same day.** Two more of Gemini's heads are in `two_routers`: one that goes by place and falls with relabelled keys, one that goes by content and does not. No program that makes, measures or scores a model changed, so the rules were not switched off again.
