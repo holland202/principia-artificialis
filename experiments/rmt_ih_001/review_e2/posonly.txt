@@ -1,0 +1,3 @@
+our definition, every query with an earlier copy: 0.2916
+only t > period, pooled: 0.2971 = 131/441; averaged per sequence: 0.3245
+300 samples of 256 sequences, places picked after seeing the sample: mean 0.328, largest 0.390; one fixed distance: mean 0.299, largest 0.364

@@ -1,5 +1,7 @@
 # Part E scorer proposal · 2026-12-30
 
+**2026-12-31:** describes the scorer of #349. The current rules are in [AMENDMENT_E2.md](AMENDMENT_E2.md): a first score needs `--first` and an approval, verdicts are recorded in a file, `--sabotage` works after the first score only.
+
 HOLD. No training, no confirmation runs. This proposal leaves the plan and exploration files intact.
 Before any run, review and record accepted differences in a dated amendment. ChatGPT is a contributor to this candidate and cannot serve as its independent verifier.
 

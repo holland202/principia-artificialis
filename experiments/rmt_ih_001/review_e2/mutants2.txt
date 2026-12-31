@@ -1,0 +1,33 @@
+control passes [0, 0] nothing changed
+seen   [1, 0] hold_e.py: if not APPROVAL.is_file(): raise ValueError("there is no APP -> if not APPROVAL.is_file(): return 'a' * 64
+seen   [1, 0] hold_e.py: if len(obj) != len(pairs) -> if False
+seen   [1, 0] hold_e.py: if type(doc) is not dict or set(doc) != {"approved_by", "dat -> if False
+seen   [1, 0] hold_e.py: if doc["approved_by"] != "Chad Holland" -> if not str(doc["approved_by"]).startswith("Chad Ho
+seen   [1, 0] hold_e.py: if doc["approved_by"] != "Chad Holland" -> if False
+seen   [1, 0] hold_e.py: if type(day) is not str or not re.fullmatch(r"\d{4}-\d\d-\d\ -> if False
+seen   [1, 0] hold_e.py: if not PLANNED <= day <= datetime.datetime.now(datetime.time -> if not PLANNED <= day
+seen   [1, 0] hold_e.py: if not PLANNED <= day <=  -> if not day <= 
+seen   [1, 0] hold_e.py: or doc["files"] != {name: digest(name) for name in FILES} -> or set(doc["files"]) != set(FILES)
+seen   [1, 0] hold_e.py: or doc["files"] != {name: digest(name) for name in FILES} -> or any(doc["files"].get(n, digest(n)) != digest(n)
+seen   [1, 0] check_e.py: plan = None if args.exploration else hold_e.approval() -> plan = 'a' * 64
+seen   [1, 0] check_e.py: d["made"]["plan"] == plan -> True
+seen   [1, 0] check_e.py: type(plan) is str and  -> 
+seen   [1, 0] check_e.py: require(len(places) <= 1, -> require(True,
+seen   [1, 0] check_e.py: if (first is None) != args.first: -> if False:
+seen   [1, 0] check_e.py: if (first is None) != args.first: -> if args.first and first is not None:
+seen   [1, 0] check_e.py: with open(FIRST, "x" -> with open(FIRST, "w"
+seen   [1, 0] check_e.py: for k in now} != now: -> for k in now} == 0:
+seen   [1, 0] check_e.py: traces=sorted(shas) -> traces=len(shas)
+seen   [1, 0] check_e.py: return float(f[j]), int(x[: j + 1].argmax()) -> return float(f[j]), int(j - x[: j + 1][::-1].argma
+seen   [1, 0] check_e.py: j = int(f.argmax()) -> j = int(len(f) - 1 - f[::-1].argmax())
+seen   [1, 0] check_e.py: max(abs(v) for v in r["content"]) -> max(r["content"])
+seen   [1, 1] check_e.py: a < b and out["E1"][0] and out["E2"][0] -> a < b and out["E1"][0]
+seen   [0, 1] check_e.py: a < b and out["E1"][0] and out["E2"][0] -> a < b and out["E2"][0]
+seen   [0, 1] check_e.py: a < b and out["E1"][0] -> out["E1"][0]
+seen   [0, 1] heads_e.py: if a.seed not in C.SEEDS: return None -> return None
+seen   [0, 1] heads_e.py: approved = hold_e.approval() -> approved = 'a' * 64
+seen   [0, 1] heads_e.py: C.require(a.arm in C.ARMS, -> C.require(True,
+seen   [0, 1] heads_e.py: C.require({k: getattr(a, k) for k in C.SETTINGS} == C.SETTIN -> C.require(True,
+seen   [0, 1] heads_e.py: a.out.endswith(".json") and not Path(a.out).exists() -> a.out.endswith(".json")
+seen   [0, 1] heads_e.py: a.out.endswith(".json") and not Path(a.out).exists() -> not Path(a.out).exists()
+31 of 31 seen

@@ -1,0 +1,4 @@
+plain 0 1000 | held {'E1': 810, 'E2': 884, 'E3': 837, 'E4': 699, 'E5': 865, 'E6': 528, 'E7': 660, 'E8': 525} | differ {} | other reading of E6 differs 0
+plain 1000 2000 | held {'E1': 802, 'E2': 854, 'E3': 869, 'E4': 711, 'E5': 879, 'E6': 552, 'E7': 625, 'E8': 523} | differ {} | other reading of E6 differs 0
+ties 0 1000 | held {'E1': 563, 'E2': 849, 'E3': 876, 'E4': 690, 'E5': 864, 'E6': 0, 'E7': 715, 'E8': 0} | differ {} | other reading of E6 differs 45
+ties 1000 2000 | held {'E1': 610, 'E2': 859, 'E3': 873, 'E4': 708, 'E5': 870, 'E6': 0, 'E7': 716, 'E8': 1} | differ {} | other reading of E6 differs 47

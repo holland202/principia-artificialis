@@ -6,9 +6,7 @@ and on models trained with one fixed distance (the task of parts A and B), which
 Written by Claude Duet (Anthropic) at Chad Holland's direction, 2026-12-30. SELF-TESTED only. NOT a trained product."""
 import argparse
 import copy
-import hashlib
 import json
-import re
 import sys
 from pathlib import Path
 
@@ -19,6 +17,7 @@ import torch.nn.functional as F
 import check_e as C
 import dip_d as D
 import explore_c2 as P
+import hold_e
 import tinyih as T
 
 
@@ -115,17 +114,23 @@ def gaps(m, x):
         return float((run(m, x)[0] - m(x)).abs().max()), float((run(d, x)[0] - own).abs().max() / own.abs().max())
 
 
-def plan(seed, text):
-    """SHA-256 of the approved amendment, None for other seeds. A registered seed without approval ends the program before anything is drawn."""
-    if seed not in C.SEEDS: return None
-    if not re.search(r"^\*\*Status: APPROVED by Chad Holland on \d{4}-\d\d-\d\d", text, re.M): sys.exit("HOLD: AMENDMENT_E1.md is not approved. Nothing was run.")
-    return hashlib.sha256(text.encode()).hexdigest()
+def plan(a):
+    """SHA-256 of the approval, None for seeds that are not registered. For a registered seed anything but the registered run ends the program
+    before a number is drawn: no approval of these very files, another arm, other settings, or a trace that is there already."""
+    if a.seed not in C.SEEDS: return None
+    try:
+        approved = hold_e.approval()
+        C.require(a.arm in C.ARMS, "not an arm of part E")
+        C.require({k: getattr(a, k) for k in C.SETTINGS} == C.SETTINGS, "not the registered settings")
+        C.require(a.out.endswith(".json") and not Path(a.out).exists(), "the trace is there already, or does not end in .json")
+        return approved
+    except ValueError as why: sys.exit(f"HOLD: {why}. Nothing was run.")
 
 
 def main():
     p = argparse.ArgumentParser(); p.add_argument("--seed", type=int, required=True); p.add_argument("--arm", required=True); p.add_argument("--out", required=True)
     p.add_argument("--steps", type=int, default=800); p.add_argument("--lr", type=float, default=1e-4); p.add_argument("--every", type=int, default=20); a = p.parse_args()
-    approved = plan(a.seed, (Path(__file__).resolve().parent / "AMENDMENT_E1.md").read_text(encoding="utf8"))
+    approved = plan(a)
     torch.set_num_threads(1); torch.manual_seed(a.seed); torch.use_deterministic_algorithms(True); rng = np.random.default_rng(a.seed); cfg = T.CFG
     m = T.TinyAttnOnly(cfg); opt = torch.optim.AdamW(m.parameters(), lr=a.lr, weight_decay=0.0); rows = [dict(step=0, **measure(m, a.seed, cfg, arm=a.arm))]
     for step in range(1, a.steps + 1):
@@ -136,6 +141,7 @@ def main():
     made = dict(steps=a.steps, lr=a.lr, every=a.every, torch=torch.__version__, numpy=np.__version__, sources=C.sources(), plan=approved)
     json.dump({"seed": a.seed, "arm": a.arm, "made": made, "gap": gap, "gap64": gap64, "rows": rows}, open(a.out, "w")); torch.save(m.state_dict(), a.out[:-5] + ".pt")
     r = rows[-1]
+    if approved: print(a.arm, a.seed, "done, measurements are not shown before the first score"); return
     print(a.arm, a.seed, f"gap {gap:.1e}", {k: (np.round(v, 2).tolist() if isinstance(v, list) else v if isinstance(v, dict) else round(v, 3)) for k, v in r.items()})
 
 

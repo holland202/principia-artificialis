@@ -2,6 +2,8 @@
 
 **Status: PROPOSED, NOT APPROVED.** No model has been trained on the registered seeds. `heads_e.py` refuses them until the line above reads "Status: APPROVED by Chad Holland on" and a date.
 
+**2026-12-31, later:** [AMENDMENT_E2.md](AMENDMENT_E2.md) answers the reviews of this file. The sentence above about the line no longer holds: approval is the file `APPROVAL_E.json`. Nothing else in this text was changed.
+
 It answers ChatGPT's review of the plan (#347) and its scorer proposal (#349, `REVIEW_E.md`). `REGISTRATION_E.md` keeps every sentence and the six exploratory traces keep every byte.
 Where this file and the registration differ, this file holds.
 

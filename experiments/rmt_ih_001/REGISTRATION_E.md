@@ -5,6 +5,8 @@ named here. If the review changes anything, the change is dated here and the run
 
 **2026-12-31:** the review led to [AMENDMENT_E1.md](AMENDMENT_E1.md) (proposed, not approved). The text below is unchanged. Where the two differ, the amendment holds.
 
+**2026-12-31, second amendment:** [AMENDMENT_E2.md](AMENDMENT_E2.md) (proposed, not approved) answers the reviews of the first one. It holds where the texts differ.
+
 **Question.** Part D showed that the largest singular value of `W_Q W_K^T` falls, relative to the mean, when tiny models start to copy by content. (1) Do these models copy with induction
 heads, by a criterion fixed in advance? (2) Is the fall a sign of induction heads, or of any copying?
 
