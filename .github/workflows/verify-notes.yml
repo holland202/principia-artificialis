@@ -147,9 +147,11 @@ jobs:
         run: |
           echo '{}' > sab_manifest.json
           set +e
-          python experiments/cgs_001/score.py --sabotage sab_manifest.json
+          python experiments/cgs_001/score.py --sabotage sab_manifest.json > "$RUNNER_TEMP/refused.txt"
           rc=$?
-          test "$rc" -eq 2
+          cat "$RUNNER_TEMP/refused.txt"
+          test "$rc" -eq 2 || exit 1
+          grep -qx 'REFUSED --sabotage is only for --selftest' "$RUNNER_TEMP/refused.txt"  # an invalid file also ends with exit 2
       - name: EXP015-A exact-rational and adversarial controls
         run: python -m unittest discover -s experiments -p 'test_exp015a_composition.py' -v
       - name: number audit self-test (note062 P1/P5) - must pass; the report below cannot fail the build
