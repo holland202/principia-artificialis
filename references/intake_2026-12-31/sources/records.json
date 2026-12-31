@@ -1,0 +1,186 @@
+[
+ {
+  "repo": "holland202/veritas-holo",
+  "path": "claims/C001_operator_algebra.json",
+  "title": "veritas-holo C001, TESTED",
+  "field": "status",
+  "equals": "TESTED",
+  "claim": "holland202/veritas-holo records its claim C001 as TESTED: “The reference implementation obeys SU(n) closure, inverse, commutator, holonomy-scaling, norm-invariant and replay properties at n = 32.”"
+ },
+ {
+  "repo": "holland202/veritas-holo",
+  "path": "claims/C002_holonomy_signal.json",
+  "title": "veritas-holo C002, REFUTED",
+  "field": "status",
+  "equals": "REFUTED",
+  "claim": "holland202/veritas-holo records its claim C002 as REFUTED: “Holonomy along operator paths chosen to solve a task carries information that a spectrum-matched sham cannot.”"
+ },
+ {
+  "repo": "holland202/veritas-holo",
+  "path": "claims/C003_cross_platform_replay.json",
+  "title": "veritas-holo C003, REFUTED",
+  "field": "status",
+  "equals": "REFUTED",
+  "claim": "holland202/veritas-holo records its claim C003 as REFUTED: “E001's seed-1 replay digest is identical on aarch64 (S25, Termux) and x86_64.”"
+ },
+ {
+  "repo": "holland202/veritas-holo",
+  "path": "claims/C004_reasoning_advantage.json",
+  "title": "veritas-holo C004, PROPOSED",
+  "field": "status",
+  "equals": "PROPOSED",
+  "claim": "holland202/veritas-holo records its claim C004 as PROPOSED: “A geometric state-transition layer improves a small local language model's reasoning at equal compute, beyond a sham geometry.”"
+ },
+ {
+  "repo": "holland202/veritas-holo",
+  "path": "claims/C005_rounded_replay.json",
+  "title": "veritas-holo C005, REPLICATED",
+  "field": "status",
+  "equals": "REPLICATED",
+  "claim": "holland202/veritas-holo records its claim C005 as REPLICATED: “E001's trajectories replay identically on aarch64 (S25) and x86_64 when states are rounded to 10 decimal places before hashing.”"
+ },
+ {
+  "repo": "holland202/veritas-holo",
+  "path": "claims/C006_holonomy_area.json",
+  "title": "veritas-holo C006, REPLICATED",
+  "field": "status",
+  "equals": "REPLICATED",
+  "claim": "holland202/veritas-holo records its claim C006 as REPLICATED: “For balanced step words with small step size, the holonomy of any noncommuting generator pair carries the path's signed area (held-out R2 > 0.99 from one linear readout); commuting generators carry none.”"
+ },
+ {
+  "repo": "holland202/veritas-holo",
+  "path": "claims/C007_trace_fingerprint.json",
+  "title": "veritas-holo C007, REPLICATED",
+  "field": "status",
+  "equals": "REPLICATED",
+  "claim": "holland202/veritas-holo records its claim C007 as REPLICATED: “A holonomy in SL(2,F_p)^R, with one block per resource, fingerprints concurrent histories: it is invariant under reordering of independent actions, sensitive to swaps of dependent ones, and mergeable from two fingerprints in time independent of log length.”"
+ },
+ {
+  "repo": "holland202/veritas-holo",
+  "path": "claims/C008_group_state.json",
+  "title": "veritas-holo C008, TESTED",
+  "field": "status",
+  "equals": "TESTED",
+  "claim": "holland202/veritas-holo records its claim C008 as TESTED: “On S5 state tracking, holonomy of operators that satisfy the group's relations is exact at L=40 and 160; commuting (diagonal) holonomy is capped by letter counts; noncommuting operators that satisfy no relations score at chance.”"
+ },
+ {
+  "repo": "holland202/veritas-holo",
+  "path": "claims/C009_sham_blind_to_group.json",
+  "title": "veritas-holo C009, REFUTED",
+  "field": "status",
+  "equals": "REFUTED",
+  "claim": "holland202/veritas-holo records its claim C009 as REFUTED: “A spectrum-matched sham of the S5 representation carries no state-tracking signal at L=40 (accuracy < 0.05).”"
+ },
+ {
+  "repo": "holland202/veritas-holo",
+  "path": "claims/C010_learned_state.json",
+  "title": "veritas-holo C010, TESTED",
+  "field": "status",
+  "equals": "TESTED",
+  "claim": "holland202/veritas-holo records its claim C010 as TESTED: “Gradient descent on 8x8 unitary operators, given only S5-labelled words of length <= 8 and no relations, learns operators that track S5 exactly on words of length 40 and 160 on 3 of 5 seeds, by building the group's relations into part of the space; the same training restricted to commuting operators stays at the letter-count ceiling.”"
+ },
+ {
+  "repo": "holland202/veritas-holo",
+  "path": "claims/C011_restart_diagnostic.json",
+  "title": "veritas-holo C011, TESTED",
+  "field": "status",
+  "equals": "TESTED",
+  "claim": "holland202/veritas-holo records its claim C011 as TESTED: “A relator score computed from the trained operators alone (before any test) separates successful from failed S5 training runs: on 40 fresh seeds, all 17 runs scoring >= 5 succeeded at L=160 and all 17 scoring <= 3 failed; accepting the first run scoring >= 5 in each group of 4 delivered a working model in 9 of 10 groups (blind choice: 2 of 10).”"
+ },
+ {
+  "repo": "holland202/veritas-holo",
+  "path": "claims/C012_heldout_composition.json",
+  "title": "veritas-holo C012, TESTED",
+  "field": "status",
+  "equals": "TESTED",
+  "claim": "holland202/veritas-holo records its claim C012 as TESTED: “Per-letter unitary operators trained on S5 words that never contain the ordered transitions (s1,s2) or (s3,s4) handle those transitions exactly: all 12 of 40 runs that learned the seen words scored 1.0 at L=160 on words full of the unseen transitions; a transition-memorising null that also learned the seen words (13 runs) stayed at chance (<= 0.0265) on them.”"
+ },
+ {
+  "repo": "holland202/veritas-holo",
+  "path": "claims/C013_drift_and_snapping.json",
+  "title": "veritas-holo C013, TESTED",
+  "field": "status",
+  "equals": "TESTED",
+  "claim": "holland202/veritas-holo records its claim C013 as TESTED: “For S5 in a generic complex basis, float64 rounding drift over 1e6 steps stays below 6.5e-10 (decoding perfect), while operator error of 1e-2 destroys decoding within 1e4 steps; snapping the running state to the nearest of the 120 valid states every step restores exact decoding to 1e5 steps, and snapping too rarely (every 10 steps at error 0.1) fails.”"
+ },
+ {
+  "repo": "holland202/veritas-holo",
+  "path": "claims/C014_blind_residual.json",
+  "title": "veritas-holo C014, REFUTED",
+  "field": "status",
+  "equals": "REFUTED",
+  "claim": "holland202/veritas-holo records its claim C014 as REFUTED: “A blind training-consistency residual (threshold 0.32) separates successful from failed S5 training runs: >= 95% of accepted runs succeed and <= 10% of rejected runs do.”"
+ },
+ {
+  "repo": "holland202/veritas-holo",
+  "path": "claims/C015_half_precision.json",
+  "title": "veritas-holo C015, TESTED",
+  "field": "status",
+  "equals": "TESTED",
+  "claim": "holland202/veritas-holo records its claim C015 as TESTED: “Learned S5 operators that succeed in float64 at L=160 keep accuracy 1.0 at L=10000 when operators and state are rounded to float16 after every step (22 of 22 runs).”"
+ },
+ {
+  "repo": "holland202/veritas-companion",
+  "path": "claims/C001_tier0_context_economy.json",
+  "title": "veritas-companion C001, REPLICATED",
+  "field": "status",
+  "equals": "REPLICATED",
+  "claim": "holland202/veritas-companion records its claim C001 as REPLICATED: “On a redundant synthetic plant log, the tier-0 companion (dedup, cache, deterministic lookup, escalation on conflict) cuts a local 1.5B model's tokens 13.9x and total wall time 21x, with accuracy no more than one question below the model alone and all plain lookups correct; guessing on conflicts and random pruning both lose accuracy.”"
+ },
+ {
+  "repo": "holland202/veritas-companion",
+  "path": "claims/C002_real_log_lookups.json",
+  "title": "veritas-companion C002, TESTED",
+  "field": "status",
+  "equals": "TESTED",
+  "claim": "holland202/veritas-companion records its claim C002 as TESTED: “On a real Android logcat capture, the tier-0 companion answered 5 of 8 key=value questions per window deterministically and correctly on every seed, making it more accurate than the 1.5B model alone on every seed with 2.67-2.86x fewer large-model tokens; exact dedup removed at most 8% of lines.”"
+ },
+ {
+  "repo": "holland202/veritas-companion",
+  "path": "claims/C004_model_sweep.json",
+  "title": "veritas-companion C004, REFUTED",
+  "field": "status",
+  "equals": "REFUTED",
+  "claim": "holland202/veritas-companion records its claim C004 as REFUTED: “The companion's C001 behaviour holds across the text models the operator's NVIDIA key lists (S0: at least 10 qualify and complete).”"
+ },
+ {
+  "repo": "holland202/sovereign-evolution",
+  "path": "LEDGER/manifests/SE-D3-001.json",
+  "title": "SE-D3-001, ADMITTED",
+  "field": "status",
+  "equals": "ADMITTED",
+  "claim": "holland202/sovereign-evolution records the run SE-D3-001 as ADMITTED, with the verdict “P1 CONFIRMED, P2 CONFIRMED, P3 CONSISTENT, P4 UNRUN”."
+ },
+ {
+  "repo": "holland202/sovereign-evolution",
+  "path": "LEDGER/manifests/SE-RSI-001.json",
+  "title": "SE-RSI-001, NOT ADMISSIBLE (VOID)",
+  "field": "status",
+  "equals": "NOT ADMISSIBLE (VOID)",
+  "claim": "holland202/sovereign-evolution records the run SE-RSI-001 as NOT ADMISSIBLE (VOID), with the verdict “P0b = FALSE”."
+ },
+ {
+  "repo": "holland202/sovereign-evolution",
+  "path": "LEDGER/manifests/SE-RT-001.json",
+  "title": "SE-RT-001, ADMITTED",
+  "field": "status",
+  "equals": "ADMITTED",
+  "claim": "holland202/sovereign-evolution records the run SE-RT-001 as ADMITTED, with the verdict “inversion CONFIRMED pre-fix, RESOLVED post-fix”."
+ },
+ {
+  "repo": "holland202/sentinel-hai-validation",
+  "path": "p0a_result.json",
+  "title": "SENTINEL on HAI, P0a not met",
+  "field": "breach_rate_heldout",
+  "equals": "0.042401513069623836",
+  "claim": "holland202/sentinel-hai-validation records a held-out breach rate of 0.042401513069623836 for SENTINEL on the HAI data set of an industrial control test bed. The registered interval was 0.05 to 0.2, so prediction P0a was not met."
+ },
+ {
+  "repo": "holland202/veritas-science",
+  "path": "research/azure24h-r1-20261011/summary.json",
+  "title": "Azure 24 hour run, preliminary",
+  "field": "status",
+  "equals": "PRELIMINARY_OPERATOR_OFFLINE_ACCOUNTING_MATCH",
+  "claim": "holland202/veritas-science records its 24 hour Azure run as PRELIMINARY_OPERATOR_OFFLINE_ACCOUNTING_MATCH. Its scope reads “Azure aarch64 local probes; not full-platform or independent security validation”."
+ }
+]
