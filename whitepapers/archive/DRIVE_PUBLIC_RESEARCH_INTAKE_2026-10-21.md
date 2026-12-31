@@ -28,6 +28,10 @@ Earlier Volumes I–III and framework whitepapers already exist in the public wh
 | XIV | Experimental validation | [XIV](2026_drive_historical_volume_XIV.md) | Proposed benchmarks, generators and reproducibility checks; particularly promising to source-review |
 | XV | Unified theory | [XV](2026_drive_historical_volume_XV.md) | Speculative synthesis; strong existence/proof claims remain **unverified**, not a recognized theory |
 
+> **Addition, 2026-12-30 ([RECHECK-005](../../docs/RECHECK-005_RESULTS.md), exploratory).** The twelve reference programs were run as they stand, and a part of the claims was held against small examples. **None of the programs should be used as it is.** XIV and XV stop with an error. The safety filter of VII hands back unsafe controls, the diagrams of IV are random numbers, and X rates a perfect state ORANGE. Seventeen claims are too strong or wrong as written, among them V 2.1 and 4.1, VI 2.2, IX 3.1, XI 3.1, XII 2.1 and 3.1, and XV 3.1. The archived files themselves are unchanged. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+>
+> **References, 2026-12-30 ([RECHECK-007](../../docs/RECHECK-007_RESULTS.md)).** Four of the works that the volumes list are cited wrongly: Ollivier in V, Kumaran and others in XI, Skadron and others and Hanhirova and others in XIII. The right entries are on that page.
+
 **Archival procedure:** Each public-project draft was read from Drive in full as text and screened before copying, with a clearly added archival warning. The filenames alone are not evidence that scientific or statistical work was done. Source version identity is now the Git blob of each committed archival copy, **not** a newly established independent SHA-256 identity for the private Drive original. The private source's Drive ID and private share URL are deliberately omitted from this public index. Dates attached to a file cannot establish original creation date or research priority.
 
 ## Privacy and security screening

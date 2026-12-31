@@ -226,6 +226,8 @@ No external experimental result was reproduced here.
 - **S5:** [Mutual information minimization enhances noise robustness and induces fault containment](https://www.frontiersin.org/journals/neuroscience/articles/10.3389/fnins.2026.1892212/full),
   Frontiers in Neuroscience 2026. Publisher abstract/results inspected. Its compartmentalized RNN
   intervention differs from the proposed fragment-redundancy statistic; neither has been reproduced here.
+  (Addition, 2026-12-30, [RECHECK-007](RECHECK-007_RESULTS.md): the network is not compartmentalized. It is
+  one RNN whose units are split into two groups by the training penalty.)
 - **S6:** Nogueira, Pattabiraman, Vieira and Campos, [Failure Independence in LLM-Generated Code](https://arxiv.org/pdf/2607.02808),
   arXiv preprint. PDF methods, results and limits inspected. Its public artifact redirect was
   attempted separately; access outcome is recorded in the source record. Its broad conclusions

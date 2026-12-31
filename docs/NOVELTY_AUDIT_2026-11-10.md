@@ -146,7 +146,10 @@ named problem with a decade of work — e.g.
 [Qi et al.-era analyses](https://web.cs.umass.edu/publication/docs/2015/UM-CS-2015-007.pdf),
 [patch-correctness prediction](https://arxiv.org/pdf/2107.13296), and
 [Petke et al. 2024 on the practical magnitude of patch overfitting](https://gpbib.cs.ucl.ac.uk/gp-html/Petke_2024_FSEIVR.html).
-"Passing the tests is not removing the defect" is this field's founding observation. **Verdict:
+"Passing the tests is not removing the defect" is this field's founding observation. (Addition,
+2026-12-30, [RECHECK-007](RECHECK-007_RESULTS.md): the first link is a report by Smith, Barr, Le Goues
+and Brun, 2015, not by Qi et al. And Petke et al. find that overfitting may be a smaller problem than
+thought: a median of 2 plausible patches for each bug.) **Verdict:
 note073's core framing is established prior art and the note should take the citations in as a
 dated addition; what may remain distinctive is applying its repair-validity protocol to
 *verification code* (the repair fixes the checker, not the checked) and note074's CST-001 causal

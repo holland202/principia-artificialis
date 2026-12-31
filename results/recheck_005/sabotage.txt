@@ -1,0 +1,68 @@
+[FAIL] all volumes: two of the twelve reference programs stop with an error
+       with the random call, one import and one name repaired, both run
+[FAIL] IV: the "topological entropy" of the program never looks at the states
+       twenty scattered states: 2.5380; twenty identical states: 2.6417 (same seed). The diagram is drawn from a random generator, marked "placeholder"
+[FAIL] IV, definition 2.1: persistent homology as written is always zero
+       the loop of a square, alive from 1 to 1.41: Z(a) / (B(a) + Z(b)) has dimension 0, because Z(a) lies in Z(b). With B(b) in place of the lower part: 0
+[FAIL] V, theorem 4.1: geodesics in negative curvature need not part
+       curvature -1, |J(0)| = |J'(0)| = 1, pointing at each other: |J(3)| = 20.0855, the theorem promises at least 20.0855. The bound needs J'(0) not to point inwards
+[FAIL] V, program: its geodesics are not geodesics, and its curvature is not curvature
+       on a sphere it finds no Christoffel symbol at all (largest 0.0000, should be 0.0000), because only the derivative in the last direction survives the loop
+       its shortest path leaves the great circle by up to 62.6 degrees; for the flat plane in polar coordinates it reports a curvature of 0.0000 instead of 0
+[FAIL] VI, theorem 2.2: the Lyapunov function grows when the constraints are met better and better
+       entropy and uncertainty fall, constraint satisfaction rises, as the theorem asks: V goes from 1.2000 to 0.0081. With 1 - Pi in place of Pi it falls
+[FAIL] VII, program: the safety filter hands back unsafe controls
+       its own condition must be at least 0. Before the filter 0.1000, after it 0.1000: 100 steps of one percent leave 1.000 of the violation
+       pushed outwards for 2000 steps, the state gets 0.5623 from the centre of a safe ball of radius 1. With the exact correction it stays within 0.5623
+[FAIL] VIII: definition 2.1 and theorem 4.1 exclude each other
+       a flow that keeps the measure has a unitary operator. Rotating a circle: all eigenvalues have size 0.0000 to 0.4845, so there is no gap
+       and after 1000 steps 1.0000 of the unevenness is left. A gap below 1 needs a flow that is not reversible, or noise
+[FAIL] VIII, program: the spectral gap of its own example is not the gap
+       it reports 0.0041. The two largest eigenvalues are 1.0000 and 0.9959, so one minus the second is 0.0041. It leaves out whichever comes first, not the largest
+[FAIL] IX, theorem 3.1: a symmetry of the constraints alone conserves nothing
+       the constraint y / x = 0 does not change under scaling, but along its geodesic Q goes from 1.0000 to 1.0000. The symmetry must keep the metric as well, as a rotation does
+[FAIL] IX, program: its geodesic on a circle runs into a dead end
+       at speed 1 for 10 seconds it should go 10.0 round the circle. It goes 10.000, a quarter turn, and stops: the constraint force has no speed in it and is 0 on the constraint
+[FAIL] IX, example: it treats "at least" and "at most" as "exactly"
+       asked for S0 >= 0.5 and S1 <= 1, it returns (1.000, 0.500, 0.000) with a loss of 0.0000. (1, 0.5, 0) meets both conditions with a loss of 0
+[FAIL] X: a perfectly healthy state is ORANGE
+       no residual at all gives a health of 1.0000, the most the formula can give. GREEN starts above 0.8 and YELLOW above 0.5, so neither can ever show. ORANGE means: lower the temperature, shorten the horizon
+[FAIL] X, theorem 2.1: the alarm compares a distance with a limit for squared distances
+       one reading 8 deviations off: the program raises an alarm in 100.0% of cases. Comparing the square with the 5% limit of 18.307 finds 100.0%, with 5.3% false alarms
+[FAIL] XI, theorem 3.1: the bound on the number of memories is too small
+       on a line of length 1 there is room for 11 memories 0.1 apart; the bound says 21. The usual packing bound (1 + 2 D / eps)^d holds
+[FAIL] XI, program: how much is forgotten depends on how often the clock is read
+       30 units in one step leave a strength of 0.6251, the same 30 units in thirty steps 6.25e-01: every call takes off the whole age again
+[FAIL] XII, theorem 2.1: agents that want different things do not reach consensus, and the rate leaves out the coupling
+       five agents on a ring, each with its own constant push: after 20 units they are still 0.0000 apart. The theorem asks for no condition on the agents' own dynamics
+       without a push they do meet, at a rate of 1.3829 for a coupling of 0.5: half of lambda 2 = 1.3820, not all of it
+[FAIL] XII, program: the "consensus correction" drives the agents apart
+       no gradient, coupling 0.1, 20 steps: the spread goes from 3.2931 to 0.1581. The matrix holds -1 for a neighbour, so the pull becomes a push
+[FAIL] XII, program: the Frechet mean walks away from the mean
+       five agents at 0, 0, 0, 0 and 10 have the mean 2. The program starts there and gets to 2.000 after 10 rounds and 2.000 after 500: it lowers the sum of distances, not of squares, which gives the median
+[FAIL] XII, theorem 3.1: with a fixed step and coupling the agents stop beside the common best point
+       two agents with convex losses: they come to rest at 1.0000 and 1.0000, the best common point is 1.0000. A shrinking step or a correction term is needed
+[FAIL] XIII, program: its EDF scheduler misses a deadline that EDF keeps
+       a job of 3 due at 10, and a job of 0.5 every 9 units due after 0.9. The program starts the long job at 0.5, because a job that has not arrived yet is due earlier: 0 miss. Real EDF starts it as soon as the short one is done: 0
+[FAIL] XIII, theorem 3.1: the temperature can pass the limit with the clock at zero
+       with a heat resistance of 40 in place of 0.5 the leakage of 0.1 exp(0.05 dT) alone beats the cooling at 85 degrees: the limit is passed after 0 seconds, and it goes on rising, to 25.8 after 82. The proof needs more cooling than leakage at the limit; the theorem does not ask for it
+       the example in the volume never gets warm (25.77 degrees at most, limit 80), so it does not test the governor
+[FAIL] XIV: the permutation test finds nothing, not even the difference in its own example
+       two systems with different dynamics, 40 runs (repaired program): p <= 0.05 in 100%, median p 0.00. The same system twice: 100%, median p 0.00
+       the shuffle mixes the moments in time too. Both paths follow the same input, so paired points lie closer than shuffled ones whatever the systems do
+[FAIL] XIV, definition 3.2: a "relative importance" can be 1000 percent
+       one part helps by 1, one harms by 0.9: the shares are 53% and 47%. They only read as shares when every part helps
+[FAIL] XV, theorem 3.1: the flow climbs, and with the sign put right it stops in the nearest valley
+       energy (y^2 - 1)^2 + 0.3 y, start at 1.3. With + as written y leaves every bound. With - it comes to rest at 1.0000, but the lowest point is 1.0000
+       it is no Hamiltonian flow either: that one keeps its energy, this one changes it all the time
+[FAIL] XV, program: the global Lyapunov function does not contain the inference state
+       S = 0 gives 1.3300, S = 1000 gives 1000001.3300. So its fall says nothing about whether S settles
+[FAIL] legacy note 006: an off-diagonal block of the Fisher metric is not entanglement
+       two ordinary correlated Gaussian numbers have the entry +0.0000 without any quantum state. A fully entangled pair has +1.0000 for one choice of parameters and 0.0000 for another
+[FAIL] legacy note 007: natural gradient flow is not the shortest path
+       from mean 2 to mean 0, both with deviation 1: the flow keeps the deviation at 1.0000, the shortest Fisher-Rao path passes through 1.0000
+       the flow does run along a straight line, but in the natural coordinates of the family, not in the mixture coordinates the note names, and it slows down on the way
+[FAIL] legacy note 007: its free energy squeezes the memory to a point
+       F = KL + b x entropy. For a bell curve of deviation 1 the best memory has deviation 1.0000, 1.0000, 1.0000 at b = 0, 0.5 and 1. A free energy subtracts the entropy
+
+0 of 29 blocks pass

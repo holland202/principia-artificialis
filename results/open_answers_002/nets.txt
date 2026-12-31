@@ -1,0 +1,20 @@
+note 039 D5: 40 seeds per arm; accuracy plain 0.9966, dropout 0.4 0.9967, weight decay 0.001 0.9958, weight decay 0.003 0.9949, weight decay 0.01 0.9928
+  redundancy in fragments of 5 units, same order: 0.9480 0.9645 0.9596 0.9652 0.9489
+    less plain: dropout +0.0164 [+0.0096, +0.0233]; weight decay +0.0115 [+0.0054, +0.0176], +0.0172 [+0.0096, +0.0247], +0.0008 [-0.0072, +0.0088]
+  redundancy in fragments of 2 units, same order: 0.7554 0.8346 0.8227 0.9122 0.9423
+    less plain: dropout +0.0792 [+0.0571, +0.1013]; weight decay +0.0673 [+0.0503, +0.0844], +0.1568 [+0.1358, +0.1778], +0.1869 [+0.1621, +0.2118]
+  => 039 D5, dropout raises the redundancy: HELD
+  => 039 D5, weight decay raises it by less than half as much, at every strength: REFUTED
+
+note 045 U4: 60 networks with 60 examples each, 4 of them wrongly labelled; one wrong label is learned, then forgotten by gradient ascent
+  wrong labels learned: sparse 0.79, plain 1.00, dropout 0.60; 57 networks learned at least one
+  steps to forget it 1 to 782; correlation with the redundancy of the task +0.255, with how sure the network was of that example +0.951; accuracy on fresh cases 0.893 before, 0.904 after
+  the redundancy of the task inside one way of training: sparse -0.14 (of 19) plain +0.06 (of 20) dropout -0.04 (of 18)
+  => 045 U4, redundancy of the task tells how hard one example is to forget (at least +0.4): REFUTED
+
+note 045 U6: 120 networks that answer two questions; the first is forgotten (accuracy under 0.6), the second should stay. Accuracy at the start at least 0.990
+  accuracy lost on the second: sparse 0.019 (redundancy 0.67, steps 289), plain 0.030 (redundancy 0.90, steps 314), dropout 0.032 (redundancy 0.93, steps 312)
+  correlation of that loss with the redundancy of the forgotten answer +0.226, inside one way of training -0.08 -0.01 -0.24; with the steps taken +0.333; with how far both answers share units +0.279
+  => 045 U6, forgetting the more redundant knowledge breaks more of the rest (at least +0.4): REFUTED
+
+4 of 4 outcomes as recorded

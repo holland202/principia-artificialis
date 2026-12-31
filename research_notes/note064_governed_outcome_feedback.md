@@ -225,6 +225,8 @@ with the estate's existing idea of independent corroboration (EL-007 counts inde
   post-drift randomized slice makes B3 reject the harmful change in ≥ 90% of seeds.
 - **D3 (unrun).** Real data: a Sovereign Veritas decision/outcome export with genuine outcomes.
 
+> **Addition, 2026-12-29 ([OPEN-ANSWERS-001](../docs/OPEN-ANSWERS-001_RESULTS.md), exploratory).** D2 was tried on 100 new seeds and **held**: 100 fresh cases after the drift stop 99 of 99 harmful changes. The bar can hardly fail, though. The probe asks for proof of a gain, so 5 cases stop all 99 too. The price shows without a drift: 100 cases also block 20 of 99 good changes, 200 cases block none. A registration needs a bar for both sides. D3 is unrun. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ---
 *Checklist before PR: [x] status label honest  [x] claims registered & numbered  [x] refuted claims kept
 (P5)  [x] numbers match code output (pasted; pinned by digest)  [x] at least one open prediction (D1–D3)

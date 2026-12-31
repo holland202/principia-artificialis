@@ -52,6 +52,8 @@ where the first term measures uncertainty, the second measures purity, and the t
 
 **Interpretation**: $\|\mathcal{K}\|$ measures internal reasoning coherence. Small norm → highly organized thought. Large norm → fragmented reasoning.
 
+> **Addition, 2026-12-29 ([RECHECK-004](../docs/RECHECK-004_RESULTS.md)).** The norm does not order states this way. For the first two terms it is 0.1273 when one of two hypotheses is 90% sure, and 0.0316 when 1000 hypotheses are equally likely, so the most divided state counts as organized. The trace of $\rho - \rho^2$ does what the text wants: 0.1800 and 0.9990. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 This operator is proposed here as a new mathematical construct.
 
 ### Entanglement of Concepts

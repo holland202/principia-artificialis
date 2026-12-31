@@ -55,6 +55,8 @@ $$ \mathcal{K} = \rho - \rho^2 + \lambda \nabla^2_{\mathcal{M}} \rho $$
 ### Synthetic Knowledge Potential
 $$ \boxed{\Psi = \alpha H + \beta C + \gamma \|T\| + \delta \|\mathcal{C}\|} $$
 
+> **Addition, 2026-12-29 ([RECHECK-004](../docs/RECHECK-004_RESULTS.md)).** Three of these operators need care. In $T_{ij}$ the first and the last term are the same matrix up to sign for a probability distribution, if $\nabla$ is the ordinary derivative in its own coordinates. $\mathcal{C}$ with $\lambda = -1$ is the Bakry-Émery-Ricci tensor of 1985. The norm of $\mathcal{K}$ rates 1000 equally likely hypotheses as more organized than one that is 90% sure; its trace does not. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ---
 
 ## Part IV — Algorithms & Experimental Program

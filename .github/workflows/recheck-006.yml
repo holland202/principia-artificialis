@@ -1,0 +1,30 @@
+name: RECHECK-006
+# docs/RECHECK-006_RESULTS.md: what the pictures in figures/ and the programs in simulations/ show
+on:
+  pull_request:
+    paths: ['figures/**', 'simulations/**', 'scripts/generate_*.py', 'README.md', 'results/reference_outputs/note040.txt', 'experiments/recheck_006/**', 'results/recheck_006/**', '.github/workflows/recheck-006.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: pip install numpy scipy matplotlib pillow
+      - name: the pictures still show what the results page says
+        run: |
+          python experiments/recheck_006/recheck.py > run.txt
+          tail -n 1 run.txt
+          diff -u results/recheck_006/run.txt run.txt || echo "::warning::same verdicts, other digits than the stored output"
+      - name: with planted faults every block must fail, with nothing on stderr
+        run: |
+          rc=0
+          python experiments/recheck_006/recheck.py --sabotage > sabotage.txt 2> err.txt || rc=$?
+          tail -n 1 sabotage.txt
+          test "$rc" -eq 1
+          test ! -s err.txt
+          grep -q '^0 of 17 blocks pass$' sabotage.txt

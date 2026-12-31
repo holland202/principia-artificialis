@@ -123,6 +123,8 @@ if __name__ == "__main__":
 - Chain-of-thought traces are much shorter than the genomes/documents NCD is usually applied to -- does NCD's approximation quality hold up at this length, or does compressor overhead dominate the signal?
 - If NCD turns out to correlate strongly with Note #003's Fisher Information trace or #006's tensor-train critical rank, is that evidence they're measuring a shared underlying quantity, or just evidence that "text length and repetitiveness" is a confound behind all of them?
 
+> **Addition, 2026-12-29 ([OPEN-ANSWERS-002](../docs/OPEN-ANSWERS-002_RESULTS.md), exploratory).** The experiment above was run on 656 stored answers of one small model (FER-002). Difficulty is the number of calculations in the published solution. **Answers of like difficulty are closer** (p = 0.0005), also with length held fixed (p = 0.0005). The distance puts a hard and an easy answer in the right order in 0.861 of pairs, and in 0.857 on problems it had not seen. The best of five geometric measures on the same answers reaches 0.713 and 0.776, so here the cheap measure wins. It does not win for wrong against right (0.666 and 0.632, geometry 0.729 and 0.658). Most of the signal is plain: counting the numbers in an answer gives 0.793 and 0.835. The compressor hardly matters (zlib 0.857, bz2 0.852, lzma 0.846). *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ---
 *Number collision: #038 is also claimed by [[note038_free_physics_principle]]. Displayed, not resolved.*
 

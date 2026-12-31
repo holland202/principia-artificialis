@@ -69,6 +69,8 @@ increasable at training time with zero inference-cost overhead.
 
 ![the redundancy dividend](../figures/note040_dividend.png)
 
+> **Addition, 2026-12-30 ([RECHECK-006](../docs/RECHECK-006_RESULTS.md)).** The picture is older than the correction above and still shows +0.71, +0.40 and +0.56. The program prints +0.78, +0.36 and +0.43. No verdict differs. The script that drew the picture is not in this repository, so it was not drawn again.
+
 ## Honest prior art
 Fault-tolerant neural networks are an old field (1990s fault-injection
 studies; dropout-robustness folklore; TMR for inference). What I have
@@ -88,6 +90,8 @@ that scoop any component are invited by issue — that improves the note.
 - **R7** A "redundancy regularizer" (explicitly maximizing fragment MI
   during training) beats dropout at matched accuracy for knockout
   hardness — physics-selected, not noise-selected, proliferation.
+
+> **Addition, 2026-12-29 ([OPEN-ANSWERS-001](../docs/OPEN-ANSWERS-001_RESULTS.md), exploratory).** **R4 with 60 networks:** redundancy reaches +0.767 for sign flips. Drawn 12 at a time, as in this note, the same networks fall under +0.7 in 25.6% of draws, so the small sample alone can produce the refutation above, without a "lying observer". **R5 held** (+0.725), but measuring redundancy under flips is no better than plain redundancy. Inside one way of training both say little (+0.06 to +0.47). **R7 held as written and falls in a fair test:** a term that makes random fragments name the answer survives more lost units than dropout at 0.4 (+0.0162 [+0.0074, +0.0251]). Dropout at 0.85, tuned on the same seeds as the term, survives more still (−0.0162 [−0.0236, −0.0089] for the term). R6 is unrun. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
 
 *Reference code: `scripts/note040_reference.py` — 12 models trained,
 measured, and fault-injected; prints every number above including the

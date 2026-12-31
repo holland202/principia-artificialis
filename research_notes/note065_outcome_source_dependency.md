@@ -269,6 +269,8 @@ enforce (a witnessed commitment), rather than the one it cannot (gold integrity)
 - **D3 (unrun).** Applying R3c to Sovereign Veritas evidence (not learning outcomes): randomly audit
   committed packages against an independent measurement, as in V12/V13's position cross-check.
 
+> **Addition, 2026-12-29 ([OPEN-ANSWERS-001](../docs/OPEN-ANSWERS-001_RESULTS.md), exploratory).** **D1 held, and could not come out otherwise:** a source that may revise everything is the R3v arm (91 harmful batches of 100 on new seeds, against 0 for R3c). The open question was how much witness is enough. With 10%, 20% and 50% of the reports witnessed, 58, 31 and 2 batches still end in harm, and with 50% on 400 more seeds, 18 do. **D2 held:** with honest sources wrong in 2%, 20% and 35%, Dawid-Skene labels 2.38% wrong, majority 7.76%. When two sources share a hidden fault it is the worse one (11.60% against 10.63%), because it trusts the two that agree. D3 is unrun. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ---
 *Checklist before PR: [x] status label honest  [x] claims registered & numbered  [x] refuted claims kept
 (Q2)  [x] numbers match code output (pasted; pinned by digest)  [x] at least one open prediction (D1–D3)

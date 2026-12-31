@@ -1,0 +1,24 @@
+note 039 D4: 100 networks, each with its own few examples
+  24 examples: fresh accuracy 0.918 (own 1.000); task redundancy with fresh accuracy +0.679; distractor redundancy with the gap -0.042; share of the weights on the task input with fresh accuracy +0.323
+  => 039 D4, first half: task redundancy goes with generalization (at least +0.4): HELD
+  => 039 D4, second half: distractor redundancy goes with memorization (at least +0.4): REFUTED
+  100 examples: fresh accuracy 0.977 (own 1.000); task redundancy with fresh accuracy +0.294; distractor redundancy with the gap +0.111; share of the weights on the task input with fresh accuracy +0.161
+
+notes 040 and 045: 60 networks, 20 each sparse, plain, dropout; accuracy at least 0.992
+  redundancy sparse 0.69, plain 0.95, dropout 0.96; tolerance of lost units 0.62, 0.85, 0.86; of flipped signs 0.11, 0.24, 0.26
+  with sign-flip tolerance: redundancy +0.767, redundancy measured under 20% flips +0.725; with lost units: redundancy +0.855
+  inside one way of training (sparse, plain, dropout), sign flips: redundancy +0.12 +0.47 +0.36, under flips +0.06 +0.41 +0.14
+  => 040 R5, redundancy under flips reaches +0.7 for sign flips: HELD
+  040 R4: with 4 networks per way of training, as in the note, the correlation falls under +0.7 in 25.6% of draws for sign flips and 0.0% for lost units
+  045: steps to forget 232 to 388; correlation with redundancy +0.587, mean size of the output +0.553, effective number of units +0.504, accuracy +0.473
+  inside one way of training: redundancy +0.45 +0.21 -0.00, mean size of the output -0.02 +0.24 -0.07
+  lost units: redundancy +0.855, effective number of units +0.791
+  => 045 U1 again, redundancy reaches +0.7 for steps to forget: REFUTED
+
+note 040 R7: tolerance of lost units on the 10 tuning seeds: fragment term 0.3: 0.885, 1: 0.880, 3: 0.900, 10: 0.890; dropout 0.2: 0.860, 0.4: 0.870, 0.6: 0.880, 0.75: 0.890, 0.85: 0.900
+  40 other seeds, tolerance and accuracy: plain 0.845 0.9969, fragment term 3 0.884 0.9948, dropout 0.4 0.868 0.9967, dropout 0.85 0.900 0.9960
+  fragment term less dropout 0.4: +0.0162 [+0.0074, +0.0251]; less dropout 0.85: -0.0162 [-0.0236, -0.0089], accuracy -0.0012 [-0.0021, -0.0003]
+  => 040 R7 as written, the term beats the note's dropout of 0.4: HELD
+  => 040 R7 fairly, the term beats a dropout that was tuned as well: REFUTED
+
+6 of 6 outcomes as recorded

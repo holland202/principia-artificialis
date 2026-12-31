@@ -1,0 +1,9 @@
+note 088: 100 of 580 decisions put under a second, built policy B
+  nothing cut: exit 0; under B: 100 RECONSTRUCTED; others: 480 RECONSTRUCTED  => not noticed
+  B's line cut off: exit 1; under B: 100 TAMPERED; others: 480 RECONSTRUCTED  => noticed
+  B's line cut off, A's line written again in its place: exit 1; under B: 100 TAMPERED; others: 480 RECONSTRUCTED  => noticed
+  B's line and its 100 decisions cut off: exit 0; under B: none left; others: 480 RECONSTRUCTED  => not noticed
+  B's line cut off and the 100 decisions rewritten as if A had ruled: exit 0; under B: 100 RECONSTRUCTED; others: 480 RECONSTRUCTED  => not noticed
+  B's line cut off, an examiner that asks only for today's rule: exit 0; under B: 100 RECONSTRUCTED; others: 480 RECONSTRUCTED  => not noticed
+
+6 of 6 outcomes as recorded

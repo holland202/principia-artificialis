@@ -1,0 +1,27 @@
+name: RECHECK-007
+# docs/RECHECK-007_RESULTS.md: papers cited in our texts, against what was looked up on 2026-12-30. No network.
+on:
+  pull_request:
+    paths: ['experiments/recheck_007/**', 'results/recheck_007/**', '.github/workflows/recheck-007.yml', 'research_notes/note042_ricci_curvature_collapse.md', 'whitepapers/archive/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - name: our words still stand in the files and fit the papers
+        run: |
+          python experiments/recheck_007/refs.py > run.txt
+          diff -u results/recheck_007/run.txt run.txt
+      - name: with the papers swapped every row must show a problem, with nothing on stderr
+        run: |
+          rc=0
+          python experiments/recheck_007/refs.py --sabotage > sabotage.txt 2> err.txt || rc=$?
+          test "$rc" -eq 1
+          test ! -s err.txt
+          grep -q '; 85 with a problem$' sabotage.txt

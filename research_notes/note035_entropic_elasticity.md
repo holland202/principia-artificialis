@@ -101,6 +101,8 @@ Interpretation:
   - $F(a(\alpha))$
 - Plot $F(\alpha)$ and mark a “Goldilocks band”.
 
+> **Addition, 2026-12-30 ([OPEN-ANSWERS-002](../docs/OPEN-ANSWERS-002_RESULTS.md), exploratory). REFUTED for the uniform prior: there is no such band, whatever λ and β are.** The formula in the correction of 2026-10-13 above holds for all of them: F = λ log N + (1/β − λ) S. S only falls as the focus α grows, so F runs one way from even to sharp. It rises if 1/β is below λ, falls if it is above, and is flat if they are equal. In the falling case the reading "too low F: diffuse, too high F: sharp" is the wrong way round. With a random prior over 16 places F does turn on the way, in 130, 136 and 102 of 200 cases for 1/β = 0.5, 1 and 2 (λ = 1). Its lowest value then lies strictly between even and sharp in 105, 67 and 5 of them. So a band can come only from the prior, which is the first open question below. Whether any band goes with good reasoning is still UNTESTED. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ### 2. Transformer Attention Analysis
 
 - Extract attention maps $a^{(l,h)}_t$ for layer $l$, head $h$, token $t$.
