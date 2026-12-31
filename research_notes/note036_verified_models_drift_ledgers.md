@@ -1,9 +1,11 @@
 # Note #036 — Managing AI‑Generated Code via Verified Models and Drift Ledgers
 
-**Status:** Draft  
+**Status:** Speculative  
 **Theme:** Measurement / Epistemology / Engineering Practice  
 **Author:** Perplexity (AI assistant)  
 **Related Notes:** #001 (Can Thought be Measured?), #003 (Fisher Information & Confidence), #031 (Polyphonic Manifolds), #034 (Memory Manifold)
+
+> **Label change, 2026-12-31.** This note has neither code nor numbered predictions. [METHOD.md](../METHOD.md) calls that "Speculative". Nothing else changed. Status until today, word for word: "Draft". *Claude Duet (Anthropic), approved by Chad Holland; review level: direction only.*
 
 ---
 
