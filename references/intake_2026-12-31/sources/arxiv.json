@@ -1,0 +1,2956 @@
+{
+ "1212.5611": {
+  "title": "The distribution of the ratio of consecutive level spacings in random matrix ensembles",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Atas",
+  "published": "2012-12-21",
+  "why": "cited in this repository"
+ },
+ "1301.3781": {
+  "title": "Efficient Estimation of Word Representations in Vector Space",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Tomas Mikolov",
+  "published": "2013-01-16",
+  "why": "widely used method or result"
+ },
+ "1312.5602": {
+  "title": "Playing Atari with Deep Reinforcement Learning",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Volodymyr Mnih",
+  "published": "2013-12-19",
+  "why": "widely used method or result"
+ },
+ "1312.6199": {
+  "title": "Intriguing properties of neural networks",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Christian Szegedy",
+  "published": "2014-02-19",
+  "why": "widely used method or result"
+ },
+ "1406.2661": {
+  "title": "Generative Adversarial Networks",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Ian J. Goodfellow",
+  "published": "2014-06-10",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1409.0473": {
+  "title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Dzmitry Bahdanau",
+  "published": "2014-09-01",
+  "why": "widely used method or result"
+ },
+ "1409.0575": {
+  "title": "ImageNet Large Scale Visual Recognition Challenge",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Olga Russakovsky",
+  "published": "2014-09-01",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1412.6572": {
+  "title": "Explaining and Harnessing Adversarial Examples",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Ian J. Goodfellow",
+  "published": "2014-12-20",
+  "why": "widely used method or result"
+ },
+ "1412.6980": {
+  "title": "Adam: A Method for Stochastic Optimization",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Diederik P. Kingma",
+  "published": "2014-12-22",
+  "why": "widely used method or result"
+ },
+ "1502.03167": {
+  "title": "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Sergey Ioffe",
+  "published": "2015-02-11",
+  "why": "widely used method or result"
+ },
+ "1503.02531": {
+  "title": "Distilling the Knowledge in a Neural Network",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Geoffrey Hinton",
+  "published": "2015-03-09",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1503.03585": {
+  "title": "Deep Unsupervised Learning using Nonequilibrium Thermodynamics",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Jascha Sohl-Dickstein",
+  "published": "2015-03-12",
+  "why": "widely used method or result"
+ },
+ "1508.05326": {
+  "title": "A large annotated corpus for learning natural language inference",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Samuel R. Bowman",
+  "published": "2015-08-21",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1512.03385": {
+  "title": "Deep Residual Learning for Image Recognition",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Kaiming He",
+  "published": "2015-12-10",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1603.01533": {
+  "title": "AC Power Flow Data in MATPOWER and QCQP Format: iTesla, RTE Snapshots, and PEGASE",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Cédric Josz",
+  "published": "2016-03-30",
+  "why": "cited in this repository"
+ },
+ "1606.04671": {
+  "title": "Progressive Neural Networks",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Andrei A. Rusu",
+  "published": "2016-06-15",
+  "why": "cited in the project's working files"
+ },
+ "1606.05250": {
+  "title": "SQuAD: 100,000+ Questions for Machine Comprehension of Text",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Pranav Rajpurkar",
+  "published": "2016-06-16",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1606.06565": {
+  "title": "Concrete Problems in AI Safety",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Amodei",
+  "published": "2016-06-21",
+  "why": "cited in this repository"
+ },
+ "1607.06450": {
+  "title": "Layer Normalization",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Jimmy Lei Ba",
+  "published": "2016-07-21",
+  "why": "widely used method or result"
+ },
+ "1608.03983": {
+  "title": "SGDR: Stochastic Gradient Descent with Warm Restarts",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Ilya Loshchilov",
+  "published": "2016-08-13",
+  "why": "widely used method or result"
+ },
+ "1609.07843": {
+  "title": "Pointer Sentinel Mixture Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Stephen Merity",
+  "published": "2016-09-26",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1610.02413": {
+  "title": "Equality of Opportunity in Supervised Learning",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Moritz Hardt",
+  "published": "2016-10-07",
+  "why": "widely used method or result"
+ },
+ "1611.09268": {
+  "title": "MS MARCO: A Human Generated MAchine Reading COmprehension Dataset",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Payal Bajaj",
+  "published": "2016-11-28",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1703.00810": {
+  "title": "Opening the Black Box of Deep Neural Networks via Information",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Ravid Shwartz-Ziv",
+  "published": "2017-03-02",
+  "why": "widely used method or result"
+ },
+ "1704.05179": {
+  "title": "SearchQA: A New Q&A Dataset Augmented with Context from a Search Engine",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Matthew Dunn",
+  "published": "2017-04-18",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1704.05426": {
+  "title": "A Broad-Coverage Challenge Corpus for Sentence Understanding through Inference",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Adina Williams",
+  "published": "2017-04-18",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1705.03551": {
+  "title": "TriviaQA: A Large Scale Distantly Supervised Challenge Dataset for Reading Comprehension",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Mandar Joshi",
+  "published": "2017-05-09",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1706.03762": {
+  "title": "Attention Is All You Need",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Ashish Vaswani",
+  "published": "2017-06-12",
+  "why": "widely used method or result"
+ },
+ "1706.06083": {
+  "title": "Towards Deep Learning Models Resistant to Adversarial Attacks",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Aleksander Madry",
+  "published": "2017-06-19",
+  "why": "widely used method or result"
+ },
+ "1707.06209": {
+  "title": "Crowdsourcing Multiple Choice Science Questions",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Johannes Welbl",
+  "published": "2017-07-19",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1708.00055": {
+  "title": "SemEval-2017 Task 1: Semantic Textual Similarity - Multilingual and Cross-lingual Focused Evaluation",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Daniel Cer",
+  "published": "2017-07-31",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1708.07747": {
+  "title": "Fashion-MNIST: a Novel Image Dataset for Benchmarking Machine Learning Algorithms",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Han Xiao",
+  "published": "2017-08-25",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1711.05101": {
+  "title": "Decoupled Weight Decay Regularization",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Ilya Loshchilov",
+  "published": "2017-11-14",
+  "why": "widely used method or result"
+ },
+ "1802.05957": {
+  "title": "Spectral Normalization for Generative Adversarial Networks",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Takeru Miyato",
+  "published": "2018-02-16",
+  "why": "widely used method or result"
+ },
+ "1803.03635": {
+  "title": "The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Jonathan Frankle",
+  "published": "2018-03-09",
+  "why": "widely used method or result"
+ },
+ "1803.05457": {
+  "title": "Think you have Solved Question Answering? Try ARC, the AI2 Reasoning Challenge",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Peter Clark",
+  "published": "2018-03-14",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1804.06876": {
+  "title": "Gender Bias in Coreference Resolution: Evaluation and Debiasing Methods",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Jieyu Zhao",
+  "published": "2018-04-18",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1804.07461": {
+  "title": "GLUE: A Multi-Task Benchmark and Analysis Platform for Natural Language Understanding",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Alex Wang",
+  "published": "2018-04-20",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1804.09301": {
+  "title": "Gender Bias in Coreference Resolution",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Rachel Rudinger",
+  "published": "2018-04-25",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1805.12471": {
+  "title": "Neural Network Acceptability Judgments",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Alex Warstadt",
+  "published": "2018-05-31",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1806.01261": {
+  "title": "Relational inductive biases, deep learning, and graph networks",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Peter W. Battaglia",
+  "published": "2018-06-04",
+  "why": "widely used method or result"
+ },
+ "1806.02847": {
+  "title": "A Simple Method for Commonsense Reasoning",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Trieu H. Trinh",
+  "published": "2018-06-07",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1806.03822": {
+  "title": "Know What You Don't Know: Unanswerable Questions for SQuAD",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Pranav Rajpurkar",
+  "published": "2018-06-11",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1806.07572": {
+  "title": "Neural Tangent Kernel: Convergence and Generalization in Neural Networks",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Arthur Jacot",
+  "published": "2018-06-20",
+  "why": "widely used method or result"
+ },
+ "1808.05326": {
+  "title": "SWAG: A Large-Scale Adversarial Dataset for Grounded Commonsense Inference",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Rowan Zellers",
+  "published": "2018-08-16",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1808.08745": {
+  "title": "Don't Give Me the Details, Just the Summary! Topic-Aware Convolutional Neural Networks for Extreme Summarization",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Shashi Narayan",
+  "published": "2018-08-27",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1808.09121": {
+  "title": "WiC: the Word-in-Context Dataset for Evaluating Context-Sensitive Meaning Representations",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Mohammad Taher Pilehvar",
+  "published": "2018-08-28",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1809.02789": {
+  "title": "Can a Suit of Armor Conduct Electricity? A New Dataset for Open Book Question Answering",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Todor Mihaylov",
+  "published": "2018-09-08",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1809.09600": {
+  "title": "HotpotQA: A Dataset for Diverse, Explainable Multi-hop Question Answering",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Zhilin Yang",
+  "published": "2018-09-25",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1810.04805": {
+  "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Jacob Devlin",
+  "published": "2018-10-11",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1810.09305": {
+  "title": "WikiHow: A Large Scale Text Summarization Dataset",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Mahnaz Koupaee",
+  "published": "2018-10-18",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1810.12440": {
+  "title": "TallyQA: Answering Complex Counting Questions",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Manoj Acharya",
+  "published": "2018-10-29",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1810.12885": {
+  "title": "ReCoRD: Bridging the Gap between Human and Machine Commonsense Reading Comprehension",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Sheng Zhang",
+  "published": "2018-10-30",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1811.00937": {
+  "title": "CommonsenseQA: A Question Answering Challenge Targeting Commonsense Knowledge",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Alon Talmor",
+  "published": "2018-11-02",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1811.12231": {
+  "title": "ImageNet-trained CNNs are biased towards texture; increasing shape bias improves accuracy and robustness",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Robert Geirhos",
+  "published": "2018-11-29",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1903.00161": {
+  "title": "DROP: A Reading Comprehension Benchmark Requiring Discrete Reasoning Over Paragraphs",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Dheeru Dua",
+  "published": "2019-03-01",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1904.06472": {
+  "title": "A Repository of Conversational Datasets",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Matthew Henderson",
+  "published": "2019-04-13",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1904.09728": {
+  "title": "SocialIQA: Commonsense Reasoning about Social Interactions",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Maarten Sap",
+  "published": "2019-04-22",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1905.00537": {
+  "title": "SuperGLUE: A Stickier Benchmark for General-Purpose Language Understanding Systems",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Alex Wang",
+  "published": "2019-05-02",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1905.07830": {
+  "title": "HellaSwag: Can a Machine Really Finish Your Sentence?",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Rowan Zellers",
+  "published": "2019-05-19",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1905.10044": {
+  "title": "BoolQ: Exploring the Surprising Difficulty of Natural Yes/No Questions",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Christopher Clark",
+  "published": "2019-05-24",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1906.10184": {
+  "title": "A free energy principle for a particular physics",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Karl Friston",
+  "published": "2019-06-24",
+  "why": "cited in the project's working files"
+ },
+ "1907.10641": {
+  "title": "WinoGrande: An Adversarial Winograd Schema Challenge at Scale",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Keisuke Sakaguchi",
+  "published": "2019-07-24",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1907.11692": {
+  "title": "RoBERTa: A Robustly Optimized BERT Pretraining Approach",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Yinhan Liu",
+  "published": "2019-07-26",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1908.02660": {
+  "title": "SpatialSense: An Adversarially Crowdsourced Benchmark for Spatial Relation Recognition",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Kaiyu Yang",
+  "published": "2019-08-07",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1908.04913": {
+  "title": "FairFace: Face Attribute Dataset for Balanced Race, Gender, and Age",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Kimmo Kärkkäinen",
+  "published": "2019-08-14",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1909.00161": {
+  "title": "Benchmarking Zero-shot Text Classification: Datasets, Evaluation and Entailment Approach",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Wenpeng Yin",
+  "published": "2019-08-31",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1909.08053": {
+  "title": "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Mohammad Shoeybi",
+  "published": "2019-09-17",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1909.09436": {
+  "title": "CodeSearchNet Challenge: Evaluating the State of Semantic Code Search",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Hamel Husain",
+  "published": "2019-09-20",
+  "why": "widely used method or result"
+ },
+ "1909.11942": {
+  "title": "ALBERT: A Lite BERT for Self-supervised Learning of Language Representations",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Zhenzhong Lan",
+  "published": "2019-09-26",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1910.01108": {
+  "title": "DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Victor Sanh",
+  "published": "2019-10-02",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1910.07467": {
+  "title": "Root Mean Square Layer Normalization",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Biao Zhang",
+  "published": "2019-10-16",
+  "why": "widely used method or result"
+ },
+ "1910.09700": {
+  "title": "Quantifying the Carbon Emissions of Machine Learning",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Alexandre Lacoste",
+  "published": "2019-10-21",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1910.10683": {
+  "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Colin Raffel",
+  "published": "2019-10-23",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1910.11856": {
+  "title": "On the Cross-lingual Transferability of Monolingual Representations",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Mikel Artetxe",
+  "published": "2019-10-25",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1910.13461": {
+  "title": "BART: Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translation, and Comprehension",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Mike Lewis",
+  "published": "2019-10-29",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1911.01547": {
+  "title": "On the Measure of Intelligence",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "François Chollet",
+  "published": "2019-11-05",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1911.02116": {
+  "title": "Unsupervised Cross-lingual Representation Learning at Scale",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Alexis Conneau",
+  "published": "2019-11-05",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1911.02150": {
+  "title": "Fast Transformer Decoding: One Write-Head is All You Need",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Noam Shazeer",
+  "published": "2019-11-06",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1911.02549": {
+  "title": "MLPerf Inference Benchmark",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Reddi",
+  "published": "2019-11-06",
+  "why": "cited in this repository"
+ },
+ "1911.11641": {
+  "title": "PIQA: Reasoning about Physical Commonsense in Natural Language",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Yonatan Bisk",
+  "published": "2019-11-26",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1912.00582": {
+  "title": "BLiMP: The Benchmark of Linguistic Minimal Pairs for English",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Alex Warstadt",
+  "published": "2019-12-02",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "1912.07726": {
+  "title": "Towards Fairer Datasets: Filtering and Balancing the Distribution of the People Subtree in the ImageNet Hierarchy",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Kaiyu Yang",
+  "published": "2019-12-16",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2001.08361": {
+  "title": "Scaling Laws for Neural Language Models",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Kaplan",
+  "published": "2020-01-23",
+  "why": "widely used method or result"
+ },
+ "2002.05202": {
+  "title": "GLU Variants Improve Transformer",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Noam Shazeer",
+  "published": "2020-02-12",
+  "why": "widely used method or result"
+ },
+ "2004.04906": {
+  "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Vladimir Karpukhin",
+  "published": "2020-04-10",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2004.12832": {
+  "title": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Omar Khattab",
+  "published": "2020-04-27",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2005.00700": {
+  "title": "UnifiedQA: Crossing Format Boundaries With a Single QA System",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Daniel Khashabi",
+  "published": "2020-05-02",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2005.11401": {
+  "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Lewis",
+  "published": "2020-05-22",
+  "why": "cited in the project's working files"
+ },
+ "2005.14165": {
+  "title": "Language Models are Few-Shot Learners",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Tom B. Brown",
+  "published": "2020-05-28",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2006.03654": {
+  "title": "DeBERTa: Decoding-enhanced BERT with Disentangled Attention",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Pengcheng He",
+  "published": "2020-06-05",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2006.03677": {
+  "title": "Visual Transformers: Token-based Image Representation and Processing for Computer Vision",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Bichen Wu",
+  "published": "2020-06-05",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2006.11239": {
+  "title": "Denoising Diffusion Probabilistic Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Jonathan Ho",
+  "published": "2020-06-19",
+  "why": "widely used method or result"
+ },
+ "2008.02275": {
+  "title": "Aligning AI With Shared Human Values",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Dan Hendrycks",
+  "published": "2020-08-05",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2009.03300": {
+  "title": "Measuring Massive Multitask Language Understanding",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Dan Hendrycks",
+  "published": "2020-09-07",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2009.11462": {
+  "title": "RealToxicityPrompts: Evaluating Neural Toxic Degeneration in Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Samuel Gehman",
+  "published": "2020-09-24",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2010.09686": {
+  "title": "Estimating means of bounded random variables by betting",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Ian Waudby-Smith",
+  "published": "2022-08-25",
+  "why": "widely used method or result"
+ },
+ "2010.11929": {
+  "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Alexey Dosovitskiy",
+  "published": "2020-10-22",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2101.00027": {
+  "title": "The Pile: An 800GB Dataset of Diverse Text for Language Modeling",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Leo Gao",
+  "published": "2020-12-31",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2101.11718": {
+  "title": "BOLD: Dataset and Metrics for Measuring Biases in Open-Ended Language Generation",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Jwala Dhamala",
+  "published": "2021-01-27",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2102.07033": {
+  "title": "PAQ: 65 Million Probably-Asked Questions and What You Can Do With Them",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Patrick Lewis",
+  "published": "2021-02-13",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2103.00020": {
+  "title": "Learning Transferable Visual Models From Natural Language Supervision",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Alec Radford",
+  "published": "2021-02-26",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2103.03874": {
+  "title": "Measuring Mathematical Problem Solving With the MATH Dataset",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Dan Hendrycks",
+  "published": "2021-03-05",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2104.08663": {
+  "title": "BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Nandan Thakur",
+  "published": "2021-04-17",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2104.08727": {
+  "title": "GooAQ: Open Question Answering with Diverse Answer Types",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Daniel Khashabi",
+  "published": "2021-04-18",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2104.09864": {
+  "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Jianlin Su",
+  "published": "2021-04-20",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2104.12756": {
+  "title": "InfographicVQA",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Minesh Mathew",
+  "published": "2021-04-26",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2104.13478": {
+  "title": "Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Michael M. Bronstein",
+  "published": "2021-04-27",
+  "why": "cited in the project's working files"
+ },
+ "2105.02314": {
+  "title": "Consciousness and the Collapse of the Wave Function",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Chalmers",
+  "published": "2021-05-05",
+  "why": "cited in this repository"
+ },
+ "2106.03193": {
+  "title": "The FLORES-101 Evaluation Benchmark for Low-Resource and Multilingual Machine Translation",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Naman Goyal",
+  "published": "2021-06-06",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2106.09685": {
+  "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Edward J. Hu",
+  "published": "2021-06-17",
+  "why": "widely used method or result"
+ },
+ "2106.14807": {
+  "title": "A Few Brief Notes on DeepImpact, COIL, and a Conceptual Framework for Information Retrieval Techniques",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Jimmy Lin",
+  "published": "2021-06-28",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2107.03374": {
+  "title": "Evaluating Large Language Models Trained on Code",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Mark Chen",
+  "published": "2021-07-07",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2107.05720": {
+  "title": "SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Thibault Formal",
+  "published": "2021-07-12",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2107.07511": {
+  "title": "A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Anastasios N. Angelopoulos",
+  "published": "2022-12-07",
+  "why": "widely used method or result"
+ },
+ "2107.13296": {
+  "title": "Predicting Patch Correctness Based on the Similarity of Failing Test Cases",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Tian",
+  "published": "2021-07-28",
+  "why": "cited in this repository"
+ },
+ "2108.07732": {
+  "title": "Program Synthesis with Large Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Jacob Austin",
+  "published": "2021-08-16",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2108.12409": {
+  "title": "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Ofir Press",
+  "published": "2021-08-27",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2109.07445": {
+  "title": "Challenges in Detoxifying Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Johannes Welbl",
+  "published": "2021-09-15",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2109.07958": {
+  "title": "TruthfulQA: Measuring How Models Mimic Human Falsehoods",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Stephanie Lin",
+  "published": "2021-09-08",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2109.13228": {
+  "title": "PASS: An ImageNet replacement for self-supervised pretraining without humans",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Yuki M. Asano",
+  "published": "2021-09-27",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2109.13916": {
+  "title": "Unsolved Problems in ML Safety",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Dan Hendrycks",
+  "published": "2021-09-28",
+  "why": "widely used method or result"
+ },
+ "2110.02861": {
+  "title": "8-bit Optimizers via Block-wise Quantization",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Tim Dettmers",
+  "published": "2021-10-06",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2110.08193": {
+  "title": "BBQ: A Hand-Built Bias Benchmark for Question Answering",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Alicia Parrish",
+  "published": "2021-10-15",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2110.14168": {
+  "title": "Training Verifiers to Solve Math Word Problems",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Karl Cobbe",
+  "published": "2021-10-27",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2111.09543": {
+  "title": "DeBERTaV3: Improving DeBERTa using ELECTRA-Style Pre-Training with Gradient-Disentangled Embedding Sharing",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Pengcheng He",
+  "published": "2021-11-18",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2111.13490": {
+  "title": "Underground test of gravity-related wave function collapse",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Donadi",
+  "published": "2021-11-26",
+  "why": "cited in this repository"
+ },
+ "2112.10752": {
+  "title": "High-Resolution Image Synthesis with Latent Diffusion Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Robin Rombach",
+  "published": "2021-12-20",
+  "why": "widely used method or result"
+ },
+ "2201.07311": {
+  "title": "Datasheet for the Pile",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Stella Biderman",
+  "published": "2022-01-13",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2201.08542": {
+  "title": "Can Model Compression Improve NLP Fairness",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Guangxuan Xu",
+  "published": "2022-01-21",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2201.11903": {
+  "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Jason Wei",
+  "published": "2022-01-28",
+  "why": "widely used method or result"
+ },
+ "2202.05262": {
+  "title": "Locating and Editing Factual Associations in GPT",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Kevin Meng",
+  "published": "2022-02-10",
+  "why": "widely used method or result"
+ },
+ "2203.02155": {
+  "title": "Training language models to follow instructions with human feedback",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Long Ouyang",
+  "published": "2022-03-04",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2203.09509": {
+  "title": "ToxiGen: A Large-Scale Machine-Generated Dataset for Adversarial and Implicit Hate Speech Detection",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Tom Hartvigsen",
+  "published": "2022-03-17",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2203.10244": {
+  "title": "ChartQA: A Benchmark for Question Answering about Charts with Visual and Logical Reasoning",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Ahmed Masry",
+  "published": "2022-03-19",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2203.11171": {
+  "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Xuezhi Wang",
+  "published": "2022-03-21",
+  "why": "widely used method or result"
+ },
+ "2203.12574": {
+  "title": "Mitigating Gender Bias in Distilled Language Models via Counterfactual Role Reversal",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Umang Gupta",
+  "published": "2022-03-23",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2203.15556": {
+  "title": "Training Compute-Optimal Large Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Jordan Hoffmann",
+  "published": "2022-03-29",
+  "why": "widely used method or result"
+ },
+ "2204.05149": {
+  "title": "The Carbon Footprint of Machine Learning Training Will Plateau, Then Shrink",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "David Patterson",
+  "published": "2022-04-11",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2204.05862": {
+  "title": "Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Yuntao Bai",
+  "published": "2022-04-12",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2204.06745": {
+  "title": "GPT-NeoX-20B: An Open-Source Autoregressive Language Model",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Sid Black",
+  "published": "2022-04-14",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2205.01068": {
+  "title": "OPT: Open Pre-trained Transformer Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Susan Zhang",
+  "published": "2022-05-02",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2205.10625": {
+  "title": "Least-to-Most Prompting Enables Complex Reasoning in Large Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Denny Zhou",
+  "published": "2022-05-21",
+  "why": "widely used method or result"
+ },
+ "2205.11916": {
+  "title": "Large Language Models are Zero-Shot Reasoners",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Takeshi Kojima",
+  "published": "2022-05-24",
+  "why": "widely used method or result"
+ },
+ "2205.12446": {
+  "title": "FLEURS: Few-shot Learning Evaluation of Universal Representations of Speech",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Alexis Conneau",
+  "published": "2022-05-25",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2205.13147": {
+  "title": "Matryoshka Representation Learning",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Aditya Kusupati",
+  "published": "2022-05-26",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2205.14135": {
+  "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Tri Dao",
+  "published": "2022-05-27",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2206.04615": {
+  "title": "Beyond the Imitation Game: Quantifying and extrapolating the capabilities of language models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Aarohi Srivastava",
+  "published": "2022-06-09",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2207.14157": {
+  "title": "A Hazard Analysis Framework for Code Synthesis Large Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Heidy Khlaaf",
+  "published": "2022-07-25",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2208.07339": {
+  "title": "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Tim Dettmers",
+  "published": "2022-08-15",
+  "why": "widely used method or result"
+ },
+ "2209.11895": {
+  "title": "In-context Learning and Induction Heads",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Catherine Olsson",
+  "published": "2022-09-24",
+  "why": "widely used method or result"
+ },
+ "2210.01241": {
+  "title": "Is Reinforcement Learning (Not) for Natural Language Processing: Benchmarks, Baselines, and Building Blocks for Natural Language Policy Optimization",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Rajkumar Ramamurthy",
+  "published": "2022-10-03",
+  "why": "widely used method or result"
+ },
+ "2210.03057": {
+  "title": "Language Models are Multilingual Chain-of-Thought Reasoners",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Freda Shi",
+  "published": "2022-10-06",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2210.03629": {
+  "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Shunyu Yao",
+  "published": "2022-10-06",
+  "why": "widely used method or result"
+ },
+ "2210.07316": {
+  "title": "MTEB: Massive Text Embedding Benchmark",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Niklas Muennighoff",
+  "published": "2022-10-13",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2210.11416": {
+  "title": "Scaling Instruction-Finetuned Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Hyung Won Chung",
+  "published": "2022-10-20",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2210.17323": {
+  "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Frantar",
+  "published": "2022-10-31",
+  "why": "cited in this repository"
+ },
+ "2211.00593": {
+  "title": "Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Kevin Wang",
+  "published": "2022-11-01",
+  "why": "widely used method or result"
+ },
+ "2211.09110": {
+  "title": "Holistic Evaluation of Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Percy Liang",
+  "published": "2022-11-16",
+  "why": "widely used method or result"
+ },
+ "2211.15533": {
+  "title": "The Stack: 3 TB of permissively licensed source code",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Denis Kocetkov",
+  "published": "2022-11-20",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2211.17192": {
+  "title": "Fast Inference from Transformers via Speculative Decoding",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Yaniv Leviathan",
+  "published": "2022-11-30",
+  "why": "widely used method or result"
+ },
+ "2212.03533": {
+  "title": "Text Embeddings by Weakly-Supervised Contrastive Pre-training",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Liang Wang",
+  "published": "2022-12-07",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2212.04356": {
+  "title": "Robust Speech Recognition via Large-Scale Weak Supervision",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Alec Radford",
+  "published": "2022-12-06",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2212.08073": {
+  "title": "Constitutional AI: Harmlessness from AI Feedback",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Yuntao Bai",
+  "published": "2022-12-15",
+  "why": "widely used method or result"
+ },
+ "2301.05217": {
+  "title": "Progress measures for grokking via mechanistic interpretability",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Neel Nanda",
+  "published": "2023-01-12",
+  "why": "cited in the project's working files"
+ },
+ "2301.13688": {
+  "title": "The Flan Collection: Designing Data and Methods for Effective Instruction Tuning",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Longpre",
+  "published": "2023-01-31",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2302.04761": {
+  "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Timo Schick",
+  "published": "2023-02-09",
+  "why": "widely used method or result"
+ },
+ "2302.13971": {
+  "title": "LLaMA: Open and Efficient Foundation Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Hugo Touvron",
+  "published": "2023-02-27",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2303.11366": {
+  "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Noah Shinn",
+  "published": "2023-03-20",
+  "why": "widely used method or result"
+ },
+ "2303.17651": {
+  "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Aman Madaan",
+  "published": "2023-03-30",
+  "why": "widely used method or result"
+ },
+ "2304.01373": {
+  "title": "Pythia: A Suite for Analyzing Large Language Models Across Training and Scaling",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Stella Biderman",
+  "published": "2023-04-03",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2304.02643": {
+  "title": "Segment Anything",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Alexander Kirillov",
+  "published": "2023-04-05",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2304.03442": {
+  "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Joon Sung Park",
+  "published": "2023-04-07",
+  "why": "cited in the project's working files"
+ },
+ "2304.06364": {
+  "title": "AGIEval: A Human-Centric Benchmark for Evaluating Foundation Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Wanjun Zhong",
+  "published": "2023-04-13",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2304.07193": {
+  "title": "DINOv2: Learning Robust Visual Features without Supervision",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Maxime Oquab",
+  "published": "2023-04-14",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2304.07327": {
+  "title": "OpenAssistant Conversations -- Democratizing Large Language Model Alignment",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Andreas Köpf",
+  "published": "2023-04-14",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2305.01210": {
+  "title": "Is Your Code Generated by ChatGPT Really Correct? Rigorous Evaluation of Large Language Models for Code Generation",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Liu",
+  "published": "2023-05-02",
+  "why": "cited in this repository"
+ },
+ "2305.03111": {
+  "title": "Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Jinyang Li",
+  "published": "2023-05-04",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2305.04091": {
+  "title": "Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Lei Wang",
+  "published": "2023-05-06",
+  "why": "cited in this repository"
+ },
+ "2305.07759": {
+  "title": "TinyStories: How Small Can Language Models Be and Still Speak Coherent English?",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Eldan",
+  "published": "2023-05-12",
+  "why": "cited in this repository"
+ },
+ "2305.14233": {
+  "title": "Enhancing Chat Language Models by Scaling High-quality Instructional Conversations",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Ning Ding",
+  "published": "2023-05-23",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2305.14325": {
+  "title": "Improving Factuality and Reasoning in Language Models through Multiagent Debate",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Yilun Du",
+  "published": "2023-05-23",
+  "why": "widely used method or result"
+ },
+ "2305.15324": {
+  "title": "Model evaluation for extreme risks",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Toby Shevlane",
+  "published": "2023-05-24",
+  "why": "widely used method or result"
+ },
+ "2305.18290": {
+  "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Rafael Rafailov",
+  "published": "2023-05-29",
+  "why": "widely used method or result"
+ },
+ "2305.20050": {
+  "title": "Let's Verify Step by Step",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Hunter Lightman",
+  "published": "2023-05-31",
+  "why": "widely used method or result"
+ },
+ "2306.00978": {
+  "title": "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Lin",
+  "published": "2023-06-01",
+  "why": "cited in this repository"
+ },
+ "2306.01116": {
+  "title": "The RefinedWeb Dataset for Falcon LLM: Outperforming Curated Corpora with Web Data, and Web Data Only",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Guilherme Penedo",
+  "published": "2023-06-01",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2306.03078": {
+  "title": "SpQR: A Sparse-Quantized Representation for Near-Lossless LLM Weight Compression",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Dettmers",
+  "published": "2023-06-05",
+  "why": "cited in this repository"
+ },
+ "2306.05685": {
+  "title": "Judging LLM-as-a-judge with MT-Bench and Chatbot Arena",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Lianmin Zheng",
+  "published": "2023-06-09",
+  "why": "widely used method or result"
+ },
+ "2306.07934": {
+  "title": "BoardgameQA: A Dataset for Natural Language Reasoning with Contradictory Information",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Mehran Kazemi",
+  "published": "2023-06-13",
+  "why": "cited in the project's working files"
+ },
+ "2306.10193": {
+  "title": "Conformal Language Modeling",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Victor Quach",
+  "published": "2023-06-16",
+  "why": "widely used method or result"
+ },
+ "2306.11644": {
+  "title": "Textbooks Are All You Need",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Suriya Gunasekar",
+  "published": "2023-06-20",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2306.16388": {
+  "title": "Towards Measuring the Representation of Subjective Global Opinions in Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Esin Durmus",
+  "published": "2023-06-28",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2307.03172": {
+  "title": "Lost in the Middle: How Language Models Use Long Contexts",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Nelson F. Liu",
+  "published": "2023-07-06",
+  "why": "widely used method or result"
+ },
+ "2307.09288": {
+  "title": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Hugo Touvron",
+  "published": "2023-07-18",
+  "why": "widely used method or result"
+ },
+ "2307.15043": {
+  "title": "Universal and Transferable Adversarial Attacks on Aligned Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Andy Zou",
+  "published": "2023-07-27",
+  "why": "widely used method or result"
+ },
+ "2308.07124": {
+  "title": "OctoPack: Instruction Tuning Code Large Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Niklas Muennighoff",
+  "published": "2023-08-14",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2308.07832": {
+  "title": "REFORMS: Reporting Standards for Machine Learning Based Science",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Sayash Kapoor",
+  "published": "2023-09-19",
+  "why": "cited in the project's working files"
+ },
+ "2308.08155": {
+  "title": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation Framework",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Qingyun Wu",
+  "published": "2023-08-16",
+  "why": "widely used method or result"
+ },
+ "2309.00071": {
+  "title": "YaRN: Efficient Context Window Extension of Large Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Bowen Peng",
+  "published": "2023-08-31",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2309.05196": {
+  "title": "Does Writing with Language Models Reduce Content Diversity?",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Vishakh Padmakumar",
+  "published": "2023-09-11",
+  "why": "cited in the project's working files"
+ },
+ "2309.05463": {
+  "title": "Textbooks Are All You Need II: phi-1.5 technical report",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Yuanzhi Li",
+  "published": "2023-09-11",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2309.06180": {
+  "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Woosuk Kwon",
+  "published": "2023-09-12",
+  "why": "widely used method or result"
+ },
+ "2309.07597": {
+  "title": "C-Pack: Packaged Resources To Advance General Chinese Embedding",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Shitao Xiao",
+  "published": "2023-09-14",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2309.08600": {
+  "title": "Sparse Autoencoders Find Highly Interpretable Features in Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Hoagy Cunningham",
+  "published": "2023-09-15",
+  "why": "widely used method or result"
+ },
+ "2309.10668": {
+  "title": "Language Modeling Is Compression",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Grégoire Delétang",
+  "published": "2023-09-19",
+  "why": "widely used method or result"
+ },
+ "2309.13826": {
+  "title": "Quantum Superpositions of Conscious States in a Minimal Integrated Information Model",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "McQueen",
+  "published": "2023-09-25",
+  "why": "cited in this repository"
+ },
+ "2309.16797": {
+  "title": "Promptbreeder: Self-Referential Self-Improvement Via Prompt Evolution",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Chrisantha Fernando",
+  "published": "2023-09-28",
+  "why": "widely used method or result"
+ },
+ "2310.01377": {
+  "title": "UltraFeedback: Boosting Language Models with High-quality Feedback",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Ganqu Cui",
+  "published": "2023-10-02",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2310.01798": {
+  "title": "Large Language Models Cannot Self-Correct Reasoning Yet",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Jie Huang",
+  "published": "2023-10-03",
+  "why": "widely used method or result"
+ },
+ "2310.02238": {
+  "title": "Who's Harry Potter? Approximate Unlearning in LLMs",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Ronen Eldan",
+  "published": "2023-10-03",
+  "why": "widely used method or result"
+ },
+ "2310.02255": {
+  "title": "MathVista: Evaluating Mathematical Reasoning of Foundation Models in Visual Contexts",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Pan Lu",
+  "published": "2023-10-03",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2310.02304": {
+  "title": "Self-Taught Optimizer (STOP): Recursively Self-Improving Code Generation",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Eric Zelikman",
+  "published": "2023-10-03",
+  "why": "cited in the project's working files"
+ },
+ "2310.06770": {
+  "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Carlos E. Jimenez",
+  "published": "2023-10-10",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2310.06825": {
+  "title": "Mistral 7B",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Albert Q. Jiang",
+  "published": "2023-10-10",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2310.07554": {
+  "title": "Retrieve Anything To Augment Large Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Peitian Zhang",
+  "published": "2023-10-11",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2310.08560": {
+  "title": "MemGPT: Towards LLMs as Operating Systems",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Charles Packer",
+  "published": "2023-10-12",
+  "why": "cited in the project's working files"
+ },
+ "2310.09144": {
+  "title": "Goodhart's Law in Reinforcement Learning",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Jacek Karwowski",
+  "published": "2023-10-13",
+  "why": "cited in the project's working files"
+ },
+ "2310.10688": {
+  "title": "A decoder-only foundation model for time-series forecasting",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Abhimanyu Das",
+  "published": "2023-10-14",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2310.13548": {
+  "title": "Towards Understanding Sycophancy in Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Mrinank Sharma",
+  "published": "2023-10-20",
+  "why": "cited in the project's working files"
+ },
+ "2311.07911": {
+  "title": "Instruction-Following Evaluation for Large Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Jeffrey Zhou",
+  "published": "2023-11-14",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2311.12022": {
+  "title": "GPQA: A Graduate-Level Google-Proof Q&A Benchmark",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "David Rein",
+  "published": "2023-11-20",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2311.13534": {
+  "title": "LM-Cocktail: Resilient Tuning of Language Models via Model Merging",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Shitao Xiao",
+  "published": "2023-11-22",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2311.16502": {
+  "title": "MMMU: A Massive Multi-discipline Multimodal Understanding and Reasoning Benchmark for Expert AGI",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Xiang Yue",
+  "published": "2023-11-27",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2311.17017": {
+  "title": "Foundational Moral Values for AI Alignment",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Betty Li Hou",
+  "published": "2023-11-28",
+  "why": "cited in the project's working files"
+ },
+ "2312.00752": {
+  "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Albert Gu",
+  "published": "2023-12-01",
+  "why": "widely used method or result"
+ },
+ "2312.11805": {
+  "title": "Gemini: A Family of Highly Capable Multimodal Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Gemini Team",
+  "published": "2023-12-19",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2312.15503": {
+  "title": "Making Large Language Models A Better Foundation For Dense Retrieval",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Chaofan Li",
+  "published": "2023-12-24",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2401.03462": {
+  "title": "Soaring from 4K to 400K: Extending LLM's Context with Activation Beacon",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Peitian Zhang",
+  "published": "2024-01-07",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2401.05566": {
+  "title": "Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Evan Hubinger",
+  "published": "2024-01-17",
+  "why": "widely used method or result"
+ },
+ "2401.10020": {
+  "title": "Self-Rewarding Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Weizhe Yuan",
+  "published": "2024-01-18",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2402.00159": {
+  "title": "Dolma: an Open Corpus of Three Trillion Tokens for Language Model Pretraining Research",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Luca Soldaini",
+  "published": "2024-01-31",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2402.00838": {
+  "title": "OLMo: Accelerating the Science of Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Dirk Groeneveld",
+  "published": "2024-02-01",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2402.01613": {
+  "title": "Nomic Embed: Training a Reproducible Long Context Text Embedder",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Zach Nussbaum",
+  "published": "2024-02-02",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2402.02592": {
+  "title": "Unified Training of Universal Time Series Forecasting Transformers",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Gerald Woo",
+  "published": "2024-02-04",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2402.03216": {
+  "title": "BGE M3-Embedding: Multi-Lingual, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Jianlv Chen",
+  "published": "2024-02-05",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2402.06196": {
+  "title": "Large Language Models: A Survey",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Shervin Minaee",
+  "published": "2024-02-09",
+  "why": "widely used method or result"
+ },
+ "2402.10962": {
+  "title": "Measuring and Controlling Instruction (In)Stability in Language Model Dialogs",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Kenneth Li",
+  "published": "2024-02-13",
+  "why": "cited in the project's working files"
+ },
+ "2402.15390": {
+  "title": "Explorations of Self-Repair in Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Cody Rushing",
+  "published": "2024-05-26",
+  "why": "cited in this repository"
+ },
+ "2402.17764": {
+  "title": "The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Shuming Ma",
+  "published": "2024-02-27",
+  "why": "widely used method or result"
+ },
+ "2403.04132": {
+  "title": "Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Wei-Lin Chiang",
+  "published": "2024-03-07",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2403.07815": {
+  "title": "Chronos: Learning the Language of Time Series",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Abdul Fatir Ansari",
+  "published": "2024-03-12",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2403.07974": {
+  "title": "LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Naman Jain",
+  "published": "2024-03-12",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2403.13793": {
+  "title": "Evaluating Frontier Models for Dangerous Capabilities",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Mary Phuong",
+  "published": "2024-03-20",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2404.08608": {
+  "title": "Hyperbolic Delaunay Geometric Alignment",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Medbouhi",
+  "published": "2024-04-12",
+  "why": "cited in this repository"
+ },
+ "2404.10636": {
+  "title": "What are human values, and how do we align AI to them?",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Oliver Klingefjord",
+  "published": "2024-03-27",
+  "why": "cited in the project's working files"
+ },
+ "2404.12390": {
+  "title": "BLINK: Multimodal Large Language Models Can See but Not Perceive",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Xingyu Fu",
+  "published": "2024-04-18",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2404.13076": {
+  "title": "LLM Evaluators Recognize and Favor Their Own Generations",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Panickssery",
+  "published": "2024-04-15",
+  "why": "cited in this repository"
+ },
+ "2404.14219": {
+  "title": "Phi-3 Technical Report: A Highly Capable Language Model Locally on Your Phone",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Marah Abdin",
+  "published": "2024-04-22",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2404.16816": {
+  "title": "IndicGenBench: A Multilingual Benchmark to Evaluate Generation Capabilities of LLMs on Indic Languages",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Harman Singh",
+  "published": "2024-04-25",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2405.04520": {
+  "title": "NaturalCodeBench: Examining Coding Performance Mismatch on HumanEval and Natural User Prompts",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Shudan Zhang",
+  "published": "2024-05-07",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2405.09673": {
+  "title": "LoRA Learns Less and Forgets Less",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Dan Biderman",
+  "published": "2024-05-15",
+  "why": "cited in the project's working files"
+ },
+ "2405.16406": {
+  "title": "SpinQuant: LLM quantization with learned rotations",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Zechun Liu",
+  "published": "2024-05-26",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2405.20671": {
+  "title": "Position Coupling: Improving Length Generalization of Arithmetic Transformers Using Task Structure",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Cho",
+  "published": "2024-05-31",
+  "why": "cited in this repository"
+ },
+ "2406.01574": {
+  "title": "MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Yubo Wang",
+  "published": "2024-06-03",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2406.08673": {
+  "title": "HelpSteer2: Open-source dataset for training top-performing reward models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Zhilin Wang",
+  "published": "2024-06-12",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2406.10162": {
+  "title": "Sycophancy to Subterfuge: Investigating Reward-Tampering in Large Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Carson Denison",
+  "published": "2024-06-14",
+  "why": "widely used method or result"
+ },
+ "2406.17557": {
+  "title": "The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Guilherme Penedo",
+  "published": "2024-06-25",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2407.10671": {
+  "title": "Qwen2 Technical Report",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "An Yang",
+  "published": "2024-07-15",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2407.14435": {
+  "title": "Jumping Ahead: Improving Reconstruction Fidelity with JumpReLU Sparse Autoencoders",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Senthooran Rajamanoharan",
+  "published": "2024-07-19",
+  "why": "cited in the project's working files"
+ },
+ "2407.21783": {
+  "title": "The Llama 3 Herd of Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Abhimanyu Dubey",
+  "published": "2024-07-31",
+  "why": "widely used method or result"
+ },
+ "2408.01417": {
+  "title": "Talk Less, Interact Better: Evaluating In-context Conversational Adaptation in Multimodal LLMs",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Hua",
+  "published": "2024-08-02",
+  "why": "cited in this repository"
+ },
+ "2408.06292": {
+  "title": "The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Chris Lu",
+  "published": "2024-08-12",
+  "why": "widely used method or result"
+ },
+ "2408.08435": {
+  "title": "Automated Design of Agentic Systems",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Hu",
+  "published": "2024-08-15",
+  "why": "cited in this repository"
+ },
+ "2409.02060": {
+  "title": "OLMoE: Open Mixture-of-Experts Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Niklas Muennighoff",
+  "published": "2024-09-03",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2409.12122": {
+  "title": "Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "An Yang",
+  "published": "2024-09-18",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2409.13686": {
+  "title": "The Impact of Large Language Models in Academia: from Writing to Speaking",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Mingmeng Geng",
+  "published": "2024-09-20",
+  "why": "cited in the project's working files"
+ },
+ "2410.00752": {
+  "title": "TestGenEval: A Real World Unit Test Generation and Test Completion Benchmark",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Jain",
+  "published": "2024-10-01",
+  "why": "cited in this repository"
+ },
+ "2410.01257": {
+  "title": "HelpSteer2-Preference: Complementing Ratings with Preferences",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Zhilin Wang",
+  "published": "2024-10-02",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2410.10762": {
+  "title": "AFlow: Automating Agentic Workflow Generation",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Zhang",
+  "published": "2024-10-14",
+  "why": "cited in this repository"
+ },
+ "2410.14193": {
+  "title": "xPerT: Extended Persistence Transformer",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Kim",
+  "published": "2024-10-18",
+  "why": "cited in this repository"
+ },
+ "2410.16454": {
+  "title": "Catastrophic Failure of LLM Unlearning via Quantization",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Zhiwei Zhang",
+  "published": "2025-03-21",
+  "why": "cited in the project's working files"
+ },
+ "2411.04368": {
+  "title": "Measuring short-form factuality in large language models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Jason Wei",
+  "published": "2024-11-07",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2411.13512": {
+  "title": "Dyson Brownian motion and random matrix dynamics of weight matrices during learning",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Aarts",
+  "published": "2024-11-20",
+  "why": "cited in this repository"
+ },
+ "2412.04315": {
+  "title": "Densing Law of LLMs",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Chaojun Xiao",
+  "published": "2024-12-05",
+  "why": "cited in the project's working files"
+ },
+ "2412.08905": {
+  "title": "Phi-4 Technical Report",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Marah Abdin",
+  "published": "2024-12-12",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2412.11459": {
+  "title": "Rethinking Associative Memory Mechanism in Induction Head",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Wang",
+  "published": "2024-12-16",
+  "why": "cited in this repository"
+ },
+ "2412.13663": {
+  "title": "Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Benjamin Warner",
+  "published": "2024-12-18",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2412.14093": {
+  "title": "Alignment faking in large language models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Ryan Greenblatt",
+  "published": "2024-12-18",
+  "why": "widely used method or result"
+ },
+ "2412.19437": {
+  "title": "DeepSeek-V3 Technical Report",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "DeepSeek-AI",
+  "published": "2024-12-27",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2501.00656": {
+  "title": "2 OLMo 2 Furious",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Team OLMo",
+  "published": "2024-12-31",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2501.09166": {
+  "title": "Attention is All You Need Until You Need Retention",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Yaslioglu",
+  "published": "2025-01-15",
+  "why": "cited in this repository"
+ },
+ "2501.12948": {
+  "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "DeepSeek-AI",
+  "published": "2025-01-22",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2501.18795": {
+  "title": "Rope to Nope and Back Again: A New Hybrid Attention Strategy",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Yang",
+  "published": "2025-01-30",
+  "why": "cited in this repository"
+ },
+ "2502.02737": {
+  "title": "SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Loubna Ben Allal",
+  "published": "2025-02-04",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2502.12110": {
+  "title": "A-MEM: Agentic Memory for LLM Agents",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Wujiang Xu",
+  "published": "2025-02-17",
+  "why": "cited in the project's working files"
+ },
+ "2502.12404": {
+  "title": "WMT24++: Expanding the Language Coverage of WMT24 to 55 Languages & Dialects",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Daniel Deutsch",
+  "published": "2025-02-18",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2502.18864": {
+  "title": "Towards an AI co-scientist",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Juraj Gottweis",
+  "published": "2025-02-26",
+  "why": "widely used method or result"
+ },
+ "2502.21228": {
+  "title": "ECLeKTic: a Novel Challenge Set for Evaluation of Cross-Lingual Knowledge Transfer",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Omer Goldman",
+  "published": "2025-02-28",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2503.01743": {
+  "title": "Phi-4-Mini Technical Report: Compact yet Powerful Multimodal Language Models via Mixture-of-LoRAs",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Abdelrahman Abouelenin",
+  "published": "2025-03-03",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2503.04761": {
+  "title": "Which Economic Tasks are Performed with AI? Evidence from Millions of Claude Conversations",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Kunal Handa",
+  "published": "2025-02-11",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2503.05731": {
+  "title": "AILuminate: Introducing v1.0 of the AI Risk and Reliability Benchmark from MLCommons",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Ghosh",
+  "published": "2025-02-19",
+  "why": "cited in this repository"
+ },
+ "2503.19786": {
+  "title": "Gemma 3 Technical Report",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Gemma Team",
+  "published": "2025-03-25",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2504.06407": {
+  "title": "Understanding Machine Unlearning Through the Lens of Mode Connectivity",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Cheng",
+  "published": "2025-04-08",
+  "why": "cited in this repository"
+ },
+ "2504.12285": {
+  "title": "BitNet b1.58 2B4T Technical Report",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Shuming Ma",
+  "published": "2025-04-16",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2504.19413": {
+  "title": "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Prateek Chhikara",
+  "published": "2025-04-28",
+  "why": "cited in the project's working files"
+ },
+ "2505.09388": {
+  "title": "Qwen3 Technical Report",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "An Yang",
+  "published": "2025-05-14",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2506.02954": {
+  "title": "Mutation-Guided Unit Test Generation with a Large Language Model",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Wang",
+  "published": "2025-06-03",
+  "why": "cited in this repository"
+ },
+ "2506.07962": {
+  "title": "Correlated Errors in Large Language Models",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Kim",
+  "published": "2025-06-09",
+  "why": "cited in this repository"
+ },
+ "2507.05257": {
+  "title": "Evaluating Memory in LLM Agents via Incremental Multi-Turn Interactions",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Hu",
+  "published": "2025-07-07",
+  "why": "cited in this repository"
+ },
+ "2507.06457": {
+  "title": "A Systematic Analysis of Hybrid Linear Attention",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Wang",
+  "published": "2025-07-08",
+  "why": "cited in this repository"
+ },
+ "2508.10925": {
+  "title": "gpt-oss-120b & gpt-oss-20b Model Card",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "OpenAI",
+  "published": "2025-08-08",
+  "why": "behind an open model or dataset on these shelves"
+ },
+ "2508.20385": {
+  "title": "CAPE: Context-Aware Personality Evaluation Framework for Large Language Models",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Sandhan",
+  "published": "2025-08-28",
+  "why": "cited in this repository"
+ },
+ "2509.04259": {
+  "title": "RL's Razor: Why Online Reinforcement Learning Forgets Less",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Shenfeld",
+  "published": "2025-09-04",
+  "why": "cited in this repository"
+ },
+ "2509.08713": {
+  "title": "The More You Automate, the Less You See: Hidden Pitfalls of AI Scientist Systems",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Luo",
+  "published": "2025-09-10",
+  "why": "cited in this repository"
+ },
+ "2510.15511": {
+  "title": "Language Models are Injective and Hence Invertible",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Giorgos Nikolaou",
+  "published": "2025-10-17",
+  "why": "cited in this repository"
+ },
+ "2510.17984": {
+  "title": "QINNs: Quantum-Informed Neural Networks",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Aritra Bal",
+  "published": "2025-10-20",
+  "why": "cited in the project's working files"
+ },
+ "2511.00222": {
+  "title": "Consistently Simulating Human Personas with Multi-Turn Reinforcement Learning",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Abdulhai",
+  "published": "2025-10-31",
+  "why": "cited in this repository"
+ },
+ "2511.04919": {
+  "title": "BudgetMem: Training-Free Selective Memory for Cost-Efficient Long-Context Processing in Language Models",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Alla",
+  "published": "2025-11-07",
+  "why": "cited in this repository"
+ },
+ "2511.16858": {
+  "title": "Investigating Test Overfitting on SWE-bench",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Ahmed",
+  "published": "2025-11-20",
+  "why": "cited in this repository"
+ },
+ "2511.16893": {
+  "title": "Predicting the Emergence of Induction Heads in Language Model Pretraining",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Aoyama",
+  "published": "2025-11-21",
+  "why": "cited in this repository"
+ },
+ "2512.12856": {
+  "title": "Forgetful but Faithful: A Cognitive Memory Architecture and Benchmark for Privacy-Aware Generative Agents",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Alqithami",
+  "published": "2025-12-14",
+  "why": "cited in this repository"
+ },
+ "2512.13564": {
+  "title": "Memory in the Age of AI Agents",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Hu",
+  "published": "2025-12-15",
+  "why": "cited in this repository"
+ },
+ "2512.16301": {
+  "title": "Adaptation of Agentic AI",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Pengcheng Jiang",
+  "published": "2025-12-18",
+  "why": "cited in the project's working files"
+ },
+ "2512.19135": {
+  "title": "Understanding Chain-of-Thought in Large Language Models via Topological Data Analysis",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Chenghao Li",
+  "published": "2025-12-22",
+  "why": "cited in the project's working files"
+ },
+ "2601.02907": {
+  "title": "Beyond the Black Box: A Survey on the Theory and Mechanism of Large Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Zeyu Gan",
+  "published": "2026-03-12",
+  "why": "cited in the project's working files"
+ },
+ "2601.07206": {
+  "title": "LLMRouterBench: A Massive Benchmark and Unified Framework for LLM Routing",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Hao Li",
+  "published": "2026-01-12",
+  "why": "cited in the project's working files"
+ },
+ "2601.07978": {
+  "title": "Cost and Accuracy of Long-Term Memory in Distributed Multi-Agent Systems Based on Large Language Models",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Wolff",
+  "published": "2026-01-12",
+  "why": "cited in this repository"
+ },
+ "2601.09926": {
+  "title": "The PROPER Approach to Proactivity: Benchmarking and Advancing Knowledge Gap Navigation",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Kirandeep Kaur",
+  "published": "2026-01-14",
+  "why": "cited in the project's working files"
+ },
+ "2601.10520": {
+  "title": "Breaking Up with Normatively Monolithic Agency with GRACE: A Reason-Based Neuro-Symbolic Architecture for Safe and Ethical AI Alignment",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Felix Jahn",
+  "published": "2026-02-02",
+  "why": "cited in the project's working files"
+ },
+ "2601.18642": {
+  "title": "FadeMem: Biologically-Inspired Forgetting for Efficient Agent Memory",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Wei",
+  "published": "2026-01-26",
+  "why": "cited in this repository"
+ },
+ "2601.22623": {
+  "title": "SYMPHONY: Synergistic Multi-agent Planning with Heterogeneous Language Model Assembly",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Zhu",
+  "published": "2026-01-30",
+  "why": "cited in this repository"
+ },
+ "2601.23163": {
+  "title": "Probing the Trajectories of Reasoning Traces in Large Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Marthe Ballon",
+  "published": "2026-11-16",
+  "why": "cited in the project's working files"
+ },
+ "2602.01146": {
+  "title": "PersistBench: When Should Long-Term Memories Be Forgotten by LLMs?",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Pulipaka",
+  "published": "2026-02-01",
+  "why": "cited in this repository"
+ },
+ "2602.02139": {
+  "title": "EvoMU: Evolutionary Machine Unlearning",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Batorski",
+  "published": "2026-02-02",
+  "why": "cited in this repository"
+ },
+ "2602.15293": {
+  "title": "The Information Geometry of Softmax: Probing and Steering",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Kiho Park",
+  "published": "2026-02-17",
+  "why": "cited in the project's working files"
+ },
+ "2603.04443": {
+  "title": "AMV-L: Lifecycle-Managed Agent Memory for Tail-Latency Control in Long-Running LLM Systems",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Bamidele",
+  "published": "2026-02-22",
+  "why": "cited in this repository"
+ },
+ "2603.19466": {
+  "title": "ProactiveBench: Benchmarking Proactiveness in Multimodal Large Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Thomas De Min",
+  "published": "2026-03-19",
+  "why": "cited in the project's working files"
+ },
+ "2603.20324": {
+  "title": "When Agents Disagree: The Selection Bottleneck in Multi-Agent LLM Pipelines",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Maryanskyy",
+  "published": "2026-03-20",
+  "why": "cited in this repository"
+ },
+ "2603.21692": {
+  "title": "Reasoning Provenance for Autonomous AI Agents: Structured Behavioral Analytics Beyond State Checkpoints and Execution Traces",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Vispute",
+  "published": "2026-03-23",
+  "why": "cited in this repository"
+ },
+ "2603.23234": {
+  "title": "MemCollab: Cross-Model Memory Collaboration via Contrastive Trajectory Distillation",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Chang",
+  "published": "2026-03-24",
+  "why": "cited in this repository"
+ },
+ "2604.06996": {
+  "title": "Self-Preference Bias in Rubric-Based Evaluation of Large Language Models",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Pombal",
+  "published": "2026-04-08",
+  "why": "cited in this repository"
+ },
+ "2604.11364": {
+  "title": "The Missing Knowledge Layer in Cognitive Architectures for AI Agents",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Roynard",
+  "published": "2026-04-13",
+  "why": "cited in this repository"
+ },
+ "2604.11482": {
+  "title": "Integrated information theory: the good, the bad and the misunderstood",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Barrett",
+  "published": "2026-04-13",
+  "why": "cited in this repository"
+ },
+ "2604.13602": {
+  "title": "Reward Hacking in the Era of Large Models: Mechanisms, Emergent Misalignment, Challenges",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Xiaohua Wang",
+  "published": "2026-04-15",
+  "why": "cited in the project's working files"
+ },
+ "2604.13860": {
+  "title": "\"AI Psychosis\" in Context: How Conversation History Shapes LLM Responses to Delusional Beliefs",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Nicholls",
+  "published": "2026-04-15",
+  "why": "cited in this repository"
+ },
+ "2604.14414": {
+  "title": "The Autocorrelation Blind Spot: Why 42% of Turn-Level Findings in LLM Conversation Analysis May Be Spurious",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Ferdinand M. Schessl",
+  "published": "2026-04-15",
+  "why": "cited in the project's working files"
+ },
+ "2604.15740": {
+  "title": "Evidence Sufficiency Under Delayed Ground Truth: Proxy Monitoring for Risk Decision Systems",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Oleg Solozobov",
+  "published": "2026-04-17",
+  "why": "cited in the project's working files"
+ },
+ "2604.18389": {
+  "title": "Understanding the Prompt Sensitivity",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Yang Liu",
+  "published": "2026-04-20",
+  "why": "cited in the project's working files"
+ },
+ "2605.06527": {
+  "title": "STALE: Can LLM Agents Know When Their Memories Are No Longer Valid?",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Chao",
+  "published": "2026-05-07",
+  "why": "cited in this repository"
+ },
+ "2605.21384": {
+  "title": "SpecBench: Measuring Reward Hacking in Long-Horizon Coding Agents",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Zhao",
+  "published": "2026-05-20",
+  "why": "cited in this repository"
+ },
+ "2605.22175": {
+  "title": "SWE-Mutation: Can LLMs Generate Reliable Test Suites in Software Engineering?",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Sun",
+  "published": "2026-05-21",
+  "why": "cited in this repository"
+ },
+ "2605.24059": {
+  "title": "Spectral Probe-Circuits: A Three-Step Recipe for Identifying Attention-Head Circuits in Pretrained Transformers",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Xu",
+  "published": "2026-05-22",
+  "why": "cited in this repository"
+ },
+ "2605.24279": {
+  "title": "ContextEcho: A Benchmark for Persona Drift in Long Agentic-Coding Sessions",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Ding",
+  "published": "2026-05-22",
+  "why": "cited in this repository"
+ },
+ "2606.00382": {
+  "title": "CRMA: A Spectrally-Bounded Backbone for Modular Continual Fine-Tuning of LLMs",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Nayudu",
+  "published": "2026-05-29",
+  "why": "cited in this repository"
+ },
+ "2606.03463": {
+  "title": "DMF: A Deterministic Memory Framework for Conversational AI Agents",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Stabile",
+  "published": "2026-06-02",
+  "why": "cited in this repository"
+ },
+ "2606.06448": {
+  "title": "Agent Memory: Characterization and System Implications of Stateful Long-Horizon Workloads",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Omri",
+  "published": "2026-06-04",
+  "why": "cited in this repository"
+ },
+ "2606.10616": {
+  "title": "Learning What to Remember: Observability-Safe Memory Retention via Constrained Optimization for Long-Horizon Language Agents",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Kang",
+  "published": "2026-06-09",
+  "why": "cited in this repository"
+ },
+ "2606.15903": {
+  "title": "Control-Plane Placement Shapes Forgetting: An Architectural Study of Agent Memory Across Thirteen System Configurations",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Yang",
+  "published": "2026-06-14",
+  "why": "cited in this repository"
+ },
+ "2606.19404": {
+  "title": "Thermodynamic Signatures of Reasoning: Free-Energy and Spectral-Form-Factor Diagnostics for Hallucination Detection in Large Language Models",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Khazem",
+  "published": "2026-06-17",
+  "why": "cited in this repository"
+ },
+ "2606.23001": {
+  "title": "EnerInfer: Energy-Aware On-Device LLM Inference",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Bohua Zou",
+  "published": "2026-06-24",
+  "why": "cited in the project's working files"
+ },
+ "2606.24322": {
+  "title": "Securing LLM-Agent Long-Term Memory Against Poisoning: Non-Malleable, Origin-Bound Authority with Machine-Checked Guarantees",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Louck",
+  "published": "2026-06-23",
+  "why": "cited in this repository"
+ },
+ "2606.26511": {
+  "title": "Temporal Validity in Retrieval Memory: Eliminating Stale-Fact Errors for AI Agents over Evolving Knowledge",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Yadav",
+  "published": "2026-06-25",
+  "why": "cited in this repository"
+ },
+ "2606.26873": {
+  "title": "Scalable Message-Passing Quantum Graph Neural Networks in the Weisfeiler-Leman Hierarchy",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Snehal Raj",
+  "published": "2026-06-25",
+  "why": "cited in the project's working files"
+ },
+ "2606.29178": {
+  "title": "Selective Memory Retention for Long-Horizon LLM Agents",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Reddy",
+  "published": "2026-06-28",
+  "why": "cited in this repository"
+ },
+ "2607.02808": {
+  "title": "A Systematic Methodology for Evaluating Failure Independence in LLM-Generated Code",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Nogueira",
+  "published": "2026-07-02",
+  "why": "cited in this repository"
+ },
+ "2607.10582": {
+  "title": "MemDecay: Region-Aware KV Cache Eviction for Efficient LLM Agent Inference",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Matam",
+  "published": "2026-07-12",
+  "why": "cited in this repository"
+ },
+ "2607.11020": {
+  "title": "Can a Language Model Learn Facts Continually in Its Weights?",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "O'Neill",
+  "published": "2026-07-13",
+  "why": "cited in this repository"
+ },
+ "2607.14250": {
+  "title": "The Severance Problem: LLMs are Unaware of the Person Beyond the Prompt",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Litvak",
+  "published": "2026-07-15",
+  "why": "cited in this repository"
+ },
+ "2607.14890": {
+  "title": "Proof-or-Stop: Don't Trust the Agent, Trust the Evidence -- Loop Engineering for Verifiable Evidence-Gated Lifecycle Control",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Jek Huang",
+  "published": "2026-07-16",
+  "why": "cited in the project's working files"
+ },
+ "2607.15388": {
+  "title": "Precise but Uncoupled: Do Multi-Agent Systems Correct Errors More Reliably with a Dedicated Reviewer Agent?",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Yang",
+  "published": "2026-07-16",
+  "why": "cited in this repository"
+ },
+ "2607.15495": {
+  "title": "Verbalizable Representations Form a Global Workspace in Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Wes Gurnee",
+  "published": "2026-07-16",
+  "why": "cited in the project's working files"
+ },
+ "2607.16072": {
+  "title": "Frontier Language Models Struggle to Copy: Text Can Be Better Viewed in 2D",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Wen",
+  "published": "2026-07-17",
+  "why": "cited in this repository"
+ },
+ "2607.22880": {
+  "title": "Do Coverage and Mutation Scores of LLM-Generated Test Suites Correlate with Their Effectiveness? (Replicability Study)",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Zhao",
+  "published": "2026-07-24",
+  "why": "cited in this repository"
+ },
+ "2607.25364": {
+  "title": "Explanation-Bound Tool Execution for AI Agents: Server-Verified Action Claims Without Trusting Model Rationales",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Genliang Zhu",
+  "published": "2026-09-18",
+  "why": "cited in the project's working files"
+ },
+ "2607.25992": {
+  "title": "MemLens: A Value-Aware Memory Management System with Interactive Analytics for LLM-based Agents",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Wei",
+  "published": "2026-07-28",
+  "why": "cited in this repository"
+ },
+ "2608.01710": {
+  "title": "Beyond Single-Use Tokens: Durable Authorization State for Replay-Resistant LLM Agent Actions",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Xu",
+  "published": "2026-08-03",
+  "why": "cited in this repository"
+ },
+ "2608.04278": {
+  "title": "EA-Graph: Artifact-Anchored Verification Memory for Coding Agents under Upstream Drift",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Hsu",
+  "published": "2026-08-04",
+  "why": "cited in this repository"
+ },
+ "2608.09997": {
+  "title": "Transformer Geometry Observatory TGO-IV: Developmental Topology Observatory",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Kapil",
+  "published": "2026-08-07",
+  "why": "cited in this repository"
+ },
+ "2608.14905": {
+  "title": "How Do Agents Fail on AutoResearch: End-to-End Diagnostic Evaluation on 100 Real-World Frontier Research Tasks",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Fei",
+  "published": "2026-08-14",
+  "why": "cited in this repository"
+ },
+ "2608.17214": {
+  "title": "Oracles That Cannot Fail: Anchoring and the Expectation That Moves With the Fault",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Canedo",
+  "published": "2026-08-17",
+  "why": "cited in this repository"
+ },
+ "2608.21159": {
+  "title": "AID-Guard: Stateful Authorization for Delegated Agent Effects",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Tong",
+  "published": "2026-08-21",
+  "why": "cited in this repository"
+ },
+ "2608.21363": {
+  "title": "AIREP: A Protocol for Per-Decision Evidence in AI Runtime Governance",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Ali Toygar Abak",
+  "published": "2026-09-16",
+  "why": "cited in the project's working files"
+ },
+ "2608.28833": {
+  "title": "Evaluating the Hidden Costs of Personalization in Large Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Yumeng Wang",
+  "published": "2026-08-28",
+  "why": "cited in the project's working files"
+ },
+ "2609.01338": {
+  "title": "mzCache: On-Device LLM Memory Management under Multitasking",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Hongseung Yu",
+  "published": "2026-09-01",
+  "why": "cited in the project's working files"
+ },
+ "2609.08258": {
+  "title": "Revoked but Still Authoritative: An Empirical Study of Revocation Enforcement in Agent-Memory Systems",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Shen",
+  "published": "2026-09-08",
+  "why": "cited in this repository"
+ },
+ "2609.09090": {
+  "title": "SPINE: Measuring LLM Sycophancy under Sustained Multi-Turn Pressure",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Leyuan Tang",
+  "published": "2026-10-13",
+  "why": "cited in the project's working files"
+ },
+ "2609.10657": {
+  "title": "Quantifying the Memorization-to-Generalization Transition: Scaling Laws and Phase Structure in Grokking",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Kataria",
+  "published": "2026-09-09",
+  "why": "cited in this repository"
+ },
+ "2609.30266": {
+  "title": "LLM Agents Can Easily Tamper With Their Own Traces",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Qin",
+  "published": "2026-09-24",
+  "why": "cited in this repository"
+ },
+ "2609.32341": {
+  "title": "A Comparative Analysis of Attention versus State-Space Models for In-Context Learning",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Arda",
+  "published": "2026-09-26",
+  "why": "cited in this repository"
+ },
+ "2609.33334": {
+  "title": "When to Evict, Not What to Keep: Draft-Guided Eviction for Training-Free KV-Cache Compression",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Kang",
+  "published": "2026-09-27",
+  "why": "cited in this repository"
+ },
+ "2609.36636": {
+  "title": "What Makes Recurrence Effective in Looped Language Models?",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Xinlin Zhuang",
+  "published": "2026-09-29",
+  "why": "background of a planned study on looped models"
+ },
+ "2610.00042": {
+  "title": "Zengram-Lite: An In-Browser Agentic-Memory Framework - Semantic Knowledge, Session Tracking, and Token-Budgeted Context",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Zhang",
+  "published": "2026-09-03",
+  "why": "cited in this repository"
+ },
+ "2610.05162": {
+  "title": "Memadapter: Counterfactual Adaptation Against Memory-induced Sycophancy",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Ruqing Ning",
+  "published": "2026-10-04",
+  "why": "cited in the project's working files"
+ },
+ "2610.05872": {
+  "title": "Off-Policy Merging Beats On-Policy Self-Distillation for Continual Learning",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Wu",
+  "published": "2026-10-05",
+  "why": "cited in this repository"
+ },
+ "2610.06192": {
+  "title": "Copies or Sources? Measuring How LLM Aggregators Count Restated Evidence in Multi-Agent Systems",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Gao",
+  "published": "2026-10-05",
+  "why": "cited in this repository"
+ },
+ "2610.07459": {
+  "title": "Auditable Claims about AI Agents",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Zhao",
+  "published": "2026-10-05",
+  "why": "cited in this repository"
+ },
+ "2610.08106": {
+  "title": "DRIC-Agent: Drift-Controlled Visual Benchmark Construction from Sparse Specifications",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Huang",
+  "published": "2026-10-06",
+  "why": "cited in this repository"
+ },
+ "2610.11188": {
+  "title": "What to Admit and How to Present: Governing Persistent Memory in LLM Agents",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Liu",
+  "published": "2026-10-08",
+  "why": "cited in this repository"
+ },
+ "2610.12176": {
+  "title": "Recursive Self-Improvement through Multi-Agent Self-Supervision",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Lee",
+  "published": "2026-10-08",
+  "why": "cited in this repository"
+ },
+ "2610.12582": {
+  "title": "One Model to Loop Them All: Elastic Latent Recurrence for Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Faisal Ladhak",
+  "published": "2026-10-08",
+  "why": "cited in this repository"
+ },
+ "2610.12788": {
+  "title": "What Counts as Evidence? Epistemic Cue Utilization in Large Language Models",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Zhang",
+  "published": "2026-10-08",
+  "why": "cited in this repository"
+ },
+ "2610.13008": {
+  "title": "Provenance-Aware Belief Updating in Human-AI Feedback Loops",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Huang",
+  "published": "2026-10-09",
+  "why": "cited in this repository"
+ },
+ "2610.16733": {
+  "title": "TheoPhysEval: Assessing AI agents at autonomous theoretical physics problem solving",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "A. Ramesh Chandra",
+  "published": "2026-10-09",
+  "why": "cited in the project's working files"
+ },
+ "2610.16870": {
+  "title": "SpecGuardBench: Can Coding Agents Construct Reliable Validation Harnesses from Natural Language Specifications?",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Zhong",
+  "published": "2026-10-12",
+  "why": "cited in this repository"
+ },
+ "2610.19589": {
+  "title": "JockeyBench: The Racing Analyst's Last Exam",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Xie",
+  "published": "2026-10-14",
+  "why": "cited in this repository"
+ },
+ "2610.24133": {
+  "title": "A Conditional No-Hair Theorem for Transformers: How Language Models Forget Their Prompt",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Shuyang Xiang",
+  "published": "2026-10-16",
+  "why": "cited in this repository"
+ },
+ "2610.26722": {
+  "title": "Copying Under Repetition: From Prefix Matching to Position Hashing",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Guo",
+  "published": "2026-10-19",
+  "why": "cited in this repository"
+ },
+ "2610.31372": {
+  "title": "RIDAR: Safeguarding Research Integrity in Autonomous Research Agents via Automated Detection and Runtime Intervention",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Jiening Siow",
+  "published": "2026-10-22",
+  "why": "cited in this repository"
+ },
+ "2610.34639": {
+  "title": "Cross-Loop Query Handoff: How Later Loops Redirect Two-Hop Retrieval in the Ouro Looped Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Ziyu Mu",
+  "published": "2026-10-25",
+  "why": "background of a planned study on looped models"
+ },
+ "2610.35579": {
+  "title": "Infinity Machine: a self-improving AI agent for research",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Ganesan",
+  "published": "2026-10-26",
+  "why": "cited in this repository"
+ },
+ "2610.37786": {
+  "title": "WebAnything: From the Wild Web to Scalable Agent Environments",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Xie",
+  "published": "2026-10-27",
+  "why": "cited in this repository"
+ },
+ "2611.04169": {
+  "title": "Length Is Cheap, Competition Is Not: Attention Predicts Context Rot in Retrieval",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Liu",
+  "published": "2026-11-03",
+  "why": "cited in this repository"
+ },
+ "2611.05866": {
+  "title": "Auditable Unlearning for LLMs",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Tiwary",
+  "published": "2026-11-04",
+  "why": "cited in this repository"
+ },
+ "2611.11201": {
+  "title": "When Self-Consistency Hurts: The Hidden Cost of Majority Voting in Small Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Wanrong Yang",
+  "published": "2026-11-08",
+  "why": "cited in this repository"
+ },
+ "2611.19359": {
+  "title": "One Run Is Not Enough: Reminding a small Gemma 4 coding agent of its last finding made no measurable difference in a paired test",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Passos",
+  "published": "2026-11-14",
+  "why": "cited in this repository"
+ },
+ "2611.20488": {
+  "title": "EVIDENT: Evaluating Evidence Grounding in GUI Agents",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Nam",
+  "published": "2026-11-16",
+  "why": "cited in this repository"
+ },
+ "2611.23346": {
+  "title": "Securing and Auditing Long-Horizon LLM Agents: State-Transfer Auditing and Controls in the Agent Harness",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Shah",
+  "published": "2026-11-17",
+  "why": "cited in this repository"
+ },
+ "2611.31266": {
+  "title": "Agentic Systems Need Multi-Run Evaluation: A Study of Retrieval and Response Variability in a Deployed Enterprise RAG System",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Gupta",
+  "published": "2026-10-21",
+  "why": "cited in this repository"
+ },
+ "2611.32085": {
+  "title": "ExpGuard: Guarding Long-Horizon LLM Agents against Corrupted Experience",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Chen",
+  "published": "2026-11-24",
+  "why": "cited in this repository"
+ },
+ "2611.32088": {
+  "title": "From Memory Access to Evidence Sufficiency: Diagnosing and Addressing Demand--Evidence Misalignment",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Liu",
+  "published": "2026-11-24",
+  "why": "cited in this repository"
+ },
+ "2611.32194": {
+  "title": "LLM Agent Authorization Across Context Compaction",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Fei",
+  "published": "2026-11-24",
+  "why": "cited in this repository"
+ },
+ "2611.34132": {
+  "title": "Agent-as-a-Verifier: From Scores to Evidence for General Verification",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Sun",
+  "published": "2026-11-25",
+  "why": "cited in this repository"
+ },
+ "2611.36401": {
+  "title": "Ask, Forget, Repair: What Provenance-Gated Agent Memory Costs Across Six Language Models",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Motwani",
+  "published": "2026-11-26",
+  "why": "cited in this repository"
+ },
+ "2612.02513": {
+  "title": "Forensic Visibility of Malicious Model Context Protocol (MCP) Servers: An Empirical Study Across Agent and Kernel Trust Boundaries",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Beltrán-Hernández",
+  "published": "2026-11-30",
+  "why": "cited in this repository"
+ },
+ "2612.04683": {
+  "title": "Loop Deeper or Branch Wider? Final-Loop Mixtures for Looped Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Jonathan Williams",
+  "published": "2026-12-02",
+  "why": "background of a planned study on looped models"
+ },
+ "2612.13381": {
+  "title": "One Bad Apple Spoils the Bunch: Tracing and Repairing Stealthily Poisoned Memory in LLM Agents",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Sui",
+  "published": "2026-12-08",
+  "why": "cited in this repository"
+ },
+ "2612.13385": {
+  "title": "Scaling Looped Language Models: Regularization and Efficiency in Depth",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Boyi Zeng",
+  "published": "2026-12-08",
+  "why": "background of a planned study on looped models"
+ },
+ "2612.24625": {
+  "title": "CertMem: Towards Reliable Long-Term Memory for LLM Agents via Certain Answers",
+  "title_from": "arXiv, 2026-12-24 (CITE-001)",
+  "first_author": "Huang",
+  "published": "2026-12-15",
+  "why": "cited in this repository"
+ },
+ "2612.25599": {
+  "title": "Do Loops Count as Reasoning Steps? On the Nature of Recurrence in Pretrained Looped Language Models",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Siqi Zhu",
+  "published": "2026-12-15",
+  "why": "cited in this repository"
+ },
+ "2612.36998": {
+  "title": "Looping Can Improve LLM Self-Assessment",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Shiyu Ni",
+  "published": "2026-12-22",
+  "why": "background of a planned study on looped models"
+ },
+ "2612.47240": {
+  "title": "Dory2.0 4B: A Looped Language Model That Teaches Itself",
+  "title_from": "Hugging Face Papers, 2026-12-31",
+  "first_author": "Faisal Ladhak",
+  "published": "2026-12-29",
+  "why": "behind an open model or dataset on these shelves"
+ }
+}

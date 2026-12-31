@@ -1,0 +1,302 @@
+[
+ {
+  "study": "CALC-001",
+  "script": "experiments/calc_001/score.py",
+  "line": "VERDICT 5 of 7 as registered"
+ },
+ {
+  "study": "CCC-001",
+  "script": "experiments/ccc_001/relay_extract_check.py",
+  "line": "VERDICT 3 of 3 as registered"
+ },
+ {
+  "study": "CITE-001",
+  "script": "experiments/cite_001/cite.py",
+  "line": "P1 HELD (0 not there)"
+ },
+ {
+  "study": "CITE-001",
+  "script": "experiments/cite_001/cite.py",
+  "line": "P4 HELD"
+ },
+ {
+  "study": "CITE-001",
+  "script": "experiments/cite_001/cite.py",
+  "line": "P5 REFUTED"
+ },
+ {
+  "study": "FER-002",
+  "script": "experiments/fer_002/judge.py",
+  "line": "VERDICT 7 of 9 as registered"
+ },
+ {
+  "study": "FER-003",
+  "script": "experiments/fer_003/judge3.py",
+  "line": "VERDICT 6 of 9 as registered"
+ },
+ {
+  "study": "FER-004",
+  "script": "experiments/fer_004/judge4.py",
+  "line": "VERDICT 7 of 7 as registered"
+ },
+ {
+  "study": "FER-005",
+  "script": "experiments/fer_005/reversal.py",
+  "line": "VERDICT 4 of 5 as registered"
+ },
+ {
+  "study": "KXREAL-001",
+  "script": "experiments/kxreal_001/real.py",
+  "line": "VERDICT 2 of 7 as registered (K6 and K9: --sabotage)"
+ },
+ {
+  "study": "MCG-001",
+  "script": "experiments/mcg001/release_gate/replay.py",
+  "line": "P1 REFUTED"
+ },
+ {
+  "study": "MCG-001",
+  "script": "experiments/mcg001/release_gate/replay.py",
+  "line": "P2 HELD"
+ },
+ {
+  "study": "MCG-001",
+  "script": "experiments/mcg001/release_gate/replay.py",
+  "line": "P3 HELD"
+ },
+ {
+  "study": "MCG-001",
+  "script": "experiments/mcg001/release_gate/replay.py",
+  "line": "VERDICT 2 of 3 as registered"
+ },
+ {
+  "study": "MCG-001",
+  "script": "experiments/mcg001/stock_reader/check_controller.py",
+  "line": "P1 HELD"
+ },
+ {
+  "study": "MCG-001",
+  "script": "experiments/mcg001/stock_reader/check_controller.py",
+  "line": "P2 HELD"
+ },
+ {
+  "study": "MCG-001",
+  "script": "experiments/mcg001/stock_reader/check_controller.py",
+  "line": "VERDICT 2 of 2 as registered"
+ },
+ {
+  "study": "MCG-001",
+  "script": "experiments/mcg001/stock_reader/check_hint.py",
+  "line": "P1 HELD"
+ },
+ {
+  "study": "MCG-001",
+  "script": "experiments/mcg001/stock_reader/check_hint.py",
+  "line": "P2 HELD"
+ },
+ {
+  "study": "MCG-001",
+  "script": "experiments/mcg001/stock_reader/check_hint.py",
+  "line": "VERDICT 2 of 2 as registered"
+ },
+ {
+  "study": "MCG-001",
+  "script": "experiments/mcg001/stock_reader/check_inner_voice.py",
+  "line": "P1 HELD"
+ },
+ {
+  "study": "MCG-001",
+  "script": "experiments/mcg001/stock_reader/check_inner_voice.py",
+  "line": "P2 HELD"
+ },
+ {
+  "study": "MCG-001",
+  "script": "experiments/mcg001/stock_reader/check_inner_voice.py",
+  "line": "P3 HELD"
+ },
+ {
+  "study": "MCG-001",
+  "script": "experiments/mcg001/stock_reader/check_inner_voice.py",
+  "line": "VERDICT 3 of 3 as registered"
+ },
+ {
+  "study": "MCG-001",
+  "script": "experiments/mcg001/stock_reader/run.py",
+  "line": "P1 REFUTED"
+ },
+ {
+  "study": "MCG-001",
+  "script": "experiments/mcg001/stock_reader/run.py",
+  "line": "P2 REFUTED"
+ },
+ {
+  "study": "MCG-001",
+  "script": "experiments/mcg001/stock_reader/run.py",
+  "line": "P3 HELD"
+ },
+ {
+  "study": "MCG-001",
+  "script": "experiments/mcg001/stock_reader/run.py",
+  "line": "VERDICT 1 of 3 as registered"
+ },
+ {
+  "study": "NEED-001",
+  "script": "experiments/need_001/need.py",
+  "line": "VERDICT 5 of 7 as registered"
+ },
+ {
+  "study": "NEED-002",
+  "script": "experiments/need_002/rival.py",
+  "line": "VERDICT 4 of 4 as registered"
+ },
+ {
+  "study": "SEEDS-003",
+  "script": "experiments/seeds_003/blind_spot.py",
+  "line": "VERDICT 3 of 6 as registered (T7: --sabotage)"
+ },
+ {
+  "study": "SEEDS-004",
+  "script": "experiments/seeds_004/size.py",
+  "line": "B0  HELD"
+ },
+ {
+  "study": "SEEDS-004",
+  "script": "experiments/seeds_004/size.py",
+  "line": "B1  HELD"
+ },
+ {
+  "study": "SEEDS-004",
+  "script": "experiments/seeds_004/size.py",
+  "line": "B2  HELD"
+ },
+ {
+  "study": "SEEDS-004",
+  "script": "experiments/seeds_004/size.py",
+  "line": "B3  REFUTED"
+ },
+ {
+  "study": "SEEDS-004",
+  "script": "experiments/seeds_004/size.py",
+  "line": "B4  REFUTED"
+ },
+ {
+  "study": "SEEDS-004",
+  "script": "experiments/seeds_004/size.py",
+  "line": "B5  HELD"
+ },
+ {
+  "study": "SEEDS-004",
+  "script": "experiments/seeds_004/size.py",
+  "line": "VERDICT 4 of 8 as registered"
+ },
+ {
+  "study": "SEEDS-005",
+  "script": "experiments/seeds_005/factorial.py",
+  "line": "VERDICT 4 of 5 as registered (E6: --sabotage)"
+ },
+ {
+  "study": "SEEDS-006",
+  "script": "experiments/seeds_006/words.py",
+  "line": "VERDICT 5 of 6 as registered (U7: --sabotage)"
+ },
+ {
+  "study": "SEEDS-008",
+  "script": "experiments/seeds_008/by_name.py",
+  "line": "VERDICT 4 of 4 as registered (X5: --sabotage)"
+ },
+ {
+  "study": "SEEDS-010",
+  "script": "experiments/seeds_010/sections.py",
+  "line": "VERDICT 4 of 4 as registered (Z5: --sabotage)"
+ },
+ {
+  "study": "SEEDS-011",
+  "script": "experiments/seeds_011/one_key.py",
+  "line": "VERDICT 4 of 4 as registered (K5: --sabotage)"
+ },
+ {
+  "study": "SWARM-002",
+  "script": "experiments/swarm_002/run.py",
+  "line": "P1 HELD: +1909 targets (+9.3213 pp), required >= +410"
+ },
+ {
+  "study": "SWARM-002",
+  "script": "experiments/swarm_002/run.py",
+  "line": "P2 HELD: -124 targets (-0.6055 pp), required >= -204"
+ },
+ {
+  "study": "SWARM-002",
+  "script": "experiments/swarm_002/run.py",
+  "line": "P3 REFUTED: -1236 targets (-3.0176 pp), required >= +205"
+ },
+ {
+  "study": "SWARM-002",
+  "script": "experiments/swarm_002/run.py",
+  "line": "VERDICT 2 of 3 as registered"
+ },
+ {
+  "study": "Note 086, extraction",
+  "script": "scripts/note086_extraction.py",
+  "line": "P1 HELD"
+ },
+ {
+  "study": "Note 086, extraction",
+  "script": "scripts/note086_extraction.py",
+  "line": "P2 HELD"
+ },
+ {
+  "study": "Note 086, extraction",
+  "script": "scripts/note086_extraction.py",
+  "line": "P3 HELD"
+ },
+ {
+  "study": "Note 086, extraction",
+  "script": "scripts/note086_extraction.py",
+  "line": "P4 HELD"
+ },
+ {
+  "study": "Note 086, extraction",
+  "script": "scripts/note086_extraction.py",
+  "line": "VERDICT 4 of 4 as registered"
+ },
+ {
+  "study": "SWAY-ELASTIC-001",
+  "script": "simulations/sway_elastic_001.py",
+  "line": "P1 REFUTED"
+ },
+ {
+  "study": "SWAY-ELASTIC-001",
+  "script": "simulations/sway_elastic_001.py",
+  "line": "P2 HELD"
+ },
+ {
+  "study": "SWAY-ELASTIC-001",
+  "script": "simulations/sway_elastic_001.py",
+  "line": "P3 HELD"
+ },
+ {
+  "study": "SWAY-ELASTIC-001",
+  "script": "simulations/sway_elastic_001.py",
+  "line": "P4 HELD"
+ },
+ {
+  "study": "SWAY-ELASTIC-001",
+  "script": "simulations/sway_elastic_001.py",
+  "line": "P5 HELD"
+ },
+ {
+  "study": "SWAY-ELASTIC-001",
+  "script": "simulations/sway_elastic_001.py",
+  "line": "P6 HELD"
+ },
+ {
+  "study": "SWAY-ELASTIC-001",
+  "script": "simulations/sway_elastic_001.py",
+  "line": "P7 HELD"
+ },
+ {
+  "study": "SWAY-ELASTIC-001",
+  "script": "simulations/sway_elastic_001.py",
+  "line": "VERDICT 6 of 7 as registered"
+ }
+]

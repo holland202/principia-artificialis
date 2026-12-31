@@ -1,0 +1,176 @@
+10.1007/s10623-014-9938-4	Worst-case to average-case reductions for module lattices	security
+10.1086/261849	A Theory of Fads, Fashion, Custom, and Cultural Change as Informational Cascades	swarm
+10.1145/1060590.1060603	On lattices, learning with errors, random linear codes, and cryptography	security
+10.1109/TSE.1986.6312924	An experimental evaluation of the assumption of independence in multiversion programming	testing
+10.1214/ss/1177009939	Bayesian Experimental Design: A Review	statistics
+10.1145/1653662.1653666	False data injection attacks against state estimation in electric power grids	industrial
+10.1145/1952982.1952995	False data injection attacks against state estimation in electric power grids	industrial
+10.1109/TSE.2009.35	Scalable and Effective Test Generation for Role-Based Access Control Systems	testing
+10.1109/32.988498	Simplifying and isolating failure-inducing input	testing
+10.1145/3287560.3287566	Actionable Recourse in Linear Classification	accountability
+10.1145/3715275.3732008	Time Can Invalidate Algorithmic Recourse	accountability
+10.1016/j.shpsa.2025.102102	Consciousness and the measurement problem	mind
+10.1109/EuroSP.2018.00031	Attacking Deterministic Signature Schemes Using Fault Attacks	security
+10.1145/3772318.3790459	TurnStyle: A Framework for Analyzing Human Conversational Behaviors to Predict Success in LLM-Assisted Tasks	language models
+10.1371/journal.pcbi.1011465	Integrated information theory (IIT) 4.0: Formulating the properties of phenomenal existence in physical terms	mind
+10.1109/TSE.2014.2372785	The Oracle Problem in Software Testing: A Survey	testing
+10.1109/TPWRS.2019.2894769	Power System Dynamic State Estimation: Motivations, Definitions, Methodologies, and Future Work	industrial
+10.1007/s11023-022-09611-z	Contestable AI by Design: Towards a Framework	accountability
+10.1038/s41567-020-0990-x	A strong no-go theorem on the Wigner’s friend paradox	quantum
+10.1038/s41567-020-1008-4	Underground test of gravity-related wave function collapse	quantum
+10.1038/s41586-025-08888-1	Adversarial testing of global neuronal workspace and integrated information theories of consciousness	mind
+10.1038/nphys1202	Quantum Darwinism	quantum
+10.1145/3442188.3445899	Algorithmic Recourse	accountability
+10.1145/3638242	A Systematic Literature Review on Hardware Reliability Assessment Methods for Deep Neural Networks	testing
+10.1038/30918	Collective dynamics of ‘small-world’ networks	networks
+10.1371/journal.pone.0167475	Scholarly Context Adrift: Three out of Four URI References Lead to Changed Content	evidence
+10.6028/NIST.FIPS.203	Module-lattice-based key-encapsulation mechanism standard	security
+10.2202/1544-6115.1585	Permutation P-values Should Never Be Zero: Calculating Exact P-values When Permutations Are Randomly Drawn	statistics
+10.6028/NIST.FIPS.180-4	Secure hash standard	security
+10.17487/RFC5652	Cryptographic Message Syntax (CMS)	security
+10.1109/IROS.2016.7759652	A distributed deterministic spiral search algorithm for swarms	swarm
+10.1145/2463372.2463389	Synergy in ant foraging strategies	swarm
+10.2189/asqu.52.4.667	The Network Structure of Exploration and Exploitation	swarm
+10.17487/RFC8032	Edwards-Curve Digital Signature Algorithm (EdDSA)	security
+10.1007/s11721-015-0104-z	Beyond pheromones: evolving error-tolerant, flexible, and scalable ant-inspired robot swarms	swarm
+10.6028/NIST.SP.800-90B	Recommendation for the entropy sources used for random bit generation	security
+10.6028/NIST.SP.800-185	SHA-3 derived functions: cSHAKE, KMAC, TupleHash and ParallelHash	security
+10.1111/brv.12883	A guide to area‐restricted search: a foundational foraging behaviour	swarm
+10.3390/e28040394	Quantum Superpositions of Conscious States in a Minimal Integrated Information Model	quantum
+10.1145/3701716.3715240	KAG: Boosting LLMs in Professional Domains via Knowledge Augmented Generation	language models
+10.1145/3701716.3715490	Don't Do RAG: When Cache-Augmented Generation is All You Need for Knowledge Tasks	language models
+10.6028/NIST.AI.100-1	Artificial Intelligence Risk Management Framework (AI RMF 1.0)	accountability
+10.6028/NIST.FIPS.204	Module-lattice-based digital signature standard	security
+10.32604/cmc.2026.082270	Auditable LLM Autonomy for Operational Decision-Making: Big Data Evidence and Decision Traces	accountability
+10.6028/NIST.FIPS.205	Stateless hash-based digital signature standard	security
+10.6028/NIST.IR.8413-upd1	Status report on the third round of the NIST Post-Quantum Cryptography Standardization process	security
+10.6028/NIST.FIPS.186-5	Digital Signature Standard (DSS)	security
+10.1016/j.jprocont.2022.06.002	A practical physical watermarking approach to detect replay attacks in a CPS	industrial
+10.1109/ICRA.2019.8794240	Comparing Physical and Simulated Performance of a Deterministic and a Bio-inspired Stochastic Foraging Strategy for Robot Swarms	swarm
+10.6028/NIST.SP.800-90Ar1	Recommendation for Random Number Generation Using Deterministic Random Bit Generators	security
+10.1098/rsif.2021.0915	Individual exploration and selective social learning: balancing exploration–exploitation trade-offs in collective foraging	swarm
+10.1073/pnas.1611835114	Overcoming catastrophic forgetting in neural networks	learning
+10.1145/3458723	Datasheets for datasets	accountability
+10.1038/s41586-022-05434-1	Suppressing quantum errors by scaling a surface code logical qubit	quantum
+10.1145/3442188.3445922	On the Dangers of Stochastic Parrots	language models
+10.1002/j.1538-7305.1948.tb01338.x	A Mathematical Theory of Communication	information
+10.1038/323533a0	Learning representations by back-propagating errors	learning
+10.1103/PhysRevA.86.032324	Surface codes: Towards practical large-scale quantum computation	quantum
+10.1038/nature14236	Human-level control through deep reinforcement learning	learning
+10.1038/nrn3475	Power failure: why small sample size undermines the reliability of neuroscience	evidence
+10.1073/pnas.79.8.2554	Neural networks and physical systems with emergent collective computational abilities.	learning
+10.1038/533452a	1,500 scientists lift the lid on reproducibility	evidence
+10.1038/s42256-020-00257-z	Shortcut learning in deep neural networks	evidence
+10.1073/pnas.1708274114	The preregistration revolution	evidence
+10.1090/S0273-0979-09-01249-X	Topology and data	topology
+10.1103/PhysRevLett.77.198	Perfect Quantum Error Correcting Code	quantum
+10.1162/089976698300017746	Natural Gradient Works Efficiently in Learning	information
+10.1038/s41586-021-03819-2	Highly accurate protein structure prediction with AlphaFold	learning
+10.1111/j.2517-6161.1995.tb02031.x	Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing	statistics
+10.1147/rd.53.0183	Irreversibility and Heat Generation in the Computing Process	thermodynamics
+10.1103/PhysRevE.60.2721	Entropy production fluctuation theorem and the nonequilibrium work relation for free energy differences	thermodynamics
+10.1162/neco.1997.9.8.1735	Long Short-Term Memory	learning
+10.1145/3287560.3287596	Model Cards for Model Reporting	accountability
+10.1126/science.220.4598.671	Optimization by Simulated Annealing	thermodynamics
+10.1038/s41586-024-08449-y	Quantum error correction below the surface code threshold	quantum
+10.1214/20-AOS1991	Time-uniform, nonparametric, nonasymptotic confidence sequences	statistics
+10.1126/science.aac4716	Estimating the reproducibility of psychological science	evidence
+10.1126/science.286.5439.509	Emergence of Scaling in Random Networks	networks
+10.1214/ss/1009213726	Statistical Modeling: The Two Cultures (with comments and a rejoinder by the author)	statistics
+10.1103/PhysRevLett.78.2690	Nonequilibrium Equality for Free Energy Differences	thermodynamics
+10.1103/PhysRevA.52.R2493	Scheme for reducing decoherence in quantum computer memory	quantum
+10.1371/journal.pmed.0020124	Why Most Published Research Findings Are False	evidence
+10.1038/s41586-019-1666-5	Quantum supremacy using a programmable superconducting processor	quantum
+10.1007/s10994-006-6226-1	Extremely randomized trees	learning
+10.1038/s42256-019-0048-x	Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead	accountability
+10.1038/nature10872	Experimental verification of Landauer’s principle linking information and thermodynamics	thermodynamics
+10.1103/PhysRev.106.620	Information Theory and Statistical Mechanics	information
+10.1145/357401.357402	End-to-end arguments in system design	systems
+10.1214/aoms/1177729694	On Information and Sufficiency	information
+10.1126/science.1091277	Harnessing Nonlinearity: Predicting Chaotic Systems and Saving Energy in Wireless Communication	learning
+10.3115/1073083.1073135	BLEU	language models
+10.1007/s00454-004-1146-y	Computing Persistent Homology	topology
+10.1038/s41586-023-06747-5	Solving olympiad geometry without human demonstrations	learning
+10.1103/PhysRevLett.114.158101	Thermodynamic Uncertainty Relation for Biomolecular Processes	thermodynamics
+10.1145/2523813	A survey on concept drift adaptation	evidence
+10.1007/b106715	Algorithmic Learning in a Random World	statistics
+10.1145/3422622	Generative adversarial networks	learning
+10.1007/BF00115009	Learning to predict by the methods of temporal differences	learning
+10.1109/TNN.2008.2005605	The Graph Neural Network Model	learning
+10.1007/978-4-431-55978-8	Information Geometry and Its Applications	information
+10.1023/A:1010933404324	Random Forests	learning
+10.1016/j.patter.2023.100804	Leakage and the reproducibility crisis in machine-learning-based science	evidence
+10.1109/TSE.2010.62	An Analysis and Survey of the Development of Mutation Testing	testing
+10.1145/2939672.2939785	XGBoost	learning
+10.1016/j.jfa.2008.11.001	Ricci curvature of Markov chains on metric spaces	topology
+10.1147/rd.176.0525	Logical Reversibility of Computation	thermodynamics
+10.1016/j.neunet.2014.09.003	Deep learning in neural networks: An overview	learning
+10.1109/TIT.1967.1053964	Nearest neighbor pattern classification	learning
+10.1145/358198.358210	Reflections on trusting trust	security
+10.1023/A:1013689704352	Finite-time Analysis of the Multiarmed Bandit Problem	statistics
+10.1038/s41586-023-06924-6	Mathematical discoveries from program search with large language models	language models
+10.1126/science.aar6404	A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play	learning
+10.1038/s41586-022-05172-4	Discovering faster matrix multiplication algorithms with reinforcement learning	learning
+10.1038/s41586-024-07566-y	AI models collapse when trained on recursively generated data	language models
+10.1093/biomet/82.4.669	Causal diagrams for empirical research	statistics
+10.1145/359545.359563	Time, clocks, and the ordering of events in a distributed system	systems
+10.1126/science.1254295	Programmable self-assembly in a thousand-robot swarm	swarm
+10.1115/1.3662552	A New Approach to Linear Filtering and Prediction Problems	systems
+10.1037/h0042519	The perceptron: A probabilistic model for information storage and organization in the brain.	learning
+10.1109/CVPR.2016.90	Deep Residual Learning for Image Recognition	learning
+10.1007/s11263-015-0816-y	ImageNet Large Scale Visual Recognition Challenge	learning
+10.1038/sdata.2016.18	The FAIR Guiding Principles for scientific data management and stewardship	evidence
+10.1038/s41586-024-07421-0	Detecting hallucinations in large language models using semantic entropy	language models
+10.1109/5.726791	Gradient-based learning applied to document recognition	learning
+10.1007/BF00992698	Q-learning	learning
+10.1007/BF02551274	Approximation by superpositions of a sigmoidal function	learning
+10.1103/PhysRevLett.71.2401	Probability of second law violations in shearing steady states	thermodynamics
+10.1093/mind/LIX.236.433	I.—COMPUTING MACHINERY AND INTELLIGENCE	mind
+10.18653/v1/N19-1423	BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding	language models
+10.1145/2939672.2939778	"Why Should I Trust You?"	accountability
+10.1007/BF00994018	Support-vector networks	learning
+10.1145/3065386	ImageNet classification with deep convolutional neural networks	learning
+10.1145/357172.357176	The Byzantine Generals Problem	systems
+10.1162/tacl_a_00290	Neural Network Acceptability Judgments	language models
+10.3758/BF03196002	Social learning strategies	swarm
+10.22331/q-2018-08-06-79	Quantum Computing in the NISQ era and beyond	quantum
+10.1016/S0003-4916(02)00018-0	Fault-tolerant quantum computation by anyons	quantum
+10.1126/science.1184719	Why Copy Others? Insights from the Social Learning Strategies Tournament	swarm
+10.1038/299802a0	A single quantum cannot be cloned	quantum
+10.2307/3001968	Individual Comparisons by Ranking Methods	statistics
+10.1177/0956797611417632	False-Positive Psychology	evidence
+10.1287/orsc.2.1.71	Exploration and Exploitation in Organizational Learning	swarm
+10.1177/1745691612459058	Scientific Utopia	evidence
+10.1038/nrn2787	The free-energy principle: a unified brain theory?	mind
+10.1137/S0097539795293172	Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer	quantum
+10.1162/coli_a_00422	Probing Classifiers: Promises, Shortcomings, and Advances	language models
+10.1103/PhysRevLett.96.181602	Holographic Derivation of Entanglement Entropy from the anti–de Sitter Space/Conformal Field Theory Correspondence	quantum
+10.1103/PhysRevB.75.155111	Localization of interacting fermions at high temperature	quantum
+10.1038/s42254-021-00314-5	Physics-informed machine learning	learning
+10.1016/0024-3795(75)90075-0	Completely positive linear maps on complex matrices	quantum
+10.1214/aos/1176344552	Bootstrap Methods: Another Look at the Jackknife	statistics
+10.1007/JHEP04(2015)163	Bulk locality and quantum error correction in AdS/CFT	quantum
+10.1145/3236009	A Survey of Methods for Explaining Black Box Models	accountability
+10.1017/CBO9780511976667	Quantum Computation and Quantum Information	quantum
+10.1103/PhysicsPhysiqueFizika.1.195	On the Einstein Podolsky Rosen paradox	quantum
+10.1126/science.aag2302	Solving the quantum many-body problem with artificial neural networks	quantum
+10.1214/20-AOS2020	E-values: Calibration, combination and applications	statistics
+10.1080/01621459.1927.10502953	Probable Inference, the Law of Succession, and Statistical Inference	statistics
+10.1093/comjnl/7.4.308	A Simplex Method for Function Minimization	statistics
+10.1214/aoms/1177731118	Sequential Tests of Statistical Hypotheses	statistics
+10.1088/1742-5468/ab3985	On the information bottleneck theory of deep learning*	information
+10.1093/jrsssb/qkae011	Safe testing	statistics
+10.1126/science.1099901	Spatial Representation in the Entorhinal Cortex	mind
+10.22331/q-2021-10-05-557	Gate Set Tomography	quantum
+10.1007/s11222-007-9033-z	A tutorial on spectral clustering	learning
+10.1093/biomet/26.4.404	THE USE OF CONFIDENCE OR FIDUCIAL LIMITS ILLUSTRATED IN THE CASE OF THE BINOMIAL	statistics
+10.1038/s41467-018-07090-4	Barren plateaus in quantum neural network training landscapes	quantum
+10.1088/1126-6708/2008/10/065	Fast scramblers	quantum
+10.1093/jrsssb/qkad009	Estimating means of bounded random variables by betting	statistics
+10.1103/RevModPhys.91.045002	Machine learning and the physical sciences	learning
+10.1103/RevModPhys.75.715	Decoherence, einselection, and the quantum origins of the classical	quantum
+10.1080/09500349708231894	Prescription for experimental determination of the dynamics of a quantum black box	quantum
+10.1103/PhysRevLett.52.1	Characterization of Chaotic Quantum Spectra and Universality of Level Fluctuation Laws	quantum
+10.1162/tacl_a_00638	Lost in the Middle: How Language Models Use Long Contexts	language models
+10.1145/3571730	Survey of Hallucination in Natural Language Generation	language models
+10.1103/PhysRevLett.79.325	Quantum Mechanics Helps in Searching for a Needle in a Haystack	quantum
