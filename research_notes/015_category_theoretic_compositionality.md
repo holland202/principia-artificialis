@@ -61,6 +61,8 @@ concrete candidate category first.
   kernel in this category (memoryless, given the current state), or does it
   depend on more history than the category can represent?
 
+> **Addition, 2026-12-30 ([RECHECK-008](../docs/RECHECK-008_RESULTS.md), wording only).** In the Kleisli category of the distribution monad the objects are the answer sets themselves (or measurable spaces), and the Markov kernels run between them. A distribution is a kernel that starts from the one-point set. A category with distributions as objects exists too, but there a kernel from p to q has to turn p into exactly q ([overview](https://en.wikipedia.org/wiki/Category_of_Markov_kernels)). The question at the end stays the same. Since October a small program checks the composition rules on made-up kernels and shows a hidden history that breaks the Markov assumption: [exp015a](../experiments/exp015a_composition.py). It is no test of a model. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ## Open Questions
 
 - Is the memoryless (Markov) assumption even approximately true for real chain-of-thought, or does state leak in a way that breaks the categorical structure before compositionality is even the interesting question?

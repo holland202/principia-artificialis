@@ -1,12 +1,24 @@
 # note060 — The Reachability Denominator
 
-**Status:** Draft — measured, INSTRUMENT LOST
+**Status:** Draft — ⚠ measured, instrument rebuilt; P13 REFUTED on 2026-12-30, so the count without arguments is withdrawn
 **Reference code:** NONE. `scripts/note060_reference.py` was deleted on
 2026-09-11 (see "The instrument is gone" below). The numbers in this note
 were measured on the device named above and cannot currently be regenerated.
 **Contributors:** Chad Edward Holland; Claude (Anthropic)
 **Device:** Samsung Galaxy S25 Ultra, Termux, aarch64, Python 3.14
 **Date:** 2026-08-27
+
+> **Addition, 2026-12-30 ([RECHECK-008](../docs/RECHECK-008_RESULTS.md), exploratory).** The lost instrument is back, and it does not give the old number.
+>
+> - **P13 is REFUTED.** `scripts/note060_reference.py` has been in the repository again since 2026-09-11, and nobody had run it on the target. Run now on `calibrate_governance.py` at `33ad55e`, without arguments, it finds 91 eligible sites, as registered, and reaches 44 of them, not 25. As P13 says, the numbers for that run (25, 66 and 12.0%) are withdrawn, not adjusted.
+> - **The likely cause is heat.** The target reads the phone's temperature and stops before its first cycle at 48 °C or more. With a simulated 50 °C it reaches exactly 25 sites, and with 40 °C it reaches 46. The three trials under P7 below took 0.20 to 0.45 seconds with every counter at 0, which fits a stop by heat. The full 500 cycles took 98 seconds here. No record of the phone's temperature was found, so this stays an inference.
+> - **The other row holds.** With `--sweep` the rebuilt instrument reaches 30 of 91, exactly as the phone did. The sweep never reads the temperature, so this fits the explanation too: same instrument, same file, and only the run that heat can stop differs.
+> - **P1 depends on the temperature too.** Unreached are 66 of 91 when it is hot, 47 without a thermometer and 45 at 40 °C. At 40 °C that is no majority any more.
+> - **The answer to P7 stands, and no longer needs `--sweep`.** On a cool machine line 513 runs without arguments (208 rejections), and the change still ends with exit code 1 as before: SURVIVED on live code. The mutant that ran past 180 seconds in note 059 may have been one that started while the phone was cooler.
+> - **What stays:** the point of this note. A score needs its denominator, and the denominator needs the conditions of the run.
+>
+> The lines "Reference code: NONE" and "cannot currently be regenerated" above are out of date. Status until today, word for word: "Draft — measured, INSTRUMENT LOST".
+> *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
 
 ---
 

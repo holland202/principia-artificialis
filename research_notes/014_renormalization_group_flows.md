@@ -113,6 +113,8 @@ From Note #006, tensor-train decomposition reveals the effective rank of reasoni
 
 This provides a computational pathway to test Conjecture 3.3: measure TT-ranks during training. If they decrease and stabilize, the model is approaching criticality.
 
+> **Addition, 2026-12-30 ([RECHECK-008](../docs/RECHECK-008_RESULTS.md), exploratory).** Proposition 6.1 and corollary 6.2 do not hold as written. An exact tensor train gives the matrix back, so nothing is integrated out. Only cutting its ranks does that, and then it is no longer exact. And a low rank does not mean near a fixed point. Twice the identity has the lowest ranks there are (1 everywhere) and makes the state 1024 times larger in 10 layers. A random rotation has the highest ones (4, 16, 64, 16, 4) and keeps the size (1.0000). So falling ranks would not test conjecture 3.3. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ---
 
 ### 7. Experimental Protocol: RG Spectroscopy

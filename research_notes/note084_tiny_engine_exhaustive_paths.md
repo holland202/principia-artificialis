@@ -220,6 +220,9 @@ hand-made grids: a known circuit is found, a backup pair is detected, and sabota
 
 - **Repair or redundancy:** measure each layer-1 head's direct effect on the output with and without its
   partner. If a head's contribution grows when its partner is removed, that is active repair.
+
+  > **Addition, 2026-12-30 ([RECHECK-008](../docs/RECHECK-008_RESULTS.md), wording only).** Answered by [[note085_layernorm_offset_backup_heads]] for these models: the partner's own contribution does not grow, it changes by exactly 0. So it is redundancy. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 - The registered doors stand: zero versus mean ablation, length 1,024, and version-1 weights.
 
 ## Provenance (M13), results

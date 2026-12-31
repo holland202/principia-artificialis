@@ -73,6 +73,8 @@ The mathematics of Ricci curvature on metric measure spaces (Ollivier, 2009) is 
 
 6. **Random matrix theory attention spectra** (Note #037): Level‑spacing statistics already show deviations from Wigner’s law. Ricci curvature may be the underlying cause.
 
+> **Addition, 2026-12-30 ([RECHECK-008](../docs/RECHECK-008_RESULTS.md), wording only).** Items 5 and 6 describe two notes wrongly. [[note038_free_physics_principle]] says that estimates from few data get better when a known limit is enforced. It says nothing about neural representations. [[037_random_matrix_theory_attention]] had not looked at any model when this was written. When it did, in November, the bulk of the attention matrices followed Wigner's law, trained or not (0.5322 and 0.5328 in two models, 0.5317 and 0.5304 before training). Only the largest singular values differ a little. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ## The experiment
 
 ### Setup

@@ -29,6 +29,8 @@ $$
 
 When $\Delta F$ exceeds a budget set by current thermal headroom, the state is preferentially evicted.
 
+> **Addition, 2026-12-30 ([RECHECK-008](../docs/RECHECK-008_RESULTS.md), exploratory).** **(1)** The formula is the free energy itself, not a difference. The difference to the state of equilibrium would be T times the relative entropy between the two. **(2)** F falls as the phone gets hotter, so a fixed budget works backwards. With the numbers of the reference script the stale state has −116.46 at 30 °C and −121.66 at 43 °C. A budget of −120 throws it out on a cool phone and keeps it on a hot one. The budget has to fall faster than F does. **(3)** The prediction in step 4 below has no number, and it is NOT RUN. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ## Connection to Existing Notes
 
 - Builds on **Thermodynamic Arrow of Reasoning** (#004, #011)

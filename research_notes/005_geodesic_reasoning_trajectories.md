@@ -18,6 +18,8 @@ $$L(\gamma) = \int_0^1 \sqrt{ g_{ij}(\gamma(t)) \dot{\gamma}^i(t) \dot{\gamma}^j
 
 Geodesics minimize this length (like straight lines in curved space).
 
+> **Addition, 2026-12-30 ([RECHECK-008](../docs/RECHECK-008_RESULTS.md), wording only).** While a model answers, its parameters do not move, so a path through parameter space would have length 0. The path has to run through the activations, or through the word distributions that they lead to. And a geodesic is only sure to be the shortest path between points that lie close enough together. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
+
 ## Creative Insight
 
 Chain-of-Thought prompting can be viewed as an approximate geodesic optimization — providing intermediate points that smooth the path through the manifold, reducing total "distance" and error.
