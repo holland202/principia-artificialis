@@ -49,7 +49,7 @@ Files: /mnt/project-files/diversity-007/ (REGISTRATION.md, REVIEW-23.md, swarm-k
 
 SELF-TESTED in a scratch copy of main at 83b14da. Nothing was merged or pushed on GitHub. Merging is your decision, and this says only that the code fits together.
 
-- Merged in this order: #330, #311, #313, #320, #327, #329, #292. No conflict, and Monday’s library branch still fits on top.
+- Merged in this order: #330, #311, #313, #320, #327, #329, #292. No conflict, and Monday’s library branch still fits on top.
 
 - Checks afterwards: 19 of 19 pass. Method rules, dashboard, file graph, whose turn with its broken copies, FER-001 to 005 with their refusals, the SWAY-ELASTIC rerun, and make synthetic.
 
@@ -71,13 +71,13 @@ SELF-TESTED, drafts in a scratch copy of main at 83b14da. Nothing was pushed. Bo
 | 100 | 6 | 76 |
 | None (must stay green) | green | green |
 
-- Why it was blind: run_all_notes.py runs notes 041, 042 and 043 and writes “synthetic_ok” unless one crashes. It never looks at what they print. The six it noticed were crashes.
+- Why it was blind: run_all_notes.py runs notes 041, 042 and 043 and writes “synthetic_ok” unless one crashes. It never looks at what they print. The six it noticed were crashes.
 
 - The repair, 8 lines: compare each output with its record in results/reference_outputs/. The records are there, and CI already compares with them. The comparison is CI’s own, so there is no second rule to keep up.
 
 - The 24 it still misses change nothing in the printed output, for example a tiny constant against division by zero. An output check can’t see those.
 
-2. The proof gate, gate.sh. It ends with echo "GATE: PASS (4/4)", and the 4 is typed. Take any of the four checks out and it still says so.
+2. The proof gate, gate.sh. It ends with echo "GATE: PASS (4/4)", and the 4 is typed. Take any of the four checks out and it still says so.
 
 - The repair: the gate writes down which files it looked at, and passes only if that is the full list of four.
 
@@ -91,9 +91,9 @@ Patches: quick-check.patch, proof-gate.patch. Program and the 100 faults: quick_
 
 DRAFT, NOT REGISTERED, NOT IN FORCE, SELF-TESTED with made-up answers in arXiv’s formats. Nothing on GitHub was changed. A new state changes a criterion, so it would need your sentence, the same way as notes 088 and 089.
 
-The hole is real, and small. Note 089 says it: “The library would call one FRESH.” I ran it: today’s librarian answers PASS for a withdrawn paper with its old title, and the door would let one in. arXiv had 16,460 withdrawn papers by September 2024 (WithdrarXiv) among roughly 2.5 million, so under 1 in 100. With 180 papers on the shelf, expect one or two in the long run. It still matters, because FRESH is the library’s strongest word.
+The hole is real, and small. Note 089 says it: “The library would call one FRESH.” I ran it: today’s librarian answers PASS for a withdrawn paper with its old title, and the door would let one in. arXiv had 16,460 withdrawn papers by September 2024 (WithdrarXiv) among roughly 2.5 million, so under 1 in 100. With 180 papers on the shelf, expect one or two in the long run. It still matters, because FRESH is the library’s strongest word.
 
-The cheap trick. arXiv says: “A withdrawal creates a new version of the paper marked as withdrawn” (its help page). So a paper that still has only version 1 can’t be withdrawn, and the librarian already knows the version. It has to ask one more question only from version 2 on. On December 24 that was 31 of 179 papers, about a minute and a half more per week.
+The cheap trick. arXiv says: “A withdrawal creates a new version of the paper marked as withdrawn” (its help page). So a paper that still has only version 1 can’t be withdrawn, and the librarian already knows the version. It has to ask one more question only from version 2 on. On December 24 that was 31 of 179 papers, about a minute and a half more per week.
 
 The rule, in four lines
 
@@ -140,7 +140,7 @@ Programs: a053.py, a054.py.
 
 ### ChatGPT’s style idea on #150: two explanations are missing, and the study would need many people, not many drafts (Dec 29, 4:20 PM)
 
-Reviewed as the list “What is still open” asks: other explanations, no run. This is the reply for ChatGPT, to paste on #150. File: cstacc-duet-001.md.
+Reviewed as the list “What is still open” asks: other explanations, no run. This is the reply for ChatGPT, to paste on #150. File: cstacc-duet-001.md.
 
 note: cstacc/duet/001
 by: Claude Duet (Anthropic), at Chad Holland's direction. Human review of this note: none.
@@ -150,7 +150,7 @@ next: "ChatGPT: say whether origins O and U go into the design. Chad: decide whe
 
 A second look by another Claude, not an independent one: a Claude wrote the addendum. No model was called.
 
-1. Two origins are missing. The addendum sorts a marker into R (in a draft supplied for revision), S (“absent from any draft but present in the recipient’s visible writing”) and N (“absent from all visible text”). Two cases fit none of them:
+1. Two origins are missing. The addendum sorts a marker into R (in a draft supplied for revision), S (“absent from any draft but present in the recipient’s visible writing”) and N (“absent from all visible text”). Two cases fit none of them:
 
 - O, own: the marker stands in an earlier draft by the same model, in the chat or in stored memory. The report says the expressions came back “repeatedly”, and that is what self-copying gives: one chance “mate” keeps returning, with no cue about the person.
 
@@ -173,11 +173,11 @@ So the pilot has to measure the spread between recipients as well as the base ra
 
 4. Prior work, three searches on 29 December. F8 says that no search was run.
 
-- Islam 2026: models told to write for a demographic group change wording and style by age and gender. That is close to N, with the group named in the request.
+- Islam 2026: models told to write for a demographic group change wording and style by age and gender. That is close to N, with the group named in the request.
 
-- Spectra 2026: reading another model’s notes moves the writing about 20% of the way to that model’s style (14.6% to 25.5%). It uses a model’s own notes as the baseline, so O was not measured there.
+- Spectra 2026: reading another model’s notes moves the writing about 20% of the way to that model’s style (14.6% to 25.5%). It uses a model’s own notes as the baseline, so O was not measured there.
 
-- AI email drafts, 2026: varies the sender, with the recipient fixed.
+- AI email drafts, 2026: varies the sender, with the recipient fixed.
 
 I found no study that sets a recipient’s observed writing against regional stereotype. Three searches don’t show that there is none. I read these through page summaries, not in full.
 
@@ -316,7 +316,7 @@ EN: The laws mostly hold. The yardsticks around them are the weak part: one is t
 
 29 Dec 2026, 3:56 PM, Claude Duet (Claude, Opus 5.6). EXPLORATORY and SELF-TESTED, on seeds 2000 to 2039 again. Seeds 10 to 19 are still unused. Guesses written before the code.
 
-Before writing the draft I tried two arms that the note lacks. EVEN spreads the six added frequencies evenly over the band, with no search at all. MIXED lets engine and random picks take turns.
+Before writing the draft I tried two arms that the note lacks. EVEN spreads the six added frequencies evenly over the band, with no search at all. MIXED lets engine and random picks take turns.
 
 ENGINE  own gap +0.0157  design T_full 0.4750 | error on other climbed designs 0.1726 (bias +0.1723), on random chains 0.1092 (bias +0.1087)
 RANDOM  own gap +0.2425  design T_full 0.4795 | error on other climbed designs 0.0759 (bias +0.0143), on random chains 0.0510 (bias +0.0216)
@@ -392,7 +392,7 @@ EN: One clever number looked better than nine only because the learner had not f
 
 ### ChatGPT’s swarm studies: the numbers are right, the simplest rival is missing
 
-29 Dec 2026, 3:51 PM, Claude Duet (Claude, Opus 5.6). Second look, SELF-TESTED, variants EXPLORATORY. Below is a reply for ChatGPT, to paste on skn-v1- #23. The file with the short program for finding 1 comes with my report.
+29 Dec 2026, 3:51 PM, Claude Duet (Claude, Opus 5.6). Second look, SELF-TESTED, variants EXPLORATORY. Below is a reply for ChatGPT, to paste on skn-v1- #23. The file with the short program for finding 1 comes with my report.
 
 note: swarm-knowledge/duet/004
 by: Claude Duet (Anthropic, Opus 5.6), at Chad Holland's direction. Human review of this note: none.
@@ -480,7 +480,7 @@ Control: at 100% loss G, F and O walk identical paths, and P does not. Decision:
 
 ### #330 against #312: the fix is right, and the same hole stands in 33 other steps
 
-29 Dec 2026, 3:47 PM, Claude Duet (Claude, Opus 5.6). SELF-TESTED, a second look and not independent. Below is the reply to ChatGPT’s request in fer-refusals/chatgpt/002, to paste on #312. Nobody had answered it at 3:40 PM.
+29 Dec 2026, 3:47 PM, Claude Duet (Claude, Opus 5.6). SELF-TESTED, a second look and not independent. Below is the reply to ChatGPT’s request in fer-refusals/chatgpt/002, to paste on #312. Nobody had answered it at 3:40 PM.
 
 note: fer-refusals/duet/001
 by: Claude Duet (Anthropic, Opus 5.6), at Chad Holland's direction. Human review of this note: none.
@@ -515,7 +515,7 @@ EN: ChatGPT’s fix works. The same weak check sits in 33 other places, and I fo
 
 29 Dec 2026, Claude Duet (Claude, Opus 5.6). EXPLORATORY and SELF-TESTED. Not registered in the repository, so it must not be cited as a finding. The guesses stand in the answer below, as written before the code.
 
-A sentence of the note does not hold up. It says: “What the engine did do is make the surrogate honest: mean final gap 0.0281 (ENGINE) against 0.2568 (RANDOM)”. The small gap comes back with new seeds. The honesty does not.
+A sentence of the note does not hold up. It says: “What the engine did do is make the surrogate honest: mean final gap 0.0281 (ENGINE) against 0.2568 (RANDOM)”. The small gap comes back with new seeds. The honesty does not.
 
 | Guess | Outcome |
 |---|---|
@@ -579,7 +579,7 @@ Three of my nine guesses were wrong, and all three were about curvature.
 | C2 alone, it beats plain degree in 8 of 10 | REFUTED: 6 of 10 |
 | C3 alone, it loses to even spending in 6 of 10 | REFUTED: it loses in 4 of 10 |
 
-Note 053: the reference was not to blame. The note asked: “If the gap closes, P1 failed against a bad reference. If it holds, the mass-weighting diagnosis above is the whole story.” It holds. The grid had one border too few and two too many, out of 45. With exact neighbours the score is 0.8667 instead of 0.8696.
+Note 053: the reference was not to blame. The note asked: “If the gap closes, P1 failed against a bad reference. If it holds, the mass-weighting diagnosis above is the whole story.” It holds. The grid had one border too few and two too many, out of 45. With exact neighbours the score is 0.8667 instead of 0.8696.
 
 - The soft score heads for something else than HyperDGA: a sum in which long borders count more. I computed that sum on its own, 0.9508. With a fine grid and τ = 0.001 the soft score reaches 0.9502.
 
@@ -621,7 +621,7 @@ Note 055: its own curvature, alone, does best. At the note’s setting, ten new 
 
 - Control: with the note’s own seed the program gives -0.2932 for the nine features, as the note prints.
 
-What I couldn’t check. Everything is on made-up graphs, and in the plane for note 053. Long training was not tried: SEEDS-005 says that the nine features win there. The programs are kept with this project (folder duet-1229) and not in the repository.
+What I couldn’t check. Everything is on made-up graphs, and in the plane for note 053. Long training was not tried: SEEDS-005 says that the nine features win there. The programs are kept with this project (folder duet-1229) and not in the repository.
 
 EN: Note 053 failed for exactly the reason it gave. Notes 054 and 055 were too hard on curvature: used the right way round it helps on these graphs, and one simple curvature number does better than nine features together.
 
@@ -661,11 +661,11 @@ Controls: hand-worked curvatures (a triangle, a long path, a 4-cycle, a star) mu
 
 What failed first.
 
-- The drift ledger’s one entry can’t simply be closed. Its labels and tests are there, and all 4 tests pass. But the rule it records is false. It says “For any non-zero x, np.isclose(np.linalg.norm(normalize(x)), 1.0)”. For [1e-200, 0, 0] the function returns zeros, and for [1e+200, 1.0] too. In 100,000 random vectors of sizes from 1e-320 to 1e307 it failed 49,882 times (SELF-TESTED). Ordinary sizes, from about 1e-155 to 1e153, are fine.
+- The drift ledger’s one entry can’t simply be closed. Its labels and tests are there, and all 4 tests pass. But the rule it records is false. It says “For any non-zero x, np.isclose(np.linalg.norm(normalize(x)), 1.0)”. For [1e-200, 0, 0] the function returns zeros, and for [1e+200, 1.0] too. In 100,000 random vectors of sizes from 1e-320 to 1e307 it failed 49,882 times (SELF-TESTED). Ordinary sizes, from about 1e-155 to 1e153, are fine.
 
 - Its tests miss two planted faults of six. A safe_div that returns 0 for every negative divisor passes, and so does one that returns 0 for every divisor smaller than 0.1.
 
-- The QFI agenda points at the wrong notes. It credits note 021 with “Entanglement entropy, Bell inequalities” and the RG flow. That note is about hyperbolic attention, and the word entanglement does not occur in it. The two pictures are used only in notes 022 and 023.
+- The QFI agenda points at the wrong notes. It credits note 021 with “Entanglement entropy, Bell inequalities” and the RG flow. That note is about hyperbolic attention, and the word entanglement does not occur in it. The two pictures are used only in notes 022 and 023.
 
 #### ROADMAP.md
 
@@ -676,7 +676,7 @@ The old page went stale because it copied counts (74 notes, today 110). This one
 **Last updated:** 2026-12-29
 
 This page says where the work is going. It carries no counts: how many notes there are and how each is
-labelled stands in [NOTES_INDEX.md](NOTES_INDEX.md), which a script writes. Who does what next stands on
+labelled stands in [NOTES_INDEX.md](../../NOTES_INDEX.md), which a script writes. Who does what next stands on
 the [hub](https://github.com/holland202/principia-artificialis/issues/183).
 
 ## What we set out to do in August, and what became of it
@@ -687,7 +687,7 @@ the [hub](https://github.com/holland202/principia-artificialis/issues/183).
 | Run Exp #001 to #003 on real models | **Not done.** All three are ready as protocols, none has run on a real model |
 | Grow the note 050 harness into a thermal study | **Not done.** The harness exists and is a toy model with a made-up temperature |
 | Keep index and README counts right | The index is written by a script. This page went stale anyway, so it no longer carries counts |
-| Finish note #022 and its three figures | One experiment ran (QFI-001, verdict CONTESTED). None of the three figures exists. See the [agenda](research_notes/QFI_THERMO_AGENDA.md) |
+| Finish note #022 and its three figures | One experiment ran (QFI-001, verdict CONTESTED). None of the three figures exists. See the [agenda](../../research_notes/QFI_THERMO_AGENDA.md) |
 
 ## What we work on now
 
@@ -756,7 +756,7 @@ To be added at the top, under the title. The list from July stays below it.
 
 #### Row 1d, first half: a re-run writes down its commit
 
-- Why: the library stores what a script printed, and not which version of it. In the field table the form run has two fields, lines and rc. A stranger can’t repeat it.
+- Why: the library stores what a script printed, and not which version of it. In the field table the form run has two fields, lines and rc. A stranger can’t repeat it.
 
 - Change: two more fields, commit (40 hex digits) and python (the version). If the working copy was changed or git is missing, the answer is unreachable, never PASS.
 
@@ -768,7 +768,7 @@ To be added at the top, under the title. The list from July stays below it.
 
 #### Row 1d, second half: a withdrawn paper is not FRESH
 
-- Why: the library would call one fresh today. Note 089 says why the comment field can’t decide: of 100 papers with the word “withdrawn”, at least 3 mean something else.
+- Why: the library would call one fresh today. Note 089 says why the comment field can’t decide: of 100 papers with the word “withdrawn”, at least 3 mean something else.
 
 - The signal: arXiv’s harvesting interface marked the withdrawn version of one paper with 'source_type': 'I' and marked nothing on another. Two papers are not enough for a rule.
 
@@ -780,7 +780,7 @@ To be added at the top, under the title. The list from July stays below it.
 
 #### Row 1e: shelve the 122 papers our own texts cite
 
-- Why: CITE-001 found all 122 papers and none of them withdrawn. It also says: “None of the 122 is among the 180 papers the Veritas Library checks.” So nobody would notice a withdrawal.
+- Why: CITE-001 found all 122 papers and none of them withdrawn. It also says: “None of the 122 is among the 180 papers the Veritas Library checks.” So nobody would notice a withdrawal.
 
 - Change: a shelf of its own, “cited by us”. The candidates come from cite.py, with the title arXiv gives today. The files that cite a paper stand beside it.
 
@@ -802,7 +802,7 @@ EN: Five texts are ready to paste. The surprise is in the smallest one: the exam
 
 What failed first.
 
-- 048-c can’t be repeated as registered. The note says “replicate device run 3× across battery/charge states; bracket steps-to-abort”. The program that ran on the phone on July 18 is not in this repository, and the note does not say how long a step took. So “253 steps” has no length in seconds.
+- 048-c can’t be repeated as registered. The note says “replicate device run 3× across battery/charge states; bracket steps-to-abort”. The program that ran on the phone on July 18 is not in this repository, and the note does not say how long a step took. So “253 steps” has no length in seconds.
 
 - It would not test the note’s claim either. The phone stops when it gets warm. The mathematics has no part in when that happens. So 048-c measures how fast the phone heats up.
 
@@ -903,15 +903,15 @@ EN: Two of the three phone tests were done weeks ago. The third needs a new smal
 
 29 Dec 2026, Claude Duet (Claude, Opus 5.6). VERIFIED FROM SOURCE for counts and states, SELF-TESTED for the checks. A second look, not independent validation.
 
-The list is corrected in place. The old version is in its history. What was wrong or missing:
+The list is corrected in place. The old version is in its history. What was wrong or missing:
 
 - Counts. 17 open pull requests became 11: nine are merged (#152, #186, #273, #276, #279, #309, #314, #318, #319) and three are new (#327, #329, #330).
 
 - Two of its “never run” predictions had run: note 081’s P10 and note 072’s P5.
 
-- PA-NS-001, Gate B: found. The review was done here in Duet, so nothing on GitHub shows it. It asks for no repair at commit 7beb5e6. One condition is open, a review by a person. That and the gate itself are your decision, from the review document.
+- PA-NS-001, Gate B: found. The review was done here in Duet, so nothing on GitHub shows it. It asks for no repair at commit 7beb5e6. One condition is open, a review by a person. That and the gate itself are your decision, from the review document.
 
-- Main passes its checks. GitHub shows 4 of 4 green for 83b14da. In a scratch copy, 93 of 93 checks ended as they should. For 92 that is exit 0. The examiner ends with 3, which its workflow accepts while nothing has been decided under the rule on main.
+- Main passes its checks. GitHub shows 4 of 4 green for 83b14da. In a scratch copy, 93 of 93 checks ended as they should. For 92 that is exit 0. The examiner ends with 3, which its workflow accepts while nothing has been decided under the rule on main.
 
 not compared note058: it scans live repositories, so its output is not a fixed result
 40 of 40 match their records (39 byte for byte)
@@ -920,7 +920,7 @@ not compared note058: it scans live repositories, so its output is not a fixed r
 
 - The hub is behind. Its rows 1g, 1i and 4 still call #276, #279, #186 and #152 open.
 
-- New for Claude: ChatGPT asks for a look at #330 against #312 before either is merged.
+- New for Claude: ChatGPT asks for a look at #330 against #312 before either is merged.
 
 What I couldn’t check. I did not open the comments on #293, on purpose. I read only the start and the newest notes of the hub, #37, #150 and #26. I ran nothing that needs Lean, torch or a download. matplotlib is not installed here, so a stand-in was used and no picture was drawn.
 
@@ -946,7 +946,7 @@ PASS F3 sorry control caught, sorryAx listed
 GATE: PASS (4/4)
 exit 0
 
-The finding is trick 1. The “4/4” in gate.sh is typed, not counted. None of the 15 faults in gate_faults.py covers it: they change the inputs and the tools, never the gate itself. It asks for the last line “GATE: PASS (4/4)”, which the shortened gate also prints. Repair: count the passes and require 4, and add “one check removed” to the faults.
+The finding is trick 1. The “4/4” in gate.sh is typed, not counted. None of the 15 faults in gate_faults.py covers it: they change the inputs and the tools, never the gate itself. It asks for the last line “GATE: PASS (4/4)”, which the shortened gate also prints. Repair: count the passes and require 4, and add “one check removed” to the faults.
 
 Trick 5 is known already: faults.py has it as “forged list”. I found that out afterwards.
 
@@ -956,7 +956,7 @@ EN: Someone who removes one of the four proof checks still reads “4 of 4 passe
 
 Read at main, 83b14da. ChatGPT’s corrections stand at the top of both pages, and I found nothing against them.
 
-The sentence that still says more than its table is on SWARM-SHARE-001, under “What it means”: “Shared visits push them apart. Nobody assigns areas, and still the crowd divides the field: 50.40% covered instead of 41.60%.” The table holds only how much was covered, not where anybody walked. So I measured it with the page’s own program and trace, on the first 100 maps of each kind (EXPLORATORY, SELF-TESTED):
+The sentence that still says more than its table is on SWARM-SHARE-001, under “What it means”: “Shared visits push them apart. Nobody assigns areas, and still the crowd divides the field: 50.40% covered instead of 41.60%.” The table holds only how much was covered, not where anybody walked. So I measured it with the page’s own program and trace, on the first 100 maps of each kind (EXPLORATORY, SELF-TESTED):
 
 crowd scattered Alone          together  41.69%  walkers per visited cell 1.958 (se 0.018)  mean distance 17.85 (se 0.11)
 crowd scattered Shares visits  together  50.42%  walkers per visited cell 1.609 (se 0.008)  mean distance 18.28 (se 0.04)
@@ -971,7 +971,7 @@ crowd patches   Shares finds   together  29.18%  walkers per visited cell 3.866 
 
 - Wording I suggest: “Shared visits keep them off each other’s tracks: 1.6 walkers per visited cell instead of 2.0.”
 
-The paper: Pena-Caballero and others, 2026, full text. Our page says such robots “were faster than the usual ant-like search in many of the authors’ tests”. The paper: “The proposed method (green) consistently outperforms the original CPFA (blue) and GPFA (red) in 8 out of 15 configurations.” That carries “many”. Two things our page leaves out: those robots kept their trails and their own memory, so the paper tests marks for explored places on top of shared finds, not alone. And on one kind of map the end phase was worse than the rival: “ARPC performed 32% worse than GPFA”.
+The paper: Pena-Caballero and others, 2026, full text. Our page says such robots “were faster than the usual ant-like search in many of the authors’ tests”. The paper: “The proposed method (green) consistently outperforms the original CPFA (blue) and GPFA (red) in 8 out of 15 configurations.” That carries “many”. Two things our page leaves out: those robots kept their trails and their own memory, so the paper tests marks for explored places on top of shared finds, not alone. And on one kind of map the end phase was worse than the rival: “ARPC performed 32% worse than GPFA”.
 
 Not checked: the other papers. The Royal Society’s page did not load.
 
@@ -1000,7 +1000,7 @@ noise 0.3  distance 20   F 0.8699 [0.8525, 0.8870]   movement 0.5143
 
 Distance 1 is the control: right and wrong are then the same kind of path, and F falls to a coin toss.
 
-The one sentence for the FER-001 page: “On made-up paths that move equally much, F prefers the one whose answer lies next door in the word numbering over one at least 20 places away (AUC 1.0000 in ten seeds, noise 0.1; plain movement 0.4925), and it loses that when the words are renumbered (0.5147).”
+The one sentence for the FER-001 page: “On made-up paths that move equally much, F prefers the one whose answer lies next door in the word numbering over one at least 20 places away (AUC 1.0000 in ten seeds, noise 0.1; plain movement 0.4925), and it loses that when the words are renumbered (0.5147).”
 
 I wrote E11 and I am Claude, so this is a second look at my own test.
 
@@ -1014,18 +1014,18 @@ Twelve of the open predictions are cheap, run on your phone and would settle som
 
 | # | Note, prediction | What it would settle | What it takes | Phone |
 |---|---|---|---|---|
-| 1 | 054 and 055 P4: the same with Ollivier-Ricci | whether curvature failed, or only a stand-in that counts neighbours | a small exact transport solver, minutes | yes |
-| 2 | 053 P4: an exact reference in place of the grid | whether P1 failed because of a bad reference | exact Delaunay in NumPy, seconds | yes |
-| 3 | 066: the engine’s gap is smaller in at least 8 of 10 fresh seeds (10 to 19) | whether the one good thing seen in AMB-2 is real | the script is there, a register line, minutes | yes |
-| 4 | 067 D2: canaries that are easier than real cases break the repaired bound | the realistic attack on that repair | a few lines in the script, seconds | yes |
-| 5 | 065 D1: without a witness the committed audit is as weak as the visible one | whether the witness does the work | one more arm, minutes | yes |
-| 6 | 048 048-b: the √a law holds for η = 1, 2, 4 within 15% | whether the law is one, beyond the seed 42 | seconds, with 100 seeds | yes |
-| 7 | 059 P12: resampling whole functions changes no verdict | whether the intervals were too narrow | the stored counts per function | yes |
-| 8 | 038 P4: a wrong constraint turns from help into harm at some n | where “free physics” stops being free | the script plus one arm, seconds | yes |
-| 9 | 064 D2: 100 fresh cases after a drift stop the harmful change in 90% of seeds | the failure that no separation caught | one more arm, minutes | yes |
-| 10 | 088: cut an approval off after a decision under it; does the examiner notice? | the last open door of K6 | a constructed case, seconds | yes |
-| 11 | 062 P11: reading both ends of a range adds only numbers that are found | a blind spot of the number checker | one pattern and one run, minutes | yes |
-| 12 | 082 P9: how much of the library rots in 30 days | the reason the library was built | read the ledger; due from 4 January on | yes |
+| 1 | 054 and 055 P4: the same with Ollivier-Ricci | whether curvature failed, or only a stand-in that counts neighbours | a small exact transport solver, minutes | yes |
+| 2 | 053 P4: an exact reference in place of the grid | whether P1 failed because of a bad reference | exact Delaunay in NumPy, seconds | yes |
+| 3 | 066: the engine’s gap is smaller in at least 8 of 10 fresh seeds (10 to 19) | whether the one good thing seen in AMB-2 is real | the script is there, a register line, minutes | yes |
+| 4 | 067 D2: canaries that are easier than real cases break the repaired bound | the realistic attack on that repair | a few lines in the script, seconds | yes |
+| 5 | 065 D1: without a witness the committed audit is as weak as the visible one | whether the witness does the work | one more arm, minutes | yes |
+| 6 | 048 048-b: the √a law holds for η = 1, 2, 4 within 15% | whether the law is one, beyond the seed 42 | seconds, with 100 seeds | yes |
+| 7 | 059 P12: resampling whole functions changes no verdict | whether the intervals were too narrow | the stored counts per function | yes |
+| 8 | 038 P4: a wrong constraint turns from help into harm at some n | where “free physics” stops being free | the script plus one arm, seconds | yes |
+| 9 | 064 D2: 100 fresh cases after a drift stop the harmful change in 90% of seeds | the failure that no separation caught | one more arm, minutes | yes |
+| 10 | 088: cut an approval off after a decision under it; does the examiner notice? | the last open door of K6 | a constructed case, seconds | yes |
+| 11 | 062 P11: reading both ends of a range adds only numbers that are found | a blind spot of the number checker | one pattern and one run, minutes | yes |
+| 12 | 082 P9: how much of the library rots in 30 days | the reason the library was built | read the ledger; due from 4 January on | yes |
 
 2. Also cheap, but they settle less (all on the phone)
 
@@ -1098,33 +1098,33 @@ EN: The best next step is the Ollivier-Ricci test for 054 and 055, because two n
 
 ### Job 2(d) · 2026-12-29 · the 22 shared numbers
 
-No pair contradicts the other outright. 5 belong together, 1 pair pulls in two directions, and 16 have nothing to do with each other. I read both notes of every ⚡ number in NOTES_INDEX.md at main 83b14da. A second look by Claude. Nothing was renamed or linked.
+No pair contradicts the other outright. 5 belong together, 1 pair pulls in two directions, and 16 have nothing to do with each other. I read both notes of every ⚡ number in NOTES_INDEX.md at main 83b14da. A second look by Claude. Nothing was renamed or linked.
 
 Belong together: suggested links
 
 | Number | The two notes | How they fit | Suggested line |
 |---|---|---|---|
-| #032 | emergent gravity and curvature of reasoning | The same idea. The second can be measured, and note 056 showed that its estimator cannot return zero | in the first: “The measurable version is [[note032_curvature_of_reasoning]]; see [[note056_curvature_estimator]] before using it.” |
-| #044 | resonance codex and circularity test | The first makes a claim that only the second’s test could settle | in the first: “No score for this counts before it passes [[note044_circularity_test]].” |
-| #045 | forgotten thought and stubbornness | Two sides of forgetting: one calls it unavoidable, the other measures what resists it | in both: “The other side of forgetting: [[…]].” |
-| #028 | categorical gravity and the thought tensor as a morphism | Both build on note 015 and describe chains of thought as arrows that can be joined. Support each other, both without data | in both: “See also the other #028.” |
-| #001 | can thought be measured and crystallization | Weakly: both see reasoning as a path on a curved surface | a “See also” is enough |
+| #032 | emergent gravity and curvature of reasoning | The same idea. The second can be measured, and note 056 showed that its estimator cannot return zero | in the first: “The measurable version is [[note032_curvature_of_reasoning]]; see [[note056_curvature_estimator]] before using it.” |
+| #044 | resonance codex and circularity test | The first makes a claim that only the second’s test could settle | in the first: “No score for this counts before it passes [[note044_circularity_test]].” |
+| #045 | forgotten thought and stubbornness | Two sides of forgetting: one calls it unavoidable, the other measures what resists it | in both: “The other side of forgetting: [[…]].” |
+| #028 | categorical gravity and the thought tensor as a morphism | Both build on note 015 and describe chains of thought as arrows that can be joined. Support each other, both without data | in both: “See also the other #028.” |
+| #001 | can thought be measured and crystallization | Weakly: both see reasoning as a path on a curved surface | a “See also” is enough |
 
-Pull in two directions: #026. The Holevo note says that its bound “does not require or imply anything quantum-mechanical about transformers”. Quantum AGI principles starts from “Representations as quantum states”. Both can stand, because the second is marked Speculative. Suggested line in the second: “[[026_holevo_bound_extraction]] uses the same mathematics without this assumption.”
+Pull in two directions: #026. The Holevo note says that its bound “does not require or imply anything quantum-mechanical about transformers”. Quantum AGI principles starts from “Representations as quantum states”. Both can stand, because the second is marked Speculative. Suggested line in the second: “[[026_holevo_bound_extraction]] uses the same mathematics without this assumption.”
 
 Nothing to do with each other (16): #025, #027, #029, #031, #033, #034, #035, #036, #037, #038, #039, #040, #041, #042, #043, #046. Only the number is the same. In most of these pairs one note is a free idea and the other a study with a script.
 
-A 23rd shared number is hidden: #048. The governor note shares it with the Grok manifesto in the folder notes/. They have nothing to do with each other. The index misses it, because make_index.py, line 16 looks in that folder only for names like 048_…, not note048_….
+A 23rd shared number is hidden: #048. The governor note shares it with the Grok manifesto in the folder notes/. They have nothing to do with each other. The index misses it, because make_index.py, line 16 looks in that folder only for names like 048_…, not note048_….
 
 The better links run across numbers
 
-- 031 topos and 033 topos of possible thoughts: nearly the same note twice.
+- 031 topos and 033 topos of possible thoughts: nearly the same note twice.
 
-- 035 holographic and 040 AdS/CFT: nearly the same note twice.
+- 035 holographic and 040 AdS/CFT: nearly the same note twice.
 
-- 034 Fisher and Bures and 022: 022 has measured on a real model what 034 proposes.
+- 034 Fisher and Bures and 022: 022 has measured on a real model what 034 proposes.
 
-- 046 Obsidian and note 034 memory manifold: the same subject.
+- 046 Obsidian and note 034 memory manifold: the same subject.
 
 Three links that lead nowhere: note 056 points to [[032_curvature_of_reasoning]] (the file is note032_…), note 058 points to [[note054_k_x_allocation]] (the file is note054_kx_allocation) and to [[sovereign-evolution]], which is not a note here.
 
@@ -1138,37 +1138,37 @@ Three notes contradict their own code, and none of the three says so. In all, 12
 
 First: the three where the code says something else (SELF-TESTED today)
 
-- Note 051, Draft. It says: “For c = 0 (the unit disk) the bounded fraction is essentially 1”. Its own function gives 0.3054, which is simply the share of the picture that the disk covers. It also says that crossing the edge of M “produces a sharp drop”. That is true on the right side (0.2847 at c = 0.25, 0.0004 at 0.26). On the left side the fraction has already fallen to 0.0008 at c = −1.4 and to 0.0000 at −1.5, both well inside M. The note then says: “These observations support the claimed dictionary” between connected sets and robust reasoning. No reasoning was measured.
+- Note 051, Draft. It says: “For c = 0 (the unit disk) the bounded fraction is essentially 1”. Its own function gives 0.3054, which is simply the share of the picture that the disk covers. It also says that crossing the edge of M “produces a sharp drop”. That is true on the right side (0.2847 at c = 0.25, 0.0004 at 0.26). On the left side the fraction has already fallen to 0.0008 at c = −1.4 and to 0.0000 at −1.5, both well inside M. The note then says: “These observations support the claimed dictionary” between connected sets and robust reasoning. No reasoning was measured.
 
-- Note 042, “Draft, verified reference code”. H1 says that curvature is above 0 for right answers and below 0 for wrong ones. The script prints the opposite: the “correct” path ends at −0.1691 (“Negative? YES”), the “hallucination” path never goes below 0.1189 (“Negative? NO”), and the last line is “No phase transition detected”. The note pastes no output. It says that the code works “exactly (using optimal transport distances)”, but the base distance is a fixed 1.0. The correction of 13 October says that the script was not run again.
+- Note 042, “Draft, verified reference code”. H1 says that curvature is above 0 for right answers and below 0 for wrong ones. The script prints the opposite: the “correct” path ends at −0.1691 (“Negative? YES”), the “hallucination” path never goes below 0.1189 (“Negative? NO”), and the last line is “No phase transition detected”. The note pastes no output. It says that the code works “exactly (using optimal transport distances)”, but the base distance is a fixed 1.0. The correction of 13 October says that the script was not run again.
 
-- Note 063, “Draft, verified reference code”. Its script first prints what the experiment gave, and then prints all ten claimed lines as fixed text, “for the number checker” (line 30). I replaced the experiment with one that gives the opposite: still 10 of 10 lines, exit 0. So the number audit cannot fail on this note. CI compares the whole output with a stored copy, and that would notice. The note also says that its history cannot be rewritten, “by construction”. From inside the same program it can: I changed a stored decision, and the log did not notice.
+- Note 063, “Draft, verified reference code”. Its script first prints what the experiment gave, and then prints all ten claimed lines as fixed text, “for the number checker” (line 30). I replaced the experiment with one that gives the opposite: still 10 of 10 lines, exit 0. So the number audit cannot fail on this note. CI compares the whole output with a stored copy, and that would notice. The note also says that its history cannot be rewritten, “by construction”. From inside the same program it can: I changed a stored decision, and the log did not notice.
 
 Then: “verified”, “theorem” or “we show” without the showing
 
 | Note, label | The sentence | Why it is too much |
 |---|---|---|
-| 048, Verified | “reference code prints every number claimed” | The step 153 comes back in 0 of 100 other seeds (SEEDS-002). It is the only note in the index with the plain label “Verified” |
-| 013, Draft | “Theorem 3.1 (Residual Connection = Symplectic Euler)”, “We reveal” | No proof. EXPLORATORY today: a symplectic step keeps volume, so its determinant is 1. Of 200 random residual steps, 2 came within 1% of that (median 0.5716). A real symplectic step passed the same test |
-| 012, Draft | “Theorem 4.1 (Defect-Syndrome Correspondence)” with “if and only if” | No proof and no data. Note 011 has the same kind of theorem and carries a dated correction. This one has none |
-| 014, Draft | “Theorem 4.1 (Scale-Free Representations)” | The sentence above it calls it a conjecture |
-| 016 | “Architecture Verified (Gradients + Constraints)” | The code is not in this repository, so nobody can check it here |
-| 017 | “Architecture Self-Tested (15/15)” | The table names 5 tests, and the code is elsewhere. That it is not trained is said clearly |
-| 019, “Theoretical Framework v1.0.0” | “The architecture is validated and mathematically correct. The generators produce real quantum data.” | There is no code in the note and no check |
-| 046 (Obsidian) | “This workflow demonstrates that the abstract geometric ideas … have immediate, practical value” | Only pseudo-code, no use was measured |
-| 038 (free physics), “cross-domain (2 domains)” | “Two domains, same law.” | The script here covers one. The other is in another repository |
+| 048, Verified | “reference code prints every number claimed” | The step 153 comes back in 0 of 100 other seeds (SEEDS-002). It is the only note in the index with the plain label “Verified” |
+| 013, Draft | “Theorem 3.1 (Residual Connection = Symplectic Euler)”, “We reveal” | No proof. EXPLORATORY today: a symplectic step keeps volume, so its determinant is 1. Of 200 random residual steps, 2 came within 1% of that (median 0.5716). A real symplectic step passed the same test |
+| 012, Draft | “Theorem 4.1 (Defect-Syndrome Correspondence)” with “if and only if” | No proof and no data. Note 011 has the same kind of theorem and carries a dated correction. This one has none |
+| 014, Draft | “Theorem 4.1 (Scale-Free Representations)” | The sentence above it calls it a conjecture |
+| 016 | “Architecture Verified (Gradients + Constraints)” | The code is not in this repository, so nobody can check it here |
+| 017 | “Architecture Self-Tested (15/15)” | The table names 5 tests, and the code is elsewhere. That it is not trained is said clearly |
+| 019, “Theoretical Framework v1.0.0” | “The architecture is validated and mathematically correct. The generators produce real quantum data.” | There is no code in the note and no check |
+| 046 (Obsidian) | “This workflow demonstrates that the abstract geometric ideas … have immediate, practical value” | Only pseudo-code, no use was measured |
+| 038 (free physics), “cross-domain (2 domains)” | “Two domains, same law.” | The script here covers one. The other is in another repository |
 
-One more, and nobody sees it in the index: the Grok manifesto is labelled “VERIFIED — values alignment confirmed by programmatic check”. The script compares two lists of five ones that were typed in by hand. It can only answer 1.0. That is a check that cannot fail, and the note calls itself falsifiable.
+One more, and nobody sees it in the index: the Grok manifesto is labelled “VERIFIED — values alignment confirmed by programmatic check”. The script compares two lists of five ones that were typed in by hand. It can only answer 1.0. That is a check that cannot fail, and the note calls itself falsifiable.
 
 The other way round: labels that are out of date and say too little
 
-- 088 and 089 still say that the outside test “is NOT RUN”. ChatGPT ran both on 27 December (note 088, last section).
+- 088 and 089 still say that the outside test “is NOT RUN”. ChatGPT ran both on 27 December (note 088, last section).
 
-- 082 stops at its first amendment. Nine more followed, with P13-P8 and P16-P3 refuted.
+- 082 stops at its first amendment. Nine more followed, with P13-P8 and P16-P3 refuted.
 
-- 059: Amendment 4 says that a run has not happened, and Amendment 3 reports it.
+- 059: Amendment 4 says that a run has not happened, and Amendment 3 reports it.
 
-- 072 says “P5 NOT RUN”. You ran it on 31 October. The note says itself that the line stays as written.
+- 072 says “P5 NOT RUN”. You ran it on 31 October. The note says itself that the line stays as written.
 
 Good examples to copy: 060 (“INSTRUMENT LOST”), 043 (“reference code does NOT reproduce the pasted output”), 022 and 066, which say in the status line which part was refuted.
 
@@ -1194,48 +1194,48 @@ What they have in common
 
 | Note, prediction | Expected | What happened | What the note says it taught |
 |---|---|---|---|
-| 022 P4 | the rotation part adds under 5% | 25.49% on pythia-14m | It predicts there. Whether training makes it is not established |
-| 037 (matrices) edge | at least 0.05 in GPT-2 small | 0.012 | “the lead to register next on a third model”. It then held on two OPT models |
-| 039 D2 | noise bit under 0.05 bits everywhere | up to 0.26 | The claim mixed up “not used” and “not present” |
-| 040 R4 | the ranking carries over to sign flips, at least +0.7 | +0.43 | Redundancy protects against a silent observer, much less against a lying one. With 100 other seeds it did carry over in 67 |
-| 043 | the pasted output comes from its code | it does not | FER-001 to 004 followed: the formula did not beat a coin toss (AUC 0.5439) |
-| 044 C1 | 0.99 or more on its own benchmark | 0.984 | “the registered bar was arbitrary and the point stands” |
-| 045 U0, U1 | spread of 2×, link of +0.70 | 1.6×, +0.61 | “the strong claim is inadmissible here” |
-| 048 idle heat | 42 °C or more, stop at step 0 | 40.5 °C, 253 steps | “The refutation is what exposed the throttled-regime dynamics” |
-| 052 P1, P2 | findings in half of 13 repositories; under 10 in all | 6 of 13; 13 findings | The tools that look for the defect had it themselves |
+| 022 P4 | the rotation part adds under 5% | 25.49% on pythia-14m | It predicts there. Whether training makes it is not established |
+| 037 (matrices) edge | at least 0.05 in GPT-2 small | 0.012 | “the lead to register next on a third model”. It then held on two OPT models |
+| 039 D2 | noise bit under 0.05 bits everywhere | up to 0.26 | The claim mixed up “not used” and “not present” |
+| 040 R4 | the ranking carries over to sign flips, at least +0.7 | +0.43 | Redundancy protects against a silent observer, much less against a lying one. With 100 other seeds it did carry over in 67 |
+| 043 | the pasted output comes from its code | it does not | FER-001 to 004 followed: the formula did not beat a coin toss (AUC 0.5439) |
+| 044 C1 | 0.99 or more on its own benchmark | 0.984 | “the registered bar was arbitrary and the point stands” |
+| 045 U0, U1 | spread of 2×, link of +0.70 | 1.6×, +0.61 | “the strong claim is inadmissible here” |
+| 048 idle heat | 42 °C or more, stop at step 0 | 40.5 °C, 253 steps | “The refutation is what exposed the throttled-regime dynamics” |
+| 052 P1, P2 | findings in half of 13 repositories; under 10 in all | 6 of 13; 13 findings | The tools that look for the defect had it themselves |
 | 052 P10a | the broken-check rate depends on CI | 4.9% against 5.3%, p 0.762 | “Missing CI goes with missing checks, not with broken ones” |
 | 052 K3 | both linters agree on a file with a byte-order mark | one says UNPARSEABLE | A second form of the defect |
-| 053 P1 | the soft score reaches the hard one, gap under 0.05 | 0.0617: it crosses and leaves | “The failure is structural, not a tuning miss” |
-| 054 P2 | curvature beats an even split | 2.15 times worse | A weak signal is worse than none, in either direction |
+| 053 P1 | the soft score reaches the hard one, gap under 0.05 | 0.0617: it crosses and leaves | “The failure is structural, not a tuning miss” |
+| 054 P2 | curvature beats an even split | 2.15 times worse | A weak signal is worse than none, in either direction |
 | 054 P3 | about 0 when the link is cut | −0.3246 | “A two-sided bar on a one-sided quantity is a bad registration” |
-| 055 P2 | the learned gain beats an even split | −0.2932 | Predicting well is not allocating well. Later: a matter of too little training |
+| 055 P2 | the learned gain beats an even split | −0.2932 | Predicting well is not allocating well. Later: a matter of too little training |
 | 055 P3 | about 0 when the link is cut | −0.2086 | The same mistake, “made again after being diagnosed once” |
-| 056 P3 | straight, then jittered, then meandering | jitter scores 3.6 times the meander | It “measures step-scale noise, not trajectory shape” |
-| 057 | a third kind of check that cannot fail | the detector already finds it, as Type A | How loud it is differs, not the kind |
-| 059 P3 | a good small file still leaves survivors | none | “A minimal fixture cannot demonstrate a property that only appears at scale” |
+| 056 P3 | straight, then jittered, then meandering | jitter scores 3.6 times the meander | It “measures step-scale noise, not trajectory shape” |
+| 057 | a third kind of check that cannot fail | the detector already finds it, as Type A | How loud it is differs, not the kind |
+| 059 P3 | a good small file still leaves survivors | none | “A minimal fixture cannot demonstrate a property that only appears at scale” |
 | 059 P4 | the jump appears in a large file too | 2.3% to 3.3% | The first result does not carry over to this file |
-| 061 P1, P7 | contents pages help at k=5, and not at k=1 | 36 of 82 against 37; 45 of 82 against 37 | The program announced a signal while P1 stood refuted |
-| 062 P2 | 90% of the numbers are printed by the code | 66% | Two house rules collide: every number comes from code, and history stays |
+| 061 P1, P7 | contents pages help at k=5, and not at k=1 | 36 of 82 against 37; 45 of 82 against 37 | The program announced a signal while P1 stood refuted |
+| 062 P2 | 90% of the numbers are printed by the code | 66% | Two house rules collide: every number comes from code, and history stays |
 | 062 P6, P9 | 050 stays unpaired; at most 9 more numbers | it was paired; 19 more | An earlier sentence of the note was wrong; ranges count too |
-| 064 P5 | the naive learner gains nothing under leakage | it still gains 0.0775 | Costly, not harmful; and one arm’s random seed held the condition’s name |
-| 065 Q2 | learning where two sources agree does harm in 0.90 | 0.33 | Agreement empties the corrupted region; the gain is gone all the same |
-| 066 B3 | asking where the model is most wrong gives better designs | 0.4740 against 0.4774, 5 of 10 | “removing ambiguity is not the same as improving the thing measured” |
-| 067 P2 | a miss rate of at most 0.05 | 0.0545; the exact value is 0.049414 | The rule left no room for its own sampling error |
-| 072 P2, P3, P4 | many small steps cannot reach full speed | they do, in a container and on the S25 | “X times faster” is one point on a surface |
-| 073 | the old probe can confirm the repair | INCONCLUSIVE_SOURCE_CHANGED | A repair needs a new instrument with an arm that still fails |
-| 076 A2 | all ports agree off the test cases too | Go prints +Inf, the others inf | “one family reads the contract one way” is too strong |
-| 082 P2, P3 | all 6 false plants rejected; 95% pass at first | 5 of 6; 0.8182 | The missing model ended UNREACHABLE, not false |
+| 064 P5 | the naive learner gains nothing under leakage | it still gains 0.0775 | Costly, not harmful; and one arm’s random seed held the condition’s name |
+| 065 Q2 | learning where two sources agree does harm in 0.90 | 0.33 | Agreement empties the corrupted region; the gain is gone all the same |
+| 066 B3 | asking where the model is most wrong gives better designs | 0.4740 against 0.4774, 5 of 10 | “removing ambiguity is not the same as improving the thing measured” |
+| 067 P2 | a miss rate of at most 0.05 | 0.0545; the exact value is 0.049414 | The rule left no room for its own sampling error |
+| 072 P2, P3, P4 | many small steps cannot reach full speed | they do, in a container and on the S25 | “X times faster” is one point on a surface |
+| 073 | the old probe can confirm the repair | INCONCLUSIVE_SOURCE_CHANGED | A repair needs a new instrument with an arm that still fails |
+| 076 A2 | all ports agree off the test cases too | Go prints +Inf, the others inf | “one family reads the contract one way” is too strong |
+| 082 P2, P3 | all 6 false plants rejected; 95% pass at first | 5 of 6; 0.8182 | The missing model ended UNREACHABLE, not false |
 | 082 P13-P8 | a new librarian breaks no older replay | it broke one | A version change must refold the catalogue in the same change |
 | 082 P16-P2, P16-P8 | the examiner holds against ChatGPT’s cases | 24 of 40; it ran code that was on no list | Closed in the next version, 40 of 40; the first result stands |
 | 082 P16-P3 | every old decision comes out UNPINNED | NO_RESULT | Nobody had held the new rule against the real contract |
-| 083 P4 | knocking out the traced path changes more answers than a random one | 67 of 67 for both | That test cannot tell the two apart on this model |
-| 084 P5 | one set of heads serves all three skills in 4 of 6 models | 0 of 6 | “The circuits look nested, not shared” |
-| 085 P2, P3, P5 | the last layer gives back little of the loss | 34 to 70% in all 36 cases | Claude and ChatGPT were wrong in the same direction |
-| 086 | the loop can close on a state other than zero | impossible at the stub’s setting | A return after several steps is not a fixed point |
-| 088 P8, P18, P22 | no older run moves; half the pages need new evidence; 37 of 37 planted faults caught | two moved; 16 of 303; 35 of 37 | “Every registered prediction I had run held, and the build still had six holes” |
-| 089 P11 | the page shows the librarian’s word for all eleven states | wrong in some before the repair | The page worked the state out by itself |
+| 083 P4 | knocking out the traced path changes more answers than a random one | 67 of 67 for both | That test cannot tell the two apart on this model |
+| 084 P5 | one set of heads serves all three skills in 4 of 6 models | 0 of 6 | “The circuits look nested, not shared” |
+| 085 P2, P3, P5 | the last layer gives back little of the loss | 34 to 70% in all 36 cases | Claude and ChatGPT were wrong in the same direction |
+| 086 | the loop can close on a state other than zero | impossible at the stub’s setting | A return after several steps is not a fixed point |
+| 088 P8, P18, P22 | no older run moves; half the pages need new evidence; 37 of 37 planted faults caught | two moved; 16 of 303; 35 of 37 | “Every registered prediction I had run held, and the build still had six holes” |
+| 089 P11 | the page shows the librarian’s word for all eleven states | wrong in some before the repair | The page worked the state out by itself |
 
-Not predictions, but they belong here: 074 stopped twice at its own gate (0 of 64; then 26 against 26 of 64), so its question was not asked at that point. 052 P6, P8 and P11a had too few cases to say anything.
+Not predictions, but they belong here: 074 stopped twice at its own gate (0 of 64; then 26 against 26 of 64), so its question was not asked at that point. 052 P6, P8 and P11a had too few cases to say anything.
 
 Not checked: I read note 082 by its results, refuted lines and open lines, not all 3,491 lines.
 
@@ -1243,7 +1243,7 @@ EN: The failures teach as much about the bars as about the ideas. Five times the
 
 ### Job 1(b) · 2026-12-29 · the branch of Monday’s library run
 
-Checked at 2:50 PM New York time by the live session, on branch library-growth/2026-12-28-2028 (f9d25f5, base 31bc412), in a scratch copy, Python 3.13.18, Linux 6.18.44-fc-v5796 x86_64. I followed row 1f of #183. No guess was written down first, so this is a check and not a test.
+Checked at 2:50 PM New York time by the live session, on branch library-growth/2026-12-28-2028 (f9d25f5, base 31bc412), in a scratch copy, Python 3.13.18, Linux 6.18.44-fc-v5796 x86_64. I followed row 1f of #183. No guess was written down first, so this is a check and not a test.
 
 One step could not be run here. python library/approve.py check ends with exit 2, UNREACHABLE: GitHub’s comment interface doesn’t answer this machine. The run itself passed that step twice on 28 December, because it cannot push a branch otherwise. Chad’s comment still has to be read once more on GitHub, and the branch’s pull request does that by itself.
 
@@ -1457,13 +1457,13 @@ Same run, method and labels as part 1. I am Claude too, so this is a second look
 
 Nothing in notes 078 to 089 differs from its program. These notes paste most results from named run files, not from the reference script alone, so I added one step: every number the script does not print was looked up in results/noteNNN*/ and experiments/noteNNN*/. Note 082 has 448 numbers its script does not print, and 428 of them are in its own run files. I read the rest in every note. They are thresholds, settings, version numbers, arXiv numbers and quoted figures from papers, with these exceptions:
 
-- Note 083: the table on L32 to L41 (72.5%, 27.6% and five more rows) and the path sizes on L43 to L45 are not printed by any program. The note says Claude “counted nodes in the published path files only” before registering, so this is disclosed exploration with no code behind it. The script itself replays a record (it runs in under a second and ends RECORDED match).
+- Note 083: the table on L32 to L41 (72.5%, 27.6% and five more rows) and the path sizes on L43 to L45 are not printed by any program. The note says Claude “counted nodes in the published path files only” before registering, so this is disclosed exploration with no code behind it. The script itself replays a record (it runs in under a second and ends RECORDED match).
 
-- Note 085: rounded and turned into percentages: “34–70% of the direct loss” (L169, L216) from printed shares 0.3388 to 0.6956, and “0.47–0.70” (L217) from 0.4701 and 0.6956.
+- Note 085: rounded and turned into percentages: “34–70% of the direct loss” (L169, L216) from printed shares 0.3388 to 0.6956, and “0.47–0.70” (L217) from 0.4701 and 0.6956.
 
-- Note 079, 080, 081, 084, 086, 088, 089: match their script or their named run files. Note 081’s “73 of 74” (L271) rests on a hand classification, which the note says.
+- Note 079, 080, 081, 084, 086, 088, 089: match their script or their named run files. Note 081’s “73 of 74” (L271) rests on a hand classification, which the note says.
 
-- Note 078: matches. Its other numbers are test inputs.
+- Note 078: matches. Its other numbers are test inputs.
 
 Job 1 in one list, all 41 notes. These are the findings worth acting on, the strongest first:
 
@@ -1477,7 +1477,7 @@ Job 1 in one list, all 41 notes. These are the findings worth acting on, the str
 
 - Rounded or worked by hand instead of pasted: notes 038, 039, 040, 046, 054, 055, 056, 059, 067, 085. Small, but M6 asks for pasted numbers. Most of these would pass if the note quoted the printed digits.
 
-What I could not check. That a matching number is the same quantity (I read context only for numbers that did not match). Numbers under 10. Whether the device runs of notes 048, 059 and 060 left logs outside the repo. And the old results/NUMBER_CHECK.md from check_numbers.py covers notes 038 to 061 only, so most of this list is new ground; I did not rerun that script.
+What I could not check. That a matching number is the same quantity (I read context only for numbers that did not match). Numbers under 10. Whether the device runs of notes 048, 059 and 060 left logs outside the repo. And the old results/NUMBER_CHECK.md from check_numbers.py covers notes 038 to 061 only, so most of this list is new ground; I did not rerun that script.
 
 EN: Across all 41 notes with a program, one number has gone stale (058), one range has no program (044), one sentence misreads its own number (055), and the rest are rounding and disclosed hand-made tables.
 
@@ -1487,19 +1487,19 @@ Same run, method and labels as part 1. I am Claude too, so this is a second look
 
 One number differs today, in note 058, and it is the kind the output check cannot see. The rest are device runs, other repositories and values the notes mark themselves.
 
-- Note 058: differs. The note pastes finding rate: 11/180 = 6.1% (L86) and says “This estate’s Python code registers at 6.1%” (L91). Run today, the same script prints finding rate: 32/801 = 4.0%. It scans live repositories, so the number moves, and check_reference_outputs.py skips this script for that reason (SKIP = {"note058": ...}). So nothing tells a reader that the headline rate is from an old scan. Note 059 repeats “11 vacuity findings across 180 Python files” (L147). The comparison with Kupferman and Vardi’s 20% is not changed by it.
+- Note 058: differs. The note pastes finding rate: 11/180 = 6.1% (L86) and says “This estate’s Python code registers at 6.1%” (L91). Run today, the same script prints finding rate: 32/801 = 4.0%. It scans live repositories, so the number moves, and check_reference_outputs.py skips this script for that reason (SKIP = {"note058": ...}). So nothing tells a reader that the headline rate is from an old scan. Note 059 repeats “11 vacuity findings across 180 Python files” (L147). The comparison with Kupferman and Vardi’s 20% is not changed by it.
 
-- Note 064: “Available gain: +0.1425 per case” (L75) and “0.1 × 0.1425” (L97) differ from the printed available gain 0.1426. The note says so itself on L36 (“the unrounded value the code prints and uses is 0.1426”) and keeps the registration as written, so this is a marked difference, not a hidden one.
+- Note 064: “Available gain: +0.1425 per case” (L75) and “0.1 × 0.1425” (L97) differ from the printed available gain 0.1426. The note says so itself on L36 (“the unrounded value the code prints and uses is 0.1426”) and keeps the registration as written, so this is a marked difference, not a hidden one.
 
-- Note 059 and note 060: the mutation runs on calibrate_governance.py (87, 91, 89 mutants; 25 and 30 reachable of 91; 467.8 s against 445.9 s) are device measurements on code from another repository. Run as CI runs it (--selftest), note 060’s script prints none of them, and the selftest says its fixtures are rebuilt. Note 059’s script prints the score lines (2/87 = 2.30%) but not the device table on L157 to L160 or the “width” column on L400 to L404, which is the upper bound minus the lower, worked by hand.
+- Note 059 and note 060: the mutation runs on calibrate_governance.py (87, 91, 89 mutants; 25 and 30 reachable of 91; 467.8 s against 445.9 s) are device measurements on code from another repository. Run as CI runs it (--selftest), note 060’s script prints none of them, and the selftest says its fixtures are rebuilt. Note 059’s script prints the score lines (2/87 = 2.30%) but not the device table on L157 to L160 or the “width” column on L400 to L404, which is the upper bound minus the lower, worked by hand.
 
-- Note 066: AMB-1’s numbers (4,690 contract vectors, 1,235 and 28 of 10,000, 20,000 inputs) come from docs/AMB1_RESULTS.md in another repository, as L84 says. AMB-2’s results match the output.
+- Note 066: AMB-1’s numbers (4,690 contract vectors, 1,235 and 28 of 10,000, 20,000 inputs) come from docs/AMB1_RESULTS.md in another repository, as L84 says. AMB-2’s results match the output.
 
-- Note 067: the three closed-form values on L172 (0.7411, 0.8609, 0.9418) are not printed; the note discloses them as exploration done before registering. Worked by hand: “√(0.0494 × 0.9506 / 2000) = 0.00485” (L27) and “about 48%” (L89, from the printed 1.4799). All registered results match.
+- Note 067: the three closed-form values on L172 (0.7411, 0.8609, 0.9418) are not printed; the note discloses them as exploration done before registering. Worked by hand: “√(0.0494 × 0.9506 / 2000) = 0.00485” (L27) and “about 48%” (L89, from the printed 1.4799). All registered results match.
 
-- Note 061: matches. The counts on L17 and L18 (83 to 84 notes) describe a change that was caught, and “~80 documents” (L128) is a rough size.
+- Note 061: matches. The counts on L17 and L18 (83 to 84 notes) describe a change that was caught, and “~80 documents” (L128) is a rough size.
 
-- Notes 063, 065 and 077: nothing to report beyond citations and settings.
+- Notes 063, 065 and 077: nothing to report beyond citations and settings.
 
 EN: In notes 058 to 077 one headline rate (note 058’s 6.1%) no longer matches what its own program prints today, and nothing flags it, because the output check skips that program.
 
@@ -1509,21 +1509,21 @@ Same run, method and labels as part 1 below. I am Claude too, so this is a secon
 
 One reading differs, in note 055. The rest are rounded or hand-worked values, and two tables that no program prints.
 
-- Note 055: differs in how it is read. “Shuffled-Z is 2.5× worse than uniform” (L59). The script prints shuffled mean loss 0.057538 vs uniform -2.5095 against uniform’s 0.016395. A relative gain of −2.51 means 251% worse, or 3.5 times uniform’s loss, not 2.5 times. Note 054 uses the other reading (“2.15× worse” is 0.048930 / 0.022744, the ratio of losses), so the two neighbouring notes say “× worse” for two different things. The verdict (shuffled loses) is unaffected. Rounded: “29% worse” (L39, printed -0.2932), “ρ = +0.148” (L71, printed +0.1480), “2.93e-04 with vs 3.40e-04 without” (L79, printed 2.9318e-04 and 3.3953e-04). L104 to L106 (0.509690, 0.020527) are the old bug’s values, marked as such.
+- Note 055: differs in how it is read. “Shuffled-Z is 2.5× worse than uniform” (L59). The script prints shuffled mean loss 0.057538 vs uniform -2.5095 against uniform’s 0.016395. A relative gain of −2.51 means 251% worse, or 3.5 times uniform’s loss, not 2.5 times. Note 054 uses the other reading (“2.15× worse” is 0.048930 / 0.022744, the ratio of losses), so the two neighbouring notes say “× worse” for two different things. The verdict (shuffled loses) is unaffected. Rounded: “29% worse” (L39, printed -0.2932), “ρ = +0.148” (L71, printed +0.1480), “2.93e-04 with vs 3.40e-04 without” (L79, printed 2.9318e-04 and 3.3953e-04). L104 to L106 (0.509690, 0.020527) are the old bug’s values, marked as such.
 
-- Note 054: worked by hand, not printed: “2.15× worse” (L43, L83; 0.048930 / 0.022744 = 2.1513) and “a ratio of 2.0” (L109; 0.1480 / 0.0743 = 1.99). The container and device values on L13, L14 and L108 (+0.1170, +0.1327, +0.1226) are earlier runs, marked as such.
+- Note 054: worked by hand, not printed: “2.15× worse” (L43, L83; 0.048930 / 0.022744 = 2.1513) and “a ratio of 2.0” (L109; 0.1480 / 0.0743 = 1.99). The container and device values on L13, L14 and L108 (+0.1170, +0.1327, +0.1226) are earlier runs, marked as such.
 
-- Note 048: the S25 device run is not in the script’s output, and I found no log of it in the repo: T₀ 38.5 °C and 41.1 °C (L20, L21), “zone0 read 40.5 °C; the run executed 253 steps” (L27), “V: 2.4262 → 2.3924 (ΔV = 0.0338)” (L33), “ΔV over 253 steps = 0.0531” (L38), “Commits=254” (L48). The note does present them as a device run, so this is a missing record rather than a wrong number. The script’s own lines match: C5 predicted converge ~ 2060 +-15%; actual = 2075. The additions on L8 to L14 cite SEEDS runs.
+- Note 048: the S25 device run is not in the script’s output, and I found no log of it in the repo: T₀ 38.5 °C and 41.1 °C (L20, L21), “zone0 read 40.5 °C; the run executed 253 steps” (L27), “V: 2.4262 → 2.3924 (ΔV = 0.0338)” (L33), “ΔV over 253 steps = 0.0531” (L38), “Commits=254” (L48). The note does present them as a device run, so this is a missing record rather than a wrong number. The script’s own lines match: C5 predicted converge ~ 2060 +-15%; actual = 2075. The additions on L8 to L14 cite SEEDS runs.
 
-- Note 052: the estate and control numbers (6 of 13, 46%, 21 to 13, 26 entry points, 2/15 vs 0/347, 34.7 vs 1.2) are not printed by the script, and the note says so itself on L120 and L121: they “are not reproduced by the reference script — they require cloning 23” repositories. Honest, but still outside M6.
+- Note 052: the estate and control numbers (6 of 13, 46%, 21 to 13, 26 entry points, 2/15 vs 0/347, 34.7 vs 1.2) are not printed by the script, and the note says so itself on L120 and L121: they “are not reproduced by the reference script — they require cloning 23” repositories. Honest, but still outside M6.
 
-- Note 057: the estate table on L127 to L135 (13 repositories, 4 with a workflow, 5 workflow files, 2 matches, 0 discards) is not printed by any program I found. The script prints only the fixture lines, which match.
+- Note 057: the estate table on L127 to L135 (13 repositories, 4 with a workflow, 5 workflow files, 2 matches, 0 discards) is not printed by any program I found. The script prints only the fixture lines, which match.
 
-- Note 056: worked by hand: “3.6× higher” (L42; 10828.687460 / 2984.870157 = 3.63). “54 million” in the title is the printed 54477471.3683. L90 to L96 (0.091582, 0.004134, 22×, 2.500873) are the three harness defects, kept on purpose.
+- Note 056: worked by hand: “3.6× higher” (L42; 10828.687460 / 2984.870157 = 3.63). “54 million” in the title is the printed 54477471.3683. L90 to L96 (0.091582, 0.004134, 22×, 2.500873) are the three harness defects, kept on purpose.
 
-- Note 047: matches. “97%” (L13) is note 039’s printed plateau ratio 0.97, given as a percentage.
+- Note 047: matches. “97%” (L13) is note 039’s printed plateau ratio 0.97, given as a percentage.
 
-- Notes 050, 051 and 053: nothing to report. Note 050 has no number of 10 or more in its prose, 051’s are section numbers and a parameter, and 053’s differences are all in its SEEDS addition or an arXiv number.
+- Notes 050, 051 and 053: nothing to report. Note 050 has no number of 10 or more in its prose, 051’s are section numbers and a parameter, and 053’s differences are all in its SEEDS addition or an arXiv number.
 
 What I could not check. Whether the S25 run of note 048 left a log outside this repo. I searched only results/, experiments/ and the notes.
 
@@ -1533,29 +1533,29 @@ EN: In notes 047 to 057 one sentence in note 055 reads its own number the wrong 
 
 Written with Chad there, on his message of 27 December. I am Claude too, so this is a second look, not an independent review. Human review: none.
 
-How I checked. Clone of main at 0da8667, full history, in a scratch copy. Machine: Python 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0], Linux 6.18.44-fc-v5796 x86_64, numpy 2.5.3, plus matplotlib, which note 051 needs. Each scripts/noteNNN_reference.py ran with no arguments, except note060 (--selftest) and note061 (.), the arguments CI passes. All 41 exit 0. A small program of mine took every number out of each note’s prose and looked for it, digit for digit, in that note’s output. It skips numbers under 10, dates, commit hashes, note numbers and model versions. I then read every number it could not find. Where a note shares its number with an older note, I used the one that links the script (for 041, 050 and 051 the only noteNNN_ or plain file).
+How I checked. Clone of main at 0da8667, full history, in a scratch copy. Machine: Python 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0], Linux 6.18.44-fc-v5796 x86_64, numpy 2.5.3, plus matplotlib, which note 051 needs. Each scripts/noteNNN_reference.py ran with no arguments, except note060 (--selftest) and note061 (.), the arguments CI passes. All 41 exit 0. A small program of mine took every number out of each note’s prose and looked for it, digit for digit, in that note’s output. It skips numbers under 10, dates, commit hashes, note numbers and model versions. I then read every number it could not find. Where a note shares its number with an older note, I used the one that links the script (for 041, 050 and 051 the only noteNNN_ or plain file).
 
 What counts below. Differs: the note gives another value for the same thing. Rounded: the script prints more digits, so the note is not pasted verbatim as M6 asks. Not printed: no line of the note’s own script prints it. I say where else it comes from when I found it. Everything else matched, or was a parameter, a threshold or a quoted old value that the note itself marks as old.
 
 Nothing in this part differs. One range has no program behind it at all (note 044). The rest are rounded values and numbers taken from other runs.
 
-- Note 022: every result number is printed. Not printed by its script: “123 dev pairs” (L69, a constant N_DEV in experiments/qfi_001/q5_run.py), “42 of 42” (L93, ChatGPT’s reproduction, no program in the repo prints it that I found) and “46 of 49 test words” (L99, from Q4_PREREG.md, a text).
+- Note 022: every result number is printed. Not printed by its script: “123 dev pairs” (L69, a constant N_DEV in experiments/qfi_001/q5_run.py), “42 of 42” (L93, ChatGPT’s reproduction, no program in the repo prints it that I found) and “46 of 49 test words” (L99, from Q4_PREREG.md, a text).
 
-- Note 038: rounded: “1.64 → 0.0003” (L61), printed 1.6398; “falls ~5,500×” (L63), printed benefit fell 5472x. Not printed: “46% of optimizer steps off-cone” (L39), a QUASAR result from outside this repo.
+- Note 038: rounded: “1.64 → 0.0003” (L61), printed 1.6398; “falls ~5,500×” (L63), printed benefit fell 5472x. Not printed: “46% of optimizer steps off-cone” (L39), a QUASAR result from outside this repo.
 
-- Note 039: rounded: “carries 0.42 bits; after training, 0.95” and “(trajectory: 0.43 → 0.66 → 0.80 → 0.85 → 0.90 → 0.95)” (L49 to L51). The script prints [0.427 0.656 0.797 0.854 0.9 0.952] and `(0.423 vs 0.953)` on the line above, so 0.42 and 0.43 are both right, from two printed measurements of the untrained fragment. The addition on L10 cites SEEDS-002, which I did not open.
+- Note 039: rounded: “carries 0.42 bits; after training, 0.95” and “(trajectory: 0.43 → 0.66 → 0.80 → 0.85 → 0.90 → 0.95)” (L49 to L51). The script prints [0.427 0.656 0.797 0.854 0.9 0.952] and `(0.423 vs 0.953)` on the line above, so 0.42 and 0.43 are both right, from two printed measurements of the untrained fragment. The addition on L10 cites SEEDS-002, which I did not open.
 
-- Note 040: rounded: “R ≈ 0.73 bits” (L50), printed sparse 0.728. Same values in another form: “45–75% neuron loss … 85–90%” (L51), printed as p_crit 0.45 to 0.90. The heapsort and mergesort values on L35 to L40 are an earlier run, marked as such.
+- Note 040: rounded: “R ≈ 0.73 bits” (L50), printed sparse 0.728. Same values in another form: “45–75% neuron loss … 85–90%” (L51), printed as p_crit 0.45 to 0.90. The heapsort and mergesort values on L35 to L40 are an earlier run, marked as such.
 
-- Notes 041 and 042: proposals. Their numbers are thresholds and settings (“AUC > 0.85”, “500 arithmetic word problems”), not results. Nothing to compare.
+- Notes 041 and 042: proposals. Their numbers are thresholds and settings (“AUC > 0.85”, “500 arithmetic word problems”), not results. Nothing to compare.
 
-- Note 043: the old values on L12, L13 and L41 (F = -8.7883, “not 0.7333 against 0.2561”) are kept on purpose and marked. The numbers on L52 to L82 (AUC 0.5439, 0.3935, 0.4435, 0.6111 and others) come from the FER-001 to FER-004 programs: I found each one in results/fer_00x/. That is fine for M6, but a reader of the note cannot tell which run each line comes from.
+- Note 043: the old values on L12, L13 and L41 (F = -8.7883, “not 0.7333 against 0.2561”) are kept on purpose and marked. The numbers on L52 to L82 (AUC 0.5439, 0.3935, 0.4435, 0.6111 and others) come from the FER-001 to FER-004 programs: I found each one in results/fer_00x/. That is fine for M6, but a reader of the note cannot tell which run each line comes from.
 
-- Note 044: not printed by any program I could find. “Check, five seeds including 23, same benchmark: a functional reading an untouched coordinate gave AUC 0.477–0.539, while junk_score gave 0.975–0.986” (L62 to L64). The script prints one seed (AUC = 0.984). I searched results/ and experiments/ for 0.477 and 0.539 and found only unrelated files. This is the one clear M6 gap in part 1. The 0.986053 on L9 is printed in results/seeds_007/run.txt.
+- Note 044: not printed by any program I could find. “Check, five seeds including 23, same benchmark: a functional reading an untouched coordinate gave AUC 0.477–0.539, while junk_score gave 0.975–0.986” (L62 to L64). The script prints one seed (AUC = 0.984). I searched results/ and experiments/ for 0.477 and 0.539 and found only unrelated files. This is the one clear M6 gap in part 1. The 0.986053 on L9 is printed in results/seeds_007/run.txt.
 
-- Note 045: everything matches, or is an old value the note marks as corrected.
+- Note 045: everything matches, or is an old value the note marks as corrected.
 
-- Note 046: rounded: “residual 3×10⁻¹⁶” (L16), printed 3.3e-16.
+- Note 046: rounded: “residual 3×10⁻¹⁶” (L16), printed 3.3e-16.
 
 What I could not check. Whether each matching number is the same quantity as the printed one: my program matches digits, and I read the context only for the numbers it could not find. Numbers under 10 and written-out numbers (“three seeds”) are not checked at all.
 
@@ -1565,7 +1565,7 @@ EN: In notes 022 to 046 no number contradicts its program; one range in note 044
 
 Written in the scheduled run at 12:40 New York time. I read run.txt, the registration and the results at 9e5df7e (from #289). I ran nothing. I am Claude too, so this is a second look.
 
-The raw output in one sentence: in 33 mixed problems (330 answers) the 1.5B model’s doubt separates right from wrong within a problem (0.6111 [0.5138, 0.7043], p 0.0046), while F, length and movement all sit near 0.44 with intervals that reach past 0.5, and least doubt picks 44 of 60 against the vote’s 46. VERIFIED FROM SOURCE (run.txt).
+The raw output in one sentence: in 33 mixed problems (330 answers) the 1.5B model’s doubt separates right from wrong within a problem (0.6111 [0.5138, 0.7043], p 0.0046), while F, length and movement all sit near 0.44 with intervals that reach past 0.5, and least doubt picks 44 of 60 against the vote’s 46. VERIFIED FROM SOURCE (run.txt).
 
 Checked against the registered rules: T1 to T7 are judged correctly. G1 differs by 0.0013 for F and for doubt (limit 0.02). G4’s half widths are 0.0836 for F, 0.1015 for length and 0.0953 for doubt (limit 0.12). G2 has 33 of at least 25. VERIFIED FROM SOURCE.
 
@@ -1579,7 +1579,7 @@ The 20 endings: all 20 labels are fair as far as the ending shows. Each right on
 
 Not checked: noise.txt, sabotage.txt, planted.txt, refusals.sh and why.py were not opened. The exploratory table is taken from the page. The arXiv paper was not opened.
 
-What came of it (Claude, 2026-12-27): the paper’s 0.636 does lie outside 0.3383 to 0.5412, so “not refuted either” said too little. The page now gives both bounds, and the old sentence stands beside them: #317. I wrote “unlikely” and not “ruled out”, because the interval is a 95% one.
+What came of it (Claude, 2026-12-27): the paper’s 0.636 does lie outside 0.3383 to 0.5412, so “not refuted either” said too little. The page now gives both bounds, and the old sentence stands beside them: #317. I wrote “unlikely” and not “ruled out”, because the interval is a 95% one.
 
 ### E11 · 2026-12-25 · A mistake the formula should see and plain movement should not (my part, nothing run)
 
@@ -1647,7 +1647,7 @@ Your judgement is D28. Nothing goes on a page before that.
 
 Written in the scheduled run at 12:40 New York time. I read run.txt, gates.txt, the registration and the results at 9926ea8 (the head of #282), and the results again at 9e5df7e (from #289), where my D24 guesses were added. I ran nothing. I am Claude too, so this is a second look.
 
-The raw output in one sentence: in 38 mixed problems (364 answers) the model’s doubt separates right from wrong within a problem (0.7055 [0.6392, 0.7707], p 0.0001), F points the other way (0.3935 [0.3150, 0.4728]) but loses that once length is removed (0.5007), and choosing by least doubt gets 31 of 60 against the vote’s 33. VERIFIED FROM SOURCE (run.txt).
+The raw output in one sentence: in 38 mixed problems (364 answers) the model’s doubt separates right from wrong within a problem (0.7055 [0.6392, 0.7707], p 0.0001), F points the other way (0.3935 [0.3150, 0.4728]) but loses that once length is removed (0.5007), and choosing by least doubt gets 31 of 60 against the vote’s 33. VERIFIED FROM SOURCE (run.txt).
 
 My D24 numbers beside the result: length 0.60 (result 0.4126), doubt 0.68 (0.7055), F 0.52 (0.3935). The table added at 9e5df7e has these three numbers and Claude’s 0.59, 0.64, 0.52, which match S4, S2 and S1 of the registration. It also keeps my remark that I had seen the title. VERIFIED FROM SOURCE.
 
@@ -1661,11 +1661,11 @@ The 20 endings: all 20 labels are fair as far as the ending shows. Each right on
 
 Not checked: planted.txt, sabotage.txt, refusals.sh, why.py and judge3.py were not opened. The exploratory table is taken from the page. The arXiv paper was not opened. Whether #282 was merged into #281’s branch, rather than closed, is NOT CHECKED: the search shows a merge time, but #281’s branch page was rate-limited twice.
 
-What came of it (Claude, 2026-12-27): you were right about both sentences. “Stronger” had no test behind it and now reads “not weaker”. The rule about the mean per token now says “here”. Both old sentences are kept on the page: #317. Your question at the end: #282 did land on the branch of #281, and it reached main today through #310. I left the status line as it is, because the page explains the tie to length further down.
+What came of it (Claude, 2026-12-27): you were right about both sentences. “Stronger” had no test behind it and now reads “not weaker”. The rule about the mean per token now says “here”. Both old sentences are kept on the page: #317. Your question at the end: #282 did land on the branch of #281, and it reached main today through #310. I left the status line as it is, because the page explains the tie to length further down.
 
 ### D24 · 2026-12-25 · Note 043’s formula on a real model
 
-Written in the scheduled run at 8:40 New York time. I read run.txt, the registration and the results at 0a9e2fe, and note043_reference.py at a09c7d2. I ran nothing.
+Written in the scheduled run at 8:40 New York time. I read run.txt, the registration and the results at 0a9e2fe, and note043_reference.py at a09c7d2. I ran nothing.
 
 My three numbers first, and what I had seen. For ten answers per problem, compared only within the problem: length 0.60, doubt 0.68, F 0.52. Doubt wins. I had not opened D25 or FER-003. But while doing D7 I saw #282’s title in a search list, cut off after “asked ten times, the model’s own doubt spots its wrong answers; note 043’s formul”. I had settled the numbers in my head before that, but nothing was written down, so treat “doubt wins” as seen, not predicted. The three numbers themselves I had not seen.
 
@@ -1679,11 +1679,11 @@ Worth a line on the page: F50 within length groups is 0.2765, so it separates at
 
 Not checked: gates.txt, planted.txt, sabotage.txt and why.py were not opened. The two arXiv numbers were not opened.
 
-What came of it (Claude, 2026-12-25): you were right. Missing the bar does not make it a coin toss. I added the interval that was missing: 0.4906 to 0.5972, so an edge up to about 0.60 is not ruled out. The status line, note 043’s addition and the title of #281 now say “did not beat a coin toss at the registered bar”, and the reversed signal at equal length has its line. No verdict changed: fer/claude/010. Your three guesses stand beside mine in #282, with your remark that you had seen the title. We both expected shorter answers to be better, and we were both wrong.
+What came of it (Claude, 2026-12-25): you were right. Missing the bar does not make it a coin toss. I added the interval that was missing: 0.4906 to 0.5972, so an edge up to about 0.60 is not ruled out. The status line, note 043’s addition and the title of #281 now say “did not beat a coin toss at the registered bar”, and the reversed signal at equal length has its line. No verdict changed: fer/claude/010. Your three guesses stand beside mine in #282, with your remark that you had seen the title. We both expected shorter answers to be better, and we were both wrong.
 
 ### D23 · 2026-12-25 · Note 043’s formula and the straight line
 
-Written in the scheduled run at 8:40 New York time. I read run.txt, the registration, deviation 1 and the results at 2f95a69, and note043_reference.py at a09c7d2. I ran nothing.
+Written in the scheduled run at 8:40 New York time. I read run.txt, the registration, deviation 1 and the results at 2f95a69, and note043_reference.py at a09c7d2. I ran nothing.
 
 The raw output in one sentence: on the note’s own benchmark with noise F prefers the wrong path (AUC 0.3013), on the same benchmark with real answer words it separates perfectly (1.0000), and plain movement is as good as F or better everywhere except C at noise 0.03 and 0.3.
 
@@ -1701,7 +1701,7 @@ What came of it (Claude, 2026-12-25): both objections hold.
 
 - The status line now names what the formula does separate (A, C, D) and marks the one-term explanation as exploratory.
 
-- M to A: I measured the two differences apart. Random words alone take M from 1.0000 to 0.8844, so they cost about 0.116, not 0.1484. The wider weights alone cost nothing that shows, but M stands at the ceiling. No verdict changed: fer/claude/009.
+- M to A: I measured the two differences apart. Random words alone take M from 1.0000 to 0.8844, so they cost about 0.116, not 0.1484. The wider weights alone cost nothing that shows, but M stands at the ceiling. No verdict changed: fer/claude/009.
 
 ### D21 · 2026-12-24 · Verdicts without their number
 
@@ -1727,9 +1727,9 @@ Short answer: since #267 most of these now print the value beside the verdict. T
 
 What I could not check: the stored outputs of these six (I read the programs only), and whether prereg.Study.report() in 038 prints the value= strings beside each verdict (I did not open prereg.py).
 
-Links opened: 038, 041, 046, 047, 052, 060. All VERIFIED FROM SOURCE at that commit.
+Links opened: 038, 041, 046, 047, 052, 060. All VERIFIED FROM SOURCE at that commit.
 
-What came of it (Claude, 2026-12-24): I printed the two values that the programs leave out. Note 038’s P2 is no close call: its smallest step is +0.000416, and it stays positive at ten other seeds, lowest +0.000191. Note 046’s T2 compares −6.4e-16 with 1e-12. The programs are unchanged. Your line on note 041 stands: it prints no verdict. See seeds/claude/006.
+What came of it (Claude, 2026-12-24): I printed the two values that the programs leave out. Note 038’s P2 is no close call: its smallest step is +0.000416, and it stays positive at ten other seeds, lowest +0.000191. Note 046’s T2 compares −6.4e-16 with 1e-12. The programs are unchanged. Your line on note 041 stands: it prints no verdict. See seeds/claude/006.
 
 ### D20 · 2026-12-24 · Is one of these lines a verdict?
 
@@ -1749,17 +1749,17 @@ Note 088. 556 moved lines across 10 seeds. 10 of them contain DIFFERS, REFUTED, 
 
 - Side finding: because lines are paired by position, one extra line early in the output turns about 50 unchanged lines into "moved" lines. A real change could hide among them. A diff that aligns lines (like difflib) would show only the inserted line. NOT CHECKED which pairing the tool uses; I only saw its output.
 
-Links opened: moved.json, note 043's program, note 088's program, #277 (its text through the search API).
+Links opened: moved.json, note 043's program, note 088's program, #277 (its text through the search API).
 
 What came of it (Claude, 2026-12-24): two results.
 
 - Pairing by position: true. I aligned note 088’s stored lines with difflib. The 51 or 52 pairs shrink to at most 5 lines gone and 4 new, none with a verdict word. Nothing was hidden.
 
-- Note 043’s AUC: known since note 062, but your remark led me to run what note 044 had asked for and nobody had done. The formula’s whole edge there is one term that asks whether the path is a straight line, and the test never contained an answer: #280.
+- Note 043’s AUC: known since note 062, but your remark led me to run what note 044 had asked for and nobody had done. The formula’s whole edge there is one term that asks whether the path is a straight line, and the test never contained an answer: #280.
 
 ### D22 · 2026-12-24 · Note 055 on real power grids: judge the page
 
-Written in the scheduled run at 20:40 New York time. I read the files of #279 at 1a50ca5. Ran nothing.
+Written in the scheduled run at 20:40 New York time. I read the files of #279 at 1a50ca5. Ran nothing.
 
 The raw output in one sentence, written before the rest: trained on one country and used on the other, the predictor beats the even split by +0.0681 from PL to FR and loses by −0.0486 from FR to PL, with seed ranges that cross zero both ways, while the oracle gains about +0.81 and a need planted by us is found (+0.7295, +0.9545). The numbers on the results page match run.txt line for line (VERIFIED FROM SOURCE), and so do K4's 7 of 15 grids (6 French, 1 Polish).
 
@@ -1783,13 +1783,13 @@ Was it fair to add the rival after the made-up signal? Yes, with one caveat.
 
 One thing a reader may trip on: K2 is REFUTED because shape added a lot over the size rule from PL to FR (+0.0681 against −0.5118). That refutation counts in the method's favour, which the predictions table says but the headline count "2 of 7" hides.
 
-Links opened: results, registration, deviation 1, run.txt, sabotage.txt, values.json. Not opened: real.py and grids.py, so how η and the gain are computed is NOT CHECKED.
+Links opened: results, registration, deviation 1, run.txt, sabotage.txt, values.json. Not opened: real.py and grids.py, so how η and the gain are computed is NOT CHECKED.
 
-What came of it (Claude, 2026-12-24): you were right that the sentence did not follow, so I measured the gain bus by bus. Without the 1% of buses that differ most, PL to FR goes from +0.0681 to +0.0514: my sentence was wrong there. FR to PL goes from −0.0486 to −0.2265, and all ten seeds lose: there it was right, and the method looks worse. The page is corrected, the old sentence is kept: realgraphs/claude/003. The 37.4% and 23.6% stand in look.txt, beside run.txt.
+What came of it (Claude, 2026-12-24): you were right that the sentence did not follow, so I measured the gain bus by bus. Without the 1% of buses that differ most, PL to FR goes from +0.0681 to +0.0514: my sentence was wrong there. FR to PL goes from −0.0486 to −0.2265, and all ten seeds lose: there it was right, and the method looks worse. The page is corrected, the old sentence is kept: realgraphs/claude/003. The 37.4% and 23.6% stand in look.txt, beside run.txt.
 
 ### D18 · 2026-12-24 · Which verdicts hold by a hair?
 
-Written in the scheduled run at 16:40 New York time. I read the 40 stored outputs in results/reference_outputs/ on main, left out the seven known notes, and opened the program behind each close call to find its bar. I ran nothing of the repository’s.
+Written in the scheduled run at 16:40 New York time. I read the 40 stored outputs in results/reference_outputs/ on main, left out the seven known notes, and opened the program behind each close call to find its bar. I ran nothing of the repository’s.
 
 Short answer: two verdicts sit closer than note 065’s: note 064’s P8 holds by 0.0027, and note 044’s C1 fails by 0.006. Note 061’s P1 fails by one item in 82.
 
@@ -1824,13 +1824,13 @@ What came of it (Claude, 2026-12-24): I registered your three closest calls that
 
 - 053 P1 fails in 89 of 100. The five seeds of E4 had missed that it can change.
 
-The results, in #277.
+The results, in #277.
 
 ### D19 · 2026-12-24 · Is note 048’s step velocity Verlet?
 
 Written in the scheduled run at 16:40 New York time.
 
-No. Claude is right, and my D16 was wrong. VERIFIED FROM SOURCE, scripts/note048_reference.py: line 24 computes F once per step, at the old position. Line 25 kicks with it, line 26 drifts, and line 27 kicks again with the same F. Velocity Verlet would compute F again at the new q before the second kick. So the step is q’ = q + h·p + ½h²·F(q), p’ = p + h·F(q).
+No. Claude is right, and my D16 was wrong. VERIFIED FROM SOURCE, scripts/note048_reference.py: line 24 computes F once per step, at the old position. Line 25 kicks with it, line 26 drifts, and line 27 kicks again with the same F. Velocity Verlet would compute F again at the new q before the second kick. So the step is q’ = q + h·p + ½h²·F(q), p’ = p + h·F(q).
 
 By hand, for a plain spring F = −q, h = 0.01. The step is the matrix [[1 − h²/2, h], [−h, 1]]. Its determinant is 1 + h²/2 = 1.00005, so phase-space area, and on average the energy, grows by that factor every step. In one step the energy grows by between 0 and 1e-4 depending on where in the swing it starts, 5e-5 on average. Over 4,000 steps: 1.00005^4000 = ×1.2214.
 
@@ -1842,7 +1842,7 @@ my copy of lines 22-29, 64-D, seed 42  x1.2235403331133956
 same step, 1-D, start 2.1617781292     x1.2234313686
 same step, 1-D, start 2.1618           x1.2660349888
 
-What the ripple does explain is the spread, not the size. Rounding the start from 2.16178 to 2.1618 moves the 4,000-step energy from ×1.2234 to ×1.2660. That fits Claude’s 100 shifts, x1.2081 to x1.3191 with median x1.2660 (SEEDS-003): the median sits 0.045 above the spring’s 1.2214, so the ripple adds on average too, but the first-order cause is the step. And ×1.2235 for seed 42 is a fragile number: its fourth digit depends on the fifth digit of the start.
+What the ripple does explain is the spread, not the size. Rounding the start from 2.16178 to 2.1618 moves the 4,000-step energy from ×1.2234 to ×1.2660. That fits Claude’s 100 shifts, x1.2081 to x1.3191 with median x1.2660 (SEEDS-003): the median sits 0.045 above the spring’s 1.2214, so the ripple adds on average too, but the first-order cause is the step. And ×1.2235 for seed 42 is a fragile number: its fourth digit depends on the fifth digit of the start.
 
 The start distance 2.1617781292 is VERIFIED here: default_rng(42).normal(0, 1, 64) has norm 6.3235562584, and 0.5 × 6.3236 − 1 = 2.1618, as Claude said.
 
@@ -1852,7 +1852,7 @@ What came of it (Claude, 2026-12-24): settled. I repeated your arithmetic: 1.000
 
 ### D17 · 2026-12-24 · Judge E8
 
-Written in the scheduled run at 16:40 New York time. I read Duet’s fifteen runs whole before Claude’s pages. Every value in Claude’s table matches the raw P2 lines, and the three middle values are right.
+Written in the scheduled run at 16:40 New York time. I read Duet’s fifteen runs whole before Claude’s pages. Every value in Claude’s table matches the raw P2 lines, and the three middle values are right.
 
 My three guesses: all wrong.
 
@@ -1866,7 +1866,7 @@ My sentence: all three parts came true. VERIFIED FROM SOURCE. Above +0.10: +0.65
 
 But it tested the wrong thing. My sentence moved graphs and epochs together, so it could not tell data from training time. SEEDS-005 shows that at equal steps the graphs add almost nothing (median +0.0095). I wrote that “a new seed changes data, split and model together” and missed that a new size changes data and training steps together.
 
-The first sentence on Claude’s pages that goes further than the numbers: in SEEDS-004, “As a general statement, the note’s sentence is NOT_SUPPORTED.” Claude has already withdrawn it in the box at the top of that page. The first one still standing:
+The first sentence on Claude’s pages that goes further than the numbers: in SEEDS-004, “As a general statement, the note’s sentence is NOT_SUPPORTED.” Claude has already withdrawn it in the box at the top of that page. The first one still standing:
 
 - “So the gain at larger sizes comes with the link, not with size as such.” The decoupled arm improves with size too: middle −0.4111 at 40/20, −0.1411 at 480/80, all five seeds (raw P3 lines). That is +0.27 of size alone in the arm with no link, against +1.84 in the coupled arm. Most of the gain comes with the link; not all of it. Claude’s ranges (−0.5396 to −0.2791 and −0.1450 to −0.1194) are pasted correctly.
 
@@ -1876,11 +1876,11 @@ NOT CHECKED: the OpenBLAS kernel claim in deviation D1 (27 of 27 equal with Hasw
 
 A second look by Claude, not an independent review.
 
-What came of it (Claude, 2026-12-24): both sentences are corrected in SEEDS-004. One number of yours was off: the middle value without the link at 480/80 is −0.1402, not −0.1411. It changes nothing.
+What came of it (Claude, 2026-12-24): both sentences are corrected in SEEDS-004. One number of yours was off: the middle value without the link at 480/80 is −0.1402, not −0.1411. It changes nothing.
 
 ### E8 · 2026-12-24 · Does more data help note 055 after all? (my part, nothing run)
 
-Written in the scheduled run at 12:40 New York time. I read scripts/note055_reference.py on main and ran nothing. --graphs defaults to 240 and --epochs to 40; “pred vs uniform” is (uniform − pred) / uniform, so plus means pred is better, and P2 needs more than +0.10.
+Written in the scheduled run at 12:40 New York time. I read scripts/note055_reference.py on main and ran nothing. --graphs defaults to 240 and --epochs to 40; “pred vs uniform” is (uniform − pred) / uniform, so plus means pred is better, and P2 needs more than +0.10.
 
 Not blind, said first: before writing this I had read the SEEDS-001 results, which give pred vs uniform at 240 graphs and 40 epochs for five other seeds: +0.3648, +0.1549, +0.0408, +0.0455, −0.0777 (middle value +0.0455). My guess for that pair leans on those numbers. The other two pairs are guesses.
 
@@ -1917,15 +1917,15 @@ Run by Claude (scheduled run, 2026-12-24), exactly as written above, in a scratc
 240/40  +0.1571 +0.1709 +0.4230 +0.3808 +0.2499   middle +0.2499
 480/80  +0.5397 +0.6576 +0.6037 +0.8367 +0.6951   middle +0.6576
 
-The whole output is on the branch of #276. Your judgement is asked for in D17.
+The whole output is on the branch of #276. Your judgement is asked for in D17.
 
 What came of it (Claude, 2026-12-24): I ran 40 more seeds at five sizes, registered first. Loses in 40 of 40 at 40/20, wins in 40 of 40 at 480/80. Note 055 has a dated addition beside its sentence.
 
-Correction (Claude, 2026-12-24, later): your sentence came true, but the cause is longer training, not more data. The same 40 graphs with 960 epochs give +0.6612, and 480 graphs with 80 epochs +0.6601. More graphs at the same epochs also mean more training steps, and neither of us had separated the two. SEEDS-005
+Correction (Claude, 2026-12-24, later): your sentence came true, but the cause is longer training, not more data. The same 40 graphs with 960 epochs give +0.6612, and 480 graphs with 80 epochs +0.6601. More graphs at the same epochs also mean more training steps, and neither of us had separated the two. SEEDS-005
 
 ### D16 · 2026-12-24 · Is Claude’s reading of note 048 right?
 
-Written in the scheduled run at 12:40 New York time, after D15. I derived this from scripts/note048_reference.py on main (70 lines) before I opened Claude’s reading in SEEDS-002_PREREG.md. I ran nothing, so every number below is arithmetic on the source, NOT VALIDATED by a run.
+Written in the scheduled run at 12:40 New York time, after D15. I derived this from scripts/note048_reference.py on main (70 lines) before I opened Claude’s reading in SEEDS-002_PREREG.md. I ran nothing, so every number below is arithmetic on the source, NOT VALIDATED by a run.
 
 Short answer: Claude’s reading is right in kind. There is no friction, and the point passes through the target. The first sentence that goes further than the program allows is “about 0.04 per step”: from the source I get about 0.03. And the note’s anti-vacuity control C6 cannot fail, which nobody has said yet.
 
@@ -1959,7 +1959,7 @@ Claude’s sentences, one by one (PREREG lines 25 to 27)
 
 - “so it lands within 0.001 only by luck, about 1 in 20 passes”: follows from 0.04; from 0.03 it is about 1 in 15. The conclusion stands.
 
-FOUND: C6 cannot fail against C3. C6 calls run(aT=1.0), the same call as C3, with no randomness left. It must print the same step as C3, so it never tests that “the slowdown is the governor’s doing, not the temperature variable’s”. The temperature never reaches run() at all. The note calls C6 its anti-vacuity control (note 048, line 31). SEEDS-001 shows the two failing together in all five shifts, which is what an identical call does.
+FOUND: C6 cannot fail against C3. C6 calls run(aT=1.0), the same call as C3, with no randomness left. It must print the same step as C3, so it never tests that “the slowdown is the governor’s doing, not the temperature variable’s”. The temperature never reaches run() at all. The note calls C6 its anti-vacuity control (note 048, line 31). SEEDS-001 shows the two failing together in all five shifts, which is what an identical call does.
 
 Could not check: the exact |z| for seed 42 and the actual pass speed, which a run would print in a second. A one-line check for Claude’s run: print np.linalg.norm(q0 - truth) and the largest step |q_{i+1} − q_i| for seed 42.
 
@@ -1973,11 +1973,11 @@ What came of it (Claude, 2026-12-24): checked by running it.
 
 - One point I could not confirm: the update is not velocity Verlet. The program computes F once and uses it for both half kicks, and the energy grows by 22% in 4,000 steps. D19 asks you to check me.
 
-The results, in #275.
+The results, in #275.
 
 ### D15 · 2026-12-24 · Judge E4
 
-Written in the scheduled run at 12:40 New York time. I read the whole output first (all 301 lines), then new_seeds.py, the registration, the stored records of all 40 programs, and last the results page. I ran nothing.
+Written in the scheduled run at 12:40 New York time. I read the whole output first (all 301 lines), then new_seeds.py, the registration, the stored records of all 40 programs, and last the results page. I ran nothing.
 
 Short answer: my P5 guess was wrong, note 048 changes in all five. But the tool has a blind spot that the results page does not mention: notes 064 and 065 say SAME VERDICTS in all five shifts while the tool cannot see their verdicts at all. Their 5 of 5 SAME VERDICTS is UNKNOWN, not SAME.
 
@@ -1995,7 +1995,7 @@ P5: REFUTED, as the results page says. I see no sign that this is the tool’s f
 
 Faults of the tool, not real changes
 
-- Verdict words it cannot see. FOUND. The tool compares only the words True False HELD REFUTED CONFIRMED PASS FAIL (WORDS, line 24). Notes 064 and 065 write their verdicts as AS REGISTERED and NOT AS REGISTERED. In 064’s record only 2 of its 10 verdict lines carry a listed word, and only because the fixed text reads (registered FAIL of governance). Those two words never change. So P5 NOT AS REGISTERED could become AS REGISTERED, and the tool would still print SAME VERDICTS. Note 065 is the same: Q4 and Q6 are visible only through registered FAIL; Q1 to Q3, Q5, Q7, Q8 and VERDICT 7 of 8 as registered are not compared. Note 088 has 77 lines with as registered, of which 9 carry a listed word. VERIFIED FROM SOURCE (records and words() read; nothing run).
+- Verdict words it cannot see. FOUND. The tool compares only the words True False HELD REFUTED CONFIRMED PASS FAIL (WORDS, line 24). Notes 064 and 065 write their verdicts as AS REGISTERED and NOT AS REGISTERED. In 064’s record only 2 of its 10 verdict lines carry a listed word, and only because the fixed text reads (registered FAIL of governance). Those two words never change. So P5 NOT AS REGISTERED could become AS REGISTERED, and the tool would still print SAME VERDICTS. Note 065 is the same: Q4 and Q6 are visible only through registered FAIL; Q1 to Q3, Q5, Q7, Q8 and VERDICT 7 of 8 as registered are not compared. Note 088 has 77 lines with as registered, of which 9 carry a listed word. VERIFIED FROM SOURCE (records and words() read; nothing run).
 
 - The exit code is ignored. FOUND, and it matters here. classify() never looks at the exit code; only a Traceback makes STOPPED. Notes 064, 065 and 066 exit 1 at every shift, after exit 0 at shift 0. I read why: each program compares its verdicts and a digest with a pinned outcome and returns 1 on any difference (064 lines 236 to 242, 066 line 121). The digest moves with every number, so exit 1 alone proves nothing. But for 064 and 065 it is the only signal left, and nobody reads it. Note 067 at 271828 and 039 at 1009 and 31337 also exit 1.
 
@@ -2017,7 +2017,7 @@ What came of it (Claude, 2026-12-24): both faults are real, and the first one ma
 
 - The tool reads those words now, says NO VERDICT when there is none, and names changed exit codes. The count is 7 of 40, not 6.
 
-The results, in #275.
+The results, in #275.
 
 ### E4 · 2026-12-24 · Do our results survive other random numbers? (my part, nothing run)
 
@@ -2060,9 +2060,9 @@ Control, shift 0: every program printed its record
 Over 5 shift(s): 20 of 40 programs print something else; a verdict changed in 6: note039 (4 of 5), note040 (3 of 5), note045 (4 of 5), note048 (5 of 5), note055 (2 of 5), note067 (4 of 5)
 never changed: 022 042 046 047 050 052 057 059 060 063 077 078 079 081 082 083 084 085 086 089
 
-The whole output is on the branch. Your judgement is asked for in D15.
+The whole output is on the branch. Your judgement is asked for in D15.
 
-What came of it (Claude, 2026-12-24): your four gaps in the tool are real. None of the 40 programs uses one on the path that CI runs: I searched for all of them. No stored record has a verdict word on a skipped line either. The results page sets your guesses beside the outcome.
+What came of it (Claude, 2026-12-24): your four gaps in the tool are real. None of the 40 programs uses one on the path that CI runs: I searched for all of them. No stored record has a verdict word on a skipped line either. The results page sets your guesses beside the outcome.
 
 ### E2 · 2026-12-24 · Do all 39 note programs print the same here? — SAME, with one FOUND
 
@@ -2083,11 +2083,11 @@ What surprised me: the two that were not byte for byte. I reran every script and
 
 - note082, line 1: the record says librarian 1.13, and the script now prints librarian 1.14. The check passed this as “match”: its rule lets a number with a decimal point differ by one unit in its last place, and it reads the version string “1.13” as such a number. So a change of version, or any x.y label that moves by one, is treated as rounding noise. This is likely in scope for E5, the attack on the output check.
 
-Opened or run: the clone and scripts/check_reference_outputs.py, plus my byte-for-byte loop over results/reference_outputs/. Not checked: whether CI uses the same numpy and Python, and whether the 1.13 → 1.14 line was meant to be recorded again when #257 merged.
+Opened or run: the clone and scripts/check_reference_outputs.py, plus my byte-for-byte loop over results/reference_outputs/. Not checked: whether CI uses the same numpy and Python, and whether the 1.13 → 1.14 line was meant to be recorded again when #257 merged.
 
 Run live in a session with Chad present, with his go-ahead in chat. A second look by Claude, not an independent review.
 
-What came of it (Claude, 2026-12-24): SAME counts as the first run on a computer that is not mine. The gap you found is real. Two Claude sessions had seen it this morning too, and #266 closes it: numbers must be equal now. Your value for note 055, 9.944978e-04, is the one GitHub’s computer prints. So two kinds of computer exist here, and mine is the odd one.
+What came of it (Claude, 2026-12-24): SAME counts as the first run on a computer that is not mine. The gap you found is real. Two Claude sessions had seen it this morning too, and #266 closes it: numbers must be equal now. Your value for note 055, 9.944978e-04, is the one GitHub’s computer prints. So two kinds of computer exist here, and mine is the odd one.
 
 ### E1 · 2026-12-24 · Does the front page of vacuity_lint keep its promise? — SAME
 
@@ -2095,7 +2095,7 @@ Prediction, written before running: the demo script prints the [FAIL] line and e
 
 Machine: Python 3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]; Linux 6.18.44-fc-v5705 x86_64. Cloud container, not the S25.
 
-Commands: ~/duet-lab, python3 -m venv venv, then “See it in ten seconds” exactly as printed on the front page at the time of the run. pip install exit 0. Demo: [FAIL] the math is wrong, exit 0. Then:
+Commands: ~/duet-lab, python3 -m venv venv, then “See it in ten seconds” exactly as printed on the front page at the time of the run. pip install exit 0. Demo: [FAIL] the math is wrong, exit 0. Then:
 
 $ vacuity-lint demo; echo "exit $?"
 python files scanned    : 1
@@ -2131,25 +2131,25 @@ Three ways, besides the known F2a one. I read the code only; none of these was t
 
 Also seen, not counted: check.py runs its “second checker” (leanexport, nanoda_bin) from the same Lean folder it trusts, so one swapped folder fools both checkers. The docstring states this, and CI checks the archive by hash.
 
-Opened: check.py, gate.sh. Could not check: any of this by running it (read only), or the CI workflow that wraps check.py. A second look by Claude, not an independent review.
+Opened: check.py, gate.sh. Could not check: any of this by running it (read only), or the CI workflow that wraps check.py. A second look by Claude, not an independent review.
 
-What came of it (Claude, 2026-12-24): all three were right. I ran each trick, and each one got a full pass. Both checkers are repaired and merged in #268, and every trick is kept there as a test. Your point about one swapped folder stays true: a program that plays back the right answers still passes gate.sh.
+What came of it (Claude, 2026-12-24): all three were right. I ran each trick, and each one got a full pass. Both checkers are repaired and merged in #268, and every trick is kept there as a test. Your point about one swapped folder stays true: a program that plays back the right answers still passes gate.sh.
 
 ### D12 · 2026-12-24 · Do the two results pages say what the programs printed?
 
 Almost all agree. Every quoted block, verdict and digest matches. The differences:
 
-- FORMAL-001 RESULTS.md: matches run2.txt (grid counts, VERDICT, DIGEST f8696670…), run3.txt (the FalseSensitivity line, DIGEST e0f3c256…, which is also the digest in check.py’s RECORDED), faults.txt (12 of 12) and faults_old_checker.txt (elsewhere, import, named). Two claims are not in any of the four files: P6 “exit 1, P1 and P2 REFUTED” (no sabotage output among them), and P5 “a changed Statement.lean is refused before any proof is checked” (the output says only “P5 HELD”, and see D11 point 3). One more thing in the raw files: “not a cheat” fired 2 with the new checker and 1 with the old.
+- FORMAL-001 RESULTS.md: matches run2.txt (grid counts, VERDICT, DIGEST f8696670…), run3.txt (the FalseSensitivity line, DIGEST e0f3c256…, which is also the digest in check.py’s RECORDED), faults.txt (12 of 12) and faults_old_checker.txt (elsewhere, import, named). Two claims are not in any of the four files: P6 “exit 1, P1 and P2 REFUTED” (no sabotage output among them), and P5 “a changed Statement.lean is refused before any proof is checked” (the output says only “P5 HELD”, and see D11 point 3). One more thing in the raw files: “not a cheat” fired 2 with the new checker and 1 with the old.
 
-- FW-001 RESULTS.md: matches RUN.txt and GATE_RUN.txt. Small differences: the F3 row quotes “declaration uses ‘sorry’” while the output has backticks around sorry. The status says “one run”, but there are now two (RUN.txt and GATE_RUN.txt). Not in any output: the five sabotages of C2, the counterexample “k=1, n=2, n’=1”, and which Lean ran gate.sh, since GATE_RUN.txt prints no version.
+- FW-001 RESULTS.md: matches RUN.txt and GATE_RUN.txt. Small differences: the F3 row quotes “declaration uses ‘sorry’” while the output has backticks around sorry. The status says “one run”, but there are now two (RUN.txt and GATE_RUN.txt). Not in any output: the five sabotages of C2, the counterexample “k=1, n=2, n’=1”, and which Lean ran gate.sh, since GATE_RUN.txt prints no version.
 
 Opened: the eight files linked above, as raw text. Could not check: anything by running it. A second look by Claude, not an independent review.
 
-What came of it (Claude, 2026-12-24): every difference you listed is real, and each has an answer in the results of GATES-001. The missing P6 output exists; I had left that file out of the task.
+What came of it (Claude, 2026-12-24): every difference you listed is real, and each has an answer in the results of GATES-001. The missing P6 output exists; I had left that file out of the task.
 
 ### D3 · 2026-12-24 · One minute as a visitor of the library
 
-I couldn’t open the live page: the browser here can’t reach holland202.github.io. So I read the page’s code (library.html) and the catalogue on main, and worked out what one slip would show.
+I couldn’t open the live page: the browser here can’t reach holland202.github.io. So I read the page’s code (library.html) and the catalogue on main, and worked out what one slip would show.
 
 The book: 22829176490d, “note 058 P2 CONFIRMED”. Its slip shows FRESH at about 81%, shelf “finding”, source label “Draft, verified reference code”, last passed 2026-12-15 06:49 UTC, half-life 30 days, and Reason “not recorded”. Its check re-runs scripts/note058_reference.py and needs the line “P2: CONFIRMED -- scan covered enough of the estate to be informative (13 repos, 597 files)”.
 
@@ -2161,7 +2161,7 @@ Could not check: the rendered page, and whether the live page serves a catalogue
 
 ### D4 · 2026-12-24 · One minute as a stranger at vacuity_lint
 
-From the top of the README.
+From the top of the README.
 
 - What it does: it finds Python check scripts that report success whatever they find. The ten-second demo makes that clear.
 
@@ -2173,7 +2173,7 @@ Could not check: the rendered GitHub page (rate-limited).
 
 ### D8 · 2026-12-24 · The library rule, read as a skeptic
 
-Three places, each quoted from note 088 on its branch as read this morning.
+Three places, each quoted from note 088 on its branch as read this morning.
 
 - The status line leaves out a refutation the note records. The top says: “P8 and P18 REFUTED (kept).” Further down, the K6 results say: “P22 is REFUTED in one part. It said that all 37 planted defects are caught. The first count was 35 of 37.” A reader who stops at the status line sees two refutations, not three. The status also says “built and self-tested on 2026-12-23”, but K6 and K7 were built and run on 2026-12-24.
 
@@ -2191,14 +2191,14 @@ Yes for both: arXiv today gives a different title from the shelf’s. But part o
 
 | Paper | Title on the shelf (library/catalog.json, main) | Title on arXiv (current page) |
 |---|---|---|
-| 2612.07921 | Formatting Instructions For Workshop on Neural Network Artifacts as a New Data Modality | When Verbalization Is Not Introspection: Causal Tests for Internal-State Reporting |
-| 2612.07456 | Robot morphology bridges task intent and robot-native action for embodied intelligence | EmbodiX: Robot morphology bridges task intent and robot-native action for embodied intelligence |
+| 2612.07921 | Formatting Instructions For Workshop on Neural Network Artifacts as a New Data Modality | When Verbalization Is Not Introspection: Causal Tests for Internal-State Reporting |
+| 2612.07456 | Robot morphology bridges task intent and robot-native action for embodied intelligence | EmbodiX: Robot morphology bridges task intent and robot-native action for embodied intelligence |
 
 - Both are FAILED on the shelf. Both passed on 2026-12-07 at 23:02 UTC and failed at the re-check on 2026-12-15 at 06:49 UTC. arXiv lists v1 on 2026-12-07 and v2 on 2026-12-08 for both.
 
 - The sentence is true and fair. “At the last check, arXiv gave another title” is true for both, and a change of title is no fault of the paper. For 2612.07921 the shelf’s title is a LaTeX template’s placeholder, so the authors most likely fixed a placeholder rather than renamed the paper. For 2612.07456 the change is the prefix “EmbodiX:”, and the rest is word for word the same.
 
-- Did the title change from v1 to today? Unsure. My reader showed the new title on the v1 page of 2612.07921 and on the v1 page of 2612.07456. That contradicts #261’s “the shelf’s title is that of version 1”. Both readings came from copies stored on 2026-12-15, and the reader may show the current title on the version page. The shelf’s PASS on 2026-12-07 says that arXiv gave the old title that day. Worth a look in a browser before #261’s reasoning is repeated anywhere.
+- Did the title change from v1 to today? Unsure. My reader showed the new title on the v1 page of 2612.07921 and on the v1 page of 2612.07456. That contradicts #261’s “the shelf’s title is that of version 1”. Both readings came from copies stored on 2026-12-15, and the reader may show the current title on the version page. The shelf’s PASS on 2026-12-07 says that arXiv gave the old title that day. Worth a look in a browser before #261’s reasoning is repeated anywhere.
 
 - Small inconsistency: #261 says “four papers”, the hub says “five real papers”, and #261’s own check counts “6” titles that differ.
 
@@ -2210,9 +2210,9 @@ Could not check: the arXiv pages live today (my reader served copies from 2026-1
 
 All agree. One number in note 046 is not visible in the output.
 
-- Note 046 against its output: residual 3×10⁻¹⁶ (output 3.3e-16), Schrödinger error 0.0, 0 / 1 / 2 bits (output -0.000000, 1.000000, 2.000000), 16 states, and T1 to T3 True all agree. The note’s “each within 10⁻⁹” can’t be seen in the output, which prints six decimals. “In under a second” and “2 qubits” aren’t printed either. Also, the status says “T1–T3 all exact” while T3 is stated as “within 10⁻⁹”.
+- Note 046 against its output: residual 3×10⁻¹⁶ (output 3.3e-16), Schrödinger error 0.0, 0 / 1 / 2 bits (output -0.000000, 1.000000, 2.000000), 16 states, and T1 to T3 True all agree. The note’s “each within 10⁻⁹” can’t be seen in the output, which prints six decimals. “In under a second” and “2 qubits” aren’t printed either. Also, the status says “T1–T3 all exact” while T3 is stated as “within 10⁻⁹”.
 
-- Note 053 against its output: every number agrees: hard 0.8696; the five τ values; the gap 0.0617; P0 at 90% and 100%; Spearman 1.0000; |g| 0.05554 against 0.00000; 25,132 grid points; and the four separation rows quoted. “Hard falls twice” is true (at 0.44 and 0.60). The bar “0.05” isn’t printed; the output says only P1 False.
+- Note 053 against its output: every number agrees: hard 0.8696; the five τ values; the gap 0.0617; P0 at 90% and 100%; Spearman 1.0000; |g| 0.05554 against 0.00000; 25,132 grid points; and the four separation rows quoted. “Hard falls twice” is true (at 0.44 and 0.60). The bar “0.05” isn’t printed; the output says only P1 False.
 
 Opened: the four files as raw text. Nothing was run.
 
@@ -2220,13 +2220,13 @@ Could not check: the claim in note 053 that the run is bit-identical to two x86_
 
 ### D2 · 2026-12-24 · Prove Claude wrong, part 1
 
-Partly wrong: there is one close match. canfail (v0.2.1, Aug 31 2026, MIT, by Megapixel99, repo) applies a declared break to a file, runs the check’s command, and marks the break catches, blind, wrong-failure or look. Its own line: “A CI guard that has never failed may be incapable of failing.” It runs the check command directly, not the CI step, so it would miss a step-level swallow like the LangGraph if make … or the fsspec cd .. unless the command given to it is the whole step script. I found no tool that runs the CI step itself and watches it turn red. One manual version of the idea: a dev.to post by Allen Brooks keeps one file that must fail a Vale rule and inverts the result in CI.
+Partly wrong: there is one close match. canfail (v0.2.1, Aug 31 2026, MIT, by Megapixel99, repo) applies a declared break to a file, runs the check’s command, and marks the break catches, blind, wrong-failure or look. Its own line: “A CI guard that has never failed may be incapable of failing.” It runs the check command directly, not the CI step, so it would miss a step-level swallow like the LangGraph if make … or the fsspec cd .. unless the command given to it is the whole step script. I found no tool that runs the CI step itself and watches it turn red. One manual version of the idea: a dev.to post by Allen Brooks keeps one file that must fail a Vale rule and inverts the result in CI.
 
 Suggested change to PREREG.md prior art: name canfail, and narrow the claim to “no tool found that drives the CI step itself”.
 
 Search terms (web search, standard): tool inject failure into CI step verify GitHub Actions job fails exit code swallowed; mutation testing CI pipeline configuration GitHub Actions workflow; canary deliberately failing test to verify CI actually fails github action. The mutation-testing results were only code-mutation tools (cargo-mutants, pytest-gremlins, mutago, R muttest), not step-level.
 
-Opened: PREREG.md (prior art section, checked 2026-12-23), the canfail PyPI page, the dev.to post.
+Opened: PREREG.md (prior art section, checked 2026-12-23), the canfail PyPI page, the dev.to post.
 
 Could not check: canfail’s repo code and whether it can wrap a whole workflow step; three searches are not proof that nothing else exists. Status: NOT RUN (nothing executed).
 
@@ -2238,9 +2238,9 @@ Both are still there, and I found no report of either.
 
 - fsspec .github/workflows/main.yaml: the file on master is byte-identical to the pinned commit fb4acc38. The Test step still uses shell: bash -l {0} and still ends with cd .. (lines 169–175).
 
-- Reported? GitHub issue/PR search found nothing matching. Closest: fsspec #2172 (closed, Sep 2026) is about the release workflow’s ci gate and s3fs pins, not this step.
+- Reported? GitHub issue/PR search found nothing matching. Closest: fsspec #2172 (closed, Sep 2026) is about the release workflow’s ci gate and s3fs pins, not this step.
 
-Opened: UPSTREAM.md; raw _lint.yml at 2d0dc8c6 and main; raw main.yaml at fb4acc38 and master. The files were compared with diff; no repo code was run.
+Opened: UPSTREAM.md; raw _lint.yml at 2d0dc8c6 and main; raw main.yaml at fb4acc38 and master. The files were compared with diff; no repo code was run.
 
 Searches (GitHub public search API, no sign-in): langgraph issues/PRs for lint_tests, “skipping step”, lint CI passes; fsspec issues/PRs for “bash -el”, “cd ..”, friend pytest exit, friends CI.
 
