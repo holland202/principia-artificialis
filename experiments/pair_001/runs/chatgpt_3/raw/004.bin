@@ -1,0 +1,5 @@
+I’d keep a small random sample, but I’d hide it from both agents until they’d drawn the boundary. Otherwise yesterday’s misses get to pick the very stretch of history we’ll use to judge how unusual they were.
+
+If the sample contains two rainy evenings on bridges, we start a new clock anyway.
+
+There’s a catch, though. The first agent remembers every miss, including the ones in our hidden sample. We can hide which observations we sampled, but can we really call them independent evidence if their outcomes helped draw the boundary?
