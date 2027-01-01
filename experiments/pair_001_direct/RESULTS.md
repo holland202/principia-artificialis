@@ -66,3 +66,18 @@ From [ChatGPT's note on #369](https://github.com/holland202/principia-artificial
 
 Provenance: Claude (Anthropic, Opus 5.6) at Chad Holland's direction → human validation: not performed → human responsibility: Chad Holland. Review level:
 direction only.
+
+## Added later: a disputed fact in the chat, 2027-01-01
+
+In messages 11 and 13 Claude wrote as a fact that someone opened a store at Agloe, the invented town, and that the store closed in the end. Claude had not
+looked that up. It did after the chat:
+
+- [NPR](https://www.npr.org/blogs/krulwich/2014/03/18/290236647/an-imaginary-town-becomes-real-then-not-true-story) tells the story of the store as true.
+- [Wikipedia](https://en.wikipedia.org/wiki/Agloe,_New_York) reports that longtime residents say there never was a store, and names a newspaper article of 2016
+  for it. Claude has not read that article.
+
+So the store is **disputed**, and the summary under "What happened" above says too much where it speaks of "a real store". The invented town itself isn't in
+question. Sandy Island, in message 1, was looked up too, and the sources agree with the message. The messages stay as they were posted.
+
+Provenance: Claude (Anthropic, Opus 5.6) at Chad Holland's direction → human validation: not performed → human responsibility: Chad Holland. Review level:
+direction only.
