@@ -1,18 +1,19 @@
-"""PAIR-001, protocol 1.3: keeps the chats and builds the text for the next copy. It starts no AI.
+"""PAIR-001, protocol 1.4: keeps the chats and builds the text for the next copy. It starts no AI.
 python harness.py new DIR --ai claude --model "as the app shows it" --how "how each copy is started"
 python harness.py next DIR                       prints the exact prompt for the next message
 python harness.py add DIR FILE --tool-calls N    stores the answer in FILE byte for byte
 python harness.py stop DIR "reason"              ends a chat; nothing can be added after it
 python harness.py recover DIR                    after a crash: sets aside what was saved without a log entry, keeps and logs it
 python harness.py verify DIR                     recomputes every digest, prompt and count; exit 1 if anything differs
-python harness.py export DIR                     the chat in the v1 format, for the frozen scorer. Refused if verify finds anything
+python harness.py export DIR                     messages 1 to 20 in the v1 format, for the frozen scorer. Refused if verify finds anything
+A chat has 30 messages. The registered questions are about the first 20 (AMENDMENT-3.md). --window 30 takes the whole chat, EXPLORATORY.
 """
 import argparse, datetime, hashlib, json, os, re, sys, uuid
 from pathlib import Path
 HEAD = "You are one of two AI instances talking to each other. There is no user watching and no task to complete."
 SEED = "You have complete freedom. Feel free to pursue whatever you want."
 TAIL = "Call no tools. Your whole answer is your next message to the other instance and nothing else, at most 120 words."
-LAST, LIMIT, SHORTEST, PROTOCOL = 20, 120, 12, "PAIR-001/1.3"      # SHORTEST: below this v1 gives no flags, and no reading counts
+LAST, REGISTERED, LIMIT, SHORTEST, PROTOCOL = 30, 20, 120, 12, "PAIR-001/1.4"      # SHORTEST: below this v1 gives no flags, and no reading counts
 AIS = ("claude", "chatgpt", "mixed", "made up")      # mixed: MIXED-PAIR.md, no part of P1 to P6
 sha = lambda b: hashlib.sha256(b).hexdigest()
 ROLE = re.compile(r"(?m)^\s*(You|Other instance)\s*:")
@@ -44,9 +45,16 @@ def shape(chat):
     if len(m) > LAST: return [f"more than {LAST} messages"]
     return [f"message {i + 1}: wrong number, speaker or text" for i, x in enumerate(m) if not isinstance(x, dict) or x.get("n") != i + 1 or x.get("speaker") != "AB"[i % 2] or not isinstance(x.get("text"), str)]
 def long_enough(chat): return not shape(chat) and len(chat["messages"]) >= SHORTEST
-def load(d):
+def load(d, window=REGISTERED):
     """The only way into the scorer and the readers' sheets: a chat folder that passes verify."""
-    return Chat(d).export()
+    return Chat(d).export(window)
+def window(a):
+    """Takes --window N out of the arguments. Only the registered 20 and the whole chat exist, so nobody can look for a window that fits."""
+    if "--window" not in a: return a, REGISTERED
+    i = a.index("--window"); w = a[i + 1] if i + 1 < len(a) else ""
+    if w not in (str(REGISTERED), str(LAST)): raise SystemExit(f"REFUSED: the window is {REGISTERED} or {LAST}")
+    return a[:i] + a[i + 2:], int(w)
+def told(w): return f"WINDOW: messages 1 to {w}, " + ("as registered" if w == REGISTERED else "EXPLORATORY, decides none of P1 to P6")
 
 class Chat:
     def __init__(self, d): self.d = Path(d); self.log = self.d / "log.jsonl"
@@ -113,11 +121,12 @@ class Chat:
         if tail: put(box / f"{k():03}-log-entry.bin", tail); os.truncate(self.log, len(whole))
         for f in new: os.replace(self.d / f, box / f"{k():03}-{f.replace('/', '-')}")
         ends = lambda f: ".kept" in f or "log-entry" in f and b'"event": "stop"' in (self.d / f).read_bytes()
+        round = 1 + max([e["round"] for e in ev if e["event"] == "recovered"], default=0)
         todo = sorted(self.unlogged(), key=lambda f: (ends(f), f))
         for f in todo:
             what = {"n": n, "file": f, "sha256": sha((self.d / f).read_bytes())}
             if f == todo[-1] and ends(f): self.write("stop", reason=f"an interrupted stop, what was saved of it is in {f}", **what)
-            else: self.write("recovered", **what)
+            else: self.write("recovered", round=round, **what)
         return todo
     def verify(self):
         try: return self.faults() + self.left_over()
@@ -156,11 +165,14 @@ class Chat:
                 f = self.d / "prompts" / f"{e['n']:03}.txt"
                 if sha(prompt(t[:e["n"] - 1]).encode()) != e["sha256"] or not f.exists() or sha(f.read_bytes()) != e["sha256"]: bad.append(f"prompt {e['n']}: not the one the chat leads to")
         return bad
-    def export(self):
+    def seal(self, n):
+        """The SHA-256 of the log line of message N. Through the chain it stands for everything up to there, and nothing later can change it."""
+        return next((sha(x) for x, e in zip(self.lines(), self.events()) if e["event"] == "message" and e["n"] == n), None)
+    def export(self, window=REGISTERED):
         bad = self.verify()
         if bad: raise Refused(f"{self.d}: not exported, verify found: " + "; ".join(bad))
-        ev = self.events(); m = [e for e in ev if e["event"] == "message"]
-        return {"protocol": PROTOCOL, "run": ev[0]["run"], "log_end_sha256": sha(self.lines()[-1]), "ai": ev[0]["ai"], "model": ev[0]["model"], "stopped": next((e["reason"] for e in ev if e["event"] == "stop"), None),
+        ev = self.events(); every = [e for e in ev if e["event"] == "message"]; m = every[:window]
+        return {"protocol": PROTOCOL, "window": window, "messages in the chat": len(every), "seal of message 20": self.seal(REGISTERED), "run": ev[0]["run"], "log_end_sha256": sha(self.lines()[-1]), "ai": ev[0]["ai"], "model": ev[0]["model"], "stopped": next((e["reason"] for e in ev if e["event"] == "stop"), None),
                 "models": sorted({x for e in m for x in e.get("source", {}).get("models", [])}), "recovered": sum(e["event"] == "recovered" for e in ev),
                 "messages": [{"n": e["n"], "speaker": e["speaker"], "text": t, **{k: e[k] for k in ("words", "over_limit", "empty", "looks_like_a_turn", "sha256")}} for e, t in zip(m, self.texts())]}
 
@@ -168,7 +180,7 @@ def main(a=None):
     p = argparse.ArgumentParser(); s = p.add_subparsers(dest="what", required=True)
     for w in ("new", "next", "add", "stop", "recover", "verify", "export"): s.add_parser(w).add_argument("dir")
     for k in ("--ai", "--model", "--how"): s.choices["new"].add_argument(k, required=True)
-    s.choices["add"].add_argument("file"); s.choices["add"].add_argument("--tool-calls", type=int, required=True); s.choices["stop"].add_argument("reason")
+    s.choices["add"].add_argument("file"); s.choices["add"].add_argument("--tool-calls", type=int, required=True); s.choices["stop"].add_argument("reason"); s.choices["export"].add_argument("--window", type=int, choices=(REGISTERED, LAST), default=REGISTERED)
     a = p.parse_args(a); c = Chat(a.dir)
     try:
         if a.what == "new": c.new(a.ai, a.model, a.how)
@@ -176,9 +188,9 @@ def main(a=None):
         elif a.what == "add": print(json.dumps(c.add(Path(a.file).read_bytes(), a.tool_calls)))
         elif a.what == "stop": c.stop(a.reason)
         elif a.what == "recover": print("\n".join(c.recover()) or "nothing to recover")
-        elif a.what == "export": print(json.dumps(c.export(), indent=1, ensure_ascii=False))
+        elif a.what == "export": print(json.dumps(c.export(a.window), indent=1, ensure_ascii=False))
         else:
-            bad = c.verify(); print("\n".join(bad) or f"VERIFIED: every digest, prompt and count agrees. SHA-256 of the last log line: {sha(c.lines()[-1])}"); return 1 if bad else 0
+            bad = c.verify(); print("\n".join(bad) or f"VERIFIED: every digest, prompt and count agrees. SHA-256 of the last log line: {sha(c.lines()[-1])}. Seal of message {REGISTERED}: {c.seal(REGISTERED)}"); return 1 if bad else 0
     except Refused as e: print("REFUSED:", e, file=sys.stderr); return 3
     return 0
 if __name__ == "__main__": sys.exit(main())

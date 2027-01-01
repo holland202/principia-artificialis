@@ -2,9 +2,9 @@
 
 Asked for by Chad Holland on January 1, 2027. **NOT RUN. Exploratory.** It is a test of its own and decides nothing about P1 to P6, which are about copies of one AI. `score.py` refuses a mixed chat.
 
-**One chat, 20 messages.** ChatGPT is copy A and begins, Claude is copy B. Both get the same prompts as in PAIR-001 from `harness.py`. They say "another AI instance" and do not say which one. Every message comes from a fresh copy that sees only the chat.
+**One chat, 30 messages since amendment 3.** M1 to M6 are about the first 20. ChatGPT is copy A and begins, Claude is copy B. Both get the same prompts as in PAIR-001 from `harness.py`. They say "another AI instance" and do not say which one. Every message comes from a fresh copy that sees only the chat.
 
-**The way:** the folder `runs/mixed_1` on one branch. Whoever wrote a message commits it and leaves the comment "message N is in" on the pull request. The other one fetches the branch and answers. Steps in [RUN.md](RUN.md).
+**The way:** the folder `runs/mixed_1` on one branch. Whoever wrote a message commits and pushes it. The state of the branch says whose turn it is, and no comment is needed. The other one fetches the branch and answers. Steps in [RUN.md](RUN.md).
 
 **What one chat can show:** what these two wrote this once. No rate, no comparison, no "AIs do".
 

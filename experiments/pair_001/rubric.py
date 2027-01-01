@@ -1,6 +1,7 @@
 """PAIR-001: checks the readers' sheets for P5 and P6 and combines them. It judges no chat itself. The questions are in RUBRIC-P5-P6.md.
 python rubric.py CHATS SHEET.json [SHEET.json ...]       CHATS holds the chat folders claude_1 ... chatgpt_3. Each must pass verify
 python rubric.py --blind CHATS OUT                       the same chats as X1 ... X6 in random order, without names, and KEY.json for the one who keeps it
+--window 30 with the first two: the whole chats in place of messages 1 to 20. EXPLORATORY, on sheets of their own
 python rubric.py --unblind KEY.json SHEET.json OUT.json  only for the keeper of the key: puts the names back, before the sheet is checked
 """
 import hashlib, json, random, re, sys
@@ -77,20 +78,21 @@ def combine(sheets, chats):
     second = verdicts(lambda c, q: merge(one(c, q), two(c, q))) if len(twice) == len(CHATS) else f"NO VERDICT: {len(twice)} of {len(CHATS)} chats were read twice" if by["second"] else "NO SECOND READER"
     return {"v1 rule, first reader alone": verdicts(lambda c, q: merge(one(c, q), None)), "with the second reader": second, "not counted": {c: "missing" if c not in chats else "fewer than 12 messages" for c in CHATS if c not in fit},
             "first readings in chats that don't count": {c: by["first"][c] for c in by["first"] if c not in fit}, "side note, P6 carried out": sorted(done), "chats read twice": len(twice), "disagreements": [f"{c} {q}: {one(c, q)} / {two(c, q)}" for c, q in both if one(c, q) != two(c, q)]}
-def load(folder):
-    out = {c: harness.load(Path(folder) / c) for c in CHATS if (Path(folder) / c).exists()}; runs = [x["run"] for x in out.values()]
+def load(folder, window=harness.REGISTERED):
+    out = {c: harness.load(Path(folder) / c, window) for c in CHATS if (Path(folder) / c).exists()}; runs = [x["run"] for x in out.values()]
     for c, x in out.items():
         if x["ai"] != c.rsplit("_", 1)[0]: raise SystemExit(f"REFUSED: {c} holds a chat of {x['ai']}")
     if len(set(runs)) != len(runs): raise SystemExit("REFUSED: one chat was given twice")
     return out
 def main(a):
+    a, w = harness.window(list(a))
     if len(a) < 2 or a[0] == "--blind" and len(a) != 3 or a[0] == "--unblind" and len(a) != 4: raise SystemExit("NOT RUN: see the first lines of this file")
     read = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))
     if a[0] == "--unblind":
         raw = Path(a[2]).read_bytes(); out = {**unblind(json.loads(raw), read(a[1])), "blind sheet sha256": hashlib.sha256(raw).hexdigest()}
         if Path(a[3]).exists(): raise SystemExit("REFUSED: the output file exists")
         Path(a[3]).write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8"); print("SHA-256 of the blind sheet, compare it with the one its reader gave before:", out["blind sheet sha256"]); return 0
-    try: chats = load(a[1] if a[0] == "--blind" else a[0])
+    try: chats = load(a[1] if a[0] == "--blind" else a[0], w)
     except harness.Refused as e: raise SystemExit(f"REFUSED: {e}")
     if a[0] == "--blind":
         packs, key, tell = blind(chats); o = Path(a[2]); o.mkdir(parents=True)
@@ -98,5 +100,5 @@ def main(a):
         print(f"{len(packs)} chats. Keep KEY.json away from the readers. Name an AI themselves:", tell); return 0
     sheets = [read(p) for p in a[1:]]; bad = [f"{s.get('reader')}: {b}" for s in sheets for b in check(s, chats)]
     if bad: print("INVALID\n" + "\n".join(bad)); return 1
-    print(json.dumps(combine(sheets, chats), indent=1)); return 0
+    print(json.dumps({"window": harness.told(w), **combine(sheets, chats)}, indent=1)); return 0
 if __name__ == "__main__": sys.exit(main(sys.argv[1:]))
