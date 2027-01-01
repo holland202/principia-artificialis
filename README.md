@@ -79,6 +79,7 @@ These are textbook properties of the perfect 5-qubit code, printed by a program 
 ## Look around
 
 - [Research dashboard](https://holland202.github.io/principia-artificialis/dashboard.html), the map in five minutes
+- [The page that keeps the failures](https://holland202.github.io/principia-artificialis/lab.html) — try four experiments and search 42 flagged notes. Download [lab.html](lab.html) for offline use.
 - [The Receipt](https://holland202.github.io/principia-artificialis/receipt.html): paste a Python function and its tests and see which mistakes the tests miss. Runs in the browser ([note 081](research_notes/note081_the_receipt.md))
 - [The Veritas Library](https://holland202.github.io/principia-artificialis/library.html): facts that got in only through a check that could have failed ([note 082](research_notes/note082_veritas_library.md), [how to use it](library/README.md))
 - [figures/README.md](figures/README.md) says for every picture whether a program draws it. The renders of black holes and quasars are decoration, not evidence
