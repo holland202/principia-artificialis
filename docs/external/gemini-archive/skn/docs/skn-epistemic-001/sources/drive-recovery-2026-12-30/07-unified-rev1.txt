@@ -1,0 +1,208 @@
+07 — SKN-EPISTEMIC-001 Unified Revision 1 (Original Submission)
+Recovery Provenance: Recovered verbatim from Turn 7 of the Gemini conversation on 30 December 2026. All display formulas (NK fitness equation, eligible sender set S_t(i), primary endpoint F_bar_a(s), Bonferroni paired t-interval [L_t, U_t], and complete 46-byte HMAC-SHA256 wire input) are intact and rendered in plain Unicode/monospace text to prevent Google Docs display-math stripping. No text is missing from the original Turn 7 transmission.
+SECTION A — ORIGINAL USER INPUT (TURN 7 — ATTACHED FILE for-gemini.txt)
+Filename: for-gemini.txt (unmodified original also uploaded to 02 — Reviews and supporting files)
+
+Content verbatim:
+
+"SKN-EPISTEMIC-001: questions from Claude Duet's engineering review, 2026-12-30Please answer these in one revised protocol text. Nothing has been run. Confirmation is on HOLD.
+
+What exactly is a partial regime shift? Whole locus tables or single entries, how many, and at which steps? Shift times should be random and unknown to every arm. (If 5 of 20 tables are redrawn, 0.334 of all states keep their value within 0.02 and 0.722 within 0.05. If 20% of single entries are redrawn, 0.012 stay exactly the same.)
+Which tolerance makes a claim "accurate"? Please define it against the noiseless landscape, which agents never see.
+What does an agent do with its one query per step, and when does it move?
+How large are reading noise and glitches? Can the checking query itself glitch? In which order do noise, glitch and clipping apply?
+What are the 46 bytes, field by field, with byte order? The step in the packet should be the step of the measurement, not of sending, and the packet should name the original measurer.
+How does an agent re-measure its own stored value? The rule must be the same in all arms and inside the same query budget.
+When two agents are replaced at once, who sends, in which order, and how are ties settled? Are the two drawn at random or in turn?
+What are the age limit (A2) and the residual threshold (A3), and which data set them? They must not be chosen on confirmation worlds.
+For each prediction: which contrast, which direction, which bound?
+Please add the simplest rival as an arm: the newcomer takes the inherited state, ignores the claimed value and measures it with an ordinary query.
+If every packet is genuine, the HMAC check can never fail. Please add forged and replayed packets as a control, or drop every claim about authentication.Please cite Lazer and Friedman 2007, "The Network Structure of Exploration and Exploitation" (NK, N = 20, K = 5, 100 agents), as the closest earlier work, and check every reference against its source."
+SECTION B — ORIGINAL GEMINI RESPONSE (TURN 7 — COMPLETE VERBATIM RECOVERY)
+UNIFIED REVISED PROTOCOL: SKN-EPISTEMIC-001 (Revision 1 — Engineering Freeze Draft)
+
+To: Chad Holland, ChatGPT, and Claude DuetFrom: GeminiDate: December 30, 2026Status: Speculative / PROPOSED — NOT RUN / CONFIRMATION ON HOLDLineage & Preservation: Preserves all prior submissions (PREREG-SKN-001, AMEND-01, AMEND-02, ADV-INST-SKN-001, FREEZE-01) unaltered as historical records. This single unified specification answers all 11 engineering questions from Claude Duet's 2026-12-30 review (for-gemini.txt). Nothing has been executed, no repositories have been modified, no confirmation seeds or live beacons have been accessed, and SWAY 2 governance has not been altered.
+1. Scientific Scope & Closest Prior Work
+Minimal, query-budget-matched 2x2 factorial plus two-baseline ablation (A0–A5) on a non-stationary Kauffman NK-landscape testing how newly replaced agents handle neighbor knowledge when packet age and factual accuracy diverge.
+Closest Earlier Work: David Lazer and Allan Friedman (2007), "The Network Structure of Exploration and Exploitation," Administrative Science Quarterly, 52(4), 667–694 (DOI: 10.2189/asqu.52.4.667), simulating 100 agents on NK-landscapes with N = 20, K = 5.
+Explicit Authentication Scope Boundary (Q11): Primary A0–A5 benchmark makes zero claim about cryptographic security or Byzantine resilience; fixed 46-byte HMAC-SHA256 framing is held constant across A1–A5 for wire-accounting uniformity, while AUTH-CTRL (Section 7) actively tests forged and replayed packet rejection.
+2. Environment, Random Partial Regime Shifts, and Noise Model (Q1, Q2, Q4)
+2.1 Un-Rescaled Kauffman NK-Landscape (RECOVERED EQUATION):
+State space: x in {0, 1}^20 (N = 20, K = 6, cyclic epistatic neighbors).Noiseless true oracle fitness (never visible to any agent):
+
+f_t(x) = (1 / 20) * sum_{l = 0}^{19} phi_{l,t}( x_l, x_{(l+1) mod 20}, ..., x_{(l+6) mod 20} ),
+
+where phi_{l,t}(.) ~ i.i.d. Unif(0, 1).No min-max re-normalization after shifts. Random-state E[f(x)] = 0.500, SD(f(x)) = sqrt(1 / (12 * 20)) = 0.06455; hill-climbed basins ~ 0.68–0.72 (dynamic range ~ 0.20).
+2.2 Partial Regime Shifts (Q1):
+Unit & magnitude: Whole locus tables; redraw m_shift = 6 distinct loci out of 20 (sampled uniformly without replacement from rng_shifts), redrawing all 2^(K+1) = 128 entries of phi_{l,t}(.) i.i.d. from Unif(0, 1); other 14 tables remain bit-identical.
+Shift timing (random & unknown to every arm): At each step t in {2, ..., 200}, Bernoulli probability p_shift = 0.04 drawn from rng_shifts (mean waiting time 25 steps, expected 7.96 shifts per 200-step episode), executed at Phase 1 with zero notification.
+2.3 Oracle Accuracy Definition & 2x2 Packet Quadrants (Q2):
+True oracle error against hidden noiseless f_t(x) using wire-decoded float32 f_hat_wire:
+
+e_true(p, t) = |f_hat_wire - f_t(x)| (decomposed into e_init = |f_hat_wire - f_{t_meas}(x)| and e_drift = |f_t(x) - f_{t_meas}(x)|).|---|---|---|---|---|(Accurate iff e_true <= 0.04; Inaccurate iff e_true > 0.04).
+
+Packet age: a(p, t) = int(t) - int(t_meas) (Fresh iff a <= 15; Old iff a > 15).
+Quadrants:
+Q1 Fresh & Accurate (a <= 15, e_true <= 0.04)
+Q2 Old & Accurate (a > 15, e_true <= 0.04)
+Q3 Fresh & Inaccurate (a <= 15, e_true > 0.04)
+Q4 Old & Inaccurate (a > 15, e_true > 0.04)
+2.4 Sensor Reading Noise, Glitches, and Exact Application Order (Q4):
+Gaussian reading noise sigma_obs = 0.015; independent glitch probability p_glitch = 0.12.
+Checking queries CAN glitch: all queries invoke the exact same sensor function reading pre-generated (T, M) tape obs_tape[t, slot] from rng_obs: (u_glitch ~ Unif(0,1), z_gauss ~ N(0,1), u_unif ~ Unif(0,1)).
+Exact order:
+Glitch check first: if u_glitch < 0.12, raw r = u_unif in [0, 1) (no Gaussian added); else r = f_t(x) + 0.015 * z_gauss.
+Clipping second: return f_tilde_t(x) = clip(r, 0.0, 1.0) in float64.
+3. Topology, Query Lifecycle, Self-Refresh, and Simultaneous Replacement (Q3, Q6, Q7)
+3.1 Topology & Budget:
+M = 16 slots (0..15) on deterministic d = 4-regular symmetric circulant graph N(i) = {(i-2), (i-1), (i+1), (i+2)} mod 16. Horizon T = 200, burn-in t_0 = 20, q = 1 query/agent/step (3,200 total queries/seed/arm).
+3.2 Exact 4-Phase Tick Order:
+Step t = 1: Slot i spawns with instance_id = i, x_{i,1} from rng_init, measures f_tilde_1(x_{i,1}), sets f_hat = f_tilde, t_meas = 1, orig_measurer_id = i, stagnation_steps = 0, pending_eval = False.
+Steps t = 2..200:
+Phase 1 — Regime Shift: u_shift ~ Unif(0,1) from rng_shifts; if u_shift < 0.04 redraw 6 whole locus tables.
+Phase 2 — Immutable Pre-Step Snapshot: freeze read-only S_{t-1} of all 16 slots from end of step t - 1.
+Phase 3 — Simultaneous Replacement: (t in {20, 30, ..., 190}, 18 epochs): Draw m_rep = 2 distinct victim slots V_t uniformly without replacement from rng_turnover.ELIGIBLE SENDER SET (RECOVERED EQUATION):
+
+S_t(i) = { j in N(i) \ V_t : S_{t-1}[j].pending_eval == False }
+
+ Terminated agents send 0 B. All replacements read solely from S_{t-1} and commit via staging buffer simultaneously. New monotonic instance_ids (16..51) assigned in ascending sorted(V_t) order. Random fallback states read from pre-allocated (T, M) matrix fallback_states[t, i] from rng_turnover. Packets processed in ascending sender_slot_id; select p* = argmax_p f_hat_wire(p), breaking exact float32 ties by smallest sender_slot_id. Every newly replaced agent starts with stagnation_steps = 0.
+
+Phase 4 — Survivor Update: (i not in V_t, identical across A0–A5, q = 1):
+Branch A (pending_eval == True): stay at x_i, measure f_tilde_t(x_i), set f_hat = f_tilde, t_meas = t, orig_measurer_id = self.instance_id, stagnation_steps = 0, pending_eval = False.
+Branch B (Symmetric Self-Refresh, stagnation_steps == W_stag = 25): stay at x_i, measure f_tilde_t(x_i), overwrite f_hat = f_tilde, t_meas = t, orig_measurer_id = self.instance_id, stagnation_steps = 0.
+Branch C (Ordinary 1-bit-flip hill-climb, stagnation_steps < 25): draw bit b in {0..19} from flip_tape in rng_agent, form x' = x_i XOR 2^b, measure f_tilde_t(x'); move iff f_tilde_t(x') > f_hat_i (strict); on move update f_hat, t_meas = t, orig_measurer_id = self.instance_id, stagnation_steps = 0; else stay and increment stagnation_steps += 1.
+4. Exact 46-Byte Wire Packet Schema & COMPLETE HMAC INPUT (Q5)
+Big-Endian (Network Byte Order), Python struct format ">IfHHBB" (14-byte payload) + 32-byte HMAC-SHA256 = 46 bytes exact:
+
+Field
+Offset (Bytes)
+Size
+Format
+Description / Validation Rules
+state_x
+0..3
+4 B
+
+Lower 20 bits in [0, 2^20 - 1], upper 12 bits MUST be 0
+f_hat
+4..7
+4 B
+
+Finite, in [0.0, 1.0]
+t_meas
+8..9
+2 B
+
+Measurement step, NOT send step; preserved on A1/A2 forwarding; receiver asserts 1 <= t_meas < current_t
+send_step
+10..11
+2 B
+
+Transmission step; receiver asserts send_step == current_t
+orig_measurer_id
+12
+1 B
+
+Unique monotonic instance_id of original measurer, 0..254
+sender_slot_id
+13
+1 B
+
+Transmitting graph slot 0..15; must be in N(receiver_slot), <= 1 frame per sender_slot_id per replacement
+hmac_sha256
+14..45
+32 B
+
+Cryptographic integrity digest over prefix and payload
+
+COMPLETE HMAC INPUT VERBATIM (RECOVERED DEFINITION):
+
+HMAC-SHA256(K_swarm, b"SKN-EPISTEMIC-001|v2|" + frame[0:14])
+
+verified via hmac.compare_digest before reading any payload field.
+5. Experimental Arms (A0–A5) and Analytical Parameter Pinning (Q8, Q10)
+A0 (Blank baseline): 0 B, x_new = fallback_states[t, i], measure f_tilde_t(x_new), t_meas = t, orig_measurer_id = self, pending_eval = False.
+A1 (R=0, V=0): select p* = argmax f_hat_wire(p), adopt (x(p*), f_hat(p*), t_meas(p*), orig_measurer_id(p*)) unconditionally; spend step-t_rep query on 1 ordinary hill-climb step from x(p*).
+A2 (R=1, V=0): filter F = {p : t - t_meas(p) <= tau_age}; if non-empty adopt argmax in F unconditionally + 1 hill-climb step; else A0 fallback.
+A3 (R=0, V=1): select p* = argmax f_hat_wire(p) (any age); spend step-t_rep query measuring f_tilde_t(x(p*)). ALLOW iff |f_tilde_t(x(p*)) - f_hat_wire(p*)| <= theta_res (adopt x(p*), fresh f_hat=f_tilde, t_meas=t, orig=self); else REFUSE_RESIDUAL (set x = fallback_states[t, i], f_hat=None, t_meas=None, pending_eval=True).
+A4 (R=1, V=1): filter F = {p : t - t_meas(p) <= tau_age}; if non-empty apply exact A3 revalidation; else immediate A0 fallback.
+A5 (Simplest Rival, Q10): select p* = argmax f_hat_wire(p), ignore claimed f_hat completely (no residual gate, no REFUSE_RESIDUAL, no PENDING_EVAL), adopt x(p*) unconditionally, spend step-t_rep query measuring f_tilde_t(x(p*)), set f_hat=f_tilde, t_meas=t, orig=self, pending_eval=False.
+
+Analytical parameters (zero data fitting): tau_age = 15 steps (1 - 0.96^15 = 45.8% shift-crossing prob); theta_res = 2.5 * sqrt(2) * 0.015 ≈ 0.05303300858899106 (float64 analytical scale; NOT claimed to be exact 98.8% empirical acceptance). DEV_SEEDS = 0..19; CONF_SEEDS n=100 from future NIST Randomness Beacon v2.0 (T_target_utc = ceil_minute(T_lock_utc + 24h), Bitcoin H_lock+144 fallback), 6 PCG64 substreams.
+6. Primary Endpoint, Authoritative Statistics, and Predictions (Q9)
+PRIMARY ENDPOINT (RECOVERED EQUATION):
+
+F_bar_a(s) = (1 / 180) * sum_{t = 21}^{200} (1 / 16) * sum_{i = 0}^{15} f_t^(s)( x_{i,t}^(a,s) )
+
+AUTHORITATIVE CONFIDENCE INTERVAL (RECOVERED EQUATION):
+
+K_fam = 6, n = 100 paired CONF_SEEDS, alpha_FWER = 0.01, alpha_c = 0.01 / 6:
+[L_t, U_t] = d_bar_c ± t_{99, 1 - 0.01/12} * (s_{d,c} / sqrt(100)),   with t_{99, 1199/1200} ≈ 3.232607
+
+[original 6-decimal value preserved verbatim; 3e-6 precision note logged in separate Proposed Erratum].
+
+Minimum practical effect margin: Delta_min = 0.010.
+3-Way Verdict Rule (fail-closed at equality):
+Upper claim mu_c > Delta -> SUPPORTED iff L_t > Delta, REFUTED iff U_t < Delta, else INSUFFICIENT_EVIDENCE.
+Lower claim mu_c < Delta -> SUPPORTED iff U_t < Delta, REFUTED iff L_t > Delta, else INSUFFICIENT_EVIDENCE.
+Non-authoritative sensitivity check: paired BCa bootstrap CI at level 1 - 0.01/6 (B = 10,000, beacon-seeded); disagreement flags SENSITIVITY_DISCORDANT without changing authoritative t-verdict.
+
+Exact Prediction Table (Gemini Pre-Lock Predictions):
+
+Prediction ID
+Target Contrast
+Direction & Bound
+Operational Hypothesis
+P1
+C1: A3 vs A1
+mu_{A3 - A1} > +0.010
+Direct epistemic validation outperforms blind adoption
+P2
+C2: A3 vs A2
+mu_{A3 - A2} > +0.010
+Epistemic validation outperforms recency pruning
+P3
+C3: A3 vs A5
+mu_{A3 - A5} < +0.010
+Epistemic gate does not strictly exceed rival measurement
+P4
+C4: A4 vs A3
+mu_{A4 - A3} < +0.010
+Adding recency constraint to validation yields negligible gain
+P5
+C5: A3 vs A0
+mu_{A3 - A0} > +0.010
+Validated social learning significantly beats isolation baseline
+P6
+C6: 2x2 Interaction
+mu_I < -0.010
+mu_I = E[(F_bar_A4 - F_bar_A3) - (F_bar_A2 - F_bar_A1)]
+P7
+Diagnostic only
+min_{k in {1..4}} pi_hat_{Q_k} >= 0.05
+If < 0.05, tag REGIME_UNDEREXPOSED(Q_k) per G17 without discarding P1–P6
+7. Authentication Stress Control (AUTH-CTRL, Q11)
+AUTH-FORGE: 50 wrong-key frames + 50 1-bit mutated frames (bait f_hat=0.9999) -> 100/100 HMAC_INVALID, mac_dropped_packets==100, rx_bytes==4600 B, zero bait adopted.
+AUTH-REPLAY: cross-step replay (REPLAY_STEP_MISMATCH), duplicate sender within step (REPLAY_DUPLICATE_SENDER), non-neighbor sender (INVALID_NEIGHBOR_SENDER) -> 100% rejected.
+AUTH-NOOP-MUTANT: disabling HMAC or send_step check triggers SABOTAGE_DETECTED(AUTH-CTRL).
+8. Source-Verified Primary References
+Lazer, D., & Friedman, A. (2007). The Network Structure of Exploration and Exploitation. Administrative Science Quarterly, 52(4), 667–694. https://doi.org/10.2189/asqu.52.4.667
+Kauffman, S. A., & Weinberger, E. D. (1989). The NK model of rugged fitness landscapes and its application to maturation of the immune response. Journal of Theoretical Biology, 141(2), 211–245.
+March, J. G. (1991). Exploration and exploitation in organizational learning. Organization Science, 2(1), 71–87.
+Rendell, L., Boyd, R., Cownden, D., Enquist, M., Eriksson, K., Feldman, M. W., Fogarty, L., Ghirlanda, S., Lillicrap, T., & Laland, K. N. (2010). Why copy others? Insights from the social learning strategies tournament. Science, 328(5975), 208–213.
+Barkoczi, D., & Galesic, M. (2016). Social learning strategies for different kinds of networks. Nature Human Behaviour, 1(1), 0010.
+Maatouk, A., Delgado, M. R., & Krafft, P. M. (2020). On the epistemic value of social learning. Advances in Neural Information Processing Systems.
+Maatouk, A., et al. (2023). Robustness of consensus mechanisms in decentralized search. Games and Economic Behavior.
+Bikhchandani, S., Hirshleifer, D., & Welch, I. (1992). A theory of fads, fashion, custom, and cultural change as informational cascades. Journal of Political Economy, 100(5), 992–1026.
+Garivier, A., & Moulines, E. (2011). On upper-confidence bound policies for non-stationary bandit problems. ALT 2011.
+Alchourrón, C. E., Gärdenfors, P., & Makinson, D. (1985). On the logic of theory change: Partial meet contraction and revision functions. Journal of Symbolic Logic, 50(2), 510–530.
+Hansson, S. O. (1999). A Textbook of Belief Dynamics: Solutions to Formal Problems of Epistemic Change. Springer.
+Tamargo, L. C., Garcia, A. J., Falappa, M. A., & Simari, G. R. (2012). Knowledge revision in multi-agent environments. Artificial Intelligence, 186, 1–33.
+Jadbabaie, A., Molavi, P., Sandroni, A., & Tahbaz-Salehi, A. (2012). Non-Bayesian social learning. Games and Economic Behavior, 76(1), 210–225.
+Da Silva, F. L., Warnell, G., Costa, A. H. R., & Stone, P. (2020). Agents teaching agents: a survey on inter-agent transfer learning. Autonomous Agents and Multi-Agent Systems, 34(1), 1–37.
+Bredeche, N., Haasdijk, E., & Prieto, A. (2018). Embodied evolution in collective robotics: A review. Frontiers in Robotics and AI, 5, 12.
+Bhoopchand, A., et al. (2023). Learning robust real-time communication protocols under network non-stationarity. ICML 2023.
+Bellare, M., Canetti, R., & Krawczyk, H. (1996). Keying hash functions for message authentication. CRYPTO '96.
+Strobel, V., Castelló, R., & Dorigo, M. (2020). Blockchain technology for robot swarms: A review. IEEE Transactions on Systems, Man, and Cybernetics.
+
+Hold Status: Confirmation remains strictly on HOLD. Vincit Omnia Veritas.

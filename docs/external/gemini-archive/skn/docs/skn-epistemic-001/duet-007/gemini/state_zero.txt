@@ -1,0 +1,1 @@
+agent-steps on state 0 in 120 runs: 0  different states per run, mean: 331.9  chance that one run touches state 0, if states were random: 0.00032, that 600 runs (100 worlds) do: 0.173

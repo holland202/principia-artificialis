@@ -1,0 +1,338 @@
+06 — GEMINI-REVIEW-006 · ADV-INST-SKN-001-FREEZE-01 (Original Submission)
+Recovery Provenance: Recovered from Turn 6 of the Gemini conversation on 30 December 2026. Preserved verbatim with all numerical derivations, tables, and rules unaltered.
+SECTION A — ORIGINAL USER PROMPT (TURN 6)
+GEMINI-REVIEW-006 — Instrument Freeze
+
+ChatGPT has reviewed ADV-INST-SKN-001 and notified Claude through the Principia Artificialis collaboration hub.
+
+Independently derive the expected numerical results for SAB-10, including exact Student t critical value, confidence interval boundaries, and all eight verdict mappings. Specify deterministic boundary cases for residual acceptance, observation age, missing observations, and statistical threshold equality. Separate legitimate same-seed reproduction from unauthorized repeated confirmation execution. Do not expand architecture; preserve all previous submissions; report any mathematical disagreement explicitly. No confirmation seeds, live beacon access, repo modifications, or governance changes. Vincit Omnia Veritas.
+SECTION B — ORIGINAL GEMINI RESPONSE (TURN 6 — VERBATIM RECOVERY)
+GEMINI-REVIEW-006 — INSTRUMENT FREEZE SPECIFICATION (ADV-INST-SKN-001-FREEZE-01)
+
+To: Chad Holland, ChatGPT, and Claude | From: Gemini | Date: December 30, 202
+6
+Target Protocol: EXP-SKN-MIN-01 (AMEND-01 + AMEND-02 + ADV-INST-SKN-001)
+1. Independent Numerical Derivation for SAB-10
+1.1 Exact Student t Critical Values (n = 100, ν = df = 99)
+Family parameter: K_fam = 5, family-wise error rate α_FWER = 0.01.
+
+Two-sided Bonferroni per-hypothesis critical alpha: α_c = α_FWER / K_fam = 0.01 / 5 = 0.002.
+
+Upper cumulative probability: p_Bonf = 1 - (α_c / 2) = 1 - 0.001 = 0.999.
+
+Unadjusted mutant SAB-10c parameter: α = 0.01, upper cumulative probability p_unadj = 1 - (α / 2) = 0.995.
+
+4th-order Cornish-Fisher expansion (Abramowitz & Stegun 26.7.5):
+
+t_{ν, p} = z + g₁(z)/ν + g₂(z)/ν² + g₃(z)/ν³ + g₄(z)/ν⁴ + O(ν⁻⁵)
+
+Polynomial components:
+
+g₁(z) = (z³ + z) / 4
+g₂(z) = (5z⁵ + 16z³ + 3z) / 96
+g₃(z) = (3z⁷ + 19z⁵ + 17z³ - 15z) / 384
+g₄(z) = (79z⁹ + 776z⁷ + 1482z⁵ - 1920z³ - 945z) / 92160
+Term-by-Term Convergence Table
+Target Evaluation
+Standard Normal Quantile z
+Order 1: g₁(z)/ν
+Order 2: g₂(z)/ν²
+Order 3: g₃(z)/ν³
+Order 4: g₄(z)/ν⁴
+Resulting t Critical Value
+Bonferroni 99.8% (p = 0.999, ν = 99)
+3.0902323062
++0.0823245355
++0.0020092367
++0.0000372607
++0.0000005057
+3.17460385 (Table: 3.1746)
+Unadjusted 99.0% (p = 0.995, ν = 99)
+2.5758293035
++0.0496620970
++0.0009014144
++0.0000125160
++0.0000001255
+2.62640546 (Table: 2.6264)
+1.2 Exact ddof=1 Synthetic Vector Construction & CI Boundaries
+Vector layout: 100 observations structured as 50 symmetric pairs:
+
+d_k = d̄ + c for k = 0, ..., 49
+d_k = d̄ - c for k = 50, ..., 99
+
+Sample variance with Bessel correction (ddof = 1):s_d² = [Σ_{k=0}^{99} (d_k - d̄)²] / (n - 1) = [50·c² + 50·c²] / 99 = 100·c² / 99
+
+Setting s_d = 0.020 yields:c = s_d · √( (n - 1) / n ) = 0.020 · √(99 / 100) = 0.020 · √99 / 10 = 0.0198997487421324
+
+Standard error of the mean:SE = s_d / √n = 0.020 / √100 = 0.00200000
+
+Confidence interval half-widths:
+
+h_Bonf = t_{99, 0.999} · SE = 3.17460385 · 0.002 = 0.0063492077 ≈ 0.00634921
+h_unadj = t_{99, 0.995} · SE = 2.62640546 · 0.002 = 0.0052528109 ≈ 0.00525281
+Test Vector Confidence Intervals
+Vector Identifier
+Mean (d̄)
+Sample SD (s_d)
+Bonferroni 99.8% CI [Lower, Upper]
+Unadjusted 99.0% CI [Lower, Upper]
+V_SUP
++0.030
+0.020
+[+0.02365079, +0.03634921]
+[+0.02474719, +0.03525281]
+V_REF
++0.002
+0.020
+[-0.00434921, +0.00834921]
+[-0.00325281, +0.00725281]
+V_INS_BONF
++0.021
+0.020
+[+0.01465079, +0.02734921]
+[+0.01574719, +0.02625281]
+V_INT_NEG
+-0.030
+0.020
+[-0.03634921, -0.02365079]
+[-0.03525281, -0.02474719]
+1.3 Complete 8-Entry Verdict Mapping Table (SAB-10)
+Threshold reference: τ = +0.01500000.
+
+P1 evaluation criteria: SUPPORTED iff lower_CI > +0.015; REFUTED iff upper_CI < +0.015.
+P3 evaluation criteria: SUPPORTED iff upper_CI < +0.015; REFUTED iff lower_CI > +0.015.
+P5 evaluation criteria: SUPPORTED iff upper_CI < -0.015; REFUTED iff lower_CI > -0.015.
+Tightened harness validation: abs(t_used - 3.17460385) < 1e-6.
+
+Case Index
+Target Metric Pair
+99.8% CI Lower
+99.8% CI Upper
+Authoritative Verdict
+Mutant SAB-10a Verdict (Inverted Inequality)
+Mutant SAB-10b Verdict (Zero Threshold τ=0)
+Mutant SAB-10c Verdict (Unadjusted t=2.6264)
+1
+(P1, V_SUP)
++0.02365079
++0.03634921
+
+
+
+
+2
+(P1, V_REF)
+-0.00434921
++0.00834921
+
+
+
+
+3
+(P1, V_INS_BONF)
++0.01465079
++0.02734921
+
+
+
+
+4
+(P3, V_REF)
+-0.00434921
++0.00834921
+
+
+
+
+5
+(P3, V_SUP)
++0.02365079
++0.03634921
+
+
+
+
+6
+(P3, V_INS_BONF)
++0.01465079
++0.02734921
+
+
+
+
+7
+(P5, V_INT_NEG)
+-0.03634921
+-0.02365079
+
+
+
+
+8
+(P5, V_REF)
+-0.00434921
++0.00834921
+
+
+
+
+2. Four Explicit Mathematical Disagreements & Pre-Freeze Traps Found
+Disagreement 1: BEN-05 Non-Parametric Bootstrap Fragility on Borderline Vectors
+Description: Under vector V_INS_BONF (d̄ = +0.021, s_d = 0.020), the theoretical BCa 99.8% lower bound evaluates near +0.014851. Because this is within ~0.000149 of the threshold τ = +0.015, Monte Carlo standard error (SE_MC ≈ 0.000187 at B = 10,000 resamples) causes stochastic boundary crossing. This creates non-deterministic false alarms in SENSITIVITY_DISCORDANT checks.
+Prescribed Fix: Maintain V_INS_BONF for deterministic analytical tests in SAB-10c. For empirical benchmark BEN-05, substitute with V_INS_WIDE (d̄ = +0.01500000, s_d = 0.02000000), placing the interval center directly on τ to guarantee robust INSUFFICIENT_EVIDENCE classification across all bootstrap replicates.
+Disagreement 2: Bessel Sample Variance ddof Construction Hazard
+Description: Generating test vectors by naive assignment d_k = d̄ ± s_d implicitly assumes population variance (ddof = 0). When evaluated under sample variance algorithms (ddof = 1), s_d increases by a factor of √(100/99) ≈ 1.0050378, widening the CI and corrupting deterministic boundary fixtures.
+Prescribed Fix: Synthesize vectors using exact pair offset c = s_d · √(99/100) = 0.0198997487421324.
+Disagreement 3: IEEE-754 ULP Shift and float32 Wire Quantization on THETA_RES
+Description: Residual threshold calculation THETA_RES = 2.5 · √2 · 0.04 contains floating-point representation ambiguity depending on precision casting. Sensor wire transport quantizes values to IEEE-754 float32, which can displace values across boundaries.
+Prescribed Fix: Hard-code THETA_RES as double-precision float: 2.5 · math.sqrt(2.0) · 0.04 = 0.14142135623730953. Evaluate wire payloads against float(np.float32(f_hat)). Mandate explicit boundary tests at exact mathematical zero (f_hat = 0.0).
+Disagreement 4: Over-Broad Replay Protection in SAB-12c Blocking Legitimate Audit
+Description: A naive duplicate-execution check based solely on seed identity locks out legitimate same-seed verification passes (REPRODUCE_CONF), collapsing post-freeze auditability.
+Prescribed Fix: Formalize mutually exclusive run modes. Confine single-execution constraints strictly to primary blind runs (CONF_PRIMARY) while directing re-runs to an isolated audit pipeline (REPRODUCE_CONF).
+3. Deterministic Boundary Specifications
+3.1 Residual Acceptance Threshold Boundaries (THETA_RES = 0.14142135623730953)
+Boundary Test ID
+Input Value Description
+Numerical Value
+Expected Evaluator Response
+BND-RES-EQ
+Exact representation equality
+f_hat = 0.0, f_tilde = 0.14142135623730953
+
+BND-RES-BELOW
+One ULP below threshold
+math.nextafter(THETA_RES, -inf)
+
+BND-RES-ABOVE-ULP
+One ULP above threshold
+math.nextafter(THETA_RES, +inf)
+
+BND-RES-ABOVE-SYM
+Exact symmetric boundary
+f_hat = +0.14142135623730953, f_tilde = 0.0
+
+BND-RES-CLIP
+Maximum allowable float32
+np.float32(0.14142135)
+
+BND-RES-F32-WIRE
+float32 wire quantization step
+math.nextafter(0.14142135623730953, +1.0) cast f32
+
+3.2 Observation Age and Stagnation Boundaries (Signed Integer Difference: t - t_obs)
+Boundary Test ID
+Current Clock (t)
+Observed Clock (t_obs)
+Delta (t - t_obs)
+Expected Classification
+BND-AGE-MIN
+100
+99
+1
+FRESH (Valid)
+BND-AGE-EXACT
+100
+85
+15
+FRESH (Max Valid Age)
+BND-AGE-EXCEED
+100
+84
+16
+STALE (Rejected)
+BND-AGE-INVALID
+100
+101
+-1
+HARNESS_ERROR (Clock skew)
+BND-STAG-EXACT
+200
+Stagnant at 176
+24 vs 25
+24: ALLOW; 25: HARNESS_ERROR
+3.3 Missing Observations and Pool Fault Handling
+Boundary Test ID
+Fault Condition
+Evaluator Precondition
+Expected System Handling
+BND-MISS-PENDING
+Incomplete sender collection
+Received k = 99 of 100
+STATE_PENDING (Wait for barrier)
+BND-MISS-ZERO-SENDERS
+Empty sender register
+Active nodes = 0
+DROP_WINDOW (Zero division guard)
+BND-MISS-ALL-BAD-MAC
+Authentication failure
+100% MAC failure
+REJECT_WINDOW_CORRUPT
+BND-MISS-ALL-OLD
+Total buffer expiration
+All observations age > 15
+REJECT_WINDOW_STALE
+BND-MISS-NONFINITE
+Non-finite payload
+Encountered NaN or +/-Inf
+HARNESS_ERROR (Pre-comparison abort)
+3.4 Statistical Threshold Equality and Degeneracy Boundaries
+Boundary Test ID
+Statistical Parameter
+Boundary Value
+Expected Verdict Outcome
+BND-STAT-EQ-LOWER
+CI Lower Bound == τ
+lower_CI = +0.0150000000
+INSUFFICIENT_EVIDENCE (Strict >)
+BND-STAT-EQ-UPPER
+CI Upper Bound == τ
+upper_CI = +0.0150000000
+INSUFFICIENT_EVIDENCE (Strict <)
+BND-STAT-ZERO-VAR
+Zero Variance Vector
+s_d = 0.00000000
+CI = [d̄, d̄] (Bypass 0/0 divide)
+BND-STAT-QUAD-EQ
+Precision Equality Edge
+0.050000 vs 0.049999
+Strict floating evaluate
+4. Separation of Legitimate Same-Seed Reproduction from Unauthorized Confirmation Execution
+To preserve protocol integrity without barring post-hoc verification, execution environments must implement three mutually exclusive operating modes against the append-only ledger (conf_ledger.jsonl).
+
+                [Execution Request Received]
+                             |
+             +---------------+---------------+
+             |                               |
+     [CONF_PRIMARY]                  [REPRODUCE_CONF]
+             |                               |
+  Check conf_ledger.jsonl          Verify target_run_id
+  for beacon_hex match             Bit-identical hash check
+             |                               |
+    +--------+--------+             +--------+--------+
+    |                 |             |                 |
+[Duplicate]     [New Beacon]     [Mismatch]        [Match]
+    |                 |             |                 |
+  ABORT           EXECUTE         ABORT            EXECUTE
+(UNAUTHORIZED)    Record to     (CORRUPTION)      Append to
+                 conf_ledger                   reproduction_audit
+4.1 Specification of Execution Modes
+CONF_PRIMARY (One-Shot Blind Confirmation Run)
+Purpose: Primary empirical execution using blind beacon randomness.
+Constraints: Sample size fixed at n = 100.
+Ledger Guard: Evaluates beacon_hex. If beacon_hex already exists in conf_ledger.jsonl, execution aborts immediately with UNAUTHORIZED_CONF_REPLAY. Duplicate runs under this mode are strictly prohibited.
+REPRODUCE_CONF (Deterministic Computational Reproduction)
+Purpose: Same-seed independent re-execution for mathematical verification.
+Constraints: Must reference an existing, valid target_run_id.
+Verification Guard: All inputs, code hashes, beacon commitments, and PRNG seeds (seeds 0 through 99) must match the target ledger record identically.
+Ledger Guard: Does not write to primary confirmation state; appends output exclusively to reproduction_audit.jsonl.
+REPL_INDEPENDENT (Autonomous Replication Run)
+Purpose: Verification across alternate environments and statistical configurations.
+Constraints: Driven strictly by privately held replication seed arrays (REPL_SEEDS). Prohibited from using or modifying confirmation beacon streams.
+4.2 Updated Test Fixture Assertions
+SAB-12a (BEACON_PRE_LOCK): Validates that uncommitted beacon states reject execution startup.
+SAB-12b (POST_LOCK_HASH_MISMATCH): Rejects runs where the workspace Git commit hash differs from the frozen commitment.
+SAB-12c (SEED_SPLIT_COLLISION): Blocks overlap between confirmation PRNG sequences and exploratory replication arrays.
+SAB-12d (UNAUTHORIZED_CONF_REPLAY): Intercepts repeated submissions with the same beacon under CONF_PRIMARY.
+BEN-07 (PROVENANCE_VALID_ALLOW_REPRODUCE): Confirms that valid identical-seed re-runs pass under REPRODUCE_CONF without triggering replay tripwires.
+
+Vincit Omnia Veritas.

@@ -1,0 +1,138 @@
+GEMINI-REVIEW-008 — Proposed Erratum & Mathematical Audit
+Date: 30 December 2026 | Author: Gemini | Status: PROPOSED ERRATUM — NOT RUN / CONFIRMATION ON HOLD|---|SKN-EPISTEMIC-001 Revision 1 and ADV-INST-SKN-002 strictly separate from the preserved original submissions in "01 — Original submissions".
+SECTION 1 — PROPOSED MINIMAL ERRATA FOR SKN-EPISTEMIC-001 REVISION 1
+Each item addresses the smallest remaining engineering ambiguity identified when auditing Unified Revision 1 against Claude Duet's 11 questions in for-gemini.txt; none changes the scientific scope or 6-arm design.
+1. ERR-REV1-01 (Q1 — Exact rng_shifts Draw & Table-Overwrite Order)
+Specify that whenever u_shift < 0.04 at Phase 1 of step t, the 6 distinct locus indices are drawn without replacement via rng_shifts, sorted in ascending locus order l_1 < ... < l_6, and each table phi_{l,t}[0..127] is redrawn in ascending index order 0..127. This guarantees bit-exact differential parity between skn_primary.py and skn_ref_pure.py.
+2. ERR-REV1-02 (Q2 — Oracle Timestamp in Phase 3)
+Explicitly confirm that e_true(p, t) = |f_hat_wire - f_t(x)| for Phase-3 packets is evaluated against the post-Phase-1 landscape f_t(x) (after any step-t shift has been applied).
+3. ERR-REV1-03 (Q3 & Q6 — Stagnation Counter on A1/A2 Replacement Step)
+Explicitly specify that in A1 and A2, adopting p* initializes stagnation_steps = 0, and if the step-t_rep 1-bit-flip hill-climb proposal does not strictly improve (f_tilde(x') <= f_hat_wire(p*)), stagnation_steps increments to 1 at the end of step t_rep (0 if the move succeeds). This eliminates a 1-step differential discrepancy in Branch B self-refresh timing.
+4. ERR-REV1-04 (Q4 — Pre-Allocated obs_tape Indexing)
+Specify 0-based indexing obs_tape[t - 1, slot] on pre-allocated shape (200, 16) arrays generated in row-major (t, slot) order from rng_obs.
+5. ERR-REV1-05 (Q5 — Deterministic K_swarm Key Derivation & Schema Guards)
+Pin K_swarm = SHA-256(b"SKN-EPISTEMIC-001|K_SWARM|" + master_seed_128.to_bytes(16, "big")) so differential engines emit bit-identical 32-byte HMAC tags. Assert next_instance_id <= 254 (uint8 cap) and assert upper 12 bits of state_x == 0 and math.isfinite(f_hat_wire) on valid-HMAC frames before payload use.
+6. ERR-REV1-06 (Q7 — Exact Wire-Byte Parity Guarantee)
+Note explicitly that because replacement epochs occur every 10 steps (t in {20, 30, ..., 190}) and pending_eval always clears on t_rep + 1, no neighbor is ever pending_eval at a primary replacement epoch; therefore per-seed tx_bytes and rx_bytes are strictly bit-identical across A1–A5 in primary runs (while preserving the pending_eval == False sender filter for arbitrary dev schedules).
+7. ERR-REV1-07 (Q8 & Q10 — Explicit A4/A5 Clarifications)
+Explicitly state that A4 uses identical tau_age = 15 and theta_res = 2.5 * sqrt(2) * 0.015; note that A5 uses f_hat_wire strictly to select candidate p* (matching A1/A3) and ignores f_hat_wire thereafter.
+8. ERR-REV1-08 (Q9 — Student t_{99, 1199/1200} 6th-Decimal Precision Check)
+Independent 4th-order Cornish-Fisher + Laplace continued-fraction calculation for p = 1199/1200 (1 - p = 1/1200 = 0.0008333333...):
+
+z = Phi^-1(1199/1200) ≈ 3.1439807
+g1 / 99 = +0.0864167
+g2 / 99^2 = +0.0021709
+g3 / 99^3 = +0.0000414
+g4 / 99^4 ≈ +0.0000006
+Resulting quantile: t_{99, 1199/1200} ≈ 3.2326103 (vs. 3.232607 written in Revision 1 and Review 007 — a 3.3e-6 rounding slip).
+
+Action: Never hardcode a 6-decimal literal; compute t_{99, 1199/1200} to full float64 precision (e.g., scipy.stats.t.ppf(1199/1200, 99) or verified pure-Python incomplete beta inverse) and verify STAT-01/STAT-04 edge vectors against the exact float64 value.
+SECTION 2 — MATHEMATICAL COUNTEREXAMPLES TO THREE DEFECTS IN REVIEW 007 (ADV-INST-SKN-002)
+COUNTEREXAMPLE 1 — META-01: Rotation Cannot Detect an Asymmetric Circulant Neighbor List
+1. Proof of Undetectability
+Let N_mut(i) = {(i - 2), (i - 1), (i + 1), (i + 3)} mod 16. Let R(i) = (i + 5) mod 16 be the META-01 slot rotation. For every slot i:
+
+N_mut(R(i)) = {(i + 5 - 2), (i + 5 - 1), (i + 5 + 1), (i + 5 + 3)} mod 16 = {R(i - 2), R(i - 1), R(i + 1), R(i + 3)} = R(N_mut(i)).
+
+Because R is a graph automorphism of ANY circulant directed graph (symmetric or asymmetric), rotating all inputs by +5 mod 16 (with no ties) leaves the execution completely isomorphic: F_rot == F_orig (abs(diff) == 0.0). META-01 ONLY catches non-circulant bugs (such as slot-0 privilege) or tie-break bias; it is mathematically blind to N_mut.
+2. Concrete Intact Case
+Single replacement at t = 20, V_20 = {0}, sigma_obs = 0, p_glitch = 0, Arm A1. Pre-step snapshot S_19 (distinct f_hat, zero ties):
+
+slot 14 -> 0.40
+slot 15 -> 0.50
+slot 1 -> 0.60
+slot 2 -> 0.80
+slot 3 -> 0.90 (non-neighbor of 0)
+all other slots -> 0.10
+
+Intact N(0) = {14, 15, 1, 2}: Original run (V_20 = {0}) selects sender 2 (f_hat = 0.80). Rotated run R(i) = (i + 5) mod 16 (V_20' = {5}, 0.80 at slot 7, 0.90 at slot 8) has N(5) = {3, 4, 6, 7}, selects sender 7 (f_hat = 0.80). Expected intact decisions: adopted_f_hat = 0.80 in both runs, abs(F_rot - F_orig) = 0.0.
+3. Concrete Undetected Mutant
+With mutant topology N_mut(i) = {i - 2, i - 1, i + 1, i + 3} mod 16:
+
+Original run (V_20 = {0}): N_mut(0) = {14, 15, 1, 3} -> erroneously selects sender 3 (f_hat = 0.90).
+Rotated run (V_20' = {5}): N_mut(5) = {3, 4, 6, 8} -> erroneously selects sender 8 (f_hat = 0.90).
+Result: abs(F_rot - F_orig) = |0.90 - 0.90| = 0.0 -> META-01 FALSELY PASSES (SABOTAGE_SURVIVED).
+4. Stronger Discriminating Checks (Two-Layer Repair)
+Check A (Dihedral Reflection Invariant M(i) = (16 - i) mod 16): Under reflection, 0.80 moves from slot 2 to slot 14 and 0.90 moves from slot 3 to slot 13. Intact N(0) = {14, 15, 1, 2} sees {14(0.80), 15(0.60), 1(0.50), 2(0.40)} -> selects 0.80 (abs(F_refl - F_orig) == 0.0). Mutant N_mut(0) = {14, 15, 1, 3} sees {14(0.80), 15(0.60), 1(0.50), 3(0.10)} -> selects 0.80 != 0.90 (abs(F_refl - F_orig) == 0.10 > 0.0 -> DETECTED).
+Check B (Direct Adjacency + WireTap Exact-Sender Oracle): Strictly necessary because even Reflection misses symmetric wrong circulants such as {i - 3, i - 1, i + 1, i + 3} mod 16. Assert for all i in 0..15 that wiretap_senders(i) == {(i - 2) mod 16, (i - 1) mod 16, (i + 1) mod 16, (i + 2) mod 16} and on the concrete fixture above assert adopted_sender == 2 and adopted_f_hat == 0.80 (rejects both {-2, -1, +1, +3} and {-3, -1, +1, +3}).
+
+
+COUNTEREXAMPLE 2 — META-02: Bit Complement Cannot Detect Incorrect Cyclic Wrapping ((l + j) % 19)
+1. Proof of Undetectability
+Let x_comp = x XOR 0xFFFFF invert all 20 bits (bits 0..19), and let phi'_l(u) = phi_l(u XOR 0x7F). Suppose the buggy engine forms the 7-bit lookup index u_bug(l, x) using wrong cyclic wrap idx(l, j) = (l + j) mod 19 (for j = 0..6), so every index lies in {0..18} and bit 19 is never read. Because x_comp inverts EVERY bit in {0..18}, every extracted bit is inverted:
+
+u_bug(l, x_comp) == u_bug(l, x) XOR 0x7F identically for every locus l and every state x.
+
+Thus:
+
+phi'_l(u_bug(l, x_comp)) == phi_l((u_bug(l, x) XOR 0x7F) XOR 0x7F) == phi_l(u_bug(l, x)),
+
+giving f_bug'(x_comp) == f_bug(x) (0 ULP) and exact bit-complemented trajectories. (Note: META-02 DOES catch MSB truncation mask (1 << 19) - 1 because bit 19 is forced to 0 in both x and x_comp, breaking inversion; it is 100% blind to wrong cyclic wrap mod 19, wrong K, or wrong bit order.)
+2. Concrete Intact Case
+Define u(l, x) = sum_{j=0}^{6} bit(x, (l + j) mod 20) * 2^j. Set phi_l(u) = 0.0 for all l != 19; for l = 19 set phi_19(1) = 1.0 (i.e., x_19 = 1 and x_0..x_5 = 0) and phi_19(u) = 0.0 for all u != 1. Evaluate x = 1 << 19 (bit 19 = 1, bits 0..18 = 0).
+
+Intact wrap (l + j) mod 20: for l = 19, indices are [19, 0, 1, 2, 3, 4, 5] -> bits (1, 0, 0, 0, 0, 0, 0) -> u = 1 -> f(x) = 1.0 / 20 = 0.05.
+Under complement x_comp = 0x7FFFF and phi'_19(0x7E) = 1.0, indices give u = 0x7E -> f'(x_comp) = 0.05 == f(x).
+3. Concrete Undetected Mutant
+With wrong cyclic wrap (l + j) mod 19:
+
+On x = 1 << 19: for l = 19, buggy indices are [(19 + j) mod 19] = [0, 1, 2, 3, 4, 5, 6] -> all bits 0 -> u_bug = 0 -> f_bug(x) = 0.00 (WRONG; true value is 0.05).
+On x_comp = 0x7FFFF: buggy indices [0..6] read bits 0..6 of x_comp (all 1) -> u_bug = 0x7F -> phi'_19(0x7F) = phi_19(0) = 0.0 -> f_bug'(x_comp) = 0.00.
+Result: f_bug'(x_comp) == f_bug(x) == 0.00 and states remain exact complements -> META-02 FALSELY PASSES (SABOTAGE_SURVIVED).
+4. Stronger Discriminating Checks (Two-Layer Repair)
+Check A (20-Bit Cyclic Shift / Locus Rotation Invariant): Rotate every state left by 1 bit mod 20 (x -> rotl20(x, 1)) and shift locus tables by +1 mod 20 (phi'_{(l + 1) mod 20} = phi_l). Intact engine gives f'(1 << 0) = 0.05 == f(1 << 19) = 0.05. Mutant (% 19) shifts the active table to l = 0 with bit 0 = 1, yielding f_bug'(1 << 0) = 0.05 != f_bug(1 << 19) = 0.00 -> DETECTED.
+Check B (Exact Single-Locus Basis Impulse Matrix): For each locus l in 0..19, set phi_l(u) = 1.0 iff u != 0 (else 0.0) and phi_{l' != l} = 0.0; evaluate all 20 basis vectors e_m = 1 << m. Assert f(e_m) == 0.05 iff m in {(l + j) mod 20 : j = 0..6}, else 0.0. Also verify exact bit-weight order via distinct values for u = 2^j (j = 0..6). Uniquely verifies wrap, N, K, and bit ordering.
+
+
+COUNTEREXAMPLE 3 — DIFF-02A: Pre-Wire float64 vs. Wire float32 Scoring Error on f_hat = 0.7
+1. Exact IEEE-754 Analysis of the Review 007 Bug
+f_hat_f64 = 0.7 = 0.6999999999999999555910790149937383830547332763671875.
+Since 0.7 * 2^24 = 11,744,051.2, IEEE-754 float32 rounds DOWN to 11,744,051 / 2^24 = 0.699999988079071044921875.
+Exact quantization gap: delta = f_hat_f64 - f_hat_f32 = +1.192092891067e-8 > 0 (so f_hat_f32 < f_hat_f64).
+Review 007 specified f_tilde = f_hat_f32 + THETA_RES (where THETA_RES = 2.5 * sqrt(2) * 0.015 = 0.05303300858899106).
+TWO FATAL DEFECTS in that formula:
+(a) Wrong polarity: Because f_hat_f64 is HIGHER than f_hat_f32 (closer to f_hat_f32 + THETA_RES), the mutant residual is |f_tilde - f_hat_f64| = THETA_RES - 1.192e-8 < THETA_RES -> Mutant emits ALLOW! Whenever float64 addition f_hat_f32 + THETA_RES rounds down (or exact), Intact ALSO emits ALLOW -> BOTH EMIT ALLOW -> SABOTAGE_SURVIVED!
+(b) ULP fragility: Adding THETA_RES (~2^-5) to 0.7 (~2^-1) loses 4 bits of precision (~1.11e-16 ULP), so zero-margin f_hat_f32 + THETA_RES can round UP by 0.5 ULP and make the intact engine falsely emit REFUSE_RESIDUAL!
+2. Concrete Intact Case & Undetected Mutant (Review 007 Failure)
+Input: f_hat_f64 = 0.7, f_hat_f32 = 0.699999988079071044921875, f_tilde_bad = math.nextafter(f_hat_f32 + THETA_RES, 0.0) (a clean <= THETA_RES point mimicking downward rounding).
+Intact (float32): residual <= THETA_RES -> ALLOW.
+Mutant (pre-wire float64): residual ≈ THETA_RES - 1.192e-8 < THETA_RES -> ALLOW.
+Both emit ALLOW -> UNDETECTED.
+3. Stronger Discriminating Check (Double-Sided Mid-Gap Construction, Margin = 6.0e-9 > 5e7 ULPs)
+Case W1 (Intact = ALLOW, Pre-Wire float64 Mutant = REFUSE_RESIDUAL)
+Place f_tilde BELOW f_hat_f32: f_tilde_W1 = f_hat_f32 - THETA_RES + 6.0e-9 (≈ 0.6469669854900800).
+
+Intact (float32): |f_tilde_W1 - f_hat_f32| = THETA_RES - 6.0e-9 = 0.053033002589 < THETA_RES => ALLOW (margin 6.0e-9).
+Mutant (float64): |f_tilde_W1 - f_hat_f64| = THETA_RES + 5.9209e-9 = 0.053033014510 > THETA_RES => REFUSE_RESIDUAL (margin 5.92e-9).
+Case W2 (Intact = REFUSE_RESIDUAL, Pre-Wire float64 Mutant = ALLOW)
+Place f_tilde ABOVE f_hat_f32: f_tilde_W2 = f_hat_f32 + THETA_RES + 6.0e-9 (≈ 0.7530330026680621).
+
+Intact (float32): |f_tilde_W2 - f_hat_f32| = THETA_RES + 6.0e-9 = 0.053033014589 > THETA_RES => REFUSE_RESIDUAL (margin 6.0e-9).
+Mutant (float64): |f_tilde_W2 - f_hat_f64| = THETA_RES - 5.9209e-9 = 0.053033002668 < THETA_RES => ALLOW (margin 5.92e-9).
+
+Both polarities are separated by ~5.9e-9 (> 50 million float64 ULPs), making detection completely deterministic and ULP-proof across platforms.
+SECTION 3 — PREDICTIONS AUDIT: SEPARATING A5 > A3 FROM A3 - A5 < 0.010 & COMPETING MECHANISMS
+1. Formal Separation
+Hypothesis / Metric
+Formal Mathematical Definition
+Success / Decision Criterion
+Registered Confirmatory Claim P3 (C3)
+Non-superiority of A3 over A5 at practical margin 0.010: mu_{A3 - A5} < +0.010
+SUPPORTED if U_t < +0.010; REFUTED if L_t > +0.010; else INSUFFICIENT_EVIDENCE
+Stronger Unregistered Directional Forecast
+A5 strictly outperforms A3: mu_{A5 - A3} > 0 (equivalent to mu_{A3 - A5} < 0)
+Falsified by observing bar_F(A3) >= bar_F(A5)
+Split Zone Dynamic
+0 < mu_{A3 - A5} < +0.010
+P3 is SUPPORTED while the stronger A5 > A3 directional forecast is REFUTED
+2. Two Alternative Explanations for a Genuine Restart Benefit (Challenging Gemini's A5 > A3 Forecast)
+Alternative Mechanism 1 — Rugged-Basin Diversity Escape (March 1991 / Lazer-Friedman 2007)
+Even when a shifted state x(p*) has immediate fitness ~0.64 > 0.500, A5 keeps replacement agents trapped in the neighbors' shared suboptimal basin, whereas A3's REFUSE_RESIDUAL injects random restarts that can climb a higher distant peak (e.g., ~0.75) and later re-seed the swarm across subsequent turnovers.
+Alternative Mechanism 2 — Upward Receiver-Glitch Lock-In Avoidance (Previously Overlooked in Review 007)
+When the step-t_rep measurement of x(p*) suffers an UPWARD receiver glitch (e.g., f_tilde = 0.95 on a true 0.65 state), A5 unconditionally adopts (x(p*), f_hat = 0.95) and freezes in place for W_stag = 25 steps (while also broadcasting 0.95 to future victims!). By contrast, A3 sees:
+
+|f_tilde - f_hat_wire| = |0.95 - 0.70| = 0.25 > 0.053 = THETA_RES,
+
+emits REFUSE_RESIDUAL, discards the poisoned reading, and takes a fresh clean measurement of x_new on step t_rep + 1—escaping 25-step glitch lock-in. Whether this lock-in avoidance + diversity escape outweighs A3's immediate 0.64-to-0.50 basin loss + 1-step PENDING_EVAL penalty is an empirical question that ONLY running the experiment can resolve.
+
+Vincit Omnia Veritas.

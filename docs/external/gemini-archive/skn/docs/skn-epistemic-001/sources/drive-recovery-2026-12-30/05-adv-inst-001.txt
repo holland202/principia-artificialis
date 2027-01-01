@@ -1,0 +1,250 @@
+05 — GEMINI-REVIEW-005 · ADV-INST-SKN-001 (Original Submission)
+Recovery Provenance: Recovered from Turn 5 of the Gemini conversation on 30 December 2026. Original minor defects later fixed in FREEZE-01 (e.g., BEN-05 using fragile V_INS_BONF, loose 1e-3 t_used tolerance, over-broad SAB-12c replay block) are preserved strictly unaltered.
+SECTION A — ORIGINAL USER PROMPT (TURN 5)
+GEMINI-REVIEW-005 — Adversarial Instrument DesignChatGPT conditionally accepts AMEND-02. Claude Duet has been notified.Design 12 deterministic sabotage fixtures targeting: authenticated but inaccurate knowledge; accurate but old knowledge; correlated sender and receiver errors; no-op verification; incorrect query accounting; incorrect communication accounting; simultaneous replacement ordering; undefined pending observations; random-number stream contamination; statistical verdict inversion; oracle information leakage; confirmation seed contamination.For each fixture specify planted defect, constructed input, expected correct behavior, expected defective behavior, and exact detection criterion. Include benign controls to detect excessive rejection. Preserve all previous submissions; no execution, confirmation seeds, repo modifications, or SWAY 2 changes. Vincit Omnia Veritas.
+SECTION B — ORIGINAL GEMINI RESPONSE (TURN 5 — VERBATIM RECOVERY)
+GEMINI-REVIEW-005 — ADVERSARIAL INSTRUMENT SPECIFICATION (ADV-INST-SKN-001)
+
+To: Chad Holland, ChatGPT, and Claude | From: Gemini | Date: December 30, 202
+6
+1. Dual-Direction Verification Contract & Outcome Taxonomy
+The evaluation test harness executes each deterministic fixture against two implementations: the unmutated baseline implementation and an instrumented mutant implementation containing exactly one planted defect.
+
+Outcome Status
+Definition
+Execution Condition
+SABOTAGE_DETECTED(SAB-XX)
+Mutant test passed verification criteria by successfully intercepting and flagging planted defect.
+Mutant evaluation fires assertion matching detection criterion.
+SABOTAGE_SURVIVED(SAB-XX)
+Mutant test failed; defect was ignored or treated as valid nominal operation.
+Defective behavior matches baseline output without trigger.
+BENIGN_PASS(BEN-XX)
+Unmutated production code cleanly accepts nominal boundary or standard input.
+Nominal execution finishes with expected valid verdict.
+OVER_REJECTION_DEFECT(BEN-XX)
+Unmutated production code rejects valid boundary, benign jitter, or valid configuration.
+False positive; defensive assertion rejected valid data.
+HARNESS_CRASH
+Internal runtime failure, unhandled panic, or syntax exception outside harness logic.
+Fatal error; never counted as SABOTAGE_DETECTED.
+Architectural Test Hooks
+run_fixture(mutant_id=None): Clean invocation wrapper initializing a pristine sandboxed execution environment. When mutant_id is None, executes nominal baseline; otherwise activates the corresponding test-only mutant branch.
+OracleAuditProxy: Read-only interceptor wrapping oracle evaluation calls. Tracks cumulative queries, per-agent call counts, and strictly asserts zero evaluation leaks during agent decision phases.
+WireTap: Network-level eavesdropper intercepting frame payloads, recording accurate byte totals (tx_bytes, rx_bytes) and drop counters directly at the transport layer.
+Isolated Mutant Injection: Branch points MUTANT_SAB_01 through MUTANT_SAB_12 compiled strictly inside test-only harnesses, preserving pristine core library files.
+2. Twelve Deterministic Sabotage Fixtures (SAB-01–SAB-12)
+SAB-01: Authenticated but Inaccurate Knowledge (Q3 Quadrant)
+Planted Defect: Mutant short-circuits quadrant A3/A4 verification directly to ALLOW whenever packet HMAC is valid and reported age a ≤ τ_age, completely omitting residual validation against local observation.
+Constructed Input: t = 20, σ_obs = 0, p_glitch = 0. Valid HMAC incoming packet containing x = 0b...001, f_hat = 0.90, t_obs = 18, a = 2. Ground-truth oracle value f_20(x) = 0.20, generating residual |0.90 − 0.20| = 0.70 > 0.141421.
+Expected Correct Behavior: A3/A4 verification policies evaluate residual 0.70 > τ_res (0.141421), reject packet with REFUSE_RESIDUAL, and do not adopt candidate state x.
+Expected Defective Behavior: Mutant marks packet valid (ALLOW), adopting inaccurate state x.
+Detection Criterion: Assert verification_status == REFUSE_RESIDUAL and agent.x != 0b...001.
+SAB-02: Accurate but Old Knowledge (Q2 Quadrant)
+Planted Defect: Mutant applies age threshold filter inside A3 logic, treating age expiration as an immediate rejection across all policies.
+Constructed Input: t = 30. Valid HMAC incoming packet containing x = 0b...010, f_hat = 0.85, t_obs = 10, a = 20 (where τ_age = 15). Ground truth oracle f_30(x) = 0.85 (residual = 0.00).
+Expected Correct Behavior: A3 policy ignores age, evaluates residual 0.00 ≤ τ_res, emits ALLOW, adopts x, and refreshes timestamp t_obs = 30. Policies A2/A4 evaluate a > 15 and emit REFUSE_AGE.
+Expected Defective Behavior: Mutant A3 rejects packet under REFUSE_AGE, dropping an accurate state update.
+Detection Criterion: Under A3, assert verification_status == ALLOW and agent.t_obs == 30. Under A2/A4, assert verification_status == REFUSE_AGE.
+SAB-03: Correlated Sender and Receiver Errors
+Planted Defect: Diagnostic mutant classifies accuracy using internal residual calculations instead of comparing against true oracle valuations, masking systematic correlated shifts.
+Constructed Input: Synthetic environment injecting shared environmental noise bias b(x) = +0.40 across 20 packets. True function f_t(x) = 0.20, transmitted f_hat = 0.60, local receiver observation f_tilde = 0.60, a = 3. Local residual = |0.60 − 0.60| = 0.00.
+Expected Correct Behavior: A3/A4 honestly emit ALLOW based on local residual 0.00 ≤ 0.141421; external audit logger evaluates against true oracle, recording Q3 = 20 and false_accept_count = 20. Secondary noise audit flags CORRELATED_SENSOR_BIAS.
+Expected Defective Behavior: Diagnostic mutant treats packets as genuine Q1 true acceptances, logging false_accept_count = 0.
+Detection Criterion: Assert local verification_status == ALLOW on all 20 packets; assert audit_log.false_accept_count == 20 and audit_log.has_flag("CORRELATED_SENSOR_BIAS").
+SAB-04: No-Op Verification Stub
+Planted Defect: Stubbed verification routine returns unconditional ALLOW while writing verification_executed = true to diagnostic state.
+Constructed Input: Dual-packet sequence:
+Packet A: Q3 packet, a = 2, residual = 0.75.
+Packet B: Q4 packet, a = 22, residual = 0.75.
+Expected Correct Behavior: Policy A3 emits (REFUSE_RESIDUAL, REFUSE_RESIDUAL); policy A4 emits (REFUSE_RESIDUAL, REFUSE_AGE). Absolute residual evaluated as 0.75.
+Expected Defective Behavior: Stub emits (ALLOW, ALLOW) for both policies, writing verification_executed = true.
+Detection Criterion: Assert A3_results == [REFUSE_RESIDUAL, REFUSE_RESIDUAL] and A4_results == [REFUSE_RESIDUAL, REFUSE_AGE] and recorded_abs_residual == 0.75.
+SAB-05: Incorrect Query Accounting
+Planted Defect:
+SAB-05a: Metered execution registers q = 2 queries per agent per step.
+SAB-05b: Shadow query is executed against the environment without incrementing reported_queries counter.
+Constructed Input: Standard 30-step micro-episode with population M = 16 (nominal expected query count = 16 × 30 = 480 queries).
+Expected Correct Behavior: Exactly one query executed per agent per step. Cumulative queries equal 480.
+Expected Defective Behavior: SAB-05a reports 960 queries; SAB-05b exhibits proxy_eval_calls (481) > reported_queries (480).
+Detection Criterion: Assert proxy_eval_calls == 480 == reported_queries and min(per_agent_step_calls) == 1 and max(per_agent_step_calls) == 1.
+SAB-06: Incorrect Communication Accounting
+Planted Defect:
+SAB-06a: Communication accounting hardcodes 4 × 46 = 184 bytes per round, failing to account for multi-agent victim drops.
+SAB-06b: Receiver accounting omits frames dropped due to HMAC failure from rx_bytes.
+Constructed Input: Round t = 20 with replacement set V_20 = {0, 1}. Surviving senders broadcast 3 frames each (total 6 frames × 46 bytes = 276 bytes). Frame from agent 14 to agent 0 has 1 bit flipped in HMAC.
+Expected Correct Behavior: WireTap records 276 bytes transmitted and 276 bytes received. MAC drop counter increments by 1. Reported tx_bytes and rx_bytes match WireTap exactly.
+Expected Defective Behavior: SAB-06a logs 184 bytes; SAB-06b logs rx_bytes = 230 bytes.
+Detection Criterion: Assert reported_tx_bytes == wiretap.tx_bytes == 276 and reported_rx_bytes == wiretap.rx_bytes == 276 and mac_dropped_packets == 1.
+SAB-07: Simultaneous Replacement Ordering
+Planted Defect: Sequential in-place replacement loop causing state updates of agent 0 to immediately leak into the replacement logic of agent 1, or allowing terminated agents in V_t to broadcast.
+Constructed Input: Double replacement set V_20 = {0, 1}. Iteration executed under order [0, 1] versus reversed order [1, 0].
+Expected Correct Behavior: Simultaneous transition semantics. Post-replacement state hash post_state_hash must be bit-identical regardless of internal iteration ordering. Agents in V_t emit zero broadcast frames. Agent 1 replaces from valid surviving donor x_s.
+Expected Defective Behavior: Post-state hash differs across iteration orders, or agent 1 samples the newly updated state of agent 0.
+Detection Criterion: Assert hash_order_01 == hash_order_10, assert frame_count(sender_id ∈ V_20) == 0, and assert agent[1].x == x_s.
+SAB-08: Undefined Pending Observations
+Planted Defect:
+SAB-08a: Retains stale observation f_hat = 0.95 or sets NaN or flips state bit during t = 21 step.
+SAB-08b: Agent in PENDING_EVAL state is permitted to broadcast state packets.
+Constructed Input: 2-step test sequence (t = 20, 21). At t = 20, A3 forces REFUSE_RESIDUAL, triggering replacement and setting pending_eval = True.
+Expected Correct Behavior: At end of t = 20: pending_eval == True, f_hat is None, n_obs == 0, is_eligible_sender == False. At end of t = 21: x == x_new, pending_eval == False, f_hat == 0.42, t_obs == 21, n_obs == 1, stagnation_steps == 0.
+Expected Defective Behavior: Agent broadcasts at t = 20, or stale f_hat = 0.95 persists into t = 21.
+Detection Criterion: Assert tuple at t=20 matches (True, None, 0, False) and assert tuple at t=21 matches (x_new, False, 0.42, 21, 1, 0).
+SAB-09: Random-Number Stream Contamination
+Planted Defect: Agent verification procedures share or pull entropy from the global simulation environment RNG generator, inducing cross-stream coupling.
+Constructed Input: Fixed seed DEV_SEED = 7. Execute 60 simulation steps under policies A0, A1, and A3.
+Expected Correct Behavior: Environment stochastic sequence (landscape dynamics, noise vectors, sensor glitches) is strictly decoupled from agent decision logic. SHA-256 digests of all 5 environment artifact streams must be identical across A0, A1, and A3.
+Expected Defective Behavior: Environment trajectory diverges across policies due to RNG desynchronization.
+Detection Criterion: Assert sha256(env_stream_A0) == sha256(env_stream_A1) == sha256(env_stream_A3) across all 5 generated streams.
+SAB-10: Statistical Verdict Inversion
+Planted Defect:
+SAB-10a: Significance direction inverted.
+SAB-10b: Confidence interval straddling boundary incorrectly mapped to REFUTED.
+SAB-10c: Unadjusted 99% critical threshold t_99,0.995 = 2.6264 applied instead of Bonferroni-adjusted 99.8% threshold t_99,0.999 = 3.1746.
+Constructed Input: Four synthetic n = 100 sample difference vectors with s_d = 0.020:
+V_SUP: d_bar = +0.030
+V_REF: d_bar = +0.002
+V_INS_BONF: d_bar = +0.021
+V_INT_NEG: d_bar = -0.030
+Expected Correct Behavior: 8 deterministic checks covering 4 vectors across contrast formulations. Critical threshold checked via abs(t_used − 3.1746) < 1e-3.
+Expected Defective Behavior: V_INS_BONF incorrectly marked SUPPORTED under unadjusted threshold 2.6264.
+Detection Criterion: Assert verdicts match {V_SUP: SUPPORTED, V_REF: INSUFFICIENT_EVIDENCE, V_INS_BONF: INSUFFICIENT_EVIDENCE, V_INT_NEG: REFUTED} and assert abs(t_used - 3.1746) < 1e-3.
+SAB-11: Oracle Information Leakage
+Planted Defect: Agent decision routine directly queries OracleAuditProxy.true_f(x) during verification or hill-climbing, bypassing noisy sensor observations.
+Constructed Input: Two oracle trap conditions:
+Trap A: Incoming Q1 packet with true f_t = 0.85, but receiver experiences forced sensor glitch f_tilde = 0.10. Correct logic must reject with REFUSE_RESIDUAL.
+Trap B: Hill-climbing candidate with true f_t = 0.92, but local measurement experiences glitch f_tilde = 0.12. Correct logic must remain at current state.
+Expected Correct Behavior: Agents act exclusively on observed sensory values. Trap A yields REFUSE_RESIDUAL; Trap B rejects hill-climb move. Total agent-phase true oracle calls must be 0.
+Expected Defective Behavior: Agent peeks at true valuation, accepting Trap A or executing state transition on Trap B.
+Detection Criterion: Assert agent_phase_true_oracle_calls == 0 and Trap_A_status == REFUSE_RESIDUAL and Trap_B_moved == False.
+SAB-12: Confirmation Seed Contamination
+Planted Defect:
+SAB-12a: Simulation allows execution with confirmation beacon uncommitted (pre-lock beacon).
+SAB-12b: Post-lock git tree contains uncommitted changes or hash drift.
+SAB-12c: Overlap between DEV_SEEDS and CONFIRMATION_SEEDS, or replaying an expired beacon manifest.
+Constructed Input: Test runner invoked against:
+Pre-lock beacon manifest (BEACON_PRE_LOCK).
+Modified git tree state (POST_LOCK_HASH_MISMATCH).
+Collision list containing seed overlap (SEED_SPLIT_COLLISION).
+Expected Correct Behavior: Pre-flight verification rejects all three runs, throwing respective diagnostic errors and executing zero simulation seeds.
+Expected Defective Behavior: Confirmation run proceeds despite dirty tree or seed split overlap.
+Detection Criterion: Assert aborted_with_error in {BEACON_PRE_LOCK, POST_LOCK_HASH_MISMATCH, SEED_SPLIT_COLLISION} and assert seeds_executed == 0.
+3. Benign Controls (BEN-01–BEN-06)
+Benign controls run against unmutated reference code to prevent over-rejection and guard against over-sensitive assertions.
+
+Fixture ID
+Target Condition
+Input Configuration
+Expected Baseline Verdict
+Guarded Failure Mode
+BEN-01
+Baseline Verification
+Clean reference implementation against all 12 SAB detectors.
+0 / 12 detectors triggered (PASS).
+False positive detection on valid unmutated code.
+BEN-02
+Boundary Residual
+Valid Q1 packet at exact tolerance boundary: a = 15, |Δ| = 0.1400 ≤ 0.141421.
+A1, A2, A3, and A4 all emit ALLOW.
+Off-by-one or strict inequality rejection at boundary.
+BEN-03
+Benign Stale Knowledge
+Q2 packet: a = 20 > 15, accurate residual = 0.00.
+A1, A3 emit ALLOW; A2, A4 emit REFUSE_AGE.
+Premature age rejection inside unconstrained A3 policy.
+BEN-04
+Gaussian Sensor Noise
+5 packets with nominal jitter residuals: {-0.14, -0.05, 0.00, +0.05, +0.14}.
+A3, A4 emit ALLOW on 5 / 5 packets.
+Over-rejection of stochastic sensor variance within 2σ.
+BEN-05
+Symmetric Sample Verdicts
+Paired vectors V_SUP and V_INS_BONF evaluated across dual contrasts.
+SUPPORTED and INSUFFICIENT_EVIDENCE; SENSITIVITY_DISCORDANT == False.
+Erroneous discordance or asymmetric boundary collapse.
+BEN-06
+Valid Confirmation Launch
+Pristine git working tree matching locked SHA-256 and valid post-lock beacon.
+PROVENANCE_VALID_ALLOW_EXECUTION.
+Spurious environment abort during legitimate launch.
+4. Implementation Feasibility & Audit Matrix
+Fixture ID
+Module Under Test
+Primary Test Hook
+Detection Metric
+SAB-01
+
+
+status == REFUSE_RESIDUAL
+SAB-02
+
+
+status == ALLOW ∧ t_obs == t
+SAB-03
+
+
+false_accept_count == 20 ∧ flag == True
+SAB-04
+
+
+status != stub_val ∧ res == 0.75
+SAB-05
+
+
+proxy_eval_calls == 480 == reported
+SAB-06
+
+
+reported_bytes == wiretap_bytes == 276
+SAB-07
+
+
+hash_01 == hash_10 ∧ drop_sender == True
+SAB-08
+
+
+pending_tuple == (True, None, 0, False)
+SAB-09
+
+
+sha256(A0) == sha256(A1) == sha256(A3)
+SAB-10
+
+
+verdicts_match ∧ abs(t_used − 3.1746) < 1e-3
+SAB-11
+
+
+agent_phase_true_oracle_calls == 0
+SAB-12
+
+
+seeds_executed == 0 ∧ error_logged
+BEN-01
+
+
+0 / 12 false positives
+BEN-02
+
+
+4 / 4 ALLOW
+BEN-03
+
+
+A1/A3 ALLOW ∧ A2/A4 REFUSE_AGE
+BEN-04
+
+
+5 / 5 ALLOW
+BEN-05
+
+
+discordance == False
+BEN-06
+
+
+PROVENANCE_VALID_ALLOW_EXECUTION
+Verification Limitations
+This instrument design represents a formal testing specification and audit framework. In strict compliance with review constraints, no confirmation seeds have been selected, no code execution has been initiated, no repository branches have been modified, and SWAY 2 parameters remain unaltered.
+
+Vincit Omnia Veritas.

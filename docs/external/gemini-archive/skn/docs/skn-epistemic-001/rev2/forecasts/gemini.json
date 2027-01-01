@@ -1,0 +1,20 @@
+{
+  "who": "Gemini",
+  "written": "2026-12-31",
+  "answers": {
+    "Q1 FIRST": [-0.014, "WORSE"],
+    "Q1 TEAM": [-0.022, "WORSE"],
+    "Q2 FIRST": [0.024, "BETTER"],
+    "Q2 TEAM": [0.030, "BETTER"],
+    "Q3 FIRST": [-0.009, "WORSE"],
+    "Q3 TEAM": [-0.012, "WORSE"],
+    "Q4 FIRST": [-0.018, "WORSE"],
+    "Q4 TEAM": [-0.014, "WORSE"],
+    "Q5 FIRST": [0.012, "BETTER"],
+    "Q5 TEAM": [0.009, "BETTER"],
+    "Q6 FIRST": [-0.001, "NO RELEVANT DIFFERENCE"],
+    "Q6 TEAM": [0.000, "NO RELEVANT DIFFERENCE"],
+    "Q7 FIRST": [0.006, "UNDECIDED"],
+    "Q7 TEAM": [0.002, "NO RELEVANT DIFFERENCE"]
+  }
+}

@@ -1,0 +1,19 @@
+world 1: f(0) = 0.8  f(one bit set) = [0.5900000000000001]  f(11...1) = 0.2  f(one bit cleared) = [0.2]
+world 2: f(0) = 0.5  f(1) = 0.5700000000000001  tables that see bit 0: 7 of 20
+world 1: both engines give the same mean in all six arms: True. A0 0.2375 A1 0.2375 A2 0.2375 A3 0.2375 A4 0.2375 A5 0.2375
+   if a.x, everywhere: wrong in 6 of 6 arms, A3 off by -0.0375000000
+   if a.x, final mean only: wrong in 6 of 6 arms, A3 off by -0.0375000000
+   a fresh reading in place of the true value: wrong in 0 of 6 arms, A3 off by +0.0000000000
+world 2: both engines give the same mean in all six arms: True. A0 0.504375 A1 0.504375 A2 0.504375 A3 0.504375 A4 0.504375 A5 0.504375
+   if a.x, everywhere: wrong in 6 of 6 arms, A3 off by +0.0656250000
+   if a.x, final mean only: wrong in 6 of 6 arms, A3 off by +0.0656250000
+   a fresh reading in place of the true value: wrong in 6 of 6 arms, A3 off by +0.0001319444
+if a.x, everywhere: X9 0 of 11, X10 0 of 6, weight worlds 0 of 1200
+   the checker inside every run (version 7), world 1: rejected 6 of 6 rows
+   the checker inside every run (version 7), world 2: rejected 6 of 6 rows
+if a.x, final mean only: X9 0 of 11, X10 0 of 6, weight worlds 0 of 1200
+   the checker inside every run (version 7), world 1: rejected 6 of 6 rows
+   the checker inside every run (version 7), world 2: rejected 6 of 6 rows
+a fresh reading in place of the true value: X9 5 of 11, X10 6 of 6, weight worlds 0 of 1200
+   the checker inside every run (version 7), world 1: rejected 0 of 6 rows
+   the checker inside every run (version 7), world 2: rejected 6 of 6 rows
