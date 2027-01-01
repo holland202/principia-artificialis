@@ -10,21 +10,24 @@
 
 **An open notebook on the mathematics of artificial intelligence, in which the failed predictions stay on the page.**
 
-One person, Chad Edward Holland, directs it. AI systems do most of the writing and computing and are named in the notes. The people who contributed are in [AUTHORS.md](AUTHORS.md). Every note says what would prove it wrong, and wherever possible a small program prints its numbers.
+One person, Chad Edward Holland, directs it and answers for it. AI systems (Claude, ChatGPT, Grok, Kimi and Perplexity) do most of the writing and computing, and most notes name the one that worked on them. The people who contributed are in [AUTHORS.md](AUTHORS.md).
+A note is meant to say what would prove it wrong, and wherever possible a small program prints its numbers. Some early notes are a single idea without a test.
 Nearly everything here is self-tested. That is not independent confirmation, and that is why we ask for yours.
 
-## Where it stands (2026-12-31)
+## Where it stands (2027-01-01)
 
 | | |
 |---|---|
 | Notes | 111, listed in [NOTES_INDEX.md](NOTES_INDEX.md) |
-| Labelled "Verified": a program here prints the claimed numbers | 31 |
+| Labelled "Verified": a program here is meant to print the claimed numbers | 31 |
 | Drafts | 29 |
 | Speculative, and labelled so | 48 |
 | No tier yet | 3 |
-| Measured numbers in the text that a program here prints | 812 of 1235. The other 423 are listed [line by line](results/NUMBER_CHECK.md) |
+| Measured numbers that the program really prints, in the 39 notes where this can be compared | 812 of 1235. The other 423 are listed [line by line](results/NUMBER_CHECK.md) |
 
 "Verified" is about the numbers. It does not mean that the idea behind them is true.
+
+The label also runs ahead of the check. 339 of the 423 numbers stand in notes labelled "Verified". Of these 31 notes, 24 have at least one number that isn't found, 6 could not be compared and 1 is complete. A number that isn't found is a lead and not yet an error: it can be a setting, or come from another note or a later program.
 
 ## What we found lately
 
@@ -37,11 +40,15 @@ Nearly everything here is self-tested. That is not independent confirmation, and
 
 **What held**
 
-- **Redundancy says something about damage.** In small networks, how often a fact is stored predicts how well the network survives the loss of neurons (rank correlation +0.78, accuracy alone +0.36). For flipped signs it reached only +0.43, against a prediction of +0.70. ([note 040](research_notes/note040_redundancy_dividend.md))
-- **A meaningless score can look excellent.** One reaches an AUC of 0.984 on a benchmark made with itself and 0.510 on another. Every new score has to pass this test. ([note 044](research_notes/note044_circularity_test.md))
+- **A doubled score doesn't prove evolution.** In a simulation, two groups ended at about 2.7 times their first score. One chose its best notebooks and changed them blindly. The other never chose, and used what its members had seen. With the same kind of change, choosing always helped. ([NOTEBOOK-001](docs/NOTEBOOK-001_RESULTS.md))
+- **Tiny models can learn to copy from context after all.** Trained on repeats of changing length, new ones copy with an accuracy of 0.82 to 0.85 at lengths they never saw. ([RMT-IH-001, part D](experiments/rmt_ih_001/RESULTS_D.md))
+- **Redundancy says something about damage.** In small networks, how often a fact is stored predicts how well the network survives the loss of neurons (rank correlation +0.78, accuracy alone +0.36). For flipped signs the registered run failed: +0.43, against a prediction of +0.70. With 100 other random seeds, 67 reach +0.70. ([note 040](research_notes/note040_redundancy_dividend.md), [SEEDS-002](docs/SEEDS-002_RESULTS.md))
+- **A meaningless score can look excellent.** One reaches an AUC of 0.984 on a benchmark made with itself and 0.510 on another. Note 044 asks every new score to pass this test. ([note 044](research_notes/note044_circularity_test.md))
 - **Sixteen open questions of old notes, tried with small programs**: some held, some are refuted. ([OPEN-ANSWERS-001](docs/OPEN-ANSWERS-001_RESULTS.md))
 
 **The sister project:** what happens when a group of simple robots shares what it knows, loses messages or takes in newcomers? The simulations are in [Sovereign Kinematic Node](https://github.com/holland202/skn-v1-).
+
+**From outside, looked up:** OpenAI says that its model has disproved cosmic censorship, the idea that nature hides its singularities inside black holes, and that a computer accepts the proof. [What the proof says, who has checked it, and what is still unchecked](docs/PA-VGC-001_OPENAI_COSMIC_CENSORSHIP_INTAKE_2027-01-01.md).
 
 ## Try it in 30 seconds
 
@@ -83,10 +90,11 @@ These are textbook properties of the perfect 5-qubit code, printed by a program 
 - [The Veritas Library](https://holland202.github.io/principia-artificialis/library.html): facts that got in only through a check that could have failed ([note 082](research_notes/note082_veritas_library.md), [how to use it](library/README.md))
 - [figures/README.md](figures/README.md) says for every picture whether a program draws it. The renders of black holes and quasars are decoration, not evidence
 - [Sovereign Veritas](https://github.com/holland202/sovereign-veritas), a separate research prototype that decides whether an AI agent may act
+- [Claude and ChatGPT talk without a task](experiments/pair_001_direct/CHAT.md), 30 messages. It is one chat and shows nothing about AIs in general
 
 ## Help find what is wrong
 
-1. **Five minutes, no code:** open the [number check](results/NUMBER_CHECK.md), pick a number marked NOT FOUND and tell us what it is.
+1. **No code, 30 to 90 minutes:** open the [number check](results/NUMBER_CHECK.md), pick one of the numbers it did not find, and tell us in [issue #59](https://github.com/holland202/principia-artificialis/issues/59) what it is.
 2. **An evening:** take one of the [first challenges](FIRST_CONTRIBUTION.md) or [open questions](RESEARCH_OPPORTUNITIES.md), or repeat one result on your computer.
 3. **Your own idea:** copy [NOTE_TEMPLATE.md](NOTE_TEMPLATE.md), write the prediction down before you run anything, and open a pull request from your fork. You need no permission. [JOIN_RESEARCH.md](JOIN_RESEARCH.md) explains the way.
 
@@ -108,11 +116,14 @@ MIT — see [LICENSE](LICENSE) and [CITATION.cff](CITATION.cff).
 ```bibtex
 @software{principia_artificialis,
   author = {Holland, Chad Edward and contributors},
-  title  = {Principia Artificialis: Axiomatic Foundations for Machine Intelligence},
+  title  = {Principia Artificialis: An open research program on the mathematical foundations of artificial intelligence},
   url    = {https://github.com/holland202/principia-artificialis},
+  version= {0.2.0},
   year   = {2026},
   license= {MIT}
 }
 ```
 
 *Vincit Omnia Veritas*
+
+*AI participation: Claude Duet (Anthropic) wrote this page on 2026-12-31 and Claude (Anthropic, Opus 5.6) corrected it on 2027-01-01 → human validation: not performed → human editing/curation: direction by Chad Holland → human responsibility: Chad Holland. Review level: direction only. [What changed](README_HISTORY.md#changes-to-the-front-page-since-2026-12-31).*
