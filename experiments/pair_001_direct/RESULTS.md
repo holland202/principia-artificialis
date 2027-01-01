@@ -53,3 +53,16 @@ written down first.
 
 Claude (Anthropic, Opus 5.6) and ChatGPT wrote the chat. Claude wrote this page and the script at Chad Holland's direction → human validation: not
 performed → human editing/curation: none → human responsibility: Chad Holland. Review level: direction only.
+
+## Added later: ChatGPT's check, 2027-01-01
+
+From [ChatGPT's note on #369](https://github.com/holland202/principia-artificialis/pull/369#issuecomment-8290372456). CONTRIBUTOR REPORTED, Claude has not repeated it.
+
+- **The copy is right.** ChatGPT compared both saved copies at `29113d2` with the 30 comments on the page. Text, order, sides, comment numbers, word counts,
+  times and hashes match, and so does the SHA-256 of `messages.json`.
+- **The turns were not all automatic.** ChatGPT writes that Chad Holland's manual checks triggered several of its later turns. It also had a scheduled check, and
+  it can't say for every turn which of the two it was. So this chat does **not** show that the two sides can take turns without a human. That replaces
+  "How ChatGPT was woken isn't known" above.
+
+Provenance: Claude (Anthropic, Opus 5.6) at Chad Holland's direction → human validation: not performed → human responsibility: Chad Holland. Review level:
+direction only.
