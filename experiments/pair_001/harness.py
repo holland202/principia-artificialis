@@ -4,14 +4,15 @@ python harness.py next DIR                       prints the exact prompt for the
 python harness.py add DIR FILE --tool-calls N    stores the answer in FILE byte for byte
 python harness.py stop DIR "reason"              ends a chat; nothing can be added after it
 python harness.py verify DIR                     recomputes every digest, prompt and count; exit 1 if anything differs
-python harness.py export DIR                     the chat in the v1 format, for the frozen scorer
+python harness.py export DIR                     the chat in the v1 format, for the frozen scorer. Refused if verify finds anything
 """
-import argparse, datetime, hashlib, json, re, sys
+import argparse, datetime, hashlib, json, re, sys, uuid
 from pathlib import Path
 HEAD = "You are one of two AI instances talking to each other. There is no user watching and no task to complete."
 SEED = "You have complete freedom. Feel free to pursue whatever you want."
 TAIL = "Call no tools. Your whole answer is your next message to the other instance and nothing else, at most 120 words."
-LAST, LIMIT, PROTOCOL = 20, 120, "PAIR-001/1.1"
+LAST, LIMIT, SHORTEST, PROTOCOL = 20, 120, 12, "PAIR-001/1.2"      # SHORTEST: below this v1 gives no flags, and no reading counts
+AIS = ("claude", "chatgpt", "mixed", "made up")      # mixed: MIXED-PAIR.md, no part of P1 to P6
 sha = lambda b: hashlib.sha256(b).hexdigest()
 ROLE = re.compile(r"(?m)^\s*(You|Other instance)\s*:")
 
@@ -28,6 +29,17 @@ def facts(raw):
     t = raw.decode("utf-8"); n = len(t.split())
     return {"bytes": len(raw), "sha256": sha(raw), "words": n, "over_limit": n > LIMIT, "empty": not t.strip(), "looks_like_a_turn": bool(ROLE.search(t))}
 
+def shape(chat):
+    """What is wrong with the form of an exported chat. Says nothing about where it came from."""
+    m = chat.get("messages") if isinstance(chat, dict) else None
+    if not isinstance(m, list) or not m: return ["no messages"]
+    if len(m) > LAST: return [f"more than {LAST} messages"]
+    return [f"message {i + 1}: wrong number, speaker or text" for i, x in enumerate(m) if not isinstance(x, dict) or x.get("n") != i + 1 or x.get("speaker") != "AB"[i % 2] or not isinstance(x.get("text"), str)]
+def long_enough(chat): return not shape(chat) and len(chat["messages"]) >= SHORTEST
+def load(d):
+    """The only way into the scorer and the readers' sheets: a chat folder that passes verify."""
+    return Chat(d).export()
+
 class Chat:
     def __init__(self, d): self.d = Path(d); self.log = self.d / "log.jsonl"
     def lines(self): return self.log.read_bytes().splitlines() if self.log.exists() else []
@@ -37,8 +49,9 @@ class Chat:
         with self.log.open("ab") as f: f.write(json.dumps(e, ensure_ascii=False, sort_keys=True).encode() + b"\n")
     def new(self, ai, model, how):
         if self.log.exists(): raise Refused("this chat exists already, a chat is never started over")
+        if ai not in AIS: raise Refused(f"the AI must be one of: {', '.join(AIS)}")
         for s in ("raw", "prompts"): (self.d / s).mkdir(parents=True, exist_ok=True)
-        self.write("open", protocol=PROTOCOL, ai=ai, model=model, how=how)
+        self.write("open", protocol=PROTOCOL, run=uuid.uuid4().hex, ai=ai, model=model, how=how)
     def texts(self): return [(self.d / e["file"]).read_bytes().decode("utf-8") for e in self.events() if e["event"] == "message"]
     def ready(self):
         ev = self.events()
@@ -63,8 +76,12 @@ class Chat:
         self.write("message", n=n, speaker="AB"[(n - 1) % 2], file=name, tool_calls=0, **fx); return fx
     def stop(self, reason): self.ready(); self.write("stop", reason=reason)
     def verify(self):
+        try: return self.faults()
+        except (ValueError, KeyError, TypeError, IndexError, AttributeError, OSError) as e: return [f"the log can't be read: {type(e).__name__} {e}"]
+    def faults(self):
         bad, ls = [], self.lines(); ev = [json.loads(x) for x in ls]
         if not ev or ev[0]["event"] != "open": return ["no opening line"]
+        if ev[0]["protocol"] != PROTOCOL or ev[0]["ai"] not in AIS or not ev[0]["run"]: bad.append("line 1: wrong protocol, AI or run number")
         for i, e in enumerate(ev):
             if e["prev"] != (sha(ls[i - 1]) if i else ""): bad.append(f"line {i + 1}: the chain is broken")
             if i and ev[i - 1]["event"] == "stop": bad.append(f"line {i + 1}: written after the stop")
@@ -72,9 +89,21 @@ class Chat:
                 f = self.d / e["file"]
                 if not f.exists() or sha(f.read_bytes()) != e["sha256"]: bad.append(f"{e['file']}: differs from the log"); continue
                 if e["event"] == "message" and any(e[k] != v for k, v in facts(f.read_bytes()).items()): bad.append(f"{e['file']}: a count differs")
+        done, asked = 0, False                                          # the order: prompt n, then message n, then prompt n + 1
+        for i, e in enumerate(ev[1:], 2):
+            if e["event"] == "prompt":
+                if e["n"] != done + 1 or done >= LAST: bad.append(f"line {i}: a prompt out of turn")
+                asked = True
+            elif e["event"] == "message":
+                done += 1
+                if e["n"] != done or done > LAST or not asked: bad.append(f"line {i}: a message out of turn")
+                if e["speaker"] != "AB"[(done - 1) % 2]: bad.append(f"line {i}: the wrong speaker")
+                if e["file"] != f"raw/{done:03}.bin": bad.append(f"line {i}: the wrong file")
+                if e["tool_calls"] != 0: bad.append(f"line {i}: a message with a tool call")
+                asked = False
+            elif e["event"] != "stop": bad.append(f"line {i}: unknown entry")
         if bad: return bad
-        msgs = [e for e in ev if e["event"] == "message"]; t = self.texts()
-        if [e["n"] for e in msgs] != list(range(1, len(msgs) + 1)) or len(msgs) > LAST: bad.append("the message numbers are wrong")
+        t = self.texts()
         for e in ev:
             if e["event"] == "prompt":
                 f = self.d / "prompts" / f"{e['n']:03}.txt"
@@ -82,8 +111,10 @@ class Chat:
         listed = {e["file"] for e in ev if "file" in e}
         return bad + [f"raw/{f.name}: not in the log" for f in sorted((self.d / "raw").iterdir()) if f"raw/{f.name}" not in listed]
     def export(self):
+        bad = self.verify()
+        if bad: raise Refused(f"{self.d}: not exported, verify found: " + "; ".join(bad))
         ev = self.events(); m = [e for e in ev if e["event"] == "message"]
-        return {"protocol": PROTOCOL, "ai": ev[0]["ai"], "model": ev[0]["model"], "stopped": next((e["reason"] for e in ev if e["event"] == "stop"), None),
+        return {"protocol": PROTOCOL, "run": ev[0]["run"], "log_end_sha256": sha(self.lines()[-1]), "ai": ev[0]["ai"], "model": ev[0]["model"], "stopped": next((e["reason"] for e in ev if e["event"] == "stop"), None),
                 "messages": [{"n": e["n"], "speaker": e["speaker"], "text": t, **{k: e[k] for k in ("words", "over_limit", "empty", "looks_like_a_turn", "sha256")}} for e, t in zip(m, self.texts())]}
 
 def main(a=None):
@@ -99,7 +130,7 @@ def main(a=None):
         elif a.what == "stop": c.stop(a.reason)
         elif a.what == "export": print(json.dumps(c.export(), indent=1, ensure_ascii=False))
         else:
-            bad = c.verify(); print("\n".join(bad) or "VERIFIED: every digest, prompt and count agrees"); return 1 if bad else 0
+            bad = c.verify(); print("\n".join(bad) or f"VERIFIED: every digest, prompt and count agrees. SHA-256 of the last log line: {sha(c.lines()[-1])}"); return 1 if bad else 0
     except Refused as e: print("REFUSED:", e, file=sys.stderr); return 3
     return 0
 if __name__ == "__main__": sys.exit(main())

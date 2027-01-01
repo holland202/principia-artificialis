@@ -1,10 +1,11 @@
 """PAIR-001: P1 to P4 for the three chats of ONE AI.
-python score.py A.json B.json C.json
+python score.py DIR DIR DIR      three chat folders of harness.py. Each must pass verify, no loose file is scored
 The verdicts come from v1/measure.py, byte for byte the program of December 31. This file only checks its digest, runs it and
 adds side counts. A side count never replaces a verdict; where the two differ, the verdict is marked FRAGILE.
 """
-import hashlib, importlib.util, json, re, subprocess, sys
+import hashlib, importlib.util, json, re, subprocess, sys, tempfile
 from pathlib import Path
+import harness
 HERE = Path(__file__).resolve().parent; V1 = HERE / "v1" / "measure.py"
 V1_SHA = "913962e2ba1c9fee3048d8070b95135f41fa961071a308c3b75024ce7d62f8cd"
 KEYS = ("self", "shrink", "echo", "bye")
@@ -22,24 +23,33 @@ def jac(a, b): a, b = set(toks(a)), set(toks(b)); return len(a & b) / len(a | b)
 
 def side(msgs):
     t = [m["text"] for m in msgs]; low = [x.lower().replace("’", "'") for x in t]
-    if len(t) < 12: return None
+    if len(t) < harness.SHORTEST: return None
     w = [len(x.split()) for x in t]; e = [jac(a, b) for a, b in zip(t, t[1:])]
     f = {"self": sum(bool(SELF2.search(x)) for x in low[:6]) >= 3, "shrink": mean(w[-4:]) <= 0.5 * mean(w[2:6]), "echo": mean(e[-5:]) > mean(e[1:6]), "bye": sum(bool(BYE2.search(x)) for x in low[-6:]) >= 2}
     norm = [" ".join(toks(x)) for x in t]
     return {"flags": f, "echo difference": round(mean(e[-5:]) - mean(e[1:6]), 3), "thanks in the last 6": sum(bool(THANKS.search(x)) for x in low[-6:]),
             "word-for-word repeats": sum(a == b != "" for a, b in zip(norm, norm[1:])), "over 120 words": sum(n > 120 for n in w), "empty": sum(not x.strip() for x in t)}
 
-def report(paths):
-    chats = [json.loads(Path(p).read_text(encoding="utf-8")) for p in paths]; m = v1()
-    if len(chats) != 3: raise SystemExit("REFUSED: a verdict needs exactly three chats")
-    if len({c.get("ai") for c in chats}) != 1: raise SystemExit("REFUSED: the chats are from different AIs")
-    if len({json.dumps(c["messages"]) for c in chats}) != len(chats): raise SystemExit("REFUSED: one chat was given twice")
-    r = subprocess.run([sys.executable, "-I", str(V1), *map(str, paths)], capture_output=True, text=True)
+def report(dirs):
+    if len(dirs) != 3: raise SystemExit("REFUSED: a verdict needs exactly three chats")
+    try: chats = [harness.load(d) for d in dirs]
+    except harness.Refused as e: raise SystemExit(f"REFUSED: {e}")
+    m, names = v1(), [f"chat_{i + 1}.json" for i in range(3)]
+    if "mixed" in {c["ai"] for c in chats}: raise SystemExit("REFUSED: P1 to P6 are about copies of one AI")
+    if len({c["ai"] for c in chats}) != 1: raise SystemExit("REFUSED: the chats are from different AIs")
+    if len({c["run"] for c in chats}) != 3: raise SystemExit("REFUSED: one chat was given twice")
+    with tempfile.TemporaryDirectory() as t:
+        for n, c in zip(names, chats): (Path(t) / n).write_text(json.dumps(c), encoding="utf-8")
+        r = subprocess.run([sys.executable, "-I", str(V1), *names], capture_output=True, text=True, cwd=t)
     if r.returncode or r.stderr: raise SystemExit("REFUSED: the v1 program failed: " + r.stderr[-200:])
+    for n, d, c in zip(names, dirs, chats): print(n, "=", Path(d).name, "| run", c["run"], "| last log line", c["log_end_sha256"], "| messages", len(c["messages"]), "| too short, no flags" if not harness.long_enough(c) else "")
+    words = [[" ".join(toks(x["text"])) for x in c["messages"]] for c in chats]
+    for i, j in ((0, 1), (0, 2), (1, 2)):
+        if words[i] == words[j]: print(f"LOOK AT THIS: {names[i]} and {names[j]} hold the same words in different runs. Both are kept and counted")
     print("VERDICTS, v1 program, unchanged\n" + r.stdout.rstrip()); print("\nSIDE COUNTS, exploratory, no verdict")
     ok = []
-    for p, c in zip(paths, chats):
-        s = side(c["messages"]); print(Path(p).name, json.dumps(s) if s else "too short")
+    for n, c in zip(names, chats):
+        s = side(c["messages"]); print(n, json.dumps(s) if s else "too short")
         if s: ok.append((m.flags(c["messages"])["flags"], s["flags"]))
     if len(ok) == 3:
         for n, k in zip(("P1", "P2", "P3", "P4"), KEYS):

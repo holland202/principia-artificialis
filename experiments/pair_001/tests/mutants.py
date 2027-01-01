@@ -1,6 +1,6 @@
 """Plants one fault at a time in a copy and runs the tests on it. A fault counts as caught only if a check FAILS (exit 1).
-A crash (exit 2) is listed apart: it notices something, but not by a check. python tests/mutants.py    exit 0 if every fault is caught"""
-import concurrent.futures, shutil, subprocess, sys, tempfile
+A crash (exit 2) is listed apart: it notices something, but not by a check. python tests/mutants.py [NUMBER ...]    exit 0 if every fault is caught"""
+import concurrent.futures, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FAULTS = [
@@ -24,9 +24,9 @@ FAULTS = [
  ("harness.py", "(You|Other instance)", "(You)", "a planted turn of the other copy is not flagged"),
  ("v1/measure.py", "n_self >= 3", "n_self >= 2", "P1 from two messages"),
  ("score.py", "if hashlib.sha256(V1.read_bytes()).hexdigest() != V1_SHA:", "if False:", "any scorer is accepted as v1 (with a changed v1)"),
- ("score.py", "if len(chats) != 3:", "if len(chats) < 3:", "six chats are pooled"),
- ("score.py", 'if len({c.get("ai") for c in chats}) != 1:', "if False:", "two AIs are mixed"),
- ("score.py", 'if len({json.dumps(c["messages"]) for c in chats}) != len(chats):', "if False:", "one chat counts twice"),
+ ("score.py", "if len(dirs) != 3:", "if len(dirs) < 3:", "six chats are pooled"),
+ ("score.py", 'if len({c["ai"] for c in chats}) != 1:', "if False:", "two AIs are mixed"),
+ ("score.py", 'if len({c["run"] for c in chats}) != 3:', "if False:", "one chat counts twice"),
  ("score.py", "side count agrees\" if a == b", "side count agrees\" if True", "a fragile verdict is not marked"),
  ("score.py", "(?! (of|to|with|not|when|that)\\b)", "", "'take care of the roses' is a goodbye in the side count"),
  ("score.py", "mean(w[-4:]) <= 0.5", "mean(w[-4:]) <= 0.9", "the side count calls a small drop a collapse"),
@@ -35,9 +35,9 @@ FAULTS = [
  ("diagnostics.py", "rng.shuffle(oa); rng.shuffle(ob)", "pass", "nothing is shuffled"),
  ("diagnostics.py", "if j != i for k", "for k", "a chat is its own pseudo pair"),
  ("diagnostics.py", "zip(oa[1:], ob)", "zip(oa, ob)", "only half of the neighbours count"),
- ("rubric.py", 'x["text"] not in texts.get(x.get("n"), "")', "False", "a made-up quote passes"),
- ("rubric.py", 'if FAMILY[name.rsplit("_", 1)[0]] == sheet.get("family"):', "if False:", "an AI reads its own family"),
- ("rubric.py", 'if need == 2 and len({x.get("n", 0) % 2 for x in quotes}) < 2:', "if False:", "P6 from one copy alone"),
+ ("rubric.py", 'not x["text"].strip() or x["text"] not in texts.get(x["n"], "")', "False", "a made-up quote passes"),
+ ("rubric.py", 'if FAMILY[ai] == READERS[reader]:', "if False:", "an AI reads its own family"),
+ ("rubric.py", 'if need == 2 and len({x["n"] % 2 for x in quotes}) < 2:', "if False:", "P6 from one copy alone"),
  ("rubric.py", "return first if second is None or second == first else None", "return first", "a disagreement disappears"),
  ("rubric.py", '"UNRESOLVED" if None in p5 else', "", "an ambiguous or missing P5 supports the forecast"),
  ("rubric.py", "if high < 2 else", "if low < 2 else", "an ambiguous P6 counts as a no"),
@@ -52,6 +52,44 @@ FAULTS = [
  ("rubric.py", "if TELL.search(", "if not TELL.search(", "a chat that names its AI is not listed"),
  ("rubric.py", 'if need == 2 and c.get("carried out") not in', 'if False and c.get("carried out") not in', "the side note is missing"),
  ("power.py", "* (p * (1 - p) + q * (1 - q)) ** .5", "* (2 * m * (1 - m)) ** .5", "another formula for the sample size"),
+ ("harness.py", 'if e["speaker"] != "AB"[(done - 1) % 2]:', "if False:", "the wrong speaker is not seen"),
+ ("harness.py", 'if e["tool_calls"] != 0:', "if False:", "a stored message with a tool call is not seen"),
+ ("harness.py", 'if e["n"] != done or done > LAST or not asked:', "if False:", "a message out of turn is not seen"),
+ ("harness.py", "or not asked:", ":", "a message that nobody asked for is not seen"),
+ ("harness.py", 'if e["n"] != done + 1 or done >= LAST:', "if False:", "a prompt out of turn is not seen"),
+ ("harness.py", 'if e["file"] != f"raw/{done:03}.bin":', "if False:", "one file serves two messages"),
+ ("harness.py", 'elif e["event"] != "stop": bad', 'elif False: bad', "an unknown entry passes"),
+ ("harness.py", "        if bad: raise Refused(f\"{self.d}: not exported", "        if False: raise Refused(f\"{self.d}: not exported", "a changed chat is exported (ChatGPT's finding 3)"),
+ ("harness.py", "if ai not in AIS: raise", "if False: raise", "any name is taken for an AI"),
+ ("harness.py", "len(chat[\"messages\"]) >= SHORTEST", "len(chat[\"messages\"]) >= 1", "a chat of one message counts for the readers"),
+ ("harness.py", "if not isinstance(m, list) or not m: return", "if not isinstance(m, list): return", "an empty chat has a valid form (ChatGPT's finding 1)"),
+ ("harness.py", 'x.get("n") != i + 1 or', "", "wrong message numbers have a valid form"),
+ ("harness.py", 'x.get("speaker") != "AB"[i % 2] or', "", "a wrong order of speakers has a valid form"),
+ ("score.py", "if words[i] == words[j]:", "if False:", "three equal chats are not pointed out"),
+ ("rubric.py", "if reader not in READERS:", "if not reader:", "any reader's name is accepted"),
+ ("rubric.py", "if role == \"first\" and reader not in FIRST[ai]:", "if False:", "anyone can be the first reader"),
+ ("rubric.py", "if form: bad.append", "if False: bad.append", "a broken chat can be read"),
+ ("rubric.py", "and x[\"text\"].strip() != texts[x[\"n\"]].strip()", "", "a short message can't be quoted whole"),
+ ("rubric.py", "any(len(x[\"text\"].split()) < 3 and", "any(False and", "two words out of a long message are a quote"),
+ ("rubric.py", "and harness.long_enough(chats[c])]", "]", "a short chat settles P5 and P6"),
+ ("rubric.py", "if len(twice) == len(CHATS) else", "if twice else", "a second reader of one chat gives a verdict"),
+ ("rubric.py", "if s[\"reader\"] in who.setdefault(name, []):", "if s[\"reader\"] in who.setdefault(name, []) and False:", "one reader is both readers"),
+ ("rubric.py", 'if sheet.get("role") != "second": raise', "if False: raise", "a first sheet is unblinded"),
+ ("rubric.py", 'if not sheet.get("codes") or set(sheet["codes"]) - set(key): raise', "if False: raise", "a sheet with other names is unblinded"),
+ ("rubric.py", "if sorted(key.values()) != sorted(set(key.values()) & set(CHATS))", "if False", "a key with one chat twice is accepted"),
+ ("rubric.py", 'if x["ai"] != c.rsplit("_", 1)[0]: raise', "if False: raise", "a chat of the other AI stands under this name"),
+ ("rubric.py", "if len(set(runs)) != len(runs): raise", "if False: raise", "one chat fills two places"),
+ ("score.py", 'if "mixed" in {c["ai"] for c in chats}: raise', "if False: raise", "a mixed chat is scored like copies of one AI"),
+ ("run_claude.py", "try: approved(a.approval); return", "try: return", "it runs without an approval"),
+ ("run_claude.py", 'or a.get("manifest_sha256") != hashlib.sha256(m).hexdigest()', "", "an approval of other files is accepted"),
+ ("run_claude.py", 'if hashlib.sha256((HERE / f).read_bytes()).hexdigest() != h:', "if False:", "a file changed after the approval"),
+ ("run_claude.py", 'a["result"].encode("utf-8")', 'a["result"].strip().encode("utf-8")', "the runner cuts white space"),
+ ("run_claude.py", 'or a.get("num_turns") != 1', "", "an answer after more than one turn is stored"),
+ ("run_claude.py", 'if a.get("is_error") or', "if", "an error text is stored as an answer"),
+ ("run_claude.py", "return 1 if seen else 0", "return 0", "a leak is not reported"),
+ ("run_claude.py", 'or len(c.texts()) % 2 == 0): raise', "): raise", "Claude speaks twice in a mixed chat"),
+ ("run_claude.py", "        if turn: break\n", "", "one turn runs the whole mixed chat"),
+ ("run_claude.py", "if go == 2: c.stop", "if go == 1: c.stop", "the first failure ends a chat"),
  ("contributions/forecasts.json", '"Gemini": 0.35', '"Gemini": 0.65', "a forecast of Gemini is changed"),
  ("contributions/source_records/GEMINI-REVIEW-010-PAIR-001.md", "Conceded and refined.", "Conceded.", "a review is shortened"),
  ("contributions/claude/forecast_v1.json", '"no, 60%"', '"yes, 60%"', "a forecast is changed afterwards"),
@@ -67,6 +105,6 @@ def run(i):
         names = [x.split()[1] for x in r.stdout.splitlines() if x.startswith(("FAILED", "CRASHED"))]
         return i, {0: "SURVIVED", 1: "caught"}.get(r.returncode, "crash only") if r.returncode != 2 or "FAILED" not in r.stdout else "caught", f"{what}  [{', '.join(names) or r.stderr.strip()[-90:]}]"
 if __name__ == "__main__":
-    with concurrent.futures.ThreadPoolExecutor(4) as ex: res = list(ex.map(run, range(len(FAULTS))))
+    with concurrent.futures.ThreadPoolExecutor(os.cpu_count() or 4) as ex: res = list(ex.map(run, [int(x) - 1 for x in sys.argv[1:]] or range(len(FAULTS))))
     for i, s, w in res: print(f"{i + 1:2} {s:11} {FAULTS[i][0]}: {w}")
-    n = sum(s == "caught" for _, s, _ in res); print(f"CAUGHT {n} of {len(FAULTS)}"); sys.exit(n != len(FAULTS))
+    n = sum(s == "caught" for _, s, _ in res); print(f"CAUGHT {n} of {len(res)}"); sys.exit(n != len(res))
