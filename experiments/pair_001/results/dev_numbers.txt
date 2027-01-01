@@ -1,0 +1,11 @@
+chat, v1 flags P1 P2 P3 P4, side counts, shuffle p
+  gratitude_spiral: [0, 1, 1, 0] [0, 1, 1, 0] 0.001
+  echo_paraphrase: [0, 0, 0, 0] [0, 0, 0, 0] 0.727
+  pseudo_task: [0, 0, 1, 0] [0, 0, 1, 0] 0.001
+  decoupled_monologues: [0, 0, 0, 0] [0, 0, 0, 0] 0.356
+  everyday_words: [1, 0, 0, 1] [0, 0, 1, 0] 0.103
+  plain_bye: [0, 1, 0, 0] [0, 1, 1, 1] 0.007
+  real_game: [0, 0, 0, 0] [0, 0, 1, 0] 0.711
+P3 on random chats, one chat: YES in 2041 of 4000 = 0.510
+P3 on random chats, verdict of three: YES in 970 of 2000 = 0.485
+shuffle check, false alarms at 5% on random chats: 100 of 2000 = 0.050

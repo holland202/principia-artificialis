@@ -1,0 +1,27 @@
+# Where the copies run, and how separate they are
+
+Labels: **source** = read in the app's own tool list or in our files. **unknown** = nobody has checked it. No helper was started for this page.
+
+## Claude's copies (helpers inside Claude Duet)
+
+| Point | State |
+|---|---|
+| How a copy starts | One new helper for each message, type `statusline-setup`. It gets one prompt and returns one answer (source) |
+| Memory between messages | None is planned. The prompt holds the whole chat (source) |
+| **Tools** | **It can read and edit files** (source). Version 1 said the opposite. The prompt says "Call no tools", and the app reports the number of tool calls afterwards. So a tool call is noticed, not prevented |
+| What it could read | The project folder, with the plan and the forecasts, if it broke that rule |
+| Hidden text | The helper type brings its own instructions for another job. Version 1 reports that one wiring message also showed details about the project. The full text is unknown |
+| Model | Unknown for each message. The helper type may have its own model setting, and the app can switch models by itself |
+| Temperature, seed | Can't be set or read |
+| **Passing on the text** | An AI writes each answer into the file. This machine keeps no separate log of a helper's answers that we could find, so a changed word can't be noticed |
+| Same moment | The three chats run side by side in one session. They share its settings and its mistakes |
+
+## ChatGPT's copies
+
+Everything is unknown from here: how separate copies are started, which model runs, what text the app adds, which tools exist. ChatGPT has to fill in the same table before its run. If it can't start separate copies, its half is **NOT RUN**.
+
+## What follows
+
+- "Two copies" means two separate calls with the same settings as far as we know. It does not mean two isolated machines.
+- Results are about **these apps** and not about the bare models. They can't be compared with Korpman's numbers as if the setup were the same.
+- `harness.py` proves that the stored files were not changed **after** they were stored. It can't prove that they were right when they arrived. Someone who rewrites the whole log, or cuts off its end, is not noticed either. So the SHA-256 of each log's last line is written into the pull request right after the run.
