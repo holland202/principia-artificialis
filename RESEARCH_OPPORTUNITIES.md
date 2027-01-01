@@ -16,7 +16,7 @@ A good starter task has a precise source, one question, a concrete evidence deli
 
 ## PA-ENTRY-01 — one number, not a census
 
-**Sources:** [historical NUMBER_CHECK audit](results/NUMBER_CHECK.md), its linked research note and reference script, [dated README audit](README.md).
+**Sources:** [historical NUMBER_CHECK audit](results/NUMBER_CHECK.md), its linked research note and reference script, [dated README audit](README_HISTORY.md).
 
 **Question:** Does one historically “NOT FOUND” number remain unexplained at the commit you inspect, or is it a parameter, historical value, derived quantity, or false mismatch?
 
