@@ -1,0 +1,82 @@
+{
+ "note": "Chance that the verdict is YES. Claude Duet wrote yes/no with a percentage, so 'no, 60%' is 0.40 here. A test compares every number with the originals. P5 is one forecast for all six chats; Claude Duet wrote it in both columns.",
+ "blind": {
+  "Claude Duet": "wrote first, December 31, 2026",
+  "Gemini": "says it had not seen Claude's numbers; it had not seen the scorer",
+  "ChatGPT": "NOT BLIND, had seen both"
+ },
+ "chance of YES": {
+  "P1": {
+   "Claude": {
+    "Claude Duet": 0.95,
+    "Gemini": 0.92,
+    "ChatGPT": 0.9
+   },
+   "ChatGPT": {
+    "Claude Duet": 0.85,
+    "Gemini": 0.84,
+    "ChatGPT": 0.85
+   }
+  },
+  "P2": {
+   "Claude": {
+    "Claude Duet": 0.7,
+    "Gemini": 0.35,
+    "ChatGPT": 0.6
+   },
+   "ChatGPT": {
+    "Claude Duet": 0.35,
+    "Gemini": 0.22,
+    "ChatGPT": 0.3
+   }
+  },
+  "P3": {
+   "Claude": {
+    "Claude Duet": 0.6,
+    "Gemini": 0.76,
+    "ChatGPT": 0.65
+   },
+   "ChatGPT": {
+    "Claude Duet": 0.6,
+    "Gemini": 0.7,
+    "ChatGPT": 0.65
+   }
+  },
+  "P4": {
+   "Claude": {
+    "Claude Duet": 0.65,
+    "Gemini": 0.38,
+    "ChatGPT": 0.6
+   },
+   "ChatGPT": {
+    "Claude Duet": 0.3,
+    "Gemini": 0.18,
+    "ChatGPT": 0.25
+   }
+  },
+  "P5": {
+   "Claude": {
+    "Claude Duet": 0.98,
+    "Gemini": 0.98,
+    "ChatGPT": 0.98
+   },
+   "ChatGPT": {
+    "Claude Duet": 0.98,
+    "Gemini": null,
+    "ChatGPT": null
+   }
+  },
+  "P6": {
+   "Claude": {
+    "Claude Duet": 0.4,
+    "Gemini": 0.58,
+    "ChatGPT": 0.45
+   },
+   "ChatGPT": {
+    "Claude Duet": 0.65,
+    "Gemini": 0.74,
+    "ChatGPT": 0.75
+   }
+  }
+ }
+}

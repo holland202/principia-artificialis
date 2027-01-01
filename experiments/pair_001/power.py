@@ -15,6 +15,9 @@ def fisher(a, b, n):
     t = a + b; w = [comb(n, i) * comb(n, t - i) if 0 <= t - i <= n else 0 for i in range(n + 1)]; return sum(x for x in w if x <= w[a]) / comb(2 * n, t)
 def power(n, p, q, a=0.05): return sum(pmf(i, n, p) * pmf(j, n, q) for i in range(n + 1) for j in range(n + 1) if fisher(i, j, n) <= a)
 def needed(p, q, goal=0.8, top=120): return next((n for n in range(3, top) if power(n, p, q) >= goal), None)
+def normal(p, q):
+    """The simple formula with z = 1.96 and 0.8416, no correction"""
+    m = (p + q) / 2; return (1.959964 * (2 * m * (1 - m)) ** .5 + .841621 * (p * (1 - p) + q * (1 - q)) ** .5) ** 2 / (p - q) ** 2
 def main():
     print("One chat says YES with chance p. Chance of the verdict YES (2 of 3):")
     for p in (.1, .2, .3, .5, .7, .8, .9): print(f"  p = {p:.1f}: {yes(p):.3f}")
@@ -24,6 +27,8 @@ def main():
     print(f"Claude against ChatGPT, 3 of 3 against 0 of 3: two-sided Fisher p = {fisher(3, 0, 3):.3f}, so the power at 5% is {power(3, 1, 0):.3f} for any difference")
     print("Chats per AI for 80% power, two-sided 5%, Fisher:")
     for p, q in ((.9, .1), (.8, .2), (.7, .3), (.65, .35)): print(f"  {p} against {q}: {needed(p, q)}")
+    print("Gemini's claims (review 010, answer to G4), Fisher at 5% two-sided:")
+    for p, q, ns in ((.8, .2, range(11, 16)), (.75, .35, (23, 24, 25, needed(.75, .35)))): print(f"  {p} against {q}: " + ", ".join(f"n = {n}: power {power(n, p, q):.3f}" for n in ns) + f"; simple normal formula: {normal(p, q):.1f}")
     r = 13 / 10273; print(f"Harm in 13 of 10,273 chats (Korpman): chance of at least one in six = {1 - (1 - r) ** 6:.4f}. Six clean chats still allow a rate up to {1 - .05 ** (1 / 6):.3f} (one-sided 95%)")
     print("P3 by luck: if start and end are alike, one chat says YES in about half the cases, so the verdict is YES in", f"{yes(.5):.3f}", "of the cases")
 if __name__ == "__main__": main()

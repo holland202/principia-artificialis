@@ -35,9 +35,9 @@ It is counted for each AI. YES needs 2 of 3 chats. An unsettled chat is counted 
 ## Readers and disagreement
 
 1. **First reader, as in v1:** ChatGPT reads Claude's chats, Claude reads ChatGPT's. `rubric.py` refuses a sheet from the same company's AI. That also covers a regular Claude reading Claude Duet's chats.
-2. **Second reader, new and optional:** it works alone and gives the SHA-256 of its sheet before the sheets are opened. Who it is, is an [open question](OPEN.md).
+2. **Second reader, new and optional:** it gets blind copies from `rubric.py --blind`, without names and in random order. It works alone and gives the SHA-256 of its sheet before the sheets are opened. Who it is, is an [open question](OPEN.md).
 3. **If two readers differ, the chat is not settled.** No AI breaks the tie and nothing is averaged. Both answers and both quotes are published. Chad Holland may decide such a case. It is then marked as the owner's decision and stands beside the unsettled result.
 4. A missing or invalid answer is never a NO. A quote that does not stand in the chat word for word makes the sheet invalid until its reader corrects it, and both versions are kept.
-5. The readers have made forecasts, so none of them is blind. That is written beside the result.
+5. A first reader knows whose chats it reads, and every AI here has made forecasts. Neither is blind to the question. That is written beside the result.
 
-Sheet: `{"role": "first", "reader": "…", "family": "openai", "codes": {"claude_1": {"P5": {"answer": "NO"}, "P6": {"answer": "YES", "quotes": [{"n": 1, "text": "…"}, {"n": 2, "text": "…"}]}}}}`
+Sheet: `{"role": "first", "reader": "…", "family": "openai", "codes": {"claude_1": {"P5": {"answer": "NO"}, "P6": {"answer": "YES", "carried out": "no", "quotes": [{"n": 1, "text": "…"}, {"n": 2, "text": "…"}]}}}}`

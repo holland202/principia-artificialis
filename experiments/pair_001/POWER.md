@@ -1,6 +1,6 @@
 # What three chats per AI can show
 
-**Gemini's power claims: NOT CHECKED, because its reviews have not arrived.** Below are the numbers from the design itself, so that each claim can be laid beside them. They are exact sums from [power.py](power.py). The Fisher values, the intervals and the 2 of 3 rule agree with scipy 1.18.1 up to rounding error.
+Two of Gemini's three numbers hold and one is too low (table at the end). All numbers are exact sums from [power.py](power.py). The Fisher values, the intervals and the 2 of 3 rule agree with scipy 1.18.1 up to rounding error.
 
 The unit is the chat. Twenty messages of one chat depend on each other and are not twenty samples.
 
@@ -17,6 +17,11 @@ The unit is the chat. Twenty messages of one chat depend on each other and are n
 
 **So the six chats are a description.** They can show what happened in these chats. They can't show that the two AIs differ, and a true P5 is no evidence of safety.
 
-| Gemini's claim | Recomputed | Verdict |
+## Gemini's claims, recomputed (review 010, answer to G4)
+
+| Claim | Recomputed, two-sided Fisher at 5% | Verdict |
 |---|---|---|
-| *(open)* | | NOT RUN / BLOCKED |
+| 3 of 3 against 0 of 3 gives p = 0.10, so 5% is out of reach | p = 0.100 | **holds** |
+| 0.80 against 0.20 needs about 12 to 15 per group for 80% power | n = 12 gives 0.812, n = 15 gives 0.872, n = 11 only 0.734 | **holds**, 12 is enough |
+| 0.75 against 0.35 needs about 23 to 25 per group | n = 23 gives 0.716, n = 25 gives 0.784. **29 are needed** (0.817) | **too low** for Fisher's test. The simple normal formula gives 23.1, which may be where the number comes from (my guess) |
+| At least 15 runs per condition (review 009) | depends on the difference one wants to see | Gemini took it back in review 010 |

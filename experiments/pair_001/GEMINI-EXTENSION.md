@@ -10,4 +10,6 @@ If Chad Holland wants it, it becomes its own study with its own number, after PA
 - a way to hand over the raw text, because Gemini can't post to this repository. Whoever passes it on is named;
 - readers for P5 and P6 from another company.
 
+Forecasts for it exist already, by Gemini and ChatGPT, in [the source records](contributions/source_records/). They stay there unchanged.
+
 Three more chats don't help the comparison: no result of three against three reaches 5% ([POWER.md](POWER.md)).

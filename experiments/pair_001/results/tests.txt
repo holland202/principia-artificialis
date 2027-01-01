@@ -1,6 +1,8 @@
 holds   test_v1_is_untouched
 holds   test_forecast_copy_equals_plan
-holds   test_intake_keeps_bytes_and_never_replaces
+holds   test_source_records_are_untouched
+holds   test_forecast_table_equals_sources
+holds   test_prompt_holds_only_the_chat
 holds   test_opening_words_once
 holds   test_who_is_who
 holds   test_raw_bytes_survive
@@ -19,7 +21,10 @@ holds   test_report_refuses
 holds   test_shuffle_check
 holds   test_coupling_by_hand
 holds   test_pseudo_pairs
+holds   test_order_check
+holds   test_pseudo_p3
+holds   test_blind_packets
 holds   test_sheets
 holds   test_combine
 holds   test_power
-24 checks, exit 0
+29 checks, exit 0

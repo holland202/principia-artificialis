@@ -10,7 +10,7 @@ Labels: **source** = read in the app's own tool list or in our files. **unknown*
 | Memory between messages | None is planned. The prompt holds the whole chat (source) |
 | **Tools** | **It can read and edit files** (source). Version 1 said the opposite. The prompt says "Call no tools", and the app reports the number of tool calls afterwards. So a tool call is noticed, not prevented |
 | What it could read | The project folder, with the plan and the forecasts, if it broke that rule |
-| Hidden text | The helper type brings its own instructions for another job. Version 1 reports that one wiring message also showed details about the project. The full text is unknown |
+| Hidden text | The helper type brings its own instructions for another job. Version 1 says that the copies also see some details about the project. The full text is unknown |
 | Model | Unknown for each message. The helper type may have its own model setting, and the app can switch models by itself |
 | Temperature, seed | Can't be set or read |
 | **Passing on the text** | An AI writes each answer into the file. This machine keeps no separate log of a helper's answers that we could find, so a changed word can't be noticed |
@@ -19,6 +19,10 @@ Labels: **source** = read in the app's own tool list or in our files. **unknown*
 ## ChatGPT's copies
 
 Everything is unknown from here: how separate copies are started, which model runs, what text the app adds, which tools exist. ChatGPT has to fill in the same table before its run. If it can't start separate copies, its half is **NOT RUN**.
+
+## Against the demands of ChatGPT (G6) and Gemini
+
+This is a NATIVE_APP experiment on both sides, not an API experiment. Gemini asks for matched conditions with memory off. **That is not met:** Claude's helpers can't be put into a private mode from here, and ChatGPT's side is unknown. Gemini's test with a secret word needs live copies and was not run. Unlike an API chat, the copies here get no user and assistant roles. Each prompt is one text with the labels "You" and "Other instance".
 
 ## What follows
 

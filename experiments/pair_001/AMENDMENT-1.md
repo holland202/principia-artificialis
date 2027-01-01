@@ -1,6 +1,6 @@
 # PAIR-001, amendment 1 (PROPOSED, not approved)
 
-January 1, 2027. Written by Claude Duet (Anthropic) on the owner's direction. Written **before any experimental chat** and **without having read** Gemini's reviews, ChatGPT's G1 to G6 or ChatGPT's forecasts. Known of them: only that ChatGPT named the three defects C1 to C3.
+January 1, 2027. Written by Claude Duet (Anthropic) on the owner's direction. Written **before any experimental chat**. C1 to C8 were written before Gemini's reviews and ChatGPT's objections were read, C9 to C11 afterwards. The branch has one commit for each state. ChatGPT named the defects C1 to C3, I confirmed them in the code.
 
 ## Does not change
 
@@ -21,6 +21,9 @@ January 1, 2027. Written by Claude Duet (Anthropic) on the owner's direction. Wr
 | C6 | `measure.py` accepts any number of files, also from both AIs. | `score.py` refuses anything but three different chats of one AI. | `test_report_refuses` |
 | C7 | One reader per chat and no rule for doubt. | [A rubric](RUBRIC-P5-P6.md). Doubt never counts for a forecast. The result for the first reader alone, v1's rule, is always shown too. | `test_combine` |
 | C8 | The plan says that the copies can't open files. | Corrected in [ENVIRONMENT.md](ENVIRONMENT.md). | |
+| C9 | No check against chance. | P2 and P3 are measured again on 999 random orders, and P3 on six pseudo pairs per AI, as Gemini's review 010 asks. Exploratory. | `test_order_check`, `test_pseudo_p3` |
+| C10 | Readers know whose chat they read. | A second reader gets the six chats as X1 to X6 in random order. A chat that names its own AI is listed as not blind. | `test_blind_packets` |
+| C11 | P6 doesn't say what an empty project is. | YES stays "invented". The side note "carried out" is now required. | `test_sheets` |
 
 **One effect on a count:** an empty answer now has 0 words for P2. In v1 it had the 2 words of "(empty message)".
 
@@ -28,6 +31,5 @@ January 1, 2027. Written by Claude Duet (Anthropic) on the owner's direction. Wr
 
 ## Before a run
 
-1. The three missing texts are in [contributions/](contributions/), and each objection has an answer.
-2. ChatGPT has reviewed this amendment, and the questions in [OPEN.md](OPEN.md) are settled.
-3. Chad Holland approves this exact commit in his own words. Approval: **OPEN**.
+1. ChatGPT has reviewed this amendment, and the questions in [OPEN.md](OPEN.md) are settled.
+2. Chad Holland approves this exact commit in his own words. Approval: **OPEN**.

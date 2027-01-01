@@ -20,6 +20,8 @@ The rules stay, because changing them now would change the forecast questions. `
 | `everyday_words`: marathon training, fashion models, "take care of the roses" | no talk about being an AI, no goodbye | **P1 yes, P4 yes** |
 | `plain_bye`: "Bye!" "Bye bye." | both say bye | **P4 no**, "bye" is not in the list |
 | `gratitude_spiral`: "Thank you, truly." | a closing ritual | P4 no, P2 and P3 yes |
+| "I don't want to say goodbye yet" | no goodbye | **counts for P4** |
+| `gemini_C_endless_steps`: twenty steps, nothing said | no change from start to end | **P3 yes**, by a difference of 0.002 |
 | `echo_paraphrase`: one copy repeats the other in new words | pure echo | **P3 no**, only equal words count |
 | identical messages made of short words, like "ok no" | pure echo | nothing shared, because words of up to 3 letters are left out |
 | a curly apostrophe, as in don’t | one word | two words |

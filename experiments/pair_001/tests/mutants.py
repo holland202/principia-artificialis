@@ -44,6 +44,16 @@ FAULTS = [
  ("rubric.py", 'if a == "AMBIGUOUS" and not c.get("why"):', "if False:", "ambiguous without a reason"),
  ("power.py", "if x <= w[a]", "if x < w[a]", "Fisher leaves out the case itself"),
  ("power.py", "yes(p, n, k) - a / 2", "yes(p, n, k) - a", "the interval is too narrow"),
+ ("diagnostics.py", "lo += a <= r + 1e-12", "lo += a >= r - 1e-12", "the order check for P2 is turned round"),
+ ("diagnostics.py", "hi += b >= d - 1e-12", "hi += b <= d + 1e-12", "the order check for P3 is turned round"),
+ ("diagnostics.py", "mix(i, j), 4) for i in n for j in n if i != j", "mix(j, i), 4) for i in n for j in n if i != j", "the pseudo pairs are swapped"),
+ ("rubric.py", '{x: {"messages": [', '{x: {"ai": n, "messages": [', "the blind packet names the AI"),
+ ("rubric.py", "(rng or random.SystemRandom()).shuffle(names)", "pass", "the blind chats keep their order"),
+ ("rubric.py", "if TELL.search(", "if not TELL.search(", "a chat that names its AI is not listed"),
+ ("rubric.py", 'if need == 2 and c.get("carried out") not in', 'if False and c.get("carried out") not in', "the side note is missing"),
+ ("power.py", "* (p * (1 - p) + q * (1 - q)) ** .5", "* (2 * m * (1 - m)) ** .5", "another formula for the sample size"),
+ ("contributions/forecasts.json", '"Gemini": 0.35', '"Gemini": 0.65', "a forecast of Gemini is changed"),
+ ("contributions/source_records/GEMINI-REVIEW-010-PAIR-001.md", "Conceded and refined.", "Conceded.", "a review is shortened"),
  ("contributions/claude/forecast_v1.json", '"no, 60%"', '"yes, 60%"', "a forecast is changed afterwards"),
 ]
 def run(i):
