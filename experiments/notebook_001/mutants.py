@@ -9,6 +9,7 @@ M = [("notebook_001.py", a, b) for a, b in [
     ('s["worlds"] == s["flat_worlds"] == WORLDS', 's["worlds"] == WORLDS'), ('-(score + lots)', '(score + lots)'), ('if how == "score" else lots', 'if how else lots'), ('where(more > 0, sign', 'where(more < 0, sign'), ('more = h1 * n0 - h0 * n1', 'more = h1 - h0'), ('& (more != 0)', ''),
     ('np.log2(h1 / n1) - np.log2(h0 / n0)', 'np.log2(h0 / n0) - np.log2(h1 / n1)'), ('<= which[:, None]', '< which[:, None]'), ('some = lines.sum(1) > 0', 'some = lines.sum(1) >= 0'), ('return add(np.where((what > 0)', 'return add(np.where((what > 1)'), ('LOOKS - 1, axis=1)[:, :LOOKS]].sum()', 'LOOKS, axis=1)[:, :LOOKS + 1]].sum()'),
     ('"lot" if sabotage else how', 'how'), ('maps(rng(*key, 3), EXAM', 'maps(rng(*key, 2), EXAM')]] + [("world.py", a, b) for a, b in [('argpartition(-(s', 'argpartition((s'), ('[:, :LOOKS]', '[:, 1:LOOKS + 1]')]]
+if subprocess.run([sys.executable, str(HERE / "notebook_001.py"), "--selftest"], capture_output=True).returncode: sys.exit("the program without a mistake fails its selftest, so this test would show nothing")
 left = []
 for f, a, b in M:
     src = (HERE / f).read_text()

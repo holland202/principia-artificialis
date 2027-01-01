@@ -1,0 +1,3 @@
+32 of 32 planted mistakes noticed
+
+VOID: the program itself failed its selftest in this round, so every mistake counted as noticed.
