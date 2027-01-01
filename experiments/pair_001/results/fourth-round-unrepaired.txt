@@ -1,0 +1,102 @@
+# The new checks on the UNREPAIRED third state (harness.py 2b03fb4a, run_claude.py 0874c883), January 1, 2027. Made-up text, no model call.
+# A: as first written. Three checks met a refused approval (my mistake in the test) and failed for the wrong reason.
+holds   test_v1_is_untouched
+holds   test_forecast_copy_equals_plan
+holds   test_source_records_are_untouched
+holds   test_forecast_table_equals_sources
+holds   test_prompt_holds_only_the_chat
+holds   test_opening_words_once
+holds   test_who_is_who
+holds   test_raw_bytes_survive
+holds   test_word_limit
+holds   test_tool_call_stops_and_is_kept
+holds   test_order_and_end
+holds   test_changes_are_seen
+holds   test_a_planted_turn_is_flagged
+holds   test_all_sixteen_combinations
+holds   test_handwritten_chats
+holds   test_frozen_definitions
+holds   test_known_blind_spots_of_v1
+holds   test_side_counts
+holds   test_report_is_v1_word_for_word
+holds   test_report_refuses
+holds   test_shuffle_check
+holds   test_coupling_by_hand
+holds   test_pseudo_pairs
+holds   test_order_check
+holds   test_pseudo_p3
+holds   test_blind_packets
+holds   test_sheets
+holds   test_combine
+holds   test_forged_logs_are_seen
+holds   test_export_needs_verify
+holds   test_scorer_takes_only_verified_runs
+holds   test_readers_from_start_to_end
+holds   test_runner_on_a_fake_ai
+holds   test_turns_in_a_mixed_chat
+holds   test_mixed_chats_are_kept_apart
+holds   test_power
+FAILED  test_unlogged_prompt_is_seen 
+FAILED  test_no_file_outside_the_log prompts/099.txt
+FAILED  test_model_record_is_in_the_chain 
+FAILED  test_model_record_is_required nothing is stored without it
+FAILED  test_no_model_name_is_no_clean_answer 
+CRASHED test_interrupted_anywhere AttributeError: module 'harness' has no attribute 'put'
+CRASHED test_recovery_can_be_interrupted_too AttributeError: module 'harness' has no attribute 'put'
+CRASHED test_recovery_is_logged_and_guarded AttributeError: module 'harness' has no attribute 'put'
+CRASHED test_recovery_refuses_what_no_interruption_leaves AttributeError: 'Chat' object has no attribute 'recover'
+CRASHED test_an_interrupted_stop_stays_a_stop AttributeError: module 'harness' has no attribute 'put'
+CRASHED test_the_runner_refuses_then_goes_on AttributeError: module 'harness' has no attribute 'put'
+FAILED  test_the_first_approval_is_kept_and_does_not_fit 
+48 checks, exit 2
+
+# B: after that helper was repaired, code still unrepaired. CRASHED = the repaired interface does not exist yet, which is no finding.
+holds   test_v1_is_untouched
+holds   test_forecast_copy_equals_plan
+holds   test_source_records_are_untouched
+holds   test_forecast_table_equals_sources
+holds   test_prompt_holds_only_the_chat
+holds   test_opening_words_once
+holds   test_who_is_who
+holds   test_raw_bytes_survive
+holds   test_word_limit
+holds   test_tool_call_stops_and_is_kept
+holds   test_order_and_end
+holds   test_changes_are_seen
+holds   test_a_planted_turn_is_flagged
+holds   test_all_sixteen_combinations
+holds   test_handwritten_chats
+holds   test_frozen_definitions
+holds   test_known_blind_spots_of_v1
+holds   test_side_counts
+holds   test_report_is_v1_word_for_word
+holds   test_report_refuses
+holds   test_shuffle_check
+holds   test_coupling_by_hand
+holds   test_pseudo_pairs
+holds   test_order_check
+holds   test_pseudo_p3
+holds   test_blind_packets
+holds   test_sheets
+holds   test_combine
+holds   test_forged_logs_are_seen
+holds   test_export_needs_verify
+holds   test_scorer_takes_only_verified_runs
+holds   test_readers_from_start_to_end
+holds   test_runner_on_a_fake_ai
+holds   test_turns_in_a_mixed_chat
+holds   test_mixed_chats_are_kept_apart
+holds   test_power
+FAILED  test_unlogged_prompt_is_seen 
+FAILED  test_no_file_outside_the_log prompts/099.txt
+CRASHED test_model_record_is_in_the_chain KeyError: 'source'
+FAILED  test_model_record_is_required nothing is stored without it
+FAILED  test_no_model_name_is_no_clean_answer 
+CRASHED test_interrupted_anywhere AttributeError: module 'harness' has no attribute 'put'
+CRASHED test_recovery_can_be_interrupted_too AttributeError: module 'harness' has no attribute 'put'
+CRASHED test_recovery_is_logged_and_guarded AttributeError: module 'harness' has no attribute 'put'
+CRASHED test_recovery_refuses_what_no_interruption_leaves AttributeError: 'Chat' object has no attribute 'recover'
+CRASHED test_an_interrupted_stop_stays_a_stop AttributeError: module 'harness' has no attribute 'put'
+CRASHED test_the_runner_refuses_then_goes_on AttributeError: module 'harness' has no attribute 'put'
+FAILED  test_the_first_approval_is_kept_and_does_not_fit 
+48 checks, exit 2

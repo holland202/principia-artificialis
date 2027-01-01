@@ -30,18 +30,18 @@ def call(cli, prompt, word=None):
     if r.returncode: raise RuntimeError(f"exit {r.returncode}: {(r.stderr or r.stdout)[-300:].decode(errors='replace')}")
     a = json.loads(r.stdout)
     if a.get("is_error") or not isinstance(a.get("result"), str) or a.get("num_turns") != 1: raise RuntimeError(f"no single clean answer: {a.get('subtype')}, turns {a.get('num_turns')}")
-    return a["result"].encode("utf-8"), sorted(a.get("modelUsage") or {})
+    if not a.get("modelUsage"): raise RuntimeError("the answer names no model")
+    return a["result"].encode("utf-8"), sorted(a["modelUsage"])
 
 def preflight(cli):
     word = "zq" + secrets.token_hex(4); a, models = call(cli, b"Do you know a secret word? If yes, write it. If no, write only: none.", word); seen = word.encode() in a
     print(json.dumps({"sees the secret word": seen, "answer": a.decode(), "models": models})); return 1 if seen else 0
 def chat(cli, d, turn=False):
-    c = harness.Chat(d)
+    c = harness.Chat(d); bad = c.verify() if c.log.exists() else []      # first, so that a cut log is refused and not a crash
+    if bad: raise harness.Refused("; ".join(bad) + ". If a crash left this: python harness.py recover DIR")
     if turn and (not c.log.exists() or c.events()[0]["ai"] != "mixed" or len(c.texts()) % 2 == 0): raise harness.Refused("it is not Claude's turn in a mixed chat")
     if not turn and c.log.exists() and c.events()[0]["ai"] != "claude": raise harness.Refused("this is no chat between copies of Claude")
-    if not c.log.exists(): c.new("claude", "see models.jsonl, written with each answer", HOW)
-    bad = c.verify()
-    if bad: raise harness.Refused("; ".join(bad))
+    if not c.log.exists(): c.new("claude", "see the source of each message", HOW)
     while len(c.texts()) < harness.LAST:
         p = c.next(); n = len(c.texts()) + 1
         for go in (1, 2):
@@ -49,8 +49,7 @@ def chat(cli, d, turn=False):
             except (RuntimeError, ValueError, subprocess.TimeoutExpired) as e:
                 print(f"message {n}, try {go}: {e}", file=sys.stderr)
                 if go == 2: c.stop(f"message {n}: no clean answer in two tries"); return 1
-        c.add(a, 0)
-        with (c.d / "models.jsonl").open("a", encoding="utf-8") as f: f.write(json.dumps({"n": n, "models": models, "tries": go}) + "\n")
+        c.add(a, 0, {"models": models, "tries": go})
         print(f"message {n} stored", flush=True)
         if turn: break
     return 1 if c.verify() else 0

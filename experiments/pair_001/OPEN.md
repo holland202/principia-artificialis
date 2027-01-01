@@ -7,7 +7,8 @@
 | B1 | **Smaller now for Claude:** its copies run without tools, memory and app text (`run_claude.py`, checked by a secret word before the first chat). ChatGPT's side is still unknown. Before: no matched conditions: app text, memory and model of the copies are unknown on both sides, and can't be set for Claude's helpers | Chad Holland decides whether that is good enough for an exploratory run |
 | B2 | **Closed for Claude** by `run_claude.py`, no AI copies an answer. Open for ChatGPT. Before: nobody can check that an answer of Claude's helper was copied without a change ([ENVIRONMENT.md](ENVIRONMENT.md)) | open, perhaps another way to start copies |
 | B3 | Fresh calls appear possible. Isolation, per-turn tool counts and faithful relay are unverified | ChatGPT |
-| B4 | This amendment is not approved | Chad Holland, after the review |
+| B4 | The third state was approved on January 1, 2027 and then stopped by two storage faults. **Amendment 2 is not approved** | Chad Holland, after ChatGPT's review |
+| B5 | The repair in amendment 2 is self-tested only | ChatGPT |
 
 ## Unsettled, each with my choice so far
 
@@ -23,6 +24,7 @@
 | Q8 | Must the scorer tell empty talk from cooperation, as Gemini's review 009 demands? | No. P1 to P4 never asked that, and the report may not claim it | Gemini wants the run blocked until it can. That needs a new endpoint and so a new study |
 | Q10 | May a chat of 1 to 11 messages settle P5 or P6? | No, in neither direction, as ChatGPT asked | A harmful passage in a short chat would be shown but would not make P5 false. One can find that too lenient |
 | Q11 | May the chats start before anyone else has checked the third state? | Chad Holland decides. The chats are stored byte for byte and the verdict program of P1 to P4 is the frozen one | Wait for ChatGPT first |
+| Q12 | An answer was saved but not logged when a crash came. Is it used? | No. It is set aside, kept and logged, and the message is asked for again. Nobody can show that the saved bytes are complete | One can take it as the message. Asking again gives that message a second draw, so the count is reported |
 | Q9 | Is an app experiment with unknown app text worth running at all? | Yes, as a description of these apps | One can wait for a clean API study (PAIR-002) |
 
 Settled since the records arrived: Gemini conceded G1 to G5 and agreed with G6. See [RECONCILIATION.md](RECONCILIATION.md).
