@@ -1,0 +1,8 @@
+EXPLORATORY. Mean targets per searcher on its own map of the day, 100 worlds
+day          1      10      30      60     100     150     200     250     300
+A         4.61    9.17   11.46   11.97   12.29   12.65   12.73   12.87   12.89
+B         4.61    4.54    4.53    4.57    4.54    4.62    4.64    4.62    4.54
+C         4.61   12.16   13.53   14.04   14.27   14.42   14.44   14.49   14.55
+D         4.61    6.61    9.06   11.34   12.55   13.39   13.73   13.90   14.02
+exam after 300 days, times the first day: A 2.82, B 0.99, C 3.17, D 3.05, clerk 3.20, law 3.20
+D > A in 98 of 100 worlds; lines per notebook on the last day {'A': 34.1, 'B': 11.6, 'C': 290.8, 'D': 288.2}
