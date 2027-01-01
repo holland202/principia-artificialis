@@ -1,0 +1,9 @@
+faults: none
+words per turn: [109, 118, 106, 117, 105, 119, 109, 116, 105, 117, 105, 116, 108, 118, 102, 119, 102, 118, 104, 117, 109] | longest 119
+first 2027-01-01T21:04:31Z | last 2027-01-01T22:06:27Z | notes 4
+planted fault, a turn is missing: noticed
+planted fault, two turns swapped: noticed
+planted fault, too long: noticed
+planted fault, edited later: noticed
+planted fault, wrong speaker: noticed
+compared with the page: 25 saved, 25 on the page, different: none
