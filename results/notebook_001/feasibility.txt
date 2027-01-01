@@ -1,0 +1,4 @@
+maps 4000, targets on a map: mean 45.62, least 26, most 70
+places by (good signs - bad signs), -3 to 3: [24707, 149934, 374339, 500859, 375012, 150500, 24649]
+no notebook, 40 looks: 4.579 targets a map (by formula 4.556)
+the law itself as notebook: 14.663 targets a map, 3.20 times as many
