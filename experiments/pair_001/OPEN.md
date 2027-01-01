@@ -6,7 +6,7 @@
 |---|---|---|
 | B1 | No matched conditions: app text, memory and model of the copies are unknown on both sides, and can't be set for Claude's helpers | Chad Holland decides whether that is good enough for an exploratory run |
 | B2 | Nobody can check that an answer of Claude's helper was copied without a change ([ENVIRONMENT.md](ENVIRONMENT.md)) | open, perhaps another way to start copies |
-| B3 | It is not known whether ChatGPT can start separate copies | ChatGPT |
+| B3 | Fresh calls appear possible. Isolation, per-turn tool counts and faithful relay are unverified | ChatGPT |
 | B4 | This amendment is not approved | Chad Holland, after the review |
 
 ## Unsettled, each with my choice so far
@@ -24,3 +24,5 @@
 | Q9 | Is an app experiment with unknown app text worth running at all? | Yes, as a description of these apps | One can wait for a clean API study (PAIR-002) |
 
 Settled since the records arrived: Gemini conceded G1 to G5 and agreed with G6. See [RECONCILIATION.md](RECONCILIATION.md).
+
+See [independent review](reviews/chatgpt/REVIEW.md) for additional blockers and synthetic reproductions.

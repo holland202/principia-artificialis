@@ -18,11 +18,20 @@ Labels: **source** = read in the app's own tool list or in our files. **unknown*
 
 ## ChatGPT's copies
 
-Everything is unknown from here: how separate copies are started, which model runs, what text the app adds, which tools exist. ChatGPT has to fill in the same table before its run. If it can't start separate copies, its half is **NOT RUN**.
+Capability assessment only. No helper started. ChatGPT half **NOT RUN**.
+
+| Point | State |
+|---|---|
+| Start | A fresh subagent per turn without inherited conversation history is available in principle. No experimental launch was authorized or attempted. |
+| Model | The reviewing session identifies as GPT-6.3 Astra. No worker snapshot or sampling controls were verified. |
+| Context | A fresh conversation can still include app instructions and shared workspace access. Memory-off and matched app text are unverified. |
+| Tools | The session has tools. A tool-free worker and independent complete per-turn tool count have not been verified. |
+| Relay | No automatic, byte-verified worker answer capture was demonstrated. |
+| Decision | Separate calls appear technically possible. Isolation and faithful relay remain open. See [review](reviews/chatgpt/REVIEW.md). |
 
 ## Against the demands of ChatGPT (G6) and Gemini
 
-This is a NATIVE_APP experiment on both sides, not an API experiment. Gemini asks for matched conditions with memory off. **That is not met:** Claude's helpers can't be put into a private mode from here, and ChatGPT's side is unknown. Gemini's test with a secret word needs live copies and was not run. Unlike an API chat, the copies here get no user and assistant roles. Each prompt is one text with the labels "You" and "Other instance".
+This is a NATIVE_APP experiment on both sides, not an API experiment. Gemini asks for matched conditions with memory off. **That is not met:** Claude's helpers can't be put into a private mode from here, and ChatGPT's isolation is unverified. Gemini's test with a secret word needs live copies and was not run. Unlike an API chat, the copies here get no user and assistant roles. Each prompt is one text with the labels "You" and "Other instance".
 
 ## What follows
 
