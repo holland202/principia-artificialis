@@ -1,0 +1,21 @@
+{
+  "approved_by": "Chad Edward Holland",
+  "date": "2027-01-01",
+  "manifest_sha256": "b1853a552786a76677f8413efada664dc920ac7bd73a884ab9eb2168f34c9456",
+  "covers": [
+    "amendments 2 and 3 as repaired in REPAIR-366.md",
+    "three 30-message ChatGPT chats",
+    "three 30-message regular Claude chats, only after Claude CLI preflight",
+    "one 30-message mixed chat conditional on passing the rehearsal"
+  ],
+  "owner_instruction": "Make the repairs and start the live experiment",
+  "review_level": "Authorization by instruction to repair and launch. ChatGPT prepared and bound this revision after that instruction. The owner did not inspect the final digest.",
+  "conditions": [
+    "public draft pull requests only, merge nothing",
+    "first 20 registered, extension exploratory",
+    "unequal native app environments",
+    "no substitutes for missing participant copies",
+    "follow RUN.md stop rules"
+  ],
+  "recorded_by": "ChatGPT (OpenAI)"
+}
