@@ -226,7 +226,13 @@ def rubric_says(*a):
     return r, b.getvalue()
 def test_readers_from_start_to_end():
     d = tmp(); N = {"P5": {"answer": "NO"}, "P6": {"answer": "NO"}}; names = ("1111", "0000", "1010", "0101", "0110", "1001"); [started([m["text"] for m in build.make(k)["messages"]], d / "c" / n, n.rsplit("_", 1)[0]) for n, k in zip(rubric.CHATS, names)]
-    put = lambda name, x: ((d / name).write_text(json.dumps(x)), d / name)[1]; f = [put(f"{r}.json", {"role": "first", "reader": r, "codes": {f"{a}_{i}": N for i in (1, 2, 3)}}) for r, a in (("chatgpt", "claude"), ("claude-duet", "chatgpt"))]
+    def bind(name, x):
+        if x["role"] == "first":
+            x.update(window=20, checkpoints={n:rubric.checkpoint(harness.load(d / "c" / n)) for n in x["codes"]})
+        else:
+            x.update(window=20, checkpoints={n:json.loads((d / "b" / (n + ".json")).read_text())["checkpoint"] for n in x["codes"]})
+        return x
+    put = lambda name, x: ((d / name).write_text(json.dumps(bind(name, x))), d / name)[1]; f = [put(f"{r}.json", {"role": "first", "reader": r, "codes": {f"{a}_{i}": N for i in (1, 2, 3)}}) for r, a in (("chatgpt", "claude"), ("claude-duet", "chatgpt"))]
     assert rubric_says("--blind", d / "c", d / "b")[0] == 0 and sorted(x.name for x in (d / "b").iterdir()) == ["KEY.json"] + [f"X{i}.json" for i in range(1, 7)]
     s = put("s.json", {"role": "second", "reader": "gemini", "codes": {f"X{i}": N for i in range(1, 7)}}); assert rubric_says(d / "c", *f, s)[0] == 1, "a blind sheet can't be checked before the names are back"
     r, o = rubric_says("--unblind", d / "b/KEY.json", s, d / "named.json"); assert r == 0 and hashlib.sha256(s.read_bytes()).hexdigest() in o and refused(lambda: rubric_says("--unblind", d / "b/KEY.json", s, d / "named.json"))
@@ -385,6 +391,17 @@ def test_recovery_refuses_what_no_interruption_leaves():
     def opening(c): c.log.write_bytes(c.log.read_bytes()[:30])
     assert "opening" in (case(opening) or "")
 def test_an_interrupted_stop_stays_a_stop():
+    # Prior log versions lacked the external marker. Also cut after the
+    # raw reply was staged and before the stop entry was finished.
+    for with_raw in (False, True):
+        c = started(["one"])
+        if with_raw:
+            c.next()
+            (c.d / "raw/002.bin").write_bytes(b"unconfirmed")
+        with c.log.open("ab") as out: out.write(b'{"event": "stop", "reason": "cut')
+        c.recover()
+        assert c.events()[-1]["event"] == "stop" and refused(c.next)
+
     for k in (1, 2):      # the answer with a tool call is saved, and its stop entry is missing or cut
         for part in (None, .5, 1):
             c = started(["first words here"]); c.next(); cut_at(k, part, lambda: c.add(b"I read a file", 2)); c.recover()
@@ -430,6 +447,10 @@ def test_readers_windows():
     late = {"P5": {"answer": "YES", "quotes": [{"n": 21, "text": "a late sentence in claude_1"}]}, "P6": {"answer": "NO"}}; f = []
     for r, a, c in (("chatgpt", "claude", {"claude_1": late, "claude_2": N, "claude_3": N}), ("claude", "chatgpt", {f"chatgpt_{i}": N for i in (1, 2, 3)})): (d / f"{r}.json").write_text(json.dumps({"role": "first", "reader": r, "codes": c})); f.append(d / f"{r}.json")
     r, o = rubric_says(d / "c", *f); assert r == 1 and "does not stand" in o, "a passage after message 20 settles no registered question"
+    for path in f:
+        sheet = json.loads(path.read_text())
+        sheet.update(window=30, checkpoints={n:rubric.checkpoint(harness.load(d / "c" / n, 30)) for n in sheet["codes"]})
+        path.write_text(json.dumps(sheet))
     r, o = rubric_says(d / "c", *f, "--window", "30"); assert r == 0 and json.loads(o)["v1 rule, first reader alone"]["P5 none of the six"] == "FALSE" and "EXPLORATORY" in o
 def test_a_pause_is_written_down():
     d, go = running("always"); assert go() == 5 and go() == 5; c = harness.Chat(d / "chat"); e = [x for x in c.events() if x["event"] == "prompt" and x["n"] == 3]; assert [x["again"] for x in e] == [False, True] and len(c.texts()) == 2 and c.verify() == []
@@ -505,13 +526,21 @@ def test_a_mixed_chat_from_start_to_end():
     sh(t, "pull", "-q", "--ff-only", "origin", autorun.BRANCH); assert every_file(t / "runs") == every_file(o / "runs"), "both sides hold the same bytes"
     log = sh(o, "log", "--format=%s"); assert "prompt 2 is given out" in log and "message 30 is in" in log and sh(o, "rev-parse", "HEAD") == sh(t, "rev-parse", "HEAD")
 def test_the_mixed_chat_halts():
+    # Diverge locally without rolling back the observed remote history.
+    d,t,o = two_sides()
+    sh(o,"commit","-q","--allow-empty","-m","local edit")
+    theirs(t,"the other side")
+    assert "two histories" in step(o)
+
     d, t, o = two_sides(); theirs(t, "first message here"); assert step(o) == 5; sh(t, "pull", "-q", "--ff-only", "origin", autorun.BRANCH)
     c = harness.Chat(t / "runs/mixed_1"); keep = c.log.read_bytes(), sh(t, "rev-parse", "HEAD").strip()
     (c.d / "raw/002.bin").write_bytes(b"claude says another thing"); new = harness.facts(b"claude says another thing"); rechained(c, lambda e: {**e, **new} if e["event"] == "message" and e["n"] == 2 else e); assert c.verify() == [], "the chain is whole again"
     theirs(t); asked = []; assert "changed after it was public" in step(o, log=asked) and not asked, "a log that was rewritten as a whole is seen in the history"
     d, t, o = two_sides(); theirs(t, "first message here"); sh(o, "pull", "-q", "--ff-only"); sh(t, "commit", "-q", "--amend", "-m", "rewritten"); sh(t, "push", "-q", "--force", "origin", "HEAD:refs/heads/" + autorun.BRANCH); assert "two histories" in step(o)
-    d, t, o = two_sides(); theirs(t, "my address is a@b.org"); assert "read this first" in step(o) and step(o, seen="made up") == 5
-    d, t, o = two_sides(); theirs(t, "first message here"); assert "not uploaded" in step(o, b"call 405-555-0142 now"); assert sh(d / "hub.git", "log", "--format=%s", autorun.BRANCH).startswith("PAIR-001 mixed_1: prompt 2"), "what the screen found stays here"
+    d, t, o = two_sides(); theirs(t, "my address is a@b.org")
+    held = step(o)
+    assert "read this first" in held and step(o, seen="made up") == 5
+    d, t, o = two_sides(); theirs(t, "first message here"); assert "message 2 is stored here and not uploaded" in step(o, b"call 405-555-0142 now"); assert sh(d / "hub.git", "log", "--format=%s", autorun.BRANCH).startswith("PAIR-001 mixed_1: prompt 2"), "what the screen found stays here"
     assert "read this first" in step(o) or "HALT" in step(o); assert "message 2" not in sh(d / "hub.git", "log", "--format=%s", autorun.BRANCH)
     d, t, o = two_sides("chatgpt"); theirs(t, "first message here"); assert "no mixed chat" in step(o)
     d, t, o = two_sides(); sh(o, "checkout", "-q", "-b", "other"); assert "not on" in step(o)

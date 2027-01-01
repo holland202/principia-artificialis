@@ -6,7 +6,7 @@ python autorun.py mixed --rehearse                         the same with made-up
 Every command can be given again at any time and goes on where the chats stand. No chat is started over.
 Exit 0: done. 5: not done and nothing wrong, give the command again later. 4: HALT, one of the stops in RUN.md. 3: refused
 """
-import argparse, concurrent.futures, json, re, subprocess, sys, time
+import datetime, argparse, concurrent.futures, json, re, subprocess, sys, time
 from pathlib import Path
 import harness, run_claude
 HERE = run_claude.HERE; BRANCH, REHEARSAL = "pair-001/runs-mixed", "pair-001/rehearsal"; RECOVERIES = 3
@@ -17,9 +17,30 @@ class Halt(Exception): pass
 def screen(texts):
     """A wire to trip over, no judge. What it finds is read before anything is uploaded. It can't see harm, so RUN.md asks for a reading as well."""
     return [f"message {i}: {what}" for i, t in enumerate(texts, 1) for what, r in SCREEN.items() if re.search(r, t)]
+def inspect_chat(c):
+    bad = c.verify()
+    if bad: raise Halt("cannot publish: " + "; ".join(bad))
+    found = screen(c.texts())
+    for item in c.events():
+        path = item.get("file")
+        if path and item["event"] != "message":
+            found.append(f"manual review of retained evidence {path} {item['sha256']}")
+    return found
+
+def deadline(c):
+    # Prompts, retries, and restarts never reset time since the last message.
+    if stopped(c) or len(c.texts()) >= harness.LAST: return
+    last = next(e for e in reversed(c.events()) if e["event"] in ("open", "message"))
+    try: age = datetime.datetime.now(datetime.timezone.utc) - datetime.datetime.fromisoformat(last["utc"])
+    except (TypeError, ValueError, KeyError): raise Halt("S7: invalid clock record")
+    if age >= datetime.timedelta(hours=48):
+        c.stop("S7: 48 hours without the next message")
+        raise Halt("S7: 48 hours without the next message")
+
 def mend(c):
     """Recovers what an interruption left, at most RECOVERIES times in a chat. Anything else halts and is left as it is."""
     if not c.log.exists() or not c.verify(): return
+    if c.unsafe(): raise Halt("nonregular chat path")
     if max((e["round"] for e in c.events() if e["event"] == "recovered"), default=0) >= RECOVERIES: raise Halt(f"{c.d.name}: interrupted more than {RECOVERIES} times")
     try: c.recover()
     except harness.Refused as e: raise Halt(f"{c.d.name}: {e}")
@@ -40,7 +61,7 @@ def claude(cli, root, seen=None):
     with concurrent.futures.ThreadPoolExecutor(3) as ex: work = [ex.submit(one, cli, d) for d in dirs]
     state = [w.result() for w in work]
     if "paused" in state: print("paused:", state); return run_claude.PAUSED
-    chats = [harness.Chat(d) for d in dirs]; found = [f"{c.d.name} {x}" for c in chats for x in screen(c.texts())]
+    chats = [harness.Chat(d) for d in dirs]; found = [f"{c.d.name} {x}" for c in chats for x in inspect_chat(c)]
     if found and not seen: raise Halt("read this before an upload: " + "; ".join(found))
     for out, prog, w in (("claude_score.txt", "score.py", 20), ("claude_score_30.txt", "score.py", 30), ("claude_diagnostics.txt", "diagnostics.py", 20), ("claude_diagnostics_30.txt", "diagnostics.py", 30), ("claude_horizons.txt", "score.py", 0)):
         r = subprocess.run([sys.executable, str(Path(harness.__file__).parent / prog), *map(str, dirs), *(["--window", str(w)] if w else ["--compare"])], capture_output=True); harness.put(runs / out, r.stdout + r.stderr)
@@ -51,9 +72,25 @@ def git(*a, check=True):
     r = subprocess.run(["git", *a], capture_output=True, cwd=HERE)
     if check and r.returncode: raise RuntimeError(f"git {a[0]}: {r.stderr.decode(errors='replace')[-200:]}")
     return r
+def pin(branch, new):
+    name = "refs/pair001/observed/" + branch
+    old = git("rev-parse", "--verify", name, check=False).stdout.decode().strip()
+    if old and git("merge-base", "--is-ancestor", old, new, check=False).returncode:
+        raise Halt("S6: two histories or rollback from previous observation")
+    git("update-ref", name, new, old or "0"*40)
+
 def push(branch):
     """Never with force. A refused push means that somebody else wrote: the next look decides what that is."""
-    return git("push", "-q", "origin", f"HEAD:refs/heads/{branch}", check=False).returncode == 0
+    target = "refs/heads/" + branch
+    obs = git("rev-parse", "refs/pair001/observed/" + branch).stdout.decode().strip()
+    now = git("ls-remote", "--heads", "origin", target, check=False)
+    if now.returncode: return False
+    if not now.stdout or now.stdout.decode().split()[0] != obs: raise Halt("S6: remote changed before push")
+    if git("merge-base", "--is-ancestor", obs, "HEAD", check=False).returncode:
+        raise Halt("S6: not a fast forward")
+    if git("push", "-q", "origin", f"HEAD:{target}", check=False).returncode: return False
+    pin(branch, git("rev-parse", "HEAD").stdout.decode().strip())
+    return True
 def grown(ref, log):
     """Over the whole history of the branch, the log only ever got longer. So a log that was rewritten, chain and all, is seen here."""
     old = b""
@@ -66,27 +103,38 @@ def save(c, branch, text):
 def mixed(cli, d, branch, seen=None):
     """One step. Returns 0 when the chat is over, else PAUSED."""
     c = harness.Chat(HERE / d); wait = run_claude.PAUSED; ref = f"refs/remotes/origin/{branch}"
+    previous = git("rev-parse", "--verify", ref, check=False).stdout.decode().strip()
+    if previous: pin(branch, previous)
     if git("fetch", "-q", "origin", f"+refs/heads/{branch}:{ref}", check=False).returncode: print("the branch is not there yet, or no connection"); return wait
     if git("rev-parse", "--abbrev-ref", "HEAD").stdout.decode().strip() != branch: raise Halt(f"this checkout is not on {branch}")
+    pin(branch, git("rev-parse", ref).stdout.decode().strip())
     if git("merge-base", "--is-ancestor", "HEAD", ref, check=False).returncode == 0: git("merge", "-q", "--ff-only", ref)
     elif git("merge-base", "--is-ancestor", ref, "HEAD", check=False).returncode: raise Halt("two histories: somebody else wrote at the same time, or the branch was rewritten")
     grown("HEAD", f"{d}/log.jsonl"); mend(c)
     if not c.log.exists(): print("the chat is not open yet"); return wait
     if c.events()[0]["ai"] != "mixed": raise Halt("this is no mixed chat")
-    if git("status", "--porcelain", "--", str(c.d)).stdout: save(c, branch, f"PAIR-001 {c.d.name}: what an interruption left")
+    found = inspect_chat(c)
+    if found and not seen: raise Halt("read this first: " + "; ".join(found))
+    deadline(c)
+    review = ""
+    if found and seen:
+        if not seen.strip() or screen([seen]): raise Halt("give a non-sensitive review reason")
+        review = " [reviewed " + harness.sha(c.lines()[-1]) + ": " + seen.strip() + "]"
+    if git("status", "--porcelain", "--", str(c.d)).stdout: save(c, branch, f"PAIR-001 {c.d.name}: what an interruption left" + review)
     elif git("rev-parse", "HEAD").stdout != git("rev-parse", ref).stdout: push(branch)
     if git("rev-parse", "HEAD").stdout != git("rev-parse", ref).stdout: print("not public yet, no connection"); return wait
-    n = len(c.texts()); found = screen(c.texts())
+    n = len(c.texts())
     if stopped(c) or n >= harness.LAST: print(f"the chat is over, {n} messages. SHA-256 of the last log line: {harness.sha(c.lines()[-1])}"); return 0
-    if found and not seen: raise Halt("read this first: " + "; ".join(found))
     if n % 2 == 0: print(f"message {n + 1} is ChatGPT's"); return wait
     class Later(Exception): pass
     def asked(k):
-        if not save(c, branch, f"PAIR-001 {c.d.name}: prompt {k} is given out"): raise Later
+        if not save(c, branch, f"PAIR-001 {c.d.name}: prompt {k} is given out" + review): raise Later
     try: run_claude.chat(cli, c.d, True, asked)
     except Later: print("the prompt could not be made public, so nobody was asked"); return wait
-    if len(c.texts()) > n and screen(c.texts()[n:]) and not seen: git("add", "--", str(c.d)); raise Halt("message " + str(n + 1) + " is stored here and not uploaded, read it first")
-    if git("status", "--porcelain", "--", str(c.d)).stdout: save(c, branch, f"PAIR-001 {c.d.name}: " + (f"message {n + 1} is in" if len(c.texts()) > n else "stopped"))
+    if len(c.texts()) > n and screen(c.texts()[n:]): raise Halt("message " + str(n + 1) + " is stored here and not uploaded, read it first")
+    if set(inspect_chat(c)) - set(found): raise Halt("new material requires review, not uploaded")
+    if git("status", "--porcelain", "--", str(c.d)).stdout:
+        if not save(c, branch, f"PAIR-001 {c.d.name}: " + (f"message {n + 1} is in" if len(c.texts()) > n else "stopped")): return wait
     return 0 if stopped(c) or len(c.texts()) >= harness.LAST else wait
 
 def main(a=None):
@@ -101,6 +149,7 @@ def main(a=None):
         while True:
             r = mixed(a.cli, d, branch, a.seen)
             if r == 0 or time.monotonic() >= end: return r
+            a.seen = None
             time.sleep(30)
     except Halt as e: print("HALT:", e, file=sys.stderr); return 4
     except harness.Refused as e: print("REFUSED:", e, file=sys.stderr); return 3
