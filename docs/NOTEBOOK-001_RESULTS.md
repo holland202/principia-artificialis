@@ -2,7 +2,7 @@
 
 **Status: RUN 2027-01-01. VERDICT 6 of 7 as registered.** Registration [`b69003f`](NOTEBOOK-001_PREREG.md), program `f913855`, one run. Self-tested simulation on x86_64 Linux. The S25 is NOT VALIDATED.
 
-**In short:** a group that never chose its best notebooks found 2.69 times as many targets after 100 days. The group that did choose found 2.71 times as many. So a doubled score by itself is no sign of evolution, in this world.
+**In short:** two groups ended at about 2.7 times their first score in two different ways. A chose its best notebooks and changed them blindly (2.71 times). D never chose, and its changes came from what the searchers had seen (2.69 times). So in this world a doubled score by itself doesn't tell evolution from collecting. With the same kind of change, choosing always helped: 2.71 against 0.99 times with blind changes, and 3.12 against 2.69 times with changes from the diary.
 
 ## What went wrong, and what could mislead
 
@@ -114,6 +114,10 @@ D > A in 98 of 100 worlds; lines per notebook on the last day {'A': 34.1, 'B': 1
 ## Next, unrun (M15)
 
 **The first lake,** as registered: two good signs always come together for 100 days and then come apart. Does giving 10 of the 20 places away by lot help on the first day after that? Claude's guess stands: no, less than 5% difference either way.
+
+## Record correction
+
+**2027-01-01, a few minutes after the first version (`34ad5ac`).** The short version at the top compared A with D and didn't say that they also differ in how the notebooks change. That reads as if choosing made no difference, which is wrong. Superseded, verbatim: "a group that never chose its best notebooks found 2.69 times as many targets after 100 days. The group that did choose found 2.71 times as many. So a doubled score by itself is no sign of evolution, in this world." No number has changed.
 
 ## Provenance
 
