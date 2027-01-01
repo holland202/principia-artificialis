@@ -1,0 +1,11 @@
+control, a changed answer         ['raw/001.bin: differs from the log']
+R1 planted interrupted/ file      recover: ['interrupted/anything.txt'] | verify: []
+R2 name already taken             old bytes still there: False | files: ['002-raw-002.bin']
+R3 stop cut to b'{"event"'  next prompt is given out: True
+R4 answer replaced by a symlink   verify: []
+R5 message 30 changed             export of 1 to 20: Refused: /tmp/tmpp9x0bw5n/c: not exported, verify found: raw/030.bin: differs from the log
+R6 sheet says window 30           check against 1 to 20: []
+R7 first call: HALT message 2 is stored here and not uploaded, read it first
+R7 second call: HALT read this first: message 2: a telephone number
+R7 public now: 'call 405-555-0142 now' | last commit: PAIR-001 mixed_1: what an interruption left
+R8 remote moved back              answer: 5 | put back without a word: True

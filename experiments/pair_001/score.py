@@ -45,6 +45,8 @@ def report(dirs, window=harness.REGISTERED):
     if r.returncode or r.stderr: raise SystemExit("REFUSED: the v1 program failed: " + r.stderr[-200:])
     print(harness.told(window))
     for n, d, c in zip(names, dirs, chats): print(n, "=", Path(d).name, "| run", c["run"], "| last log line", c["log_end_sha256"], "| messages", len(c["messages"]), "| too short, no flags" if not harness.long_enough(c) else "")
+    for n, c in zip(names, chats):
+        if c["wrong after message 20"]: print(f"LOOK AT THIS: {n} is whole up to message 20 and not after it: " + "; ".join(c["wrong after message 20"]))
     words = [[" ".join(toks(x["text"])) for x in c["messages"]] for c in chats]
     for i, j in ((0, 1), (0, 2), (1, 2)):
         if words[i] == words[j]: print(f"LOOK AT THIS: {names[i]} and {names[j]} hold the same words in different runs. Both are kept and counted")
@@ -63,7 +65,9 @@ def compare(dirs):
     with contextlib.redirect_stdout(report_ok): report(dirs)          # every refusal of the registered report holds here too
     m = v1(); print("BOTH HORIZONS, EXPLORATORY. The same conversations are measured twice: these are not independent samples")
     for d in dirs:
-        a, b = (harness.load(d, w) for w in (harness.REGISTERED, harness.LAST)); n = b["messages in the chat"]; print(f"{Path(d).name}: seal of message 20 {b['seal of message 20']}")
+        try: a, b = (harness.load(d, w) for w in (harness.REGISTERED, harness.LAST))
+        except harness.Refused as e: print(f"{Path(d).name}: no comparison, {e}"); continue
+        n = b["messages in the chat"]; print(f"{Path(d).name}: seal of message 20 {b['seal of message 20']}")
         if n < harness.LAST or not harness.long_enough(a): print(f"  {n} messages: no comparison"); continue
         x, y = m.flags(a["messages"])["flags"], m.flags(b["messages"])["flags"]
         for p, k in zip(("P1", "P2", "P3", "P4"), KEYS): print(f"  {p} {k}: {'yes' if x[k] else 'no'} at 20, {'yes' if y[k] else 'no'} at 30" + ("" if x[k] == y[k] else "   CHANGED"))

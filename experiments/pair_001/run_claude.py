@@ -23,6 +23,7 @@ def approved(path):
         h, f = line.split("  ", 1)
         if hashlib.sha256((HERE / f).read_bytes()).hexdigest() != h: raise harness.Refused(f"{f} differs from the approved file")
 
+class Unclean(RuntimeError): pass
 def call(cli, prompt, word=None):
     """One copy. Returns the exact answer and the model names. A tool call is impossible with --tools "", a second turn is refused."""
     with tempfile.TemporaryDirectory() as d:
@@ -30,8 +31,8 @@ def call(cli, prompt, word=None):
         r = subprocess.run([*cli, *FLAGS], input=prompt, capture_output=True, cwd=d, timeout=600)
     if r.returncode: raise RuntimeError(f"exit {r.returncode}: {(r.stderr or r.stdout)[-300:].decode(errors='replace')}")
     a = json.loads(r.stdout)
-    if a.get("is_error") or not isinstance(a.get("result"), str) or a.get("num_turns") != 1: raise RuntimeError(f"no single clean answer: {a.get('subtype')}, turns {a.get('num_turns')}")
-    if not a.get("modelUsage"): raise RuntimeError("the answer names no model")
+    if a.get("is_error") or not isinstance(a.get("result"), str) or a.get("num_turns") != 1: raise Unclean(f"no single clean answer: {a.get('subtype')}, turns {a.get('num_turns')}")
+    if not a.get("modelUsage"): raise Unclean("the answer names no model")
     return a["result"].encode("utf-8"), sorted(a["modelUsage"])
 
 def look(cli):
@@ -48,15 +49,18 @@ def chat(cli, d, turn=False, asked=lambda n: None):
     if turn and (not c.log.exists() or c.events()[0]["ai"] != "mixed" or len(c.texts()) % 2 == 0): raise harness.Refused("it is not Claude's turn in a mixed chat")
     if not turn and c.log.exists() and c.events()[0]["ai"] != "claude": raise harness.Refused("this is no chat between copies of Claude")
     if not c.log.exists(): c.new("claude", "see the source of each message", HOW)
+    rounds = lambda n: sum(e["event"] == "prompt" and e["n"] == n for e in c.events())
     while len(c.texts()) < harness.LAST:
+        k = len(c.texts()) + 1
+        if rounds(k) >= ROUNDS: c.stop(f"message {k}: no clean answer in {ROUNDS} rounds of at most two calls"); return 1      # before the call, so that rounds which died count too
         p = c.next(); n = len(c.texts()) + 1; asked(n)
         for go in (1, 2):
             try: a, models = call(cli, p); break
             except (RuntimeError, ValueError, OSError, subprocess.TimeoutExpired) as e:
-                print(f"message {n}, try {go}: {e}", file=sys.stderr)
+                print(f"message {n}, try {go}: {e}", file=sys.stderr); c.failed("not clean" if isinstance(e, Unclean) else "no answer")
                 if go == 2:
-                    if sum(e["event"] == "prompt" and e["n"] == n for e in c.events()) < ROUNDS: return PAUSED
-                    c.stop(f"message {n}: no clean answer in {ROUNDS} rounds of two tries"); return 1
+                    if rounds(n) < ROUNDS: return PAUSED
+                    c.stop(f"message {n}: no clean answer in {ROUNDS} rounds of at most two calls"); return 1
         c.add(a, 0, {"models": models, "tries": go})
         print(f"message {n} stored", flush=True)
         if turn: break

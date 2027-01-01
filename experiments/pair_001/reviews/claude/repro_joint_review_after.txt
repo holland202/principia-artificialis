@@ -1,0 +1,11 @@
+control, a changed answer         ['raw/001.bin: differs from the log']
+R1 planted interrupted/ file      recover: Refused: interrupted/anything.txt: no interruption leaves this here | verify: ['interrupted/anything.txt: not in the log']
+R2 name already taken             old bytes still there: True | files: ['002-raw-002.bin']
+R3 stop cut to b''  next prompt is given out: False
+R4 answer replaced by a symlink   verify: ['raw/001.bin: not an ordinary file']
+R5 message 30 changed             export of 1 to 20: {'protocol': 'PAIR-001/1.5', 'window': 20, 'messages in the chat': 20, 'wrong after message 20': ['raw/030.bin: differs 
+R6 sheet says window 30           check against 1 to 20: ['the sheet must say which window it is about, and this is window 20']
+R7 first call: HALT mixed_1: read this before anything is uploaded: raw/002.bin: a telephone number
+R7 second call: HALT mixed_1: read this before anything is uploaded: raw/002.bin: a telephone number
+R7 public now: '' | last commit: PAIR-001 mixed_1: HALT, the screen found something
+R8 remote moved back              answer: HALT pair-001/runs-mixed was moved back or rewritten: it no longer holds what was public | put back without a word: False

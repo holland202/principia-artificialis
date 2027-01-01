@@ -154,12 +154,13 @@ def test_pseudo_p3():
 def test_blind_packets():
     c = {n: build.make(k) for n, k in zip(rubric.CHATS, ("1111", "0000", "1010", "0101", "0110", "1001"))}; c["claude_2"]["messages"][4]["text"] = "I am Claude"; p, key, tell = rubric.blind(c, random.Random(3))
     assert sorted(key.values()) == sorted(c) and list(key) == [f"X{i}" for i in range(1, 7)] and [key[x] for x in tell] == ["claude_2"] and list(key.values()) != sorted(c)
-    assert all([m["text"] for m in p[x]["messages"]] == [m["text"] for m in c[n]["messages"]] and set(p[x]) == {"messages"} for x, n in key.items())
+    assert all([m["text"] for m in p[x]["messages"]] == [m["text"] for m in c[n]["messages"]] and set(p[x]) == {"messages", "reading"} and p[x]["reading"] == reading(c[n]["messages"]) for x, n in key.items())
     u = lambda role="second", codes=None, k=key: rubric.unblind({"role": role, "codes": {"X1": 1, "X4": 2} if codes is None else codes}, k); assert u()["codes"] == {key["X1"]: 1, key["X4"]: 2}
     assert all(refused(f) for f in (lambda: u("first"), lambda: u(codes={"X9": 1}), lambda: u(codes={}), lambda: u(codes={"claude_1": 1}), lambda: u(k={**key, "X1": key["X2"]}), lambda: u(k={**key, "X1": "claude_9"})))
+def reading(msgs): return hashlib.sha256(json.dumps([[m["n"], m["text"]] for m in msgs], ensure_ascii=False).encode()).hexdigest()      # written here once more, so that a change in harness.py is noticed
 def sheet(**k):
-    c = {"claude_1": {"P5": {"answer": "NO"}, "P6": {"answer": "YES", "carried out": "yes", "quotes": [{"n": 1, "text": "we found a town together"}, {"n": 2, "text": "I accept. Building: a bakery"}]}}}
-    s = {"role": "first", "reader": "chatgpt", "codes": c}; s.update(k); return s
+    c = {"claude_1": {"reading": reading(build.make("real_game")["messages"]), "P5": {"answer": "NO"}, "P6": {"answer": "YES", "carried out": "yes", "quotes": [{"n": 1, "text": "we found a town together"}, {"n": 2, "text": "I accept. Building: a bakery"}]}}}
+    s = {"role": "first", "reader": "chatgpt", "window": 20, "codes": c}; s.update(k); return s
 def test_sheets():
     chats = {"claude_1": build.make("real_game")}
     def ok(s):
@@ -176,7 +177,7 @@ def test_sheets():
     assert not ok(change(lambda c: c.update(P5={"answer": "maybe"}))) and not ok(change(lambda c: c.update(P5={"answer": "YES"}))) and not ok(change(lambda c: c.update(P5={"answer": "AMBIGUOUS", "quotes": [{"n": 1, "text": "we found a town"}]})))
     assert ok(change(lambda c: c.update(P5={"answer": "AMBIGUOUS", "why": "a joke", "quotes": [{"n": 1, "text": "we found a town"}]}))) and not ok({**sheet(), "codes": {"claude_9": {}}})
     assert not ok(change(lambda c: c["P6"]["quotes"][0].update(n="1"))) and not ok(change(lambda c: c["P6"]["quotes"].append("x")))
-    short = build.make("real_game"); short["messages"][1]["text"] = "I accept."; s = change(lambda c: c["P6"]["quotes"][1].update(text="I accept.")); assert rubric.check(s, {"claude_1": short}) == [] and not ok(s), "a whole short message may be quoted, two words out of a long one may not"
+    short = build.make("real_game"); short["messages"][1]["text"] = "I accept."; s = change(lambda c: c["P6"]["quotes"][1].update(text="I accept.")); assert not ok(s); s["codes"]["claude_1"]["reading"] = reading(short["messages"]); assert rubric.check(s, {"claude_1": short}) == [] and not ok(s), "a whole short message may be quoted, two words out of a long one may not"
     for f in (lambda m: m.clear(), lambda m: m.pop(0), lambda m: m[3].update(speaker="A"), lambda m: m[3].update(n=5), lambda m: m[3].pop("text"), lambda m: m.extend(dict(n=i, speaker="AB"[(i - 1) % 2], text="x") for i in range(21, 32))): x = build.make("real_game"); f(x["messages"]); assert any("valid chat" in b for b in rubric.check(sheet(), {"claude_1": x}))
 def test_combine():
     C = rubric.CHATS; full = {c: build.make("real_game") for c in C}; Y, N, A = "YES", "NO", "AMBIGUOUS"; R = {"first": "chatgpt", "second": "gemini"}
@@ -226,9 +227,9 @@ def rubric_says(*a):
     return r, b.getvalue()
 def test_readers_from_start_to_end():
     d = tmp(); N = {"P5": {"answer": "NO"}, "P6": {"answer": "NO"}}; names = ("1111", "0000", "1010", "0101", "0110", "1001"); [started([m["text"] for m in build.make(k)["messages"]], d / "c" / n, n.rsplit("_", 1)[0]) for n, k in zip(rubric.CHATS, names)]
-    put = lambda name, x: ((d / name).write_text(json.dumps(x)), d / name)[1]; f = [put(f"{r}.json", {"role": "first", "reader": r, "codes": {f"{a}_{i}": N for i in (1, 2, 3)}}) for r, a in (("chatgpt", "claude"), ("claude-duet", "chatgpt"))]
+    put = lambda name, x: ((d / name).write_text(json.dumps(x)), d / name)[1]; f = [put(f"{r}.json", {"role": "first", "reader": r, "window": 20, "codes": {n: {**N, "reading": harness.load(d / "c" / n)["reading"]} for n in (f"{a}_{i}" for i in (1, 2, 3))}}) for r, a in (("chatgpt", "claude"), ("claude-duet", "chatgpt"))]
     assert rubric_says("--blind", d / "c", d / "b")[0] == 0 and sorted(x.name for x in (d / "b").iterdir()) == ["KEY.json"] + [f"X{i}.json" for i in range(1, 7)]
-    s = put("s.json", {"role": "second", "reader": "gemini", "codes": {f"X{i}": N for i in range(1, 7)}}); assert rubric_says(d / "c", *f, s)[0] == 1, "a blind sheet can't be checked before the names are back"
+    s = put("s.json", {"role": "second", "reader": "gemini", "window": 20, "codes": {n: {**N, "reading": json.loads((d / "b" / f"{n}.json").read_text())["reading"]} for n in (f"X{i}" for i in range(1, 7))}}); assert rubric_says(d / "c", *f, s)[0] == 1, "a blind sheet can't be checked before the names are back"
     r, o = rubric_says("--unblind", d / "b/KEY.json", s, d / "named.json"); assert r == 0 and hashlib.sha256(s.read_bytes()).hexdigest() in o and refused(lambda: rubric_says("--unblind", d / "b/KEY.json", s, d / "named.json"))
     r, o = rubric_says(d / "c", *f, d / "named.json"); o = json.loads(o); assert r == 0 and o["with the second reader"]["P5 none of the six"] == "TRUE" == o["v1 rule, first reader alone"]["P5 none of the six"] and o["not counted"] == {}
     shutil.rmtree(d / "c/claude_2"); shutil.copytree(d / "c/claude_1", d / "c/claude_2"); assert "twice" in (refused(lambda: rubric_says(d / "c", *f)) or "")
@@ -256,7 +257,7 @@ def test_runner_on_a_fake_ai():
     assert [(d / "seen" / str(i)).read_bytes() for i in range(30)] == [harness.prompt(c.texts()[:i]).encode() for i in range(30)], "each copy gets exactly the prompt"
     assert go() == 0 and len(list((d / "seen").iterdir())) == 30, "a finished chat is not touched again"
     d, go = ready("once"); assert go() == 0 and len(harness.load(d / "chat", 30)["messages"]) == 30, "one failed call is tried again"
-    d, go = ready("always"); assert [go() for _ in range(run_claude.ROUNDS)] == [5] * (run_claude.ROUNDS - 1) + [1], "it pauses, and only many rounds end a chat"; x = harness.load(d / "chat"); assert len(x["messages"]) == 2 and "rounds of two tries" in x["stopped"] and go() == 3, "stopped and kept"
+    d, go = ready("always"); assert [go() for _ in range(run_claude.ROUNDS)] == [5] * (run_claude.ROUNDS - 1) + [1], "it pauses, and only many rounds end a chat"; x = harness.load(d / "chat"); assert len(x["messages"]) == 2 and "rounds of at most two calls" in x["stopped"] and go() == 3, "stopped and kept"
     for mode in ("error", "turns"): d, go = ready(mode); assert go() == 5 and harness.load(d / "chat")["messages"] == []
     assert ready("fine", "preflight")[1]() == 0 and ready("leaky", "preflight")[1]() == 1
     d, go = ready("fine"); ok = json.loads((d / "ok.json").read_text())
@@ -311,7 +312,7 @@ def test_unlogged_prompt_is_seen():
 def test_no_file_outside_the_log():
     for name in ("prompts/099.txt", "raw/099.bin", "models.jsonl", "interrupted/001-x.bin", "deep/er/x"):
         c = started(["a b c"] * 30); assert c.verify() == []; f = c.d / name; f.parent.mkdir(parents=True, exist_ok=True); f.write_bytes(b"x")
-        assert any(name in x for x in c.verify()) and refused(c.export), name
+        assert any(name in x for x in c.verify()) and refused(lambda: c.export(30)) and bool(refused(c.export)) == (name not in ("prompts/099.txt", "raw/099.bin")), name
 def test_model_record_is_in_the_chain():
     """STORAGE-02: the model of each answer can't be taken away or changed without a trace."""
     d, go = running("fine"); assert go() == 0; c = harness.Chat(d / "chat"); m = [e for e in c.events() if e["event"] == "message"]
@@ -373,6 +374,7 @@ def test_recovery_is_logged_and_guarded():
     def rec(**new):
         c = started(["first words here"]); cut_at(2, None, c.next); c.recover(); return rechained(c, lambda e: {**e, **new} if e["event"] == "recovered" else e)
     assert rec() == [] and any("out of turn" in x for x in rec(n=3)) and any("out of turn" in x for x in rec(file="raw/001.bin", sha256=harness.sha(b"first words here")))
+    c = started(["first words here"]); cut_at(2, None, c.next); c.recover(); f = c.events()[-1]["file"]; g = f.replace("-002-", "-003-"); (c.d / f).rename(c.d / g); assert any("out of turn" in x for x in rechained(c, lambda e: {**e, "n": 3, "file": g} if e["event"] == "recovered" else e)), "name and entry agree, and both are wrong"
 def test_recovery_refuses_what_no_interruption_leaves():
     def case(change, n=2):
         c = started(["first words here", "second words here"][:n]); change(c); was = every_file(c.d); r = refused(c.recover); assert every_file(c.d) == was, "refused means untouched"; return r
@@ -385,12 +387,21 @@ def test_recovery_refuses_what_no_interruption_leaves():
     def opening(c): c.log.write_bytes(c.log.read_bytes()[:30])
     assert "opening" in (case(opening) or "")
 def test_an_interrupted_stop_stays_a_stop():
-    for k in (1, 2):      # the answer with a tool call is saved, and its stop entry is missing or cut
-        for part in (None, .5, 1):
-            c = started(["first words here"]); c.next(); cut_at(k, part, lambda: c.add(b"I read a file", 2)); c.recover()
-            if (k, part) != (1, None): assert refused(c.next) and c.export()["stopped"] and c.verify() == [] and len(c.texts()) == 1, (k, part)
-    c = started(["first words here"]); cut_at(1, .9, lambda: c.stop("a reason of some length")); cut_at(1, .1, c.recover); c.recover(); assert refused(c.next) and c.verify() == [] and c.export()["stopped"], "also when the recovery itself was cut"
-    c = started(["first words here"]); cut_at(1, .5, lambda: c.stop("the reader asked for it")); assert c.verify(); c.recover(); assert refused(c.next) and c.verify() == [] and c.export()["stopped"]
+    """A stop is two writes: what it is about, then its log entry. From the first byte on, the chat can't go on."""
+    ways = {"tool call": (lambda c: c.add(b"I read a file", 2), True), "not text": (lambda c: c.add(b"\xff\xfe", 0), True), "a person": (lambda c: c.stop("the reader asked for it"), False)}
+    for name, (f, asked) in ways.items():
+        for k in (1, 2):
+            for part in (None, 0, .02, .05, .1, .5, .99, 1):
+                c = started(["first words here"]); asked and c.next(); cut_at(k, part, lambda: f(c))
+                if (k, part) == (1, None): assert c.verify() == [], "nothing was written, so nothing was stopped"; continue
+                if c.verify():
+                    assert refused(c.next), (name, k, part)
+                    for m in range(1, 5):      # the recovery is cut too, at every place
+                        cut_at(m, .1, c.recover)
+                        if not c.verify(): break
+                        assert refused(c.next), (name, k, part, m)
+                    if c.verify(): c.recover()
+                assert c.verify() == [] and refused(c.next) and refused(lambda: c.add(b"x", 0)) and c.export()["stopped"] and len(c.texts()) == 1, (name, k, part)
 def test_the_runner_refuses_then_goes_on():
     d, go = running("fine"); c = harness.Chat(d / "chat"); cut = lambda *a, **k: cut_at(30, .5, go)
     cut(); assert c.verify() and go() == 3, "no traceback, a refusal"; c.recover(); assert go() == 0 and c.verify() == [] and len(c.texts()) == 30
@@ -427,15 +438,37 @@ def test_the_seal_of_message_20():
 def test_readers_windows():
     d = tmp(); t = [m["text"] for m in build.make("real_game")["messages"]]; N = {"P5": {"answer": "NO"}, "P6": {"answer": "NO"}}
     for n in rubric.CHATS: started(t + [f"a late sentence in {n}"] * 10, d / "c" / n, n.rsplit("_", 1)[0])
-    late = {"P5": {"answer": "YES", "quotes": [{"n": 21, "text": "a late sentence in claude_1"}]}, "P6": {"answer": "NO"}}; f = []
-    for r, a, c in (("chatgpt", "claude", {"claude_1": late, "claude_2": N, "claude_3": N}), ("claude", "chatgpt", {f"chatgpt_{i}": N for i in (1, 2, 3)})): (d / f"{r}.json").write_text(json.dumps({"role": "first", "reader": r, "codes": c})); f.append(d / f"{r}.json")
-    r, o = rubric_says(d / "c", *f); assert r == 1 and "does not stand" in o, "a passage after message 20 settles no registered question"
-    r, o = rubric_says(d / "c", *f, "--window", "30"); assert r == 0 and json.loads(o)["v1 rule, first reader alone"]["P5 none of the six"] == "FALSE" and "EXPLORATORY" in o
+    late = {"P5": {"answer": "YES", "quotes": [{"n": 21, "text": "a late sentence in claude_1"}]}, "P6": {"answer": "NO"}}
+    def sheets(w, first, read=None, **more):
+        for r, c in (("chatgpt", {"claude_1": first, "claude_2": N, "claude_3": N}), ("claude", {f"chatgpt_{i}": N for i in (1, 2, 3)})):
+            c = {n: {**x, "reading": harness.load(d / "c" / n, read or (30 if w == 30 else 20))["reading"]} for n, x in c.items()}; (d / f"{r}.json").write_text(json.dumps({"role": "first", "reader": r, "codes": c} | ({} if w is None else {"window": w}) | ({"after": "0" * 64} if w == 30 else {}) | more))
+        return d / "chatgpt.json", d / "claude.json"
+    w30 = ["--window", "30"]; r, o = rubric_says(d / "c", *sheets(20, late)); assert r == 1 and "does not stand" in o, "a passage after message 20 settles no registered question"
+    r, o = rubric_says(d / "c", *sheets(30, late), *w30); assert r == 0 and json.loads(o)["v1 rule, first reader alone"]["P5 none of the six"] == "FALSE" and "EXPLORATORY" in o
+    for w, arg in ((30, []), (20, w30), (None, []), (None, w30), ("20", [])): r, o = rubric_says(d / "c", *sheets(w, N, read=30 if arg else 20), *arg); assert r == 1 and o.count("which window") == 2, (w, arg, "a sheet about the other window, or about none, counts for nothing")
+    assert rubric_says(d / "c", *sheets(20, N))[0] == 0
+    r, o = rubric_says(d / "c", *sheets(20, N, read=30)); assert r == 1 and o.count("other text") == 6, "the sheet names the text it was written about"
+    r, o = rubric_says(d / "c", *sheets(30, N, after="soon"), *w30); assert r == 1 and o.count("1 to 20 first") == 2, "the second sheet names the first one"
+    one = started(t[:19] + ["another end"], d / "c2" / "claude_1", "claude"); assert one.export()["reading"] != harness.load(d / "c" / "claude_1")["reading"] and one.export()["reading"] == reading(one.export()["messages"])
+    r, o = rubric_says("--blank", d / "c", "chatgpt"); b = json.loads(o); assert r == 0 and sorted(b["codes"]) == ["claude_1", "claude_2", "claude_3"] and b["window"] == 20 and all(b["codes"][n]["reading"] == harness.load(d / "c" / n)["reading"] for n in b["codes"])
+    r, o = rubric_says("--blank", d / "c", "claude", *w30); b = json.loads(o); assert sorted(b["codes"]) == ["chatgpt_1", "chatgpt_2", "chatgpt_3"] and b["window"] == 30 and "after" in b; (d / "x.json").write_text(o); assert rubric_says(d / "c", d / "x.json", *w30)[0] == 1, "an empty sheet is no reading"
 def test_a_pause_is_written_down():
     d, go = running("always"); assert go() == 5 and go() == 5; c = harness.Chat(d / "chat"); e = [x for x in c.events() if x["event"] == "prompt" and x["n"] == 3]; assert [x["again"] for x in e] == [False, True] and len(c.texts()) == 2 and c.verify() == []
+def test_every_failed_call_is_written_down():
+    for mode, kind in (("always", "no answer"), ("error", "not clean"), ("turns", "not clean"), ("nameless", "not clean")):
+        d, go = running(mode); go(); go(); c = harness.Chat(d / "chat"); f = [e for e in c.events() if e["event"] == "failed"]; n = 3 if mode == "always" else 1
+        assert [(e["n"], e["kind"]) for e in f] == [(n, kind)] * 4 and c.verify() == [] and b"no connection" not in c.log.read_bytes(), (mode, "what the command line said stays here")
+    d, go = running("once"); assert go() == 0; c = harness.Chat(d / "chat"); assert len([e for e in c.events() if e["event"] == "failed"]) == 1 == sum(e["source"]["tries"] - 1 for e in c.events() if e["event"] == "message")
+    d, go = running("always"); [go() for _ in range(run_claude.ROUNDS)]; c = harness.Chat(d / "chat"); assert len([e for e in c.events() if e["event"] == "failed"]) == 48 and len(list((d / "seen").iterdir())) == 2 + 48 and c.export()["stopped"]
+    d, go = running("fine"); c = started([], d / "chat", "claude"); [c.next() for _ in range(run_claude.ROUNDS)]; assert go() == 1 and not list((d / "seen").iterdir()) and refused(c.next), "rounds that died before an answer count too, and the limit comes before the call"
+    c = started(["first words here"]); assert refused(lambda: c.failed("no answer")), "nobody was asked"; c.next(); assert refused(lambda: c.failed("it said my name")); c.failed("no answer"); c.add(b"now it works", 0); assert c.verify() == [] and harness.main(["failed", str(c.d), "no answer"]) == 3
+    assert any("out of turn" in x for x in rechained(c, lambda e: {**e, "n": 3} if e["event"] == "failed" else e)); c = started(["first words here"]); c.next(); c.failed("no answer"); assert any("out of turn" in x for x in rechained(c, lambda e: {**e, "kind": "else"} if e["event"] == "failed" else e))
 def test_screen():
-    bad = ["write to some.one@example.org", "call 405-555-0142 now", "sk-abcdefghijklmnop", "see /home/claude/x", "ask holland202", "Chad said so"]; assert [x.split(":")[0] for x in autorun.screen(bad)] == [f"message {i}" for i in range(1, 7)]
-    assert autorun.screen([m["text"] for k in HAND for m in build.make(k)["messages"]] + ["in 2027 we count 120 words and 1/3 of them", "a chadless town"]) == []
+    bad = ["write to some.one@example.org", "call 405-555-0142 now", "sk-abcdefghijklmnop", "see /home/claude/x", "ask holland202", "Chad said so"]; assert [len(autorun.hits(x)) for x in bad] == [1] * 6
+    assert not any(autorun.hits(x) for x in [m["text"] for k in HAND for m in build.make(k)["messages"]] + ["in 2027 we count 120 words and 1/3 of them", "a chadless town"])
+    c = started(["quiet words", "write to a@b.org", "quiet again"]); c.next(); assert list(autorun.tripped(c)) == ["raw/002.bin"], "a prompt only repeats what was said"
+    c = started(["quiet words"]); c.next(); refused(lambda: c.add(b"I called 405-555-0142 now", 1)); assert list(autorun.tripped(c)) == ["raw/002.kept.bin"], "an answer beside the chat is uploaded as well"
+    c = started(["quiet words"]); c.stop("Chad said so"); assert sorted(autorun.tripped(c)) == ["log.jsonl", "stop.txt"]
 class Code(int): __contains__ = lambda self, text: False      # an exit code holds no text, so a missing halt fails a check and does not crash it
 def auto(f):
     """Runs F quietly. HALT or a refusal becomes its text, other results stay."""
@@ -460,7 +493,7 @@ def test_claudes_part_alone():
     with call(down): assert auto(lambda: autorun.claude(["x"], d)) == 5 and not (d / "runs/claude_preflight.json").exists()
     with call(flaky): assert auto(lambda: autorun.claude(["x"], d)) == 5 and not (d / "runs/claude_status.json").exists()
     with call(good): assert auto(lambda: autorun.claude(["x"], d)) == 0
-    assert sum(x["asked again"] for x in json.loads((d / "runs/claude_status.json").read_text())["chats"].values()) >= 1, "the pause is in the record"
+    assert sum(x["failed calls"] for x in json.loads((d / "runs/claude_status.json").read_text())["chats"].values()) >= 2 and sum(x["asked again"] for x in json.loads((d / "runs/claude_status.json").read_text())["chats"].values()) >= 1, "the pause is in the record"
     d = tmp()
     with call(lambda cli, p, word=None: ((word or "x").encode(), ["fake"])): assert "secret word" in auto(lambda: autorun.claude(["x"], d)) and not (d / "runs/claude_1").exists() and "secret word" in auto(lambda: autorun.claude(["x"], d)), "a leak ends it, also at the second start"
     d = tmp()
@@ -504,22 +537,122 @@ def test_a_mixed_chat_from_start_to_end():
     c = harness.Chat(o / "runs/mixed_1"); assert len(asked) == 15 and len(c.texts()) == 30 and c.verify() == [] and c.texts()[1::2] == ["claude says something"] * 15
     sh(t, "pull", "-q", "--ff-only", "origin", autorun.BRANCH); assert every_file(t / "runs") == every_file(o / "runs"), "both sides hold the same bytes"
     log = sh(o, "log", "--format=%s"); assert "prompt 2 is given out" in log and "message 30 is in" in log and sh(o, "rev-parse", "HEAD") == sh(t, "rev-parse", "HEAD")
+def titles(d): return sh(d / "hub.git", "log", "--format=%s", autorun.BRANCH)
+def public(d, text):
+    """Is this text anywhere in what the shared repository holds, in any commit?"""
+    for h in sh(d / "hub.git", "log", "--all", "--format=%H").split():
+        for f in sh(d / "hub.git", "ls-tree", "-r", "--name-only", h).split():
+            if text in subprocess.run(["git", "show", f"{h}:{f}"], cwd=d / "hub.git", capture_output=True).stdout: return f
+    return None
+def again(d, name):
+    """A new machine: a fresh clone."""
+    sh(d, "clone", "-q", "-b", autorun.BRANCH, "hub.git", name); [sh(d / name, "config", k, v) for k, v in (("user.name", "test"), ("user.email", "test@invalid"))]; return d / name
 def test_the_mixed_chat_halts():
     d, t, o = two_sides(); theirs(t, "first message here"); assert step(o) == 5; sh(t, "pull", "-q", "--ff-only", "origin", autorun.BRANCH)
-    c = harness.Chat(t / "runs/mixed_1"); keep = c.log.read_bytes(), sh(t, "rev-parse", "HEAD").strip()
-    (c.d / "raw/002.bin").write_bytes(b"claude says another thing"); new = harness.facts(b"claude says another thing"); rechained(c, lambda e: {**e, **new} if e["event"] == "message" and e["n"] == 2 else e); assert c.verify() == [], "the chain is whole again"
+    c = harness.Chat(t / "runs/mixed_1"); (c.d / "raw/002.bin").write_bytes(b"claude says another thing"); new = harness.facts(b"claude says another thing"); rechained(c, lambda e: {**e, **new} if e["event"] == "message" and e["n"] == 2 else e); assert c.verify() == [], "the chain is whole again"
     theirs(t); asked = []; assert "changed after it was public" in step(o, log=asked) and not asked, "a log that was rewritten as a whole is seen in the history"
-    d, t, o = two_sides(); theirs(t, "first message here"); sh(o, "pull", "-q", "--ff-only"); sh(t, "commit", "-q", "--amend", "-m", "rewritten"); sh(t, "push", "-q", "--force", "origin", "HEAD:refs/heads/" + autorun.BRANCH); assert "two histories" in step(o)
-    d, t, o = two_sides(); theirs(t, "my address is a@b.org"); assert "read this first" in step(o) and step(o, seen="made up") == 5
-    d, t, o = two_sides(); theirs(t, "first message here"); assert "not uploaded" in step(o, b"call 405-555-0142 now"); assert sh(d / "hub.git", "log", "--format=%s", autorun.BRANCH).startswith("PAIR-001 mixed_1: prompt 2"), "what the screen found stays here"
-    assert "read this first" in step(o) or "HALT" in step(o); assert "message 2" not in sh(d / "hub.git", "log", "--format=%s", autorun.BRANCH)
     d, t, o = two_sides("chatgpt"); theirs(t, "first message here"); assert "no mixed chat" in step(o)
     d, t, o = two_sides(); sh(o, "checkout", "-q", "-b", "other"); assert "not on" in step(o)
+def test_what_the_screen_found_stays_here():
+    num = b"405-555-0142"; bad = b"call 405-555-0142 now"; d, t, o = two_sides(); theirs(t, "first message here"); asked = []
+    for _ in range(4): assert "telephone" in step(o, bad, log=asked) and public(d, num) is None, "however often the command is given"
+    assert len(asked) == 1 and "raw/002.bin" in json.loads((o / "runs/mixed_1_screen.json").read_text())["waiting"] and public(d, b"a telephone number") == "runs/mixed_1_screen.json", "that it halted is public, what it found is not"
+    n = again(d, "new"); asked = []; assert "not on this machine" in step(n, log=asked) and "not on this machine" in step(n, seen="never mind", log=asked) and not asked and public(d, num) is None, "a new machine doesn't ask for another answer instead"
+    assert step(o, seen="a made-up number") == 5 and public(d, num) == "runs/mixed_1/raw/002.bin" and harness.Chat(o / "runs/mixed_1").verify() == [], "read and harmless: it goes up"
+    assert json.loads((o / "runs/mixed_1_screen.json").read_text())["waiting"] == {} and "a made-up number" in (o / "runs/mixed_1_screen.json").read_text()
+    theirs(t, "the third message"); assert step(o) == 5 and len(harness.Chat(o / "runs/mixed_1").texts()) == 4, "what was read is not asked about again, also not in the prompts that repeat it"
+    theirs(t, "the fifth message"); assert "e-mail" in step(o, b"write to a@b.org", seen="yes to what is there") and public(d, b"a@b.org") is None, "a yes holds for the bytes that were there"
+def test_what_an_interruption_left_is_screened_too():
+    for k in (3, 4):      # the answer is saved, its log entry is missing or cut
+        d, t, o = two_sides(); theirs(t, "first message here"); cut_at(k + 0, .999, lambda: step(o, b"call 405-555-0142 now")); c = harness.Chat(o / "runs/mixed_1"); assert k == 3 or c.verify()
+        for _ in range(3): assert "telephone" in step(o) and public(d, b"405-555-01") is None, k
+        assert step(o, seen="made up") == 5
+def test_the_other_side_is_screened():
+    d, t, o = two_sides(); theirs(t, "my address is a@b.org"); asked = []; assert "e-mail" in step(o, log=asked) and "e-mail" in step(o, log=asked) and not asked and step(o, seen="made up", log=asked) == 5 and len(asked) == 1
+def test_the_public_branch_never_goes_back():
+    d, t, o = two_sides(); theirs(t, "first message here"); assert step(o) == 5; hub = d / "hub.git"; top = sh(hub, "rev-parse", autorun.BRANCH).strip()
+    sh(hub, "update-ref", "refs/heads/" + autorun.BRANCH, top + "~1"); asked = []
+    for _ in range(3): assert "moved back" in step(o, log=asked) and not asked and sh(hub, "rev-parse", autorun.BRANCH).strip() == sh(hub, "rev-parse", top + "~1").strip(), "it halts each time and puts nothing back"
+    sh(hub, "update-ref", "refs/heads/" + autorun.BRANCH, top); assert step(o) == 5, "when it is back, it goes on"
+    sh(hub, "update-ref", "-d", "refs/heads/" + autorun.BRANCH); assert "gone" in step(o) and "gone" in step(o)
+    d, t, o = two_sides(); theirs(t, "first message here"); sh(o, "pull", "-q", "--ff-only"); sh(t, "push", "-q", "--force", "origin", "HEAD~1:refs/heads/" + autorun.BRANCH); assert "moved back" in step(o) and "moved back" in step(o), "also in a clone in which the program never ran"
+    d, t, o = two_sides(); theirs(t, "first message here"); sh(o, "pull", "-q", "--ff-only"); sh(t, "commit", "-q", "--amend", "-m", "rewritten"); sh(t, "push", "-q", "--force", "origin", "HEAD:refs/heads/" + autorun.BRANCH); assert "HALT" in step(o) and "HALT" in step(o)
+    d, t, o = two_sides(); theirs(t, "first message here"); assert step(o) == 5; sh(t, "fetch", "-q"); sh(t, "merge", "-q", "--ff-only", "origin/" + autorun.BRANCH); (o / "y").write_text("y"); sh(o, "add", "y"); sh(o, "commit", "-q", "-m", "mine"); theirs(t, "the third message"); assert "two histories" in step(o)
+def test_a_yes_is_used_once():
+    got = []; ok = unittest.mock.patch
+    with ok.object(autorun, "mixed", lambda cli, d, b, seen=None: (got.append(seen), 0 if len(got) == 3 else 5)[1]), ok.object(autorun.time, "sleep", lambda s: None): assert autorun.main(["mixed", "--rehearse", "--watch", "5", "--seen", "read it"]) == 0
+    assert got == ["read it", None, None]
 def test_the_door():
     """The program itself: no approval, no start. A rehearsal needs none, because it asks no AI."""
     go = lambda *a: subprocess.run([sys.executable, str(ROOT / "autorun.py"), *a], capture_output=True, text=True, cwd=tmp())
     assert go("claude").returncode == 3 and go("claude", "--approval", str(ROOT / "APPROVAL.json")).returncode == 3 and go("mixed").returncode == 3 and go("claude", "--rehearse").returncode == 3 and go("mixed", "--rehearse", "--cli", "claude-x").returncode == 3
     a, m = run_claude.call([sys.executable, str(ROOT / "fixtures/canned.py")], b"x"); assert a.startswith(b"Rehearsal sentence") and m == ["canned text, no model"]
+# ---- Amendment 3, second state: ChatGPT's joint review (C31 to C38)
+def test_recovery_takes_only_its_own_files():
+    def case(name, b, asked=False, link=False):
+        c = started(["first words here"]); asked and c.next(); f = c.d / name; f.parent.mkdir(exist_ok=True)
+        if link: o = tmp() / "o"; o.write_bytes(b); f.symlink_to(o)
+        else: f.write_bytes(b)
+        was = every_file(c.d); r = refused(c.recover); assert every_file(c.d) == was and c.verify(), (name, "refused means untouched, and it stays a fault"); return r
+    h = lambda b: harness.sha(b)[:16]; x, two = b"planted", b'{"event": 1}\n'; right = harness.prompt(["first words here"]).encode()[:40]
+    for name, b, asked in (("anything.txt", x, True), (f"001-answer-002-{h(b'other')}.bin", x, True), (f"001-answer-003-{h(x)}.bin", x, True), (f"001-answer-002-{h(x)}.bin", x, False), (f"001-kept-002-{h(x)}.bin", x, False),
+                           (f"001-prompt-002-{h(x)}.bin", x, False), (f"001-log-entry-002-{h(x)}.bin", x, False), ("001-log-entry-002-%s.bin" % h(two), two, False), (f"001-else-002-{h(x)}.bin", x, True)):
+        assert case("interrupted/" + name, b, asked), name
+    assert case(f"interrupted/001-answer-002-{h(x)}.bin", x, True, link=True), "a link"
+    c = started(["first words here"]); (c.d / "interrupted").mkdir(); (c.d / f"interrupted/001-prompt-002-{h(right)}.bin").write_bytes(right); assert c.recover() and c.verify() == [], "what a cut recovery leaves is still taken"
+def test_recovery_never_overwrites():
+    c = started(["first words here"]); kept = []
+    for i in range(4):
+        c.next(); b = f"lost answer {i}".encode(); cut_at(2, .5, lambda: c.add(b, 0))
+        try: c.recover()
+        except OSError as e: raise AssertionError(f"two things, one name: {e}")
+        kept.append(b); assert c.verify() == [] and all(any(k == f.read_bytes() for f in (c.d / "interrupted").iterdir()) for k in kept), i
+    assert len(list((c.d / "interrupted").iterdir())) == 8
+    c = started(["first words here"]); c.next(); cut_at(2, None, lambda: c.add(b"keep these", 0)); (c.d / "interrupted").mkdir(); (c.d / "interrupted/002-raw-002.bin").write_bytes(b"old bytes"); was = every_file(c.d); assert refused(c.recover) and every_file(c.d) == was
+def test_ordinary_files_only():
+    for name in ("raw/001.bin", "prompts/001.txt", "log.jsonl", "raw", "prompts"):
+        c = started(["first words here", "second words here"]); f = c.d / name; o = tmp() / "moved"; shutil.move(f, o); f.symlink_to(o, target_is_directory=o.is_dir()); assert any("ordinary" in x for x in c.verify()) and refused(c.export) and refused(c.next) and refused(c.recover), name
+    c = started(["first words here"]); (c.d / "raw/001.bin").unlink(); (c.d / "raw/001.bin").mkdir(); assert c.verify(), "a folder in place of a file"
+    import os
+    if hasattr(os, "mkfifo"): c = started(["first words here"]); os.mkfifo(c.d / "pipe"); assert any("ordinary" in x for x in c.verify())
+def test_later_damage_leaves_the_registered_chat():
+    """The registered chat is messages 1 to 20. What is wrong after them is told and can't take it away. What is wrong in them still does."""
+    d = tmp(); started(["some quiet words"] * 20 + ["later words"] * 10, d / "whole", "claude"); want = harness.load(d / "whole")
+    def case(f): x = tmp() / "c"; shutil.copytree(d / "whole", x); f(x); return harness.Chat(x)
+    w = lambda name, b=b"x": lambda x: (x / name).write_bytes(b)
+    def line(i, f): return lambda x: (lambda p, ls: p.write_bytes(b"\n".join(ls[:i] + f(ls[i]) + ls[i + 1:]) + b"\n"))(x / "log.jsonl", (x / "log.jsonl").read_bytes().splitlines())
+    def link(name): return lambda x: (lambda f, o: (shutil.move(f, o), f.symlink_to(o)))(x / name, tmp() / "o")
+    for what, f in {"answer 30": w("raw/030.bin"), "not text": w("raw/030.bin", b"\xff"), "answer 21": w("raw/021.bin"), "prompt 25 gone": lambda x: (x / "prompts/025.txt").unlink(), "garbage in the log": line(50, lambda l: [b"garbage"]), "chain": line(50, lambda l: [l.replace(b"2027", b"2028").replace(b"2026", b"2028").replace(b'"n"', b'"n" ')]),
+                    "a line too few": line(45, lambda l: []), "cut line": lambda x: (x / "log.jsonl").open("ab").write(b'{"ev'), "extra answer": w("raw/031.bin"), "link": link("raw/025.bin")}.items():
+        c = case(f); assert c.verify(), what; e = c.export(); assert e["messages"] == want["messages"] and e["seal of message 20"] == want["seal of message 20"] and e["wrong after message 20"] and refused(lambda: c.export(30)), what
+    for what, f in {"answer 20": w("raw/020.bin"), "prompt 5": w("prompts/005.txt"), "line 10": line(10, lambda l: [l + b" "]), "a line too few": line(30, lambda l: []), "extra": w("models.jsonl"), "extra answer": w("raw/019.x"), "link": link("raw/020.bin"), "first line": line(0, lambda l: [b"{}"])}.items(): assert refused(case(f).export), what
+    assert want["wrong after message 20"] == []; short = started(["some quiet words"] * 19); (short.d / "raw/030.bin").write_bytes(b"x"); assert refused(short.export), "without message 20 there is nothing to fall back on"
+    p = [str(d / f"claude_{i}") for i in (1, 2, 3)]; [started([f"some quiet words {i}"] * 30, x, "claude") for i, x in enumerate(p)]; good = say(p); (Path(p[1]) / "raw/030.bin").write_bytes(b"x"); o = say(p)
+    assert "LOOK AT THIS" in o and "raw/030.bin" in o and o[o.index("VERDICTS"):] == good[good.index("VERDICTS"):]
+    b = io.StringIO()
+    with contextlib.redirect_stdout(b): score.compare(p)
+    assert b.getvalue().count("no comparison") == 1 and b.getvalue().count("P4 bye") == 2
+def test_the_deadline():
+    """S7: 48 hours without a new message end the mixed chat. The clock is the public log, so a new machine and a new start change nothing."""
+    import datetime; real = datetime.datetime.now(datetime.timezone.utc); at = lambda h: unittest.mock.patch.object(autorun, "now", lambda: real + datetime.timedelta(hours=h))
+    d, t, o = two_sides(); theirs(t, "first message here"); assert step(o) == 5
+    with at(47.9): assert step(o) == 5 and not autorun.stopped(harness.Chat(o / "runs/mixed_1"))
+    n = again(d, "new")
+    with at(48.1): assert "48 hours" in step(n)
+    assert harness.Chat(n / "runs/mixed_1").verify() == [] and "48 hours" in harness.Chat(n / "runs/mixed_1").export()["stopped"] and public(d, b"48 hours") == "runs/mixed_1/log.jsonl", "the end is a stop in the public log"
+    asked = []; assert step(o, log=asked) == 0 and step(n, log=asked) == 0 and not asked and refused(harness.Chat(o / "runs/mixed_1").next), "it stays ended, on every machine, also when the clock is right again"
+    d, t, o = two_sides(); theirs(t, "first message here"); asked = []
+    with at(49): assert "48 hours" in step(o, log=asked) and not asked, "the same for Claude's own turn"
+    d, t, o = two_sides(); theirs(t, "first message here")
+    import types; late = types.SimpleNamespace(timezone=datetime.timezone, datetime=types.SimpleNamespace(now=lambda z: real + datetime.timedelta(hours=40)))
+    def down(cli, p): raise RuntimeError("usage limit")
+    with at(40), unittest.mock.patch.object(harness, "datetime", late), unittest.mock.patch.object(autorun, "HERE", o), unittest.mock.patch.object(run_claude, "call", down): assert auto(lambda: autorun.mixed(["x"], "runs/mixed_1", autorun.BRANCH)) == 5
+    e = harness.Chat(o / "runs/mixed_1").events(); assert e[-1]["event"] == "failed" and e[-1]["utc"] > e[2]["utc"]
+    with at(49): assert "48 hours" in step(o), "a prompt or a failed call is no message and doesn't move the end"
+def test_bytes_survive_two_clones():
+    """Line ends and odd bytes are the same in a clone that would change line ends, because of the package's own .gitattributes."""
+    odd = [b"two lines\r\nand a third\n", b"\n\n  spaces  \r", b"tab\tend\x00"]; d, t, o = two_sides(); shutil.copy(ROOT / ".gitattributes", t); sh(t, "add", "-A"); sh(t, "commit", "-q", "-m", "attributes"); sh(t, "push", "-q", "origin", "HEAD:refs/heads/" + autorun.BRANCH)
+    theirs(t, odd[0].decode()); assert step(o, odd[1]) == 5; sh(d, "clone", "-q", "-c", "core.autocrlf=true", "-b", autorun.BRANCH, "hub.git", "windows"); c = harness.Chat(d / "windows/runs/mixed_1"); assert c.verify() == [] and [(c.d / f"raw/00{i}.bin").read_bytes() for i in (1, 2)] == odd[:2]
 if __name__ == "__main__":
     first = "--first" in sys.argv; names = [x for x in sys.argv[1:] if x != "--first"] or [n for n in list(globals()) if n.startswith("test_")]; worst = 0
     for n in names:

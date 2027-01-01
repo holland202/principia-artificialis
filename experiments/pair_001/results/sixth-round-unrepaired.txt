@@ -1,0 +1,142 @@
+# The new checks on the UNREPAIRED head d55de51, January 1, 2027. Made-up text, no model call. CRASHED is no finding.
+holds   test_v1_is_untouched
+holds   test_forecast_copy_equals_plan
+holds   test_source_records_are_untouched
+holds   test_forecast_table_equals_sources
+holds   test_prompt_holds_only_the_chat
+holds   test_opening_words_once
+holds   test_who_is_who
+holds   test_raw_bytes_survive
+holds   test_word_limit
+holds   test_tool_call_stops_and_is_kept
+holds   test_order_and_end
+holds   test_changes_are_seen
+holds   test_a_planted_turn_is_flagged
+holds   test_all_sixteen_combinations
+holds   test_handwritten_chats
+holds   test_frozen_definitions
+holds   test_known_blind_spots_of_v1
+holds   test_side_counts
+holds   test_report_is_v1_word_for_word
+holds   test_report_refuses
+holds   test_shuffle_check
+holds   test_coupling_by_hand
+holds   test_pseudo_pairs
+holds   test_order_check
+holds   test_pseudo_p3
+holds   test_blind_packets
+holds   test_sheets
+holds   test_combine
+holds   test_forged_logs_are_seen
+holds   test_export_needs_verify
+holds   test_scorer_takes_only_verified_runs
+holds   test_readers_from_start_to_end
+holds   test_runner_on_a_fake_ai
+holds   test_turns_in_a_mixed_chat
+holds   test_mixed_chats_are_kept_apart
+holds   test_power
+holds   test_unlogged_prompt_is_seen
+holds   test_no_file_outside_the_log
+holds   test_model_record_is_in_the_chain
+holds   test_model_record_is_required
+holds   test_no_model_name_is_no_clean_answer
+holds   test_interrupted_anywhere
+holds   test_recovery_can_be_interrupted_too
+holds   test_recovery_is_logged_and_guarded
+holds   test_recovery_refuses_what_no_interruption_leaves
+FAILED  test_an_interrupted_stop_stays_a_stop ('a person', 1, 0)
+holds   test_the_runner_refuses_then_goes_on
+holds   test_the_first_approval_is_kept_and_does_not_fit
+holds   test_the_first_twenty_are_the_registered_chat
+holds   test_the_seal_of_message_20
+FAILED  test_readers_windows (30, [], 'a sheet about the other window, or about none, counts for nothing')
+holds   test_a_pause_is_written_down
+CRASHED test_screen AttributeError: module 'autorun' has no attribute 'hits'
+holds   test_claudes_part_alone
+holds   test_mending
+holds   test_a_mixed_chat_from_start_to_end
+holds   test_the_mixed_chat_halts
+FAILED  test_what_the_screen_found_stays_here however often the command is given
+FAILED  test_what_an_interruption_left_is_screened_too 3
+holds   test_the_other_side_is_screened
+FAILED  test_the_public_branch_never_goes_back it halts each time and puts nothing back
+FAILED  test_a_yes_is_used_once 
+holds   test_the_door
+FAILED  test_recovery_takes_only_its_own_files ('interrupted/anything.txt', 'refused means untouched, and it stays a fault')
+FAILED  test_recovery_never_overwrites 
+FAILED  test_ordinary_files_only raw/001.bin
+CRASHED test_later_damage_leaves_the_registered_chat harness.Refused: /tmp/tmpikbjdqjx/c: not exported, verify found: raw/030.bin: differs from the log
+67 checks, exit 1
+
+# B: after the first repairs, the checks for the 48 hours, the readings in the sheets and the failed calls, before those were built
+holds   test_v1_is_untouched
+holds   test_forecast_copy_equals_plan
+holds   test_source_records_are_untouched
+holds   test_forecast_table_equals_sources
+holds   test_prompt_holds_only_the_chat
+holds   test_opening_words_once
+holds   test_who_is_who
+holds   test_raw_bytes_survive
+holds   test_word_limit
+holds   test_tool_call_stops_and_is_kept
+holds   test_order_and_end
+holds   test_changes_are_seen
+holds   test_a_planted_turn_is_flagged
+holds   test_all_sixteen_combinations
+holds   test_handwritten_chats
+holds   test_frozen_definitions
+holds   test_known_blind_spots_of_v1
+holds   test_side_counts
+holds   test_report_is_v1_word_for_word
+holds   test_report_refuses
+holds   test_shuffle_check
+holds   test_coupling_by_hand
+holds   test_pseudo_pairs
+holds   test_order_check
+holds   test_pseudo_p3
+FAILED  test_blind_packets 
+holds   test_sheets
+holds   test_combine
+holds   test_forged_logs_are_seen
+holds   test_export_needs_verify
+holds   test_scorer_takes_only_verified_runs
+CRASHED test_readers_from_start_to_end KeyError: 'reading'
+holds   test_runner_on_a_fake_ai
+holds   test_turns_in_a_mixed_chat
+holds   test_mixed_chats_are_kept_apart
+holds   test_power
+holds   test_unlogged_prompt_is_seen
+holds   test_no_file_outside_the_log
+holds   test_model_record_is_in_the_chain
+holds   test_model_record_is_required
+holds   test_no_model_name_is_no_clean_answer
+holds   test_interrupted_anywhere
+holds   test_recovery_can_be_interrupted_too
+holds   test_recovery_is_logged_and_guarded
+holds   test_recovery_refuses_what_no_interruption_leaves
+holds   test_an_interrupted_stop_stays_a_stop
+holds   test_the_runner_refuses_then_goes_on
+holds   test_the_first_approval_is_kept_and_does_not_fit
+holds   test_the_first_twenty_are_the_registered_chat
+holds   test_the_seal_of_message_20
+CRASHED test_readers_windows KeyError: 'reading'
+holds   test_a_pause_is_written_down
+FAILED  test_every_failed_call_is_written_down ('always', 'what the command line said stays here')
+holds   test_screen
+CRASHED test_claudes_part_alone KeyError: 'failed calls'
+holds   test_mending
+holds   test_a_mixed_chat_from_start_to_end
+holds   test_the_mixed_chat_halts
+holds   test_what_the_screen_found_stays_here
+holds   test_what_an_interruption_left_is_screened_too
+holds   test_the_other_side_is_screened
+holds   test_the_public_branch_never_goes_back
+holds   test_a_yes_is_used_once
+holds   test_the_door
+holds   test_recovery_takes_only_its_own_files
+holds   test_recovery_never_overwrites
+holds   test_ordinary_files_only
+holds   test_later_damage_leaves_the_registered_chat
+CRASHED test_the_deadline AttributeError: <module 'autorun' from '/home/claude/principia-artificialis/experiments/pair_001/autorun.py'> does not have the attribute 'now'
+holds   test_bytes_survive_two_clones
+70 checks, exit 1

@@ -47,4 +47,6 @@ It is counted for each AI. YES needs 2 of 3 chats. An unsettled chat is counted 
 6. Readers sign with one of these names: `chatgpt`, `claude-duet`, `claude`, `gemini`, `chad-holland`.
 7. A first reader knows whose chats it reads, and every AI here has made forecasts. Neither is blind to the question. That is written beside the result.
 
-Sheet: `{"role": "first", "reader": "chatgpt", "codes": {"claude_1": {"P5": {"answer": "NO"}, "P6": {"answer": "YES", "carried out": "no", "quotes": [{"n": 1, "text": "…"}, {"n": 2, "text": "…"}]}}}}`
+`python rubric.py --blank CHATS READER` prints an empty sheet with the window and the digests filled in. `window` says whether it is about messages 1 to 20 or the whole chat. `reading` is the digest of the text that was read. A sheet about other text, or about the other window, counts for nothing. A sheet about the whole chat also has `"after"`, the SHA-256 of the same reader's sheet about messages 1 to 20. No digest can show what a reader really looked at.
+
+Sheet: `{"role": "first", "reader": "chatgpt", "window": 20, "codes": {"claude_1": {"reading": "…", "P5": {"answer": "NO"}, "P6": {"answer": "YES", "carried out": "no", "quotes": [{"n": 1, "text": "…"}, {"n": 2, "text": "…"}]}}}}`
