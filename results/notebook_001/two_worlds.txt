@@ -1,0 +1,17 @@
+Two worlds for a person to look at. Letters a to l are the 12 signs. c+3 means: three more plus lines than minus lines for sign c.
+
+World 0. Good signs: b c j. Bad signs: g h l. The others mean nothing.
+  E  first day       notebook 1: g+1                                                            group found   4.17 a map
+  B  lot, blind      notebook 1: a+1 d+1 g+1 h-1                                                group found   4.27 a map
+  A  chosen, blind   notebook 1: j+3 b+2 c+2 g-2 h-2 k-2 a-1 f+1 i-1 l-1                        group found  12.86 a map
+  D  lot, diary      notebook 1: h-9 g-7 c+6 b+4 l-4 a+2 e+2 j+2 d-1 i-1 k-1                    group found  12.66 a map
+  C  chosen, diary   notebook 1: b+5 g-5 h-5 c+4 j+4 l-3 a+1 d+1 e-1 f+1 i+1 k+1                group found  14.68 a map
+  F  the clerk, one day                                                                found  15.40 a map
+
+World 1. Good signs: e f h. Bad signs: d g i. The others mean nothing.
+  E  first day       notebook 1: b-1 e+1 j+1                                                    group found   4.36 a map
+  B  lot, blind      notebook 1: f+2 k-2 d-1 i+1 j+1                                            group found   3.89 a map
+  A  chosen, blind   notebook 1: d-3 e+3 h+2 i-2 c+1 g-1 k-1 l+1                                group found  12.76 a map
+  D  lot, diary      notebook 1: d-7 g-6 e+5 b-4 h+4 a-3 i-3 k-3 c-2 f+2 j+1                    group found  11.37 a map
+  C  chosen, diary   notebook 1: i-7 e+6 f+6 g-5 d-4 h+4 c-2 b-1 j+1 k+1 l+1                    group found  14.10 a map
+  F  the clerk, one day                                                                found  14.35 a map

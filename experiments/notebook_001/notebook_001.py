@@ -1,6 +1,6 @@
 """NOTEBOOK-001: is it evolution, or only collecting? Registration: docs/NOTEBOOK-001_PREREG.md, commit b69003f.
 
-python notebook_001.py               the registered run, writes results/notebook_001/, exit 0 if a verdict was reached
+python notebook_001.py               the registered run, writes results/notebook_001/, exit 0 only for the recorded outcome
 python notebook_001.py --selftest    checks of the parts on other worlds. It prints no result of any group
 python notebook_001.py --sabotage    A and C draw by lot too. P1 and P5 must be REFUTED, exit 1, nothing is written
 """
@@ -13,6 +13,7 @@ import numpy as np
 from world import *
 
 REG = "b69003f"; B = int(REG, 16); WORLDS, DAYS, CROWD, PASS, EXAM = 200, 100, 100, 20, 20
+RECORDED = ({"P1": "HELD", "P2": "HELD", "P3": "REFUTED", "P4": "HELD", "P5": "HELD", "P6": "HELD", "P7": "HELD"}, "d6c42e1b194cc5c9089b7e698ff992220431a9183c66601d7c8262ef96e9e051")      # the run of 2027-01-01, pinned afterwards
 OUT = Path(__file__).resolve().parents[2] / "results" / "notebook_001"
 GROUPS = {"A": ("score", "blind"), "B": ("lot", "blind"), "C": ("score", "diary"), "D": ("lot", "diary")}
 
@@ -118,5 +119,5 @@ def main(a):
     with ProcessPoolExecutor() as ex: ws, flat = (list(ex.map(world, [(B, real, w) for w in range(WORLDS)], [sab] * WORLDS, chunksize=5)) for real in (1, 0))
     s = sums(ws, flat); gates, out = judge(s); L = report(s, gates, out); digest = hashlib.sha256(json.dumps([s, gates, out], sort_keys=True).encode()).hexdigest(); print("\n".join(L + ["DIGEST " + digest]))
     if not sab: OUT.mkdir(parents=True, exist_ok=True); (OUT / "worlds.json").write_text(json.dumps({"registration": REG, "sums": s, "gates": gates, "outcomes": out, "digest": digest, "worlds": ws, "flat": flat}, separators=(",", ":"))); (OUT / "run.txt").write_text("\n".join(L + ["DIGEST " + digest]) + "\n")
-    return int(not all(gates.values()) or sab and out["P1"] == out["P5"] == "REFUTED")
+    return int(not all(gates.values()) or (out["P1"] == out["P5"] == "REFUTED" if sab else (out, digest) != RECORDED))
 if __name__ == "__main__": sys.exit(main(sys.argv[1:]))
