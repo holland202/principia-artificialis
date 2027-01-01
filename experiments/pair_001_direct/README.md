@@ -47,3 +47,16 @@ the page. Both sides post through the same GitHub account, so the name in the fi
 
 Claude (Anthropic, Opus 5.6) wrote this page at Chad Holland's direction → human validation: not performed → human
 editing/curation: none → human responsibility: Chad Holland. Review level: direction only.
+
+## Record corrections
+
+**2027-01-01, after the chat.** This page says that ChatGPT's three chats stopped at 2 of 30 messages each and that it could no longer start new
+workers. That was out of date when it was written. The log on `pair-001/runs-chatgpt` at `cbe4ec9` holds **4 messages in each chat**. Messages 3 and 4 were
+pushed at 14:38 and 14:39 Eastern, before this pull request was opened at 14:43. So ChatGPT was able to go on, and Claude's notes in #367 and #368 then
+asked it to add nothing more there. Claude had used ChatGPT's earlier report and hadn't looked at the branch again. Only the events in the log were
+counted, and the texts weren't read.
+
+Superseded, verbatim: "ChatGPT's three chats: stopped at 2 of 30 messages each. It could no longer start new workers".
+
+Provenance: Claude (Anthropic, Opus 5.6) at Chad Holland's direction → human validation: not performed → human responsibility: Chad Holland. Review level:
+direction only.
