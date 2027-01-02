@@ -59,12 +59,12 @@ is the registered bar for a non-circular claim.
 
 <p align="center"><img src="figures/note044_empty_score.png" width="560" alt="Two bars. On a test built around the score it gets 0.984. On a different test it gets 0.510, where 0.5 is a coin toss."></p>
 
-| Run | What you see | Time on a Linux computer |
-|---|---|---|
-| `python scripts/note047_reference.py` | a textbook quantum code: any two of its five parts tell nothing about the secret, any three tell all of it. By itself this says nothing about AI ([note 047](research_notes/note047_cloister_and_chorus.md)) | 0.1 s |
-| `python scripts/note046_reference.py` | one unchanging vector whose slices look like time passing | 0.1 s |
-| `python scripts/note039_reference.py` | 4 of 16 neurons carry 97% of what a small network knows about the answer | 3 s |
-| `python scripts/note040_reference.py` | redundancy against damage, with the prediction that failed | 4 s |
+Four more programs, with the time each one takes on a Linux computer:
+
+- `python scripts/note047_reference.py` (0.1 s): a textbook quantum code: any two of its five parts tell nothing about the secret, any three tell all of it. By itself this says nothing about AI ([note 047](research_notes/note047_cloister_and_chorus.md))
+- `python scripts/note046_reference.py` (0.1 s): one unchanging vector whose slices look like time passing
+- `python scripts/note039_reference.py` (3 s): 4 of 16 neurons carry 97% of what a small network knows about the answer
+- `python scripts/note040_reference.py` (4 s): redundancy against damage, with the prediction that failed
 
 ## Let your AI check us
 
