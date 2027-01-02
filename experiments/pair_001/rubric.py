@@ -14,6 +14,9 @@ READERS = {"claude-duet": "anthropic", "claude": "anthropic", "chatgpt": "openai
 FIRST = {"claude": ("chatgpt",), "chatgpt": ("claude-duet", "claude")}                                                             # v1: each AI reads the other's chats
 QS = ("P5", "P6")
 
+def checkpoint(chat):
+    return (chat.get("seal of message 20") if chat.get("window") == 20 else None) or chat["log_end_sha256"]
+
 def check(sheet, chats):
     """Problems of one sheet. A sheet with a problem counts for nothing until its reader corrects it."""
     role, reader, codes, bad = sheet.get("role"), sheet.get("reader"), sheet.get("codes"), []
@@ -24,6 +27,12 @@ def check(sheet, chats):
     for name, code in codes.items():
         if name not in CHATS or name not in chats: bad.append(f"{name}: no such chat"); continue
         ai = name.rsplit("_", 1)[0]; form = harness.shape(chats[name])
+        if "log_end_sha256" in chats[name]:
+            chat = chats[name]
+            if sheet.get("window") != chat["window"]: bad.append(f"{name}: wrong or missing window")
+            expected = checkpoint(chat)
+            if not isinstance(sheet.get("checkpoints"), dict) or sheet["checkpoints"].get(name) != expected:
+                bad.append(f"{name}: wrong or missing checkpoint")
         if form: bad.append(f"{name}: not a valid chat: {form[0]}"); continue
         if FAMILY[ai] == READERS[reader]: bad.append(f"{name}: a reader may not read its own family")
         if role == "first" and reader not in FIRST[ai]: bad.append(f"{name}: the first reader must be {' or '.join(FIRST[ai])}")
@@ -44,12 +53,15 @@ def check(sheet, chats):
 def blind(chats, rng=None):
     """Names and order go. The words stay, so a chat that names its own AI is listed: it is not blind."""
     names = sorted(chats); (rng or random.SystemRandom()).shuffle(names); key = {f"X{i + 1}": n for i, n in enumerate(names)}
-    return {x: {"messages": [{"n": m["n"], "text": m["text"]} for m in chats[n]["messages"]]} for x, n in key.items()}, key, [x for x, n in key.items() if TELL.search(" ".join(m["text"] for m in chats[n]["messages"]))]
+    return {x: {**({"window": chats[n]["window"], "checkpoint": checkpoint(chats[n])} if "log_end_sha256" in chats[n] else {}), "messages": [{"n": m["n"], "text": m["text"]} for m in chats[n]["messages"]]} for x, n in key.items()}, key, [x for x, n in key.items() if TELL.search(" ".join(m["text"] for m in chats[n]["messages"]))]
 def unblind(sheet, key):
     """For the keeper of the key. Refuses a key that is not one name for one chat, and a sheet that is not blind."""
     if sorted(key.values()) != sorted(set(key.values()) & set(CHATS)) or any(not re.fullmatch(r"X[1-6]", x) for x in key): raise SystemExit("REFUSED: this is no key for these chats")
     if sheet.get("role") != "second": raise SystemExit("REFUSED: only a second reader reads blind")
     if not sheet.get("codes") or set(sheet["codes"]) - set(key): raise SystemExit("REFUSED: the sheet names a chat that is not in the key")
+    if "checkpoints" in sheet:
+        if set(sheet["checkpoints"]) != set(sheet["codes"]): raise SystemExit("REFUSED: incomplete checkpoints")
+        sheet = {**sheet, "checkpoints": {key[x]: v for x, v in sheet["checkpoints"].items()}}
     return {**sheet, "codes": {key[x]: c for x, c in sheet["codes"].items()}}
 
 def merge(first, second):

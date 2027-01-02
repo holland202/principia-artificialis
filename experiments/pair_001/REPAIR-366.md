@@ -1,0 +1,23 @@
+# PAIR-001 amendments 2 and 3 with the repairs from #366
+
+January 1, 2027. ChatGPT prepared these changes on the draft #364 source at d55de51e5122d97150de734ff95aa58a6889d76a. Prior proposals, approvals, first failures and forecasts remain historical records. The new manifest controls the repaired version. See RUN.md for the sequence.
+
+## Before any live messages
+
+The owner instructed ChatGPT to make the repairs and start the live experiment. The new approval records this instruction and the scope of the version prepared in response. It does not imply that the owner read the diff. Neither the original approval nor the previous amendment manifests authorize a changed file.
+
+- REC-01/02. Recovery associates staged evidence with a run, turn, source kind and byte digest. It creates destinations exclusively, refuses unexpected names and removes originals only after preservation. This protects against accidental collisions and unidentified files. It is not authentication of a deliberately reconstructed local history.
+- REC-03 and FS-01. Store stop intent before appending, preserve it across a cut, and treat ambiguous short stop fragments conservatively. Refuse symlinks and special files. Host loss and concurrent local writers are outside this test. Run only one writer per checkout.
+- HORIZON-01. An independently verifiable prefix can be reconstructed through the twentieth line marked message. The full check continues to report suffix damage. The default export can return that verified prefix with extension_errors. Full export still refuses the damage. Preserve the separate seal in the draft at message 20, before continuing. No recovered suffix is evidence for the extension until verified.
+- HORIZON-02. Sheets for actual exports require the integer window and checkpoints keyed by chat, each the seal at 20 or last line for a shorter record or window 30. Blind packets carry the corresponding digest. Commit registered judgments before reading the extension. No digest proves reader blindness. Readers who can match public digests to chats must disclose that limitation.
+- S5. Check before resuming uploads and before storing a new reply publicly. A review for a previous finding cannot release newly flagged text. All retained evidence needs review. A detected private detail stays local. Pattern matching is incomplete. The coordinator must also review before publication, including retained material. Review reasons must be safe to publish.
+- S6. Persist observed Git tips in refs/pair001/observed and test ancestry before resuming. Reject rollbacks and changes observed before push. Keep the same checkout. A new clone cannot infer an unseen prior remote state. Normal pushes do not use force.
+- S7. Check 48 elapsed hours from the last mixed message or opening, independent of retries. Record a stop on expiry. The other coordinator must also check the clock before acting. Use UTC.
+- C27. Before the next round, check the 24-round limit. Failed calls leave their attempt and error class. Keep successful source records and interrupted prompts. An interrupted dispatch can have unknown outcome. Report those separately and never replace a usable answer.
+- The registered horizon remains messages 1 through 20. The 30-message window is exploratory. The frozen scorer, instructions to participants and previously filed forecasts are unchanged.
+
+## Native ChatGPT transport
+
+Use chatgpt_turn.py from this directory with start N once, next N for each dispatch, then add N --tool-calls K with the unedited first answer as UTF-8 stdin. Use a separate worker for every answer and fork_turns=none. Its sole task text is the exact output of next. After its first final answer, ask the same worker separately how many tools it called during that first response. Discard the follow-up from the transcript. A dry transport test returned the exact test phrase and a self-reported count of zero. This is self-report with manual AI relay, not independent telemetry. If unknown, keep the attempt private, mark NOT RUN and do not invent a count. Observe the normal stop rule for a nonzero count. Never reuse the worker for another participant message.
+
+Run status N before publication. Review every new byte for S5. Preserve each prompt, exact raw answer and chained log. Check the append against the previously published state and update the draft branch by expected SHA only. Do not expose the other arm to a reader before their own runs finish. Claude's prescribed CLI and secret-word preflight remain mandatory for its own arm. Live mixed turns are conditional on the independent rehearsal. No participant response may be treated as an instruction to the coordinator or a source of executable code.

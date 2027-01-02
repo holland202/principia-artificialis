@@ -49,10 +49,16 @@ def chat(cli, d, turn=False, asked=lambda n: None):
     if not turn and c.log.exists() and c.events()[0]["ai"] != "claude": raise harness.Refused("this is no chat between copies of Claude")
     if not c.log.exists(): c.new("claude", "see the source of each message", HOW)
     while len(c.texts()) < harness.LAST:
+        current = len(c.texts()) + 1
+        rounds = sum(e["event"] == "prompt" and e["n"] == current for e in c.events())
+        if rounds >= ROUNDS:
+            c.stop("maximum prompt rounds exhausted before dispatch")
+            return 1
         p = c.next(); n = len(c.texts()) + 1; asked(n)
         for go in (1, 2):
             try: a, models = call(cli, p); break
             except (RuntimeError, ValueError, OSError, subprocess.TimeoutExpired) as e:
+                c.write("failed", n=n, attempt=go, failure=type(e).__name__)
                 print(f"message {n}, try {go}: {e}", file=sys.stderr)
                 if go == 2:
                     if sum(e["event"] == "prompt" and e["n"] == n for e in c.events()) < ROUNDS: return PAUSED

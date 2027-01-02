@@ -1,6 +1,6 @@
 # Running PAIR-001 without a human in between
 
-**NOT APPROVED, nothing may start.** Nothing here starts without `APPROVAL-3.json`, which Chad Holland's yes creates. It fits exactly one state of the files and covers amendments 2 and 3 together. `APPROVAL.json` is the approval of the third state. It is kept and does not fit these files. **Change no file that MANIFEST.sha256 lists.** All chats go to `runs/`. They will be public.
+**Repaired version.** See [REPAIR-366.md](REPAIR-366.md) for the applied repairs and transport limits. Live mixed turns additionally require the rehearsal to pass. Nothing here starts without `APPROVAL-3.json`, which Chad Holland's yes creates. It fits exactly one state of the files and covers amendments 2 and 3 together. `APPROVAL.json` is the approval of the third state. It is kept and does not fit these files. **Change no file that MANIFEST.sha256 lists.** All chats go to `runs/`. They will be public.
 
 After the approval nobody asks Chad Holland anything until the report is there, except at a **HALT**.
 
@@ -25,7 +25,7 @@ After the approval nobody asks Chad Holland anything until the report is there, 
 
 A usage limit, a lost connection or a crash is **no** HALT. The programs end with exit 5 or refuse until `python harness.py recover DIR` was called, and the same command goes on later. Two failed calls don't end a chat. After 24 rounds for one message it is stopped and kept.
 
-## Before the approval: the rehearsal, with made-up text
+## Before mixed live turns: the rehearsal, with made-up text
 
 It shows whether two apps can take turns through GitHub. No AI is asked and no approval is needed.
 
