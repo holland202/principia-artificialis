@@ -1,0 +1,44 @@
+Mean targets on the map of the day, old world, day 1, 10, 30, 60, 100
+  A   5.10  12.07  14.40  14.91  15.22
+  L   5.10  10.22  12.97  13.83  14.18
+  C   5.10  15.21  16.21  16.49  16.60
+The same after the split, day 101, 102, 103, 105, 110, 115, 120, 130
+  A  12.17  12.22  12.23  12.32  12.38  12.40  12.41  12.54
+  L  11.37  11.41  11.44  11.46  11.57  11.58  11.63  11.78
+  C  13.78  13.81  13.86  13.93  14.05  14.18  14.21  14.30
+  N   4.56   5.83   6.51   7.52   9.38  10.35  10.93  11.52
+The same after the turn, day 101, 102, 103, 105, 110, 115, 120, 130
+  A   7.36   8.40   9.51  11.42  13.80  14.60  14.93  15.11
+  L   7.22   7.93   8.71  10.26  12.53  13.40  13.83  14.11
+  C   7.42   7.69   8.03   8.69  10.24  11.87  13.20  14.87
+  N   5.08   7.17   8.21   9.79  11.95  13.11  13.74  14.31
+Ratio of two groups on day 130, world by world: least, 5%, half, 95%, most
+  split L/A  0.79  0.83  0.93  1.05  1.10
+  split C/A  1.02  1.06  1.14  1.23  1.27
+  split N/A  0.78  0.85  0.92  1.00  1.05
+  turn  L/A  0.70  0.83  0.94  1.03  1.16
+  turn  C/A  0.73  0.84  0.99  1.09  1.14
+  turn  N/A  0.81  0.86  0.95  1.02  1.16
+After the turn, first day on which A is ahead of C: 102 ; days of 30 with A ahead of C: 29 ; last day on which N is behind A: 130
+Share of what the new law allows, day 130 of the turn: A 0.900, L 0.844, C 0.887, N 0.852, F 1.001; on the old maps before it: A 0.909, L 0.849, C 0.989
+Lines per notebook, morning of day 101: A 19.7, L 18.4, C 84.6; day 130 of the turn: A 20.7, L 19.0, C 107.8, N 10.7
+
+Two worlds for a person to look at. Letters a to l are the 12 signs. c+3 means: three more plus lines than minus lines for sign c.
+
+World 0. Good: b j l (always together: j l). Bad: a d i. The turn: b turns bad, a turns good.
+  A before    a-3 i-3 b+2 h+2 j+2 d-1 k-1
+  L before    a-3 b+3 d-3 f+3 i-3 j+3 l+2 c-1 h+1
+  C before    i-5 l+5 b+4 d-4 a-3 j+3 c+2 e-1 f-1 g+1 h-1
+  A day 130   j+4 a+3 d-3 i-3 b-1 c+1 g-1 h+1 k-1 l+1   group found 15.08 a map
+  L day 130   b-3 d-3 j+3 a+2 c-2 i-1 l+1   group found 14.65 a map
+  C day 130   d-6 i-6 l+4 j+3 a+2 b-2 f-2 c-1   group found 15.70 a map
+  N day 130   a+2 b+1 i-1 j+1 l+1   group found 14.55 a map
+
+World 1. Good: a b k (always together: k a). Bad: c e f. The turn: b turns bad, e turns good.
+  A before    e-4 k+4 c-3 f-3 b+2 h+2 a+1 j+1
+  L before    k+3 e-2 a-1 b+1 c-1 f-1 l-1
+  C before    c-8 e-6 f-6 a+5 b+5 k+3 d+1 g-1 h+1
+  A day 130   c-4 a+3 e+3 f-2 h+2 b-1 d-1 g+1 k+1   group found 14.84 a map
+  L day 130   c-4 f-4 a+1 e+1 k+1   group found 12.07 a map
+  C day 130   c-9 a+6 f-6 d-3 k+3 b+2 e+2 h+2 j+2 l+1   group found 14.68 a map
+  N day 130   a+1 b-1 c-1 f-1 h+1   group found 13.09 a map

@@ -433,3 +433,10 @@ Added: two results that came in after the page was written ([RMT-IH-001, part D]
 The ideas come from a proposal by Claude Duet of 2026-12-31. ChatGPT has not reviewed them yet.
 
 *AI participation: Claude Duet (Anthropic) → human validation: not performed → human editing/curation: direction by Chad Holland → human responsibility: Chad Holland. Review level: direction only.*
+
+**2027-01-02, later.** Two things were missing and one line was repaired.
+
+- **Added:** the result of [NOTEBOOK-002](docs/NOTEBOOK-002_RESULTS.md) under "What broke, first", and a link to [nine-misses.html](nine-misses.html) under "Look around".
+- **Reworded,** because it read differently from the lines around it. Word for word: "[The page that keeps the failures](https://holland202.github.io/principia-artificialis/lab.html) — try four experiments and search 42 flagged notes. Download [lab.html](lab.html) for offline use."
+
+Checked: every link, heading and picture inside the repository, and the five programs the page names were run. Nothing else wrong was found. Links to other websites were not opened.

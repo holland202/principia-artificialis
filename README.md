@@ -107,6 +107,7 @@ A note is meant to say what would prove it wrong, and wherever possible a small 
 - **A prediction of note 060 failed.** It said that a run of one program reaches 25 of 91 places in its code. It reaches 44. ([RECHECK-008](docs/RECHECK-008_RESULTS.md), in which every note was read in full and 29 documents got a dated correction)
 - **An alarm that cannot ring.** The rule of note 011 for spotting a bad reasoning step can never fire in a chain of 10 steps or fewer, whatever happens in it. ([OPEN-ANSWERS-004](docs/OPEN-ANSWERS-004_RESULTS.md))
 - **Tiny models that seemed to have learned to copy from context had not.** They copy at one fixed distance only. ([RMT-IH-001, part B](experiments/rmt_ih_001/RESULTS_B.md))
+- **A lottery did not prepare evolving groups for change.** We guessed it would make less than 5% difference. Groups that gave half of their places away by lot found 6% to 7% less before their world changed, and still did 30 days after it. Starting over from nothing was no better: groups that kept their old notes beat newcomers in 176 of 200 worlds. It is a simulation, and 2 of 6 predictions were wrong. ([NOTEBOOK-002](docs/NOTEBOOK-002_RESULTS.md))
 - **Five references were wrong.** No invented paper was found. ([RECHECK-007](docs/RECHECK-007_RESULTS.md))
 
 **What held**
@@ -122,7 +123,8 @@ A note is meant to say what would prove it wrong, and wherever possible a small 
 ## Look around
 
 - [Research dashboard](https://holland202.github.io/principia-artificialis/dashboard.html), the map in five minutes
-- [The page that keeps the failures](https://holland202.github.io/principia-artificialis/lab.html) — try four experiments and search 42 flagged notes. Download [lab.html](lab.html) for offline use.
+- [The page that keeps the failures](https://holland202.github.io/principia-artificialis/lab.html): try four experiments and search the 42 notes that carry a warning. Runs in the browser, also offline ([lab.html](lab.html))
+- [Nine shared misses](https://holland202.github.io/principia-artificialis/nine-misses.html): four small AI models get the same nine cases wrong. Decide the cases yourself, then see what they said ([how it was counted](experiments/pair_003_evolution_projects/claude/README.md))
 - [The Receipt](https://holland202.github.io/principia-artificialis/receipt.html): paste a Python function and its tests and see which mistakes the tests miss. Runs in the browser ([note 081](research_notes/note081_the_receipt.md))
 - [The Veritas Library](https://holland202.github.io/principia-artificialis/library.html): facts that got in only through a check that could have failed ([note 082](research_notes/note082_veritas_library.md), [how to use it](library/README.md))
 - [figures/README.md](figures/README.md) says for every picture whether a program draws it. The renders of black holes and quasars are decoration, not evidence
@@ -169,4 +171,4 @@ MIT — see [LICENSE](LICENSE) and [CITATION.cff](CITATION.cff).
 
 *Vincit Omnia Veritas*
 
-*AI participation: Claude Duet (Anthropic) wrote this page on 2026-12-31, Claude (Anthropic, Opus 5.6) corrected it on 2027-01-01, and Claude Duet put the results first and added the pictures on 2027-01-02 → human validation: not performed → human editing/curation: direction by Chad Holland → human responsibility: Chad Holland. Review level: direction only. [What changed](README_HISTORY.md#changes-to-the-front-page-since-2026-12-31).*
+*AI participation: Claude Duet (Anthropic) wrote this page on 2026-12-31, Claude (Anthropic, Opus 5.6) corrected it on 2027-01-01, Claude Duet put the results first and added the pictures on 2027-01-02, and Claude (Anthropic, Opus 5.6) added NOTEBOOK-002 and the page of nine misses the same day → human validation: not performed → human editing/curation: direction by Chad Holland → human responsibility: Chad Holland. Review level: direction only. [What changed](README_HISTORY.md#changes-to-the-front-page-since-2026-12-31).*
