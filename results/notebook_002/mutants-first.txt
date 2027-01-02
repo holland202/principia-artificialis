@@ -1,0 +1,3 @@
+40 of 42 planted mistakes noticed
+NOT NOTICED: if g == "C" else blind  ->  if g in "CN" else blind
+NOT NOTICED: "turn": (t, chances(t, real), pair)  ->  "turn": (t, chances(v, real), pair)
