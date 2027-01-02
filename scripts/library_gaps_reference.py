@@ -105,13 +105,19 @@ def w_case(answers, raw):
     git("init", "-q", "--bare", os.path.join(d, "origin"), cwd=d)
     git("init", "-q", work, cwd=d)
     git("remote", "add", "origin", os.path.join(d, "origin"))
+    git("checkout", "-q", "-b", "main")  # since #380 the step compares the ledger with main and asks the growth guard
+    R.write(b"before the run\n", work, "library", "ledger.jsonl")
+    git("add", "library")
+    git("-c", "user.name=stand-in", "-c", "user.email=stand-in@example.invalid", "commit", "-q", "-m", "main")
+    git("push", "-q", "origin", "main")
     for f in ("ledger.jsonl", "catalog.json", os.path.join("observations", "x.json")):
         R.write(b"decided\n", work, "library", f)
     R.write(b"0", count)
     R.write(('''#!/bin/bash
+[ "$*" = "library/growth_guard.py" ] && exec "%s" "%s"  # the real guard, on the scratch repository
 [ "$*" = "library/approve.py check" ] || { echo "unexpected: python $*" >&2; exit 99; }
 n=$(cat %s); echo $((n+1)) > %s; a=(%s); exit "${a[$n]}"
-''' % (count, count, " ".join(map(str, answers)))).encode(), bin_, "python")
+''' % (sys.executable, os.path.join(R.LIB, "growth_guard.py"), count, count, " ".join(map(str, answers)))).encode(), bin_, "python")
     R.write(b"#!/bin/bash\n", bin_, "sleep")
     for f in ("python", "sleep"):
         os.chmod(os.path.join(bin_, f), 0o755)
