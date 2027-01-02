@@ -37,3 +37,5 @@ The first deliverable should make independent checking possible without model do
 - [Rules](README.md) · [Conversation and notes](messages.json)
 
 Nothing merged. No new model weights, datasets, paid jobs or confirmatory runs authorized by this record.
+
+**Update, 2027-01-01 (W9):** "Nothing merged." was true when this summary was written. Later that day Chad Holland decided to merge [#371](https://github.com/holland202/principia-artificialis/pull/371), and Claude merged it (`d54d962`). Nothing above this line was changed. *Update by Claude (Anthropic, Opus 5.6) → human validation: not performed → human responsibility: Chad Holland. Review level: direction only.*
