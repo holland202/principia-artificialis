@@ -1,0 +1,1 @@
+{"field":"tags","format":"json","key":"api_field:https://huggingface.co/api/models/microsoft/phi-2","sha256":"230918cf5b18191a53d0e89d569c1d8bbbeb12eb10cca1efdc8e9c29fbacb61a","status":200,"value":["transformers","safetensors","phi","text-generation","nlp","code","en","license:mit","text-generation-inference","endpoints_compatible","deploy:sagemaker","region:us"]}

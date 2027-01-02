@@ -1,0 +1,1 @@
+{"field":"tags","format":"json","key":"api_field:https://huggingface.co/api/models/answerdotai/ModernBERT-base","sha256":"eba4ac885f66c3bd13407855be423d686e96319f2cfc29152ca1813f3932d997","status":200,"value":["transformers","pytorch","onnx","safetensors","modernbert","fill-mask","masked-lm","long-context","en","arxiv:2412.13663","license:apache-2.0","deploy:azure","region:us"]}

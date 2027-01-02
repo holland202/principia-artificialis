@@ -1,0 +1,1 @@
+{"field":"tags","format":"json","key":"api_field:https://huggingface.co/api/datasets/EleutherAI/hendrycks_math","sha256":"1610521ecf6887f095d76e31338c7e2b163ab3acc611f98bcabb2c893c3e02b5","status":200,"value":["license:mit","size_categories:10K<n<100K","format:parquet","modality:text","library:datasets","library:pandas","library:polars","library:mlcroissant","region:us"]}

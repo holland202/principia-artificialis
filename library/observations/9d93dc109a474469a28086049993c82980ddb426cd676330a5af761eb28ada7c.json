@@ -1,0 +1,1 @@
+{"field":"tags","format":"json","key":"api_field:https://huggingface.co/api/models/Comfy-Org/MiniMax-H3","sha256":"e0fe3b472a09c537043ec1bce009346e603b118be7b2163f2b8ae86f651df766","status":200,"value":["diffusion-single-file","comfyui","base_model:MiniMaxAI/MiniMax-H3","base_model:finetune:MiniMaxAI/MiniMax-H3","license:other","region:us"]}

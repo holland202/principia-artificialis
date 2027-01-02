@@ -1,0 +1,1 @@
+{"field":"tags","format":"json","key":"api_field:https://huggingface.co/api/models/Qwen/Qwen2.5-3B","sha256":"1c8038719d217973fee5315a5991d3fa319ce4687ba6928ceb88d9a5ee85c44d","status":200,"value":["safetensors","qwen2","text-generation","conversational","en","arxiv:2407.10671","license:other","eval-results","region:us"]}

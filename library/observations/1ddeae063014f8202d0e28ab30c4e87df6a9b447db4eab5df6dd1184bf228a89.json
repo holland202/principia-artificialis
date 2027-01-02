@@ -1,0 +1,1 @@
+{"field":"tags","format":"json","key":"api_field:https://huggingface.co/api/models/google/timesfm-2.0-500m-pytorch","sha256":"f77fb45ce9e208c15eb619e0090bfa863c5ae8ede97667b6292f7e6ba36d4687","status":200,"value":["timesfm","safetensors","time-series-forecasting","arxiv:2310.10688","arxiv:2402.02592","license:apache-2.0","region:us"]}

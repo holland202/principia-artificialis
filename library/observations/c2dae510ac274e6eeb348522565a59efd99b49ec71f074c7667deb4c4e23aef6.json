@@ -1,0 +1,1 @@
+{"field":"entry/title","format":"atom","key":"api_field:https://export.arxiv.org/api/query?id_list=2107.13296","older":["Checking Patch Behaviour against Test Specification"],"sha256":"18238deff635fcdf392b739379be221073918d8e1c23f6f4317e591e109b8275","status":200,"value":"Predicting Patch Correctness Based on the Similarity of Failing Test Cases","version":2}

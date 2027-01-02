@@ -1,0 +1,1 @@
+{"field":"tags","format":"json","key":"api_field:https://huggingface.co/api/datasets/IPEC-COMMUNITY/droid_lerobot","sha256":"4d78914fe1a66617a493a2d48cdd218829c14a1660c2fc99be0948b208eb62a2","status":200,"value":["task_categories:robotics","license:apache-2.0","region:us","LeRobot","droid","rlds","openx","franka"]}

@@ -1,0 +1,1 @@
+{"field":"tags","format":"json","key":"api_field:https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B","sha256":"cd823aa4ef6d6e4edd4b289d10a95f93ad250dde459f11993631f33422bbcf40","status":200,"value":["transformers","safetensors","qwen4_moe","image-text-to-text","license:apache-2.0","eval-results","endpoints_compatible","deploy:azure","region:us"]}
