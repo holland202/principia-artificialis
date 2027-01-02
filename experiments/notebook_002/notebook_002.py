@@ -13,7 +13,7 @@ from changing import *
 from notebook_001 import CROWD, EXAM, PASS, blind, clerk, diary, exam, parents, sign_test, weights      # the real parts of NOTEBOOK-001
 
 REG = "96171be"; B = int(REG, 16); WORLDS, DAYS, AFTER, BEST = 200, 100, 30, 10
-RECORDED = None
+RECORDED = ({"P1": "REFUTED", "P2": "HELD", "P3": "HELD", "P4": "HELD", "P5": "REFUTED", "P6": "HELD"}, "c7eb9ee8838938512c559916e5d94ed7b6433c863645c39c62dcc9db051d7f5a")      # the run of 2027-01-02, pinned afterwards
 OUT = Path(__file__).resolve().parents[2] / "results" / "notebook_002"
 OLD, ALL = ("A", "L", "C"), ("A", "L", "C", "N")
 
