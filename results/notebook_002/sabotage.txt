@@ -1,0 +1,26 @@
+Targets found per exam map, over all worlds with a law
+                          old maps   split: morning  day 130   turn: morning  day 130
+  A  chosen                15.278           12.146   12.465           7.344   15.059
+  L  half by lot           15.262           12.067   12.418           7.239   15.034
+  C  chosen, diary         16.623           13.754   14.206           7.394   14.833
+  N  newcomers                  -            4.544   11.453           5.066   14.248
+  F  the clerk, one day         -                -   14.537               -   16.745
+  the law of that world    16.811                -   14.591               -   16.724
+  the old law                   -                -   14.591               -    7.475
+  no notebook               5.061                -    4.519               -    5.050
+Worlds without a law, day 130: A 1824658, L 1824628, C 1832196, N 1820662
+P1: L/A on the first morning of the split 0.9935
+P3: L/A on day 130 of the turn 0.9983
+P2: old, A > L in 97 and A < L in 103 of 200 worlds, sign test p = 0.724
+P4: turn, A > N in 176 and A < N in 24 of 200 worlds, sign test p = 9.24e-30
+P5: turn, A > C in 111 and A < C in 89 of 200 worlds, sign test p = 0.137
+P6: 100F against the best group on day 130 of the turn 1.1120
+Gates: G1 PASS, G2 PASS, G3 PASS, G4 PASS
+P1 HELD
+P2 REFUTED
+P3 HELD
+P4 HELD
+P5 REFUTED
+P6 HELD
+VERDICT 4 of 6 as registered
+DIGEST fded9064279abfebefd81b45a57d2ba159259a1928a9a97788b6cc89dabadfa4
