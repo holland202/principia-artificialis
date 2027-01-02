@@ -35,6 +35,7 @@ The label also runs ahead of the check. 339 of the 423 numbers stand in notes la
 
 - **A prediction of note 060 failed.** It said that a run of one program reaches 25 of 91 places in its code. It reaches 44. ([RECHECK-008](docs/RECHECK-008_RESULTS.md), in which every note was read in full and 29 documents got a dated correction)
 - **An alarm that cannot ring.** The rule of note 011 for spotting a bad reasoning step can never fire in a chain of 10 steps or fewer, whatever happens in it. ([OPEN-ANSWERS-004](docs/OPEN-ANSWERS-004_RESULTS.md))
+- **A number that was meant to reveal how a tiny model copies does not.** It falls when a model starts to copy by content, and just as far when it copies by position. All 8 predictions of the test held, this one included. ([RMT-IH-001, part E](experiments/rmt_ih_001/RESULTS_E.md))
 - **Tiny models that seemed to have learned to copy from context had not.** They copy at one fixed distance only. ([RMT-IH-001, part B](experiments/rmt_ih_001/RESULTS_B.md))
 - **Five references were wrong.** No invented paper was found. ([RECHECK-007](docs/RECHECK-007_RESULTS.md))
 
