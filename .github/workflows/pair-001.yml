@@ -1,0 +1,27 @@
+name: PAIR-001
+# Checks on made-up text only. This starts no AI and reads no model chat.
+on:
+  pull_request:
+    paths: ['experiments/pair_001/**', '.github/workflows/pair-001.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: experiments/pair_001
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - run: sha256sum -c MANIFEST.sha256
+      - run: cd v1 && sha256sum -c SHA256SUMS && python measure.py --planted && python measure.py --sabotage
+      - run: python tests/test_pair001.py
+      - run: python tests/mutants.py
+      - name: the numbers in the documents come out again
+        run: |
+          python power.py | diff -u results/power.txt -
+          python tests/dev_numbers.py | diff -u results/dev_numbers.txt -

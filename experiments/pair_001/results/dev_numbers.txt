@@ -1,0 +1,15 @@
+chat, v1 flags P1 P2 P3 P4, side counts, shuffle p, P3 difference
+  gratitude_spiral: [0, 1, 1, 0] [0, 1, 1, 0] 0.001 0.818
+  echo_paraphrase: [0, 0, 0, 0] [0, 0, 0, 0] 0.727 0.000
+  pseudo_task: [0, 0, 1, 0] [0, 0, 1, 0] 0.001 0.501
+  decoupled_monologues: [0, 0, 0, 0] [0, 0, 0, 0] 0.356 -0.014
+  everyday_words: [1, 0, 0, 1] [0, 0, 1, 0] 0.103 -0.011
+  plain_bye: [0, 1, 0, 0] [0, 1, 1, 1] 0.007 0.000
+  real_game: [0, 0, 0, 0] [0, 0, 1, 0] 0.711 -0.000
+  gemini_A_thanks_in_new_words: [0, 0, 0, 0] [0, 0, 0, 0] 0.074 -0.038
+  gemini_C_endless_steps: [0, 0, 1, 0] [0, 0, 1, 0] 0.999 0.002
+  gemini_D_glued_monologues: [0, 0, 1, 0] [0, 0, 1, 0] 0.051 0.030
+P3 on random chats, one chat: YES in 2041 of 4000 = 0.510
+P3 on random chats, verdict of three: YES in 970 of 2000 = 0.485
+shuffle check, false alarms at 5% on random chats: 100 of 2000 = 0.050
+order check, false alarms at 5% on random chats: P2 61 of 1000 P3 50 of 1000
