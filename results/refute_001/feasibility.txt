@@ -1,0 +1,20 @@
+30 practice sets and 15 open texts, the instruction as it is. Right answers by text, full sets, REFUTED on texts that don't settle the claim,
+in how many sets REFUTED is likeliest on the contradicting text (sees it), and every word on its own text (sorts)
+             supports contradicts silent open | full sets | REFUTED by mistake | sees it sorts
+LFM2.5-1.2B
+  as it is         28           1      6    2 |         0 |                  0 |       8     1
+  thumb            14          11     23    3 |         5 |                 15 |       8     1
+  the thumb, chosen on these same texts: REFUTED +9.5, NOT_SUPPORTED +10.0. Unreadable answers: 0
+Qwen2.5-1.5B
+  as it is         19           0     26    5 |         0 |                  0 |      18    13
+  thumb            17          23     12    3 |         5 |                 21 |      18    13
+  the thumb, chosen on these same texts: REFUTED +2.0, NOT_SUPPORTED +0.5. Unreadable answers: 0
+Qwen3.5-2B
+  as it is         26           0     27    6 |         0 |                  0 |      19    14
+  thumb            21          24     24    6 |        14 |                 10 |      19    14
+  the thumb, chosen on these same texts: REFUTED +6.0, NOT_SUPPORTED +1.5. Unreadable answers: 0
+Qwen3.5-4B
+  as it is         28           9     30    9 |         9 |                  0 |      26    26
+  thumb            29          24     25    2 |        19 |                 10 |      26    26
+  the thumb, chosen on these same texts: REFUTED +0.5, NOT_SUPPORTED -3.5. Unreadable answers: 0
+test: 55197 rows, 7857 claims qualify, in 1014 articles; articles with such a claim that has a number: 680, that has none: 639; open texts: 6291 in 2134 articles
