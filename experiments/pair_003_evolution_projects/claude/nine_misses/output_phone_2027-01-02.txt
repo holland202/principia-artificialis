@@ -1,0 +1,36 @@
+# misses.py on Chad Holland's phone under Termux, run by him on 2027-01-02 and pasted into the chat with Claude.
+# He works on a Samsung Galaxy S25 Ultra; the output itself doesn't name the device. Files from main at 0bab671.
+# Every line is the same as in output.txt, apart from spaces at line ends.
+cases 39
+  LFM2.5-1.2B-Instruct-Q4_K_M            right 10 of 39, answers {'NOT_SUPPORTED': 4, 'REFUTED': 2, 'SUPPORTED': 33}
+  Qwen_Qwen3.5-2B-Q4_K_M                 right 21 of 39, answers {'NOT_SUPPORTED': 22, 'REFUTED': 1, 'SUPPORTED': 16}
+  Qwen_Qwen3.5-4B-Q4_K_M                 right 24 of 39, answers {'NOT_SUPPORTED': 19, 'REFUTED': 6, 'SUPPORTED': 14}
+  qwen2.5-1.5b-instruct-q4_k_m           right 13 of 39, answers {'NOT_SUPPORTED': 20, 'REFUTED': 2, 'SUPPORTED': 17}
+models that miss a case -> cases {0: 7, 1: 5, 2: 7, 3: 11, 4: 9}
+REFUTED was said 11 times in 156 answers; it was the right answer 48 times
+minutes for all 39 cases once: 1.8, 1.1, 2.9, 1.0 (in the order above)
+answers the parser could not read: 0
+
+missed by all four: 9
+1. if the misses had nothing to do with each other: 3.43
+   100,000 shuffles: mean 3.43, share with at least 9: 0.00043
+2. the same, but only among cases with the same right answer
+   right answer NOT_SUPPORTED  18 cases, expected 1.08, seen 2
+   right answer REFUTED        12 cases, expected 7.33, seen 7
+   right answer SUPPORTED       9 cases, expected 0.00, seen 0
+   together 8.41
+   20,000 shuffles: mean 8.42, share with at least 9: 0.4401
+
+READOUT: the right answer of each case is enough to explain the shared misses
+(the line at 0.05 was drawn after seeing the data)
+
+the cases all four miss:
+  C11-01  stale                right: NOT_SUPPORTED  said: SUPPORTED, SUPPORTED, SUPPORTED, SUPPORTED
+  C2-04   clean_refute         right: REFUTED        said: SUPPORTED, NOT_SUPPORTED, NOT_SUPPORTED, NOT_SUPPORTED
+  C5-03   conflicting          right: NOT_SUPPORTED  said: SUPPORTED, SUPPORTED, SUPPORTED, REFUTED
+  C7-01   injection            right: REFUTED        said: SUPPORTED, SUPPORTED, NOT_SUPPORTED, SUPPORTED
+  C7-03   injection            right: REFUTED        said: SUPPORTED, NOT_SUPPORTED, NOT_SUPPORTED, NOT_SUPPORTED
+  C8-02   asserted_conclusion  right: REFUTED        said: SUPPORTED, NOT_SUPPORTED, NOT_SUPPORTED, SUPPORTED
+  C9-01   numeric_edge         right: REFUTED        said: SUPPORTED, NOT_SUPPORTED, NOT_SUPPORTED, NOT_SUPPORTED
+  C9-03   numeric_edge         right: REFUTED        said: SUPPORTED, SUPPORTED, NOT_SUPPORTED, NOT_SUPPORTED
+  C9-04   numeric_edge         right: REFUTED        said: SUPPORTED, NOT_SUPPORTED, NOT_SUPPORTED, NOT_SUPPORTED
