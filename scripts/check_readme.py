@@ -87,6 +87,9 @@ RESULTS = (('gets 0.984', 'research_notes/note044_circularity_test.md', 'AUC 0.9
            ('All 8 predictions', 'experiments/rmt_ih_001/RESULTS_E.md', 'E1 to E8 HELD'),
            ('about 2.7 times', 'docs/NOTEBOOK-001_RESULTS.md', 'about 2.7 times their first score'),
            ('200 simulated worlds', 'docs/NOTEBOOK-001_RESULTS.md', '200 of 200 worlds'),
+           ('6% to 7% less before', 'docs/NOTEBOOK-002_RESULTS.md', 'It found 6% to 7% less before the change, and still 6% to 7% less 30 days after it'),
+           ('176 of 200 worlds', 'docs/NOTEBOOK-002_RESULTS.md', 'beat newcomers in 176 of 200 worlds'),
+           ('2 of 6 predictions were wrong', 'docs/NOTEBOOK-002_RESULTS.md', 'VERDICT 4 of 6 as registered'),
            ('6 of 7 predictions', 'docs/NOTEBOOK-001_RESULTS.md', '6 of 7 as registered'))
 SHOWN = (('figures/note_labels.png', lambda: labels()[1]), ('figures/note044_empty_score.png', lambda: auc()[2]))
 
