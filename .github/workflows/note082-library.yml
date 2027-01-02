@@ -1,9 +1,9 @@
 name: note082-library
 on:
   push:
-    paths: ['library/**', 'scripts/note082_*', 'scripts/note088_*', 'scripts/note089_*', 'scripts/library_gaps_*', 'results/note082/**', 'results/note088/**', 'results/note089/**', 'library.html', '.github/workflows/note082-library.yml']
+    paths: ['library/**', 'scripts/note082_*', 'scripts/note088_*', 'scripts/note089_*', 'scripts/library_gaps_*', 'results/note082/**', 'results/note088/**', 'results/note089/**', 'library.html', '.github/workflows/note082-library.yml', '.github/workflows/library-grow.yml', '.github/scripts/library-progress.py']
   pull_request:
-    paths: ['library/**', 'scripts/note082_*', 'scripts/note088_*', 'scripts/note089_*', 'scripts/library_gaps_*', 'results/note082/**', 'results/note088/**', 'results/note089/**', 'library.html', '.github/workflows/note082-library.yml']
+    paths: ['library/**', 'scripts/note082_*', 'scripts/note088_*', 'scripts/note089_*', 'scripts/library_gaps_*', 'results/note082/**', 'results/note088/**', 'results/note089/**', 'library.html', '.github/workflows/note082-library.yml', '.github/workflows/library-grow.yml', '.github/scripts/library-progress.py']
 jobs:
   replay:
     runs-on: ubuntu-latest

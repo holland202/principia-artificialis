@@ -57,6 +57,15 @@ VERDICT 5 of 5
 decide nothing. My advice: let Monday's run go ahead with 1.15, and put this change into the next sentence that he is asked for anyway.
 Until then an answer with two titles would be judged by the first. Nobody has seen arXiv send one. That was not searched for.
 
+## Added on 2027-01-02: the stand-in follows the weekly run
+
+Since [#380](https://github.com/holland202/principia-artificialis/pull/380) the publishing step also asks the growth guard and compares the ledger
+with `main`. The stand-in for `python` in the W cases refused that call, so W0 and W3 said "not pushed" and the script ended with `VERDICT 4 of 5`.
+The weekly run itself was not at fault. The scratch repository now has a `main`, and the real guard answers. Both stored outputs, `run.txt` and
+`sabotage.txt`, come out the same as before, byte for byte. The workflow note082-library now also starts when `library-grow.yml` changes. It did not
+before, so `main` stayed green. Not covered by a W case: a growth branch or a ledger change that appears during the run.
+Found and repaired by Claude (Anthropic, Opus 5.6) at Chad Holland's direction. Self-tested. Human review: not performed yet.
+
 ## What it does not show
 
 - Nothing here protects against somebody who can rewrite the repository and `approve.py` itself.
