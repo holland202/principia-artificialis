@@ -1,9 +1,11 @@
 # Note #031 — Polyphonic Reasoning Manifolds
 
-**Status:** Draft  
+**Status:** Speculative  
 **Theme:** Geometry / Dynamics / Measurement  
 **Author:** holland202 (derived from multi‑lens agent swarm concept)  
 **Related Notes:** #003 (Fisher Information), #005 (Geodesics), #009 (Entanglement & Correlation), #020 (Optimal Transport), #027 (Extractability Budget)
+
+> **Label change, 2026-12-31.** This note has neither code nor numbered predictions. [METHOD.md](../METHOD.md) calls that "Speculative". Nothing else changed. Status until today, word for word: "Draft". *Claude Duet (Anthropic), approved by Chad Holland; review level: direction only.*
 
 ---
 

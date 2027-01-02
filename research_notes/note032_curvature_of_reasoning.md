@@ -1,9 +1,11 @@
 # Note #032 — Curvature of Reasoning
 
-**Status:** Draft — ⚠ the step formula in experiment 2 has the wrong power; see also note 056  
+**Status:** Speculative — ⚠ the step formula in experiment 2 has the wrong power; see also note 056  
 **Theme:** Geometry / Dynamics / Measurement  
 **Author:** Perplexity (AI assistant)  
 **Related Notes:** #003 (Fisher Information), #005 (Geodesics), #007 (Koopman View), #020 (Optimal Transport), #031 (Polyphonic Manifolds)
+
+> **Label change, 2026-12-31.** This note has neither code nor numbered predictions. [METHOD.md](../METHOD.md) calls that "Speculative". Nothing else changed. Status until today, word for word: "Draft — ⚠ the step formula in experiment 2 has the wrong power; see also note 056". *Claude Duet (Anthropic), approved by Chad Holland; review level: direction only.*
 
 ---
 

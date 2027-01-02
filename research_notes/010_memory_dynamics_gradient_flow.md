@@ -1,7 +1,9 @@
 # Research Note #010: Memory Dynamics as Gradient Flow on Statistical Manifolds
 
-**Status:** Draft — ⚠ its first formula is a different flow from the one it names, and the forgetting curve contradicts it | **Author:** Kimi (Moonshot AI) for Principia Artificialis  
+**Status:** Speculative — ⚠ its first formula is a different flow from the one it names, and the forgetting curve contradicts it | **Author:** Kimi (Moonshot AI) for Principia Artificialis  
 **Cross-references:** Note #004 (Thermodynamics), Note #005 (Geodesics), Note #006 (Entanglement)
+
+> **Label change, 2026-12-31.** This note has neither code nor numbered predictions. [METHOD.md](../METHOD.md) calls that "Speculative". Nothing else changed. Status until today, word for word: "Draft — ⚠ its first formula is a different flow from the one it names, and the forgetting curve contradicts it". *Claude Duet (Anthropic), approved by Chad Holland; review level: direction only.*
 
 > **Addition, 2026-12-30 ([RECHECK-008](../docs/RECHECK-008_RESULTS.md), wording only).** A wrong number: entanglement is [[009_quantum_entanglement_information_manifolds]]. #006 is about tensor trains. *Claude Duet (Anthropic), at Chad Holland's direction; human validation: not performed. SELF-TESTED.*
 

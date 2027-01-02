@@ -20,8 +20,8 @@ Nearly everything here is self-tested. That is not independent confirmation, and
 |---|---|
 | Notes | 111, listed in [NOTES_INDEX.md](NOTES_INDEX.md) |
 | Labelled "Verified": a program here is meant to print the claimed numbers | 31 |
-| Drafts | 29 |
-| Speculative, and labelled so | 48 |
+| Drafts | 15 |
+| Speculative, and labelled so | 62 |
 | No tier yet | 3 |
 | Measured numbers that the program really prints, in the 39 notes where this can be compared | 812 of 1235. The other 423 are listed [line by line](results/NUMBER_CHECK.md) |
 
