@@ -1,8 +1,9 @@
 """Plants one fault at a time in a copy and runs the tests on it. A fault counts as caught only if a check FAILS (exit 1).
-A crash (exit 2) is listed apart: it notices something, but not by a check. python tests/mutants.py [NUMBER ...]    exit 0 if every fault is caught"""
+Each run ends at the first failed check. A crash (exit 2) is listed apart: it notices something, but not by a check. python tests/mutants.py [NUMBER ...]    exit 0 if every fault is caught"""
 import concurrent.futures, os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
+ALONE = ["test_screen", "test_the_door", "test_mending", "test_claudes_part_alone", "test_the_mixed_chat_halts", "test_a_mixed_chat_from_start_to_end"]      # autorun.py: only these checks look at it
 FAULTS = [
  ("harness.py", "if not texts: lines += [SEED", "if len(texts) % 2 == 0: lines += [SEED", "the opening words come back at every turn of copy A (the v1 defect)"),
  ("harness.py", "if i % 2 == me else", "if i % 2 != me else", "the copies are mixed up"),
@@ -11,7 +12,7 @@ FAULTS = [
  ("harness.py", "n > LIMIT", "n >= LIMIT", "120 words count as too many"),
  ("harness.py", "n = len(t.split())", "n = len(t)", "letters are counted, not words"),
  ("harness.py", "if tool_calls != 0:", "if tool_calls > 2:", "two tool calls pass"),
- ("harness.py", "if len(t) >= LAST:", "if len(t) > LAST:", "a 21st message is possible"),
+ ("harness.py", "if len(t) >= LAST:", "if len(t) > LAST:", "a 31st message is possible"),
  ("harness.py", 'if any(e["event"] == "stop" for e in ev): raise Refused("this chat was stopped")', 'if False: raise Refused("this chat was stopped")', "a stopped chat goes on"),
  ("harness.py", "if self.log.exists(): raise", "if False: raise", "a chat can be started over"),
  ("harness.py", "if not any(e[\"event\"] == \"prompt\" and e[\"n\"] == n for e in ev): raise", "if False: raise", "an answer without a prompt"),
@@ -104,6 +105,31 @@ FAULTS = [
  ("run_claude.py", 'if not a.get("modelUsage"): raise', "if False: raise", "an answer without a model name is taken for clean"),
  ("run_claude.py", "bad = c.verify() if c.log.exists() else []", "bad = []", "the runner goes on over a damaged chat"),
  ("run_claude.py", '"tries": go}', '"tries": 1}', "a second try is not written down"),
+ ("harness.py", "m = every[:window]", "m = every", "messages after 20 count for the registered questions"),
+ ("harness.py", "def load(d, window=REGISTERED)", "def load(d, window=LAST)", "the scorer takes the whole chat by itself"),
+ ("harness.py", "if w not in (str(REGISTERED), str(LAST)): raise", "if False: raise", "any window can be chosen"),
+ ("harness.py", "LAST, REGISTERED, LIMIT, SHORTEST, PROTOCOL = 30,", "LAST, REGISTERED, LIMIT, SHORTEST, PROTOCOL = 29,", "a chat ends at 29"),
+ ("harness.py", 'e["event"] == "message" and e["n"] == n), None)', 'e["event"] == "message" and e["n"] == n + 1), None)', "the seal is of the wrong message"),
+ ("harness.py", 'self.write("recovered", round=round,', 'self.write("recovered", round=1,', "interruptions are not counted"),
+ ("score.py", "chats = [harness.load(d, window) for d in dirs]", "chats = [harness.load(d) for d in dirs]", "the second horizon shows the first"),
+ ("score.py", "for w in (harness.REGISTERED, harness.LAST))", "for w in (harness.LAST, harness.LAST))", "the comparison looks at one horizon twice"),
+ ("run_claude.py", '< ROUNDS: return PAUSED', '< 0: return PAUSED', "two failed calls end a chat"),
+ ("run_claude.py", '< ROUNDS: return PAUSED', '< ROUNDS + 9: return PAUSED', "a chat that gets no answer never ends"),
+ ("run_claude.py", "+ 1; asked(n)", "+ 1", "the prompt is not made public first"),
+ ("autorun.py", 'if json.loads(first.read_bytes())["sees the secret word"] is not False: raise', "if False: raise", "a leak starts the chats"),
+ ("autorun.py", 'if "paused" in state: print("paused:", state); return run_claude.PAUSED', "", "a paused chat is scored as done"),
+ ("autorun.py", "if found and not seen: raise Halt(\"read this before", "if False: raise Halt(\"read this before", "Claude's chats go on over what the screen found"),
+ ("autorun.py", "default=0) >= RECOVERIES: raise", "default=0) >= 99: raise", "interruptions have no limit"),
+ ("autorun.py", "if not new.startswith(old): raise", "if False: raise", "a rewritten log is not seen in the history"),
+ ("autorun.py", 'check=False).returncode: raise Halt("two histories', 'check=False).returncode and False: raise Halt("two histories', "two histories are not seen"),
+ ("autorun.py", 'if n % 2 == 0: print(f"message {n + 1} is', 'if False: print(f"message {n + 1} is', "Claude takes ChatGPT's turn"),
+ ("autorun.py", "{k} is given out\"): raise Later", "{k} is given out\"): pass", "somebody is asked although the prompt is not public"),
+ ("autorun.py", "if found and not seen: raise Halt(\"read this first", "if False: raise Halt(\"read this first", "the mixed chat goes on over what the screen found"),
+ ("autorun.py", "if len(c.texts()) > n and screen(c.texts()[n:]) and not seen:", "if False:", "what the screen found in Claude's answer is uploaded"),
+ ("autorun.py", "else: run_claude.approved(a.approval or \"\"); d, branch", "else: d, branch", "it runs without an approval"),
+ ("autorun.py", 'if a.what != "mixed" or a.cli != ["claude"]: raise', "if False: raise", "a rehearsal can ask a real AI"),
+ ("autorun.py", 'if c.events()[0]["ai"] != "mixed": raise', "if False: raise", "another chat is taken for the mixed one"),
+ ("autorun.py", '!= branch: raise Halt(f"this checkout', '!= branch and False: raise Halt(f"this checkout', "it writes from another branch"),
  ("APPROVAL.json", '"time": "09:52 Eastern"', '"time": "10:52 Eastern"', "the first approval is changed"),
  ("results/first-run.txt", "FAILED  test_handwritten_chats {'gratitude_sp", "holds   test_handwritten_chats {'gratitude_sp", "a failed first run is made clean"),
  ("run_claude.py", "try: approved(a.approval); return", "try: return", "it runs without an approval"),
@@ -112,10 +138,10 @@ FAULTS = [
  ("run_claude.py", 'a["result"].encode("utf-8")', 'a["result"].strip().encode("utf-8")', "the runner cuts white space"),
  ("run_claude.py", 'or a.get("num_turns") != 1', "", "an answer after more than one turn is stored"),
  ("run_claude.py", 'if a.get("is_error") or', "if", "an error text is stored as an answer"),
- ("run_claude.py", "return 1 if seen else 0", "return 0", "a leak is not reported"),
+ ("run_claude.py", "return 1 if x[\"sees the secret word\"] else 0", "return 0", "a leak is not reported"),
  ("run_claude.py", 'or len(c.texts()) % 2 == 0): raise', "): raise", "Claude speaks twice in a mixed chat"),
  ("run_claude.py", "        if turn: break\n", "", "one turn runs the whole mixed chat"),
- ("run_claude.py", "if go == 2: c.stop", "if go == 1: c.stop", "the first failure ends a chat"),
+ ("run_claude.py", "                if go == 2:\n", "                if go == 1:\n", "the first failure ends a round"),
  ("contributions/forecasts.json", '"Gemini": 0.35', '"Gemini": 0.65', "a forecast of Gemini is changed"),
  ("contributions/source_records/GEMINI-REVIEW-010-PAIR-001.md", "Conceded and refined.", "Conceded.", "a review is shortened"),
  ("contributions/claude/forecast_v1.json", '"no, 60%"', '"yes, 60%"', "a forecast is changed afterwards"),
@@ -127,7 +153,7 @@ def run(i):
         if t.count(old) != 1: return i, "NOT PLANTED", what
         (c / f).write_text(t.replace(old, new))
         if what.startswith("any scorer"): m = c / "v1/measure.py"; m.write_text(m.read_text().replace("n_bye >= 2", "n_bye >= 1"))
-        r = subprocess.run([sys.executable, str(c / "tests/test_pair001.py")], capture_output=True, text=True, timeout=120)
+        r = subprocess.run([sys.executable, str(c / "tests/test_pair001.py"), "--first", *(ALONE if f == "autorun.py" else [])], capture_output=True, text=True, timeout=120)
         names = [x.split()[1] for x in r.stdout.splitlines() if x.startswith(("FAILED", "CRASHED"))]
         return i, {0: "SURVIVED", 1: "caught"}.get(r.returncode, "crash only") if r.returncode != 2 or "FAILED" not in r.stdout else "caught", f"{what}  [{', '.join(names) or r.stderr.strip()[-90:]}]"
 if __name__ == "__main__":

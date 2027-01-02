@@ -13,6 +13,8 @@ Labels: **source** = read in the app's own tool list or in our files. **unknown*
 | Model | the one the account is set to. The name comes back with each answer and is kept in the log entry of that message, inside the chain (amendment 2) |
 | Passing on the text | a program stores the answer, no AI touches it |
 
+**Not tried yet:** whether the command line can be called from the session that runs the chats, and how often its usage limit interrupts them. The secret word at the start answers the first question.
+
 The table below describes the **old way**, which is withdrawn.
 
 ## Claude's copies (helpers inside Claude Duet)

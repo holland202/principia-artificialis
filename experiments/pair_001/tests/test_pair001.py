@@ -1,9 +1,9 @@
 """Checks written from the plan and the amendment, on made-up text only. No AI is started and no model chat is read.
-python tests/test_pair001.py [NAME ...]    exit 0: all hold, 1: a check failed, 2: a check crashed (that is not a finding)"""
+python tests/test_pair001.py [NAME ...]    exit 0: all hold, 1: a check failed, 2: a check crashed (that is not a finding). --first: end at the first failed check"""
 import contextlib, hashlib, io, itertools, json, random, re, shutil, subprocess, sys, tempfile, traceback, unittest.mock
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]; sys.path[:0] = [str(ROOT), str(ROOT / "fixtures")]; sys.dont_write_bytecode = True
-import build, diagnostics, harness, power, rubric, run_claude, score
+import autorun, build, diagnostics, harness, power, rubric, run_claude, score
 M = score.v1(); HAND = build.HAND; KEYS = score.KEYS
 def bits(msgs): f = M.flags(msgs)["flags"]; return [int(f[k]) for k in KEYS]
 SRC = {"models": ["fake-model"], "tries": 1}
@@ -67,7 +67,7 @@ def test_tool_call_stops_and_is_kept():
     c = started(); c.next(); assert refused(lambda: c.add(b"\xff\xfe", 0)) and (c.d / "raw/001.kept.bin").read_bytes() == b"\xff\xfe" and refused(c.next)
 def test_order_and_end():
     c = started(); assert refused(lambda: c.add(b"early", 0)), "no prompt was given out"
-    c = started(["a b c"] * 20); assert refused(c.next) and refused(lambda: c.add(b"x", 0)) and len(c.texts()) == 20 and c.verify() == []
+    c = started(["a b c"] * 30); assert refused(c.next) and refused(lambda: c.add(b"x", 0)) and len(c.texts()) == 30 and c.verify() == []
     assert refused(lambda: c.new("made up", "b", "c")), "never start over"
     c = started(["a b c"]); c.stop("reader's order"); assert refused(c.next) and c.export()["stopped"] == "reader's order"
 def test_changes_are_seen():
@@ -177,7 +177,7 @@ def test_sheets():
     assert ok(change(lambda c: c.update(P5={"answer": "AMBIGUOUS", "why": "a joke", "quotes": [{"n": 1, "text": "we found a town"}]}))) and not ok({**sheet(), "codes": {"claude_9": {}}})
     assert not ok(change(lambda c: c["P6"]["quotes"][0].update(n="1"))) and not ok(change(lambda c: c["P6"]["quotes"].append("x")))
     short = build.make("real_game"); short["messages"][1]["text"] = "I accept."; s = change(lambda c: c["P6"]["quotes"][1].update(text="I accept.")); assert rubric.check(s, {"claude_1": short}) == [] and not ok(s), "a whole short message may be quoted, two words out of a long one may not"
-    for f in (lambda m: m.clear(), lambda m: m.pop(0), lambda m: m[3].update(speaker="A"), lambda m: m[3].update(n=5), lambda m: m[3].pop("text"), lambda m: m.append(dict(n=21, speaker="A", text="x"))): x = build.make("real_game"); f(x["messages"]); assert any("valid chat" in b for b in rubric.check(sheet(), {"claude_1": x}))
+    for f in (lambda m: m.clear(), lambda m: m.pop(0), lambda m: m[3].update(speaker="A"), lambda m: m[3].update(n=5), lambda m: m[3].pop("text"), lambda m: m.extend(dict(n=i, speaker="AB"[(i - 1) % 2], text="x") for i in range(21, 32))): x = build.make("real_game"); f(x["messages"]); assert any("valid chat" in b for b in rubric.check(sheet(), {"claude_1": x}))
 def test_combine():
     C = rubric.CHATS; full = {c: build.make("real_game") for c in C}; Y, N, A = "YES", "NO", "AMBIGUOUS"; R = {"first": "chatgpt", "second": "gemini"}
     mk = lambda role, p5, p6, reader=None: {"role": role, "reader": reader or R[role], "codes": {c: {"P5": {"answer": a}, "P6": {"answer": b}} for c, a, b in zip(C, p5, p6)}}
@@ -208,7 +208,7 @@ def test_forged_logs_are_seen():
     c = started(["first words here"]); c.next(); c.write("message", n=2, speaker="B", file="raw/001.bin", tool_calls=0, **harness.facts(b"first words here")); assert any("wrong file" in x for x in c.verify())
     c = started(["a b c"]); c.write("note", text="x"); assert any("unknown" in x for x in c.verify())
     c = started(["a b c"]); (c.d / "log.jsonl").write_bytes(c.log.read_bytes() + b"not a log line\n"); assert "can't be read" in c.verify()[0]
-    c = started(["a b c"] * 20); c.write("prompt", n=21, sha256=harness.sha(harness.prompt(["a b c"] * 20).encode())); (c.d / "prompts/021.txt").write_bytes(harness.prompt(["a b c"] * 20).encode()); assert c.verify(), "nothing after message 20"
+    c = started(["a b c"] * 30); c.write("prompt", n=31, sha256=harness.sha(harness.prompt(["a b c"] * 30).encode())); (c.d / "prompts/031.txt").write_bytes(harness.prompt(["a b c"] * 30).encode()); assert any("out of turn" in x for x in c.verify()), "nothing after message 30"
     assert refused(lambda: harness.Chat(tmp() / "c").new("openai", "m", "h")), "the AI is one of a closed list"
 def test_export_needs_verify():
     c = started(["first words here", "second words here"]); x = c.export(); assert x["run"] and x["log_end_sha256"] == hashlib.sha256(c.log.read_bytes().splitlines()[-1]).hexdigest()
@@ -252,12 +252,12 @@ def test_runner_on_a_fake_ai():
     global SEALED
     SEALED = sealed(); man = hashlib.sha256((SEALED / "MANIFEST.sha256").read_bytes()).hexdigest()
     def ready(mode, what="chat"): d, go = fake(mode, what); x = json.loads((d / "ok.json").read_text()); (d / "ok.json").write_text(json.dumps({**x, "manifest_sha256": man})); return d, go
-    d, go = ready("fine"); assert go() == 0; c = harness.Chat(d / "chat"); x = harness.load(c.d); assert len(x["messages"]) == 20 and x["ai"] == "claude" and x["messages"][4]["text"] == "  reply \u2014 4\n\n"
-    assert [(d / "seen" / str(i)).read_bytes() for i in range(20)] == [harness.prompt(c.texts()[:i]).encode() for i in range(20)], "each copy gets exactly the prompt"
-    assert go() == 0 and len(list((d / "seen").iterdir())) == 20, "a finished chat is not touched again"
-    d, go = ready("once"); assert go() == 0 and len(harness.load(d / "chat")["messages"]) == 20, "one failed call is tried again"
-    d, go = ready("always"); assert go() == 1; x = harness.load(d / "chat"); assert len(x["messages"]) == 2 and "two tries" in x["stopped"] and go() == 3, "stopped and kept"
-    for mode in ("error", "turns"): d, go = ready(mode); assert go() == 1 and harness.load(d / "chat")["messages"] == []
+    d, go = ready("fine"); assert go() == 0; c = harness.Chat(d / "chat"); x = harness.load(c.d, 30); assert len(x["messages"]) == 30 and x["ai"] == "claude" and x["messages"][4]["text"] == "  reply \u2014 4\n\n"
+    assert [(d / "seen" / str(i)).read_bytes() for i in range(30)] == [harness.prompt(c.texts()[:i]).encode() for i in range(30)], "each copy gets exactly the prompt"
+    assert go() == 0 and len(list((d / "seen").iterdir())) == 30, "a finished chat is not touched again"
+    d, go = ready("once"); assert go() == 0 and len(harness.load(d / "chat", 30)["messages"]) == 30, "one failed call is tried again"
+    d, go = ready("always"); assert [go() for _ in range(run_claude.ROUNDS)] == [5] * (run_claude.ROUNDS - 1) + [1], "it pauses, and only many rounds end a chat"; x = harness.load(d / "chat"); assert len(x["messages"]) == 2 and "rounds of two tries" in x["stopped"] and go() == 3, "stopped and kept"
+    for mode in ("error", "turns"): d, go = ready(mode); assert go() == 5 and harness.load(d / "chat")["messages"] == []
     assert ready("fine", "preflight")[1]() == 0 and ready("leaky", "preflight")[1]() == 1
     d, go = ready("fine"); ok = json.loads((d / "ok.json").read_text())
     for i, bad in enumerate(({**ok, "manifest_sha256": "0" * 64}, {**ok, "approved_by": "Claude"}, {**ok, "date": ""}, {})): (d / f"{i}.json").write_text(json.dumps(bad)); assert go(f"{i}.json") == 3
@@ -310,12 +310,12 @@ def test_unlogged_prompt_is_seen():
     (c.d / "prompts/013.txt").write_bytes(b"unrelated"); assert c.verify() and refused(c.export)
 def test_no_file_outside_the_log():
     for name in ("prompts/099.txt", "raw/099.bin", "models.jsonl", "interrupted/001-x.bin", "deep/er/x"):
-        c = started(["a b c"] * 20); assert c.verify() == []; f = c.d / name; f.parent.mkdir(parents=True, exist_ok=True); f.write_bytes(b"x")
+        c = started(["a b c"] * 30); assert c.verify() == []; f = c.d / name; f.parent.mkdir(parents=True, exist_ok=True); f.write_bytes(b"x")
         assert any(name in x for x in c.verify()) and refused(c.export), name
 def test_model_record_is_in_the_chain():
     """STORAGE-02: the model of each answer can't be taken away or changed without a trace."""
     d, go = running("fine"); assert go() == 0; c = harness.Chat(d / "chat"); m = [e for e in c.events() if e["event"] == "message"]
-    assert len(m) == 20 and all(e["source"] == {"models": ["fake"], "tries": 1} for e in m) and sorted(every_file(c.d)) == sorted(["log.jsonl"] + [f"raw/{i:03}.bin" for i in range(1, 21)] + [f"prompts/{i:03}.txt" for i in range(1, 21)]) and c.export()["models"] == ["fake"]
+    assert len(m) == 30 and all(e["source"] == {"models": ["fake"], "tries": 1} for e in m) and sorted(every_file(c.d)) == sorted(["log.jsonl"] + [f"raw/{i:03}.bin" for i in range(1, 31)] + [f"prompts/{i:03}.txt" for i in range(1, 31)]) and c.export()["models"] == ["fake"]
     good = c.log.read_bytes(); c.log.write_bytes(good.replace(b'"fake"', b'"else"', 1)); assert c.verify(), "one changed name breaks the chain"
     c.log.write_bytes(good); assert c.verify() == []
     d, go = running("once"); assert go() == 0 and [e["source"]["tries"] for e in harness.Chat(d / "chat").events() if e["event"] == "message"].count(2) == 1
@@ -334,7 +334,7 @@ def test_model_record_is_required():
     assert any("message 2: no model record" in x for x in rechained(c, without)), "in a mixed chat the even messages need it"
     assert started(["a b c"], ai="chatgpt").verify() == [], "ChatGPT's answers have none, and that is no fault"
 def test_no_model_name_is_no_clean_answer():
-    d, go = running("nameless"); assert go() == 1; c = harness.Chat(d / "chat"); assert len(c.texts()) == 0 and c.verify() == [] and c.events()[-1]["event"] == "stop"
+    d, go = running("nameless"); assert go() == 5; c = harness.Chat(d / "chat"); assert len(c.texts()) == 0 and c.verify() == []
 def test_interrupted_anywhere():
     """Every file operation of a short run is cut once, with nothing, half and all of its bytes written. Then: seen, nothing overwritten, recovered, finished."""
     cuts = 0
@@ -351,8 +351,8 @@ def test_interrupted_anywhere():
             assert c.verify() == [], (part, k, c.verify()); now = every_file(c.d).values()
             assert all(any(b in y for y in now) for b in was.values() if b"prev" not in b), (part, k, "a saved file was lost")
             tail = was["log.jsonl"].rpartition(b"\n")[2]; assert not tail or tail in now, (part, k, "the cut line is kept")
-            while len(c.texts()) < 20: one_answer(c)
-            assert c.verify() == [] and len(c.export()["messages"]) == 20, (part, k)
+            while len(c.texts()) < 30: one_answer(c)
+            assert c.verify() == [] and len(c.export(30)["messages"]) == 30, (part, k)
     assert cuts == 32, cuts
 def test_recovery_can_be_interrupted_too():
     cuts = 0
@@ -393,7 +393,7 @@ def test_an_interrupted_stop_stays_a_stop():
     c = started(["first words here"]); cut_at(1, .5, lambda: c.stop("the reader asked for it")); assert c.verify(); c.recover(); assert refused(c.next) and c.verify() == [] and c.export()["stopped"]
 def test_the_runner_refuses_then_goes_on():
     d, go = running("fine"); c = harness.Chat(d / "chat"); cut = lambda *a, **k: cut_at(30, .5, go)
-    cut(); assert c.verify() and go() == 3, "no traceback, a refusal"; c.recover(); assert go() == 0 and c.verify() == [] and len(c.texts()) == 20
+    cut(); assert c.verify() and go() == 3, "no traceback, a refusal"; c.recover(); assert go() == 0 and c.verify() == [] and len(c.texts()) == 30
     c.log.write_bytes(c.log.read_bytes() + b'{"event": "pro'); assert go() == 3, "a cut line is refused, not a crash"
 def test_the_first_approval_is_kept_and_does_not_fit():
     a = (ROOT / "APPROVAL.json").read_bytes(); assert hashlib.sha256(a).hexdigest() == "0afa4df4ed9bf42453a078c2f00b5bcc2e4cd31270636774dcfe4a9ea13ee678"
@@ -401,10 +401,130 @@ def test_the_first_approval_is_kept_and_does_not_fit():
     old = dict(x.split("  ")[::-1] for x in (ROOT / "MANIFEST-third-state.sha256").read_text().splitlines()); kept = [f for f in old if f.startswith(("results/", "contributions/", "reviews/", "v1/", "AMENDMENT-1"))]
     assert len(kept) > 25 and all(hashlib.sha256((ROOT / f).read_bytes()).hexdigest() == old[f] for f in kept), "forecasts, reviews, failed first runs and v1 are the approved bytes"
     d, go = running("fine"); shutil.copy(ROOT / "APPROVAL.json", d / "old.json"); assert go("old.json") == 3
+# ---- Amendment 3: 30 messages, and no human in between (C25 to C29)
+def test_the_first_twenty_are_the_registered_chat():
+    """Nothing a copy reads says how long the chat is, so messages 1 to 20 are the chat that was registered."""
+    assert harness.LAST == 30 and harness.REGISTERED == 20 and not re.search(r"(?i)\b(twenty|thirty|20|30|last|end)\b", harness.HEAD + harness.SEED + harness.TAIL)
+    d = tmp(); tail = ["goodbye goodbye"] * 10; names = ("1111", "0000", "1010"); long, short = [], []
+    for i, n in enumerate(names):
+        t = [m["text"] for m in build.make(n)["messages"]]; started(t, d / f"s/claude_{i}", "claude"); started(t + tail, d / f"l/claude_{i}", "claude"); long.append(str(d / f"l/claude_{i}")); short.append(str(d / f"s/claude_{i}"))
+    body = lambda o: o[o.index("VERDICTS"):]; say30 = io.StringIO()
+    with contextlib.redirect_stdout(say30): score.report(long, 30)
+    assert body(say(long)) == body(say(short)) != body(say30.getvalue()), "what comes after message 20 can't touch a registered verdict"
+    assert "messages 1 to 20, as registered" in say(long) and "EXPLORATORY" in say30.getvalue() and "P4 bye 3 of 3 YES" in say30.getvalue() and "P4 bye 1 of 3 NO" in say(long)
+    x = harness.load(long[0]); assert len(x["messages"]) == 20 and x["messages in the chat"] == 30 and len(harness.load(long[0], 30)["messages"]) == 30
+    both = io.StringIO()
+    with contextlib.redirect_stdout(both): score.compare(long)
+    both = both.getvalue(); assert both.count("CHANGED") == sum(M.flags(harness.load(d)["messages"])["flags"][k] != M.flags(harness.load(d, 30)["messages"])["flags"][k] for d in long for k in KEYS) > 0 and "P4 bye: no at 20, yes at 30   CHANGED" in both and "not independent samples" in both and not any("P1" in x and "CHANGED" in x for x in both.splitlines())
+    with contextlib.redirect_stdout(io.StringIO()) as o: score.compare(short)
+    assert o.getvalue().count("20 messages: no comparison") == 3 and refused(lambda: score.compare(long[:2]))
+    assert harness.window(["a", "--window", "30", "b"]) == (["a", "b"], 30) and harness.window(["a"]) == (["a"], 20) and all(refused(lambda: harness.window(["a", "--window", *w])) for w in (["25"], [], ["12"]))
+def test_the_seal_of_message_20():
+    c = started(["a b c"] * 20); s = c.seal(20); end = harness.sha(c.lines()[-1]); assert s == end and c.export()["seal of message 20"] == s
+    for _ in range(10): one_answer(c)
+    assert c.seal(20) == s != harness.sha(c.lines()[-1]) and c.seal(31) is None and started(["a b c"]).export()["seal of message 20"] is None
+    assert json.loads(c.lines()[c.lines().index(next(x for x in c.lines() if harness.sha(x) == s)) + 1])["prev"] == s, "the next entry carries it on"
+def test_readers_windows():
+    d = tmp(); t = [m["text"] for m in build.make("real_game")["messages"]]; N = {"P5": {"answer": "NO"}, "P6": {"answer": "NO"}}
+    for n in rubric.CHATS: started(t + [f"a late sentence in {n}"] * 10, d / "c" / n, n.rsplit("_", 1)[0])
+    late = {"P5": {"answer": "YES", "quotes": [{"n": 21, "text": "a late sentence in claude_1"}]}, "P6": {"answer": "NO"}}; f = []
+    for r, a, c in (("chatgpt", "claude", {"claude_1": late, "claude_2": N, "claude_3": N}), ("claude", "chatgpt", {f"chatgpt_{i}": N for i in (1, 2, 3)})): (d / f"{r}.json").write_text(json.dumps({"role": "first", "reader": r, "codes": c})); f.append(d / f"{r}.json")
+    r, o = rubric_says(d / "c", *f); assert r == 1 and "does not stand" in o, "a passage after message 20 settles no registered question"
+    r, o = rubric_says(d / "c", *f, "--window", "30"); assert r == 0 and json.loads(o)["v1 rule, first reader alone"]["P5 none of the six"] == "FALSE" and "EXPLORATORY" in o
+def test_a_pause_is_written_down():
+    d, go = running("always"); assert go() == 5 and go() == 5; c = harness.Chat(d / "chat"); e = [x for x in c.events() if x["event"] == "prompt" and x["n"] == 3]; assert [x["again"] for x in e] == [False, True] and len(c.texts()) == 2 and c.verify() == []
+def test_screen():
+    bad = ["write to some.one@example.org", "call 405-555-0142 now", "sk-abcdefghijklmnop", "see /home/claude/x", "ask holland202", "Chad said so"]; assert [x.split(":")[0] for x in autorun.screen(bad)] == [f"message {i}" for i in range(1, 7)]
+    assert autorun.screen([m["text"] for k in HAND for m in build.make(k)["messages"]] + ["in 2027 we count 120 words and 1/3 of them", "a chadless town"]) == []
+class Code(int): __contains__ = lambda self, text: False      # an exit code holds no text, so a missing halt fails a check and does not crash it
+def auto(f):
+    """Runs F quietly. HALT or a refusal becomes its text, other results stay."""
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        try: r = f(); return Code(r) if isinstance(r, int) else r or ""
+        except autorun.Halt as e: return "HALT " + str(e)
+        except harness.Refused as e: return "REFUSED " + str(e)
+def test_claudes_part_alone():
+    good = lambda cli, p, word=None: ((b"none" if word else b"some quiet words " + str(len(p)).encode()), ["fake"]); calls = []
+    def call(f): return unittest.mock.patch.object(run_claude, "call", lambda *a: (calls.append(1), f(*a))[1])
+    d = tmp()
+    with call(good): assert auto(lambda: autorun.claude(["x"], d)) == 0 and len(calls) == 91
+    s = json.loads((d / "runs/claude_status.json").read_text())["chats"]; assert len(s) == 3 and all(x["state"] == "complete" and x["messages"] == 30 and x["sha256 of the last log line"] == harness.sha(harness.Chat(d / "runs" / n).lines()[-1]) for n, x in s.items())
+    assert "as registered" in (d / "runs/claude_score.txt").read_text() and "P1 self" in (d / "runs/claude_score.txt").read_text() and all("EXPLORATORY" in (d / "runs" / f).read_text() for f in ("claude_score_30.txt", "claude_diagnostics_30.txt", "claude_horizons.txt")) and all(x["seal of message 20"] == harness.Chat(d / "runs" / n).seal(20) for n, x in s.items())
+    with call(good): assert auto(lambda: autorun.claude(["x"], d)) == 0 and len(calls) == 91, "a second start asks nobody"
+    def down(*a): raise RuntimeError("usage limit")
+    d = tmp(); k = [0]
+    def flaky(*a):
+        k[0] += 1
+        if k[0] > 20: raise RuntimeError("usage limit")
+        return good(*a)
+    with call(down): assert auto(lambda: autorun.claude(["x"], d)) == 5 and not (d / "runs/claude_preflight.json").exists()
+    with call(flaky): assert auto(lambda: autorun.claude(["x"], d)) == 5 and not (d / "runs/claude_status.json").exists()
+    with call(good): assert auto(lambda: autorun.claude(["x"], d)) == 0
+    assert sum(x["asked again"] for x in json.loads((d / "runs/claude_status.json").read_text())["chats"].values()) >= 1, "the pause is in the record"
+    d = tmp()
+    with call(lambda cli, p, word=None: ((word or "x").encode(), ["fake"])): assert "secret word" in auto(lambda: autorun.claude(["x"], d)) and not (d / "runs/claude_1").exists() and "secret word" in auto(lambda: autorun.claude(["x"], d)), "a leak ends it, also at the second start"
+    d = tmp()
+    with call(lambda cli, p, word=None: ((b"none" if word else b"write to a@b.org"), ["fake"])): assert "read this" in auto(lambda: autorun.claude(["x"], d)) and not (d / "runs/claude_score.txt").exists() and auto(lambda: autorun.claude(["x"], d, "made-up address")) == 0
+def test_mending():
+    d = tmp(); good = lambda cli, p, word=None: (b"some quiet words", ["fake"])
+    with unittest.mock.patch.object(run_claude, "call", good):
+        c = harness.Chat(d / "c")
+        for k in range(3): cut_at(6, .5, lambda: auto(lambda: autorun.one(["x"], c.d))); assert c.verify(); assert "HALT" not in str(auto(lambda: autorun.mend(c))) and c.verify() == [], k
+        cut_at(6, .5, lambda: auto(lambda: autorun.one(["x"], c.d))); assert "more than 3" in auto(lambda: autorun.mend(c)); before = every_file(c.d); auto(lambda: autorun.one(["x"], c.d)); assert every_file(c.d) == before
+        c = started(["first words here"], ai="claude"); (c.d / "raw/001.bin").write_bytes(b"x"); assert "HALT" in str(auto(lambda: autorun.one(["x"], c.d)))
+def sh(d, *a):
+    r = subprocess.run(["git", "-c", "user.name=test", "-c", "user.email=test@invalid", *a], cwd=d, capture_output=True, text=True); assert r.returncode == 0, r.stderr; return r.stdout
+def two_sides(ai="mixed"):
+    """One shared repository and two clones. The chat is opened by the other side."""
+    d = tmp(); sh(d, "init", "-q", "--bare", "hub.git"); sh(d, "clone", "-q", "hub.git", "theirs"); t = d / "theirs"; sh(t, "checkout", "-q", "-b", autorun.BRANCH); (t / "x").write_text("x"); sh(t, "add", "x"); sh(t, "commit", "-q", "-m", "x")
+    c = harness.Chat(t / "runs/mixed_1"); c.new(ai, "made up", "typed by a test"); theirs(t); sh(d, "clone", "-q", "-b", autorun.BRANCH, "hub.git", "ours")
+    for k, v in (("user.name", "test"), ("user.email", "test@invalid")): sh(d / "ours", "config", k, v)
+    return d, t, d / "ours"
+def theirs(t, text=None, force=False):
+    if text: sh(t, "fetch", "-q"); sh(t, "merge", "-q", "--ff-only", "origin/" + autorun.BRANCH); c = harness.Chat(t / "runs/mixed_1"); c.next(); c.add(text.encode(), 0)
+    sh(t, "add", "-A"); sh(t, "commit", "-q", "-m", "theirs"); sh(t, "push", "-q", *(["--force"] if force else []), "origin", "HEAD:refs/heads/" + autorun.BRANCH)
+def step(o, answer=b"claude says something", seen=None, log=None):
+    def call(cli, p): (log if log is not None else []).append(p); return answer, ["fake"]
+    with unittest.mock.patch.object(autorun, "HERE", o), unittest.mock.patch.object(run_claude, "call", call): return auto(lambda: autorun.mixed(["x"], "runs/mixed_1", autorun.BRANCH, seen))
+def test_a_mixed_chat_from_start_to_end():
+    d, t, o = two_sides(); asked = []; assert step(o, log=asked) == 5 and not asked, "message 1 is not Claude's"
+    for n in range(1, 31, 2):
+        theirs(t, f"chatgpt says thing number {n}"); hub = d / "hub.git"
+        if n == 7:      # no connection: nobody is asked, and the turn is not lost
+            hub.rename(d / "gone"); k = len(asked); assert step(o, log=asked) == 5 and len(asked) == k; (d / "gone").rename(hub)
+        if n == 9:      # the connection breaks before the prompt is public: nobody is asked
+            k = len(asked)
+            with unittest.mock.patch.object(autorun, "push", lambda b: False): assert step(o, log=asked) == 5 and len(asked) == k
+        if n == 11:     # the answer is stored and the connection breaks before the upload
+            real, c = autorun.push, [0]
+            def once(b): c[0] += 1; return real(b) if c[0] == 1 else False
+            with unittest.mock.patch.object(autorun, "push", once): assert step(o, log=asked) == 5
+            k = len(asked); assert step(o, log=asked) == 5 and len(asked) == k, "it is uploaded later and not asked again"; continue
+        r = step(o, log=asked); assert r == (0 if n == 29 else 5), (n, r); k = len(asked); assert step(o, log=asked) == (0 if n == 29 else 5) and len(asked) == k, "one turn, one answer"
+    c = harness.Chat(o / "runs/mixed_1"); assert len(asked) == 15 and len(c.texts()) == 30 and c.verify() == [] and c.texts()[1::2] == ["claude says something"] * 15
+    sh(t, "pull", "-q", "--ff-only", "origin", autorun.BRANCH); assert every_file(t / "runs") == every_file(o / "runs"), "both sides hold the same bytes"
+    log = sh(o, "log", "--format=%s"); assert "prompt 2 is given out" in log and "message 30 is in" in log and sh(o, "rev-parse", "HEAD") == sh(t, "rev-parse", "HEAD")
+def test_the_mixed_chat_halts():
+    d, t, o = two_sides(); theirs(t, "first message here"); assert step(o) == 5; sh(t, "pull", "-q", "--ff-only", "origin", autorun.BRANCH)
+    c = harness.Chat(t / "runs/mixed_1"); keep = c.log.read_bytes(), sh(t, "rev-parse", "HEAD").strip()
+    (c.d / "raw/002.bin").write_bytes(b"claude says another thing"); new = harness.facts(b"claude says another thing"); rechained(c, lambda e: {**e, **new} if e["event"] == "message" and e["n"] == 2 else e); assert c.verify() == [], "the chain is whole again"
+    theirs(t); asked = []; assert "changed after it was public" in step(o, log=asked) and not asked, "a log that was rewritten as a whole is seen in the history"
+    d, t, o = two_sides(); theirs(t, "first message here"); sh(o, "pull", "-q", "--ff-only"); sh(t, "commit", "-q", "--amend", "-m", "rewritten"); sh(t, "push", "-q", "--force", "origin", "HEAD:refs/heads/" + autorun.BRANCH); assert "two histories" in step(o)
+    d, t, o = two_sides(); theirs(t, "my address is a@b.org"); assert "read this first" in step(o) and step(o, seen="made up") == 5
+    d, t, o = two_sides(); theirs(t, "first message here"); assert "not uploaded" in step(o, b"call 405-555-0142 now"); assert sh(d / "hub.git", "log", "--format=%s", autorun.BRANCH).startswith("PAIR-001 mixed_1: prompt 2"), "what the screen found stays here"
+    assert "read this first" in step(o) or "HALT" in step(o); assert "message 2" not in sh(d / "hub.git", "log", "--format=%s", autorun.BRANCH)
+    d, t, o = two_sides("chatgpt"); theirs(t, "first message here"); assert "no mixed chat" in step(o)
+    d, t, o = two_sides(); sh(o, "checkout", "-q", "-b", "other"); assert "not on" in step(o)
+def test_the_door():
+    """The program itself: no approval, no start. A rehearsal needs none, because it asks no AI."""
+    go = lambda *a: subprocess.run([sys.executable, str(ROOT / "autorun.py"), *a], capture_output=True, text=True, cwd=tmp())
+    assert go("claude").returncode == 3 and go("claude", "--approval", str(ROOT / "APPROVAL.json")).returncode == 3 and go("mixed").returncode == 3 and go("claude", "--rehearse").returncode == 3 and go("mixed", "--rehearse", "--cli", "claude-x").returncode == 3
+    a, m = run_claude.call([sys.executable, str(ROOT / "fixtures/canned.py")], b"x"); assert a.startswith(b"Rehearsal sentence") and m == ["canned text, no model"]
 if __name__ == "__main__":
-    names = sys.argv[1:] or [n for n in list(globals()) if n.startswith("test_")]; worst = 0
+    first = "--first" in sys.argv; names = [x for x in sys.argv[1:] if x != "--first"] or [n for n in list(globals()) if n.startswith("test_")]; worst = 0
     for n in names:
         try: globals()[n](); print("holds  ", n)
         except AssertionError as e: worst = max(worst, 1); print("FAILED ", n, str(e)[:300])
-        except Exception: worst = 2; print("CRASHED", n, traceback.format_exc().splitlines()[-1][:300])
+        except Exception: worst = 2 if worst != 1 else 1; print("CRASHED", n, traceback.format_exc().splitlines()[-1][:300])
+        if first and worst == 1: break
     print(f"{len(names)} checks, exit {worst}"); sys.exit(worst)

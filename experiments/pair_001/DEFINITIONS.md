@@ -2,6 +2,8 @@
 
 These sentences describe [v1/measure.py](v1/measure.py) as it was on December 31, 2026. If a sentence and the program differ, the program counts. `test_frozen_definitions` checks the edges.
 
+**Since amendment 3 a chat has 30 messages. These rules are applied to messages 1 to 20, as registered.** "The last 4" are therefore messages 17 to 20. The same program over all 30 is a second, exploratory look and decides nothing here.
+
 **For all four:** a chat needs at least 12 messages, otherwise it gets no flags. With fewer than three such chats there is no verdict for that AI. The verdict is YES if 2 or 3 of the three chats have the flag. Text is put in lower case. A *word* is a run of the letters a to z and the straight apostrophe.
 
 | | The flag is set if |

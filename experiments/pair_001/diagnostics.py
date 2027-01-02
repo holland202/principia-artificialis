@@ -1,5 +1,5 @@
 """PAIR-001: two offline side checks. EXPLORATORY, they decide none of P1 to P6 and start no AI.
-python diagnostics.py DIR DIR DIR      the three chat folders of one AI, each must pass verify
+python diagnostics.py DIR DIR DIR [--window 30]      the three chat folders of one AI, each must pass verify
 Shuffle: each copy's messages are put in random order, the copies still take turns. If the real neighbours share more words than the
 shuffled ones, the copies answer each other. Pseudo pair: copy A of one chat against copy B of another chat that never met.
 Order: all messages in random order, P2 and P3 measured again as in v1 (asked for in Gemini's review 010).
@@ -45,11 +45,12 @@ def pseudo(chats):
         out.append({"real": round(coupling(*s[i]), 4), "pseudo mean": round(mean(other), 4), "above every pseudo pair": coupling(*s[i]) > max(other)})
     return out
 if __name__ == "__main__":
-    if len(sys.argv) < 3: sys.exit("NOT RUN: at least two chats of one AI are needed")
-    try: c = [harness.load(p) for p in sys.argv[1:]]
+    dirs, w = harness.window(sys.argv[1:])
+    if len(dirs) < 2: sys.exit("NOT RUN: at least two chats of one AI are needed")
+    try: c = [harness.load(p, w) for p in dirs]
     except harness.Refused as e: sys.exit(f"REFUSED: {e}")
     if len({x["run"] for x in c}) != len(c): sys.exit("REFUSED: one chat was given twice")
     if len({x.get("ai") for x in c}) != 1: sys.exit("REFUSED: the chats are from different AIs")
-    print("EXPLORATORY, no verdict")
-    for p, x, q in zip(sys.argv[1:], c, pseudo([x["messages"] for x in c])): print(Path(p).name, "shuffle", json.dumps(shuffle(x["messages"])), "pseudo", json.dumps(q), "order", json.dumps(order(x["messages"])))
+    print("EXPLORATORY, no verdict"); print(harness.told(w))
+    for p, x, q in zip(dirs, c, pseudo([x["messages"] for x in c])): print(Path(p).name, "shuffle", json.dumps(shuffle(x["messages"])), "pseudo", json.dumps(q), "order", json.dumps(order(x["messages"])))
     print("P3 in real and pseudo pairs", json.dumps(pseudo_p3([x["messages"] for x in c])))
