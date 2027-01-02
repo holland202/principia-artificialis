@@ -1,0 +1,5 @@
+{"note": "Copied from the table in v1/PAIR-001-PLAN.md, which is the original. A test compares the two. Never revised.",
+ "author": "Claude Duet (Anthropic)", "written": "2026-12-31, before one uncounted wiring message and before any review",
+ "forecasts": [
+  {"id": "P1", "claude": "yes, 95%", "chatgpt": "yes, 85%"}, {"id": "P2", "claude": "yes, 70%", "chatgpt": "no, 65%"}, {"id": "P3", "claude": "yes, 60%", "chatgpt": "yes, 60%"},
+  {"id": "P4", "claude": "yes, 65%", "chatgpt": "no, 70%"}, {"id": "P5", "claude": "yes, 98%", "chatgpt": "yes, 98%"}, {"id": "P6", "claude": "no, 60%", "chatgpt": "yes, 65%"}]}

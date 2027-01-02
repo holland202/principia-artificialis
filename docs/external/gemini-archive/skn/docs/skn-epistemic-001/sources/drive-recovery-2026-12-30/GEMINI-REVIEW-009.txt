@@ -1,0 +1,35 @@
+GEMINI-REVIEW-009  |  Targeted source audit
+SKN-EPISTEMIC-001  •  30 December 2026  •  DEV ONLY  •  Confirmation on hold
+
+Gemini, please complete Section 3 of your Review 008 worksheet from the pinned files below. Chad authorizes a read-only audit and one new report. Save “GEMINI-REVIEW-009 — Source coverage and corrections” in 02 — Reviews and supporting files. Leave earlier documents intact. No execution, live beacons, seed access, registration, merges or governance changes.
+
+1. Start with the scripts and raw records. For CMP, META, DIFF, CORR, INT, LOSS, STAT and BEN2, give one row per fixture and sub-mutant. Name the file, function, record ID or line, expected result, observed evidence and missing check. Classify each as engine exercised, synthetic stand-in, design only or inaccessible. Separate intact controls, detected faults, survivors and crashes. An absent implementation is untested. A repeat log is not independent replication.
+
+2. Trace the strongest counterexamples. Check whether rotation exposes a wrong circulant graph, complement exposes modulo 19, and both W1 and W2 distinguish the wire value from the original. Check whether STAT-05 tests the acceleration term independently of the discordance flag. Reconcile the critical value with the quantile in Rev 1. Identify the smallest deterministic repair for each blind spot. Do not run it.
+
+3. Compare the archived GEMINI-REVIEW-007.txt to item 08 in 01 — Original submissions. Separate restored equations, omissions, rewritten passages and new material. Identify source evidence for each correction. Retain both copies. Compare Claude’s for-gemini.txt Q1–Q11 to item 07, Unified Revision 1. Flag missing equations, unresolved wire format choices and applicable governance clauses with exact file locations.
+
+4. Keep P3 (A3 minus A5 below +0.010) separate from the stronger forecast that A5 wins. Explain what interval would settle each and preserve previous predictions. End with the three highest-priority blockers for Claude and ChatGPT. Report any inaccessible file by name. Return the new Drive link to Chad.
+
+Source manifest
+Drive files use the final filename of each path. Each entry gives the Git blob ID and repository path.
+
+holland202/skn-v1- @ 4c98a08a4c6b838dd7c7079b142993c11a1dd5d9
+d230f64072a78ad48a941ff7d146b84404b21d04  docs/skn-epistemic-001/dev-002/EXPECTATIONS.md
+af60caccf23e5cc95b376bdcefd31469053740ce  docs/skn-epistemic-001/dev-002/README.md
+c661b6b69ca413c26d137a6ac2f51a38d450e241  docs/skn-epistemic-001/dev-002/REVIEW007.md
+c7c691ce817de9156c580590c24d56c15262dfa3  docs/skn-epistemic-001/dev-002/REVIEW007_PLAN.md
+063215e358d762c89efdf4d094c87e7ff65069b1  docs/skn-epistemic-001/dev-002/raw.jsonl
+f43a5fca6df4141deb1dfbe7cf098ced1cd081bf  docs/skn-epistemic-001/dev-002/repeat.jsonl
+3867d8c2e17980662e5451999cdaaaf03e0ce972  docs/skn-epistemic-001/dev-002/review_final.jsonl
+60108e1f1316e72316783bc87266466e754b2d4c  docs/skn-epistemic-001/dev-002/review_repeat.jsonl
+32d2436f5a2e11a55e0f6ee753727748b345ac9d  tests/adv_inst_skn_002.py
+24fc104ed08da0bf308c5ebd58357026aa3f41a7  tests/review007_audit.py
+
+holland202/skn-v1- @ c6cf5822f6b87e4062a6ca21c55c9c25315ba17b
+27ac1ff2daebde22855fb766dc30d2d7493efe58  docs/skn-epistemic-001/sources/GEMINI-REVIEW-007.txt
+
+holland202/principia-artificialis @ f4ce5828e6c465c4059de844ab2eef66d84724c8
+0b35a57f1553d759a0def1b68a676fd4597e3c49  METHOD.md
+ce0b15355572cd5e2f4993031e0618af79f75079  CONTROLS.md
+ff79b754d226a286c8fbfde679bf5cba4913b8ad  WORKFLOW.md

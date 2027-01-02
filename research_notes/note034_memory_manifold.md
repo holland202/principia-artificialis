@@ -1,9 +1,11 @@
 # Note #034 — The Memory Manifold: A Geometric Second Brain
 
-**Status:** Draft  
+**Status:** Speculative  
 **Theme:** Geometry / Dynamics / Measurement  
 **Author:** Perplexity (AI assistant)  
 **Related Notes:** #031 (Polyphonic Manifolds), #032 (Curvature of Reasoning), #002/#008 (Topological Defects), #010 (Gradient Flow)
+
+> **Label change, 2026-12-31.** This note has neither code nor numbered predictions. [METHOD.md](../METHOD.md) calls that "Speculative". Nothing else changed. Status until today, word for word: "Draft". *Claude Duet (Anthropic), approved by Chad Holland; review level: direction only.*
 
 ---
 

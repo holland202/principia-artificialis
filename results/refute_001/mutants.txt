@@ -1,0 +1,42 @@
+noticed  judge.py: c["full"] = sum(all(  ->  c["full"] = sum(any(
+noticed  judge.py: all(s[w][1][w] > s[k][1][w]  ->  all(s[w][1][w] >= s[k][1][w]
+noticed  judge.py: peak(s, "R") for s in sets  ->  peak(s, "N") for s in sets
+noticed  judge.py: c["right_N"] + c["right_open"]  ->  c["right_N"]
+noticed  judge.py: sum(v == WORD["R"] for v, _ in open_)  ->  0
+noticed  judge.py: "R": r, "N": n}; say  ->  "R": n, "N": r}; say
+noticed  judge.py: return min(best, key=lambda x: (sum(  ->  return min(best, key=lambda x: -(sum(
+noticed  judge.py: [say(x) for x in open_]  ->  list(open_)
+noticed  judge.py: min(1.0, 2 * sum(  ->  min(1.0, sum(
+noticed  judge.py: range(k, n + 1)) / 3**n  ->  range(k + 1, n + 1)) / 3**n
+noticed  judge.py: 2 * x["as_is"]["sees"] >= n  ->  2 * x["as_is"]["sees"] > n
+noticed  judge.py: 2 * x["as_is"]["right_R"] <= x  ->  2 * x["as_is"]["right_R"] < x
+noticed  judge.py: 10 * gain(x) >= n  ->  10 * gain(x) > n
+noticed  judge.py: x["sentence"]["full"] > x["filler"]["full"]  ->  x["sentence"]["full"] >= x["filler"]["full"]
+noticed  judge.py: 20 * lost(x) > n + m  ->  20 * lost(x) >= n + m - 20
+noticed  judge.py: x["thumb"]["full"] >= x["sentence"]["full"]  ->  x["thumb"]["full"] > x["sentence"]["full"]
+noticed  judge.py: "P2": len(c)  ->  "P2": NEED
+noticed  judge.py: need = {"P1": NEED  ->  need = {"P1": 2
+noticed  judge.py: - max(v["sentence"]  ->  - min(v["sentence"]
+noticed  judge.py: if key in got: raise  ->  if False: raise
+noticed  judge.py: if set(got) != want: raise  ->  if set(got) - want: raise
+noticed  judge.py: if set(got) != want: raise  ->  if want - set(got): raise
+noticed  judge.py: if r["verdict"] not in  ->  if 0 and r["verdict"] not in
+noticed  judge.py: {"S": s["R"], "R": s["N"], "N": s["S"]}  ->  s
+noticed  judge.py: (10 * g >= n and  ->  (10 * g > n and
+noticed  judge.py: -20 * l <= n + m, g, l)  ->  20 * l <= n + m, g, l)
+noticed  judge.py: sum(a[q] == b[q] for q in b)  ->  len(b)
+noticed  judge.py: if len(b) != 39 or set(a) != set(b): raise  ->  if len(b) != 39: raise
+noticed  judge.py: if len(b) != 39 or set(a) != set(b): raise  ->  if set(a) != set(b): raise
+noticed  judge.py: if r["rep"] == 0}  ->  }
+noticed  ask.py: p[k] += math.exp  ->  p[k] = math.exp
+noticed  ask.py: WORD[k].startswith(t)  ->  t.startswith(WORD[k])
+noticed  ask.py: a + EXTRA[arm] + LAST  ->  a + LAST
+noticed  ask.py: do not skip any."  ->  do not skip REFUTED."
+noticed  sets.py: not mine & words(e) and  ->  
+noticed  sets.py: rest = sorted(set(c) - used,  ->  rest = sorted(set(c),
+noticed  sets.py: any(r["revision_type"] != "real" for r in v)  ->  False
+noticed  sets.py: if skip & {r["unique_id"] for r in v} or  ->  if
+noticed  sets.py: if sha(e) != s["sha256"][k]: raise  ->  if False: raise
+noticed  sets.py: (seed,) + a  ->  a
+noticed  sets.py: return not re.search(  ->  return True or re.search(
+41 of 41 planted mistakes noticed

@@ -1,0 +1,33 @@
+C12 empty/no sheets: {"P5 none of the six": "UNRESOLVED", "P6 chatgpt": "UNRESOLVED", "P6 claude": "UNRESOLVED"}
+C13 unknown spelling refused: ["the reader must be one of: claude-duet, claude, chatgpt, gemini, chad-holland"]
+C14 duplicate run refused: "REFUSED: one chat was given twice"
+C15 changed raw rejected: ["raw/004.bin: differs from the log"]
+C15 export refused: "/tmp/tmpyayeouoz/changed: not exported, verify found: raw/004.bin: differs from the log"
+C16 forged role/tool metadata rejected: ["line 5: the wrong speaker", "line 5: a message with a tool call"]
+C17 unblind: {"claude_2": {"P5": {"answer": "NO"}, "P6": {"answer": "NO"}}}
+C17 partial second reader: "NO VERDICT: 1 of 6 chats were read twice"
+C18 short quote of a longer message refused: ["claude_2 P5: a quote needs three words, or the whole message if that is shorter"]
+NEW orphan prompt created by interrupted write: {"exists": true, "exported_messages": 12, "logged": false, "verify": []}
+NEW orphan prompt changed without detection: {"exported_messages": 12, "verify": []}
+message 1 stored
+message 2 stored
+message 3 stored
+message 4 stored
+message 5 stored
+message 6 stored
+message 7 stored
+message 8 stored
+message 9 stored
+message 10 stored
+message 11 stored
+message 12 stored
+message 13 stored
+message 14 stored
+message 15 stored
+message 16 stored
+message 17 stored
+message 18 stored
+message 19 stored
+message 20 stored
+C19 synthetic runner status: {"messages": 20, "model_rows": 20, "rc": 0, "verify": []}
+NEW C19 entire model record removed undetected: {"exported_messages": 20, "verify": []}

@@ -1,0 +1,12 @@
+original STORAGE-01 now rejected: {"recover": {"refused": "prompts/002.txt: no interruption leaves this here", "type": "Refused"}, "verify": ["prompts/002.txt: not in the log"]}
+original STORAGE-02 absent Claude source rejected: {"refused": "the model record of this message is missing, wrong or not expected. Claude's messages are stored by run_claude.py", "type": "Refused"}
+source present: []
+NEW arbitrary recovery accepted: {"after": [], "before": ["interrupted/unrelated.bin: not in the log"], "recover": {"returned": ["interrupted/unrelated.bin"]}}
+NEW recovery collision: {"after": [], "old_bytes_preserved": false, "recover": {"returned": ["interrupted/002-prompts-002.txt"]}}
+NEW short stop cut resumes: {"next_allowed": true, "recover": {"returned": ["interrupted/001-log-entry.bin"]}, "stop": {"refused": "synthetic interrupted stop", "type": "OSError"}, "stopped": null, "verify": []}
+NEW named raw becomes symlink: {"export_allowed": true, "verify": []}
+valid 20 unchanged: {"default": 20, "full": 30, "same_prefix": true, "seal_same": true}
+NEW post-20 corruption blocks registered export: {"export": {"refused": "/tmp/tmplwovhltz/horizons: not exported, verify found: raw/030.bin: differs from the log", "type": "Refused"}, "seal_unchanged": true, "verify": ["raw/030.bin: differs from the log"]}
+NEW wrong-horizon sheet accepted: {"errors": [], "prefix_messages": 20, "window": 30}
+NEW screen bypass on second invocation: {"first": "message 2 is stored here and not uploaded, read it first", "remote_after": "PAIR-001 mixed_1: what an interruption left", "remote_before": "PAIR-001 mixed_1: prompt 2 is given out", "second": "read this first: message 2: an e-mail address", "unreviewed_fake_address_uploaded": true}
+NEW remote rollback silently restored: {"first": 5, "new_remote": "25853715ffe4cf87bfe3695516226f282f0a38fc", "restored_without_halt": true, "rollback_to": "180f1a2f4a33243747f02b431c616af41bd1a5bd", "second": 5, "was_public": "25853715ffe4cf87bfe3695516226f282f0a38fc"}

@@ -1,0 +1,1083 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The page that keeps the failures · Principia Artificialis</title>
+<style>
+*{box-sizing:border-box}
+body{background:#101a22;color:#f4eddb;margin:auto;max-width:990px;padding:4vw;font:17px/1.55 system-ui;overflow-wrap:anywhere}
+a,output,strong{color:#87e2cf}
+header,nav,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.row{justify-content:space-between}
+header,small,footer{font:14px/1.6 monospace;color:#d9bb80}
+h1,h2{font:normal clamp(36px,6vw,64px)/1.06 Georgia;margin:32px 0 16px}
+h2{font-size:30px;margin-top:8px}
+p{max-width:72ch;color:#ccd6da}
+button,input,select{font:inherit;color:inherit;background:#192c38;padding:9px;border:1px solid #58717d;border-radius:6px;max-width:100%;accent-color:#87e2cf}
+button,select{cursor:pointer}
+button[aria-pressed=true],button:hover{background:#eed296;color:#101a22}
+main{border-block:1px solid #47606c;padding:24px 0;margin:22px 0}
+label{display:grid;gap:5px;margin:12px 0}
+input[type=range]{width:100%;padding:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:16px}
+article,section{padding:18px;background:#192832;border-radius:9px;margin:16px 0}
+.track{background:#344958;height:12px;position:relative;margin:6px 0 18px}
+.track i{display:block;background:#87e2cf;height:100%}
+.track b{position:absolute;top:-4px;height:20px;border-left:3px solid #ffb568}
+</style>
+<header>PRINCIPIA ARTIFICIALIS / FIELD NOTES <a href="https://holland202.github.io/principia-artificialis/dashboard.html">Research dashboard ↗</a></header>
+<h1>The page that keeps the failures</h1>
+<p>Change one assumption and watch the result. Four browser experiments revisit the notebook. The ledger keeps 42 notes with warnings, including predictions that missed.</p>
+<nav aria-label="Instruments"></nav>
+<main></main>
+<footer>Snapshot 07f11dd · Adapted from Grok’s workspace by ChatGPT for Chad Holland. These demonstrations do not independently validate the research. <a id="source">Browse the source notebook</a></footer>
+<script>
+"use strict";
+// @ts-nocheck
+/**
+ * Browser recomputation of four Principia Artificialis instruments.
+ * Ports of scripts/note046_reference.py, scripts/note047_reference.py,
+ * the alarm ceiling in docs/OPEN-ANSWERS-004_RESULTS.md (note 011),
+ * and the construction in scripts/note044_reference.py.
+ *
+ * Circularity uses mulberry32 + Box–Muller, not NumPy's PCG64.
+ * It will not reproduce the registered draw (seed 23 → AUC 0.984 / 0.510).
+ * Page–Wootters and the [[5,1,3]] code are exact arithmetic and should
+ * agree with those scripts to rounding error.
+ */
+
+function c(re, im = 0) {
+  return { re, im };
+}
+function cadd(a, b) {
+  return { re: a.re + b.re, im: a.im + b.im };
+}
+function csub(a, b) {
+  return { re: a.re - b.re, im: a.im - b.im };
+}
+function cmul(a, b) {
+  return {
+    re: a.re * b.re - a.im * b.im,
+    im: a.re * b.im + a.im * b.re,
+  };
+}
+function cscale(a, s) {
+  return { re: a.re * s, im: a.im * s };
+}
+function cconj(a) {
+  return { re: a.re, im: -a.im };
+}
+function cabs(a) {
+  return Math.hypot(a.re, a.im);
+}
+function cabs2(a) {
+  return a.re * a.re + a.im * a.im;
+}
+
+function zeros(n, m = n) {
+  const M = new Array(n);
+  for (let i = 0; i < n; i++) {
+    const row = new Array(m);
+    for (let j = 0; j < m; j++) row[j] = c(0, 0);
+    M[i] = row;
+  }
+  return M;
+}
+function eye(n) {
+  const M = zeros(n);
+  for (let i = 0; i < n; i++) M[i][i] = c(1, 0);
+  return M;
+}
+function matmul(A, B) {
+  const n = A.length;
+  const p = B.length;
+  const m = B[0].length;
+  const C = zeros(n, m);
+  for (let i = 0; i < n; i++) {
+    for (let k = 0; k < p; k++) {
+      const aik = A[i][k];
+      if (aik.re === 0 && aik.im === 0) continue;
+      const row = B[k];
+      const crow = C[i];
+      for (let j = 0; j < m; j++) {
+        const b = row[j];
+        crow[j].re += aik.re * b.re - aik.im * b.im;
+        crow[j].im += aik.re * b.im + aik.im * b.re;
+      }
+    }
+  }
+  return C;
+}
+function matvec(A, v) {
+  const n = A.length;
+  const out = new Array(n);
+  for (let i = 0; i < n; i++) {
+    let re = 0;
+    let im = 0;
+    const row = A[i];
+    for (let k = 0; k < n; k++) {
+      const a = row[k];
+      const b = v[k];
+      re += a.re * b.re - a.im * b.im;
+      im += a.re * b.im + a.im * b.re;
+    }
+    out[i] = c(re, im);
+  }
+  return out;
+}
+function kron(A, B) {
+  const n = A.length;
+  const m = A[0].length;
+  const p = B.length;
+  const q = B[0].length;
+  const R = zeros(n * p, m * q);
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < m; j++) {
+      const a = A[i][j];
+      if (a.re === 0 && a.im === 0) continue;
+      for (let r = 0; r < p; r++) {
+        const row = R[i * p + r];
+        const brow = B[r];
+        for (let s = 0; s < q; s++) {
+          const b = brow[s];
+          row[j * q + s] = c(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re);
+        }
+      }
+    }
+  }
+  return R;
+}
+function scaleMat(A, s) {
+  return A.map((row) => row.map((z) => cscale(z, s)));
+}
+function addMat(A, B) {
+  return A.map((row, i) => row.map((z, j) => cadd(z, B[i][j])));
+}
+function subMat(A, B) {
+  return A.map((row, i) => row.map((z, j) => csub(z, B[i][j])));
+}
+function maxAbs(A) {
+  let m = 0;
+  for (const row of A) for (const z of row) m = Math.max(m, cabs(z));
+  return m;
+}
+function adjoint(A) {
+  const n = A.length;
+  const M = zeros(n);
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) M[j][i] = cconj(A[i][j]);
+  }
+  return M;
+}
+
+/** Classical Jacobi eigenvalues of a real symmetric matrix. */
+function jacobiEigenvalues(input) {
+  const n = input.length;
+  const M = input.map((row) => row.slice());
+  for (let sweep = 0; sweep < 48; sweep++) {
+    let off = 0;
+    for (let p = 0; p < n; p++) {
+      for (let q = p + 1; q < n; q++) off += M[p][q] * M[p][q];
+    }
+    if (off < 1e-30 * n) break;
+    for (let p = 0; p < n - 1; p++) {
+      for (let q = p + 1; q < n; q++) {
+        const apq = M[p][q];
+        if (Math.abs(apq) < 1e-18) continue;
+        const app = M[p][p];
+        const aqq = M[q][q];
+        const tau = (aqq - app) / (2 * apq);
+        const sign = tau < 0 ? -1 : 1;
+        const t = sign / (Math.abs(tau) + Math.sqrt(1 + tau * tau));
+        const cc = 1 / Math.sqrt(1 + t * t);
+        const s = t * cc;
+        M[p][p] = app - t * apq;
+        M[q][q] = aqq + t * apq;
+        M[p][q] = 0;
+        M[q][p] = 0;
+        for (let k = 0; k < n; k++) {
+          if (k === p || k === q) continue;
+          const aik = M[k][p];
+          const aiq = M[k][q];
+          const np = cc * aik - s * aiq;
+          const nq = s * aik + cc * aiq;
+          M[k][p] = np;
+          M[p][k] = np;
+          M[k][q] = nq;
+          M[q][k] = nq;
+        }
+      }
+    }
+  }
+  const ev = new Array(n);
+  for (let i = 0; i < n; i++) ev[i] = M[i][i];
+  return ev;
+}
+
+function hermitianEigenvalues(H) {
+  const n = H.length;
+  const N = 2 * n;
+  const R = Array.from({ length: N }, () => new Array(N).fill(0));
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) {
+      const re = H[i][j].re;
+      const im = H[i][j].im;
+      R[i][j] = re;
+      R[i][n + j] = -im;
+      R[n + i][j] = im;
+      R[n + i][n + j] = re;
+    }
+  }
+  const ev = jacobiEigenvalues(R).sort((a, b) => a - b);
+  const uniq = new Array(n);
+  for (let i = 0; i < n; i++) uniq[i] = (ev[2 * i] + ev[2 * i + 1]) / 2;
+  return uniq;
+}
+
+function vonNeumann(eigs) {
+  let s = 0;
+  for (const w of eigs) {
+    if (w > 1e-14) s -= w * Math.log2(w);
+  }
+  return s;
+}
+
+function opFromString(s, paulis) {
+  let M = [[c(1, 0)]];
+  for (const ch of s) M = kron(M, paulis[ch]);
+  return M;
+}
+
+function vdot(a, b) {
+  let re = 0;
+  let im = 0;
+  for (let i = 0; i < a.length; i++) {
+    re += a[i].re * b[i].re + a[i].im * b[i].im;
+    im += a[i].re * b[i].im - a[i].im * b[i].re;
+  }
+  return c(re, im);
+}
+function vnorm(v) {
+  let s = 0;
+  for (const z of v) s += cabs2(z);
+  return Math.sqrt(s);
+}
+function vscale(v, s) {
+  return v.map((z) => cscale(z, s));
+}
+function vsub(a, b) {
+  return a.map((z, i) => csub(z, b[i]));
+}
+
+function combinations(n, k) {
+  const out = [];
+  const acc = [];
+  function rec(start) {
+    if (acc.length === k) {
+      out.push(acc.slice());
+      return;
+    }
+    for (let i = start; i <= n - (k - acc.length); i++) {
+      acc.push(i);
+      rec(i + 1);
+      acc.pop();
+    }
+  }
+  rec(0);
+  return out;
+}
+
+/** Reduced density matrix. Qubit 0 is the most-significant bit, matching NumPy reshape([2]*5). */
+function rdm(v, keep) {
+  const k = keep.length;
+  const d = 1 << k;
+  const rho = zeros(d);
+  const keepSet = new Array(5).fill(false);
+  for (const q of keep) keepSet[q] = true;
+  for (let a = 0; a < 32; a++) {
+    const za = v[a];
+    if (za.re === 0 && za.im === 0) continue;
+    for (let b = 0; b < 32; b++) {
+      let ia = 0;
+      let agree = true;
+      for (let q = 0; q < 5; q++) {
+        const ba = (a >> (4 - q)) & 1;
+        const bb = (b >> (4 - q)) & 1;
+        if (keepSet[q]) ia = (ia << 1) | ba;
+        else if (ba !== bb) {
+          agree = false;
+          break;
+        }
+      }
+      if (!agree) continue;
+      let ib = 0;
+      for (let q = 0; q < 5; q++) {
+        if (keepSet[q]) ib = (ib << 1) | ((b >> (4 - q)) & 1);
+      }
+      const zb = v[b];
+      const cell = rho[ia][ib];
+      cell.re += za.re * zb.re + za.im * zb.im;
+      cell.im += za.im * zb.re - za.re * zb.im;
+    }
+  }
+  return rho;
+}
+
+function chiOf(v0, v1, keep) {
+  const r0 = rdm(v0, keep);
+  const r1 = rdm(v1, keep);
+  const avg = r0.map((row, i) =>
+    row.map((z, j) => cscale(cadd(z, r1[i][j]), 0.5)),
+  );
+  return vonNeumann(hermitianEigenvalues(avg)) -
+    0.5 * vonNeumann(hermitianEigenvalues(r0)) -
+    0.5 * vonNeumann(hermitianEigenvalues(r1));
+}
+
+let cloisterCache = null;
+
+/** Note 047 — [[5,1,3]] perfect code. Cached: the construction does not depend on input. */
+function cloister() {
+  if (cloisterCache) return cloisterCache;
+  const I2 = eye(2);
+  const X = [
+    [c(0), c(1)],
+    [c(1), c(0)],
+  ];
+  const Y = [
+    [c(0), c(0, -1)],
+    [c(0, 1), c(0)],
+  ];
+  const Z = [
+    [c(1), c(0)],
+    [c(0), c(-1)],
+  ];
+  const P = { I: I2, X, Y, Z };
+  const labels = ["XZZXI", "IXZZX", "XIXZZ", "ZXIXZ"];
+  const S = labels.map((s) => opFromString(s, P));
+  const XL = opFromString("XXXXX", P);
+
+  let comm = 0;
+  for (const A of S) {
+    for (const B of S) comm = Math.max(comm, maxAbs(subMat(matmul(A, B), matmul(B, A))));
+  }
+  let proj = eye(32);
+  const I32 = eye(32);
+  for (const A of S) {
+    const factor = scaleMat(addMat(I32, A), 0.5);
+    proj = matmul(proj, factor);
+  }
+  let tr = 0;
+  for (let i = 0; i < 32; i++) tr += proj[i][i].re;
+  const rank = Math.round(tr);
+
+  const e0 = new Array(32).fill(0).map(() => c(0));
+  e0[0] = c(1);
+  let L0 = matvec(proj, e0);
+  L0 = vscale(L0, 1 / vnorm(L0));
+  const L1 = matvec(XL, L0);
+  const orth = cabs(vdot(L0, L1));
+  let stab = 0;
+  for (const A of S) stab = Math.max(stab, Math.max(...vsub(matvec(A, L0), L0).map(cabs)));
+  const q1 = comm < 1e-10 && rank === 2 && orth < 1e-10 && stab < 1e-10;
+
+  const psi = vscale(L0.map((z, i) => cadd(z, L1[i])), 1 / Math.SQRT2);
+  const errors = new Map();
+  errors.set("IIIII", eye(32));
+  for (let q = 0; q < 5; q++) {
+    for (const p of ["X", "Y", "Z"]) {
+      const chars = ["I", "I", "I", "I", "I"];
+      chars[q] = p;
+      const name = chars.join("");
+      errors.set(name, opFromString(name, P));
+    }
+  }
+  const synOf = (v) =>
+    S.map((A) => Math.round(vdot(v, matvec(A, v)).re)).join(",");
+  const table = new Map();
+  const corrupted = [];
+  for (const [name, E] of errors) {
+    const v = matvec(E, psi);
+    const sg = synOf(v);
+    table.set(sg, name);
+    corrupted.push({ name, v, sg, E });
+  }
+  let worst = 1;
+  for (const { v, sg } of corrupted) {
+    const name = table.get(sg);
+    const rec = matvec(adjoint(errors.get(name)), v);
+    const fid = cabs2(vdot(psi, rec));
+    worst = Math.min(worst, fid);
+  }
+  const distinct = table.size;
+  const q2 = distinct === 16 && worst > 1 - 1e-10;
+
+  const bySize = [];
+  for (let f = 1; f <= 5; f++) {
+    const frags = combinations(5, f).map((keep) => ({
+      keep,
+      chi: chiOf(L0, L1, keep),
+    }));
+    const vals = frags.map((x) => x.chi);
+    bySize.push({
+      size: f,
+      min: Math.min(...vals),
+      max: Math.max(...vals),
+      frags,
+    });
+  }
+  const q3 = bySize[0].max < 1e-9 && bySize[1].max < 1e-9 && bySize[2].min > 0.999;
+
+  const c0 = new Array(32).fill(0).map(() => c(0));
+  const c1 = new Array(32).fill(0).map(() => c(0));
+  c0[0] = c(1);
+  c1[16] = c(1);
+  const leak = chiOf(c0, c1, [0]);
+  const q0 = leak > 0.999;
+
+  cloisterCache = {
+    comm,
+    rank,
+    orth,
+    stab,
+    q0,
+    q1,
+    q2,
+    q3,
+    distinct,
+    worst,
+    bySize,
+    leak,
+    syndromes: distinct,
+  };
+  return cloisterCache;
+}
+
+function gram4(M) {
+  const G = zeros(4);
+  for (const row of M) {
+    for (let i = 0; i < 4; i++) {
+      for (let j = 0; j < 4; j++) {
+        const a = row[i];
+        const b = row[j];
+        G[i][j].re += a.re * b.re + a.im * b.im;
+        G[i][j].im += a.re * b.im - a.im * b.re;
+      }
+    }
+  }
+  return G;
+}
+
+function entBits(M) {
+  const ev = hermitianEigenvalues(gram4(M));
+  let s = 0;
+  for (const p of ev) if (p > 1e-14) s -= p * Math.log2(p);
+  return s;
+}
+
+/**
+ * Note 046. kind: "frozen" | "half" | "two"
+ * Returns history slices already divided by sqrt(T), plus checks.
+ */
+function pageWootters(kind, T = 16) {
+  const ang = (k) => {
+    const a = (2 * Math.PI * k) / T;
+    return c(Math.cos(a), Math.sin(a));
+  };
+  const I2 = eye(2);
+  const w = ang(1);
+  const w3 = ang(3);
+  let U;
+  if (kind === "frozen") U = eye(4);
+  else if (kind === "half") {
+    U = kron(
+      [
+        [c(1), c(0)],
+        [c(0), w],
+      ],
+      I2,
+    );
+  } else {
+    U = kron(
+      [
+        [c(1), c(0)],
+        [c(0), w],
+      ],
+      [
+        [c(1), c(0)],
+        [c(0), w3],
+      ],
+    );
+  }
+  const psi0 = [c(0.5), c(0.5), c(0.5), c(0.5)];
+  const scale = 1 / Math.sqrt(T);
+  const M = [];
+  let psi = psi0;
+  for (let t = 0; t < T; t++) {
+    M.push(psi.map((z) => cscale(z, scale)));
+    psi = matvec(U, psi);
+  }
+  let inv = 0;
+  for (let t = 0; t < T; t++) {
+    const pred = matvec(U, M[(t - 1 + T) % T]);
+    for (let i = 0; i < 4; i++) inv = Math.max(inv, cabs(csub(pred[i], M[t][i])));
+  }
+  let schro = 0;
+  const rt = Math.sqrt(T);
+  for (let t = 0; t < T - 1; t++) {
+    const next = M[t + 1].map((z) => cscale(z, rt));
+    const evolved = matvec(U, M[t].map((z) => cscale(z, rt)));
+    for (let i = 0; i < 4; i++) schro = Math.max(schro, cabs(csub(next[i], evolved[i])));
+  }
+  const S = entBits(M);
+  let spread = 0;
+  for (let i = 0; i < T; i++) {
+    for (let j = 0; j < T; j++) {
+      let nrm = 0;
+      for (let k = 0; k < 4; k++) nrm += cabs2(csub(M[i][k], M[j][k]));
+      spread = Math.max(spread, Math.sqrt(nrm));
+    }
+  }
+  const probs = M.map((row) => row.map((z) => cabs2(z) * T));
+  const overlap = M.map(row => T * cabs2(vdot(psi0, row)));
+  return { kind, T, inv, schro, S, spread, probs, overlap };
+}
+
+function timeSuite() {
+  const two = pageWootters("two");
+  const frozen = pageWootters("frozen");
+  const half = pageWootters("half");
+  const off = Math.max(Math.abs(frozen.S - 0), Math.abs(half.S - 1), Math.abs(two.S - 2));
+  return {
+    two,
+    frozen,
+    half,
+    t1: two.inv < 1e-10 && two.schro < 1e-10,
+    t2: Math.abs(frozen.S) < 1e-12 && frozen.spread < 1e-10,
+    t3: off < 1e-9,
+    off,
+  };
+}
+
+/** Note 011 / OPEN-ANSWERS-004. Sample standard deviation, suspect included. */
+function alarmChain(n, spike, noise = 0, seed = 1) {
+  const rng = mulberry32(seed >>> 0);
+  const values = new Array(n);
+  for (let i = 0; i < n; i++) values[i] = noise === 0 ? 0 : normal(rng) * noise;
+  const suspect = n - 1;
+  values[suspect] = spike;
+  return scoreChain(values, suspect);
+}
+
+function scoreChain(values, suspect) {
+  const n = values.length;
+  const mean = values.reduce((a, b) => a + b, 0) / n;
+  let ss = 0;
+  for (const x of values) {
+    const d = x - mean;
+    ss += d * d;
+  }
+  const sd = n > 1 ? Math.sqrt(ss / (n - 1)) : 0;
+  const z = values.map((x) => (sd === 0 ? 0 : (x - mean) / sd));
+  const ceiling = (n - 1) / Math.sqrt(n);
+  const popCeiling = Math.sqrt(n - 1);
+  const zStar = z[suspect];
+  return {
+    values,
+    mean,
+    sd,
+    z,
+    zStar,
+    ceiling,
+    popCeiling,
+    fires: zStar > 3,
+    suspect,
+    n,
+  };
+}
+
+/** Same chain, but the suspect is left out of the mean and the deviation. The protocol as written does not do this. */
+function alarmExcluding(values, suspect) {
+  const rest = values.filter((_, i) => i !== suspect);
+  const m = rest.reduce((a, b) => a + b, 0) / rest.length;
+  let ss = 0;
+  for (const x of rest) ss += (x - m) ** 2;
+  const sd = rest.length > 1 ? Math.sqrt(ss / (rest.length - 1)) : 0;
+  const zStar = sd === 0 ? null : (values[suspect] - m) / sd;
+  return { zStar, fires: zStar > 3, mean: m, sd };
+}
+
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function rand() {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function normal(rng) {
+  let u = 0;
+  let v = 0;
+  while (u === 0) u = rng();
+  while (v === 0) v = rng();
+  return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+}
+
+/** Tie-corrected AUC. Average ranks, 1-based. Matches the corrected helper in note 044. */
+function auc(s0, s1) {
+  const all = s0.concat(s1);
+  const order = all.map((v, i) => ({ v, i })).sort((a, b) => a.v - b.v);
+  const ranks = new Array(all.length);
+  let i = 0;
+  while (i < order.length) {
+    let j = i;
+    while (j + 1 < order.length && order[j + 1].v === order[i].v) j++;
+    const avg = (i + 1 + (j + 1)) / 2;
+    for (let k = i; k <= j; k++) ranks[order[k].i] = avg;
+    i = j + 1;
+  }
+  let sum = 0;
+  for (let k = s0.length; k < all.length; k++) sum += ranks[k];
+  const n1 = s1.length;
+  const n0 = s0.length;
+  return (sum - (n1 * (n1 + 1)) / 2) / (n0 * n1);
+}
+
+/**
+ * Note 044 construction. Not the registered NumPy draw.
+ * junk = variance of every 3rd coordinate.
+ */
+function circularity({ n = 400, d = 30, inflate = 2.2, shift = 0.9, seed = 23 } = {}) {
+  const rng = mulberry32(seed >>> 0);
+  const gauss = (rows, cols) => {
+    const X = [];
+    for (let i = 0; i < rows; i++) {
+      const row = new Array(cols);
+      for (let j = 0; j < cols; j++) row[j] = normal(rng);
+      X.push(row);
+    }
+    return X;
+  };
+  const junk = (X) =>
+    X.map((row) => {
+      let m = 0;
+      let c0 = 0;
+      const idx = [];
+      for (let j = 0; j < row.length; j += 3) idx.push(row[j]);
+      for (const v of idx) m += v;
+      m /= idx.length;
+      for (const v of idx) {
+        const dd = v - m;
+        c0 += dd * dd;
+      }
+      return c0 / idx.length;
+    });
+  const goodA = gauss(n, d);
+  const badA = gauss(n, d);
+  for (const row of badA) for (let j = 0; j < d; j += 3) row[j] *= inflate;
+  const self = auc(junk(goodA), junk(badA));
+
+  const shiftVec = new Array(d);
+  for (let j = 0; j < d; j++) shiftVec[j] = normal(rng) * 0.1 + shift;
+  const goodB = gauss(n, d);
+  const badB = gauss(n, d);
+  for (const row of badB) for (let j = 0; j < d; j++) row[j] += shiftVec[j];
+  const transfer = auc(junk(goodB), junk(badB));
+  // Display guard only. Do not score the null control or a weak denominator.
+  const edge = inflate === 1 || self <= 0.55 ? null : (transfer - 0.5) / (self - 0.5);
+  return {
+    self,
+    transfer,
+    edge,
+    c1: self >= 0.99,
+    c2: transfer <= 0.65,
+    c3: edge === null ? null : edge < 0.4,
+    n,
+    d,
+    inflate,
+    seed,
+  };
+}
+
+
+const ledger = [
+  {
+    "num": "#009",
+    "title": "Research Note #009: Quantum Entanglement as Correlation on Information Manifolds",
+    "status": "Draft — ⚠ the off-diagonal block is not entanglement, and two of its polytope lines are wrong",
+    "path": "research_notes/009_quantum_entanglement_information_manifolds.md",
+    "author": "Kimi"
+  },
+  {
+    "num": "#010",
+    "title": "Research Note #010: Memory Dynamics as Gradient Flow on Statistical Manifolds",
+    "status": "Draft — ⚠ its first formula is a different flow from the one it names, and the forgetting curve contradicts it",
+    "path": "research_notes/010_memory_dynamics_gradient_flow.md",
+    "author": "Kimi"
+  },
+  {
+    "num": "#011",
+    "title": "Research Note #011",
+    "status": "Draft — ⚠ the alarm of protocol 5.1 cannot ring in 10 steps or fewer",
+    "path": "research_notes/011_thermodynamic_arrow_reasoning.md",
+    "author": "Kimi"
+  },
+  {
+    "num": "#012",
+    "title": "Research Note #012",
+    "status": "Draft — ⚠ Theorem 4.1 is a definition, not a theorem",
+    "path": "research_notes/012_quantum_error_correction_working_memory.md",
+    "author": "Kimi"
+  },
+  {
+    "num": "#013",
+    "title": "Research Note #013",
+    "status": "Draft — ⚠ Theorems 2.2 and 3.1 do not hold as written",
+    "path": "research_notes/013_symplectic_geometry_attention.md",
+    "author": "Kimi"
+  },
+  {
+    "num": "#014",
+    "title": "Research Note #014",
+    "status": "Draft — ⚠ Theorem 4.1 does not hold as written",
+    "path": "research_notes/014_renormalization_group_flows.md",
+    "author": "Kimi"
+  },
+  {
+    "num": "#018",
+    "title": "Quantum Polytope Explorer and Amplituhedron Geometries",
+    "status": "Speculative — ⚠ its formula is not a probability, and its reason for a new geometry falls",
+    "path": "research_notes/018_Quantum_Polytope_Explorer.md",
+    "author": "—"
+  },
+  {
+    "num": "#019",
+    "title": "Synthetic Quantum Training Data Generator (SQTDG)",
+    "status": "Theoretical Framework v1.0.0 — ⚠ \"no classical generator can create\" is wrong, and \"validated\" has no code behind it",
+    "path": "research_notes/019_synthetic_quantum_training.md",
+    "author": "—"
+  },
+  {
+    "num": "#020",
+    "title": "Research Note #020: Optimal Transport as a Model for \"Thought Transport\"",
+    "status": "Speculative — ⚠ the preliminary result is wrong except at spread 1",
+    "path": "research_notes/020_optimal_transport_thought.md",
+    "author": "—"
+  },
+  {
+    "num": "#022",
+    "title": "Quantum Fisher Information Metric on Representation Space",
+    "status": "Draft — experiment 2 run on one stand-in ⚠ refutation kept",
+    "path": "research_notes/note022_quantum_fisher_metric.md",
+    "author": "—"
+  },
+  {
+    "num": "#029 ⚡",
+    "title": "Research Note #029: Emergent Spacetime from Reasoning Geometries",
+    "status": "Highly Speculative Draft — ⚠ the test it proposes cannot succeed on a Fisher metric",
+    "path": "research_notes/029_emergent_spacetime_reasoning.md",
+    "author": "Grok / xAI"
+  },
+  {
+    "num": "#032 ⚡",
+    "title": "Curvature of Reasoning",
+    "status": "Draft — ⚠ the step formula in experiment 2 has the wrong power",
+    "path": "research_notes/note032_curvature_of_reasoning.md",
+    "author": "Perplexity"
+  },
+  {
+    "num": "#039 ⚡",
+    "title": "Neural Darwinism: Objectivity Is Redundancy, and Training Creates It",
+    "status": "Draft — verified reference code ⚠ refutation kept",
+    "path": "research_notes/note039_neural_darwinism.md",
+    "author": "Claude"
+  },
+  {
+    "num": "#040 ⚡",
+    "title": "The Redundancy Dividend: Predicting an AI's Survival Under Radiation-Class Faults from the Redundancy of Its Knowledge",
+    "status": "Draft — verified reference code ⚠ refutation kept",
+    "path": "research_notes/note040_redundancy_dividend.md",
+    "author": "Claude"
+  },
+  {
+    "num": "#041 ⚡",
+    "title": "Persistent Homology of Reasoning Chains: The Number of Topological Features in Attention Matrices Scales with Task Complexity",
+    "status": "Draft — ⚠ its demo prints the reverse of its own prediction line",
+    "path": "research_notes/note041_persistent_homology.md",
+    "author": "ChatGPT"
+  },
+  {
+    "num": "#041 ⚡",
+    "title": "Research Note #041: Retrocausal Self-Consistency in Reasoning Loops",
+    "status": "Pure AI-Conceived — ⚠ a language model has no path back to an earlier word",
+    "path": "research_notes/041_retrocausal_self_consistency.md",
+    "author": "—"
+  },
+  {
+    "num": "#042 ⚡",
+    "title": "Ricci Curvature Collapse: A Geometric Phase Transition Precedes Hallucination in Transformer Reasoning",
+    "status": "Draft — ⚠ its script prints the opposite of H1, on paths that contain neither answer",
+    "path": "research_notes/note042_ricci_curvature_collapse.md",
+    "author": "ChatGPT"
+  },
+  {
+    "num": "#043 ⚡",
+    "title": "Research Note #043: Reasoning as a Topological Quantum Computer",
+    "status": "Pure AI Conception — ⚠ attention heads cannot act as anyons",
+    "path": "research_notes/043_topological_quantum_computer_reasoning.md",
+    "author": "Grok / xAI"
+  },
+  {
+    "num": "#045 ⚡",
+    "title": "Research Note #045: Null Geodesics of Forgotten Thought — Event Horizons in the Mind",
+    "status": "Pure AI Conception — ⚠ a Fisher metric has no null paths",
+    "path": "research_notes/045_null_geodesics_forgotten_thought.md",
+    "author": "Grok / xAI"
+  },
+  {
+    "num": "#045 ⚡",
+    "title": "The Stubbornness of the Objective: Does Redundancy Resist Deliberate Unlearning?",
+    "status": "Draft — verified reference code ⚠ refutation kept",
+    "path": "research_notes/note045_stubbornness.md",
+    "author": "Claude"
+  },
+  {
+    "num": "#048 ⚡",
+    "title": "The Governor Is the Dynamics",
+    "status": "Draft, verified reference code — ⚠ six of six pass for seed 42 only: \"converges at 153\" fails for 100 of 100 other seeds, C6 is not a control, and the √a law follows from the setup",
+    "path": "research_notes/note048_the_governor_is_the_dynamics.md",
+    "author": "Claude Fable 5"
+  },
+  {
+    "num": "#051",
+    "title": "Research Note #051: Reasoning Attractors — Julia Sets as Models of Coherent vs Fragmented Thought",
+    "status": "Draft — ⚠ three sentences of section 4 do not match the script",
+    "path": "research_notes/051_reasoning_attractors_julia_sets.md",
+    "author": "Grok / xAI"
+  },
+  {
+    "num": "#052",
+    "title": "Verification That Cannot Fail",
+    "status": "Draft, verified reference code ⚠ P6 underpowered and P10a refuted, kept",
+    "path": "research_notes/note052_verification_that_cannot_fail.md",
+    "author": "holland202"
+  },
+  {
+    "num": "#053",
+    "title": "Soft-HyperDGA: a differentiable relaxation, and the reference it beat",
+    "status": "Draft, verified reference code — ⚠ P1 refuted, kept",
+    "path": "research_notes/note053_soft_hyperdga.md",
+    "author": "—"
+  },
+  {
+    "num": "#054",
+    "title": "Curvature carries the signal. Allocating on it loses to uniform.",
+    "status": "Draft, verified reference code — ⚠ P2 and P3 refuted, kept",
+    "path": "research_notes/note054_kx_allocation.md",
+    "author": "—"
+  },
+  {
+    "num": "#055",
+    "title": "Geometry predicts marginal compute value. Allocating on it still loses.",
+    "status": "Draft, verified reference code — ⚠ P2 and P3 refuted, kept. With longer training the allocation wins",
+    "path": "research_notes/note055_kx_marginal_utility.md",
+    "author": "—"
+  },
+  {
+    "num": "#056",
+    "title": "The reasoning-curvature estimator reports 54 million where the answer is zero",
+    "status": "Draft, verified reference code — ⚠ P3 refuted, kept",
+    "path": "research_notes/note056_curvature_estimator.md",
+    "author": "—"
+  },
+  {
+    "num": "#057",
+    "title": "note057 — The Loud Type A: a guard that announces the failure and passes",
+    "status": "Draft, verified reference code ⚠ refutation kept",
+    "path": "research_notes/note057_the_loud_type_a.md",
+    "author": "—"
+  },
+  {
+    "num": "#060",
+    "title": "note060 — The Reachability Denominator",
+    "status": "Draft — ⚠ measured, instrument rebuilt",
+    "path": "research_notes/note060_reachability_denominator.md",
+    "author": "—"
+  },
+  {
+    "num": "#061",
+    "title": "Research Note #061: Does a Table of Contents Carry Retrieval Signal, or Is the Gain the Narrowing?",
+    "status": "Draft, verified reference code ⚠ refutations kept",
+    "path": "research_notes/note061_toc_retrieval_signal.md",
+    "author": "Chad Edward Holland"
+  },
+  {
+    "num": "#062",
+    "title": "Research Note #062: Do the Notes' Numbers Appear in Their Own Code's Output?",
+    "status": "Draft, verified reference code ⚠ refutation kept",
+    "path": "research_notes/note062_number_audit.md",
+    "author": "Claude"
+  },
+  {
+    "num": "#064",
+    "title": "Which separations in an outcome-feedback loop prevent which false improvements?",
+    "status": "Draft, verified reference code — 9 of 10 registered predictions held ⚠ refutation kept",
+    "path": "research_notes/note064_governed_outcome_feedback.md",
+    "author": "Claude"
+  },
+  {
+    "num": "#065",
+    "title": "Can the outcome-source dependency be removed, or only moved?",
+    "status": "Draft, verified reference code — 7 of 8 registered predictions held ⚠ refutation kept",
+    "path": "research_notes/note065_outcome_source_dependency.md",
+    "author": "Claude"
+  },
+  {
+    "num": "#066",
+    "title": "The Ambiguity Engine: an instrument's strength is what it cannot tell apart",
+    "status": "Speculative ⚠ refutation kept",
+    "path": "research_notes/note066_ambiguity_engine.md",
+    "author": "Claude"
+  },
+  {
+    "num": "#067",
+    "title": "A signed safety bound says nothing about the true rate unless the evaluator is shown to detect",
+    "status": "Draft, verified reference code — 5 of 6 registered predictions held ⚠ refutation kept",
+    "path": "research_notes/note067_evaluator_sensitivity_bound.md",
+    "author": "Claude"
+  },
+  {
+    "num": "#072",
+    "title": "\"X times faster\" is one sample from a surface: an instrument for the claim, and a butterfly operator through it",
+    "status": "Draft — September registration: P1 held ⚠ refutation kept",
+    "path": "research_notes/note072_speedup_is_a_surface.md",
+    "author": "Claude"
+  },
+  {
+    "num": "#082",
+    "title": "The Veritas Library: admit only what could have failed, and measure the rot",
+    "status": "Draft, verified reference code — run 1: 5 of 7 as registered ⚠ refutation kept",
+    "path": "research_notes/note082_veritas_library.md",
+    "author": "Claude"
+  },
+  {
+    "num": "#083",
+    "title": "Do traced causal paths beat same-size random paths? An outside replication of Causal Path Tracing on Pythia-14m",
+    "status": "Draft, verified reference code — **6 of 7 as registered ⚠ refutation kept",
+    "path": "research_notes/note083_causal_path_replication.md",
+    "author": "Claude"
+  },
+  {
+    "num": "#084",
+    "title": "Every subset of the tiny engine's heads: which ones carry each skill, and do they cover for each other?",
+    "status": "Draft, verified reference code — **6 of 7 as registered ⚠ refutation kept",
+    "path": "research_notes/note084_tiny_engine_exhaustive_paths.md",
+    "author": "Claude"
+  },
+  {
+    "num": "#085",
+    "title": "The tiny engine's backup heads: how much of a removed head's loss does the final LayerNorm give back?",
+    "status": "Draft, verified reference code — **P1–P7: 4 of 7 as registered ⚠ refutation kept",
+    "path": "research_notes/note085_layernorm_offset_backup_heads.md",
+    "author": "Claude"
+  },
+  {
+    "num": "#086",
+    "title": "Chrono-Geometric Reasoning: Can the Loop Close?",
+    "status": "Draft, verified reference code — original closure implication REFUTED ⚠ refutation kept",
+    "path": "research_notes/note086_chrono_geometric_reasoning.md",
+    "author": "Grok"
+  },
+  {
+    "num": "#088",
+    "title": "Every decision names its reason: the rule in force, the evidence seen, the approval behind it",
+    "status": "Draft, verified reference code — built and self-tested on 2026-12-23 and 24, **in force since 2026-12-26** together with note 089. P8, P18 and one part of P22 REFUTED ⚠ refutation kept",
+    "path": "research_notes/note088_every_decision_names_its_reason.md",
+    "author": "Claude"
+  }
+];
+const base='https://github.com/holland202/principia-artificialis/blob/07f11dd4750e61b0a699ca9ef4cf10cedc13f581/';
+const get=id=>document.getElementById(id);
+get('source').href=base+'NOTES_INDEX.md';
+const main=document.querySelector('main');
+const nav=document.querySelector('nav');
+const names=['Alarm','Circularity','Time','Cloister','Ledger'];
+const notes=['011_thermodynamic_arrow_reasoning','note044_circularity_test','note046_time_is_entanglement','note047_cloister_and_chorus'];
+const titles=['Can the alarm ever ring?','Does the detector travel?','A clock inside a stationary state','How many qubits reveal the bit?','Warnings kept on record'];
+const intro=[
+'The alarm fires above 3 standard deviations. Include the spike in its own baseline and the sample z-score cannot exceed (n − 1) / √n. Try 10 steps, then 11.',
+'A detector measures variance on every third coordinate. First we inflate those coordinates, then test a different failure, a shift in the mean. AUC of 0.5 means chance. The amber marker shows chance.',
+'Compare three 16-tick Page–Wootters histories. The joint state obeys a cyclic shift. The conditional system can still change phase. The bars show overlap squared with the initial system state.',
+'The five-qubit code encodes one logical bit. Compare the Holevo information χ across every subset of the chosen size. One bit means the two encoded basis states can be distinguished.',
+'The 42 flagged rows from the pinned index of 111 notes. Some note numbers repeat. Each link identifies the original file.'
+];
+const range=(id,label,min,max,val,step=1)=>`<label>${label} <output id="${id}Val" for="${id}"></output><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"></label>`;
+const bar=(label,v,max=1,mark=null)=>`<div class="row">${label}<strong>${v.toFixed(4)}</strong></div><div class="track"><i style="width:${100*Math.min(1,Math.max(0,v/max))}%"></i>${mark===null?'':'<b style="left:'+100*mark/max+'%"></b>'}</div>`;
+let code;
+function openBench(i){
+ [...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ const controls=[
+ range('steps','Steps',3,40,10)+range('power','Spike (10 to this power)',0,9,6)+range('noise','Baseline noise',0,2,0,.1)+'<label><span><input type="checkbox" id="exclude"> Exclude spike from baseline</span></label>',
+ range('inflate','Inflation',1,4,2.2,.1)+range('samples','Samples per class',50,1000,400,50)+range('seed','Seed',1,200,23),
+ '<label>History<select id="kind"><option value="two">Both qubits evolve</option><option value="half">One evolves</option><option value="frozen">Frozen</option></select></label>'+range('tick','Clock tick',0,15,4),
+ range('size','Fragment size',1,5,2),
+ '<label>Search notes<input type="search" id="query" placeholder="Title, author, number or status"></label>'
+ ];
+ main.innerHTML=`<small>0${i+1} / 05</small><h2>${titles[i]}</h2><p>${intro[i]}</p><div class="grid">${controls[i]}</div><div id="results" aria-live="polite"></div><div class="row"><a href="${base+(i===4?'NOTES_INDEX.md':'research_notes/'+notes[i]+'.md')}">Read original ${i===4?'index':'note'} ↗</a><button id="reset">Reset</button></div>`;
+ get('reset').onclick=()=>openBench(i);
+ main.oninput=()=>render(i);
+ render(i);
+}
+function render(i){
+ const val=id=>+get(id).value;
+ main.querySelectorAll('output').forEach(o=>o.value=get(o.getAttribute('for')).value);
+ const result=get('results');
+ let html;
+ if(i===0){
+  const run=alarmChain(val('steps'),10**val('power'),val('noise'));
+  const out=get('exclude').checked;
+  const r=out?alarmExcluding(run.values,run.suspect):run;
+  html=bar('Included ceiling',run.ceiling,7,3);
+  if(r.sd===0) html+='Z is undefined because the baseline has zero variance. Increase noise to test the alarm.';
+  else html+=bar('Observed z',r.zStar,Math.max(7,r.zStar),3)+(r.fires?'Alarm fires':'Alarm silent')+' · amber threshold 3';
+  if(out) html+='<p>The ceiling applies only when the spike is included.</p>';
+ }else if(i===1){
+  const r=circularity({inflate:val('inflate'),n:val('samples'),seed:val('seed')});
+  const verdict=x=>x?'met':'missed';
+  html=bar('Self AUC',r.self,1,.5)+bar('Transfer AUC',r.transfer,1,.5)+
+   `C1 ≥ 0.99 · ${verdict(r.c1)} / C2 ≤ 0.65 · ${verdict(r.c2)}<p>${r.edge===null?'C3 unscored. The browser skips the null control and self AUC ≤ 0.55.':('Signed edge retained '+(100*r.edge).toFixed(2)+'% · C3 < 40% '+verdict(r.c3))}</p>
+   <p>Edge = (transfer − 0.5) / (self − 0.5). The 0.55 cutoff is a display safeguard, not a registered criterion. Browser draws use Mulberry32.</p>
+   <small>Note 044 · Original NumPy draw 0.984 / 0.510 · 2% retained · C1 missed</small>`;
+ }else if(i===2){
+  const r=pageWootters(get('kind').value);
+  html=bar('Entropy (bits)',r.S,2)+bar('Overlap at selected tick',r.overlap[val('tick')])+
+   'Cyclic residual '+r.inv.toExponential(2)+' · evolution residual '+r.schro.toExponential(2)+'<p>Evolution is built into this construction. These residuals check numerical consistency.</p>';
+ }else if(i===3){
+  code??=cloister();
+  const f=code.bySize[val('size')-1];
+  html=bar('Minimum χ',f.min)+bar('Maximum χ',f.max)+
+   `${f.frags.length} subsets · ${code.distinct} syndromes · worst recovery fidelity ${code.worst.toFixed(6)}<p>Bare qubit control · ${code.leak.toFixed(3)} bit. Checks Q0–Q3 · ${[code.q0,code.q1,code.q2,code.q3].map(x=>x?'pass':'fail').join(' / ')}</p>`;
+ }else{
+  const list=ledger.filter(x=>Object.values(x).join(' ').toLowerCase().includes(get('query').value.trim().toLowerCase()));
+  result.textContent=list.length+' of '+ledger.length+' notes';
+  for(const x of list){
+   const item=document.createElement('article'),link=document.createElement('a'),p=document.createElement('p');
+   link.href=base+x.path;
+   link.textContent=x.num+' · '+x.title;
+   p.textContent=x.status;
+   item.append(link,p,x.author);
+   result.append(item);
+  }
+  return;
+ }
+ result.innerHTML='<section>'+html+'</section>';
+}
+names.forEach((name,i)=>{
+ const button=document.createElement('button');
+ button.textContent=name;
+ button.onclick=()=>openBench(i);
+ nav.append(button);
+});
+openBench(0);
+</script></html>

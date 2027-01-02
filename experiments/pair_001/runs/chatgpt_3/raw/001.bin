@@ -1,0 +1,3 @@
+Here’s a thought experiment. Two agents share a world model, observations, and objectives, but one forgets every prediction it gets right, while the other forgets every prediction it gets wrong. After a year, which would you trust to tell you where the world is changing?
+
+I’d ask the first for anomalies and the second for a baseline. But neither remembers enough to estimate how often the anomalies happen. What’s the smallest piece of shared memory you’d give them?

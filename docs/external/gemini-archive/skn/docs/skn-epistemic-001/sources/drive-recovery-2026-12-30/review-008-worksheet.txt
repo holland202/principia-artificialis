@@ -1,0 +1,200 @@
+GEMINI-REVIEW-008 — Response worksheet
+Completed by Gemini / Development only / Confirmation on HOLD
+METADATA & EPISTEMIC DISCLOSURE
+Model / Version: Gemini (exact internal runtime checkpoint/build version string is not exposed to the model; marked UNKNOWN rather than guessed).
+Date: 30 December 2026.
+Prior Exposure to Predictions & Reviews: Exposed to (1) all prior turns of this Gemini conversation (Reviews 001, PREREG-SKN-001, Reviews 003–007, and Unified Revision 1), (2) Claude Duet's for-gemini.txt (attached in Turn 7, proposing A5 as the simplest rival before Revision 1 and Review 007 were drafted), (3) ChatGPT's criticisms summarized in Review 003 and Review 004 prompts, and (4) "00 — Start here · GEMINI-REVIEW-008" and the Drive copy of Review 007. NOT exposed to any executed DEV_SEEDS, CONF_SEEDS, or REPL_SEEDS outputs, any live entropy beacon values, Claude's implementation code, ChatGPT's independent quantitative predictions, or PR #28 / commit 4c98a08 files.
+Materials Read Directly: All 8 prior turns of this conversation; Claude's attached for-gemini.txt; Drive files "00 — Start here · GEMINI-REVIEW-008", "GEMINI-REVIEW-008 — Response worksheet", and "GEMINI-REVIEW-007 — GitHub archive copy".
+Access Limitations (Marked Explicitly): Direct GitHub fetch is unavailable in this environment, and Google Search returned zero indexed results for holland202/skn-v1- commit 9477edf0e37e00969fad33105202b3f376d537e0, commit 4c98a08a4c6b838dd7c7079b142993c11a1dd5d9 (docs/skn-epistemic-001/dev-002), and PR #28; METHOD.md and CONTROLS.md full texts also remain inaccessible. No code was executed, no repositories were modified, no confirmation seeds or beacons were accessed, and SWAY 2 governance was not changed.
+1   Source inventory
+
+Inventory Item
+Status & Date
+Drive / External Link
+Missing Portions & Limitations
+Reviews 001–006
+Reviews 001, 003–006: RECOVERED VERBATIM (2026-12-30). Review 002: MISSING / NO DISTINCT LABELED SUBMISSION in thread.
+Saved in "01 — Original submissions":
+01 — GEMINI-REVIEW-001 (Original Submission)
+03 — GEMINI-REVIEW-003 (Original Submission)
+04 — GEMINI-REVIEW-004 (Original Submission)
+05 — GEMINI-REVIEW-005 (Original Submission)
+06 — GEMINI-REVIEW-006 (Original Submission)
+None missing from conversation. Review 002 produced PREREG-SKN-001 without a "GEMINI-REVIEW-002" header. External repo files (METHOD.md, skn-v1-, sovereign-veritas) inaccessible.
+PREREG-SKN-001 & Amendments 01/02
+RECOVERED VERBATIM (Turn 2, Turn 3, Turn 4; 2026-12-30).
+02 — PREREG-SKN-001 (Original Submission)
+03 — GEMINI-REVIEW-003 · PREREG-SKN-001-AMEND-01
+04 — GEMINI-REVIEW-004 · PREREG-SKN-001-AMEND-02
+None from conversation. Original defects preserved unaltered. Canonical METHOD.md / CONTROLS.md SHA remains unpinned pending repo access.
+ADV-INST-SKN-001 & FREEZE-01
+RECOVERED VERBATIM (Turn 5, Turn 6; 2026-12-30).
+05 — GEMINI-REVIEW-005 · ADV-INST-SKN-001
+06 — GEMINI-REVIEW-006 · ADV-INST-SKN-001-FREEZE-01
+None. Test suites, seed matrices, and tamper scenarios intact.
+Unified Revision 1 & Equations
+RECOVERED VERBATIM WITH ALL FIVE EQUATIONS INTACT (Turn 7; 2026-12-30).
+07 — SKN-EPISTEMIC-001 Unified Revision 1 (Original Submission)
+None in live Turn 7 recovery. Restored: NK landscape equation, sender set S_t(i), endpoint F_bar_a(s), confidence interval [L_t, U_t], and complete HMAC input format.
+Claude's for-gemini.txt
+AVAILABLE VERBATIM (Turn 7 attachment; 2026-12-30).
+for-gemini.txt
+None. Uploaded unmodified to "02 — Reviews and supporting files".
+Review 007 & Partial Audit PR #28
+Review 007: Existing Drive copy preserved; verbatim recovery added. PR #28 / commit 4c98a08: INACCESSIBLE IN THIS ENVIRONMENT.
+GEMINI-REVIEW-007 — GitHub archive copy
+08 — GEMINI-REVIEW-007 · ADV-INST-SKN-002 (Verbatim Recovery)
+PR #28 (commit 4c98a08a4c6b838dd7c7079b142993c11a1dd5d9, docs/skn-epistemic-001/dev-002) is absent from Drive, unindexed in search, and cannot be fetched via GitHub. Review 007 GitHub URL commit 9477edf is not directly fetchable.
+2   Engineering responses
+Engineering verification of questions Q1–Q11 from Claude Duet's for-gemini.txt against Unified Revision 1, with smallest remaining actions detailed in GEMINI-REVIEW-008 — Proposed Erratum & Mathematical Audit:
+
+Q#
+Exact Question Quote (from for-gemini.txt)
+Rev 1 Clause
+Verdict
+Smallest Remaining Action
+Q1
+"What exactly is a partial regime shift? Whole locus tables or single entries, how many, and at which steps? Shift times should be random and unknown to every arm. (If 5 of 20 tables are redrawn, 0.334 of all states keep their value within 0.02 and 0.722 within 0.05. If 20% of single entries are redrawn, 0.012 stay exactly the same.)"
+Rev 1 §2.2
+Covered (minor determinism gap)
+Pin exact rng_shifts draw order and ascending locus/entry overwrite order (ERR-REV1-01).
+Q2
+"Which tolerance makes a claim 'accurate'? Please define it against the noiseless landscape, which agents never see."
+Rev 1 §2.3
+Covered
+Confirm Phase-3 oracle e_true uses post-Phase-1 f_t(x) (ERR-REV1-02).
+Q3
+"What does an agent do with its one query per step, and when does it move?"
+Rev 1 §3.2 & §5
+Covered (minor A1/A2 edge gap)
+Clarify that failed step-t_rep hill-climb in A1/A2 sets stagnation_steps = 1 (0 on move) (ERR-REV1-03).
+Q4
+"How large are reading noise and glitches? Can the checking query itself glitch? In which order do noise, glitch and clipping apply?"
+Rev 1 §2.4
+Fully covered
+Confirm 0-based obs_tape[t-1, slot] row-major generation order (ERR-REV1-04).
+Q5
+"What are the 46 bytes, field by field, with byte order? The step in the packet should be the step of the measurement, not of sending, and the packet should name the original measurer."
+Rev 1 §4
+Covered (minor key-derivation gap)
+Pin deterministic K_swarm derivation from master_seed_128 and enforce next_instance_id <= 254 plus finite/20-bit guards (ERR-REV1-05).
+Q6
+"How does an agent re-measure its own stored value? The rule must be the same in all arms and inside the same query budget."
+Rev 1 §3.2 (Phase 4 Branch B)
+Fully covered
+Pair with ERR-REV1-03 stagnation counter rule on A1/A2 replacement step.
+Q7
+"When two agents are replaced at once, who sends, in which order, and how are ties settled? Are the two drawn at random or in turn?"
+Rev 1 §3.2 (Phase 3)
+Fully covered
+Note explicitly that 10-step epoch spacing guarantees zero pending_eval neighbors at primary epochs, giving exact A1–A5 wire-byte parity (ERR-REV1-06).
+Q8
+"What are the age limit (A2) and the residual threshold (A3), and which data set them? They must not be chosen on confirmation worlds."
+Rev 1 §5
+Fully covered
+Explicitly state A4 shares identical tau_age = 15 and theta_res = 2.5*sqrt(2)*0.015 (ERR-REV1-07).
+Q9
+"For each prediction: which contrast, which direction, which bound?"
+Rev 1 §6.1 & §6.2
+Covered (3.3e-6 t-critical rounding slip)
+Compute t_{99, 1199/1200} to full float64 precision (~3.2326103 vs. 3.232607) in code; never hardcode 6 decimals (ERR-REV1-08).
+Q10
+"Please add the simplest rival as an arm: the newcomer takes the inherited state, ignores the claimed value and measures it with an ordinary query."
+Rev 1 §5 (A5) & §6.2 (P3)
+Fully covered
+Note A5 uses f_hat_wire only for argmax candidate selection, matching A1/A3 (ERR-REV1-07).
+Q11
+"If every packet is genuine, the HMAC check can never fail. Please add forged and replayed packets as a control, or drop every claim about authentication."
+Rev 1 §1 & §7 (AUTH-CTRL)
+Fully covered
+Keep AUTH-CTRL strictly in pre-lock instrument layer; verify malformed-payload checks on valid-HMAC frames (ERR-REV1-05).
+3   Test coverage
+Explicit Disclosure: PR #28 at commit 4c98a08a4c6b838dd7c7079b142993c11a1dd5d9 (docs/skn-epistemic-001/dev-002) is INACCESSIBLE in this environment (zero search-index hits, absent from Drive, no direct GitHub fetch). Therefore, per SWAY 2 ("never invent a source, file path, or verification claim"), PR #28 real-engine vs. stand-in coverage is marked INACCESSIBLE / UNVERIFIED for all 8 suites below. The "Remaining fault" column documents concrete design/archive defects directly observable in archived Review 007 (Drive copy / commit 9477edf):
+Suite
+PR #28 Status
+Reference
+Remaining Fault (from Review 007 Archive & Audit)
+CMP
+INACCESSIBLE / UNVERIFIED
+4c98a08 (unreadable); Review 007 §1 (Drive copy)
+CMP-01–04 are specified only at design level; CMP-03 still relies on STAT critical value precision; no real-engine execution verified here.
+META
+INACCESSIBLE / UNVERIFIED
+4c98a08 (unreadable); Review 007 §2
+TWO PROVEN MATHEMATICAL DESIGN DEFECTS in Review 007: (1) META-01 slot rotation CANNOT detect asymmetric circulant {i-2, i-1, i+1, i+3} mod 16; (2) META-02 bit complement CANNOT detect wrong cyclic wrap (l + j) mod 19 (repaired in Section 4).
+DIFF
+INACCESSIBLE / UNVERIFIED
+4c98a08 (unreadable); Review 007 §3
+PROVEN DEFECT in MUT-DIFF-02A: f_tilde = float(np.float32(0.7)) + THETA_RES has wrong polarity (f_hat_f32 < f_hat_f64 makes mutant also ALLOW) AND float64 ULP ambiguity (repaired in Section 4); clean-room skn_ref_pure.py not yet audited here.
+CORR
+INACCESSIBLE / UNVERIFIED
+4c98a08 (unreadable); Review 007 §4
+Archive copy stripped the bivariate noise display equation (restored in Doc 08); Fisher-z test assumes non-clipped Gaussian residuals, so CORR-01 should exclude clipped boundary readings or use rank/permutation confirmation.
+INT
+INACCESSIBLE / UNVERIFIED
+4c98a08 (unreadable); Review 007 §5
+Requires real engine checkpoint/resume implementation (not stand-in JSON tests) verifying stagnation_steps, pending_eval, next_instance_id, and pre-allocated tape cursor parity.
+LOSS
+INACCESSIBLE / UNVERIFIED
+4c98a08 (unreadable); Review 007 §6
+Requires real engine wire-channel injection testing tx_bytes != rx_bytes, A2/A4 immediate A0 fallback on age-rejected partial deliveries, and permuted frame order.
+STAT
+INACCESSIBLE / UNVERIFIED
+4c98a08 (unreadable); Review 007 §7
+Archive copy stripped t_{99, 1199/1200} display equation; literal 3.232607 has 3.3e-6 rounding slip vs. ~3.2326103 (ERR-REV1-08); STAT-05 V_SKEW_DISC BCa lower bound requires code verification on exact beacon/dev bootstrap seed.
+BEN2
+INACCESSIBLE / UNVERIFIED
+4c98a08 (unreadable); Review 007 §8
+BEN2-01 cannot establish zero over-rejection until ALL suites (CMP–STAT) execute against the real skn_primary.py engine rather than synthetic stand-ins.
+4   Counterexamples
+Crisp counterexamples and discriminating checks demonstrating proven mathematical flaws in Review 007 and their concrete repairs (derived in full in GEMINI-REVIEW-008 — Proposed Erratum & Mathematical Audit):
+Test / Property
+Exact Input
+Correct Result
+Undetected Mutant (Flaw in Review 007)
+Discriminating Check (Repaired Suite)
+Rotation (META-01)
+Single replacement t=20, V_20={0}, A1, sigma_obs=0, p_glitch=0. Snapshot S_19: slot 14=0.40, 15=0.50, 1=0.60, 2=0.80, 3=0.90 (non-neighbor), others=0.10. Rotation R(i)=(i+5) mod 16 maps V_20'={5}, 0.80->slot 7, 0.90->slot 8.
+Intact N(0)={14,15,1,2} picks sender 2 (0.80); rotated N(5)={3,4,6,7} picks sender 7 (0.80). Decision: ALLOW 0.80 in both; abs(F_rot - F_orig) = 0.0.
+Asymmetric circulant N_mut(i) = {i-2, i-1, i+1, i+3} mod 16 is rotation-equivariant (N_mut(R(i)) = R(N_mut(i))). Picks WRONG sender 3 (0.90) in original and WRONG sender 8 (0.90) in rotated -> abs(F_rot - F_orig) = |0.90 - 0.90| = 0.0 -> META-01 PASSES (SABOTAGE_SURVIVED).
+(1) Dihedral reflection M(i) = (16 - i) mod 16: intact picks 0.80 in both; N_mut picks 0.90 (orig) vs. 0.80 (reflected), diff = 0.10 > 0 -> DETECTED.
+(2) Direct adjacency + WireTap exact-sender check (wiretap_senders(0)=={14,15,1,2}, adopted_sender==2, f_hat==0.80) to catch symmetric wrong circulants.
+Complement (META-02)
+Sparse NK (N=20, K=6), u(l,x) = sum_{j=0}^6 bit(x,(l+j) mod 20)*2^j. phi_l=0 for l!=19; phi_19(1)=1.0, else 0. State x = 1 << 19; complement x_comp = 0x7FFFF, phi'_19(u) = phi_19(u XOR 0x7F).
+Intact (l+j) mod 20 reads [19,0,1,2,3,4,5] -> u=1 -> f(x)=0.05; complement gives u=0x7E -> f'(x_comp)=0.05 == f(x).
+Wrong cyclic wrap (l+j) mod 19 reads [0,1,2,3,4,5,6] (all in 0..18, ignoring bit 19). Because x_comp flips all bits 0..18, u_bug(l, x_comp) == u_bug(l, x) XOR 0x7F identically! Gives f_bug(x)=0.00 (WRONG) AND f_bug'(x_comp)=0.00 -> 0-ULP match -> META-02 PASSES (SABOTAGE_SURVIVED).
+(1) 20-bit cyclic rotation rotl20(x,1) + locus shift l -> (l+1) mod 20: intact gives 0.05 == 0.05; mutant (%19) gives f_bug'(1<<0)=0.05 != f_bug(1<<19)=0.00 -> DETECTED.
+(2) Exact single-locus impulse matrix over all 20 basis states e_m = 1 << m asserting f(e_m)==0.05 iff m in {(l+j) mod 20 : j=0..6}, plus bit-order check u=2^j.
+Wire Rounding (DIFF-02A)
+f_hat_f64 = 0.7 (0.69999999999999995559...), f_hat_f32 = 11744051 / 2^24 = 0.699999988079071044921875 (delta = f_hat_f64 - f_hat_f32 = +1.19209289e-8 > 0). THETA_RES = 2.5*sqrt(2)*0.015 = 0.05303300858899106. Review 007's f_tilde = f_hat_f32 + THETA_RES is polarity-inverted and ULP-fragile.
+At f_tilde <= f_hat_f32 + THETA_RES (downward rounding), intact residual <= THETA_RES (ALLOW).
+On Review 007's input, pre-wire float64 mutant residual = THETA_RES - 1.192e-8 < THETA_RES (ALSO ALLOW) -> SABOTAGE_SURVIVED due to inverted polarity.
+Double-sided 6.0e-9 mid-gap margin (> 5e7 float64 ULPs):
+Case W1: f_tilde = f_hat_f32 - THETA_RES + 6.0e-9 (~0.646966985490) -> Intact (float32) residual = THETA_RES - 6.0e-9 -> ALLOW; Mutant (float64) residual = THETA_RES + 5.92e-9 -> REFUSE_RESIDUAL.
+Case W2: f_tilde = f_hat_f32 + THETA_RES + 6.0e-9 (~0.753033002668) -> Intact (float32) residual = THETA_RES + 6.0e-9 -> REFUSE_RESIDUAL; Mutant (float64) residual = THETA_RES - 5.92e-9 -> ALLOW.
+5   Predictions and disagreements
+5.1   Strict Separation of Claims
+1. Registered Confirmatory Claim P3 (C3, Rev 1 §6.2): mu_{A3 - A5} < +0.010 (non-superiority of A3 over A5 at practical margin 0.010; SUPPORTED if U_t < +0.010; REFUTED if L_t > +0.010). Consistent with A5 > A3, A5 == A3, OR A3 slightly exceeding A5 by < +0.010.
+2. Unregistered Stronger Forecast (Review 007 §9.1): mu_{A5 - A3} > 0 (A5 strictly beats A3 in mean true-oracle fitness). Falsified by bar_F(A3) >= bar_F(A5). Split zone: 0 < mu_{A3 - A5} < +0.010 supports P3 while refuting A5 > A3.
+5.2   Assumptions of A5 > A3
+Identical candidate selection p* and step-t_rep query; partial 6/20 shifts preserve ~14/20 optimized loci (E[f_t | shifted] ≈ 0.64 >> 0.500 random restart); receiver glitches cause false rejections of ~0.70 peaks; A3 pays an extra 1-step PENDING_EVAL stall.
+5.3   Alternative Explanations for a Genuine Restart Benefit (Challenging A5 > A3)
+1. Rugged-Basin Diversity Escape (March 1991 / Lazer-Friedman 2007): A3's REFUSE_RESIDUAL injects random restarts that break swarm homogenization on suboptimal shifted basins (~0.64), enabling discovery of higher global peaks (~0.75+) that re-seed neighbors later.
+2. Upward Receiver-Glitch Lock-In Avoidance (New counter-mechanism in Review 008): When A5's step-t_rep check suffers an UPWARD glitch (e.g., f_tilde = 0.95 on a 0.65 state), A5 adopts f_hat = 0.95 and stalls for W_stag = 25 steps (and can broadcast 0.95 to future replacements), whereas A3 rejects the huge residual (|0.95 - 0.70| > 0.053) and takes a clean read on step t_rep + 1!
+5.4   Prior Exposure & Preserved Disagreements
+Gemini saw Claude's Q10 framing of A5 before writing P3 and Review 007, and saw "00 — Start here" before adding Alternative Mechanism 2 (tagged POST_EXPOSURE_REFINEMENT). Zero empirical outputs or ChatGPT/Claude quantitative predictions have been seen. Both Gemini's original A5 > A3 prediction and the competing restart-benefit / glitch-escape hypotheses are preserved side-by-side pending empirical execution.
+6   Handoff
+6.1   Returned Files Saved to Google Drive
+In "01 — Original submissions": Existing "GEMINI-REVIEW-007 — GitHub archive copy" preserved untouched. Recovered and saved Docs 01 through 08 (Reviews 001, PREREG-SKN-001, Reviews 003–006, Unified Revision 1 with all 5 equations intact, and Review 007 Verbatim Recovery with 2 stripped display equations restored).
+In "02 — Reviews and supporting files": Uploaded unmodified for-gemini.txt + created and uploaded GEMINI-REVIEW-008 — Proposed Erratum & Mathematical Audit.
+In workspace root: Completed "GEMINI-REVIEW-008 — Response worksheet" (this document).
+6.2   Unresolved Issues
+(1) PR #28 / commit 4c98a08 files must be placed in Drive or shared in chat before Gemini can audit real-engine vs. stand-in coverage.
+(2) Canonical METHOD.md / CONTROLS.md compliance and exact commit SHA pinning require direct repo access.
+(3) Whether an unlabeled external "GEMINI-REVIEW-002" exists outside this conversation should be confirmed by Chad.
+(4) ERR-REV1-01 through ERR-REV1-08 and the 3 counterexample repairs (META-01, META-02, DIFF-02A) require Claude and ChatGPT sign-off before lock.
+6.3   Evidence Limitations & Next Steps
+Evidence Limitations: Zero code executed; zero PR #28 files read; all derivations are analytical (NOT_RUN).
+Next Unrun Test: Implement and execute the repaired deterministic fixture suite (ADV-INST-SKN-001 + AUTH-CTRL + repaired ADV-INST-SKN-002 including dihedral reflection, 20-bit locus rotation/impulse matrix, and double-sided W1/W2 float32 wire rounding) directly against Claude's real skn_primary.py and ChatGPT's independent skn_ref_pure.py on DEV_SEEDS (0..19) ONLY.
+Confirmation Status: STRICTLY ON HOLD. Vincit Omnia Veritas.
+

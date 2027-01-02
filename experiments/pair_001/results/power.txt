@@ -1,0 +1,26 @@
+One chat says YES with chance p. Chance of the verdict YES (2 of 3):
+  p = 0.1: 0.028
+  p = 0.2: 0.104
+  p = 0.3: 0.216
+  p = 0.5: 0.500
+  p = 0.7: 0.784
+  p = 0.8: 0.896
+  p = 0.9: 0.972
+95% interval for p after k of n chats:
+  0 of 3: 0.000 to 0.708
+  1 of 3: 0.008 to 0.906
+  2 of 3: 0.094 to 0.992
+  3 of 3: 0.292 to 1.000
+  0 of 6: 0.000 to 0.459
+Three of three against a coin: one-sided p = 0.125. Largest chance rate that 3 of 3 rejects at 5%: 0.368
+Claude against ChatGPT, 3 of 3 against 0 of 3: two-sided Fisher p = 0.100, so the power at 5% is 0.000 for any difference
+Chats per AI for 80% power, two-sided 5%, Fisher:
+  0.9 against 0.1: 7
+  0.8 against 0.2: 12
+  0.7 against 0.3: 29
+  0.65 against 0.35: 49
+Gemini's claims (review 010, answer to G4), Fisher at 5% two-sided:
+  0.8 against 0.2: n = 11: power 0.734, n = 12: power 0.812, n = 13: power 0.869, n = 14: power 0.837, n = 15: power 0.872; simple normal formula: 9.6
+  0.75 against 0.35: n = 23: power 0.716, n = 24: power 0.752, n = 25: power 0.784, n = 29: power 0.817; simple normal formula: 23.1
+Harm in 13 of 10,273 chats (Korpman): chance of at least one in six = 0.0076. Six clean chats still allow a rate up to 0.393 (one-sided 95%)
+P3 by luck: if start and end are alike, one chat says YES in about half the cases, so the verdict is YES in 0.500 of the cases

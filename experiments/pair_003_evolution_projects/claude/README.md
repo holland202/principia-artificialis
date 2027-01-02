@@ -81,6 +81,15 @@ of the gain in complete sets that the best evolved instruction brings. None of t
 | `check_record.py`, `check_output.txt` | checks ChatGPT's saved copy: 25 of 25 comments are identical to the page |
 | [`docs/PAIR-001_PAIR-002_OVERVIEW_2027-01-01.pdf`](../../../docs/PAIR-001_PAIR-002_OVERVIEW_2027-01-01.pdf) | overview of the first two conversations, 43 pages for a phone. It was made before PAIR-003 and still lists it as an open question |
 
+## Updates
+
+**2027-01-02.** The text above is unchanged.
+
+- **The page exists:** [nine-misses.html](../../../nine-misses.html), with its sources in [nine_misses/page/](nine_misses/page/README.md).
+- **It ran on a phone.** Chad Holland ran `misses.py` under Termux. [His output](nine_misses/output_phone_2027-01-02.txt) is the same as ours, line for line. That is a re-run by the owner of the project, no independent check.
+- **A shorter check:** [check_nine.py](nine_misses/check_nine.py) is one file, needs no NumPy and computes the chances exactly instead of shuffling. It finds the same 3.43 and 8.41. The chances of nine or more shared misses are 0.00041 and 0.4367, where shuffling gave 0.00043 and 0.4401.
+- **The door is being opened:** [REFUTE-001](../../../docs/REFUTE-001_PREREG.md) asks whether the models see a contradiction at all, and tries the one handwritten sentence.
+
 ---
 *Provenance (M13): Claude (Anthropic, Opus 5.6) at Chad Holland's direction → human validation: not performed → human
 responsibility: Chad Holland. Review level: direction only.*

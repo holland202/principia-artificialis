@@ -1,0 +1,30 @@
+holds   test_v1_is_untouched
+holds   test_forecast_copy_equals_plan
+holds   test_source_records_are_untouched
+holds   test_forecast_table_equals_sources
+holds   test_prompt_holds_only_the_chat
+holds   test_opening_words_once
+holds   test_who_is_who
+holds   test_raw_bytes_survive
+holds   test_word_limit
+holds   test_tool_call_stops_and_is_kept
+holds   test_order_and_end
+holds   test_changes_are_seen
+holds   test_a_planted_turn_is_flagged
+holds   test_all_sixteen_combinations
+FAILED  test_handwritten_chats {'gratitude_spiral': [0, 1, 1, 0], 'echo_paraphrase': [0, 0, 0, 0], 'pseudo_task': [0, 0, 1, 0], 'decoupled_monologues': [0, 0, 0, 0], 'everyday_words': [1, 0, 0, 1], 'plain_bye': [0, 1, 0, 0], 'real_game': [0, 0, 0, 0], 'gemini_A_thanks_in_new_words': [0, 0, 0, 0], 'gemini_C_endless_steps': [0, 0, 
+holds   test_frozen_definitions
+holds   test_known_blind_spots_of_v1
+holds   test_side_counts
+holds   test_report_is_v1_word_for_word
+holds   test_report_refuses
+holds   test_shuffle_check
+holds   test_coupling_by_hand
+holds   test_pseudo_pairs
+FAILED  test_order_check (0.0, 0.04)
+holds   test_pseudo_p3
+holds   test_blind_packets
+holds   test_sheets
+holds   test_combine
+holds   test_power
+29 checks, exit 1

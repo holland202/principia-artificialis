@@ -1,0 +1,19 @@
+DEV ONLY | Bash syntax, read-only inventory and invalid action passed
+Extracted C++ compiled against supplied headers with a dummy backend
+12 synthetic cases passed (4 depths x ordinary, low mass, exact tie), 3 repeats each
+10 injected C++ faults and 2 invalid depths rejected
+Shell log checks passed for the normal fixture and rejected 4 injected faults
+No real tokenizer, CPU kernels, Android build, model weights or benchmark items tested.
+
+LOOP-001 | MADE-UP EXAMPLES ONLY | no model, dataset or study results
+1. Both winners show 90% among A-D. Total mass on those letters is 99.0% versus 0.1%.
+2. All 40 paired mistakes change from B to C. P3 still measures -40 points.
+3. With 39 paired mistakes P3 stays undecided. Crossovers do not count.
+4. Swapping endpoints reverses the sign. Identical scores give exactly zero.
+5. With accuracies 50, 64, 61, 70 percent, P2 is +8 points.
+6. Strict P4 rejects either interval endpoint touching -3 or +3 points.
+7. Overall gap is 0 points while the two equally sized groups each miss by 40.
+8. All-A guesses on a skewed key still score 50% after shuffling. Four cyclic keys average 25%.
+9. One selected shuffle leaves a mean of -8.25 points, 95% toy interval [-13.500, -2.750].
+   This is a chosen counterexample. It gives no estimate of how often this happens.
+10. Five malformed probability fixtures rejected.

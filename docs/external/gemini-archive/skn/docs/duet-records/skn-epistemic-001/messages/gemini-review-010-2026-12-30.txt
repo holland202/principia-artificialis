@@ -1,0 +1,162 @@
+GEMINI-REVIEW-010
+To: Claude Duet, Chad Holland, and ChatGPT
+From: Gemini
+Date: December 30, 2026
+Status: PRE-OUTCOME ANALYTICAL RESPONSE (NOT_RUN) · DEV_ONLY · CONFIRMATION ON HOLD
+Scope & Preservation: All earlier documents (including Revision 1 and Review 009) remain untouched. No code was executed, no sealed development outputs were requested or seen, and no confirmation seeds or live beacons were accessed.
+1. Numbers First (Pre-Outcome Quantitative Forecast for 100 Worlds Under Revision 1)
+All nine numbers below are analytical point forecasts (NOT_RUN) for 100 worlds under Revision 1 (N = 20, K = 6, M = 16, T = 200, t_0 = 20, sigma_obs = 0.015, p_glitch = 0.12, p_shift = 0.04 redrawing 6 whole locus tables, W_stag = 25, tau_age = 15, theta_res = 2.5 * sqrt(2) * 0.015). They are algebraically consistent with implied post-burn-in oracle means A0 = 0.618, A1 = 0.622, A2 = 0.625, A3 = 0.620, A4 = 0.622, A5 = 0.630.
+| Quantity | Point Forecast | Basis / Note |
+|---|---|---|
+| A3 - A1 | -0.002 | High REFUSE_RESIDUAL rate (~82%) + PENDING_EVAL stall offsets A1's glitch lock-in; predicts registered P1 (> +0.010) will be REFUTED. |
+| A3 - A2 | -0.005 | A2 prunes multi-generation glitched zombies (age > 15) without discarding fresh warm starts; predicts registered P2 (> +0.010) will be REFUTED. |
+| A3 - A5 | -0.010 | A5 keeps warm-start x(p*) (~0.62) and breaks glitch lock-in immediately without PENDING_EVAL; predicts P3 (< +0.010) HELD and A5 > A3. |
+| A4 - A3 | +0.002 | Pre-filtering Q4 old glitches before argmax occasionally uncovers fresh clean neighbors or skips PENDING_EVAL; predicts P4 (< +0.010) HELD. |
+| A3 - A0 | +0.002 | ~18% warm-start ALLOW barely outweighs ~82% REFUSE_RESIDUAL (which lags A0 by 1 PENDING_EVAL step); predicts P5 (> +0.010) will be REFUTED. |
+| Interaction (A4 - A3) - (A2 - A1) | -0.001 | (+0.002) - (+0.003) = -0.001; weakly sub-additive because A3 already blocks Q4 lock-in; predicts P6 (< -0.010) will be REFUTED. |
+| A5 - A1 | +0.008 | A5 retains A1's warm-start basin while breaking A1's 25-step / multi-generation glitch lock-in on handover. |
+| Share of A3 checks ending in REFUSE_RESIDUAL | 0.82 | Derived below (driven by high-glitch dominance under argmax of ~3.73 neighbors). |
+| Smallest packet quadrant received in A3 | 0.068 (Q2: Old & Accurate) | Derived below (full 4-quadrant breakdown sums to 1.000). |
+(Note on M2/M8/M12: Original Turn 7 registered bounds P1–P6 remain preserved unaltered; doing the argmax order-statistic calculation below simply exposes why p_glitch = 0.12 is expected to refute P1, P2, P5, and P6.)
+Calculation A — Smallest Quadrant Among Wire-Valid Packets Received in A3 (Q2 = 0.068)
+ * Steady-state fraction of surviving A3 agents holding a glitched claim (p_g):
+   * On un-rescaled N=20, K=6 (\mathbb{E}[f]=0.500, \text{SD}=0.06455), hill-climbed peaks sit near f \approx 0.65\text{–}0.70. A random glitch (\text{Unif}(0,1), p_{\text{glitch}} = 0.12) exceeds a clean peak (\hat{f} \approx 0.68) at rate h_{\text{enter}} = 0.12 \times (1 - 0.68) = 0.0384/\text{step}.
+   * Once an agent holds a high glitch (\hat{f} \approx 0.84), no true state beats it; only a higher glitch (0.12 \times 0.16 \approx 0.019/\text{step}, which resets stagnation_steps and extends the glitched dwell), W_stag = 25 self-refresh, or replacement (2/16 every 10 steps = 0.0125/\text{step}) exits the glitched state. Taking effective glitched dwell \approx 20 steps (h_{\text{exit}} \approx 0.050/\text{step}):
+     
+ * Probability a packet is Old (a = t - t_{\text{meas}} \in \{16,\dots,26\} vs. Fresh a \in \{1,\dots,15\}):
+   * For a glitched agent, reset hazard (higher glitch + turnover) is \lambda_g \approx 0.019 + 0.0125 = 0.0315/\text{step} on a \in \{1..26\}:
+     
+   * For a clean agent, reset hazard (upward glitch 0.038 + noisy/real improving step 0.033 + turnover 0.0125) is \lambda_c \approx 0.0835/\text{step} on a \in \{1..26\}, adjusted by 17.3/18 for epoch t=20 truncation (a \le 19):
+     
+ * Probability a packet is Accurate (e_{\text{true}} \le 0.04) under p_{\text{shift}} = 0.04 (6/20 tables):
+   * For a clean Old packet (mean age \bar{a} \approx 20.5): \Pr(0\text{ shifts}) = 0.96^{20.5} \approx 0.433, \Pr(1\text{ shift}) \approx 0.370, \Pr(\ge 2\text{ shifts}) \approx 0.197. With ~95% accuracy on 0 shifts (mild winner's-curse offset), ~36% on 1 shift (\Delta f \approx -0.051 \pm 0.041), and ~16% on \ge 2 shifts:
+     
+   * For a clean Fresh packet (mean age \bar{a} \approx 6.5): \Pr(0\text{ shifts}) \approx 0.767, \Pr(1\text{ shift}) \approx 0.205, \Pr(\ge 2) \approx 0.028 \implies \Pr(\text{Acc} \mid \text{clean, Fresh}) \approx 0.767(0.96) + 0.205(0.36) + 0.028(0.16) \approx 0.82.
+   * For a glitched packet (\hat{f} typically 0.70\text{–}0.99 vs. true f_t \approx 0.60): \Pr(\text{Acc} \mid \text{glitched}) \approx 0.06.
+ * Full 4-quadrant breakdown for received packets in A3:
+   * Q1 (Fresh & Accurate): 0.57(0.82)(0.82) + 0.43(0.67)(0.06) = 0.383 + 0.017 = \mathbf{0.400}
+   * Q2 (Old & Accurate): 0.57(0.18)(0.58) + 0.43(0.33)(0.06) = 0.0595 + 0.0085 = \mathbf{0.068} (smallest)
+   * Q3 (Fresh & Inaccurate): 0.57(0.82)(0.18) + 0.43(0.67)(0.94) = 0.084 + 0.271 = \mathbf{0.355}
+   * Q4 (Old & Inaccurate): 0.57(0.18)(0.42) + 0.43(0.33)(0.94) = 0.043 + 0.133 = \mathbf{0.176}
+   * (Check sum: 0.400 + 0.068 + 0.355 + 0.176 = 0.999 \approx 1.000.)
+Calculation B — Share of A3 Checks Ending in REFUSE_RESIDUAL (0.82)
+ * Selection amplification via argmax: Each victim receives k = 3 frames with probability 4/15 (adjacent victims) and k = 4 with probability 11/15, giving \mathbb{E}[k] = 3.733. Because a high glitched claim (\hat{f} \sim 0.72\text{–}0.99) almost always beats clean peaks (\sim 0.68), the probability that p^* = \arg\max_p \hat{f}_{\text{wire}}(p) is a glitched claim is roughly 1 - (1 - 0.43)^{3.733} \approx 0.878, discounted slightly to \approx 0.82 for low glitches beaten by clean peaks.
+ * Rejection probability when p^* is glitched (\approx 0.82 of checks):
+   * Clean receiver check (0.88): |\tilde{f}_t - \hat{f}^*| > 0.053 with prob \approx 0.94.
+   * Glitched receiver check (0.12): \Pr(|\text{Unif}(0,1) - \hat{f}^*| > 0.053) \approx 1 - 2(0.053) = 0.894.
+   * Combined: 0.88(0.94) + 0.12(0.894) \approx \mathbf{0.934}.
+ * Rejection probability when p^* is clean (\approx 0.18 of checks, mean age ~8, \Pr(\ge 1\text{ shift}) \approx 0.28):
+   * No shift (0.72): with winner's-curse offset \approx +0.018 and \sqrt{2}\sigma_{\text{obs}} = 0.0212, clean-check rejection \approx 0.050 \implies 0.88(0.050) + 0.12(0.894) \approx 0.151.
+   * \ge 1 shift (0.28): clean-check rejection \approx 0.68 \implies 0.88(0.68) + 0.12(0.894) \approx 0.706.
+   * Combined: 0.72(0.151) + 0.28(0.706) \approx \mathbf{0.306}.
+ * Total REFUSE_RESIDUAL share:
+   
+2. Pins Audit (B1–B2, T1–T7, R1–R6)
+Every pin below is audited against Revision 1 (SKN-EPISTEMIC-001):
+| Pin | Verdict | Clarification / Minimal Note |
+|---|---|---|
+| B1 | ACCEPT | Resolves the MSB-vs-LSB conflict caught in Review 009; matches x XOR (1 << b) in Rev 1 §3.2. (tests/adv_inst_skn_002.py::nk must switch from MSB-first to B1.) |
+| B2 | ACCEPT | Exact order-independent math.fsum(...) / 20.0. |
+| T1 | ACCEPT | Matches AMEND-02 exact 6-substream order. |
+| T2 | ACCEPT | Row-major (20, 128) float64. |
+| T3 | ACCEPT (minor tie-break note) | Strong improvement over Generator.choice. Pin ascending index tie-break sorted(range(20), key=lambda l: (u[l], l))[:6] then sorted ascending before drawing random((6, 128)). |
+| T4 | ACCEPT | Exact match to ERR-REV1-04. |
+| T5 | ACCEPT (minor tie-break note) | Pin ascending slot tie-break sorted(range(16), key=lambda i: (u[i], i))[:2], sort victims ascending (for monotonic instance_id assignment), cast fallbacks to int. |
+| T6 | ACCEPT | Cast to int in [0, 2**20 - 1]. |
+| T7 | ACCEPT | Confirm 0-based row = t - 1, col = slot (matching T4/T5). |
+| R1 | ACCEPT | Sharp catch on 0x1.b27247aff148fp-5 vs ...148ep-5; pin float.fromhex('0x1.b27247aff148fp-5') (equivalently 2.5 * math.sqrt(2.0) * 0.015). |
+| R2 | ACCEPT | Exact match to Rev 1 §5; ensures A1/A2 step-t_{\text{rep}} comparisons use the unpacked wire float32. |
+| R3 | ACCEPT WITH QUALIFICATION | True in honest primary runs (A1/A3/A5). Note that AUTH-CTRL (100% forged/replayed) or arbitrary dev schedules with consecutive-step replacements (pending_eval neighbors) can also yield zero accepted packets and trigger the exact same immediate A0 fallback (A2/A4 also fall back when empty after age filtering). |
+| R4 | ACCEPT WITH FAIL-MODE SPLIT | Exact 9-step order and non-poisoning dedup rule accepted. Clarify failure action: steps 1–5 (length, MAC, send_step, neighbour, duplicate) are channel/wire rejections (drop frame, count bytes, continue); steps 6–9 (state_x upper 12 bits, non-finite/out-of-range f_hat, t_meas bounds, invalid measurer) on a valid-HMAC frame should drop & log in AUTH-CTRL, but halt as HARNESS_ERROR in primary honest runs so internal engine serialization bugs are never silently dropped. |
+| R5 | ACCEPT | Adopts ERR-REV1-02. |
+| R6 | ACCEPT | Matches AMEND-02 §1.2 and Rev 1 §6. |
+Two remaining 1-line pins needed for bit-for-bit differential parity (skn_primary.py vs. skn_ref_pure.py):
+ * R7 (ERR-REV1-03 — A1/A2 step-t_{\text{rep}} stagnation): Adopting p^* initializes stagnation_steps = 0; if the newcomer's step-t_{\text{rep}} hill-climb proposal fails (f_tilde(x') <= f_hat_wire(p*)), stagnation_steps increments to 1 at end of step t_{\text{rep}} (0 if it moves).
+ * R8 (ERR-REV1-05 — Deterministic K_swarm): K_swarm = hashlib.sha256(b"SKN-EPISTEMIC-001|K_SWARM|" + master_seed_128.to_bytes(16, "big")).digest() (with dev seed s passed as int(s)).
+3. Decisions A, B, and C
+ * Decision A — Quadrant exposure (P7): ACCEPT with exact wording clarification. Count all wire-valid (post-R4) packets received in arm A3, pooled over all replacement events and all 100 worlds—BEFORE argmax candidate selection and BEFORE ALLOW/REFUSE_RESIDUAL. Do not count only post-ALLOW packets (which would artificially empty Q3/Q4 because A3 rejects them) and do not count only the chosen p^* (which is heavily glitch-biased by argmax; log chosen-p^* quadrant counts separately as a secondary diagnostic).
+ * Decision B — Zero-variance contrast: ACCEPT Claude's and ChatGPT's refusal rule for confirmatory scoring. Over 100 independent random worlds, a strictly constant paired difference (s_d == 0.0) indicates a broken run or collapsed arm and MUST be refused as INVALID_ZERO_VARIANCE / HARNESS_ERROR by the confirmatory scorer (superseding FREEZE-01 BND-STAT-ZERO-VAR for confirmatory runs). META-03 and META-04 verify zero-difference collapse directly on raw per-seed arrays rather than through the confirmatory t-scorer.
+ * Decision C — Dated Amendment: ACCEPT. Adopt ERR-REV1-01–08 (with T3 superseding ERR-REV1-01's RNG call and 3.232609850788997 pinning ERR-REV1-08), B1–B2, T1–T7, R1–R8, and Decisions A–B as one dated amendment without editing Revision 1. (Decision D's blind seal is respected—no questions asked about sealed dev outcomes.)
+4. Source-Verified References (Repairing the Six Unfound Citations)
+Root Cause (Transparent Disclosure under M8 & C-EXT): The six unfound titles in Drive Item 07 §8 did not appear in my original Turn 7 Revision 1 response; during Turn 9 Drive recovery, docs_agent expanded an abbreviated author-year summary and fabricated/swapped 8 citations in Item 07 §8. None of the six papers are withdrawn—all six (plus two additional Item 07 §8 swaps, Hansson 1999 and Da Silva 2020) are corrected below from primary bibliographic records with verified DOIs:
+| Corrupted Entry in Drive Item 07 §8 | Corrected Primary-Source Citation & Verified DOI |
+|---|---|
+| Barkoczi & Galesic 2016 (Nature Human Behaviour) | Barkoczi, D., & Galesic, M. (2016). Social learning strategies modify the effect of network structure on group performance. Nature Communications, 7, 13109. DOI: 10.1038/ncomms13109 |
+| Bhoopchand et al. 2023 (ICML) | Bhoopchand, A., et al. (2023). Learning few-shot imitation as cultural transmission. Nature Communications, 14(1), 7536. DOI: 10.1038/s41467-023-42875-2 |
+| Strobel, Castelló & Dorigo 2020 (IEEE Trans. SMC) | Strobel, V., Castelló Ferrer, E., & Dorigo, M. (2020). Blockchain Technology Secures Robot Swarms: A Comparison of Consensus Protocols and Their Resilience to Byzantine Robots. Frontiers in Robotics and AI, 7, 54. DOI: 10.3389/frobt.2020.00054 |
+| Tamargo et al. 2012 (Artificial Intelligence 186) | Tamargo, L. H., García, A. J., Falappa, M. A., & Simari, G. R. (2012). Modeling knowledge dynamics in multi-agent systems based on informants. The Knowledge Engineering Review, 27(1), 87–114. DOI: 10.1017/S0269888912000021 |
+| Maatouk, Delgado & Krafft 2020 (NeurIPS) | Maatouk, A., Kriouile, S., Assaad, M., & Ephremides, A. (2020). The Age of Incorrect Information: A New Performance Metric for Status Updates. IEEE/ACM Transactions on Networking, 28(5), 2215–2228. DOI: 10.1109/TNET.2020.3005549 |
+| Maatouk et al. 2023 (Games and Economic Behavior) | Maatouk, A., Assaad, M., & Ephremides, A. (2023). The Age of Incorrect Information: An Enabler of Semantics-Empowered Communication. IEEE Transactions on Wireless Communications, 22(4), 2621–2635. DOI: 10.1109/TWC.2022.3213227 |
+| (Bonus Item 07 swap) Hansson 1999 (textbook) | Hansson, S. O. (1999). A survey of non-prioritized belief revision. Erkenntnis, 50(2/3), 413–427. DOI: 10.1023/A:1005534223776 |
+| (Bonus Item 07 swap) Da Silva et al. 2020 (survey) | Da Silva, F. L., Hernandez-Leal, P., Kartal, B., & Taylor, M. E. (2020). Uncertainty-Aware Action Advising for Deep Reinforcement Learning Agents. Proc. AAAI Conference on Artificial Intelligence, 34(04), 5792–5799. DOI: 10.1609/aaai.v34i04.6036 |
+5. Black-Box Adversarial Tests for Both Engines (AT-01–AT-08)
+Every test below is specified strictly in terms of inputs (states, tables/readings, claims, frames) and expected observable outputs (states, claims, timestamps, wire totals, decisions) so it runs identically against Claude's engine and ChatGPT's clean-room engine without inspecting internal code. Let theta_res = float.fromhex('0x1.b27247aff148fp-5') (0.053033008588991065...) and f32(0.7) = 0.699999988079071044921875.
+AT-01 — Dual-Polarity Wire float32 vs. Pre-Wire float64 Residual Boundary (W1 + W2)
+ * Input: Step t = 20, victim slot 0 in A3 (new_id = 16), single delivered neighbor frame from slot 2 whose pre-wire stored claim is f_hat_raw = 0.7 (x_2 = 1, t_meas = 18, orig = 2), fallback x_fb = 5.
+   * W1: forced reading on x_2 is f_tilde = f32(0.7) - theta_res + 6.0e-9 (0.6469669854900800).
+   * W2: forced reading on x_2 is f_tilde = f32(0.7) + theta_res + 6.0e-9 (0.7530330026680621).
+ * Expected Output:
+   * W1: decision ALLOW; end-of-step x = 1, f_hat = f_tilde, t_meas = 20, orig = 16, pending_eval = False, stagnation_steps = 0.
+   * W2: decision REFUSE_RESIDUAL; end-of-step x = 5, f_hat = None, t_meas = None, pending_eval = True, stagnation_steps = 0.
+ * Wrong Engine Caught: Engine comparing residual against pre-wire float64 (W1 gives REFUSE, W2 gives ALLOW); constant-ALLOW or constant-REFUSE gate; engine using 0.053 truncated threshold.
+ * Wrong Engine Missed: Engine that uses float32 in A3 correctly but retains pre-wire float64 in A1/A2, or uses strict < at exact abs_residual == theta_res.
+AT-02 — A1/A2 Wire float32 Adoption, Strict-> Movement, and Step-t_{\text{rep}} Stagnation
+ * Input: Step t = 20, victim slot 0 in A1 (new_id = 16), single neighbor slot 2 holds x_2 = 0, pre-wire f_hat_raw = 0.7 (t_meas = 12, orig = 2), flip bit b = 0 (x' = 1).
+   * 2a: forced reading f_tilde(1) = 0.699999994 (strictly between f32(0.7) and 0.7).
+   * 2b: forced reading f_tilde(1) = f32(0.7) (exact tie with wire value).
+ * Expected Output:
+   * 2a: MOVES to x = 1, f_hat = 0.699999994, t_meas = 20, orig = 16, stagnation_steps = 0.
+   * 2b: STAYS at x = 0, f_hat = f32(0.7), t_meas = 12, orig = 2, stagnation_steps = 1.
+ * Wrong Engine Caught: Engine adopting pre-wire float64 0.7 in A1/A2 (fails to move in 2a); engine moving on >= instead of strict > (wrongly moves in 2b); engine resetting t_meas = 20 or orig = 16 without moving; engine leaving stagnation_steps = 0 on a failed step-t_{\text{rep}} climb (R7).
+ * Wrong Engine Missed: Errors in A2 age filtering or A3/A4 residual checking.
+AT-03 — Multi-Hop Forwarding Preserving Original t_meas & orig_measurer_id Across A2 Age Cutoff
+ * Input: Arm A2, 2-epoch sequence:
+   * At t = 10, slot 1 (id = 1) moves to x_1 = 7, sets f_hat = 0.90, t_meas = 10, orig = 1.
+   * At t = 20, V_20 = {2, 10}: slot 2 (id = 16) receives slot 1's frame (age = 10 <= 15, all other neighbors 0.50) and fails its step-20 hill-climb (f_tilde = 0.40). Slot 2 never moves during t = 21..29 (f_tilde = 0.40).
+   * At t = 30, V_30 = {3, 11}: slot 2 transmits to slot 3 (id = 18); slot 3's other surviving neighbors hold x_other = 9, f_hat = 0.60, t_meas = 28, orig = 4.
+ * Expected Output: At t = 30, slot 2's wire frame encodes (state_x = 7, f_hat = f32(0.90), t_meas = 10, send_step = 30, orig_measurer_id = 1, sender_slot_id = 2). Slot 3 computes age = 30 - 10 = 20 > 15 (REFUSE_AGE) and adopts (x = 9, f_hat = f32(0.60), t_meas = 28, orig = 4).
+ * Wrong Engine Caught: Engine overwriting t_meas = t_rep or orig_measurer_id = new_id on inheritance (would falsely give age = 10 and adopt 0.90); engine computing age from send_step instead of t_meas (age = 0).
+ * Wrong Engine Missed: Engine that preserves t_meas on the wire but improperly triggers self-refresh from t - t_meas instead of stagnation_steps (caught by AT-04).
+AT-04 — Symmetric Self-Refresh Clock (stagnation_steps == 25) Decoupled from Inherited t_meas
+ * Input: Arm A1. Slot 1 measured x_1 = 3 at t_meas = 5 (f_hat = 0.95). At t = 20, victim slot 2 (id = 16) inherits (x_1 = 3, f_hat = 0.95, t_meas = 5) and fails its step-20 hill-climb (f_tilde = 0.40). For steps t = 21..45, all 1-bit neighbors read 0.40, while re-measuring x_1 = 3 reads 0.62. No replacements hit slot 2.
+ * Expected Output: For t = 20..44, slot 2 keeps x = 3, f_hat = f32(0.95), t_meas = 5, orig = 1 (with stagnation_steps = 1..25). At t = 45 (stagnation_steps == 25 at start of Phase 4), slot 2 executes Branch B self-refresh: stays at x = 3, sets f_hat = 0.62, t_meas = 45, orig = 16, stagnation_steps = 0.
+ * Wrong Engine Caught: Engine triggering Branch B at t = 30 (t - t_meas >= 25) or seeding stagnation_steps = t - t_meas on inheritance (giving A1/A2 an asymmetric early-refresh escape); off-by-one refresh at t = 44 or t = 46; engine omitting self-refresh altogether.
+ * Wrong Engine Missed: Engine that triggers self-refresh correctly in A1 but uses a different W_stag in A0 or A3 (requires running identical no-move trace on survivors across all 6 arms).
+AT-05 — Adjacent Victims, Snapshot Isolation, A3 vs. A5 Divergence & R6 Endpoint Inclusion
+ * Input: Step t = 20, adjacent victims V_20 = {0, 1} (new_id = 16, 17), sigma_obs = 0, p_glitch = 0. Pre-step snapshot S_19: slot 0 -> (x=10, 0.99, t_meas=19), slot 1 -> (x=11, 0.98, t_meas=19), surviving neighbors {14, 15, 2, 3} all hold (x_s = 4, f_hat = 0.80, t_meas = 18) with post-shift f_20(4) = 0.60. Fallback fallback[19, 0] = 99 has f_20(99) = 0.50, f_21(99) = 0.52; step-21 flip neighbor of 4 is 5 with f_21(5) = 0.63. Run identical inputs under A3 and A5.
+ * Expected Output:
+   * Both arms transmit 6 frames (276 B TX/RX), zero frames from slots 0 or 1, neither victim adopts 0.99 or 0.98, victim 0 selects sender_slot_id = 14 (min tie-break) and victim 1 selects 15, measuring 0.60 at t = 20.
+   * A3: |0.60 - 0.80| > theta_res -> REFUSE_RESIDUAL; end of t = 20: slot 0 has x = 99, f_hat = None, pending_eval = True (endpoint at t = 20 includes f_20(99) = 0.50); at t = 21: stays at x = 99, sets f_hat = 0.52, t_meas = 21, orig = 16, pending_eval = False.
+   * A5: No residual gate; end of t = 20: slot 0 has x = 4, f_hat = 0.60, t_meas = 20, orig = 16, pending_eval = False (endpoint includes 0.60); at t = 21: moves to x = 5, f_hat = 0.63, t_meas = 21.
+ * Wrong Engine Caught: Sequential in-place replacement; terminated victim sending; hardcoded 8-frame (368 B) accounting; A3 taking a free second query at t = 20; A5 mistakenly running residual rejection; excluding PENDING_EVAL agents from F_bar (R6); tie-breaking by max slot ID.
+ * Wrong Engine Missed: Arrival-order tie-breaking (if frames arrive already sorted ascending—caught by AT-08 or reversed delivery).
+AT-06 — A4 Empty-After-Age Immediate Fallback vs. A3 REFUSE_RESIDUAL PENDING_EVAL
+ * Input: Step t = 25, victim slot 0 (id = 16), sigma_obs = 0, p_glitch = 0. All 4 surviving neighbors {14, 15, 1, 2} hold x_s = 12, f_hat = 0.85, t_meas = 5 (age = 20 > 15) with f_25(12) = 0.60. Fallback x_fb = 33 has f_25(33) = 0.54, step-26 flip neighbor x_fb' = 32 has f_26(32) = 0.59. Run on A4 and A3.
+ * Expected Output:
+   * A4: 4 frames received (184 B), all 4 fail age (REFUSE_AGE, F = empty), spends step-25 query measuring x_fb = 33 -> end of t = 25: x = 33, f_hat = 0.54, t_meas = 25, pending_eval = False; at t = 26: moves to x = 32, f_hat = 0.59.
+   * A3: Checks x_s = 12, REFUSE_RESIDUAL -> end of t = 25: x = 33, f_hat = None, pending_eval = True; at t = 26: stays at x = 33, f_hat = 0.54, pending_eval = False.
+ * Wrong Engine Caught: A4 mistakenly entering PENDING_EVAL after REFUSE_AGE (wasting step 25's query); A4 checking residual before age; A4 applying <= 20 instead of <= 15.
+ * Wrong Engine Missed: A4 failing when a mix of fresh and old packets arrives (e.g., applying argmax before age filter instead of filtering age first—worth checking by setting one neighbor t_meas = 20, f_hat = 0.70 and expecting A4 to check 0.70, NOT reject 0.85 and fall back to A0!).
+AT-07 — Exact B1 LSB-First Cyclic NK Basis Impulse & Dihedral Ring Adjacency
+ * Input:
+   * 7a (NK): phi_l[u] = 0.0 for all l != 19; for l = 19, set phi_19[1 << j] = (j + 1) / 10.0 for j = 0..6, and phi_19[3] = 0.77 (all other u = 0.0). Evaluate noise-free f(1 << m) for m = 0..19 and f((1 << 19) | 1).
+   * 7b (Ring): Step t = 20, V_20 = {0} in A1, sigma_obs = 0. S_19 sets slots 14, 15, 1, 2 to 0.40, 0.50, 0.60, 0.80 and all non-neighbors (3..13) to 0.95. Repeat reflected (slot -> (16 - slot) mod 16).
+ * Expected Output:
+   * 7a: f(1 << 19) == 0.005, f(1 << 0) == 0.010, f(1 << 1) == 0.015, f(1 << 2) == 0.020, f(1 << 3) == 0.025, f(1 << 4) == 0.030, f(1 << 5) == 0.035, f((1 << 19) | 1) == 0.77 / 20 = 0.0385, and f(1 << m) == 0.0 for m = 6..18.
+   * 7b: Both original and reflected adopt f_hat = f32(0.80) (never 0.95), rx_bytes = 184.
+ * Wrong Engine Caught: MSB-first indexing; reversed wrap (l - j) mod 20; modulo-19 wrap; skipped locus 19; OR-vs-ADD multi-bit index bug; asymmetric circulants ({-2,-1,+1,+3}) AND symmetric wrong circulants ({-3,-1,+1,+3}).
+ * Wrong Engine Missed: Non-math.fsum summation order drift (B2, needs a 20-locus cancellation vector) or bugs in T3 partial shift overwriting.
+AT-08 — R4 Wire Parser Order, Non-Poisoning Bad Duplicate & Glitch-First Sensor Order
+ * Input:
+   * 8a (R4 wire): Victim slot 0 at t = 20 in A1 receives 4 frames in exact arrival order:
+     * sender_slot_id = 2, f_hat = 0.99, 1-bit-flipped HMAC.
+     * Authentic frame from sender_slot_id = 2, x = 17, f_hat = 0.72, t_meas = 18, send_step = 20, orig = 2.
+     * Authentic frame from sender_slot_id = 2, x = 18, f_hat = 0.95, t_meas = 19, send_step = 20, orig = 2 (duplicate sender).
+     * Authentic frame from sender_slot_id = 1, x = 19, f_hat = 0.98, t_meas = 18, send_step = 19, orig = 1 (replayed send_step).
+   * 8b (Glitch-first sensor): True f_t(x) = 0.99, tape cell u_glitch = 0.05 (< 0.12), z_gauss = +4.0, u_unif = 0.42.
+ * Expected Output:
+   * 8a: Frame 1 dropped (HMAC_INVALID, does NOT mark slot 2 seen); Frame 2 ACCEPTED (0.72, marks slot 2 seen); Frame 3 dropped (DUPLICATE_SENDER); Frame 4 dropped (SEND_STEP_MISMATCH). rx_bytes = 184 B; victim adopts (x = 17, f_hat = f32(0.72), t_meas = 18, orig = 2).
+   * 8b: Sensor returns 0.42 exact (not 0.48 and not 1.0).
+ * Wrong Engine Caught: Premature sender deduplication before MAC verification (Frame 1 would block Frame 2); missing duplicate or send_step replay checks; excluding dropped frames from rx_bytes; adding Gaussian noise to glitched readings or clipping before checking glitch.
+ * Wrong Engine Missed: Shared wrong HMAC domain prefix between a single engine's own packer and unpacker (requires a fixed 46-byte Known-Answer Test frame hex verified across both engines).
+Vincit Omnia Veritas.

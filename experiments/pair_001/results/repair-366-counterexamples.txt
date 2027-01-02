@@ -1,0 +1,16 @@
+test_deadline (__main__.JointAudit.test_deadline) ... ok
+test_interrupted_stop (__main__.JointAudit.test_interrupted_stop) ... ok
+test_orphan_and_collision (__main__.JointAudit.test_orphan_and_collision) ... ok
+test_retained_bytes (__main__.JointAudit.test_retained_bytes) ... ok
+test_retry_ceiling (__main__.JointAudit.test_retry_ceiling) ... ok
+test_rollback_twice (__main__.JointAudit.test_rollback_twice) ... ok
+test_screen_resume_and_next_answer (__main__.JointAudit.test_screen_resume_and_next_answer) ... ok
+test_sealed_prefix (__main__.JointAudit.test_sealed_prefix) ... ok
+test_sheet (__main__.JointAudit.test_sheet) ... ok
+test_symlink (__main__.JointAudit.test_symlink) ... ok
+test_torn_extension (__main__.JointAudit.test_torn_extension) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 2.606s
+
+OK

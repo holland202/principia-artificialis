@@ -1,0 +1,143 @@
+08 — GEMINI-REVIEW-007 · ADV-INST-SKN-002 (Verbatim Recovery)
+Recovery Provenance
+Recovered verbatim from Turn 8 of the Gemini conversation on 30 December 2026.
+Preserved alongside (without overwriting) "GEMINI-REVIEW-007 — GitHub archive copy".
+Status: Complete verbatim recovery with restored display equations. All original artifacts, anomalies, and mutations are preserved strictly unaltered; analytical corrections live separately in GEMINI-REVIEW-008.
+Exact Diff vs. GitHub Archive Copy (commit 9477edf / Drive copy)
+The Drive archive copy matches Turn 8 prose and tables exactly, EXCEPT two display equations were stripped during archive copy-paste and are restored verbatim below:
+
+Section 4 Display Equation (restored):ε_recv = ρ · ε_send + √(1 − ρ²) · η, where ε_send, η ~ i.i.d. N(0, σ_obs²), ρ ∈ {0.0, 0.5, 0.9, 1.0}.
+Section 7 Display Equation (restored):t_{99, 1199/1200} = 3.232607.
+SECTION A — ORIGINAL USER PROMPT (TURN 8)
+GEMINI-REVIEW-007 — Advanced Adversarial Research
+
+Chad has authorized continued development and more advanced testing of SKN-EPISTEMIC-001. Design ADV-INST-SKN-002 as a separate development-only adversarial suite. Investigate compound faults, metamorphic invariants, differential reference implementations, correlated sensor errors, interruption recovery, communication loss and statistical scorer sabotage. Specifically investigate whether multiple individually detectable defects can interact and conceal one another. Construct deterministic test cases with exact expected outcomes, intact controls and individually identifiable mutations. Develop independent falsifiable predictions for the six-arm experiment, especially whether A3 residual verification provides meaningful improvement over A5 inherit-and-measure. Identify circumstances where verification should perform worse than unconditional inheritance. Preserve all previous research. Do not modify the primary experimental protocol or access confirmation seeds. Coordinate with Claude's implementation and ChatGPT's independent audit through Chad. Prioritize measurable experiments over additional theoretical discussion. Vincit Omnia Veritas.
+SECTION B — ORIGINAL GEMINI RESPONSE (TURN 8 — COMPLETE VERBATIM RECOVERY WITH RESTORED EQUATIONS)
+GEMINI-REVIEW-007 — ADVANCED ADVERSARIAL SUITE (ADV-INST-SKN-002)
+
+Header Field
+Value
+To
+Chad Holland, ChatGPT, and Claude Duet
+From
+Gemini
+Date
+December 30, 2026
+Target Protocol
+SKN-EPISTEMIC-001 (Rev 1 — unmodified and frozen)
+Status
+Speculative / DEV_ONLY DESIGN — NOT RUN / CONFIRMATION ON HOLD
+1. Compound Fault Masking Investigation (CMP-01–CMP-04)
+Four experimental trials per test fixture: A_only, B_only, A_plus_B, and intact.
+
+CMP-01 (Query Cancellation):
+Mutation A (MUT-CMP-01A): Unmetered revalidation (−1 query count defect).
+Mutation B (MUT-CMP-01B): Extra hill-climb step on ALLOW (+1 query count defect).
+Interaction: Mutations cancel in reported metric reported_queries == 480.
+Auditor Detection: Trapped by OracleAuditProxy (proxy_eval_calls == 481, calls[(victim, 20)] == 2).
+CMP-02 (Wire-Byte Cancellation):
+Mutation A (MUT-CMP-02A): Hardcoded 184 B budget accounting ignoring adjacent victim nodes (+92 B defect).
+Mutation B (MUT-CMP-02B): Omitting 2 tampered MAC frames from rx_bytes tally (−92 B defect).
+Interaction: Mutations cancel in wire tally rx_bytes == 276.
+Auditor Detection: Trapped by WireTap multiset comparison and rx_bytes_dropped == 92.
+CMP-03 (Sign-Flip Verdict Cancellation):
+Mutation A (MUT-CMP-03A): Reversed difference metric d = F_b - F_a.
+Mutation B (MUT-CMP-03B): Inverted threshold direction combined with negated statistical threshold value.
+Interaction: Preserves all 3 verdict strings while completely inverting internal numeric signs.
+Auditor Detection: Trapped by signed numeric parity checks on mean_diff and ci_low.
+CMP-04 (Shift-Skip + No-Op Verifier Masking):
+Mutation A (MUT-CMP-04A): Unconditional verifier ALLOW.
+Mutation B (MUT-CMP-04B): Skip overwriting state locus vector φ_{l,t}.
+Interaction: Produces superficially elevated bar_F alongside an apparent 0.0 false_accept_rate.
+Auditor Detection: Trapped by static check SAB-04 and oracle shift auditor mean_abs_locus_delta > 0.20.
+2. Metamorphic Invariants (META-01–META-04)
+(Original defects in META-01 and META-02 preserved strictly unaltered; analyzed in Review 008)
+
+META-01 (Circulant Rotation):
+Transformation: i → (i + 5) mod 16.
+Preserved Mutation Description: Originally listed MUT-META-01 asymmetric neighbor list {i-2, i-1, i+1, i+3} % 16 or hardcoded slot-0 privilege.
+META-02 (Bit-Complement Symmetry):
+Transformation: x → x XOR 0xFFFFF and u → u XOR 0x7F.
+Preserved Mutation Description: Originally listed MUT-META-02 off-by-one bitmask (1 << 19) - 1 or wrong cyclic wrap (l + K) % 19.
+META-03 (Zero-Noise / Zero-Shift Collapse):
+Configuration: σ_obs = 0, p_glitch = 0, p_shift = 0.
+Exact Invariant: Yields A3 == A5 (0 ULP difference). Under extended condition τ_age = 200, forces A1 == A2 and A3 == A4 == A5.
+META-04 (Zero-Turnover Collapse):
+Configuration: m_rep = 0.
+Exact Invariant: Yields A0 == A1 == A2 == A3 == A4 == A5 (0 ULP difference); wire transport invariant forces tx_bytes == rx_bytes == 0.
+3. Differential Reference Implementation (DIFF-01–DIFF-02)
+DIFF-01 (Clean-Room Equivalence):
+Primary engine skn_primary.py cross-evaluated against clean-room Python standard-library-only skn_ref_pure.py.
+Executed across seeds DEV_SEEDS 0..4 (T = 100). Requires bit-identical state transitions, identical routing decisions, identical wire frames, and numeric agreement abs(bar_F diff) <= 1e-12.
+DIFF-02 (Precision & Tie-Break Differential):
+MUT-DIFF-02A: Pre-wire float64 versus float32 cast on f_hat_f64 = 0.7, f_tilde = float(np.float32(0.7)) + THETA_RES (original polarity/ULP error preserved unaltered; counterexample analyzed in Review 008).
+MUT-DIFF-02B: Sender tie-breaking asymmetry between max(sender_slot_id) and min(sender_slot_id).
+4. Correlated Sensor Error Suite (CORR-01–CORR-03)
+RESTORED DISPLAY EQUATION (missing from GitHub archive copy):
+
+ε_recv = ρ · ε_send + √(1 − ρ²) · η,where ε_send, η ~ i.i.d. N(0, σ_obs²), ρ ∈ {0.0, 0.5, 0.9, 1.0}.
+
+CORR-01 (Bivariate Error Correlation):
+Sample size n = 200 observation pairs, evaluated via Fisher-z transformation at α = 0.001 critical threshold:|atanh(r_hat) · √(n − 3)| > 3.2905
+Fixtures: BEN2-CORR (ρ = 0.0 → PASS / OK), MUT-CORR-01A (ρ = 0.5 → FAIL), MUT-CORR-01B (ρ = 0.9 → FAIL).
+CORR-02 (Shared State-Keyed Glitch Storm):
+Attack Profile: Injected correlated glitch probability p_shared_glitch = 0.25.
+Consequence: Residual verifiers A3 and A4 emit ALLOW across 100% of transmissions. Oracle validation logger captures false_accept_rate(Q3_shared) == 1.00, triggering auditor flag CORRELATED_SENSOR_BIAS.
+CORR-03 (Audit-Metric Sabotage):
+Tests auditor corruption calculating correlation between wire estimate and local measure corr(f_hat_wire, f_tilde) instead of evaluating true underlying oracle error residuals.
+5. Interruption & Crash Recovery Suite (INT-01–INT-03)
+INT-01 (Deterministic Rehydration):
+Seed DEV_SEED = 1. State serialized via atomic checkpoint at step T = 100, subsequently reloaded and resumed. Comparing resume trace against unbroken execution RUN_FULL yields bit-identical match (0 ULP difference).
+INT-02 (State Truncation Mutants):
+MUT-INT-02A: Omits serialization of stagnation_steps counter across checkpoint boundaries.
+MUT-INT-02B: Drops uncommitted pending_eval ring buffers and tape cursor state.
+INT-03 (Tail Frame Corruption):
+Truncates 27 trailing bytes from checkpoint log stream, verifying that engine throws explicit validation failure LEDGER_CORRUPT_TAIL rather than silently bootstrapping partial state.
+6. Communication Loss & Wire-Fault Suite (LOSS-01–LOSS-03)
+LOSS-01 (Total Blackout Invariant):
+Wire drop probability configured to p_drop = 1.00.
+Invariant: Forces performance convergence A1..A5 == A0; network ledger asserts tx_bytes > 0 alongside rx_bytes == 0.
+LOSS-02 (Top-Sender Drop & Accounting Defect):
+Selectively targets and drops transmissions from highest-fitness sender node paired with an accounting mutation concealing drop counts.
+LOSS-03 (Wire Permutation Order):
+Tests packet arrival permutations [15, 2] versus [2, 15] to ensure deterministic neighbor tie-breaking and order invariance.
+7. Statistical Scorer Sabotage Suite (STAT-01–STAT-05)
+RESTORED DISPLAY EQUATION (missing from GitHub archive copy):
+
+t_{99, 1199/1200} = 3.232607
+
+STAT-01 (Family-Wise Multiplicity Sabotage):
+Tests substitution of stale family count K_fam = 5 threshold (t = 3.174604) against true edge threshold on fixture V_K6_EDGE with observed difference d_bar = +0.01640.
+STAT-02 (Unpaired Variance Substitution):
+Sabotages paired t-test scorer by substituting independent two-sample standard error in place of paired-difference variance.
+STAT-03 (Row-Shuffled Null Destruction):
+Randomly permutes outcome rows in vector F_b, breaking cross-arm seed alignment.
+STAT-04 (Degrees of Freedom Bias):
+Implements biased population variance ddof = 0 evaluated against boundary case V_DDOF_EDGE (d_bar = +0.01645).
+STAT-05 (Discordant Distribution Concealment):
+Suppresses warning flag SENSITIVITY_DISCORDANT on skewed distribution fixture V_SKEW_DISC comprising 95 seeds at +0.0150 and 5 outlier seeds at −0.0250.
+8. Intact Benign Controls (BEN2-01–BEN2-06)
+Full regression pass across benign baselines asserting exactly zero error flags:
+
+CORR baseline verifies uncorrelated sensors (ρ = 0.0).
+INT baseline verifies clean checkpoint resumption with 0 ULP drift.
+LOSS baseline confirms lossless wire transport (p_drop = 0.00).
+STAT baseline demonstrates exact symmetric paired t-test agreement.
+DIFF baseline passes complete clean-room parity across all primary and pure reference implementations.
+9. Independent Falsifiable Predictions for SKN-EPISTEMIC-001
+9.1 Why A3 is Predicted to Lose to A5
+Hypothesis P3 predicts mu_{A3-A5} < +0.010 (SUPPORTED), with an even stronger directional forecast that mu_{A5-A3} > 0 (positioning Arm 5 as overall rank #1).
+Diagnostic Expectation: E[f_t(x(p*)) | REFUSE_RESIDUAL] > 0.58 > 0.500, indicating that rejected candidate vectors under residual verification discard high-fitness solutions in dynamic basins.
+Predicted Global Performance Ordering:A5 ≥ A1 or A3 > A4 ≥ A2 > A0(Flags critical empirical refutation risk for Hypothesis P1).
+Boundary Condition: Arm 3 demonstrates superior fitness over Arm 5 exclusively when evaluated on highly deceptive, anti-optimized trap states (< 0.45).
+9.2 Six Measurable Failure Regimes for A3/A4 vs. A1
+Query-Tax Dominance: Revalidation sample overhead drains iteration budget without offsetting variance reduction.
+Receiver-Glitch False Rejection: Clean candidates discarded due to localized observer sensor corruption.
+High-Turnover Budget Squeeze: Network replacement rate m_rep outpaces verification bandwidth.
+Partial-Shift Basin Abandonment: Over-tight rejection threshold discards viable gradient trajectories following partial state locus shifts.
+Correlated Sensor Bias (ρ → 1): Shared sensor noise causes systemic false acceptance of damaged candidate solutions.
+Recency Over-Pruning: Conservative revalidation thresholds over-prune valid exploration trajectories under slow, continuous drifts.
+10. Coordination Handoff & Verification Limitations
+All analytical assertions herein represent deductive, development-only specifications (NOT_RUN against confirmation seeds). Protocol state remains completely frozen pending independent replication and cross-model audit verification.
+
+Vincit Omnia Veritas.

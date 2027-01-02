@@ -1,0 +1,10 @@
+CONTROL changed answer     : ['raw/004.bin: differs from the log']
+S1 orphan prompt           : [] exported 12
+S1 orphan changed          : [] exported 12
+S1 after resume            : rc 0, 20 messages, verify []
+S1 extra prompt, full chat : [] exported 20
+S2 full fake run           : rc 0, 20 messages, verify []
+S2 model names changed     : [] exported 20
+S2 model file deleted      : [] exported 20
+S3 answer saved, not logged: ['raw/013.bin: not in the log'] | REFUSED  raw/013.bin: not in the log
+S3 resume                  : REFUSED raw/013.bin: not in the log

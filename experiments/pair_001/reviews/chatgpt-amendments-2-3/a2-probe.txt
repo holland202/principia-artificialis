@@ -1,0 +1,7 @@
+original STORAGE-01 now rejected: {"recover": {"refused": "prompts/002.txt: no interruption leaves this here", "type": "Refused"}, "verify": ["prompts/002.txt: not in the log"]}
+original STORAGE-02 absent Claude source rejected: {"refused": "the model record of this message is missing, wrong or not expected. Claude's messages are stored by run_claude.py", "type": "Refused"}
+source present: []
+NEW arbitrary recovery accepted: {"after": [], "before": ["interrupted/unrelated.bin: not in the log"], "recover": {"returned": ["interrupted/unrelated.bin"]}}
+NEW recovery collision: {"after": [], "old_bytes_preserved": false, "recover": {"returned": ["interrupted/002-prompts-002.txt"]}}
+NEW short stop cut resumes: {"next_allowed": true, "recover": {"returned": ["interrupted/001-log-entry.bin"]}, "stop": {"refused": "synthetic interrupted stop", "type": "OSError"}, "stopped": null, "verify": []}
+NEW named raw becomes symlink: {"export_allowed": true, "verify": []}

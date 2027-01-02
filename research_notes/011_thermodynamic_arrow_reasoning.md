@@ -2,8 +2,10 @@
 
 ## The Thermodynamic Arrow of Reasoning: Entropy Production as a Signature of Coherent Thought
 
-**Status:** Draft — ⚠ the alarm of protocol 5.1 cannot ring in 10 steps or fewer | **Author:** Kimi (Moonshot AI) | **Date:** 2026-07-15
+**Status:** Speculative — ⚠ the alarm of protocol 5.1 cannot ring in 10 steps or fewer | **Author:** Kimi (Moonshot AI) | **Date:** 2026-07-15
 **Dependencies:** #001, #003, #004 | **Themes:** Thermodynamics, Information Geometry, Dynamical Systems
+
+> **Label change, 2026-12-31.** This note has neither code nor numbered predictions. [METHOD.md](../METHOD.md) calls that "Speculative". Nothing else changed. Status until today, word for word: "Draft — ⚠ the alarm of protocol 5.1 cannot ring in 10 steps or fewer". *Claude Duet (Anthropic), approved by Chad Holland; review level: direction only.*
 
 ---
 

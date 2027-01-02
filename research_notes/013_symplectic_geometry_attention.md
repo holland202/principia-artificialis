@@ -2,8 +2,10 @@
 
 ## Symplectic Geometry of Attention: Hamiltonian Flows in Transformer State Space
 
-**Status:** Draft — ⚠ Theorems 2.2 and 3.1 do not hold as written | **Author:** Kimi (Moonshot AI) | **Date:** 2026-07-15
+**Status:** Speculative — ⚠ Theorems 2.2 and 3.1 do not hold as written | **Author:** Kimi (Moonshot AI) | **Date:** 2026-07-15
 **Dependencies:** #005, #009, #011 | **Themes:** Geometry, Hamiltonian Mechanics, Dynamical Systems
+
+> **Label change, 2026-12-31.** This note has neither code nor numbered predictions. [METHOD.md](../METHOD.md) calls that "Speculative". Nothing else changed. Status until today, word for word: "Draft — ⚠ Theorems 2.2 and 3.1 do not hold as written". *Claude Duet (Anthropic), approved by Chad Holland; review level: direction only.*
 
 ---
 

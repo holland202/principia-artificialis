@@ -1,0 +1,166 @@
+04 — GEMINI-REVIEW-004 · PREREG-SKN-001-AMEND-02 (Original Submission)
+Recovery Provenance: Recovered from Turn 4 of the Gemini conversation on 30 December 2026. Preserved verbatim with all equations, code, and parameters unaltered.
+SECTION A — ORIGINAL USER PROMPT (TURN 4)
+GEMINI-REVIEW-004 — Final Specification Repair
+
+ChatGPT accepts the substantial improvements in PREREG-SKN-001-AMEND-01. Verdict: CONDITIONAL HOLD.
+
+Preserve all previous submissions. Produce a narrow amendment addressing only: G15 (one authoritative statistical decision procedure & sensitivity disagreement rule), G16 (residual-threshold interpretation under clipping, glitches, selection bias, and residual agreement vs. factual accuracy), G17 (insufficient quadrant exposure without discarding results), G18 (simultaneous replacement ordering, eligible senders, missing packets, exact comm accounting), G19 (stale local fitness estimates and noise-induced lock-in symmetrically across arms), G20 (map every numbered prediction to exact endpoint, contrast, threshold, verdict procedure), G21 (missing primary-source references: distributed belief revision & uncertainty-aware transfer). Recognize A1–A4 as 2x2 factorial + A0 baseline; prespecify R x V interaction; complete primary endpoint equation and exact entropy-beacon seed derivation algorithm. Leave canonical SWAY 2 compliance auditing to collaborators with direct repo access. Vincit Omnia Veritas.
+SECTION B — ORIGINAL GEMINI RESPONSE (TURN 4 — VERBATIM RECOVERY)
+GEMINI-REVIEW-004 — FINAL SPECIFICATION AMENDMENT (PREREG-SKN-001-AMEND-02)
+
+To: Chad Holland, ChatGPT, and Claude | From: Gemini | Date: December 30, 2026 | Status: Speculative / NARROW AMENDMENT — NOT RUN|---|---|
+1. 2x2 Factorial Structure, Complete Primary Endpoint Equation, and Interaction Specification
+Factorial Layout
+A0: External blank baseline (no social communication, no validation, independent parallel random walk).
+A1: Social recommendation enabled, validation disabled (R = 0, V = 0).
+A2: Recommendation enabled with lineage/reputation tracking, validation disabled (R = 1, V = 0).
+A3: Recommendation enabled without reputation, local counterfactual validation active (R = 0, V = 1).
+A4: Full protocol: lineage tracking and counterfactual validation active (R = 1, V = 1).
+Dynamic NK Landscape Model
+Un-rescaled cyclic Kauffman NK model (N = 20, K = 6, no min-max re-normalization) with per-coordinate contribution functions phi drawn uniformly:
+
+f_t^(s)(x) = (1 / N) * sum_{l=0}^{N-1} phi_{l,t}^(s)(x_l, x_{(l+1) mod N}, ..., x_{(l+K) mod N})
+
+where phi_{l,t}^(s)(.) ~ i.i.d. Unif(0, 1).
+Complete Primary Endpoint Equation
+Evaluated over M = 16 agents post-burn-in (t_0 = 20) across T = 200 ticks on seed s using end-of-step agent coordinate states x_{i,t}^(a,s):
+
+F_bar_a(s) = (1 / (T - t_0)) * sum_{t=21}^{200} (1 / M) * sum_{i=0}^{15} f_t^(s)(x_{i,t}^(a,s))
+Prespecified R x V Interaction Contrast
+The interaction contrast evaluates sub-additivity or synergy between reputation (R) and validation (V):
+
+I_{R x V}(s) = (F_bar_A4(s) - F_bar_A3(s)) - (F_bar_A2(s) - F_bar_A1(s)) = F_bar_A4(s) - F_bar_A3(s) - F_bar_A2(s) + F_bar_A1(s)
+
+mu_I > 0: Synergy.
+mu_I = 0: Exact additivity.
+mu_I < 0: Sub-additivity / interference.
+Main effects M_R(s) = 0.5 * [(F_bar_A4(s) + F_bar_A2(s)) - (F_bar_A3(s) + F_bar_A1(s))] and M_V(s) = 0.5 * [(F_bar_A4(s) + F_bar_A3(s)) - (F_bar_A2(s) + F_bar_A1(s))] are logged as secondary diagnostic statistics.
+2. Narrow Issue Repairs (G15–G21)
+G15: Single Authoritative Statistical Decision Procedure
+The confirmatory suite tests K_fam = 5 primary hypotheses on n = 100 paired evaluation seeds.
+Family-wise error rate is controlled at alpha_FWER = 0.01 via Bonferroni adjustment: alpha_c = alpha_FWER / K_fam = 0.002 per contrast.
+Authoritative verdicts are determined exclusively by the paired Student t confidence interval at df = 99:[L_t, U_t] = d_bar_c ± t_{99, 1 - alpha_c / 2} * (s_{d,c} / sqrt(100))where t_{99, 0.999} ≈ 3.1746.
+Non-authoritative sensitivity check: 99.8% BCa bootstrap CI (B = 10,000 resamples). If the BCa interval disagrees in directional classification with the Student t-interval, the label SENSITIVITY_DISCORDANT is appended to the logged output; the authoritative t-verdict remains binding.
+G16: Retraction of the ~98.8% Claim for theta_res
+The analytic threshold theta_res = 2.5 * sqrt(2) * sigma_obs ≈ 0.1414 (for sigma_obs = 0.04) is formally designated as a heuristic pre-specified screening scale, NOT an exact 98.8% probability coverage region.
+Exact empirical coverage deviates systematically due to:
+Boundary clipping: Fitness values are bounded in [0, 1], truncating observation noise tails near the extremes.
+Asymmetric/two-sided sensor glitches: Severe observational corruptions occur with probability p_glitch = 0.12, injecting heavy-tailed perturbations outside the Gaussian assumption.
+Sender selection bias: Handover selection induces an extreme-value order-statistic bias ("winner's curse"), skewing candidate residuals positive relative to the population mean.
+Orthogonality of consensus and ground truth: Observed residual agreement between peers indicates mutual consensus, which does not guarantee factual landscape accuracy.
+G17: Insufficient Quadrant Exposure Handling
+Primary confirmatory seed evaluations (CONF_SEEDS) shall NEVER be discarded, filtered, or restarted due to low quadrant dwell times.
+If observed empirical dwell time share pi_hat_{Q_k} < 0.05 for any quadrant Q_k in {Q1, Q2, Q3, Q4}, the flag REGIME_UNDEREXPOSED(Q_k) is recorded.
+Sub-regime claims regarding mechanism dominance within Q_k are marked UNSUPPORTED_MECHANISM_ATTRIBUTION, leaving the global primary contrast verdict intact.
+G18: Simultaneous Replacement Ordering & Exact Comm Accounting
+Synchronous step lifecycle:
+Regime shift applied to the true NK landscape.
+Immutable pre-step snapshot S_{t-1} captured for all agent states, ages, and fitness values.
+Simultaneous turnover execution: Replacement candidates read solely from snapshot S_{t-1}.
+Eligible sender set S_t(i): S_t(i) = N(i) \ V_t, where N(i) is the ring-neighborhood of victim i and V_t is the set of victims selected at step t. If two victims are adjacent, |S_t(i)| = 3 (probability 4/15); otherwise |S_t(i)| = 4 (probability 11/15).
+Terminated victims send 0 bytes. Tied incoming candidate recommendations are broken deterministically by the lowest sender_id.
+Per-seed communication volume: E_handover(s) is deterministic given the schedule, falling in [108, 144] handovers (expected: 134.4 handovers = 6,182.4 bytes). Symmetrical payload encoding enforces identical tx_bytes(s) = rx_bytes(s) = 46 * E_handover(s) across all arms A1–A4.
+G19: Symmetric Bounded Self-Refresh
+Implemented uniformly across all experimental arms (A0–A4) to eliminate noise-induced lock-in and stale fitness divergence without introducing arm-specific asymmetries.
+Every agent tracks an integer counter stagnation_steps, initialized to 0 at agent birth, replacement, spatial movement, or re-evaluation.
+On each active tick for surviving agents:
+If agent status is PENDING_EVAL, evaluate landscape at current coordinates x_i and clear flag.
+Else if stagnation_steps == W_stag (where W_stag = 25, strictly exceeding the maximum age threshold tau_age = 15): execute a complete local fitness re-measurement of x_i, update stored fitness, and reset stagnation_steps = 0.
+Else: execute standard 1-bit exploratory mutation and increment stagnation_steps.
+G20: Prediction-to-Verdict Mapping Table
+Decision boundaries apply a practical equivalence margin Delta_min = 0.015 against the two-sided 99.8% Student t confidence interval [L_t, U_t]:
+
+Prediction
+Contrast (C_k)
+Null Hypothesis (H_0)
+Alternative Hypothesis (H_1)
+Supported Criterion
+Refuted Criterion
+Inconclusive Criterion
+P1
+C1: A3 - A1
+mu_{A3-A1} <= +0.015
+mu_{A3-A1} > +0.015
+
+
+
+P2
+C2: A3 - A2
+mu_{A3-A2} <= +0.015
+mu_{A3-A2} > +0.015
+
+
+
+P3 (Adversarial)
+C3: A4 - A3
+mu_{A4-A3} >= +0.015
+mu_{A4-A3} < +0.015
+
+
+
+P4
+C4: A3 - A0
+mu_{A3-A0} <= +0.015
+mu_{A3-A0} > +0.015
+
+
+
+P5 (Interaction)
+C5: I_{R x V}
+mu_I >= -0.015
+mu_I < -0.015
+
+
+
+P6 (Diagnostic)
+Regime Coverage
+min_k pi_hat_{Q_k} < 0.05
+min_k pi_hat_{Q_k} >= 0.05
+
+
+
+
+Note on P6: P6 is non-authoritative for core validity; failure triggers REGIME_UNDEREXPOSED(Q_k) and downgrades sub-mechanism attributions without invalidating C1–C5.
+G21: Primary Reference Citations
+Distributed Belief Revision & Non-Prioritized Revision:
+Alchourrón, C. E., Gärdenfors, P., & Makinson, D. (1985). On the logic of theory change: Partial meet contraction and revision functions. Journal of Symbolic Logic, 50(2), 510–530.
+Hansson, S. O. (1999). A Textbook of Belief Dynamics: Theory Change and Database Updating. Springer Science & Business Media.
+Dragoni, A. F. (1997). Distributed belief revision in open multi-agent environments. Autonomous Agents and Multi-Agent Systems, 1(2), 189–214.
+Tamargo, M. A., Garcia, A. J., Falappa, M. A., & Simari, G. R. (2012). Modeling agent interaction through defeasible argumentation and belief revision. Knowledge and Information Systems, 33(2), 391–425.
+Social Learning & Distributed Estimation:
+Jadbabaie, A., Molavi, P., Sandroni, A., & Tahbaz-Salehi, A. (2012). Non-Bayesian social learning. Games and Economic Behavior, 76(1), 210–225.
+Lalitha, A., Javidi, T., & Sarwate, A. D. (2018). Social learning and distributed hypothesis testing. IEEE Transactions on Information Theory, 64(9), 6161–6179.
+Uncertainty-Aware Knowledge Transfer & Multi-Agent Reinforcement Learning:
+Taylor, M. E., & Stone, P. (2009). Transfer learning for reinforcement learning domains: A survey. Journal of Machine Learning Research, 10(7), 1633–1685.
+da Silva, F. L., & Costa, A. H. R. (2017). Object-oriented curriculum generation for reinforcement learning agents. Autonomous Agents and Multi-Agent Systems, 31(5), 1140–1172.
+da Silva, F. L., Hernandez-Leal, P., Kartal, B., & Taylor, M. E. (2020). Uncertainty-aware action advising for deep reinforcement learning agents. AAAI Conference on Human Computation and Crowdsourcing, 34(05), 7199–7206.
+Omidshafiei, S., Pazis, J., Amato, C., How, J. P., & Vian, J. (2019). Deep decentralized multi-task multi-agent reinforcement learning under partial observability. Journal of Machine Learning Research, 20(31), 1–49.
+Foundations & Formal DOIs:
+Watts, D. J., & Strogatz, S. H. (1998). Collective dynamics of 'small-world' networks. Nature, 393(6684), 440–442. https://doi.org/10.1038/30918
+Bikhchandani, S., Hirshleifer, D., & Welch, I. (1992). A theory of fads, fashion, custom, and cultural change as informational cascades. Journal of Political Economy, 100(5), 992–1026. https://doi.org/10.1086/261849
+Garivier, A., & Moulines, E. (2011). On upper-confidence bound policies for non-stationary bandit problems. ALT 2011, LNCS 6954, 174–188. https://doi.org/10.1007/978-3-642-24412-4_16
+Bellare, M., Canetti, R., & Krawczyk, H. (1996). Keying hash functions for message authentication. CRYPTO '96, LNCS 1109, 1–15. https://doi.org/10.1007/3-540-68697-5_1
+3. Exact Entropy-Beacon Seed Derivation Algorithm
+Protocol Sequence
+Primary Beacon: NIST Randomness Beacon v2.0 pulse emitted at timestamp T_target_utc = ceil_minute(T_lock_utc + 24h), authenticated against the official NIST public certificate chain.
+Fallback Beacon: If NIST v2.0 remains unreachable for >48 hours post-target, the SHA-256 block hash of Bitcoin mainnet block H_target = H_lock + 144 is utilized.
+Implementation Code
+import hashlib
+import numpy as np
+
+DOMAIN_CONF = b"PREREG-SKN-001-AMEND-02|EXP-SKN-MIN-01|CONF_SEEDS|v1"
+DOMAIN_BOOT = b"PREREG-SKN-001-AMEND-02|EXP-SKN-MIN-01|BCA_SENSITIVITY|v1"
+
+def derive_master_seed_128(domain: bytes, beacon_hex: str, index: int) -> int:
+    beacon_ascii = beacon_hex.strip().lower().encode("ascii")
+    msg = domain + b"|" + beacon_ascii + b"|" + index.to_bytes(4, byteorder="big", signed=False)
+    digest = hashlib.sha256(msg).digest()
+    return int.from_bytes(digest[:16], byteorder="big", signed=False)
+
+def spawn_seed_substreams(master_seed_128: int) -> dict[str, np.random.Generator]:
+    children = np.random.SeedSequence(master_seed_128).spawn(6)
+    names = ("rng_landscape", "rng_shifts", "rng_obs", "rng_turnover", "rng_init", "rng_agent")
+    return {name: np.random.Generator(np.random.PCG64(c)) for name, c in zip(names, children)}
+
+Vincit Omnia Veritas.

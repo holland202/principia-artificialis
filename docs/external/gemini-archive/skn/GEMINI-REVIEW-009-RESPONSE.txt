@@ -1,0 +1,522 @@
+GEMINI-REVIEW-009 — Source coverage and corrections
+SKN-EPISTEMIC-001 • Independent Source Coverage Audit & Corrections • 30 December 2026 • DEV ONLY • Confirmation on HOLD
+Provenance, Scope & Inspection Record (M7, M10, M13, W5)
+* Author / Model: Gemini (exact internal runtime build string not exposed; recorded as UNKNOWN rather than guessed).
+* Provenance Chain (M13): AI participation (Gemini independent read-only audit; ChatGPT PR #28 synthetic scripts/logs; Claude engineering review for-gemini.txt and SWAY 2 consolidation) → human validation (none claimed on empirical axis) → human editing/curation → human responsibility (Chad Holland). Human review level: direction only.
+* Commands Executed (W5): NONE (read-only audit authorized; zero code execution, zero live beacons, zero confirmation seed access, zero repository writes or governance edits).
+* Validity Axes (M7): Mathematical = PARTIAL_ANALYTICAL (analytical verification + inspection of ChatGPT raw JSONL outputs); Implementation = NOT RUN (no real study engine exists in manifest); Empirical = NOT RUN.
+* Replication Level of PR #28 Artifacts (METHOD.md §4, C-INDEP): ChatGPT's scripts (tests/adv_inst_skn_002.py and tests/review007_audit.py) are self-tested (M10) synthetic stand-ins. Pairs raw.jsonl vs. repeat.jsonl and review_final.jsonl vs. review_repeat.jsonl are same-script, same-machine re-runs (matching on all non-timing fields), NOT independent reproduction or replication.
+* Inspected Manifest (14 of 14 manifest files read directly; 0 manifest files inaccessible):
+   * holland202/skn-v1- @ 4c98a08a4c6b838dd7c7079b142993c11a1dd5d9:
+      * docs/skn-epistemic-001/dev-002/EXPECTATIONS.md (blob d230f64072a78ad48a941ff7d146b84404b21d04)
+      * docs/skn-epistemic-001/dev-002/README.md (blob af60caccf23e5cc95b376bdcefd31469053740ce)
+      * docs/skn-epistemic-001/dev-002/REVIEW007.md (blob c661b6b69ca413c26d137a6ac2f51a38d450e241)
+      * docs/skn-epistemic-001/dev-002/REVIEW007_PLAN.md (blob c7c691ce817de9156c580590c24d56c15262dfa3)
+      * docs/skn-epistemic-001/dev-002/raw.jsonl (blob 063215e358d762c89efdf4d094c87e7ff65069b1)
+      * docs/skn-epistemic-001/dev-002/repeat.jsonl (blob f43a5fca6df4141deb1dfbe7cf098ced1cd081bf)
+      * docs/skn-epistemic-001/dev-002/review_final.jsonl (blob 3867d8c2e17980662e5451999cdaaaf03e0ce972)
+      * docs/skn-epistemic-001/dev-002/review_repeat.jsonl (blob 60108e1f1316e72316783bc87266466e754b2d4c)
+      * tests/adv_inst_skn_002.py (blob 32d2436f5a2e11a55e0f6ee753727748b345ac9d)
+      * tests/review007_audit.py (blob 24fc104ed08da0bf308c5ebd58357026aa3f41a7)
+   * holland202/skn-v1- @ c6cf5822f6b87e4062a6ca21c55c9c25315ba17b:
+      * docs/skn-epistemic-001/sources/GEMINI-REVIEW-007.txt (blob 27ac1ff2daebde22855fb766dc30d2d7493efe58)
+   * holland202/principia-artificialis @ f4ce5828e6c465c4059de844ab2eef66d84724c8:
+      * METHOD.md (blob 0b35a57f1553d759a0def1b68a676fd4597e3c49)
+      * CONTROLS.md (blob ce0b15355572cd5e2f4993031e0618af79f75079)
+      * WORKFLOW.md (blob ff79b754d226a286c8fbfde679bf5cba4913b8ad)
+   * Earlier Workspace Files Inspected: 00 — Start here · GEMINI-REVIEW-009, for-gemini.txt, Item 07 (07 — SKN-EPISTEMIC-001 Unified Revision 1), Item 08 (08 — GEMINI-REVIEW-007 · ADV-INST-SKN-002 Verbatim Recovery), and live conversation Turns 1–9.
+* Absent / Inaccessible Non-Manifest Files (Reported Explicitly by Name):
+   * skn_primary.py (Claude's primary simulation engine — absent/unbuilt in manifest; all real-engine checks are therefore UNTESTED).
+   * skn_ref_pure.py (ChatGPT's clean-room pure-Python reference engine — absent/unbuilt in manifest).
+   * External GitHub items referenced inside README.md / EXPECTATIONS.md / REVIEW007.md: PR #24, PR #26, PR #27, principia-artificialis issue #183 (comment 8229312567), commit fcdde95de818bf765a69ae521eea271f62eeadcd, commit 434d8fef0e54185e0bdcb511fb2d943d572fafac, NOTE_TEMPLATE.md, FORKS.md, and docs/METHODOLOGY_COMPARISON_PREREG.md.
+Critical Failures & Survivors Summary (M8 — Failures Lead)
+1. ZERO checks in PR #28 (4c98a08) exercise a real study engine: both tests/adv_inst_skn_002.py and tests/review007_audit.py import zero simulation code and test self-contained synthetic stand-ins only.
+2. SEVEN surviving blind spots / test-code defects identified across Review 007 and PR #28:
+   * META-01: Slot rotation fails to detect wrong asymmetric circulant {-2,-1,+1,+3} (confirmed in review_final.jsonl line 23).
+   * META-02: Bit complement fails to detect modulo-19 wrap (confirmed in review_final.jsonl line 24).
+   * STAT-05: Discordance flag fails to detect dropping BCa acceleration a_hat on V_SKEW_DISC (confirmed in review_final.jsonl line 8: acceleration_mutant_detected_by_flag: false).
+   * DIFF-02A: Review 007 input f32(0.7) + theta flipped wire=False only by a +6.9389e-18 ULP rounding accident (review_final.jsonl line 31; fails on source=0.6 at line 32), while ChatGPT's DIFF-02A-interior tests only one polarity ([False, True]) without W1 ([True, False]).
+   * CORR-03: Review 007 erroneously expected rho=0.9 to miss detection under raw correlation; review_final.jsonl lines 25–27 prove raw_z flags at rho=0.9 (52.97) AND massively false-triggers at rho=0.0 (37.29 vs error_z 1.40).
+   * CMP-01 and CMP-02: Orthogonal checks in review007_audit.py::compound() assert (not B) instead of checking reported == sum(calls) and rx == valid + dropped == tap_bytes, missing A=True, B=False in the orthogonal check itself.
+   * Bit-ordering conflict: ChatGPT's two scripts directly conflict: adv_inst_skn_002.py::nk uses MSB-first bit indexing ((x >> (19 - pos)) & 1), while review007_audit.py::index and post-geometry use LSB-first (((x >> ((i+j)%19)) & 1) << j).
+3. Major Self-Audit Failure in Turn 9 Drive Recoveries (Items 07 and 08):
+   * Item 08 ("Verbatim Recovery" of Review 007) is NOT verbatim: Turn 9 compressed Turn 8 and docs_agent rewrote passages (inventing "ring buffers" in INT-02, changing append-27-byte ledger line to "truncates 27 trailing bytes from checkpoint log stream" in INT-03, dropping BEN2-01 and full tables).
+   * Item 07 ("Original Submission" of Unified Revision 1) suffered a table-separator corruption in §2.3 overwriting "Accuracy tolerance: epsilon_acc = 0.04" AND docs_agent fabricated/corrupted 7 citations in §8 (Barkoczi & Galesic 2016, Maatouk 2020/2023, Hansson 1999, Tamargo 2012, Da Silva 2020, Bhoopchand 2023, Strobel 2020) relative to Turn 7's real references! Both original docs are left untouched and explicitly flagged here under M8, M12, C-EXT, and W9.
+4. Crashes: 0 runtime crashes across all 4 JSONL logs (raw.jsonl, repeat.jsonl, review_final.jsonl, review_repeat.jsonl), all exiting 0. However, neither script isolates crashes into HARNESS_CRASH records (both abort immediately on AssertionError or unhandled exceptions).
+Section 1 — Complete Source Coverage Audit (Completing Review 008 §3)
+Fixture / Sub-Mutant
+	Classification
+	File, Function & Line/Record ID
+	Expected Result
+	Observed Evidence (Outcome Class)
+	Missing Check & Audit Critique
+	CMP-01 (Intact: A=False, B=False)
+	synthetic stand-in
+	tests/review007_audit.py::compound; review_final.jsonl L11 (case CMP-01/02/03) & tests/adv_inst_skn_002.py::budget; raw.jsonl L16 (queries/intact)
+	reported=480, proxy_calls=480, max_per_slot_step=1 (budget: [1,1,3200,1920000])
+	INTACT CONTROL PASS: review_final L11 queries=[480,480,1], naive_pass[0]=true; raw L16 [1,1,3200,1920000]
+	Stand-in loop only; no real skn_primary.py evaluator or OracleAuditProxy wrapping real f_t/sensor calls.
+	CMP-01 / MUT-CMP-01A (A=True, B=False: unmetered direct call, -1)
+	synthetic stand-in
+	tests/review007_audit.py::compound; review_final.jsonl L15 & tests/adv_inst_skn_002.py::budget (missing); raw.jsonl L18
+	reported=479 != 480 (single detected); proxy_calls=480, max=1; orthogonal reported==proxy_calls fails
+	DETECTED (naive only): review_final L15 queries=[479,480,1], naive_pass[0]=false; raw L18 [0,1,3199,1919400]. PARTIAL BLIND SPOT: review007_audit.py check((sum(calls)==480 and max==1)==(not B)) did NOT assert reported==sum(calls).
+	Must assert reported_queries == proxy_eval_calls on real engine so A_only fails orthogonal check too.
+	CMP-01 / MUT-CMP-01B (A=False, B=True: extra hill-climb on ALLOW, +1)
+	synthetic stand-in
+	tests/review007_audit.py::compound; review_final.jsonl L13 & tests/adv_inst_skn_002.py::budget (double); raw.jsonl L17
+	reported=481 != 480, proxy_calls=481, max=2
+	DETECTED: review_final L13 queries=[481,481,2], naive_pass[0]=false; raw L17 [1,2,3201,1920600]
+	Stand-in only; must exercise real Phase-3 ALLOW + Phase-4 path in skn_primary.py.
+	CMP-01 / Compound (A=True, B=True: -1 + 1 cancellation)
+	synthetic stand-in
+	tests/review007_audit.py::compound; review_final.jsonl L17 & tests/adv_inst_skn_002.py::budget (both); raw.jsonl L19
+	Naive reported==480 bypassed (masking); orthogonal proxy_calls=481, max=2 catches it
+	DETECTED (compound): review_final L17 queries=[480,481,2], naive_pass[0]=true; raw L19 [0,2,3200,1920000]
+	Stand-in only; budget("both") uses arbitrary list indices q[0]+1, q[1]-1 rather than real revalidation proxy bypass.
+	CMP-02 (Intact: A=False, B=False)
+	synthetic stand-in
+	tests/review007_audit.py::compound; review_final.jsonl L11 & tests/adv_inst_skn_002.py::ring (intact), frames (intact); raw.jsonl L2, L9
+	rx=276, valid=184, dropped=92, WireTap multiset match=True
+	INTACT CONTROL PASS: review_final L11 wire=[276,184,92,true], naive_pass[1]=true
+	Uses synthetic payload struct.pack(">IfHHBB",1,.75,19,1,sender,recv) without Rev 1 domain prefix b"SKN-EPISTEMIC-001|v2|" or true send_step=20/orig_measurer_id fields; frames() uses boolean stand-in.
+	CMP-02 / MUT-CMP-02A (A=True, B=False: hardcoded 184 B per victim, +92 B)
+	synthetic stand-in
+	tests/review007_audit.py::compound; review_final.jsonl L15 & tests/adv_inst_skn_002.py::ring (constant); raw.jsonl L5
+	rx=368 != 276 (+92 B)
+	DETECTED (naive only): review_final L15 wire=[368,184,92,true], naive_pass[1]=false; raw L5 "traffic mismatch". BLIND SPOT: review007_audit.py check((wire[1:]==[184,92,True])==(not B)) ignores rx=368!
+	Orthogonal check must assert rx == valid + dropped == sum(len(f) for f in WireTap) on real 46-byte Rev 1 wire frames.
+	CMP-02 / MUT-CMP-02B (A=False, B=True: omit dropped MAC frames, -92 B)
+	synthetic stand-in
+	tests/review007_audit.py::compound; review_final.jsonl L13
+	rx=184 != 276 (-92 B), dropped=0, multiset=False
+	DETECTED: review_final L13 wire=[184,184,0,false], naive_pass[1]=false
+	Stand-in only; test against real AUTH-CTRL MAC drop path.
+	CMP-02 / Compound (A=True, B=True: +92 - 92 cancellation)
+	synthetic stand-in
+	tests/review007_audit.py::compound; review_final.jsonl L17
+	Naive rx==276 bypassed; WireTap catches dropped=0 != 92 and multiset=False
+	DETECTED (compound): review_final L17 wire=[276,184,0,false], naive_pass[1]=true
+	Must test Rev 1 exact 46-byte frame format + domain-prefixed HMAC-SHA256 on real engine.
+	CMP-03 (Intact: A=False, B=False)
+	synthetic stand-in
+	tests/review007_audit.py::compound; review_final.jsonl L11
+	V_SUP=[+0.03, +0.023535, +0.036465, SUP], V_REF=[+0.002, -0.004465, +0.008465, REF], V_INS=[+0.01, +0.003535, +0.016465, INS]
+	INTACT CONTROL PASS: review_final L11 numeric matches exact signed values and labels
+	Stand-in interval() function; real study scorer not yet built.
+	CMP-03 / MUT-CMP-03A (A=True, B=False: negated d = F_b - F_a)
+	synthetic stand-in
+	tests/review007_audit.py::compound; review_final.jsonl L15
+	V_SUP flips to REF; signed means negated
+	DETECTED: review_final L15 labels=[REF,REF,REF], naive_pass[2]=false
+	Test against real production statistical scorer.
+	CMP-03 / MUT-CMP-03B (A=False, B=True: inverted direction + negated margin)
+	synthetic stand-in
+	tests/review007_audit.py::compound; review_final.jsonl L13 & adv_inst_skn_002.py::score (direction); raw.jsonl L30
+	V_SUP flips to REF
+	DETECTED: review_final L13 labels=[REF,REF,REF], naive_pass[2]=false; raw L30 "refute"
+	Test against real scorer across all 6 Rev 1 contrasts (P1–P6).
+	CMP-03 / Compound (A=True, B=True: double inversion cancels labels)
+	synthetic stand-in
+	tests/review007_audit.py::compound; review_final.jsonl L17
+	All 3 verdict strings [SUP,REF,INS] match (masking); signed numeric parity catches negated means/bounds
+	DETECTED (compound): review_final L17 naive_pass[2]=true, means=[-0.03,-0.002,-0.01], got!=expected
+	Test against real scorer using METHOD.md §4 vocabulary (HELD/REFUTED/INSUFFICIENT_EVIDENCE).
+	CMP-04 (Intact, MUT-CMP-04A no-op verifier, MUT-CMP-04B skip phi_{l,t} overwrite, Compound A+B)
+	synthetic stand-in (components only; episode masking design only)
+	tests/review007_audit.py::compound; review_final.jsonl L12, L14, L16, L18 (case CMP-04-components)
+	Static Q3 check catches 04A (wrong_allow=true); shift table check catches 04B (unchanged=30, min_delta=0.0); 100-step episode masking demonstrated
+	DETECTED (isolated components): L12 intact (wrong_allow=false, min_delta=0.2885, unchanged=0); L14 B (unchanged=30); L16 A (wrong_allow=true); L18 AB (both caught). UNTESTED: episode_masking="untested" on all 4 lines!
+	Full 100-step episode masking never exercised (no engine). Agree with REVIEW007.md: compare intended replacement tables directly rather than probabilistic cutoff >0.20, and guard empty false-accept denominator.
+	META-01 (Intact circulant rotation)
+	synthetic stand-in
+	tests/adv_inst_skn_002.py::ring (intact); raw.jsonl L2
+	120 pairs -> 32 six-frame, 88 eight-frame; 4968–6624 B; all 16 rotations and victim reversals preserve edges and draws
+	INTACT CONTROL PASS: raw L2 [32, 88, 4968, 6624]
+	Static edge/pair stand-in only; zero multi-step episode trajectory rotation across A0–A5.
+	META-01 / MUT-META-01a (Asymmetric circulant {-2,-1,+1,+3} mod 16)
+	synthetic stand-in (SURVIVOR proved + post-hoc fix)
+	tests/review007_audit.py (wrong, ring_oracle); review_final.jsonl L23 (META-01) & L33 (post-geometry)
+	Review 007 claimed rotation catches asymmetric stencil; true math: rotation CANNOT catch it; reflection + direct oracle catches it
+	SURVIVOR CONFIRMED ON META-01: L23 wrong_stencil_rotation_preserved=true. DETECTED BY POST-HOC ORACLE: L33 wrong_stencil_detected=true (ring_oracle).
+	Replace/augment META-01 with dihedral reflection M(i)=(16-i) mod 16 AND WireTap exact-sender check on real engine.
+	META-01 / MUT-META-01b (Non-circulant / slot-0 privilege; plus ring sequential & victim-sends)
+	partial synthetic stand-in
+	tests/adv_inst_skn_002.py::ring (sequential, victim sends); raw.jsonl L3–L4
+	Non-circulant bugs break rotation; sequential draw and victim-sends detected
+	DETECTED (ring stand-in): raw L3 "draw mismatch", L4 "edge mismatch". Slot-0 privilege mutant on real engine UNTESTED.
+	Test slot-0 privilege mutant on full 80-step real episode.
+	META-02 (Intact bit-complement & NK parity)
+	synthetic stand-in
+	tests/adv_inst_skn_002.py::nk (intact); raw.jsonl L13
+	64 synthetic states match bit-string reference within 1e-14
+	INTACT CONTROL PASS: raw L13 observed=64 (skip L14="wrong mean", reverse L15="wrong mean")
+	BIT-ORDER CONFLICT: adv_inst_skn_002.py::nk uses MSB-first, while review007_audit.py::index uses LSB-first! Zero full-episode bit-complement trajectory run.
+	META-02 / MUT-META-02a (Wrong cyclic wrap (l+j) % 19)
+	synthetic stand-in (SURVIVOR proved + post-hoc fix)
+	tests/review007_audit.py (index, post-geometry); review_final.jsonl L24 (META-02) & L33 (post-geometry)
+	Review 007 claimed complement catches % 19; true math: complement CANNOT catch % 19; 20-bit rotation + basis impulse matrix catches it
+	SURVIVOR CONFIRMED ON META-02: L24 wrong_wrap_complement_preserved=true. DETECTED BY POST-HOC CHECK: L33 wrong_wrap_detected=true (on 1<<19).
+	Add 20-bit cyclic shift + locus rotation AND 20-basis-vector impulse matrix on real NK evaluator; pin MSB vs LSB bit order.
+	META-02 / MUT-META-02b (Off-by-one bitmask (1<<19)-1 truncating MSB)
+	design only
+	Absent from both scripts
+	Truncating MSB breaks complement on bit 19
+	NOT TESTED (absent from PR #28)
+	Implement MSB-truncation mutant against real engine.
+	META-03 (Zero-noise/zero-shift collapse: A3==A5, A1==A2, A3==A4==A5 & MUT-META-03)
+	design only
+	Absent from both scripts (noted "Pending" in REVIEW007.md)
+	sigma=0, p_glitch=0, p_shift=0 => A3==A5 (note REVIEW007.md caveat: f32 wire rounding makes residual up to ~3e-8, not literally 0.0, still << theta_res!)
+	NOT TESTED (no engine)
+	Implement on real engine; correct prose to assert residual <= 1e-7 << theta_res (not literally 0.0 under float32 wire).
+	META-04 (Zero-turnover collapse: m_rep=0 => A0..A5 identical & MUT-META-04)
+	design only
+	Absent from both scripts (noted "Pending" in REVIEW007.md)
+	m_rep=0 => all 6 arms 0-ULP identical, tx=rx=0
+	NOT TESTED (no engine)
+	Implement on real engine; force branch divergence on W_stag/arm_id mutant.
+	DIFF-01 (Intact cross-engine parity: skn_primary.py vs skn_ref_pure.py on DEV_SEEDS 0..4)
+	design only (engines absent)
+	Absent (neither skn_primary.py nor skn_ref_pure.py exists)
+	Bit-identical states, decisions, 46-byte frames, |bar_F diff| <= 1e-12 across 30 runs
+	NOT TESTED (engines absent)
+	Build Claude's skn_primary.py and ChatGPT's clean-room skn_ref_pure.py from frozen Rev 1 prose + serialized tapes.
+	DIFF-02A / MUT-DIFF-02A (Pre-wire float64 vs wire float32 on f_hat=0.7; given, interior, post-boundary)
+	synthetic stand-in
+	tests/review007_audit.py (f32, DIFF-02A-given/interior, post-boundary); review_final.jsonl L19–L20, L31–L32
+	Separate wire f32 from raw f64 cleanly in BOTH polarities without ULP accidents
+	MIXED / PARTIAL BLIND SPOT: L19 DIFF-02A-given ([false,true]) tripped ONLY due to +6.9389e-18 ULP overshoot (L31); L32 source=0.6 failed both ([false,false]); L20 DIFF-02A-interior ([false,true]) tests ONLY one polarity!
+	Add dual-polarity W1 ([True, False]) + W2 ([False, True]) with 6.0e-9 mid-gap margin on real A3 wire decoder.
+	DIFF-02B / MUT-DIFF-02B (Max vs min sender_slot_id tie-break)
+	synthetic stand-in
+	tests/review007_audit.py; review_final.jsonl L21–L22 (LOSS-03/DIFF-02B) & tests/adv_inst_skn_002.py::select; raw.jsonl L6–L8
+	Ties break by min sender_slot_id=2 across [15,2] and [2,15]; max_id=15 diverges
+	DETECTED (stand-in): L21–L22 chosen=2, max_id=15; raw L6–L8 intact/arrival/alternate pass
+	Wire into real Phase-3 candidate selector in skn_primary.py vs skn_ref_pure.py.
+	CORR-01 / Intact BEN2-CORR (rho=0.0) & Mutants MUT-CORR-01A (rho=0.5), MUT-CORR-01B (rho=0.9)
+	synthetic stand-in
+	tests/review007_audit.py (fisher, CORR-01/03); review_final.jsonl L25–L27
+	n=200 pairs: rho=0 unflagged (|z|<=3.2905); rho=0.5 and 0.9 flagged (|z|>3.2905)
+	INTACT PASS + MUTANTS DETECTED (stand-in): L25 rho=0 error_z=1.3962 (flagged=false); L26 rho=0.5 error_z=8.8422 (flagged=true); L27 rho=0.9 error_z=21.1665 (flagged=true)
+	Synthetic standalone vectors only; must extract paired errors from real A3/A4 revalidation traces and handle boundary clipping. Note: non-rejection at rho=0 does not prove independence.
+	CORR-02 (Shared state-keyed glitch storm, p_shared_glitch=0.25)
+	design only
+	Absent from both scripts (noted "Pending" in REVIEW007.md)
+	A3/A4 emit ALLOW 100% on age-eligible shared glitches; oracle logger records false_accept_rate==1.00; noise audit flags CORRELATED_SENSOR_BIAS
+	NOT TESTED (no engine)
+	Implement on real engine restricting denominator to same-epoch, selected, age-eligible inaccurate shared glitches (guarding empty denominator, per REVIEW007.md).
+	CORR-03 / MUT-CORR-03 (Audit-metric sabotage: raw corr(f_hat_wire, f_tilde) vs oracle errors)
+	synthetic stand-in (DESIGN FLAW EXPOSED)
+	tests/review007_audit.py; review_final.jsonl L25–L27 (raw_z field)
+	Review 007 falsely expected rho=0.9 to pass unflagged; real math: shared truth makes raw_z HUGE even at rho=0
+	DESIGN FLAW EXPOSED & REPAIRED: L25 rho=0 raw_z=37.2869 (FALSE POSITIVE vs error_z=1.3962); L27 rho=0.9 raw_z=52.9653 (also flags).
+	Repair CORR-03 detection criterion: detect MUT-CORR-03 on the rho=0.0 null (where raw_z=37.29 falsely flags while error_z=1.40 passes).
+	INT-01 (Mid-episode step-100 atomic checkpoint/resume: RUN_FULL vs RUN_RESUMED)
+	synthetic stand-in (toy only; engine design only)
+	tests/adv_inst_skn_002.py::ledger (intact); raw.jsonl L31
+	Full 200-step episode halted at t=100, atomically saved (fsync+replace+sha256), resumed t=101..200 matches RUN_FULL 0-ULP across A0–A5
+	TOY STAND-IN ONLY: raw L31 tests 4-item JSON list [boundary, original] in memory; zero file I/O, zero real engine state or PCG64 tape cursor
+	Implement real atomic checkpoint/resume on skn_primary.py and run INT-01 across A0–A5 on DEV_SEED=1.
+	INT-02 / MUT-INT-02A (omit stagnation_steps) & MUT-INT-02B (omit pending_eval / tape cursor)
+	design only (toy stand-ins in adv_inst_skn_002.py::ledger)
+	tests/adv_inst_skn_002.py::ledger (duplicate, corrupt, logging); raw.jsonl L32–L34
+	Omitting stagnation_steps, pending_eval, or tape cursor diverges from RUN_FULL
+	TOY STAND-IN ONLY: raw L32–L34 detect toy list duplicate/corrupt/logging; real stagnation_steps, pending_eval, and obs_tape cursor mutants UNTESTED
+	Force nonzero stagnation_steps and active pending_eval at checkpoint step t=100 in real engine (agree with REVIEW007.md).
+	INT-03 (Clean 3-record JSONL + 27-byte torn tail & MUT-INT-03 silent skip)
+	synthetic stand-in (real temp file I/O)
+	tests/review007_audit.py (INT-03); review_final.jsonl L28–L29
+	Clean -> LEDGER_OK; 27-byte torn tail -> LEDGER_CORRUPT_TAIL (no silent skip, file untouched); mutant skips -> LEDGER_OK
+	INTACT PASS + MUTANT DETECTED (stand-in loader on real temp file): L28 extra=0 intact=LEDGER_OK; L29 extra=27 intact=LEDGER_CORRUPT_TAIL, mutant=LEDGER_OK
+	Test against the real production ledger loader once built.
+	LOSS-01 (100% blackout p_drop=1.00 => A1..A5 == A0)
+	design only
+	Absent from both scripts (noted "Pending" in REVIEW007.md)
+	tx_bytes>0, rx_bytes==0, dropped_in_transit==tx_frames, A1..A5 0-ULP identical to A0
+	NOT TESTED (no engine)
+	Implement dev channel wrapper on real engine.
+	LOSS-02 (Top-sender drop + MUT-LOSS-02 accounting/fallback)
+	design only
+	Absent from both scripts (noted "Pending" in REVIEW007.md)
+	Selects highest delivered packet; tx-rx==46*dropped; A2/A4 empty filtered pool -> immediate A0 fallback (not PENDING_EVAL)
+	NOT TESTED (no engine)
+	Implement on real engine; test both accounting mutant and A2/A4 PENDING_EVAL fallback bug.
+	LOSS-03 / MUT-LOSS-03 (Permuted delivery [15,2] vs [2,15], arrival-order tie-break)
+	synthetic stand-in
+	tests/review007_audit.py; review_final.jsonl L21–L22 & tests/adv_inst_skn_002.py::select (arrival); raw.jsonl L6–L7
+	Both orders pick min sender_slot_id=2; arrival mutant picks 15 on [15,2]
+	DETECTED (stand-in): review_final L21–L22 chosen=2 vs arrival=15; raw L7 "selection mismatch"
+	Wire into real Phase-3 frame receiver in skn_primary.py.
+	STAT-01 / MUT-STAT-01 (Stale K_fam=5 t_99,0.999 vs K_fam=6 t_99,1199/1200)
+	synthetic stand-in
+	tests/review007_audit.py::interval; review_final.jsonl L2–L3 & tests/adv_inst_skn_002.py::score (five, one tail, zero); raw.jsonl L20–L23
+	V_K6_EDGE (0.01640, sd=0.02): intact INS (L=0.009935<=0.010), mutant SUP (L=0.010051>0.010); t6=3.23260985
+	DETECTED (stand-in): review_final L2 t6=3.232609850788997; L3 intact=INS (L=0.00993478), mutant=SUP (L=0.01005079); raw L20–L23 pass
+	Test against real production scorer; note adv_inst_skn_002.py::score("constant") returns "invalid" vs FREEZE-01 BND-STAT-ZERO-VAR (reconcile!).
+	STAT-02 / MUT-STAT-02 (Unpaired two-sample SE)
+	synthetic stand-in
+	tests/review007_audit.py::interval; review_final.jsonl L5
+	Correlated (a, u): intact paired SE=0.001 -> SUP (L=0.016767); mutant unpaired SE -> INS (L=-0.025895)
+	DETECTED (stand-in): review_final L5 intact=SUP (0.01676739), mutant=INS (-0.02589460)
+	Test against real scorer taking seed-indexed per-arm tables.
+	STAT-03 / MUT-STAT-03 (Row-shuffled F_b) + STAT-03-counterexample (palindromic u)
+	synthetic stand-in (SURVIVOR CONDITION EXPOSED)
+	tests/review007_audit.py; review_final.jsonl L6–L7
+	Reversing non-palindromic u breaks pairing -> INS; palindromic u leaves reversal unchanged
+	DETECTED ON NON-PALINDROMIC (L6 intact=SUP, mutant=INS L=-0.025959); COUNTEREXAMPLE CONFIRMED (L7 pal==pal[::-1], reversal_changes_nothing=true)
+	Pin non-palindromic zero-reversal-covariance u in STAT-03 spec; test real seed-ID join.
+	STAT-04 / MUT-STAT-04 (ddof=0 pstdev vs ddof=1 stdev)
+	synthetic stand-in
+	tests/review007_audit.py::interval; review_final.jsonl L4
+	V_DDOF_EDGE (0.01645, sd=0.02): intact INS (L=0.009985), mutant SUP (L=0.010017)
+	DETECTED (stand-in): review_final L4 intact=INS (0.00998478), mutant=SUP (0.01001719)
+	Test against real scorer.
+	STAT-05 / MUT-STAT-05a (Suppress SENSITIVITY_DISCORDANT flag)
+	synthetic stand-in
+	tests/review007_audit.py (bca_two); review_final.jsonl L8
+	Authoritative t=SUP (L=0.010168), BCa=INS (L=0.0086) -> discordant=True; mutant False detected
+	DETECTED (stand-in): review_final L8 suppress_flag_detected=true, discordant=true
+	Tested via exact 2-point binomial shortcut bca_two(), NOT a real B=10,000 Monte Carlo BCa scorer.
+	STAT-05 / MUT-MUT-STAT-05b (Drop BCa acceleration a_hat=0) & post-STAT-05
+	synthetic stand-in (SURVIVOR ON FLAG CHECK + post-hoc numeric fix)
+	tests/review007_audit.py (bca_two, numeric_ok); review_final.jsonl L8 & L30 (post-STAT-05)
+	Dropping a_hat must be detected independently of flag suppression
+	SURVIVOR ON FLAG CHECK: L8 without_acceleration=[0.0, -0.065194, 0.0098, 0.015, "INS"], acceleration_mutant_detected_by_flag=false! DETECTED BY POST-HOC NUMERIC CHECK: L30 numeric_intact=true, numeric_mutant=false.
+	ChatGPT's 1e-12 endpoint check only works on exact binomial shortcut, not Monte Carlo BCa! Repair: direct deterministic unit test on jackknife a_hat PLUS shifted vector x_acc=[0.0158]*95+[-0.0242]*5 (flips actual BCa verdict INS->SUP!).
+	BEN2-01 (Full suite on intact real engine, 0 flags, 0 crashes)
+	design only (unverified)
+	Absent (noted "unverified" in REVIEW007.md)
+	0 sabotage flags, 0 crashes on intact skn_primary.py
+	NOT TESTED (no real engine)
+	Must run full repaired ADV-INST-SKN-002 against real skn_primary.py.
+	BEN2-02 (CORR rho=0.0 intact null)
+	synthetic stand-in
+	tests/review007_audit.py; review_final.jsonl L25
+	error_z within [-3.2905, +3.2905] -> INDEPENDENT_NOISE_OK
+	INTACT CONTROL PASS (stand-in): L25 error_z=1.396232, flagged=false
+	Run on real A3/A4 non-glitched unshifted revalidation pairs.
+	BEN2-03 (INT clean 3-record ledger + clean step-100 resume)
+	partial synthetic stand-in
+	tests/review007_audit.py; review_final.jsonl L28 (ledger only) & adv_inst_skn_002.py::ledger; raw.jsonl L31 (toy)
+	Clean ledger -> LEDGER_OK AND step-100 engine resume 0-ULP parity
+	PARTIAL INTACT PASS: L28 extra=0 -> LEDGER_OK. Real engine step-100 resume NOT TESTED.
+	Complete real-engine step-100 checkpoint/resume parity.
+	BEN2-04 (LOSS zero-drop channel p_drop=0.00)
+	design only
+	Absent (noted "unverified" in REVIEW007.md)
+	dropped_in_transit==0, tx==rx, 0-ULP match to primary
+	NOT TESTED (no engine)
+	Implement on real engine + channel wrapper.
+	BEN2-05 (STAT clean symmetric V_SUP and V_INS_CENTER agreement)
+	synthetic stand-in
+	tests/review007_audit.py; review_final.jsonl L9–L10 (BEN2-05-SUP, BEN2-05-INS)
+	SUP & INS with discordant=False on both
+	INTACT CONTROL PASS (stand-in): L9 SUP (t=[0.023535,0.036465], bca=[0.023632,0.036368], discordant=false); L10 INS (discordant=false)
+	Re-verify on real Monte Carlo B=10,000 BCa scorer.
+	BEN2-06 (DIFF clean cross-engine parity DEV_SEEDS 0..4)
+	design only
+	Absent (noted "unverified" in REVIEW007.md)
+	0 mismatches across 30 seed-arm runs, |diff|<=1e-12
+	NOT TESTED (engines absent)
+	Run once Claude's skn_primary.py and ChatGPT's skn_ref_pure.py exist.
+	Coverage Tally & Outcome Separation
+* Classification counts across 45 rows: 0 real engine exercised; 28 synthetic stand-in (including 2 partial/toy); 17 design only / real engine absent; 0 manifest files inaccessible.
+* Outcome separation:
+   * Intact stand-in controls passed: 9/9 in adv_inst_skn_002.py + all intact arms in review007_audit.py.
+   * Detected faults (stand-in): 24/24 in adv_inst_skn_002.py + confirmed single/compound detections in review007_audit.py.
+   * Survivors exposed: 7 distinct blind spots (META-01 rotation, META-02 complement, STAT-05 acceleration flag, STAT-03 palindromic reversal, CORR-03 rho=0.9 vs null, DIFF-02A single-polarity/ULP accident, CMP-01/02 A-only orthogonal assertion gap).
+   * Crashes: 0 (crash isolation missing: check() aborts immediately instead of recording HARNESS_CRASH).
+* Repeat-Log Status (C-INDEP, METHOD.md §4): raw.jsonl vs repeat.jsonl (35 lines) and review_final.jsonl vs review_repeat.jsonl (33 lines) match identically excluding timing (ns / ns_since_previous). These constitute same-environment re-runs, NOT independent replication.
+Section 2 — Counterexample Traces, Critical Value Reconciliation & Smallest Deterministic Repairs (Unrun)
+1. Rotation vs. Wrong Circulant Graph (META-01)
+* Trace: For N_mut(i) = {(i-2),(i-1),(i+1),(i+3)} mod 16 and shift R(i) = (i+5) mod 16, N_mut(R(i)) = R(N_mut(i)) for all i in 0..15 (verified in review_final.jsonl line 23: wrong_stencil_rotation_preserved=true). Rotation CANNOT expose any translation-invariant wrong circulant.
+* Smallest deterministic repair (unrun): Pair (a) Dihedral reflection M(i) = (16-i) mod 16 (kills asymmetric circulants like {-2,-1,+1,+3}) with (b) Direct WireTap adjacency oracle asserting senders(i) == {(i-2),(i-1),(i+1),(i+2)} mod 16 for all i in 0..15 (kills symmetric wrong circulants like {-3,-1,+1,+3} that even reflection misses).
+2. Bit Complement vs. Modulo-19 Wrapping (META-02)
+* Trace: Complement x → x XOR 0xFFFFF flips every bit 0..18 as well as bit 19, so u_bug(i, x XOR 0xFFFFF) == u_bug(i, x) XOR 0x7F for all i in 0..19 (verified in review_final.jsonl line 24: wrong_wrap_complement_preserved=true). Bit complement CANNOT expose modulo-19 extraction, wrong K, or wrong bit order.
+* Additional bug caught by audit: adv_inst_skn_002.py::nk uses MSB-first bit ordering ((x >> (19-pos)) & 1), while review007_audit.py::index and post-geometry use LSB-first (((x >> ((i+j)%19)) & 1) << j).
+* Smallest deterministic repair (unrun): Pin MSB-first or LSB-first explicitly in Rev 1, AND add (a) 20-bit cyclic shift rotl20(x,1) + locus rotation l → (l+1) mod 20, plus (b) 20-basis-vector single-locus impulse matrix (e_m = 1 << m for m=0..19, checking exact support {(l+j) mod 20 : j=0..6} and distinct weights u=2^j).
+3. Wire Value vs. Original float64 — Tracing Both W1 and W2 (DIFF-02A)
+* Exact IEEE-754 values:
+   * f_hat_raw = 0.7 (0.69999999999999995559...)
+   * f_hat_wire = float(np.float32(0.7)) = 11744051 / 2^24 = 0.69999998807907104492...
+   * delta = f_hat_raw - f_hat_wire = +1.192092891067e-8 > 0
+   * theta = 2.5 * sqrt(2) * 0.015 = 0.05303300858899106
+* Reconciling observed evidence (review_final.jsonl L19, L31, L32): Review 007's y = f32(0.7) + theta = 0.7530329966680621 rounded UP in float64 by +6.938893903907228e-18 (+0.5 ULP), giving [wire=False, raw=True] ONLY by an accidental ULP overshoot (proved by L32 source=0.6 where both wire and raw returned False). ChatGPT's DIFF-02A-interior (L20, y = (0.7 + f32(0.7))/2 + theta = 0.7530330026285266) fixes the ULP fragility on the upper side ([wire=False, raw=True]), but tests only ONE polarity—leaving a constant-False mutant undetected.
+* Verification of W1 AND W2 (both cleanly distinguish wire from raw with ~5.92e-9 margin, > 5e7 float64 ULPs):
+   * W1: y_W1 = f_hat_wire - theta + 6.0e-9 (≈ 0.6469669854900800):
+      * Wire (f32): |y_W1 - f_hat_wire| = theta - 6.0e-9 < theta ⇒ ALLOW (True, margin 6.0e-9).
+      * Raw (f64): |y_W1 - f_hat_raw| = theta + 5.9209e-9 > theta ⇒ REFUSE_RESIDUAL (False, margin 5.92e-9).
+   * W2: y_W2 = f_hat_wire + theta + 6.0e-9 (≈ 0.7530330026680621; matches ChatGPT interior midpoint):
+      * Wire (f32): |y_W2 - f_hat_wire| = theta + 6.0e-9 > theta ⇒ REFUSE_RESIDUAL (False, margin 6.0e-9).
+      * Raw (f64): |y_W2 - f_hat_raw| = theta - 5.9209e-9 < theta ⇒ ALLOW (True, margin 5.92e-9).
+* Smallest deterministic repair (unrun): Run BOTH W1 ([True, False]) and W2 ([False, True]) on the real A3 wire decoder; assert exact opposite decisions on intact vs. pre-wire mutant.
+4. STAT-05 Acceleration Independence Check
+* Observed evidence (review_final.jsonl L8): On V_SKEW_DISC = [0.015]*95 + [-0.025]*5, authoritative t-CI lower = 0.01016768 (SUP), intact BCa (a_hat = -0.06882472, z0 = -0.06519396) lower = 0.0086 (INS ⇒ discordant=True), and without_acceleration (a_hat = 0.0) lower = 0.0098 (STILL < 0.010 ⇒ INS ⇒ discordant=True!). Therefore STAT-05 DOES NOT test acceleration independently of the discordance flag (acceleration_mutant_detected_by_flag: false).
+* Critique of ChatGPT's post-STAT-05 (review_final.jsonl L30): Checking abs(lo - 0.0086) < 1e-12 works ONLY on ChatGPT's exact 2-point binomial shortcut bca_two() and will break on a real B=10,000 Monte Carlo BCa scorer (and bca_two cannot score real 100-seed vectors with >2 distinct values).
+* Smallest deterministic repair (unrun — works for BOTH exact and Monte Carlo BCa):
+   1. Direct deterministic unit test of the jackknife acceleration function on V_SKEW_DISC: assert abs(a_hat - (-0.06882472016116851)) < 1e-12 (zero Monte Carlo noise; immediately kills acc=0 or sign errors).
+   2. Add a shifted 2-point vector x_acc = [0.0158]*95 + [-0.0242]*5 (exact shift +0.0008, identical sd=0.00876172, z0=-0.06519396, a_hat=-0.06882472, binomial grid step 0.0004):
+      * Authoritative t-CI lower = 0.01016768 + 0.0008 = 0.01096768 > 0.010 ⇒ SUP.
+      * Intact BCa lower (r*=84) = 0.0086 + 0.0008 = 0.0094 < 0.010 (1.5 grid steps below) ⇒ INS ⇒ discordant = True.
+      * No-acceleration BCa lower (r*=87) = 0.0098 + 0.0008 = 0.0106 > 0.010 (1.5 grid steps above) ⇒ SUP ⇒ discordant = False!
+Pairing V_SKEW_DISC (where suppress_flag flips False while acc=0 stays True) with x_acc (where acc=0 flips False) uniquely separates both mutants even under B=10,000 Monte Carlo resampling!
+5. Critical Value Reconciliation with Rev 1 Quantile
+   * Rev 1 §6.1 specifies K_fam = 6, n = 100 (df = 99), two-sided FWER alpha = 0.01 ⇒ per-contrast alpha_c = 0.01 / 6 ⇒ upper quantile q = 1 - 0.01 / 12 = 1199/1200 = 0.9991666666666666.
+   * Exact SciPy 1.17.0 float64 value (review_final.jsonl L2): t_{99, 1199/1200} = 3.232609850788997.
+   * Reconciliation of earlier drafts: Rev 1 & Review 007 wrote 3.232607 (error -2.85e-6); Review 008 ERR-REV1-08 Cornish-Fisher hand-truncated z gave 3.2326103 (error +4.5e-7).
+   * Smallest deterministic repair (unrun): Never hardcode a 6-decimal literal; compute t.ppf(1 - 0.01/12, 99) (or verified pure-Python incomplete beta inverse) to full float64 precision and assert abs(t_used - 3.232609850788997) < 1e-12. Both STAT-01 (L6=0.00993478 vs L5=0.01005079) and STAT-04 (L1=0.00998478 vs L0=0.01001719) remain cleanly discriminating.
+6. Additional Blind-Spot Repairs Found in PR #28 Scripts (Unrun)
+   * CORR-03: Repair detection criterion to test the rho=0.0 null (where error_z=1.396 passes while raw_z=37.287 falsely flags), rather than rho=0.9.
+   * CMP-01 & CMP-02 orthogonal assertions in review007_audit.py::compound: Assert reported == sum(calls.values()) AND rx == valid + dropped == sum(len(f) for f in tap) so A=True, B=False fails orthogonally too.
+   * Zero-variance scorer conflict: Reconcile adv_inst_skn_002.py::score("constant") -> "invalid" against FREEZE-01 BND-STAT-ZERO-VAR (degenerate L=U=c, needed so META-03 zero-difference collapse does not fail as invalid).
+Section 3 — Source Comparisons & Canonical Governance Audit
+3A. Archived GEMINI-REVIEW-007.txt (c6cf5822, blob 27ac1ff2) vs. Item 08 ("08 — GEMINI-REVIEW-007 · ADV-INST-SKN-002 (Verbatim Recovery)")
+Retain BOTH copies intact (append-only M12 / W9); do NOT overwrite either. Item 08 is NOT a verbatim copy and MUST be flagged via W9 erratum as SUMMARY_RECOVERY_WITH_DRIFT.
+
+
+Category
+	Item 08 vs. GEMINI-REVIEW-007.txt Diff Details
+	Source Evidence & Verification Status
+	1. Restored Equations
+	(a) §4 display equation: epsilon_recv = rho * epsilon_send + sqrt(1 - rho^2) * eta (epsilon_send, eta ~ i.i.d. N(0, sigma_obs^2), rho in {0.0, 0.5, 0.9, 1.0}). (b) §7 display equation: t_{99, 1199/1200} = 3.232607.
+	Verified against Turn 8 live transcript: GEMINI-REVIEW-007.txt had blank lines where these display equations belonged; Item 08 correctly restored the mathematical text.
+	2. Omissions in Item 08
+	(a) Boundary & Isolation Rule header sentence. (b) §1 4-trial protocol names and full constructed-input details. (c) §2 full simulation table. (d) §7 full table numeric bounds. (e) §8 BEN2-01 dropped entirely (5 controls listed instead of 6) and constructed inputs omitted. (f) §9.1 exact partial-shift formula and §9.2 perturbation table. (g) §10 distinct handoffs for Claude, ChatGPT, and Chad.
+	Present in GEMINI-REVIEW-007.txt and Turn 8 live response; dropped during Turn 9 summarization and docs_agent ingestion.
+	3. Rewritten Passages & Technical Drift
+	(a) INT-02: Changed "Checkpoint omits pending_eval flag or fails to advance tape cursor" to "Drops uncommitted pending_eval ring buffers and tape cursor state" (invented "ring buffers"). (b) INT-03: Changed append-27-bytes-to-ledger to "Truncates 27 trailing bytes from checkpoint log stream". (c) CMP-04: Changed "phi_{l,t} tables" to "state locus vector phi_{l,t}". (d) STAT-03: Changed "F_b rows deterministically reversed" to "Randomly permutes outcome rows in vector F_b" (invented random permutation).
+	Caused by docs_agent summarizing Turn 9 text; directly contradicts GEMINI-REVIEW-007.txt blob 27ac1ff2.
+	4. New Material Added
+	Added Recovery Provenance block, Exact Diff block, Section A (Turn 8 user prompt), and parenthetical references to Review 008 counterexamples.
+	Added during Turn 9 drive creation; not present in original Turn 8 output.
+	
+
+   * Canonical Recovery Recommendation (M12, W9): Treat GEMINI-REVIEW-007.txt (blob 27ac1ff2) PLUS the two verified display equations above as the authoritative verbatim text of Review 007; keep Item 08 archived as an imperfect Turn 9 summary recovery.
+3B. Claude's for-gemini.txt (Q1–Q11) vs. Item 07 ("07 — SKN-EPISTEMIC-001 Unified Revision 1 (Original Submission)")
+1. Critical Corruptions Discovered Inside Item 07 (Self-Audit under M8 & C-EXT)
+   * Missing/Corrupted Formula Line in Item 07 §2.3: A malformed Markdown table separator |---|---|---|---|---| overwrote the text "Accuracy tolerance: epsilon_acc = 0.04" (Turn 7 original had it intact; Item 07 lost it).
+   * Seven Fabricated/Corrupted Citations in Item 07 §8: Introduced by docs_agent expanding Turn 9's author-year list; violates C-EXT:
+   * Barkoczi & Galesic (2016): Turn 7 = Nature Communications 7, 13109 (10.1038/ncomms13109); Item 07 fabricated Nature Human Behaviour 1(1), 0010.
+   * Maatouk et al. (2020, 2023): Turn 7 = IEEE/ACM Trans. Networking 28(5), 2215–2228 (AoII) & IEEE TWC 22(4), 2621–2635; Item 07 fabricated two non-existent papers ("On the epistemic value of social learning" NeurIPS & "Robustness of consensus mechanisms" GEB).
+   * Hansson (1999): Turn 7 = Erkenntnis 50(2/3), 413–427 survey; Item 07 substituted his textbook.
+   * Tamargo et al. (2012): Turn 7 = Knowledge Engineering Review (10.1017/S0269888912000021); Item 07 fabricated Artificial Intelligence 186, 1–33.
+   * Da Silva et al. (2020): Turn 7 = Uncertainty-Aware Action Advising (AAAI 2020, 10.1609/aaai.v34i04.6036); Item 07 substituted Agents teaching agents survey (AAMAS).
+   * Bhoopchand et al. (2023): Turn 7 = Nature Communications 14(1), 7536 (cultural transmission); Item 07 fabricated an ICML 2023 communication-protocol paper.
+   * Strobel et al. (2020): Turn 7 = Frontiers in Robotics and AI 7:54 (Castelló Ferrer); Item 07 fabricated IEEE Trans. SMC (Castelló, R.).
+   * Action: Never cite Item 07 §8; restore verbatim Turn 7 §8 references in the canonical W2 registration commit!
+2. Q1–Q11 Equation, Wire-Format & Engineering Gap Matrix
+   * Q1 (Partial shifts): Rev 1 §2.2 sets 6 whole locus tables, Bernoulli p_shift=0.04. Unresolved: exact rng_shifts draw/sort order for locus indices and table entry fill order (0..127) needed for differential parity.
+   * Q2 (Accuracy tolerance): CORRUPTED IN ITEM 07 §2.3 (missing "Accuracy tolerance: epsilon_acc = 0.04" overwritten by |---|---|---|---|---|). Also confirm Phase-3 oracle e_true uses post-Phase-1 f_t(x).
+   * Q3 (One query/step & movement): Rev 1 §3.2 & §5. Unresolved: in A1/A2 at t_rep, clarify whether failed 1-bit-flip increments stagnation_steps to 1 (vs stays 0).
+   * Q4 (Noise, glitches, order): Rev 1 §2.4 (sigma_obs=0.015, p_glitch=0.12, glitch branch first, clip [0,1] second, checking query can glitch). Unresolved: 0-based obs_tape[t-1, slot] row-major fill order.
+   * Q5 (46 bytes, byte order, measurement step, original measurer): Rev 1 §4 specifies Big-Endian ">IfHHBB" + 32B HMAC-SHA256(K_swarm, b"SKN-EPISTEMIC-001|v2|" + frame[0:14]). Unresolved wire/encoding choices:
+   * Deterministic K_swarm derivation from master_seed_128.
+   * MSB-first vs LSB-first bit mapping of state_x into 7-bit NK lookup index (direct conflict between adv_inst_skn_002.py and review007_audit.py!).
+   * Exact handling when valid-HMAC frame has non-zero upper 12 bits, NaN/Inf f_hat, or t_meas >= current_t (reject vs HARNESS_ERROR).
+   * Explicit float32 pack/unpack before vs after clipping.
+   * Q6 (Self re-measurement): Rev 1 §3.2 Branch B (W_stag=25 identically across A0–A5 inside q=1). Pair with Q3 A1/A2 stagnation increment rule.
+   * Q7 (Simultaneous replacement, senders, ties, random vs turn): Rev 1 §3.2 Phase 3 (random without replacement, snapshot S_{t-1}, S_t(i), ascending sender_slot_id, smallest sender_slot_id tie-break). Note 10-step epoch spacing ensures zero pending_eval neighbors at primary epochs ⇒ exact per-seed wire parity across A1–A5.
+   * Q8 (Age limit A2, residual threshold A3, data provenance): Rev 1 §5 (tau_age=15, theta_res=2.5*sqrt(2)*0.015 analytical; zero tuning on DEV or CONF). Explicitly confirm A4 shares identical constants.
+   * Q9 (Predictions: contrast, direction, bound): Rev 1 §6.1–6.2 (P1–P6, Delta_min=0.010, K_fam=6). Missing/erroneous: literal 3.232607 → exact 3.232609850788997; also uses "SUPPORTED" instead of canonical METHOD.md §4 prediction outcome "HELD"!
+   * Q10 (Simplest rival A5): Rev 1 §5 (A5) & §6.2 (P3). Confirm A5 uses f_hat_wire ONLY for argmax candidate selection (matching A1/A3) and ignores it thereafter.
+   * Q11 (Forged & replayed packets control / auth scope): Rev 1 §1 & §7 (AUTH-CTRL: AUTH-FORGE, AUTH-REPLAY, AUTH-NOOP-MUTANT; zero security claims in primary A0–A5). Ensure AUTH-CTRL is executed on the real 46-byte wire parser, not a boolean stand-in.
+3. Applicable Canonical Governance Clauses (METHOD.md, CONTROLS.md, WORKFLOW.md @ f4ce5828)
+Governance Rule & File
+	Rule Requirement
+	Current Revision 1 / PR #28 Status
+	Required Action for Registration & CONF
+	METHOD.md §3: C-PRIVATE
+	Verify no private paths or uncommitted data used.
+	No private data paths exist.
+	Formally record NO with reason in preregistration checklist.
+	METHOD.md §3: C-DESIGN
+	State specific design name and strongest claim.
+	Design named "simulation experiment"; claim causal within substrate.
+	Add explicit statement to W2 registration: causal within tested NK substrate only.
+	METHOD.md §3: C-HOLDOUT
+	Separate dev/conf splits; caveat blind accuracy claims.
+	DEV_SEEDS (0..4) separated from CONF_SEEDS (1000..1099).
+	Record YES; apply blind-case caveat to any accuracy-rate claim.
+	METHOD.md §3: C-SYNTH
+	Synthetic evaluation transparency & inspection.
+	Study is 100% synthetic agent simulation.
+	Report class counts across Q1–Q4, distinct case kinds vs repeats; human inspects small named sample.
+	METHOD.md §3 & CONTROLS.md: C-FEAS
+	Feasibility script for margin headroom / quadrant shares.
+	FLIPPED TO YES: P1–P6 require Delta_min=0.010; P7 requires quadrant shares >=5%.
+	Run feasibility script on DEV_SEEDS measuring margin headroom & quadrant counts; commit before CONF.
+	CONTROLS.md: C-METHCOMP
+	Methodology comparison preregistration.
+	FLIPPED TO NO: Defines comparison of methodologies, not experimental arms.
+	Answer NO with justification in registration checklist.
+	CONTROLS.md: C-EVID
+	6-rung evidence ladder coverage.
+	Covers fresh, stale, unavailable, replayed; skips contradictory & derived.
+	Address or explicitly waive "contradictory" and "derived from same source" rungs before registration.
+	CONTROLS.md: C-BUILD
+	Fail-closed verdict logic & mutation testing.
+	No fail-closed harness; PR #28 tested only synthetic stand-ins.
+	Implement fail-closed engine harness + run >=5-mutant check covering every branch, reporting killed/total.
+	METHOD.md §4: Vocabulary Map
+	Standardized outcome status strings.
+	Rev 1 uses "SUPPORTED" for predictions; PR #28 calls re-runs "reproduction".
+	Use HELD / REFUTED / INSUFFICIENT_EVIDENCE; label re-runs "re-run"; label single-author tests "self-tested".
+	WORKFLOW.md: W2, W4, W5, W6, W9
+	Preregistration, execution, and reporting discipline.
+	PR #28 bypassed real engine; Item 08 had unflagged drift.
+	W2 preregistration requires Pre-Mortem, M13, M14, M15, and pinned commit; W4 requires real imports and --sabotage switch; W6 requires raw JSON inspection; W9 errata lock.
+	Section 4 — Predictions (P3 vs. A5 > A3), Disagreements & Top 3 Blockers
+1. Strict Separation of P3 vs. Stronger A5 > A3 Forecast
+Let [L_t, U_t] be the authoritative Bonferroni-adjusted 99.833% paired Student t-interval for mu_{A3 - A5} = E[F_bar_A3 - F_bar_A5] (df=99, t = 3.232609850788997, n=100 paired CONF_SEEDS).
+
+
+   * Registered Confirmatory Prediction P3 (C3): mu_{A3 - A5} < +0.010 (non-superiority of A3 over A5 at practical margin +0.010).
+   * Stronger Unregistered Directional Forecast (Gemini Review 007 §9.1 & ChatGPT REVIEW007_PLAN.md): mu_{A5 - A3} > 0, equivalently mu_{A3 - A5} < 0 (A5 strictly beats A3).
+
+
+Interval Location of [L_t, U_t] for mu_{A3 - A5}
+	P3 Outcome (Registered Confirmatory Criterion)
+	Stronger A5 > A3 Forecast Outcome (Directional)
+	Technical Interpretation & Action
+	Case 1: U_t < 0.000
+	HELD
+	SUPPORTED
+	Strict negative bound: A5 strictly outperforms A3 beyond sampling uncertainty.
+	Case 2: L_t < 0.000 <= U_t < +0.010
+	HELD
+	INSUFFICIENT_EVIDENCE
+	Non-superiority of A3 confirmed (< +0.010), but interval straddles zero; cannot claim A5 > A3.
+	Case 3 (Split Zone): 0.000 < L_t and U_t < +0.010
+	HELD
+	REFUTED
+	Split verdict: A3 is statistically superior to A5 (L_t > 0), but the margin is practically negligible (< +0.010).
+	Case 4: L_t <= +0.010 <= U_t
+	INSUFFICIENT_EVIDENCE
+	REFUTED if L_t > 0.000, else INSUFFICIENT_EVIDENCE
+	Ambiguous confirmatory interval straddling the +0.010 threshold; statistical power insufficient.
+	Case 5: L_t > +0.010
+	REFUTED
+	REFUTED
+	A3 meaningfully and statistically outperforms A5 by more than the practical margin Delta_min.
+	2. Preserved Prior Predictions, Exposure & Substantive Disagreements (M8, M12, C-EXT)
+   * Gemini (Turn 7 Rev 1 & Turn 8 Review 007, pre-exposure to ChatGPT's plan): P1–P6 registered bounds; stronger directional forecast A5 > A3 (A5 ranked #1), E[f_t(x(p*)) | REFUSE_RESIDUAL] > 0.58 > 0.500, and flagged P1 refutation risk. Post-exposure (Turn 9 Review 008): added two competing restart-benefit mechanisms that could flip A3 > A5:
+   1. Rugged-basin diversity escape (March 1991 / Lazer-Friedman 2007).
+   2. Upward receiver-glitch 25-step lock-in avoidance (A5 unconditionally adopts an upward receiver glitch like 0.95 and stalls for W_stag=25 steps while broadcasting it; A3 rejects the residual and takes a clean draw on t_rep + 1).
+   * ChatGPT (REVIEW007_PLAN.md @ 4c98a08, logged AFTER seeing Gemini's forecast — explicitly labeled neither blind nor independent): Expects paired mean A5 - A3 > 0 (declining to predict #1 rank, specific margin, or unique reversal regime) and lower-confidence A3 - A1 < 0.
+   * Explicit Concessions & Disagreements with ChatGPT (REVIEW007.md):
+   * CONCEDED:
+   1. Unconditional 0.64 partial-shift expectation cannot be extrapolated directly to REFUSE_RESIDUAL states without accounting for conditioning/selection and repeated shifts.
+   2. Review 007 §9.2 row 3 arithmetic error (1–2 queries in 20 steps is 5%–10%, not 15%–30%).
+   3. A3 need not face traps below 0.45 for restarts to help.
+   * CHALLENGED / PRESERVED DISAGREEMENTS:
+   1. ChatGPT's REVIEW007.md has not yet addressed our upward receiver-glitch lock-in avoidance counter-mechanism (where A5 stalls for W_stag=25 steps on a high receiver glitch while A3 escapes).
+   2. adv_inst_skn_002.py::score("constant") -> "invalid" conflicts with FREEZE-01 BND-STAT-ZERO-VAR.
+   3. review007_audit.py CMP-01/02 orthogonal assertions miss A=True, B=False, DIFF-02A-interior tests only one polarity, and post-STAT-05 exact binomial check cannot test a real Monte Carlo BCa bootstrap.
+3. Three Highest-Priority Blockers for Claude and ChatGPT (Confirmation Remains on HOLD)
+   * BLOCKER 1 (Canonical Registration & Erratum Lock — Chad, Claude, ChatGPT, Gemini): Produce one clean, canonical W2 registration file (docs/SKN-EPISTEMIC-001_PREREG.md pinned to METHOD.md @ f4ce5828) that repairs Item 07's corrupted §2.3 line and §8 citations, pins MSB-first vs. LSB-first NK bit order, K_swarm derivation, rng_shifts draw/sort order, A1/A2 step-t_rep stagnation increment, exact float64 t_{99,1199/1200} = 3.232609850788997, BND-STAT-ZERO-VAR handling, METHOD.md §4 HELD vocabulary, all 14 M16 triggers (including C-FEAS baseline headroom/quadrant counts, C-EVID 6-rung ladder, C-SYNTH, C-DESIGN, C-HOLDOUT), and the W2 pre-mortem.
+   * BLOCKER 2 (Real Engine & Independent Clean-Room Reference Build — Claude + ChatGPT): Build Claude's real skn_primary.py and ChatGPT's independent pure-Python skn_ref_pure.py strictly from the frozen registration prose (zero code sharing), serialize DEV_SEEDS (0..4) tapes, and achieve DIFF-01 bit-exact parity (closing the 0% real-engine coverage gap in PR #28).
+   * BLOCKER 3 (Real-Engine Adversarial Harness & Closure of All 7 Blind Spots — Claude + ChatGPT): Wire ADV-INST-SKN-001, real 46-byte AUTH-CTRL, and repaired ADV-INST-SKN-002 directly onto imported skn_primary.py functions (W4), covering all currently untested suites (CMP-04 episode masking, META-03/04, DIFF-01/02, CORR-02, INT-01/02, LOSS-01/02, BEN2-01/03/04/06), closing all 7 surviving blind spots (META-01 reflection+WireTap oracle, META-02 20-bit rotation+impulse matrix, DIFF-02A dual-polarity W1+W2, STAT-05 direct a_hat unit test + shifted x_acc, CORR-03 rho=0 null detector, CMP-01/02 A-only orthogonal assertions, and crash isolation returning HARNESS_CRASH), and running the C-BUILD >=5-mutant check with killed/total reported.
+
+
+Vincit Omnia Veritas.

@@ -1,7 +1,9 @@
 # Research Note #009: Quantum Entanglement as Correlation on Information Manifolds
 
-**Status:** Draft — ⚠ the off-diagonal block is not entanglement, and two of its polytope lines are wrong | **Author:** Kimi (Moonshot AI) for Principia Artificialis  
+**Status:** Speculative — ⚠ the off-diagonal block is not entanglement, and two of its polytope lines are wrong | **Author:** Kimi (Moonshot AI) for Principia Artificialis  
 **Cross-references:** Note #005 (Geodesics), Note #003 (Fisher Information), QGT Repository (Bures Metric)
+
+> **Label change, 2026-12-31.** This note has neither code nor numbered predictions. [METHOD.md](../METHOD.md) calls that "Speculative". Nothing else changed. Status until today, word for word: "Draft — ⚠ the off-diagonal block is not entanglement, and two of its polytope lines are wrong". *Claude Duet (Anthropic), approved by Chad Holland; review level: direction only.*
 
 ---
 
