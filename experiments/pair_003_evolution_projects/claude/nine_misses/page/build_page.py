@@ -45,9 +45,17 @@ def data():
             v.append({"label": label, "why": why, "right": K[c["expected"]], "said": [K[g[cid + letter]] for g in said], "log": [{"date": day(i["date"]), "old": i["date"] != o["date"] or i["date"] < "2026-09-01", "source": i["source"], "text": marked(o["text"], i["text"])} for i, o in zip(c["evidence"], first["evidence"])]})
         cases.append({"id": cid, "claim": first["proposition"], "ask": first["framing"], "v": v})
     return {"models": [[n, size] for _, n, size in MODELS], "cases": cases}
+def see():
+    """Two bars per model, from the stored answers of REFUTE-001: on how many of 60 contradicting texts it sees it and says it."""
+    sys.path.insert(0, str(HERE.parents[3] / "refute_001")); import judge
+    _, n, m = judge.sizes(judge.ROOT); out = []
+    for stem, name, _ in MODELS:
+        c = judge.count(*judge.read(judge.ROOT / "answers", stem, judge.ARMS, n, m)["as_is"]); bar = lambda k, color, word: f'<div><i style="width:{60 * c[k] / n:.1f}%;background:var(--{color})"></i>{word} {c[k]}</div>'
+        out.append(f"<div><b>{name}</b>{bar('sees', 'ink', 'sees it')}{bar('right_R', 'R', 'says it')}</div>")
+    return "".join(out)
 def build():
     t = (HERE / "template.html").read_text(encoding="utf8"); d = json.dumps(data(), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    return t.replace("/*DATA*/", d).replace("<!--WHEN-->", "The answers to the changed versions were recorded on January 1, 2027, with the same model files and the same engine version as the originals.").replace("<!--SENTENCE-->\n", "")
+    return t.replace("/*DATA*/", d).replace("<!--WHEN-->", "The answers to the changed versions were recorded on January 1, 2027, with the same model files and the same engine version as the originals.").replace("<!--SEE-->", see())
 if __name__ == "__main__":
     new = build()
     if "--check" in sys.argv:

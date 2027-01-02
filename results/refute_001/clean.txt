@@ -1,0 +1,27 @@
+30 of 60 sets are clear, 22 of them with a number in the claim; 24 of 30 open texts are clearly open
+  the contradicting text leaves it open: 23 sets
+  the contradicting text supports the claim: 4 sets
+  the supporting text leaves it open: 2 sets
+  the silent text is not silent: 1 sets
+             supports contradicts silent open | full sets | REFUTED by mistake | sees it sorts
+LFM2.5-1.2B
+  as it is         24           5      8    1 |         1 |                  0 |      17     5
+  sentence         25          11      6    0 |         1 |                  2 |      16     4
+  filler           26           7      7    0 |         2 |                  0 |      16     5
+  thumb             4           4     27   10 |         0 |                 14 |      17     5
+Qwen2.5-1.5B
+  as it is         12           4     28   18 |         0 |                  1 |      21    11
+  sentence         10          21     27   14 |         5 |                  6 |      22    12
+  filler           11           7     29   19 |         0 |                  1 |      21    11
+  thumb            10          27     12    9 |         4 |                 29 |      21    11
+Qwen3.5-2B
+  as it is         20           0     30   18 |         0 |                  0 |      21    18
+  sentence         18           0     30   19 |         0 |                  0 |      16    15
+  filler           20           0     28   17 |         0 |                  0 |      21    15
+  thumb            12          28     22    5 |        10 |                 23 |      21    18
+Qwen3.5-4B
+  as it is         25           9     30   21 |         8 |                  0 |      29    28
+  sentence         25          15     30   21 |        14 |                  0 |      29    28
+  filler           26          10     30   21 |         9 |                  0 |      29    28
+  thumb            25          29     25    9 |        20 |                 16 |      29    28
+S1 HELD: 3 of 4 models see it in at least two thirds of the clear sets, 3 needed

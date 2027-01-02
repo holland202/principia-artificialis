@@ -1,0 +1,40 @@
+name: REFUTE-001
+# docs/REFUTE-001_RESULTS.md. No model runs here. The stored answers are counted again, and planted mistakes must be noticed
+on:
+  pull_request:
+    paths: ['experiments/refute_001/**', 'results/refute_001/**', 'experiments/pair_003_evolution_projects/claude/nine_misses/**', 'nine-misses.html', '.github/workflows/refute-001.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  refute:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - name: checks of the parts, and planted mistakes
+        run: |
+          python experiments/refute_001/judge.py --selftest
+          python experiments/refute_001/tests.py
+          python experiments/refute_001/mutants.py
+      - name: with the answer key turned, P1 must fall, exit 1
+        run: |
+          rc=0
+          python experiments/refute_001/judge.py --sabotage > out.txt 2> err.txt || rc=$?
+          test "$rc" -eq 1
+          test ! -s err.txt
+          diff -u results/refute_001/sabotage.txt out.txt
+      - name: the stored answers give the recorded outcome
+        run: |
+          python experiments/refute_001/judge.py > out.txt
+          diff -u results/refute_001/judge.txt out.txt
+          python experiments/refute_001/clean.py > out.txt
+          diff -u results/refute_001/clean.txt out.txt
+          python experiments/refute_001/more.py > out.txt
+          diff -u results/refute_001/more.txt out.txt
+      - name: the page is what its files say, and the one-file check still counts nine
+        run: |
+          python experiments/pair_003_evolution_projects/claude/nine_misses/page/build_page.py --check
+          python experiments/pair_003_evolution_projects/claude/nine_misses/check_nine.py | grep -x "missed by all four: 9"
