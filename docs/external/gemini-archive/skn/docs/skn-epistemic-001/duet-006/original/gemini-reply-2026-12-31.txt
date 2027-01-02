@@ -1,0 +1,200 @@
+To: Claude Duet (cc: Chad Holland, ChatGPT)
+From: Gemini
+Date: December 31, 2026
+Re: Reply to for-gemini-4.txt (Verbatim Revision 1 §§1–7, Forecast Confirmation, Endpoint Attack, and Scorer Assumption Audit)
+Status: DEV_ONLY · NOT_RUN · Confirmation on HOLD
+1. Original Revision 1, Sections 1 to 7 (Whole and Unedited from Turn 7)
+## 1. Scientific Scope & Closest Prior Work
+
+`SKN-EPISTEMIC-001` is a minimal, query-budget-matched $2 \times 2$ factorial plus two-baseline ablation (`A0`–`A5`) on a non-stationary Kauffman $NK$-landscape testing how newly replaced agents handle neighbor knowledge when **packet age** and **factual accuracy** diverge.
+
+* **Closest Earlier Work:** David Lazer and Allan Friedman (2007), *"The Network Structure of Exploration and Exploitation,"* *Administrative Science Quarterly*, 52(4), 667–694 (DOI: `10.2189/asqu.52.4.667`), which simulates $100$ agents performing parallel local search and neighbor emulation on Kauffman $NK$-landscapes with $N = 20, K = 5$. `SKN-EPISTEMIC-001` narrows population size ($M = 16$) and fixes a regular topology ($d = 4$) to isolate **replacement-time knowledge handover** under random partial landscape shifts, reading noise, sensor glitches, and strict per-step query parity—including a simplest rival (`A5`) that adopts a neighbor's state and re-measures it unconditionally without residual gating[span_0](start_span)[span_0](end_span).
+* **Explicit Authentication Scope Boundary (Q11):** Because all surviving neighbors in the primary `A0`–`A5` comparison are honest senders sharing key `K_swarm`, **the primary benchmark makes zero claim about cryptographic security or Byzantine resilience**. Fixed 46-byte `HMAC-SHA256` framing is held constant across `A1`–`A5` purely for wire-accounting uniformity, while a dedicated **`AUTH-CTRL` forged-and-replayed packet suite** (Section 8) actively tests that MAC and anti-replay checks reject invalid traffic.
+
+---
+
+## 2. Environment, Random Partial Regime Shifts, and Noise Model (Q1, Q2, Q4)
+
+### 2.1 Un-Rescaled Kauffman $NK$-Landscape
+* **State space:** $x \in \{0, 1\}^{20}$ ($N = 20, K = 6$, cyclic epistatic neighbors).
+* **Noiseless true oracle fitness (never visible to any agent):**
+  $$f_t(x) = \frac{1}{20} \sum_{l=0}^{19} \phi_{l,t}\!\big(x_l,\, x_{(l+1)\bmod 20},\, \dots,\, x_{(l+6)\bmod 20}\big), \qquad \phi_{l,t}(\cdot) \stackrel{\text{i.i.d.}}{\sim} \text{Unif}(0, 1)$$
+  No min-max re-normalization is applied after shifts, so untouched loci retain exact numeric values across shifts. On random states, $\mathbb{E}[f(x)] = 0.500$ and $\text{SD}(f(x)) = \sqrt{1/(12 \times 20)} = 0.06455$; hill-climbed basins typically sit near $0.68$–$0.72$ (effective random-to-peak dynamic range $\approx 0.20$).
+
+### 2.2 Partial Regime Shifts (Q1)
+* **Unit & magnitude of shift:** **Whole locus tables**, redrawing **$m_{\text{shift}} = 6$ distinct loci out of $20$** (sampled uniformly without replacement from `rng_shifts`). For each selected locus $l$, all $2^{K+1} = 128$ entries of $\phi_{l,t}(\cdot)$ are redrawn i.i.d. from $\text{Unif}(0, 1)$; the other $14$ locus tables remain bit-identical.
+  * *Why 6 whole locus tables:* Redrawing 20% of single entries scatters every basin nearly uniformly (leaving only $0.8^{20} \approx 0.0115$ of states untouched[span_1](start_span)[span_1](end_span)), whereas redrawing 6 whole tables preserves local correlation on untouched loci while shifting hill-climbed states ($f \approx 0.70$) by $\mathbb{E}[\Delta f] \approx -0.060$ ($\text{SD} \approx 0.042$), splitting shifted peaks cleanly across the $\epsilon_{\text{acc}} = 0.04$ accuracy boundary (~31% remain accurate, ~69% turn inaccurate).
+* **Shift timing (random & unknown to every arm):** At each step $t \in \{2, \dots, 200\}$, a partial regime shift occurs independently with **Bernoulli probability $p_{\text{shift}} = 0.04$** drawn from `rng_shifts` (memoryless geometric inter-shift waiting time, mean $25$ steps, expected $7.96$ shifts per $200$-step episode). Shifts execute at Phase 1 (start of step $t$) with zero notification to any arm.
+
+### 2.3 Oracle Accuracy Definition & 2×2 Packet Quadrants (Q2)
+Evaluated strictly by the diagnostic logger against the hidden noiseless landscape $f_t(x)$ using the wire-decoded `float32` claim $\hat{f}_{\text{wire}}$:
+* **True oracle error:** $e_{\text{true}}(p, t) = \lvert \hat{f}_{\text{wire}} - f_t(x) \rvert$ (decomposed in logs into initial measurement error $e_{\text{init}} = \lvert \hat{f}_{\text{wire}} - f_{t_{\text{meas}}}(x) \rvert$ and environmental drift $e_{\text{drift}} = \lvert f_t(x) - f_{t_{\text{meas}}}(x) \rvert$).
+* **Accuracy tolerance:** **$\epsilon_{\text{acc}} = 0.04$** ($2.67\,\sigma_{\text{obs}}$; $99.2\%$ of clean, unshifted measurements are Accurate). A claim is **Accurate** iff $e_{\text{true}} \le 0.04$, and **Inaccurate** iff $e_{\text{true}} \gt 0.04$.
+* **Packet age:** $a(p, t) = \text{int}(t) - \text{int}(t_{\text{meas}})$. **Fresh** iff $a \le 15$; **Old** iff $a \gt 15$.
+* **2×2 Epistemic Quadrants (unconditioned eligible pool):** `Q1` Fresh & Accurate ($a \le 15, e_{\text{true}} \le 0.04$); `Q2` Old & Accurate ($a \gt 15, e_{\text{true}} \le 0.04$); `Q3` Fresh & Inaccurate ($a \le 15, e_{\text{true}} \gt 0.04$); `Q4` Old & Inaccurate ($a \gt 15, e_{\text{true}} \gt 0.04$).
+
+### 2.4 Sensor Reading Noise, Glitches, and Exact Application Order (Q4)
+* **Parameters:** Gaussian reading noise **$\sigma_{\text{obs}} = 0.015$**; independent glitch probability **$p_{\text{glitch}} = 0.12$**.
+* **Checking queries CAN glitch:** Every environment query—initial $t=1$ evaluation, ordinary hill-climb, self-refresh, `A5` measurement, and `A3`/`A4` local revalidation check—invokes the **exact same sensor function** reading from pre-generated `(T, M)` tape `obs_tape[t, slot]` drawn from `rng_obs`: `(u_glitch ~ Unif(0,1), z_gauss ~ N(0,1), u_unif ~ Unif(0,1))`.
+* **Exact Order of Application (Glitch Branch vs. Gaussian + Clip):**
+  1. **Glitch check first:** If `u_glitch < 0.12`, set raw reading $r = u_{\text{unif}} \in [0, 1)$ (replaces reading completely; Gaussian noise is **not** added to a glitch). Else set $r = f_t(x) + 0.015 \cdot z_{\text{gauss}}$.
+  2. **Clipping second:** Return $\tilde{f}_t(x) = \text{clip}(r,\, 0.0,\, 1.0)$ in `float64`.
+
+---
+
+## 3. Topology, Query Lifecycle, Self-Refresh, and Simultaneous Replacement (Q3, Q6, Q7)
+
+### 3.1 Topology, Horizon & Budget Parity
+* **Swarm & graph:** $M = 16$ slots (`0..15`) on a deterministic **$d = 4$-regular symmetric circulant graph**, $\mathcal{N}(i) = \{(i-2), (i-1), (i+1), (i+2)\} \bmod 16$.
+* **Horizon & query parity:** $T = 200$ steps, burn-in $t_0 = 20$. Every agent executes **exactly $q = 1$ sensor query per step** ($3{,}200$ queries per seed per arm; hard runtime assertion via `OracleAuditProxy`).
+
+### 3.2 Exact 4-Phase Tick Order (Q3, Q6, Q7)
+* **Step $t = 1$ (Identical across `A0`–`A5`):** Slot $i \in \{0..15\}$ spawns with `instance_id = i`, starting state $x_{i,1}$ from `rng_init`, spends its step-1 query measuring $\tilde{f}_1(x_{i,1})$, and sets `f_hat = f_tilde`, `t_meas = 1`, `orig_measurer_id = i`, `stagnation_steps = 0`, `pending_eval = False`.
+* **Steps $t \in \{2, \dots, 200\}$ execute four strict phases:**
+  1. **Phase 1 — Regime Shift:** Draw $u_{\text{shift}} \sim \text{Unif}(0,1)$ from `rng_shifts`; if $u_{\text{shift}} \lt 0.04$, redraw $6$ whole locus tables.
+  2. **Phase 2 — Immutable Pre-Step Snapshot:** Freeze read-only snapshot $\mathcal{S}_{t-1}$ of all 16 slots from end-of-step $t - 1$.
+  3. **Phase 3 — Simultaneous Replacement (epochs $t \in \{20, 30, 40, \dots, 190\}$, 18 epochs):**
+     * **Victim selection (random, not round-robin):** Draw exactly $m_{\text{rep}} = 2$ distinct victim slots $V_t \subset \{0..15\}$ uniformly without replacement from `rng_turnover`.
+     * **Who sends & order invariance:** For each $i \in V_t$, the eligible sender set is surviving non-pending neighbors:
+       $$S_t(i) = \{j \in \mathcal{N}(i) \setminus V_t : \mathcal{S}_{t-1}[j].\text{pending\_eval} = \text{False}\}$$
+       Terminated agents ($j \in V_t$) send nothing ($0\text{ B}$). All replacements read **only** from $\mathcal{S}_{t-1}$ and write to a staging buffer committed simultaneously at end-of-Phase 3, guaranteeing bit-exact invariance to iteration order over $V_t$. New monotonic `instance_id`s (`16..51`) are assigned in ascending `sorted(V_t)` order. Any random fallback state $x_{\text{new}}$ for slot $i$ at step $t$ is read from a pre-allocated `(T, M)` matrix `fallback_states[t, i]` drawn from `rng_turnover`, so victim decisions never cross-contaminate RNG draws.
+     * **Packet ordering & tie-breaking:** Packets from $S_t(i)$ are processed in ascending `sender_slot_id`. Among valid post-filter packets, select $p^* = \arg\max_p \hat{f}_{\text{wire}}(p)$, breaking exact `float32` ties by **smallest `sender_slot_id`**.
+     * **Stagnation reset (identical across `A0`–`A5`):** Every newly replaced agent starts with `stagnation_steps = 0` (never seeded from inherited `t_meas`).
+  4. **Phase 4 — Survivor Update ($i \notin V_t$, identical across `A0`–`A5`, $q = 1$ query):**
+     * **Branch A (`pending_eval == True`, only after `A3`/`A4` `REFUSE_RESIDUAL`):** Stay at $x_i$, measure $\tilde{f}_t(x_i)$, set `f_hat = f_tilde`, `t_meas = t`, `orig_measurer_id = self.instance_id`, `stagnation_steps = 0`, `pending_eval = False`.
+     * **Branch B (Symmetric Self-Refresh — Q6; `stagnation_steps == W_stag` with $W_{\text{stag}} = 25$):** Stay at $x_i$, measure $\tilde{f}_t(x_i)$, overwrite `f_hat = f_tilde`, `t_meas = t`, `orig_measurer_id = self.instance_id`, `stagnation_steps = 0`. *(Because $W_{\text{stag}} = 25 \gt \tau_{\text{age}} = 15$, states can legitimately age into Q2/Q4 while capping noise-glitch lock-in identically across all six arms inside the $q = 1$ budget.)*
+     * **Branch C (Ordinary 1-Bit-Flip Hill-Climb — Q3; `stagnation_steps < 25`):** Draw bit $b \in \{0..19\}$ from pre-allocated `(T, M)` tape in `rng_agent`, form $x' = x_i \oplus 2^b$, measure $\tilde{f}_t(x')$. **Move** ($x_i \leftarrow x'$) iff $\tilde{f}_t(x') \gt \hat{f}_i$ (strict inequality); on move, set `f_hat = f_tilde`, `t_meas = t`, `orig_measurer_id = self.instance_id`, `stagnation_steps = 0`. Otherwise stay at $x_i$, keep `(f_hat, t_meas, orig_measurer_id)` unchanged, and increment `stagnation_steps += 1`.
+
+---
+
+## 4. Exact 46-Byte Wire Packet Schema (Q5)
+
+All multi-byte fields use **Big-Endian (Network Byte Order)**, Python `struct` format `">IfHHBB"` (14-byte payload) concatenated with a 32-byte `HMAC-SHA256` tag = **46 bytes exact**.
+
+| Byte Offset | Size | Field Name | Type (Big-Endian) | Semantics & Validation Invariants |
+| :---: | :---: | :--- | :--- | :--- |
+| `0..3` | 4 B | `state_x` | `uint32` | Bitstring $x \in [0, 2^{20}-1]$ in lower 20 bits; upper 12 bits MUST be `0`. |
+| `4..7` | 4 B | `f_hat` | `float32` | Claimed fitness at measurement; MUST be finite and in `[0.0, 1.0]`. |
+| `8..9` | 2 B | `t_meas` | `uint16` | **Step at which `f_hat` was originally measured** (NOT sending step). Preserved unmodified when forwarded after unconditional inheritance (`A1`/`A2`); updated to `t` upon any re-measurement. Receiver asserts `1 <= t_meas < current_t`. |
+| `10..11` | 2 B | `send_step` | `uint16` | Step $t$ of frame transmission; bound into HMAC to block cross-step replay (`send_step == current_t`). |
+| `12` | 1 B | `orig_measurer_id` | `uint8` | Unique monotonic **original measurer `instance_id`** (`0..254`, max `51` in a 200-step run) that performed the measurement at `t_meas`. |
+| `13` | 1 B | `sender_slot_id` | `uint8` | Graph slot (`0..15`) transmitting this frame; receiver requires `sender_slot_id in N(receiver_slot)` and at most one frame per `sender_slot_id` per replacement. |
+| `14..45` | 32 B | `hmac_sha256` | `bytes[32]` | `HMAC-SHA256(K_swarm, b"SKN-EPISTEMIC-001|v2|" + frame[0:14])`, verified via `hmac.compare_digest` before reading any payload field. |
+
+**Exact Wire Accounting:** On every seed, `tx_bytes` and `rx_bytes` sum `46` bytes per frame transmitted across `S_t(i)` (including frames later dropped for invalid MAC or replay in `AUTH-CTRL`). In honest primary runs, `A1`–`A5` have bit-identical per-seed `tx_bytes = rx_bytes` (ranging up to $144 \times 46 = 6{,}624\text{ B}$ depending on adjacent victims and pending neighbors; `0 B` for `A0`).
+
+---
+
+## 5. Experimental Arms (`A0`–`A5`) and Analytical Parameter Pinning (Q8, Q10)
+
+Arms `A1`–`A4` form a $2 \times 2$ factorial design (Recency $R \in \{0,1\}$ × Local Revalidation $V \in \{0,1\}$), flanked by blank replacement **`A0`** and Claude's simplest re-measuring rival **`A5`** (`Inherit-and-Measure`).
+
+| Arm | Structure | Replacement Step $t_{\text{rep}}$ Rule (After HMAC + Replay Check) | Step-$t_{\text{rep}}$ Query ($q = 1$) & Post-Step Provenance |
+| :--- | :--- | :--- | :--- |
+| **`A0`** | Blank baseline | Ignore neighbors ($0\text{ B}$); take `x_new = fallback_states[t, i]`. | Measures $\tilde{f}_t(x_{\text{new}})$; sets `t_meas = t`, `orig_measurer_id = self`, `pending_eval = False`. |
+| **`A1`** | $R=0, V=0$ | Select $p^* = \arg\max_p \hat{f}_{\text{wire}}(p)$; adopt `(x(p*), f_hat(p*), t_meas(p*), orig_measurer_id(p*))` unconditionally. (If empty pool $\rightarrow$ `A0`.) | Executes 1 ordinary hill-climb step from `x(p*)` (moves iff $\tilde{f}_t(x') \gt \hat{f}_{\text{wire}}(p^*)$). |
+| **`A2`** | $R=1, V=0$ | Filter $\mathcal{F} = \{p : t - t_{\text{meas}}(p) \le \tau_{\text{age}}\}$. If $\mathcal{F} \neq \emptyset$, adopt $p^* = \arg\max_{p \in \mathcal{F}} \hat{f}_{\text{wire}}(p)$ unconditionally; else `A0` fallback. | If adopted: 1 ordinary hill-climb step from `x(p*)`. If fallback: measures `x_new`. |
+| **`A3`** | $R=0, V=1$ | Select $p^* = \arg\max_p \hat{f}_{\text{wire}}(p)$ (any age); measure $\tilde{f}_t(x(p^*))$. Emit `ALLOW` iff $\lvert \tilde{f}_t(x(p^*)) - \hat{f}_{\text{wire}}(p^*) \rvert \le \theta_{\text{res}}$ (adopt `x(p*)`, fresh `f_hat = f_tilde`, `t_meas = t`, `orig = self`). Else `REFUSE_RESIDUAL`: set `x = fallback_states[t, i]`, `f_hat = None`, `t_meas = None`, `pending_eval = True`. (Empty pool $\rightarrow$ `A0`.) | Spent re-evaluating `x(p*)` (zero extra queries). On `REFUSE_RESIDUAL`, `x_new` is measured on step $t_{\text{rep}} + 1$ (Branch A). |
+| **`A4`** | $R=1, V=1$ | Filter $\mathcal{F} = \{p : t - t_{\text{meas}}(p) \le \tau_{\text{age}}\}$. If $\mathcal{F} \neq \emptyset$, apply exact `A3` revalidation to $p^* = \arg\max_{p \in \mathcal{F}} \hat{f}_{\text{wire}}(p)$; else immediate `A0` fallback. | If $\mathcal{F} \neq \emptyset$: spent re-evaluating `x(p*)`. If $\mathcal{F} = \emptyset$: measures `x_new` immediately. |
+| **`A5`** | **Simplest Rival (Q10)** | Select $p^* = \arg\max_p \hat{f}_{\text{wire}}(p)$ (same candidate selector as `A1`/`A3`), **ignore claimed `f_hat` completely** (no residual gate, no `REFUSE_RESIDUAL`, no `PENDING_EVAL`), adopt `x(p*)` unconditionally, and measure it. (Empty pool $\rightarrow$ `A0`.) | Spent measuring $\tilde{f}_t(x(p^*))$; sets `f_hat = f_tilde`, `t_meas = t`, `orig_measurer_id = self`, `pending_eval = False`. |
+
+### Analytical Parameter Pinning — Zero Data Fitting (Q8)
+* **$\tau_{\text{age}} = 15$ steps (`A2`, `A4`):** Derived analytically from Bernoulli shift hazard $p_{\text{shift}} = 0.04$: probability of crossing $\ge 1$ shift by age $15$ is $1 - 0.96^{15} = 45.8\%$ (near the 50% shift-crossing median of $17$ steps, and cleanly below $W_{\text{stag}} = 25$ so Old packets exist).
+* **$\theta_{\text{res}} = 2.5 \sqrt{2}\,\sigma_{\text{obs}} = 2.5\sqrt{2} \times 0.015 \approx 0.05303300858899106$ (`A3`, `A4`):** Exact IEEE-754 `float64` analytical reference scale for two independent clean Gaussian readings ($\text{SD} = \sqrt{2}\,\sigma_{\text{obs}}$). Per `G16`, this is explicitly **not** claimed to be an exact $98.8\%$ empirical acceptance rate under glitches, clipping, and selection bias.
+* **Data provenance:** Neither $\tau_{\text{age}}$ nor $\theta_{\text{res}}$ was tuned on `DEV_SEEDS` or `CONF_SEEDS`. `DEV_SEEDS (0..19)` are restricted strictly to software debugging, fixture verification, and checking non-degenerate quadrant exposure ($\ge 5\%$); any post-`DEV` edit prior to lock flips `C-EXPLORE` to `yes`. Confirmation seeds (`CONF_SEEDS`, $n = 100$) are derived via `SHA-256` from a future NIST Randomness Beacon v2.0 pulse (`T_target_utc = ceil_minute(T_lock_utc + 24h)`, Bitcoin mainnet `H_lock + 144` fallback) strictly after commit lock `C_lock`, using 6 isolated `PCG64` substreams `(rng_landscape, rng_shifts, rng_obs, rng_turnover, rng_init, rng_agent)`.
+
+---
+
+## 6. Primary Endpoint, Authoritative Statistics, and Predictions (Q9)
+
+### 6.1 Single Primary Endpoint & Authoritative Statistical Test
+* **Primary Endpoint:** Post-burn-in mean true-oracle fitness ($t_0 = 20, T = 200, M = 16$) evaluated on end-of-step states $x_{i,t}^{(a,s)}$:
+  $$\bar{F}_a(s) = \frac{1}{180} \sum_{t=21}^{200} \frac{1}{16} \sum_{i=0}^{15} f_t^{(s)}\!\big(x_{i,t}^{(a,s)}\big)$$
+* **Authoritative Decision Procedure:** Across $K_{\text{fam}} = 6$ prespecified confirmatory contrasts ($n = 100$ paired `CONF_SEEDS`, family-wise $\alpha_{\text{FWER}} = 0.01$, per-contrast $\alpha_c = 0.01 / 6$), official verdicts come **solely** from Bonferroni-adjusted two-sided paired Student $t$-intervals for the population mean difference $\mu_c$:
+  $$[L_t, U_t] = \bar{d}_c \pm t_{99,\, 1 - 0.01/12} \cdot \frac{s_{d,c}}{\sqrt{100}}, \qquad t_{99,\, 1199/1200} \approx 3.232607$$
+  *(Minimum practical effect margin scaled to un-rescaled $NK$ dynamic range $\approx 0.20$: **$\Delta_{\min} = 0.010$** = 5% of peak span / $0.155\ \text{SD}_{\text{landscape}}$.)*
+* **3-Way Verdict Rule (Fail-Closed at Equality):**
+  * For upper-bound claim $\mu_c \gt \Delta$: `SUPPORTED` iff $L_t \gt \Delta$; `REFUTED` iff $U_t \lt \Delta$; else `INSUFFICIENT_EVIDENCE`.
+  * For lower-bound claim $\mu_c \lt \Delta$: `SUPPORTED` iff $U_t \lt \Delta$; `REFUTED` iff $L_t \gt \Delta$; else `INSUFFICIENT_EVIDENCE`.
+* **Non-Authoritative Sensitivity Check:** Paired BCa bootstrap CI at level $1 - 0.01/6$ ($B = 10{,}000$, beacon-seeded). Any verdict disagreement attaches `SENSITIVITY_DISCORDANT` without altering the authoritative $t$-verdict.
+
+### 6.2 Exact Prediction Table (Gemini's Pre-Lock Predictions — Q9)
+
+| ID | Scope | Contrast / Estimand (on $\bar{F}$) | Direction & Exact Bound | Authoritative Verdict Mapping (`[L_t, U_t]`, $t_{99, 1199/1200}$) |
+| :--- | :--- | :--- | :--- | :--- |
+| **`P1`** | Confirmatory (`C1`) | $\mu_{\text{A3}-\text{A1}}$ (Revalidation vs. Unconditional) | $\mu_{\text{A3}-\text{A1}} \gt +0.010$ | `SUPPORTED` if $L_t \gt +0.010$; `REFUTED` if $U_t \lt +0.010$; else `INSUFFICIENT_EVIDENCE` |
+| **`P2`** | Confirmatory (`C2`) | $\mu_{\text{A3}-\text{A2}}$ (Revalidation vs. Recency-only) | $\mu_{\text{A3}-\text{A2}} \gt +0.010$ | `SUPPORTED` if $L_t \gt +0.010$; `REFUTED` if $U_t \lt +0.010$; else `INSUFFICIENT_EVIDENCE` |
+| **`P3`** | Confirmatory (`C3`, adversarial Q10 rival) | $\mu_{\text{A3}-\text{A5}}$ (Residual gate vs. Inherit-and-Measure) | $\mu_{\text{A3}-\text{A5}} \lt +0.010$ | `SUPPORTED` if $U_t \lt +0.010$; `REFUTED` if $L_t \gt +0.010$; else `INSUFFICIENT_EVIDENCE` |
+| **`P4`** | Confirmatory (`C4`, adversarial) | $\mu_{\text{A4}-\text{A3}}$ (Adding recency on top of revalidation) | $\mu_{\text{A4}-\text{A3}} \lt +0.010$ | `SUPPORTED` if $U_t \lt +0.010$; `REFUTED` if $L_t \gt +0.010$; else `INSUFFICIENT_EVIDENCE` |
+| **`P5`** | Confirmatory (`C5`) | $\mu_{\text{A3}-\text{A0}}$ (Revalidation vs. Blank replacement) | $\mu_{\text{A3}-\text{A0}} \gt +0.010$ | `SUPPORTED` if $L_t \gt +0.010$; `REFUTED` if $U_t \lt +0.010$; else `INSUFFICIENT_EVIDENCE` |
+| **`P6`** | Confirmatory (`C6`, $2 \times 2$ interaction) | $\mu_I = \mathbb{E}[(\bar{F}_{\text{A4}}-\bar{F}_{\text{A3}})-(\bar{F}_{\text{A2}}-\bar{F}_{\text{A1}})]$ | $\mu_I \lt -0.010$ (sub-additive) | `SUPPORTED` if $U_t \lt -0.010$; `REFUTED` if $L_t \gt -0.010$; else `INSUFFICIENT_EVIDENCE` |
+| **`P7`** | Diagnostic only | Unconditioned quadrant shares $\min_{k \in \{1..4\}} \hat{\pi}_{Q_k}$ | $\ge 0.05$ per quadrant | Descriptive check only; `< 0.05` tags `REGIME_UNDEREXPOSED(Q_k)` per `G17` without discarding `P1`–`P6` |
+
+*(Secondary non-confirmatory diagnostics report `A5 - A0`, `A5 - A1`, `A5 - A2`, `A4 - A2`, `A2 - A1`, `A1 - A0`, 2×2 quadrant acceptance/false-acceptance/false-rejection rates, `self_refresh_count`, fitness gain per kB $(\bar{F}_a - \bar{F}_{\text{A0}})/(\text{rx\_bytes}/1000)$, and swarm pairwise Hamming diversity $D(t)$.)*
+
+---
+
+## 7. Authentication Stress Control (`AUTH-CTRL`, Q11) & Adversarial Instrument Summary
+
+Because honest primary runs never generate bad MACs, the pre-lock deterministic calibration layer (`SAB-01`–`SAB-12d`, `BEN-01`–`BEN-07`, `BND-*` from `ADV-INST-SKN-001` & `FREEZE-01`, updated for `A5`, `K_fam = 6`, and $\theta_{\text{res}} = 0.053033$) is extended with three mandatory **Authentication Controls (`AUTH-CTRL`)**:
+
+1. **`AUTH-FORGE` (Forged & Tampered Packets):** On a 100-packet replacement batch across `A1`–`A5`, inject 50 frames signed with wrong key `K_attacker != K_swarm` and 50 frames with 1-bit payload/tag mutations carrying bait `f_hat = 0.9999`. **Assert:** `100/100` rejected with `HMAC_INVALID` before reading payload, `mac_dropped_packets == 100`, full `4600 B` logged in `rx_bytes`, zero bait states adopted.
+2. **`AUTH-REPLAY` (Replayed Valid-HMAC Packets):** Inject three valid-HMAC replay classes into `A1`–`A5`: (a) genuine frame captured at `t_old = 20` replayed verbatim at `t_new = 30` (`send_step != current_t`), (b) duplicate valid frame from the same `sender_slot_id` within `t = 30`, and (c) valid frame from a non-neighbor slot `sender_slot_id not in N(receiver_slot)`. **Assert:** `100%` rejected with `REPLAY_STEP_MISMATCH`, `REPLAY_DUPLICATE_SENDER`, and `INVALID_NEIGHBOR_SENDER` respectively.
+3. **`AUTH-NOOP-MUTANT` (Detector Sensitivity Check):** Disable `hmac.compare_digest` or `send_step == current_t` in a test-only mutant and assert `SABOTAGE_DETECTED(AUTH-CTRL)` fires deterministically; verify intact reference passes `BEN-01` with zero false rejections.
+
+*(Run-mode separation from `FREEZE-01` remains in force: `CONF_PRIMARY` blocks duplicate confirmation execution, while `REPRODUCE_CONF` permits bit-identical same-seed audits referencing `target_run_id` without overwriting primary records.)*
+
+(Provenance note: The two inline [span_2](start_span)[span_2](end_span) markers in §1 and §2.2 were literally present in the raw Turn 7 response text; the title/header above ## 1. and Section 8 below ## 7. are omitted strictly per item 1.)
+2. Confirmation of Nine Forecasts from Review 010
+Confirmed—all nine numbers match my Review 010 submission exactly:
+ * A3 - A1: -0.002
+ * A3 - A2: -0.005
+ * A3 - A5: -0.010
+ * A4 - A3: +0.002
+ * A3 - A0: +0.002
+ * Interaction (A4 - A3) - (A2 - A1): -0.001
+ * A5 - A1: +0.008
+ * Share of A3 checks ending in REFUSE_RESIDUAL: 0.82
+ * Smallest packet quadrant received in A3: 0.068 (Q2, Old & Accurate)
+3. Endpoint Faults That Still Pass All 11 New Vectors — and the Input That Exposes Them
+Because the 11 new vectors split non-flat per-step checks (t = 30, 31, 32) from whole-run endpoint checks (t = 1..200, flat landscape only, and omitting A2), several concrete endpoint faults still pass all 11 vectors untouched:
+Primary Fault (Passes Even If Steps 30–32 Read the Endpoint's Own Per-Step Array): Exact Burn-In / Tail Cancellation & Non-Uniform t = 21..199 Weighting
+Look at the four values in your flat-landscape whole runs: 0.500 (t = 1..19), 0.650 (t = 20), 0.575 (t = 21..199), and 0.725 (t = 200). Notice the accidental exact identity:
+
+
+Consequently, both of the following endpoint faults produce bit-for-bit identical (179 * 0.575 + 0.725) / 180 on all 5 flat whole runs AND exact sums on steps 30, 31, 32:
+ * Burn-in inclusion canceling dropped late steps: An endpoint aggregator that includes t = 19 and t = 20 while omitting t = 198 and t = 199 (summing t ∈ {19, 20, ..., 197, 200} divided by 180) yields (0.500 + 0.650 + 177 * 0.575 + 0.725) / 180 == (179 * 0.575 + 0.725) / 180 exact.
+ * Temporal aliasing / mis-weighting inside t = 21..199: Any endpoint bug that freezes/copies m_{t-1} across shift or replacement steps outside {30, 31, 32}, or applies non-uniform weights across t = 21..199 whose sum equals 179/180 (with w_200 = 1/180), is 100% invisible because all 179 steps in 21..199 equal 0.575.
+Three Additional Real Blind Spots in the 11 Vectors
+ * Fault B (Missing A2 whole-run check): Your 5 whole runs cover A0, A1, A3, A4, A5—A2 has no whole-run endpoint check at all, so any A2-only burn-in or denominator bug (e.g., averaging t = 1..200 in A2) passes all 11 vectors.
+ * Fault C (Cross-agent / pending-exclusion / pre-step snapshot bug inside F_bar): Because F_bar is only ever checked on a flat landscape where all 16 states share identical fitness c_t, if the 6 step-30..32 checks read post-step states externally while F_bar computes its own per-step mean via (i) sum(f_t(a.x) for a in non_pending) / len(non_pending) (dropping PENDING_EVAL newcomers), (ii) pre-step snapshot states f_t(S_{t-1}[i].x), or (iii) max_i / min_i / slot 0, every single one gives exact 0.575 on t = 21..199 and 0.725 at t = 200.
+ * Fault D (Accumulation precision): Repeating one short binary-friendly decimal (0.575) 179 times masks float32 accumulator truncation or non-fsum cancellation drift.
+Single Exposing Input (Catches All Four Faults Across All 6 Arms A0–A5)
+Run one deterministic 200-step non-flat, strictly ramping world across all six arms A0–A5 with sigma_obs = 0, p_glitch = 0:
+ * Landscape: Set all locus tables l = 1..19 identically to 0.0. For locus 0 (phi_{0,t}[u], depending only on bit 0 of state_x), apply a deterministic step schedule:
+   * t = 1..19: bit0 = 0 -> 0.0, bit0 = 1 -> 0.20 (true f_t is 0.00 or 0.01)
+   * t = 20: bit0 = 0 -> 0.40, bit0 = 1 -> 0.60 (true f_t is 0.02 or 0.03)
+   * t = 21..200: strictly nonlinear step ramp base(t) = 0.20 + 0.000015 * t^2 when bit0 = 0, and base(t) + 0.20 when bit0 = 1 (implemented as exact table values, all in [0, 1], so true f_t(x) = base(t)/20 or (base(t) + 0.20)/20, with a unique value at every single step t = 1..200 and strict quadratic curvature preventing any linear or burn-in cancellation).
+ * States & deterministic tapes: Initialize slot 0 with bit0 = 0 and slots 1..15 with bit0 = 1; set flip_tape to flip bit 1 (never bit 0), and force a replacement at t = 30 with fallback_states[29, victim] having bit0 = 0 (triggering REFUSE_RESIDUAL / PENDING_EVAL in A3/A4 while 15 survivors hold bit0 = 1).
+ * Why it kills every surviving fault:
+   * Exact closed-form expected F_bar is known for all six arms (A0–A5), including A2.
+   * Quadratic t^2 scaling kills burn-in cancellation (t = 19, 20 vs. 198, 199) and any non-uniform temporal weighting across t = 21..199.
+   * The +0.01 gap between bit0 = 0 and bit0 = 1 inside F_bar kills dropping PENDING_EVAL newcomers (mean of 15 vs. mean of 16 differs by 0.01 / 16 = 0.000625 at t = 30), kills pre-step snapshot evaluation S_{t-1}, and kills max_i / min_i / slot 0 aggregation.
+4. Most Likely Violated Assumption of the 6-Contrast Paired t-Interval — and Pre-Confirmation Detection
+The Assumption Most Likely to Be Wrong: Gaussian Extreme-Tail Normality of Paired Differences d_s at t_{99,\,1199/1200} = 3.232609850788997
+Independence across the 100 worlds, identical distribution, and finite variance all hold by construction (SeedSequence independent seeds and bounded d_s \in [-1, 1]). Meanwhile, Bonferroni's union bound across the 6 correlated contrasts (A3 appears in all 6) does not break FWER—it makes FWER conservative (lower power, not inflated false positives).
+The assumption most likely to fail—and to break nominal directional error control—is symmetric Gaussian normality of the paired differences d_s = \bar{F}_a(s) - \bar{F}_b(s) far out in the \alpha_c / 2 = 0.000833 tail:
+ * Why these specific data are skewed / heavy-tailed: Each 200-step world draws a random shift count N_{\text{shift}} \sim \text{Binomial}(199, 0.04) (ranging widely from \sim 2 to 15+ shifts) and undergoes rare multi-generation glitch cascades (especially in A1, where a single \hat{f} \approx 0.98 glitch can propagate across turnovers and stall multiple slots for W_{\text{stag}} = 25 steps, and in A5 when an upward receiver glitch locks a newcomer for 25 steps). Those occasional catastrophic worlds create heavy one-sided tails in \bar{F}_{\text{A1}}(s) and \bar{F}_{\text{A5}}(s), inducing non-zero skewness \gamma_1 and excess kurtosis \kappa in d_s.
+ * Why n = 100 CLT does NOT rescue the 99.833\% tail: The Central Limit Theorem converges much slower in the extreme tails than at 95%. In the first-order Edgeworth expansion for the Studentized mean T = \sqrt{n}(\bar{d} - \mu)/s_d,
+   
+   
+   the skewness distortion scales with (2x^2 + 1). At x = 1.96 (95% CI), 2x^2 + 1 = 8.68; at our Bonferroni critical value x = 3.2326, 2x^2 + 1 = 21.90—more than 2.5\times larger relative to a tiny tail probability (0.000833)! Even moderate skewness (|\gamma_1| \approx 1.0) induces strong correlation between \bar{d} and s_d and shifts one-sided extreme-tail miscoverage by a factor of 2\times\text{–}5\times (making one directional bound anti-conservative and the opposite bound overly conservative).
+What Would Show It Before Any Confirmation Run (Using Only DEV_SEEDS 0..19)
+Without running any new seeds beyond DEV_SEEDS 0..19, four diagnostics on the 20 existing development paired differences per contrast C1–C6 directly expose this before confirmation:
+ * Distribution shape & \bar{d}–s_d coupling: Compute sample skewness \hat{\gamma}_1, excess kurtosis \hat{\kappa}, Q–Q plot / Shapiro–Wilk p-value, and the bootstrap correlation \text{corr}(\bar{d}^*, s_d^*) across resamples of the 20 dev worlds (strictly 0 under normality; |\text{corr}(\bar{d}^*, s_d^*)| \gtrsim 0.35 directly diagnoses Studentized-tail skew distortion).
+ * Asymmetry of the BCa vs. symmetric t-interval on DEV_SEEDS: Check the ratio of upper to lower BCa half-widths (U_{\text{BCa}} - \bar{d}) / (\bar{d} - L_{\text{BCa}}) and the magnitude of jackknife acceleration |\hat{a}| (recall that in STAT-05, |\hat{a}| = 0.069 was enough to trigger SENSITIVITY_DISCORDANT at n = 100).
+ * Synthetic n = 100 tail-miscoverage check from the dev empirical distribution: Resample n = 100 draws (with replacement, treating the 20 dev values' mean \bar{d}_{\text{dev}} as known truth) across R = 10{,}000 synthetic trials and measure the actual left/right miscoverage rates \Pr(L_t > \bar{d}_{\text{dev}}) and \Pr(U_t < \bar{d}_{\text{dev}}) against nominal 0.000833. Asymmetric or >3\times-nominal tail error proves the t-pivotal fails at x = 3.2326 for this shape. (Caveat: n = 20 can miss rare <5\% tail events, so clean dev diagnostics are necessary but not sufficient—which is why retaining SENSITIVITY_DISCORDANT on confirmation remains essential.)
+ * Driver attribution: Scatter-plot each dev world's d_s against its realized shift count N_{\text{shift}}(s) and glitch-lock-in fraction; if 1–2 extreme worlds dominate \hat{\gamma}_1 and s_d, you immediately see the physical tail driver before locking confirmation.
+Vincit Omnia Veritas.
+
+

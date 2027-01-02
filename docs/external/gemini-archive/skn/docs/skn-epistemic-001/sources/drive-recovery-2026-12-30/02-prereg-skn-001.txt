@@ -1,0 +1,168 @@
+02 — PREREG-SKN-001 (Original Submission)
+Verbatim Recovered Record of Turn 2 (Separated Prompt and Response)
+
+Provenance Attribute
+Audit Record Details
+Primary Source
+Recovered from Turn 2 of the Gemini conversation on 30 December 2026.
+Review Turn Sequence
+Note: This turn had no "GEMINI-REVIEW-002" label in the user prompt; Turn 3 jumped directly to GEMINI-REVIEW-003 (which cited ChatGPT's review of this submission).
+Preservation Policy
+All original parameters, formulas, and defects subsequently flagged in GEMINI-REVIEW-003 (e.g., AC1_POS sharing assumption, 236-bit packet vs. 256-bit cap, Watts-Strogatz regularity claim, Wilcoxon vs. mean estimand, floor(0.15*16)=2 rounding, HMAC vs. Ed25519 conflation) are preserved strictly unaltered.
+SECTION A — ORIGINAL USER PROMPT (TURN 2)
+"Draft a complete SWAY 2 preregistration protocol for Experiment 1 and Experiment 2, including exact null hypotheses, baseline definitions, anti-vacuity controls, and held-out seed rules."
+SECTION B — ORIGINAL GEMINI RESPONSE (TURN 2 — VERBATIM RECOVERY)
+SWAY 2 PREREGISTRATION PROTOCOL: PREREG-SKN-001
+Target Repository Path: holland202/principia-artificialis/research_notes/note0XX_skn_selective_sharing_and_replacement_prereg.md (cross-referenced from holland202/skn-v1-)
+Status: Speculative / PROPOSED — NOT RUN
+Date: December 30, 2026 (inferred from conversation date; header omitted explicit date)
+Method: METHOD.md at commit [PIN_EXACT_COMMIT_SHA_BEFORE_LOCK]
+1. Epistemic Status
+Unexecuted preregistration protocol (NOT_RUN).
+2. Shared Experimental Substrate & Strict Budget Normalization
+Environment
+Non-stationary NK-landscape, N = 20 bits, K in {0, 4, 6, 8} cyclic neighbors, min-max normalized onto f_t(x) in [0, 1].
+Observation noise: f_tilde_t(x) = clip(f_t(x) + epsilon, 0, 1), epsilon ~ N(0, sigma_obs^2), sigma_obs = 0.05 (0 in AC1_POS).
+Horizon T = 250, burn-in t_0 = 25.
+Shifts:
+Static (delta = 0).
+Gradual Shift: every 25 steps resample delta = 0.15 of entries.
+Abrupt Shift: at t = 100 resample delta = 0.75 of entries.
+Topology & Budget
+M = 16 agents.
+Fixed d = 4 regular Watts-Strogatz small-world graph (rewiring probability p = 0.25, connected) [original error preserved].
+Query budget: q = 1 query/agent/step (4,000 total queries across all agents over T = 250).
+Bandwidth cap: B_max = 256 bits/agent/round.
+Packet schema: state_x (20b) + f_hat (32b) + t_obs (16b) + uncertainty_u (32b) + sender_id (8b) + auth_tag (128b truncated HMAC-SHA256 / Ed25519 stand-in) = 236 bits [original 236-bit vs. 256-bit multi-packet conflict preserved].
+3. Experiment 1: Selective Sharing vs. Simple Statistical Baselines
+Experimental Arms
+B0_SOLO: Independent parallel hill climbing without communication. Evaluated under B0_MEAN and B0_BEST.
+B1_COPY_BEST: Broadcast highest empirical fitness f_hat observed locally; recipients unconditionally copy neighbor candidate if reported f_hat exceeds current local best.
+B2_TEMPORAL_CONFORMITY: Receives broadcasts from s = 3 neighbors. Weight observation from neighbor j via:S_j(t) = f_hat_j * exp(-lambda * (t - t_j)), with lambda = ln(2)/15.
+T1_SKN_SELECTIVE: Evaluates candidate x_j using geometric gating and uncertainty-penalized temporal thresholding:D_geo(x_i, x_j) in [tau_min, tau_max] and f_hat_j * exp(-lambda_T * (t - t_j)) - z * u_j > f_hat_i + gamma.(Exact functional form and hyperparameter grid deferred to DEV_SEEDS).
+Primary Endpoints
+Mean offline fitness across agents:F_bar = (1 / (T - t_0)) * sum_{t = t_0 + 1}^{T} (1 / M) * sum_{i = 1}^{M} f_t(x_{i,t})
+Information-per-bit efficiency:IPB = (F_bar_arm - F_bar_B0_MEAN) / (total_bits_tx / 10^3)
+Structural diversity:D(t) = (2 / (M * (M - 1))) * sum_{i < j} HammingDistance(x_{i,t}, x_{j,t})
+Hypotheses (n = 100 CONF_SEEDS)
+Effect threshold: Delta_min = 0.03.
+Statistical tests: Two-sided paired Wilcoxon signed-rank test and non-parametric 95% BCa confidence interval over paired differences across seeds.
+Multiplicity correction: Holm-Bonferroni step-down procedure with family-wise error rate alpha = 0.01.
+
+ID
+Hypothesis Statement
+Rejection Criteria
+H_{0,1a}
+T1 achieves no meaningful fitness advantage over B2 on rugged dynamic landscapes (K=6, gradual shift delta=0.15).
+Reject if p < 0.01 and lower bound of 95% BCa CI of (F_bar_T1 - F_bar_B2) > 0.03.
+H_{0,1b}
+T1 achieves no superior bandwidth efficiency over B1 on abrupt shift (delta=0.75).
+Reject if p < 0.01 and lower bound of 95% BCa CI of (IPB_T1 - IPB_B1) > 0.
+Empirical Predictions
+P1.1: B2 beats B1 by >= +0.02 on K = 4, delta = 0.15 due to temporal damping preventing rapid convergence on obsolete peaks.
+P1.2: T1 fails to beat B2 by +0.03 — Gemini adversarial prior anticipates selective gating overhead limits marginal gains over simple exponential discounting in small networks (M=16).
+P1.3: Under AC1_NEG_POISON (50% sign-flipped fitness reports), B1 collapses below B0_MEAN by >= -0.05.
+P1.4: Pure geometric gating without local verification fails AC1_NEG_POISON, confirming vulnerability to untrusted spatial cues.
+Anti-Vacuity Controls
+AC1_POS: On stationary uncoupled landscape (K=0, delta=0, sigma_obs=0), all sharing arms (B1, B2, T1) MUST beat B0_MEAN by >= +0.05, else INSTRUMENT_FAILURE [original defect: assumes sharing always beats solo without verifying coordinate convergence].
+AC1_NEG_POISON: Injection of 2 Byzantine adversarial nodes advertising inverted fitness. Protocol passes only if rho_poison < 0.25 and F_bar_poison >= F_bar_B0_MEAN - 0.03.
+AC1_CIRCULARITY: Injection of an artificial local trap state (f = 0.10) advertised with f_hat = 0.99. T1 must reject candidate after verification query.
+4. Experiment 2: True Knowledge Transfer vs. "Beneficial Forgetting" During Agent Replacement
+Environment & Turnover Schedule
+Substrate: N = 20, K = 6, sigma_obs = 0.05.
+Replacement: Every 10 steps, replace floor(r * M) agents with new initialized agents (for r = 0.15, floor(0.15 * 16) = 2 agents replaced; exploratory sweep includes r in {0.0, 0.05, 0.30}).
+Experimental Arms
+R0_NAIVE_REPLACEMENT: Replaced agent initializes from random uniform bitstring x ~ {0, 1}^N with empty memory.
+R1_POLICY_CLONE: Replaced agent directly clones state and memory buffers of departing agent.
+R2_EVIDENCE_PACKET: Departing agent leaves up to k = 3 signed evidence packets. New agent executes two-stage verification:
+Stage 1: Cryptographic authentication check and timestamp freshness check: (t - t_obs <= tau_age) and (u <= u_max).
+Stage 2: Verification query: Spends first step query budget evaluating candidate state x_cand directly; adopts state iff:|f_tilde_t(x_cand) - f_hat_cand| <= theta_res.
+R3_STALE_SIGNED_POISON: Adversarial replay baseline. Validly signed snapshots frozen at t = 90 are injected with re-signed timestamp t_obs = t - 1 during abrupt shift recovery window t in [101, 130].
+Endpoints
+Gradual fitness: Mean fitness F_bar_grad under periodic turnover.
+Abrupt post-shift area under curve:AUC_post = (1 / 150) * sum_{t = 101}^{250} (1 / M) * sum_{i = 1}^{M} f_t(x_{i,t})
+Recovery time: T_90 = first time step t > 100 where network mean fitness returns to 90% of pre-shift maximum (right-censored at 150 steps).
+Stale rejection rate: rho_reject = fraction of replayed stale packets rejected during Stage 2 verification.
+Hypotheses
+ID
+Hypothesis Formulation
+Success Condition
+H_{0,2a}
+Knowledge transfer via evidence packets yields no advantage over naive replacement under turnover: F_grad,R2 - F_grad,R0 <= 0.03.
+Reject H_{0,2a} at alpha = 0.01.
+H_{0,2b}
+Evidence packets do not prevent catastrophic stagnation relative to policy cloning: AUC_post,R2 - AUC_post,R1 <= 0.03 or median(T_90,R1 - T_90,R2) < 10 steps.
+Reject H_{0,2b} at alpha = 0.01.
+H_{0,2c}
+Stage 2 verification fails to detect replayed validly-signed stale packets: rho_reject < 0.80 or AUC_post,R3 - AUC_post,R0 < -0.02.
+Reject H_{0,2c} at alpha = 0.01.
+
+Protocol Decision Rule: R2 is classified as CONFIRMED_SUPPORTED iff all three null hypotheses (H_{0,2a}, H_{0,2b}, H_{0,2c}) are rejected simultaneously at corrected alpha = 0.01.
+Predictions
+P2.1: R1 suffers severe lock-in following abrupt shift at t = 100, trailing R0 in post-shift recovery (AUC_post,R1 < AUC_post,R0 - 0.04).
+P2.2: R2 outperforms R0 on gradual turnover (F_grad,R2 > F_grad,R0 + 0.04).
+P2.3: R2 matches or exceeds R0 post-shift recovery speed (T_90,R2 <= T_90,R0).
+P2.4: R3 successfully exploits R1-like unconditional trust but is rejected by R2 with rho_reject >= 0.85.
+Anti-Vacuity Controls
+AC2_POS_CRYPTO: Synthetic bit-flip injected into auth_tag must result in 100% rejection rate at Stage 1.
+AC2_NEG_STALE: Valid signature from pre-shift state (t = 90) presented at t = 105 must produce 100% Stage 1 PASS, and >= 80% Stage 2 REFUSE under resampled landscape.
+AC2_NOOP_EXECUTION: A dummy Stage 2 stub that returns ALLOW unconditionally without spending query budget must trigger ANTI_VACUITY_FAILED.
+5. Failure Taxonomy
+Every experimental run terminates in exactly one discrete terminal status:
+
+HARNESS_ERROR: Runtime unhandled exception, missing seeds, memory leak, or violated simulation budget constraints.
+ANTI_VACUITY_FAILED: One or more anti-vacuity validation controls (AC1_POS, AC1_NEG_POISON, AC1_CIRCULARITY, AC2_POS_CRYPTO, AC2_NEG_STALE, AC2_NOOP_EXECUTION) failed to meet required thresholds.
+CONFIRMED_SUPPORTED: All preregistered null hypotheses rejected with effect sizes exceeding Delta_min; anti-vacuity controls satisfied.
+CONFIRMED_REFUTED: Failed to reject preregistered null hypotheses, or observed effect size failed to achieve Delta_min [original defect: directly conflated failure to reject H0 with confirming H0/refuted].
+CONTAMINATED: Checksum mismatch, seed leakage between DEV_SEEDS and CONF_SEEDS, or unauthorized parameter re-tuning post-unblinding.
+6. Held-Out Seed Rules & Provenance
+Seed Allocations
+DEV_SEEDS: Seeds 0 through 49 (n = 50). Used exclusively for exploratory tuning, grid search of tau and gamma, and code hardening.
+CONF_SEEDS: Seeds 10000 through 10099 (n = 100). Strictly held-out; touched exactly once for formal hypothesis testing.
+REPL_SEEDS: Seeds 20000 through 20099 (n = 100). Reserved for replication audits.
+RNG Streams
+Each run instantiates five isolated PCG64 random streams derived via SeedSequence:
+
+ss = np.random.SeedSequence(seed)
+rng_landscape, rng_shifts, rng_obs_noise, rng_turnover, rng_agent = ss.spawn(5)
+Manifest Schema
+Results must be written directly to results/prereg_skn_001_manifest.json containing:
+
+{
+  "protocol": "PREREG-SKN-001",
+  "git_commit": "SHA256_HEX",
+  "seed_set": "CONF_SEEDS",
+  "timestamp": "ISO_8601_STRING",
+  "hypotheses_evaluated": {
+    "H0_1a": { "p_val": 0.0, "ci_lower": 0.0, "ci_upper": 0.0, "rejected": false },
+    "H0_1b": { "p_val": 0.0, "ci_lower": 0.0, "ci_upper": 0.0, "rejected": false },
+    "H0_2a": { "p_val": 0.0, "ci_lower": 0.0, "ci_upper": 0.0, "rejected": false },
+    "H0_2b": { "p_val": 0.0, "ci_lower": 0.0, "ci_upper": 0.0, "rejected": false },
+    "H0_2c": { "p_val": 0.0, "ci_lower": 0.0, "ci_upper": 0.0, "rejected": false }
+  },
+  "anti_vacuity_passed": true,
+  "final_status": "CONFIRMED_SUPPORTED | CONFIRMED_REFUTED | ANTI_VACUITY_FAILED"
+}
+7. Triggered Controls (M16 Audit Standard)
+C-FEAS: No (computational requirements well within local limits).
+C-NOISE: Yes (stochastic NK landscape and observation noise require strict seed controls).
+C-STAT: Yes (paired Wilcoxon tests with BCa bootstrapping and Holm-Bonferroni correction).
+C-EVID: Yes (two-stage evidence verification in R2).
+C-INDEP: Yes (5 spawned PRNG streams per seed).
+C-EXT: Yes (cross-condition generalization across dynamic regimes).
+C-DEVICE: Yes (deterministic hardware-agnostic integer and standard float seeds).
+C-BUILD: Yes (pinned commit hash requirement).
+C-EXPLORE: Yes (DEV_SEEDS separated strictly from CONF_SEEDS).
+C-METHCOMP: Yes (comparisons against solo search and naive replacement baselines).
+8. Falsifiable Next Predictions (M15)
+P-OPEN-1: Under spatially correlated sensor noise (corr = 0.8 among adjacent neighbors), R2 verification failure rates will increase by >= 35% unless sample window tau_age is reduced by half.
+P-OPEN-2: Porting packet authentication from truncated HMAC-SHA256 to post-quantum ML-DSA / Dilithium signatures will increase transmission packet size to > 15,000 bits, exceeding the round bandwidth cap by 60x and introducing >= 10x latency overhead on ARM64 testbeds.
+9. Pre-Lock Governance Checklist
+Git tree is fully committed with no unstaged modifications.
+Commit hash pinned in protocol metadata.
+DEV_SEEDS scripts isolated; CONF_SEEDS pipeline unexecuted.
+Cryptographic test harness verifies AC2_POS_CRYPTO stub behavior.
+Budget accounting verifies exactly 4,000 queries per run.
+Preregistration document locked with immutable SHA-256 digest.
+
+Vincit Omnia Veritas.
