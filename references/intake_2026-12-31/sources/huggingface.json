@@ -1,0 +1,1239 @@
+[
+ {
+  "kind": "model",
+  "id": "openai-community/gpt2",
+  "license": null,
+  "parameters": 137022720,
+  "task": "text-generation",
+  "note": "its license was on the shelf already"
+ },
+ {
+  "kind": "model",
+  "id": "openai-community/gpt2-medium",
+  "license": "license:mit",
+  "parameters": 379988992,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "openai-community/gpt2-large",
+  "license": "license:mit",
+  "parameters": 811778816,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "openai-community/gpt2-xl",
+  "license": "license:mit",
+  "parameters": 1607942848,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "EleutherAI/pythia-70m",
+  "license": "license:apache-2.0",
+  "parameters": 95592496,
+  "task": null
+ },
+ {
+  "kind": "model",
+  "id": "EleutherAI/pythia-160m",
+  "license": "license:apache-2.0",
+  "parameters": 212654688,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "EleutherAI/pythia-410m",
+  "license": "license:apache-2.0",
+  "parameters": 505997504,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "EleutherAI/pythia-1b",
+  "license": "license:apache-2.0",
+  "parameters": 1078891008,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "EleutherAI/pythia-2.8b",
+  "license": "license:apache-2.0",
+  "parameters": 2909427008,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "EleutherAI/pythia-6.9b",
+  "license": "license:apache-2.0",
+  "parameters": 6991520256,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "EleutherAI/pythia-12b",
+  "license": "license:apache-2.0",
+  "parameters": 11997067840,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "EleutherAI/gpt-neo-125m",
+  "license": "license:mit",
+  "parameters": 150364416,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "EleutherAI/gpt-j-6b",
+  "license": "license:apache-2.0",
+  "parameters": null,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "EleutherAI/gpt-neox-20b",
+  "license": "license:apache-2.0",
+  "parameters": 20739117584,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "HuggingFaceTB/SmolLM2-135M",
+  "license": "license:apache-2.0",
+  "parameters": 134515008,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "HuggingFaceTB/SmolLM2-360M",
+  "license": "license:apache-2.0",
+  "parameters": 361821120,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "HuggingFaceTB/SmolLM2-1.7B",
+  "license": "license:apache-2.0",
+  "parameters": 1711376384,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "license": "license:apache-2.0",
+  "parameters": 134515008,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "license": "license:apache-2.0",
+  "parameters": 361821120,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "license": "license:apache-2.0",
+  "parameters": 1711376384,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "HuggingFaceTB/SmolLM3-3B",
+  "license": "license:apache-2.0",
+  "parameters": 3075098624,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "Qwen/Qwen2.5-0.5B",
+  "license": "license:apache-2.0",
+  "parameters": 494032768,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "license": "license:apache-2.0",
+  "parameters": 494032768,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "Qwen/Qwen2.5-1.5B",
+  "license": "license:apache-2.0",
+  "parameters": 1543714304,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "license": "license:apache-2.0",
+  "parameters": 1543714304,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "Qwen/Qwen2.5-3B",
+  "license": "license:other",
+  "parameters": 3085938688,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "Qwen/Qwen2.5-7B-Instruct",
+  "license": "license:apache-2.0",
+  "parameters": 7615616512,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "Qwen/Qwen2.5-Math-1.5B",
+  "license": "license:apache-2.0",
+  "parameters": 1543714304,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "Qwen/Qwen3-0.6B",
+  "license": null,
+  "parameters": 751632384,
+  "task": "text-generation",
+  "note": "its license was on the shelf already"
+ },
+ {
+  "kind": "model",
+  "id": "Qwen/Qwen3-1.7B",
+  "license": "license:apache-2.0",
+  "parameters": 2031739904,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "Qwen/Qwen3-4B",
+  "license": "license:apache-2.0",
+  "parameters": 4022468096,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "Qwen/Qwen3-8B",
+  "license": "license:apache-2.0",
+  "parameters": 8190735360,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "Qwen/Qwen3-14B",
+  "license": null,
+  "parameters": 14768307200,
+  "task": "text-generation",
+  "note": "its license was on the shelf already"
+ },
+ {
+  "kind": "model",
+  "id": "Qwen/Qwen3-32B",
+  "license": "license:apache-2.0",
+  "parameters": 32762123264,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "microsoft/phi-2",
+  "license": "license:mit",
+  "parameters": 2779683840,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "microsoft/Phi-3-mini-4k-instruct",
+  "license": "license:mit",
+  "parameters": 3821079552,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "microsoft/phi-4",
+  "license": "license:mit",
+  "parameters": 14659507200,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "microsoft/Phi-4-mini-instruct",
+  "license": "license:mit",
+  "parameters": 3836021760,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "microsoft/bitnet-b1.58-2B-4T",
+  "license": "license:mit",
+  "parameters": 849786880,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "mistralai/Mistral-7B-v0.1",
+  "license": "license:apache-2.0",
+  "parameters": 7241732096,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "mistralai/Mistral-7B-Instruct-v0.3",
+  "license": "license:apache-2.0",
+  "parameters": 7248023552,
+  "task": null
+ },
+ {
+  "kind": "model",
+  "id": "mistralai/Mixtral-8x7B-v0.1",
+  "license": "license:apache-2.0",
+  "parameters": 46702792704,
+  "task": null
+ },
+ {
+  "kind": "model",
+  "id": "mistralai/Mistral-Nemo-Base-2407",
+  "license": "license:apache-2.0",
+  "parameters": 12247782400,
+  "task": null
+ },
+ {
+  "kind": "model",
+  "id": "google/gemma-2-2b",
+  "license": "license:gemma",
+  "parameters": 2614341888,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "google/gemma-3-270m",
+  "license": "license:gemma",
+  "parameters": 268098176,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "google/gemma-3-1b-it",
+  "license": "license:gemma",
+  "parameters": 999885952,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "google/flan-t5-small",
+  "license": "license:apache-2.0",
+  "parameters": 76961152,
+  "task": null
+ },
+ {
+  "kind": "model",
+  "id": "google/flan-t5-base",
+  "license": "license:apache-2.0",
+  "parameters": 247577856,
+  "task": null
+ },
+ {
+  "kind": "model",
+  "id": "google-t5/t5-small",
+  "license": null,
+  "parameters": 60506880,
+  "task": "translation",
+  "note": "its license was on the shelf already"
+ },
+ {
+  "kind": "model",
+  "id": "google-bert/bert-base-uncased",
+  "license": null,
+  "parameters": 110106428,
+  "task": "fill-mask",
+  "note": "its license was on the shelf already"
+ },
+ {
+  "kind": "model",
+  "id": "google-bert/bert-large-uncased",
+  "license": "license:apache-2.0",
+  "parameters": 336226108,
+  "task": "fill-mask"
+ },
+ {
+  "kind": "model",
+  "id": "FacebookAI/roberta-base",
+  "license": "license:mit",
+  "parameters": 124697947,
+  "task": "fill-mask"
+ },
+ {
+  "kind": "model",
+  "id": "FacebookAI/roberta-large",
+  "license": "license:mit",
+  "parameters": 355412571,
+  "task": "fill-mask"
+ },
+ {
+  "kind": "model",
+  "id": "FacebookAI/xlm-roberta-base",
+  "license": null,
+  "parameters": 278885778,
+  "task": "fill-mask",
+  "note": "its license was on the shelf already"
+ },
+ {
+  "kind": "model",
+  "id": "distilbert/distilbert-base-uncased",
+  "license": "license:apache-2.0",
+  "parameters": 66985530,
+  "task": "fill-mask"
+ },
+ {
+  "kind": "model",
+  "id": "distilbert/distilgpt2",
+  "license": "license:apache-2.0",
+  "parameters": 88204032,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "albert/albert-base-v2",
+  "license": "license:apache-2.0",
+  "parameters": 11842272,
+  "task": "fill-mask"
+ },
+ {
+  "kind": "model",
+  "id": "microsoft/deberta-v3-base",
+  "license": "license:mit",
+  "parameters": null,
+  "task": "fill-mask"
+ },
+ {
+  "kind": "model",
+  "id": "answerdotai/ModernBERT-base",
+  "license": "license:apache-2.0",
+  "parameters": 149655232,
+  "task": "fill-mask"
+ },
+ {
+  "kind": "model",
+  "id": "google/electra-small-discriminator",
+  "license": "license:apache-2.0",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "model",
+  "id": "allenai/OLMo-1B",
+  "license": "license:apache-2.0",
+  "parameters": 1176764416,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "allenai/OLMo-2-0425-1B",
+  "license": "license:apache-2.0",
+  "parameters": 1484916736,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "allenai/OLMo-2-1124-7B",
+  "license": "license:apache-2.0",
+  "parameters": 7298617344,
+  "task": null
+ },
+ {
+  "kind": "model",
+  "id": "allenai/OLMoE-1B-7B-0924",
+  "license": "license:apache-2.0",
+  "parameters": 6919161856,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "state-spaces/mamba-130m-hf",
+  "license": null,
+  "parameters": 129135360,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "state-spaces/mamba-2.8b-hf",
+  "license": null,
+  "parameters": 2768345600,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+  "license": "license:apache-2.0",
+  "parameters": 1100048384,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "tiiuae/falcon-7b",
+  "license": "license:apache-2.0",
+  "parameters": 7217189760,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "tiiuae/Falcon3-1B-Base",
+  "license": "license:other",
+  "parameters": 1669408768,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "bigscience/bloom-560m",
+  "license": "license:bigscience-bloom-rail-1.0",
+  "parameters": 559214592,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "bigscience/bloom-1b7",
+  "license": "license:bigscience-bloom-rail-1.0",
+  "parameters": 1722408960,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "facebook/opt-125m",
+  "license": "license:other",
+  "parameters": null,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "facebook/opt-1.3b",
+  "license": "license:other",
+  "parameters": null,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "meta-llama/Llama-3.2-1B",
+  "license": "license:llama3.2",
+  "parameters": 1235814400,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "meta-llama/Llama-3.1-8B-Instruct",
+  "license": "license:llama3.1",
+  "parameters": 8030261248,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "openai/gpt-oss-20b",
+  "license": "license:apache-2.0",
+  "parameters": 20914757184,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "openai/gpt-oss-120b",
+  "license": "license:apache-2.0",
+  "parameters": 116829156672,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "deepseek-ai/DeepSeek-R1",
+  "license": "license:mit",
+  "parameters": 684489845504,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "deepseek-ai/DeepSeek-V3",
+  "license": null,
+  "parameters": 684489845504,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "license": "license:mit",
+  "parameters": 1777088000,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "ibm-granite/granite-3.3-2b-instruct",
+  "license": "license:apache-2.0",
+  "parameters": 2533539840,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "openai/whisper-tiny",
+  "license": "license:apache-2.0",
+  "parameters": 37760640,
+  "task": "automatic-speech-recognition"
+ },
+ {
+  "kind": "model",
+  "id": "openai/whisper-small",
+  "license": "license:apache-2.0",
+  "parameters": 241734912,
+  "task": "automatic-speech-recognition"
+ },
+ {
+  "kind": "model",
+  "id": "openai/whisper-large-v3",
+  "license": "license:apache-2.0",
+  "parameters": 1543490560,
+  "task": "automatic-speech-recognition"
+ },
+ {
+  "kind": "model",
+  "id": "openai/clip-vit-base-patch32",
+  "license": null,
+  "parameters": null,
+  "task": "zero-shot-image-classification"
+ },
+ {
+  "kind": "model",
+  "id": "google/vit-base-patch16-224",
+  "license": null,
+  "parameters": 86567656,
+  "task": "image-classification",
+  "note": "its license was on the shelf already"
+ },
+ {
+  "kind": "model",
+  "id": "facebook/dinov2-base",
+  "license": "license:apache-2.0",
+  "parameters": 86580480,
+  "task": "image-feature-extraction"
+ },
+ {
+  "kind": "model",
+  "id": "facebook/sam-vit-base",
+  "license": "license:apache-2.0",
+  "parameters": 93735728,
+  "task": "mask-generation"
+ },
+ {
+  "kind": "model",
+  "id": "microsoft/resnet-50",
+  "license": "license:apache-2.0",
+  "parameters": 25610152,
+  "task": "image-classification"
+ },
+ {
+  "kind": "model",
+  "id": "sentence-transformers/all-MiniLM-L6-v2",
+  "license": null,
+  "parameters": 22713728,
+  "task": "sentence-similarity",
+  "note": "its license was on the shelf already"
+ },
+ {
+  "kind": "model",
+  "id": "sentence-transformers/all-mpnet-base-v2",
+  "license": null,
+  "parameters": 109486978,
+  "task": "sentence-similarity",
+  "note": "its license was on the shelf already"
+ },
+ {
+  "kind": "model",
+  "id": "BAAI/bge-small-en-v1.5",
+  "license": null,
+  "parameters": 33360512,
+  "task": "feature-extraction",
+  "note": "its license was on the shelf already"
+ },
+ {
+  "kind": "model",
+  "id": "intfloat/e5-small-v2",
+  "license": "license:mit",
+  "parameters": 33360512,
+  "task": "sentence-similarity"
+ },
+ {
+  "kind": "model",
+  "id": "nomic-ai/nomic-embed-text-v1.5",
+  "license": null,
+  "parameters": 136731648,
+  "task": "sentence-similarity",
+  "note": "its license was on the shelf already"
+ },
+ {
+  "kind": "model",
+  "id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "license": null,
+  "parameters": 22714113,
+  "task": "text-ranking",
+  "note": "its license was on the shelf already"
+ },
+ {
+  "kind": "model",
+  "id": "cross-encoder/nli-deberta-v3-base",
+  "license": "license:apache-2.0",
+  "parameters": 184424963,
+  "task": "zero-shot-classification"
+ },
+ {
+  "kind": "model",
+  "id": "facebook/bart-large-mnli",
+  "license": "license:mit",
+  "parameters": 407344133,
+  "task": "zero-shot-classification"
+ },
+ {
+  "kind": "model",
+  "id": "roneneldan/TinyStories-1M",
+  "license": null,
+  "parameters": null,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "roneneldan/TinyStories-33M",
+  "license": null,
+  "parameters": null,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "amazon/chronos-t5-small",
+  "license": "license:apache-2.0",
+  "parameters": 46154240,
+  "task": "time-series-forecasting"
+ },
+ {
+  "kind": "model",
+  "id": "google/timesfm-2.0-500m-pytorch",
+  "license": "license:apache-2.0",
+  "parameters": 498828960,
+  "task": "time-series-forecasting"
+ },
+ {
+  "kind": "model",
+  "id": "biohub/esm2_t6_8M_UR50D",
+  "license": "license:mit",
+  "parameters": 7841868,
+  "task": "fill-mask"
+ },
+ {
+  "kind": "dataset",
+  "id": "openai/openai_humaneval",
+  "license": "license:mit",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "openai/MMMLU",
+  "license": "license:mit",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "TIGER-Lab/MMLU-Pro",
+  "license": "license:mit",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "Idavidrein/gpqa",
+  "license": "license:cc-by-4.0",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "allenai/ai2_arc",
+  "license": "license:cc-by-sa-4.0",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "allenai/winogrande",
+  "license": null,
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "allenai/sciq",
+  "license": "license:cc-by-nc-3.0",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "allenai/openbookqa",
+  "license": "license:unknown",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "allenai/c4",
+  "license": "license:odc-by",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "allenai/dolma",
+  "license": "license:odc-by",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "allenai/tulu-3-sft-mixture",
+  "license": "license:odc-by",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "Rowan/hellaswag",
+  "license": null,
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "ybisk/piqa",
+  "license": "license:unknown",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "truthfulqa/truthful_qa",
+  "license": "license:apache-2.0",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "google/boolq",
+  "license": "license:cc-by-sa-3.0",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "google/IFEval",
+  "license": "license:apache-2.0",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "google-research-datasets/mbpp",
+  "license": "license:cc-by-4.0",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "google-research-datasets/natural_questions",
+  "license": "license:cc-by-sa-3.0",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "rajpurkar/squad",
+  "license": "license:cc-by-sa-4.0",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "rajpurkar/squad_v2",
+  "license": "license:cc-by-sa-4.0",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "stanfordnlp/imdb",
+  "license": "license:other",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "stanfordnlp/sst2",
+  "license": "license:unknown",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "stanfordnlp/snli",
+  "license": "license:cc-by-sa-4.0",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "nyu-mll/glue",
+  "license": "license:other",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "nyu-mll/multi_nli",
+  "license": "license:cc-by-3.0",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "nyu-mll/blimp",
+  "license": "license:cc-by-4.0",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "aps/super_glue",
+  "license": "license:other",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "EdinburghNLP/xsum",
+  "license": "license:unknown",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "abisee/cnn_dailymail",
+  "license": "license:apache-2.0",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "hotpotqa/hotpot_qa",
+  "license": "license:cc-by-sa-4.0",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "mandarjoshi/trivia_qa",
+  "license": "license:unknown",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "microsoft/ms_marco",
+  "license": null,
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "HuggingFaceH4/MATH-500",
+  "license": null,
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "HuggingFaceH4/ultrachat_200k",
+  "license": "license:mit",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "HuggingFaceFW/fineweb",
+  "license": "license:odc-by",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "HuggingFaceFW/fineweb-edu",
+  "license": "license:odc-by",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "HuggingFaceTB/cosmopedia",
+  "license": "license:apache-2.0",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "wikimedia/wikipedia",
+  "license": "license:cc-by-sa-3.0",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "roneneldan/TinyStories",
+  "license": "license:cdla-sharing-1.0",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "Anthropic/hh-rlhf",
+  "license": "license:mit",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "Anthropic/EconomicIndex",
+  "license": "license:mit",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "Anthropic/llm_global_opinions",
+  "license": "license:cc-by-nc-sa-4.0",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "OpenAssistant/oasst1",
+  "license": "license:apache-2.0",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "databricks/databricks-dolly-15k",
+  "license": "license:cc-by-sa-3.0",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "tatsu-lab/alpaca",
+  "license": "license:cc-by-nc-4.0",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "princeton-nlp/SWE-bench",
+  "license": null,
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "princeton-nlp/SWE-bench_Verified",
+  "license": null,
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "livecodebench/code_generation_lite",
+  "license": "license:cc",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "bigcode/the-stack",
+  "license": "license:other",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "bigcode/humanevalpack",
+  "license": "license:mit",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "EleutherAI/hendrycks_math",
+  "license": "license:mit",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "EleutherAI/logiqa",
+  "license": "license:other",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "google/fleurs",
+  "license": "license:cc-by-4.0",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "mozilla-foundation/common_voice_17_0",
+  "license": null,
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "uoft-cs/cifar10",
+  "license": "license:unknown",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "uoft-cs/cifar100",
+  "license": "license:unknown",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "ylecun/mnist",
+  "license": "license:mit",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "zalando-datasets/fashion_mnist",
+  "license": "license:mit",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "ILSVRC/imagenet-1k",
+  "license": "license:other",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "scikit-learn/iris",
+  "license": "license:cc0-1.0",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "openbmb/UltraFeedback",
+  "license": "license:mit",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "nvidia/HelpSteer2",
+  "license": "license:cc-by-4.0",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "lmarena-ai/arena-human-preference-55k",
+  "license": "license:apache-2.0",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "model",
+  "id": "holland202/rmt-ih-001",
+  "license": "license:mit",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "model",
+  "id": "holland202/tiny-engine-165k",
+  "license": "license:mit",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "model",
+  "id": "holland202/tiny-stories-1m",
+  "license": "license:cdla-sharing-1.0",
+  "parameters": 1018624,
+  "task": "text-generation"
+ },
+ {
+  "kind": "model",
+  "id": "holland202/mcg001-completion-monitor",
+  "license": "license:mit",
+  "parameters": null,
+  "task": "text-classification"
+ },
+ {
+  "kind": "model",
+  "id": "holland202/tiny-stories-tok-1m",
+  "license": null,
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "holland202/sovereign-evidence-bench",
+  "license": "license:mit",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "holland202/sovereign-veritas-prediction-ledger",
+  "license": "license:mit",
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "dataset",
+  "id": "holland202/lde-cross-substrate-research",
+  "license": null,
+  "parameters": null,
+  "task": null
+ },
+ {
+  "kind": "model",
+  "id": "Qwen/Qwen4-35B-A3B",
+  "license": "license:apache-2.0",
+  "parameters": 56823261843,
+  "task": "image-text-to-text"
+ },
+ {
+  "kind": "model",
+  "id": "nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16",
+  "license": null,
+  "parameters": 4116202816,
+  "task": "text-generation"
+ }
+]

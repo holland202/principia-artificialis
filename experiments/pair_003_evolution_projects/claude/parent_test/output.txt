@@ -1,0 +1,55 @@
+models 18 numbers in each 165120
+
+1. merge 50/30/20, saved in half precision, all 18 candidates
+  unexplained part: 0.000208
+  engine3_seed12   +0.50000
+  engine3_seed14   +0.30000
+  engine2_seed3    +0.20000
+  engine_seed3     +0.00000
+
+2. same child, one parent (engine2_seed3) missing from the candidates
+  unexplained part: 0.063585
+  engine3_seed12   +0.50018
+  engine3_seed14   +0.29964
+  engine_seed3     +0.19756
+  engine_seed1     +0.00056
+
+3. same child, then changed by random noise of 1% of its size
+  unexplained part: 0.009999
+  engine3_seed12   +0.50001
+  engine3_seed14   +0.30001
+  engine2_seed3    +0.20001
+  engine2_seed6    -0.00007
+
+3. same child, then changed by random noise of 10% of its size
+  unexplained part: 0.099459
+  engine3_seed12   +0.50042
+  engine3_seed14   +0.29986
+  engine2_seed3    +0.19983
+  engine2_seed6    +0.00071
+
+3. same child, then changed by random noise of 50% of its size
+  unexplained part: 0.446738
+  engine3_seed12   +0.50093
+  engine3_seed14   +0.30017
+  engine2_seed3    +0.19180
+  engine_seed4     -0.00948
+
+3. same child, then changed by random noise of 100% of its size
+  unexplained part: 0.707133
+  engine3_seed12   +0.50103
+  engine3_seed14   +0.29796
+  engine2_seed3    +0.20277
+  engine_seed2     -0.01078
+
+4. no merge at all: engine3_seed16 against the other 17
+  unexplained part: 0.996922
+  engine3_seed11   +0.03412
+  engine2_seed1    +0.03312
+  engine3_seed15   +0.02843
+  engine2_seed4    +0.02549
+
+5. the parent engine3_seed12 written as a mixture of the child and the other two parents
+  [ 2.  -0.6 -0.4] left over 1.10e-15
+
+6. likeness, same start: 0.980 to 0.984 (6 pairs); different start: 0.012 to 0.044 (147 pairs)

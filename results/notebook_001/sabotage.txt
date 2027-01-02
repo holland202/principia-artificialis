@@ -1,0 +1,26 @@
+Targets found per exam map, over all worlds with a law:
+  no notebook               4.507    1.00 times the first day
+  E  first day              4.527    1.00 times the first day
+  B  lot, blind             4.496    0.99 times the first day
+  A  chosen, blind          4.486    0.99 times the first day
+  D  lot, diary            12.185    2.69 times the first day
+  C  chosen, diary         12.177    2.69 times the first day
+  F  the clerk, one day    14.446    3.19 times the first day
+  the law itself           14.512    3.21 times the first day
+Worlds without a law: A 1827234, B 1822854, C 1826622, D 1837500, E 1826745
+A > B in 95 of 200 worlds, A >= 2B in 0, sign test p = 0.571
+C > D in 105 of 200 worlds, C/D over all 0.9993, sign test p = 0.525
+B/E over all 0.9931, B >= 2E in 0 worlds
+D/E over all 2.6918, D >= 2E in 193 worlds
+100F/A over all 3.2203
+right lines per working sign in A on the last day 0.269
+Gates: G1 PASS, G2 PASS, G3 PASS
+P1 REFUTED
+P2 HELD
+P3 REFUTED
+P4 HELD
+P5 REFUTED
+P6 HELD
+P7 REFUTED
+VERDICT 3 of 7 as registered
+DIGEST 4bffec5622df4bf499012abfee656af00973ff22703870fdd88f8c66044d5be5

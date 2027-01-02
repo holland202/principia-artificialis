@@ -28,6 +28,13 @@ jobs:
         run: |
           python library/approve.py history
           python library/approve.py check
+      - name: hand in the contributed lists (into quarantine only; what the ledger already holds is not added again)
+        run: |
+          for d in references/intake_*/; do
+            if [ ! -f "$d/build_candidates.py" ]; then continue; fi
+            python "$d/build_candidates.py"
+            python library/librarian.py ingest "$d/candidates.json" --by "$(cat "$d/CONTRIBUTOR")"
+          done
       - name: crawl, admit, re-check, fold
         run: |
           python library/librarian.py crawl all

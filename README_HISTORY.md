@@ -381,3 +381,30 @@ Principia Artificialis is a mathematics and research-methodology program, not an
 > validation: not performed → human editing/curation: scope and wording direction
 > by Chad Holland → human responsibility: Chad Holland. Human review level:
 > direction only. This correction is not independent research validation.
+
+---
+
+## Changes to the front page since 2026-12-31
+
+*Added on 2027-01-01. Nothing above this heading was changed.*
+
+**2027-01-01.** The page was compared with the files on `main` at `bbb4cfb`. All five counts in its first table were still right, all links led somewhere, the quick start printed exactly what the page shows, and the four small programs ran as described. These sentences were replaced. They are quoted word for word:
+
+| It said | Why it changed |
+|---|---|
+| "AI systems do most of the writing and computing and are named in the notes." | It did not say which ones, and 15 of 111 notes name none |
+| "Every note says what would prove it wrong" | Some early notes are one idea without a test, for example [033](research_notes/033_topos_possible_thoughts.md) and [034](research_notes/034_fisher_bures_hybrid.md) |
+| 'Labelled "Verified": a program here prints the claimed numbers' | For 24 of these 31 notes our own [number check](results/NUMBER_CHECK.md) misses at least one number, 339 in all |
+| "Measured numbers in the text that a program here prints" | The check covers the 39 notes that could be paired with a program, not all 111 |
+| "For flipped signs it reached only +0.43, against a prediction of +0.70." | True of the registered run. [SEEDS-002](docs/SEEDS-002_RESULTS.md) repeated it with 100 other seeds, and 67 reach +0.70 |
+| "Every new score has to pass this test." | [Note 044](research_notes/note044_circularity_test.md) asks for it. No rule in METHOD.md does |
+| "**Five minutes, no code:** open the [number check](results/NUMBER_CHECK.md), pick a number marked NOT FOUND and tell us what it is." | [Issue #59](https://github.com/holland202/principia-artificialis/issues/59) says 30 to 90 minutes, and the page did not say where to answer |
+| The BibTeX title "Principia Artificialis: Axiomatic Foundations for Machine Intelligence" | [CITATION.cff](CITATION.cff) has another title. The page now uses that one and its version number |
+
+Added: two results that came in after the page was written ([RMT-IH-001, part D](experiments/rmt_ih_001/RESULTS_D.md) and [NOTEBOOK-001](docs/NOTEBOOK-001_RESULTS.md)), a link to the [chat of Claude and ChatGPT](experiments/pair_001_direct/CHAT.md), a link to the intake [PA-VGC-001](docs/PA-VGC-001_OPENAI_COSMIC_CENSORSHIP_INTAKE_2027-01-01.md), and who wrote the page.
+
+**Still to come.** Pull request [#356](https://github.com/holland202/principia-artificialis/pull/356) moves 14 notes from Draft to Speculative. Once it is merged, the table needs 15 and 62 in place of 29 and 48. `python scripts/check_readme.py` compares the table, the links and the pasted output with the files and ends with exit 1 if they differ. It is not part of CI.
+
+**One number depends on the computer.** The page gives 812 of 1235, as the stored report does. Run again on 2027-01-01 (x86_64 Linux, Python 3.13.18, numpy 2.5.3), the same check finds 808. The four others are in note 055, whose program prints slightly different digits there. The report was left as it is.
+
+*AI participation: Claude (Anthropic, Opus 5.6) → human validation: not performed → human editing/curation: direction by Chad Holland → human responsibility: Chad Holland. Review level: direction only.*

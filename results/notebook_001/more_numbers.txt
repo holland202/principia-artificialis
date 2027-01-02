@@ -1,0 +1,15 @@
+Ratio of two groups, world by world: least, 5%, half, 95%, most
+  B/E  0.47  0.74  0.98  1.27  1.65
+  A/E  2.15  2.43  2.72  3.04  3.32
+  D/E  0.93  2.18  2.73  3.13  3.28
+  C/E  2.64  2.83  3.13  3.47  3.68
+  C/D  1.00  1.05  1.13  1.44  3.55
+  A/D  0.83  0.89  0.99  1.23  3.28
+A > D in 87 worlds, D > A in 113; the clerk beats A in 200 and C in 175 of 200
+Mean targets on the map of the day, day 1, 5, 10, 20, 32, 50, 75, 100
+  A   4.54   7.57   9.38  10.91  11.56  11.95  12.21  12.38
+  B   4.54   4.61   4.60   4.55   4.55   4.53   4.58   4.53
+  C   4.54  10.10  12.20  13.06  13.59  13.92  14.15  14.24
+  D   4.54   5.51   6.48   7.71   9.10  10.31  11.50  12.31
+First day with at least twice the score of day 1: A 9, B never, C 4, D 32
+Last day, lines per notebook: A 20.1, B 7.1, C 98.0, D 95.8; right lines per working sign: A 2.01, B 0.30, C 7.51, D 5.95

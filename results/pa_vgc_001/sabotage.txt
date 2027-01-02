@@ -1,0 +1,13 @@
+WRONG theorem a : True := by
+ok    -- sorry, no
+ok    /- outer /- sorry -/ still sorry -/
+WRONG axiom cheat : False
+WRONG theorem a : True := by admit
+ok    theorem a := h.admit x
+ok    theorem a := fun n => admit _ (h n)
+WRONG | inl h => admit
+WRONG theorem a : 2 + 2 = 4 := by native_decide
+ok    def s := "a sorry string"
+WRONG a gap two files away, a file that is missing, a circle
+ok    a changed statement
+6 of 12 planted cases judged rightly

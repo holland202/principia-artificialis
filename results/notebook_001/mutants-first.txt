@@ -1,0 +1,2 @@
+31 of 32 planted mistakes noticed
+NOT NOTICED: maps(rng(*key, 3), EXAM  ->  maps(rng(*key, 2), EXAM

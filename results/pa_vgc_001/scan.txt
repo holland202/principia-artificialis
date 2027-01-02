@@ -1,0 +1,28 @@
+commit a2bbc6fd79ca59f967fa6599169d1e688ca75185: the pinned one
+OpenAI counts 821 manuscripts and 386 families
+papers listed as new on December 31, 2026: 55
+review status in OpenAI's own catalogue of formal proofs: unchecked
+pages of the 6 papers: 732 + 146 + 287 + 544 + 788 + 1024 = 3521
+
+files behind each formal statement
+  CosmicCensorship: 1 theorem, 4295 files, 2410596 lines, rests on Lean and Mathlib; gaps none; missing files 0; same words in statement and proof file: yes; allowed axioms: propext, Quot.sound, Classical.choice
+  CauchyHorizonBranching: 2 theorems, 4298 files, 2411394 lines, rests on Lean and Mathlib; gaps none; missing files 0; same words in statement and proof file: yes; allowed axioms: propext, Quot.sound, Classical.choice
+  AntiDeSitterCosmicCensorship: 1 theorem, 11153 files, 6463262 lines, rests on Lean and Mathlib; gaps none; missing files 0; same words in statement and proof file: yes; allowed axioms: propext, Quot.sound, Classical.choice
+  VacuumWaveFocusing: 1 theorem, 651 files, 307392 lines, rests on Lean and Mathlib; gaps none; missing files 0; same words in statement and proof file: yes; allowed axioms: propext, Quot.sound, Classical.choice
+  StableNakedSingularities: 1 theorem, 4650 files, 1736855 lines, rests on Lean and Mathlib and Std; gaps none; missing files 0; same words in statement and proof file: yes; allowed axioms: propext, Quot.sound, Classical.choice
+  MultipleVacuumSingularities: 1 theorem, 4650 files, 1736878 lines, rests on Lean and Mathlib and Std; gaps none; missing files 0; same words in statement and proof file: yes; allowed axioms: propext, Quot.sound, Classical.choice
+  BlackHoleFormation: 1 theorem, 12183 files, 5460186 lines, rests on Lean and Mathlib and Std; gaps none; missing files 0; same words in statement and proof file: yes; allowed axioms: propext, Quot.sound, Classical.choice
+  the whole folder: 19521 files, 9774628 lines
+
+sha256 of what was read
+  f2c0662bcf1575d9d0ee7d7fee1c4aae8c54fb11fece34499c82e7117b497807  lean/ComparatorChallenges/CosmicCensorship.lean
+  43137044625bbed6577c0fe4107ab93362f06ef72b0c8ba35a2ae69aab041bfd  lean/ComparatorChallenges/CosmicCensorship.json
+  050de50a1923da6e082752af00c58d815f501da0514edc67b75934772205ddd6  lean/OAI/MathematicalPhysics/VacuumCollapse/CosmicCensorship/CosmicCensorship.lean
+  d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b  lean/lean-toolchain
+  b0848e3682e0e50761a717d4ea92a40321db8d695a22d3790b3e8b8b13814168  lean/lake-manifest.json
+  Lean version: leanprover/lean4:v4.34.1
+
+outside report 1: 5 of 5 hashes agree; its list has 4295 files, the same ones
+  its log says: nanoda kernel accepts the solution / Lean default kernel accepts the solution / Your solution is okay!
+
+nothing in the way: no gap, no missing file, every statement is the one that is proved
