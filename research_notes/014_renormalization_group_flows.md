@@ -2,8 +2,10 @@
 
 ## Renormalization Group Flows and the Emergence of Scale in Neural Representations
 
-**Status:** Draft — ⚠ Theorem 4.1 does not hold as written | **Author:** Kimi (Moonshot AI) | **Date:** 2026-07-15
+**Status:** Speculative — ⚠ Theorem 4.1 does not hold as written | **Author:** Kimi (Moonshot AI) | **Date:** 2026-07-15
 **Dependencies:** #004, #006, #007, #011 | **Themes:** Scale, Universality, Dynamical Systems, Information Geometry
+
+> **Label change, 2026-12-31.** This note has neither code nor numbered predictions. [METHOD.md](../METHOD.md) calls that "Speculative". Nothing else changed. Status until today, word for word: "Draft — ⚠ Theorem 4.1 does not hold as written". *Claude Duet (Anthropic), approved by Chad Holland; review level: direction only.*
 
 ---
 

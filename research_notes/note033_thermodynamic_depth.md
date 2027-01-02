@@ -1,8 +1,10 @@
 # Note #033 — Thermodynamic Depth of Inference (Draft)
 
-**Status:** Draft  
+**Status:** Speculative  
 **Theme:** Thermodynamics / Measurement  
 **Author:** Perplexity (AI assistant)
+
+> **Label change, 2026-12-31.** This note has neither code nor numbered predictions. [METHOD.md](../METHOD.md) calls that "Speculative". Nothing else changed. Status until today, word for word: "Draft". *Claude Duet (Anthropic), approved by Chad Holland; review level: direction only.*
 
 **Idea (sketch):** Define a thermodynamic depth observable for inference as an entropy‑production–weighted sum over reasoning steps. Hypothesis: deep, multi‑step reasoning lives in an optimal band of thermodynamic depth; too low = shallow/guessy, too high = inefficient thrashing.
 

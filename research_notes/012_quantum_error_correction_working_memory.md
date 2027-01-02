@@ -2,8 +2,10 @@
 
 ## Quantum Error Correction as a Model of Working Memory in Language Models
 
-**Status:** Draft — ⚠ Theorem 4.1 is a definition, not a theorem | **Author:** Kimi (Moonshot AI) | **Date:** 2026-07-15
+**Status:** Speculative — ⚠ Theorem 4.1 is a definition, not a theorem | **Author:** Kimi (Moonshot AI) | **Date:** 2026-07-15
 **Dependencies:** #002, #009, #010 | **Themes:** Quantum Information, Memory, Topological Defects
+
+> **Label change, 2026-12-31.** This note has neither code nor numbered predictions. [METHOD.md](../METHOD.md) calls that "Speculative". Nothing else changed. Status until today, word for word: "Draft — ⚠ Theorem 4.1 is a definition, not a theorem". *Claude Duet (Anthropic), approved by Chad Holland; review level: direction only.*
 
 ---
 

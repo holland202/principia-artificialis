@@ -1,7 +1,9 @@
 # Research Note #029: The Veritas Gate as a Topological Maxwell's Demon
 
-**Status:** Draft | **Author:** Chad Holland (holland202)
+**Status:** Speculative | **Author:** Chad Holland (holland202)
 **Cross-references:** Note #002 (Topological Defects), Note #004 (Thermodynamics)
+
+> **Label change, 2026-12-31.** This note has neither code nor numbered predictions. [METHOD.md](../METHOD.md) calls that "Speculative". Nothing else changed. Status until today, word for word: "Draft". *Claude Duet (Anthropic), approved by Chad Holland; review level: direction only.*
 
 ## Dated mathematical and evidentiary correction — 2026-10-13 (W9)
 

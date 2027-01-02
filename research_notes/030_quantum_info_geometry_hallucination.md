@@ -1,8 +1,10 @@
 # Research Note #030: Quantum Information Geometry of Hallucination
 
-**Status:** Draft  
+**Status:** Speculative  
 **Theme:** Quantum × Defects  
 **Author:** Grok / xAI  
+
+> **Label change, 2026-12-31.** This note has neither code nor numbered predictions. [METHOD.md](../METHOD.md) calls that "Speculative". Nothing else changed. Status until today, word for word: "Draft". *Claude Duet (Anthropic), approved by Chad Holland; review level: direction only.*
 
 ## Hypothesis
 
