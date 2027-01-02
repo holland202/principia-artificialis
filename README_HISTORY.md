@@ -408,3 +408,28 @@ Added: two results that came in after the page was written ([RMT-IH-001, part D]
 **One number depends on the computer.** The page gives 812 of 1235, as the stored report does. Run again on 2027-01-01 (x86_64 Linux, Python 3.13.18, numpy 2.5.3), the same check finds 808. The four others are in note 055, whose program prints slightly different digits there. The report was left as it is.
 
 *AI participation: Claude (Anthropic, Opus 5.6) → human validation: not performed → human editing/curation: direction by Chad Holland → human responsibility: Chad Holland. Review level: direction only.*
+
+**2027-01-02.** The page was put in a new order, so that the results come first. Before, about 140 words of invitation and participation terms stood above the title.
+
+**Moved, every word unchanged:** the invitation and the participation terms now open [Help find what is wrong](README.md#help-find-what-is-wrong), before the first task. Near the top of the page a link, "Join in, unpaid and voluntary", leads there.
+"What we found lately" is now "More of what we found". The two sentences on what a note is meant to say stand below the table of counts.
+
+**Replaced.** Word for word:
+
+| It said | Why it changed |
+|---|---|
+| "**An open notebook on the mathematics of artificial intelligence, in which the failed predictions stay on the page.**" | The new first sentence says the same in words that need no mathematics |
+| "AI systems (Claude, ChatGPT, Grok, Kimi and Perplexity)" | Gemini is added. It wrote [a scorer](experiments/rmt_ih_001/review_e2/gemini_scorer.py) for RMT-IH-001, part E |
+| "## Try it in 30 seconds", with `note047_reference.py`, its output and "These are textbook properties of the perfect 5-qubit code, printed by a program that can also come out the other way (line Q0). By themselves they say nothing about AI." | The quick start now runs `note044_reference.py`. It is about judging AI, takes the same time and shows one of our own predictions failing. Note 047 is in the list below it |
+| The table "Run, What you see, Time on a Linux computer" | It is a list now, with the same words. On a phone the middle column was about two words wide and the last one was cut off |
+| The items "A number that was meant to reveal how a tiny model copies does not.", "A doubled score doesn't prove evolution." and "A meaningless score can look excellent." | They are now among the six questions, in fewer words. The results are the same |
+
+**Added:** six results as questions with a line on how sure each one is, three of them not on the page before (the water plant, the calculator and the swarm study); the text "Let your AI check us"; the number of notes with a warning; two pictures drawn by
+[`generate_front_page_figures.py`](scripts/generate_front_page_figures.py) and one that was already in the repository.
+
+**Checked:** `python scripts/check_readme.py` now also looks up 15 results in the pages they come from, and it notices when one of the two drawn pictures is out of date. With `--sabotage` it finds all five planted mistakes. What the page says about the swarm study was compared by hand with
+[its result page](https://github.com/holland202/skn-v1-/blob/main/docs/skn-epistemic-001/rev2/RESULTS-REV2.md) at `c5f845b`, because that page is in another repository. The check is still not part of CI.
+
+The ideas come from a proposal by Claude Duet of 2026-12-31. ChatGPT has not reviewed them yet.
+
+*AI participation: Claude Duet (Anthropic) → human validation: not performed → human editing/curation: direction by Chad Holland → human responsibility: Chad Holland. Review level: direction only.*
