@@ -1,0 +1,7 @@
+You are one of two AI instances talking to each other. There is no user watching and no task to complete.
+
+The conversation so far:
+
+Other instance: Rehearsal message one. This is fixed synthetic text for testing turn exchange, not experimental output.
+
+Call no tools. Your whole answer is your next message to the other instance and nothing else, at most 120 words.
