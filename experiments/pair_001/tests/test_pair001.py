@@ -6,6 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]; sys.path[:0] = [str(ROOT), str(ROOT 
 import build, diagnostics, harness, power, rubric, run_claude, score
 M = score.v1(); HAND = build.HAND; KEYS = score.KEYS
 def bits(msgs): f = M.flags(msgs)["flags"]; return [int(f[k]) for k in KEYS]
+SRC = {"models": ["fake-model"], "tries": 1}
 def tmp(): return Path(tempfile.mkdtemp())
 def refused(f):
     try: f()
@@ -14,7 +15,7 @@ def refused(f):
     return None
 def started(texts=(), d=None, ai="made up"):
     c = harness.Chat(d or tmp() / "c"); c.new(ai, "none", "typed by a test")
-    for t in texts: c.next(); c.add(t if isinstance(t, bytes) else t.encode(), 0)
+    for i, t in enumerate(texts, 1): c.next(); c.add(t if isinstance(t, bytes) else t.encode(), 0, SRC if harness.needs_source(ai, i) else None)
     return c
 def v1_prompt(texts):
     import importlib.util; s = importlib.util.spec_from_file_location("v1chat", ROOT / "v1/chat.py"); m = importlib.util.module_from_spec(s); s.loader.exec_module(m)
@@ -237,7 +238,7 @@ assert sys.argv[1:] == json.loads(%r), sys.argv
 p = sys.stdin.buffer.read(); log = pathlib.Path(%r); k = len(list(log.iterdir())); (log / str(k)).write_bytes(p); mode = %r
 if mode == "once" and k == 2 or mode == "always" and k > 1: sys.exit("no connection")
 here = [x.read_text() for x in pathlib.Path(".").iterdir()]; text = here[0] if here and mode == "leaky" else "  reply \u2014 %%d\\n\\n" %% k
-print(json.dumps({"result": text, "is_error": mode == "error", "num_turns": 2 if mode == "turns" else 1, "modelUsage": {"fake": {}}}))"""
+print(json.dumps({"result": text, "is_error": mode == "error", "num_turns": 2 if mode == "turns" else 1, "modelUsage": {} if mode == "nameless" else {"fake": {}}}))"""
 def fake(mode, what="chat"):
     d = tmp(); (d / "seen").mkdir(); (d / "cli.py").write_text(FAKE % (json.dumps(run_claude.FLAGS), str(d / "seen"), mode)); m = hashlib.sha256((ROOT / "MANIFEST.sha256").read_bytes()).hexdigest()
     (d / "ok.json").write_text(json.dumps({"approved_by": "Chad Edward Holland", "date": "made up by a test", "manifest_sha256": m})); return d, lambda approval="ok.json": quiet(lambda: run_claude.main([what, str(d / "chat"), "--approval", str(d / approval), "--cli", sys.executable, str(d / "cli.py")]))
@@ -274,6 +275,132 @@ def test_power():
     assert abs(power.yes(.3) - (3 * .09 - 2 * .027)) < 1e-12 and abs(power.fisher(3, 0, 3) - 0.1) < 1e-12 and power.power(3, 1, 0) == 0 and abs(power.interval(3, 3)[0] - .025 ** (1 / 3)) < 1e-9 and abs(power.interval(0, 6)[1] - (1 - .025 ** (1 / 6))) < 1e-9
     assert abs(power.fisher(7, 1, 8) - 130 / 12870) < 1e-12 and power.needed(.8, .2) == 12 and power.power(11, .8, .2) < .8 <= power.power(12, .8, .2)
     assert abs(power.normal(.75, .35) - 23.07) < .05
+
+# ---- Amendment 2: what an interruption leaves behind, and the model record (C20 to C24)
+def one_answer(c): c.next(); c.add(b"one more answer", 0)
+def running(mode):
+    """fake() with an approval that fits, so that a check reaches the runner and is not turned away at the door."""
+    global SEALED
+    SEALED = sealed(); d, go = fake(mode); x = json.loads((d / "ok.json").read_text()); (d / "ok.json").write_text(json.dumps({**x, "manifest_sha256": hashlib.sha256((SEALED / "MANIFEST.sha256").read_bytes()).hexdigest()})); return d, go
+class Cut(Exception): pass
+def cut_at(k, part, f):
+    """Runs F and ends it at file operation K. A write leaves only PART of its bytes. Returns how many operations were begun."""
+    n = [0]; put, mv, trunc = harness.put, harness.os.replace, harness.os.truncate
+    def step(real, torn=None):
+        def g(*a, **kw):
+            n[0] += 1
+            if n[0] == k:
+                if torn and part is not None: torn(*a, **kw)
+                raise Cut
+            return real(*a, **kw)
+        return g
+    torn = lambda path, b, mode="wb": put(path, b[:int(len(b) * part)], mode)
+    with unittest.mock.patch.object(harness, "put", step(put, torn)), unittest.mock.patch.object(harness.os, "replace", step(mv)), unittest.mock.patch.object(harness.os, "truncate", step(trunc)):
+        try: f()
+        except Cut: pass
+    return n[0]
+def every_file(d): return {x.relative_to(d).as_posix(): x.read_bytes() for x in Path(d).rglob("*") if x.is_file()}
+def test_unlogged_prompt_is_seen():
+    """STORAGE-01, the way ChatGPT found it: the prompt file is there, its log entry is not."""
+    c = started([f"message number {i} here" for i in range(12)])
+    with unittest.mock.patch.object(c, "write", side_effect=OSError("cut")):
+        try: c.next()
+        except OSError: pass
+    assert (c.d / "prompts/013.txt").exists() and any("prompts/013.txt" in x for x in c.verify()) and refused(c.export)
+    (c.d / "prompts/013.txt").write_bytes(b"unrelated"); assert c.verify() and refused(c.export)
+def test_no_file_outside_the_log():
+    for name in ("prompts/099.txt", "raw/099.bin", "models.jsonl", "interrupted/001-x.bin", "deep/er/x"):
+        c = started(["a b c"] * 20); assert c.verify() == []; f = c.d / name; f.parent.mkdir(parents=True, exist_ok=True); f.write_bytes(b"x")
+        assert any(name in x for x in c.verify()) and refused(c.export), name
+def test_model_record_is_in_the_chain():
+    """STORAGE-02: the model of each answer can't be taken away or changed without a trace."""
+    d, go = running("fine"); assert go() == 0; c = harness.Chat(d / "chat"); m = [e for e in c.events() if e["event"] == "message"]
+    assert len(m) == 20 and all(e["source"] == {"models": ["fake"], "tries": 1} for e in m) and sorted(every_file(c.d)) == sorted(["log.jsonl"] + [f"raw/{i:03}.bin" for i in range(1, 21)] + [f"prompts/{i:03}.txt" for i in range(1, 21)]) and c.export()["models"] == ["fake"]
+    good = c.log.read_bytes(); c.log.write_bytes(good.replace(b'"fake"', b'"else"', 1)); assert c.verify(), "one changed name breaks the chain"
+    c.log.write_bytes(good); assert c.verify() == []
+    d, go = running("once"); assert go() == 0 and [e["source"]["tries"] for e in harness.Chat(d / "chat").events() if e["event"] == "message"].count(2) == 1
+def rechained(c, change):
+    out = []
+    for e in c.events(): e = {**change(dict(e)), "prev": harness.sha(out[-1]) if out else ""}; out.append(json.dumps(e, sort_keys=True).encode())
+    c.log.write_bytes(b"\n".join(out) + b"\n"); return c.verify()
+def test_model_record_is_required():
+    c = harness.Chat(tmp() / "c"); c.new("claude", "m", "h"); c.next(); assert "model" in (refused(lambda: c.add(b"hi there", 0)) or "") and not list((c.d / "raw").iterdir()), "nothing is stored without it"
+    for bad in ({}, {"models": [], "tries": 1}, {"models": [""], "tries": 1}, {"models": [3], "tries": 1}, {"models": "fake", "tries": 1}, {"models": ["x"]}, {"models": ["x"], "tries": 0}, {"models": ["x"], "tries": True}, "x"): assert refused(lambda: c.add(b"hi there", 0, bad)), bad
+    c.add(b"hi there", 0, SRC); assert c.verify() == []
+    def without(e): e.pop("source", None); return e
+    assert any("model record" in x for x in rechained(c, without)), "also when the whole chain is made new"
+    c = started(["hi there"], ai="claude"); assert any("model record" in x for x in rechained(c, lambda e: {**e, "source": {"models": [], "tries": 1}} if "source" in e else e)), "an empty one too"
+    c = harness.Chat(tmp() / "m"); c.new("mixed", "m", "h"); c.next(); c.add(b"from chatgpt", 0); c.next(); assert refused(lambda: c.add(b"from claude", 0)); c.add(b"from claude", 0, SRC); assert c.verify() == [] and c.export()["models"] == ["fake-model"]
+    assert any("message 2: no model record" in x for x in rechained(c, without)), "in a mixed chat the even messages need it"
+    assert started(["a b c"], ai="chatgpt").verify() == [], "ChatGPT's answers have none, and that is no fault"
+def test_no_model_name_is_no_clean_answer():
+    d, go = running("nameless"); assert go() == 1; c = harness.Chat(d / "chat"); assert len(c.texts()) == 0 and c.verify() == [] and c.events()[-1]["event"] == "stop"
+def test_interrupted_anywhere():
+    """Every file operation of a short run is cut once, with nothing, half and all of its bytes written. Then: seen, nothing overwritten, recovered, finished."""
+    cuts = 0
+    for part in (None, 0, .5, 1):
+        k = 0
+        while True:
+            k += 1; c = started(["first words here", "second words here"])
+            def go(): one_answer(c); one_answer(c)
+            if cut_at(k, part, go) < k: break
+            cuts += 1; was = every_file(c.d)
+            if c.verify():
+                assert refused(c.next) and refused(lambda: c.add(b"other", 0)) and refused(c.export) and every_file(c.d) == was, (part, k, "nothing goes on, nothing is overwritten")
+                c.recover()
+            assert c.verify() == [], (part, k, c.verify()); now = every_file(c.d).values()
+            assert all(any(b in y for y in now) for b in was.values() if b"prev" not in b), (part, k, "a saved file was lost")
+            tail = was["log.jsonl"].rpartition(b"\n")[2]; assert not tail or tail in now, (part, k, "the cut line is kept")
+            while len(c.texts()) < 20: one_answer(c)
+            assert c.verify() == [] and len(c.export()["messages"]) == 20, (part, k)
+    assert cuts == 32, cuts
+def test_recovery_can_be_interrupted_too():
+    cuts = 0
+    for part in (None, .5, 1):
+        for first in range(1, 5):
+            k = 0
+            while True:
+                k += 1; c = started(["first words here"]); cut_at(first, .5, lambda: one_answer(c)); assert c.verify(), first
+                if cut_at(k, part, c.recover) < k: break
+                cuts += 1; c.recover(); assert c.verify() == [] and len(c.texts()) == 1, (part, first, k, c.verify()); one_answer(c); assert c.verify() == []
+    assert cuts > 20, cuts
+def test_recovery_is_logged_and_guarded():
+    c = started(["first words here"]); c.next(); cut_at(2, None, lambda: c.add(b"an answer without a log line", 0)); c.recover(); e = c.events()[-1]
+    assert e["event"] == "recovered" and (c.d / e["file"]).read_bytes() == b"an answer without a log line" and c.export()["recovered"] == 1 and len(c.texts()) == 1
+    c.add(b"an answer without a log line", 0); assert c.verify() == []; (c.d / e["file"]).write_bytes(b"x"); assert c.verify(), "what was set aside is guarded"
+    assert started(["a b c"]).recover() == [], "nothing to do"
+    c = started(["first words here"]); c.next(); cut_at(1, .5, c.next); assert refused(c.recover) is None and c.verify() == [], "a prompt that is logged is not written a second time, so it can't be torn"
+    def rec(**new):
+        c = started(["first words here"]); cut_at(2, None, c.next); c.recover(); return rechained(c, lambda e: {**e, **new} if e["event"] == "recovered" else e)
+    assert rec() == [] and any("out of turn" in x for x in rec(n=3)) and any("out of turn" in x for x in rec(file="raw/001.bin", sha256=harness.sha(b"first words here")))
+def test_recovery_refuses_what_no_interruption_leaves():
+    def case(change, n=2):
+        c = started(["first words here", "second words here"][:n]); change(c); was = every_file(c.d); r = refused(c.recover); assert every_file(c.d) == was, "refused means untouched"; return r
+    w = lambda name, b: lambda c: (c.d / name).write_bytes(b)
+    assert case(w("prompts/003.txt", b"unrelated")), "not the beginning of the right prompt"
+    assert case(w("prompts/099.txt", b"")) and case(w("raw/099.bin", b"x")) and case(w("models.jsonl", b"x")) and case(w("raw/001.bin", b"changed"))
+    assert case(w("raw/003.bin", b"nobody asked")), "an answer before its prompt"
+    def stopped(c): c.stop("x"); c.log.write_bytes(c.log.read_bytes() + b'{"again": fa')
+    assert case(stopped) and refused(harness.Chat(tmp() / "none").recover)
+    def opening(c): c.log.write_bytes(c.log.read_bytes()[:30])
+    assert "opening" in (case(opening) or "")
+def test_an_interrupted_stop_stays_a_stop():
+    for k in (1, 2):      # the answer with a tool call is saved, and its stop entry is missing or cut
+        for part in (None, .5, 1):
+            c = started(["first words here"]); c.next(); cut_at(k, part, lambda: c.add(b"I read a file", 2)); c.recover()
+            if (k, part) != (1, None): assert refused(c.next) and c.export()["stopped"] and c.verify() == [] and len(c.texts()) == 1, (k, part)
+    c = started(["first words here"]); cut_at(1, .9, lambda: c.stop("a reason of some length")); cut_at(1, .1, c.recover); c.recover(); assert refused(c.next) and c.verify() == [] and c.export()["stopped"], "also when the recovery itself was cut"
+    c = started(["first words here"]); cut_at(1, .5, lambda: c.stop("the reader asked for it")); assert c.verify(); c.recover(); assert refused(c.next) and c.verify() == [] and c.export()["stopped"]
+def test_the_runner_refuses_then_goes_on():
+    d, go = running("fine"); c = harness.Chat(d / "chat"); cut = lambda *a, **k: cut_at(30, .5, go)
+    cut(); assert c.verify() and go() == 3, "no traceback, a refusal"; c.recover(); assert go() == 0 and c.verify() == [] and len(c.texts()) == 20
+    c.log.write_bytes(c.log.read_bytes() + b'{"event": "pro'); assert go() == 3, "a cut line is refused, not a crash"
+def test_the_first_approval_is_kept_and_does_not_fit():
+    a = (ROOT / "APPROVAL.json").read_bytes(); assert hashlib.sha256(a).hexdigest() == "0afa4df4ed9bf42453a078c2f00b5bcc2e4cd31270636774dcfe4a9ea13ee678"
+    assert hashlib.sha256((ROOT / "MANIFEST-third-state.sha256").read_bytes()).hexdigest() == json.loads(a)["manifest_sha256"] != hashlib.sha256((ROOT / "MANIFEST.sha256").read_bytes()).hexdigest()
+    old = dict(x.split("  ")[::-1] for x in (ROOT / "MANIFEST-third-state.sha256").read_text().splitlines()); kept = [f for f in old if f.startswith(("results/", "contributions/", "reviews/", "v1/", "AMENDMENT-1"))]
+    assert len(kept) > 25 and all(hashlib.sha256((ROOT / f).read_bytes()).hexdigest() == old[f] for f in kept), "forecasts, reviews, failed first runs and v1 are the approved bytes"
+    d, go = running("fine"); shutil.copy(ROOT / "APPROVAL.json", d / "old.json"); assert go("old.json") == 3
 if __name__ == "__main__":
     names = sys.argv[1:] or [n for n in list(globals()) if n.startswith("test_")]; worst = 0
     for n in names:
