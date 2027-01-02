@@ -1,0 +1,21 @@
+ok    as it is means the bench's own instruction 
+ok    sentence: one line more, nothing else 
+ok    filler: one line more, nothing else 
+ok    sentence and filler have the same number of words 
+ok    the filler names no verdict 
+ok    first pieces of the three words 
+ok    pieces of one word are added up 
+ok    the bench reads the three words 
+ok    three with a number, three without, three open 
+ok    no article twice 
+ok    no silent text mentions bridges 
+ok    neither markup nor made-up edits 
+ok    the same seed, the same sets 
+ok    another seed, other sets 
+ok    a row that is left out stays out 
+ok    18 texts of sets and 3 open ones 
+ok    all three texts of a set have the same claim 
+ok    a changed text is refused 
+ok    too few articles: nothing is picked 
+ok    the form of a question 
+20 of 20 checks

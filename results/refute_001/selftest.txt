@@ -1,0 +1,38 @@
+ok    a perfect player 
+ok    sees it and never says it 
+ok    blind, always SUPPORTED, ties are not seeing 
+ok    parrot, always REFUTED 
+ok    an unreadable answer is wrong 
+ok    unsettled texts are both kinds together 
+ok    REFUTED is likeliest on the silent text: not seen 
+ok    REFUTED on its own text and NOT_SUPPORTED not: seen, not sorted 
+ok    the thumb makes the mute player speak 
+ok    and sits in the middle 
+ok    the thumb leaves a perfect player alone 
+ok    no thumb helps the blind player 
+ok    the thumb also moves open texts 
+ok    sign test 8 against 0 
+ok    sign test 5 against 5 
+ok    no set differs 
+ok    seeing 30 of 30 by guessing 
+ok    0 or more 
+ok    P1 at its bound 
+ok    P2 at its bound 
+ok    P3 at its bound 
+ok    P4 at its bound 
+ok    P5 at its bound 
+ok    P6 at its bound 
+ok    a usable repair, at both bounds 
+ok    room for a search 
+ok    the answer key turned 
+ok    complete answers are read 
+ok    a missing answer 
+ok    a missing open text 
+ok    a double answer 
+ok    one set too many 
+ok    a verdict that does not exist 
+ok    a torn line 
+ok    38 of 39 old answers come back 
+ok    one of the 39 is missing 
+ok    the old file is not complete 
+37 of 37 checks
