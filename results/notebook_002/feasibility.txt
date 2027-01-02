@@ -1,0 +1,5 @@
+Mean over 4000 maps of each world, 40 looks a map
+world   targets on a map   no notebook   the old law as notebook   the world's own law   the pair together
+old                50.66         5.058                    16.727                16.727              1.0000
+split              45.52         4.561                    14.605                14.605              0.5002
+turn               50.72         5.101                     7.508                16.878              1.0000
