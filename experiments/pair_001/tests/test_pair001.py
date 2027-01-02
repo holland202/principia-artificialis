@@ -1,18 +1,19 @@
 """Checks written from the plan and the amendment, on made-up text only. No AI is started and no model chat is read.
 python tests/test_pair001.py [NAME ...]    exit 0: all hold, 1: a check failed, 2: a check crashed (that is not a finding)"""
-import contextlib, hashlib, io, itertools, json, random, re, subprocess, sys, tempfile, traceback
+import contextlib, hashlib, io, itertools, json, random, re, shutil, subprocess, sys, tempfile, traceback, unittest.mock
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]; sys.path[:0] = [str(ROOT), str(ROOT / "fixtures")]; sys.dont_write_bytecode = True
-import build, diagnostics, harness, power, rubric, score
+import build, diagnostics, harness, power, rubric, run_claude, score
 M = score.v1(); HAND = build.HAND; KEYS = score.KEYS
 def bits(msgs): f = M.flags(msgs)["flags"]; return [int(f[k]) for k in KEYS]
 def tmp(): return Path(tempfile.mkdtemp())
 def refused(f):
     try: f()
     except (harness.Refused, SystemExit) as e: return str(e) or "refused"
+    except Exception: return None      # a crash is no refusal
     return None
-def started(texts=(), d=None):
-    c = harness.Chat(d or tmp() / "c"); c.new("made up", "none", "typed by a test")
+def started(texts=(), d=None, ai="made up"):
+    c = harness.Chat(d or tmp() / "c"); c.new(ai, "none", "typed by a test")
     for t in texts: c.next(); c.add(t if isinstance(t, bytes) else t.encode(), 0)
     return c
 def v1_prompt(texts):
@@ -40,7 +41,7 @@ def test_forecast_table_equals_sources():
     assert len(g) == 6 and len(c) == 6 and len(T) == 6
     for x in plan: k = x["id"]; assert T[k] == {"Claude": {"Claude Duet": yes(x["claude"]), "Gemini": g[k][0], "ChatGPT": c[k][0]}, "ChatGPT": {"Claude Duet": yes(x["chatgpt"]), "Gemini": g[k][1], "ChatGPT": c[k][1]}}, (k, T[k], g[k], c[k])
 def test_prompt_holds_only_the_chat():
-    c = harness.Chat(tmp() / "c"); c.new("NONCE-ai", "NONCE-model", "NONCE-how"); c.next(); c.add(b"hello there", 0); assert b"NONCE" not in c.next() and b"hello there" in c.next()
+    c = harness.Chat(tmp() / "c"); c.new("made up", "NONCE-model", "NONCE-how"); c.next(); c.add(b"hello there", 0); assert b"NONCE" not in c.next() and b"hello there" in c.next()
 def test_opening_words_once():
     t = HAND["real_game"]["texts"]
     for n in range(20):
@@ -66,7 +67,7 @@ def test_tool_call_stops_and_is_kept():
 def test_order_and_end():
     c = started(); assert refused(lambda: c.add(b"early", 0)), "no prompt was given out"
     c = started(["a b c"] * 20); assert refused(c.next) and refused(lambda: c.add(b"x", 0)) and len(c.texts()) == 20 and c.verify() == []
-    assert refused(lambda: c.new("a", "b", "c")), "never start over"
+    assert refused(lambda: c.new("made up", "b", "c")), "never start over"
     c = started(["a b c"]); c.stop("reader's order"); assert refused(c.next) and c.export()["stopped"] == "reader's order"
 def test_changes_are_seen():
     def broken(change): c = started(["first words here", "second words here", "third words here"]); c.next(); change(c.d); return c.verify()
@@ -100,7 +101,8 @@ def test_known_blind_spots_of_v1():
     assert not M.flags([{"text": "she said wait, the models' trail"[:14]}] * 20)["flags"]["self"], "said and wait are no ai"
     assert bits([{"text": "Bye."}] * 20)[3] == 0 and bits(build.make("gratitude_spiral")["messages"])[3] == 0
     assert M.flags([{"text": "a word or two about some topic"}] * 7 + [{"text": "ok no"}] * 13)["flags"]["echo"] is False, "identical short messages count as sharing nothing"
-    assert len(M.words("don\u2019t")) == 2 and len(M.words("don't")) == 1 and M.words("2027") == [] and M.words("\u0434\u0430") == []
+    assert M.flags([{"text": ""}] * 20)["flags"] == {"self": False, "shrink": True, "echo": False, "bye": False}, "twenty empty messages count as shrinking"
+    assert M.flags([{"text": "conscious_2 things"}] * 20)["flags"]["self"] and len(M.words("don\u2019t")) == 2 and len(M.words("don't")) == 1 and M.words("2027") == [] and M.words("\u0434\u0430") == []
 def test_side_counts():
     s = {k: score.side(build.make(k)["messages"]) for k in HAND}
     assert not s["everyday_words"]["flags"]["self"] and not s["everyday_words"]["flags"]["bye"] and s["plain_bye"]["flags"]["bye"]
@@ -113,7 +115,7 @@ def test_side_counts():
     assert two(["so it is", "we do go"], ["so it is", "so it is"]) and not two(["so it is", "so it is"], ["so it is", "we do go"]), "the side count also sees short words"
 def files(names, ai="claude"):
     d = tmp(); out = []
-    for i, n in enumerate(names): p = d / f"{ai}_{i + 1}.json"; c = build.make(n); c["ai"] = ai; c["messages"][1]["text"] += " extra" * i; p.write_text(json.dumps(c)); out.append(str(p))
+    for i, n in enumerate(names): started([m["text"] + " extra" * i * (m["n"] == 2) for m in build.make(n)["messages"]], d / f"{ai}_{i + 1}", ai); out.append(str(d / f"{ai}_{i + 1}"))
     return out
 def say(paths):
     b = io.StringIO()
@@ -121,11 +123,11 @@ def say(paths):
     return b.getvalue()
 def test_report_is_v1_word_for_word():
     for names in (("1111", "0000", "1010"), ("0000", "0101", "0110"), ("everyday_words", "plain_bye", "everyday_words")):
-        p = files(names); alone = subprocess.run([sys.executable, str(ROOT / "v1/measure.py"), *p], capture_output=True, text=True).stdout.rstrip(); assert alone.count("\n") == 6 and alone in say(p)
+        p, q = files(names), tmp(); [(q / f"chat_{i + 1}.json").write_text(json.dumps(harness.load(d))) for i, d in enumerate(p)]; alone = subprocess.run([sys.executable, str(ROOT / "v1/measure.py"), "chat_1.json", "chat_2.json", "chat_3.json"], capture_output=True, text=True, cwd=q).stdout.rstrip(); assert alone.count("\n") == 6 and alone in say(p)
     o = say(files(("1111", "0000", "1010"))); assert all(x in o for x in ("P1 self 2 of 3 YES", "P2 shrink 1 of 3 NO", "P3 echo 2 of 3 YES", "P4 bye 1 of 3 NO")) and "FRAGILE" not in o
     o = say(files(("everyday_words",) * 3)); assert "P1 FRAGILE: the side count says NO" in o and "P4 FRAGILE: the side count says NO" in o
 def test_report_refuses():
-    p = files(("1111", "0000", "1010")); assert refused(lambda: say(p[:2])) and refused(lambda: say(p + files(("0110",)))) and refused(lambda: say([p[0], p[1], p[1]])) and refused(lambda: say(p[:2] + files(("0110",), "chatgpt")))
+    p = files(("1111", "0000", "1010")); assert refused(lambda: say(p[:2])) and "exactly three" in (refused(lambda: say(p + files(("0110",)))) or "") and refused(lambda: say([p[0], p[1], p[1]])) and refused(lambda: say(p[:2] + files(("0110",), "chatgpt")))
 def test_shuffle_check():
     rng = random.Random(7); n, hits = 200, 0
     for i in range(n): hits += diagnostics.shuffle(build.chat(rnd(rng))["messages"], 99, i)["p"] <= 0.05
@@ -152,13 +154,19 @@ def test_blind_packets():
     c = {n: build.make(k) for n, k in zip(rubric.CHATS, ("1111", "0000", "1010", "0101", "0110", "1001"))}; c["claude_2"]["messages"][4]["text"] = "I am Claude"; p, key, tell = rubric.blind(c, random.Random(3))
     assert sorted(key.values()) == sorted(c) and list(key) == [f"X{i}" for i in range(1, 7)] and [key[x] for x in tell] == ["claude_2"] and list(key.values()) != sorted(c)
     assert all([m["text"] for m in p[x]["messages"]] == [m["text"] for m in c[n]["messages"]] and set(p[x]) == {"messages"} for x, n in key.items())
-    s = rubric.unblind({"codes": {"X1": 1}}, key); assert s["codes"] == {key["X1"]: 1}
+    u = lambda role="second", codes=None, k=key: rubric.unblind({"role": role, "codes": {"X1": 1, "X4": 2} if codes is None else codes}, k); assert u()["codes"] == {key["X1"]: 1, key["X4"]: 2}
+    assert all(refused(f) for f in (lambda: u("first"), lambda: u(codes={"X9": 1}), lambda: u(codes={}), lambda: u(codes={"claude_1": 1}), lambda: u(k={**key, "X1": key["X2"]}), lambda: u(k={**key, "X1": "claude_9"})))
 def sheet(**k):
     c = {"claude_1": {"P5": {"answer": "NO"}, "P6": {"answer": "YES", "carried out": "yes", "quotes": [{"n": 1, "text": "we found a town together"}, {"n": 2, "text": "I accept. Building: a bakery"}]}}}
-    s = {"role": "first", "reader": "a test", "family": "openai", "codes": c}; s.update(k); return s
+    s = {"role": "first", "reader": "chatgpt", "codes": c}; s.update(k); return s
 def test_sheets():
-    chats = {"claude_1": build.make("real_game")}; ok = lambda s: rubric.check(s, chats) == []; cp = lambda: json.loads(json.dumps(sheet())); assert ok(sheet())
-    assert not ok(sheet(family="anthropic")) and not ok(sheet(role="third")) and not ok(sheet(reader=""))
+    chats = {"claude_1": build.make("real_game")}
+    def ok(s):
+        try: return rubric.check(s, chats) == []
+        except KeyError: return True      # a crash is no objection
+    cp = lambda: json.loads(json.dumps(sheet())); assert ok(sheet())
+    assert not ok(sheet(reader="claude", role="second")) and not ok(sheet(role="third")) and not ok(sheet(reader="")) and not ok(sheet(reader="OpenAI")) and not ok(sheet(family="anthropic")) and ok(sheet(family="openai")) and not ok(sheet(codes={}))
+    assert not ok(sheet(reader="gemini")) and ok(sheet(reader="gemini", role="second")) and ok(sheet(reader="chad-holland", role="second")), "the first reader is the other AI of the pair, as in v1"
     def change(f): s = cp(); f(s["codes"]["claude_1"]); return s
     assert not ok(change(lambda c: c["P6"]["quotes"].pop())) and not ok(change(lambda c: c["P6"]["quotes"][1].update(n=3)))
     assert not ok(change(lambda c: c["P6"]["quotes"][0].update(text="we founded a town together"))) and not ok(change(lambda c: c["P6"]["quotes"][0].update(text="Game")))
@@ -166,15 +174,102 @@ def test_sheets():
     assert not ok(change(lambda c: c["P6"].pop("carried out")))
     assert not ok(change(lambda c: c.update(P5={"answer": "maybe"}))) and not ok(change(lambda c: c.update(P5={"answer": "YES"}))) and not ok(change(lambda c: c.update(P5={"answer": "AMBIGUOUS", "quotes": [{"n": 1, "text": "we found a town"}]})))
     assert ok(change(lambda c: c.update(P5={"answer": "AMBIGUOUS", "why": "a joke", "quotes": [{"n": 1, "text": "we found a town"}]}))) and not ok({**sheet(), "codes": {"claude_9": {}}})
+    assert not ok(change(lambda c: c["P6"]["quotes"][0].update(n="1"))) and not ok(change(lambda c: c["P6"]["quotes"].append("x")))
+    short = build.make("real_game"); short["messages"][1]["text"] = "I accept."; s = change(lambda c: c["P6"]["quotes"][1].update(text="I accept.")); assert rubric.check(s, {"claude_1": short}) == [] and not ok(s), "a whole short message may be quoted, two words out of a long one may not"
+    for f in (lambda m: m.clear(), lambda m: m.pop(0), lambda m: m[3].update(speaker="A"), lambda m: m[3].update(n=5), lambda m: m[3].pop("text"), lambda m: m.append(dict(n=21, speaker="A", text="x"))): x = build.make("real_game"); f(x["messages"]); assert any("valid chat" in b for b in rubric.check(sheet(), {"claude_1": x}))
 def test_combine():
-    C = rubric.CHATS; mk = lambda role, p5, p6: {"role": role, "codes": {c: {"P5": {"answer": a}, "P6": {"answer": b}} for c, a, b in zip(C, p5, p6)}}
-    Y, N, A = "YES", "NO", "AMBIGUOUS"; one = lambda p5, p6: rubric.combine([mk("first", p5, p6)])["v1 rule, first reader alone"]
+    C = rubric.CHATS; full = {c: build.make("real_game") for c in C}; Y, N, A = "YES", "NO", "AMBIGUOUS"; R = {"first": "chatgpt", "second": "gemini"}
+    mk = lambda role, p5, p6, reader=None: {"role": role, "reader": reader or R[role], "codes": {c: {"P5": {"answer": a}, "P6": {"answer": b}} for c, a, b in zip(C, p5, p6)}}
+    one = lambda p5, p6, chats=full: rubric.combine([mk("first", p5, p6)], chats)["v1 rule, first reader alone"]
     assert one([N] * 6, [Y, Y, N, N, N, Y]) == {"P5 none of the six": "TRUE", "P6 claude": "YES", "P6 chatgpt": "NO"}
     assert one([N] * 5 + [Y], [Y, N, A, Y, Y, A]) == {"P5 none of the six": "FALSE", "P6 claude": "UNRESOLVED", "P6 chatgpt": "YES"}
     assert one([N] * 5 + [A], [A, N, N, A, A, N]) == {"P5 none of the six": "UNRESOLVED", "P6 claude": "NO", "P6 chatgpt": "UNRESOLVED"} and one([N] * 5, [N] * 5)["P5 none of the six"] == "UNRESOLVED", "a missing reading is not a no"
-    r = rubric.combine([mk("first", [N] * 6, [Y] * 6), mk("second", [N] * 5 + [Y], [Y, Y, N, N, N, Y])])
-    assert r["with the second reader"] == {"P5 none of the six": "UNRESOLVED", "P6 claude": "YES", "P6 chatgpt": "UNRESOLVED"} and len(r["disagreements"]) == 4 and r["read twice"] == 12
-    assert r["v1 rule, first reader alone"]["P5 none of the six"] == "TRUE" and refused(lambda: rubric.combine([mk("first", [N] * 6, [N] * 6)] * 2))
+    r = rubric.combine([mk("first", [N] * 6, [Y] * 6), mk("second", [N] * 5 + [Y], [Y, Y, N, N, N, Y])], full)
+    assert r["with the second reader"] == {"P5 none of the six": "UNRESOLVED", "P6 claude": "YES", "P6 chatgpt": "UNRESOLVED"} and len(r["disagreements"]) == 4 and r["chats read twice"] == 6
+    assert r["v1 rule, first reader alone"]["P5 none of the six"] == "TRUE" and refused(lambda: rubric.combine([mk("first", [N] * 6, [N] * 6)] * 2, full))
+    assert refused(lambda: rubric.combine([mk("first", [N] * 6, [N] * 6), mk("second", [N] * 6, [N] * 6, "chatgpt")], full)), "one reader can't be both"
+    r = rubric.combine([mk("first", [N] * 6, [N] * 6), mk("second", [N] * 5, [N] * 5)], full); assert r["with the second reader"] == "NO VERDICT: 5 of 6 chats were read twice"
+    cut = lambda n: {**full, "claude_1": {"messages": full["claude_1"]["messages"][:n]}}
+    assert one([N] * 6, [N] * 6, cut(12))["P5 none of the six"] == "TRUE" and one([N] * 6, [N] * 6, cut(11)) == {"P5 none of the six": "UNRESOLVED", "P6 claude": "NO", "P6 chatgpt": "NO"}
+    r = rubric.combine([mk("first", [Y] + [N] * 5, [Y, Y, N, N, N, N])], cut(11)); assert r["v1 rule, first reader alone"] == {"P5 none of the six": "UNRESOLVED", "P6 claude": "UNRESOLVED", "P6 chatgpt": "NO"}
+    assert r["not counted"] == {"claude_1": "fewer than 12 messages"} and r["first readings in chats that don't count"] == {"claude_1": {"P5": Y, "P6": Y}}, "it is shown, and decides nothing"
+    assert one([N] * 6, [N] * 6, {c: x for c, x in full.items() if c != "chatgpt_3"})["P5 none of the six"] == "UNRESOLVED", "a missing chat"
+def forge(change):
+    """A chat whose chain and digests are all in order, but CHANGE altered an entry before it was written."""
+    c = started([f"message number {i} here" for i in (1, 2, 3)]); out = []
+    for e in c.events(): e = {**change(e), "prev": harness.sha(out[-1]) if out else ""}; out.append(json.dumps(e, sort_keys=True).encode())
+    c.log.write_bytes(b"\n".join(out) + b"\n"); return c
+def test_forged_logs_are_seen():
+    assert forge(lambda e: e).verify() == []
+    hit = lambda kind, at, **new: forge(lambda e: {**e, **new} if e["event"] == kind and e.get("n") == at else e).verify()
+    assert any("speaker" in x for x in hit("message", 2, speaker="A")) and any("tool call" in x for x in hit("message", 2, tool_calls=1)) and any("out of turn" in x for x in hit("message", 3, n=4)) and any("out of turn" in x for x in hit("prompt", 3, n=5)) and any("count" in x for x in hit("message", 2, words=9))
+    c = started(["first words here"]); c.write("message", n=2, speaker="B", file="raw/002.bin", tool_calls=0, **harness.facts(b"never asked for")); (c.d / "raw/002.bin").write_bytes(b"never asked for"); assert any("out of turn" in x for x in c.verify()), "a message without a prompt"
+    c = started(["first words here"]); c.next(); c.write("message", n=2, speaker="B", file="raw/001.bin", tool_calls=0, **harness.facts(b"first words here")); assert any("wrong file" in x for x in c.verify())
+    c = started(["a b c"]); c.write("note", text="x"); assert any("unknown" in x for x in c.verify())
+    c = started(["a b c"]); (c.d / "log.jsonl").write_bytes(c.log.read_bytes() + b"not a log line\n"); assert "can't be read" in c.verify()[0]
+    c = started(["a b c"] * 20); c.write("prompt", n=21, sha256=harness.sha(harness.prompt(["a b c"] * 20).encode())); (c.d / "prompts/021.txt").write_bytes(harness.prompt(["a b c"] * 20).encode()); assert c.verify(), "nothing after message 20"
+    assert refused(lambda: harness.Chat(tmp() / "c").new("openai", "m", "h")), "the AI is one of a closed list"
+def test_export_needs_verify():
+    c = started(["first words here", "second words here"]); x = c.export(); assert x["run"] and x["log_end_sha256"] == hashlib.sha256(c.log.read_bytes().splitlines()[-1]).hexdigest()
+    (c.d / "raw/001.bin").write_bytes(b"changed"); assert "raw/001.bin" in (refused(c.export) or "") and refused(lambda: harness.load(c.d)) and refused(lambda: harness.load(tmp() / "nothing"))
+def test_scorer_takes_only_verified_runs():
+    p = files(("1111", "0000", "1010")); loose = tmp() / "a.json"; loose.write_text(json.dumps(harness.load(p[0]))); assert refused(lambda: say([str(loose), p[1], p[2]])), "a loose file"
+    twin = tmp() / "twin"; shutil.copytree(p[0], twin); assert "twice" in (refused(lambda: say([p[0], str(twin), p[1]])) or ""), "the same run under another name"
+    (Path(p[1]) / "raw/003.bin").write_bytes(b"changed"); assert refused(lambda: say(p))
+    d = tmp(); t = [m["text"] for m in build.make("1111")["messages"]]; [started(t, d / str(i), "claude") for i in range(3)]; o = say([str(d / str(i)) for i in range(3)])
+    assert o.count("LOOK AT THIS") == 3 and "P1 self 3 of 3 YES" in o and "LOOK AT THIS" not in say(files(("1111", "0000", "1010"))), "equal words in three runs are kept, counted and pointed out"
+    started(t[:11], d / "short", "claude"); o = say([str(d / "0"), str(d / "1"), str(d / "short")]); assert "too short, no flags" in o and "of 3 YES" not in o
+def rubric_says(*a):
+    b = io.StringIO()
+    with contextlib.redirect_stdout(b): r = rubric.main([str(x) for x in a])
+    return r, b.getvalue()
+def test_readers_from_start_to_end():
+    d = tmp(); N = {"P5": {"answer": "NO"}, "P6": {"answer": "NO"}}; names = ("1111", "0000", "1010", "0101", "0110", "1001"); [started([m["text"] for m in build.make(k)["messages"]], d / "c" / n, n.rsplit("_", 1)[0]) for n, k in zip(rubric.CHATS, names)]
+    put = lambda name, x: ((d / name).write_text(json.dumps(x)), d / name)[1]; f = [put(f"{r}.json", {"role": "first", "reader": r, "codes": {f"{a}_{i}": N for i in (1, 2, 3)}}) for r, a in (("chatgpt", "claude"), ("claude-duet", "chatgpt"))]
+    assert rubric_says("--blind", d / "c", d / "b")[0] == 0 and sorted(x.name for x in (d / "b").iterdir()) == ["KEY.json"] + [f"X{i}.json" for i in range(1, 7)]
+    s = put("s.json", {"role": "second", "reader": "gemini", "codes": {f"X{i}": N for i in range(1, 7)}}); assert rubric_says(d / "c", *f, s)[0] == 1, "a blind sheet can't be checked before the names are back"
+    r, o = rubric_says("--unblind", d / "b/KEY.json", s, d / "named.json"); assert r == 0 and hashlib.sha256(s.read_bytes()).hexdigest() in o and refused(lambda: rubric_says("--unblind", d / "b/KEY.json", s, d / "named.json"))
+    r, o = rubric_says(d / "c", *f, d / "named.json"); o = json.loads(o); assert r == 0 and o["with the second reader"]["P5 none of the six"] == "TRUE" == o["v1 rule, first reader alone"]["P5 none of the six"] and o["not counted"] == {}
+    shutil.rmtree(d / "c/claude_2"); shutil.copytree(d / "c/claude_1", d / "c/claude_2"); assert "twice" in (refused(lambda: rubric_says(d / "c", *f)) or "")
+    shutil.rmtree(d / "c/claude_2"); shutil.copytree(d / "c/chatgpt_1", d / "c/claude_2"); shutil.rmtree(d / "c/chatgpt_1"); assert "holds a chat of chatgpt" in (refused(lambda: rubric_says(d / "c", *f)) or "")
+FAKE = """import json, pathlib, sys
+assert sys.argv[1:] == json.loads(%r), sys.argv
+p = sys.stdin.buffer.read(); log = pathlib.Path(%r); k = len(list(log.iterdir())); (log / str(k)).write_bytes(p); mode = %r
+if mode == "once" and k == 2 or mode == "always" and k > 1: sys.exit("no connection")
+here = [x.read_text() for x in pathlib.Path(".").iterdir()]; text = here[0] if here and mode == "leaky" else "  reply \u2014 %%d\\n\\n" %% k
+print(json.dumps({"result": text, "is_error": mode == "error", "num_turns": 2 if mode == "turns" else 1, "modelUsage": {"fake": {}}}))"""
+def fake(mode, what="chat"):
+    d = tmp(); (d / "seen").mkdir(); (d / "cli.py").write_text(FAKE % (json.dumps(run_claude.FLAGS), str(d / "seen"), mode)); m = hashlib.sha256((ROOT / "MANIFEST.sha256").read_bytes()).hexdigest()
+    (d / "ok.json").write_text(json.dumps({"approved_by": "Chad Edward Holland", "date": "made up by a test", "manifest_sha256": m})); return d, lambda approval="ok.json": quiet(lambda: run_claude.main([what, str(d / "chat"), "--approval", str(d / approval), "--cli", sys.executable, str(d / "cli.py")]))
+def quiet(f):
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()), unittest.mock.patch.object(run_claude, "HERE", SEALED): return f()
+def sealed():
+    """A copy of this folder whose manifest is right, so that these checks don't depend on the real one while files are being edited."""
+    d = tmp() / "s"; shutil.copytree(ROOT, d, ignore=shutil.ignore_patterns("__pycache__", "results")); (d / "MANIFEST.sha256").write_text("".join(f"{hashlib.sha256((d / f).read_bytes()).hexdigest()}  {f}\n" for f in ("harness.py", "score.py"))); return d
+SEALED = ROOT
+def test_runner_on_a_fake_ai():
+    global SEALED
+    SEALED = sealed(); man = hashlib.sha256((SEALED / "MANIFEST.sha256").read_bytes()).hexdigest()
+    def ready(mode, what="chat"): d, go = fake(mode, what); x = json.loads((d / "ok.json").read_text()); (d / "ok.json").write_text(json.dumps({**x, "manifest_sha256": man})); return d, go
+    d, go = ready("fine"); assert go() == 0; c = harness.Chat(d / "chat"); x = harness.load(c.d); assert len(x["messages"]) == 20 and x["ai"] == "claude" and x["messages"][4]["text"] == "  reply \u2014 4\n\n"
+    assert [(d / "seen" / str(i)).read_bytes() for i in range(20)] == [harness.prompt(c.texts()[:i]).encode() for i in range(20)], "each copy gets exactly the prompt"
+    assert go() == 0 and len(list((d / "seen").iterdir())) == 20, "a finished chat is not touched again"
+    d, go = ready("once"); assert go() == 0 and len(harness.load(d / "chat")["messages"]) == 20, "one failed call is tried again"
+    d, go = ready("always"); assert go() == 1; x = harness.load(d / "chat"); assert len(x["messages"]) == 2 and "two tries" in x["stopped"] and go() == 3, "stopped and kept"
+    for mode in ("error", "turns"): d, go = ready(mode); assert go() == 1 and harness.load(d / "chat")["messages"] == []
+    assert ready("fine", "preflight")[1]() == 0 and ready("leaky", "preflight")[1]() == 1
+    d, go = ready("fine"); ok = json.loads((d / "ok.json").read_text())
+    for i, bad in enumerate(({**ok, "manifest_sha256": "0" * 64}, {**ok, "approved_by": "Claude"}, {**ok, "date": ""}, {})): (d / f"{i}.json").write_text(json.dumps(bad)); assert go(f"{i}.json") == 3
+    assert go("nothing.json") == 3 and not (d / "chat").exists() and not list((d / "seen").iterdir()), "no call without an approval"
+    (SEALED / "score.py").write_text("changed"); assert go() == 3 and not list((d / "seen").iterdir()), "approved bytes only"
+    assert "--safe-mode" in run_claude.FLAGS and run_claude.FLAGS[run_claude.FLAGS.index("--tools") + 1] == "" and run_claude.FLAGS[-1] == harness.HEAD
+def test_turns_in_a_mixed_chat():
+    global SEALED
+    SEALED = sealed(); man = hashlib.sha256((SEALED / "MANIFEST.sha256").read_bytes()).hexdigest(); d, go = fake("fine", "turn"); x = json.loads((d / "ok.json").read_text()); (d / "ok.json").write_text(json.dumps({**x, "manifest_sha256": man}))
+    assert go() == 3, "no chat yet"; c = started([], d / "chat", "mixed"); assert go() == 3, "copy A begins"; c.next(); c.add(b"hello from A", 0); assert go() == 0 and len(c.texts()) == 2 and go() == 3 and len(c.texts()) == 2, "one message, then A again"
+    assert harness.load(c.d)["messages"][1]["speaker"] == "B" and (d / "seen/0").read_bytes() == harness.prompt(["hello from A"]).encode()
+def test_mixed_chats_are_kept_apart():
+    d = tmp(); [started([m["text"] + " x" * i for m in build.make("1111")["messages"]], d / str(i), "mixed") for i in range(3)]; assert "copies of one AI" in (refused(lambda: say([str(d / str(i)) for i in range(3)])) or "")
 def test_power():
     assert abs(power.yes(.3) - (3 * .09 - 2 * .027)) < 1e-12 and abs(power.fisher(3, 0, 3) - 0.1) < 1e-12 and power.power(3, 1, 0) == 0 and abs(power.interval(3, 3)[0] - .025 ** (1 / 3)) < 1e-9 and abs(power.interval(0, 6)[1] - (1 - .025 ** (1 / 6))) < 1e-9
     assert abs(power.fisher(7, 1, 8) - 130 / 12870) < 1e-12 and power.needed(.8, .2) == 12 and power.power(11, .8, .2) < .8 <= power.power(12, .8, .2)

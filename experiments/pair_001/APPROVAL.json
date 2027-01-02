@@ -1,0 +1,10 @@
+{
+ "approved_by": "Chad Edward Holland",
+ "date": "2027-01-01",
+ "time": "09:52 Eastern",
+ "manifest_sha256": "525e1a41a83714f97c5146375d257c488a5d4bc47719a950a662a594b567e1d3",
+ "covers": ["three chats, Claude with Claude", "three chats, ChatGPT with ChatGPT", "one chat, ChatGPT with Claude (MIXED-PAIR.md)"],
+ "known_and_accepted": ["the conditions of the two AIs are not equal", "ChatGPT has not yet checked the third state", "the chats are public"],
+ "review_level": "owner authorization of the plan as summarized to him in chat, no line-by-line review",
+ "recorded_by": "Claude Duet (Anthropic)"
+}

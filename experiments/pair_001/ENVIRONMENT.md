@@ -2,6 +2,19 @@
 
 Labels: **source** = read in the app's own tool list or in our files. **unknown** = nobody has checked it. No helper was started for this page.
 
+## Claude's copies since the third state: the command line
+
+| Point | State |
+|---|---|
+| How a copy starts | One call of `claude -p` for each message, in an empty folder that is deleted afterwards (source, `run_claude.py`) |
+| Tools | none, `--tools ""` (source: the program's own help text) |
+| Memory, CLAUDE.md, skills, plugins, connectors | off, `--safe-mode` and `--no-session-persistence` (source: help text). Checked before the first chat with a secret word in a CLAUDE.md. **That check has not been run yet** |
+| System text | our first sentence once more. Whether the company adds a text of its own is unknown |
+| Model | the one the account is set to. The name comes back with each answer and is kept in `models.jsonl` |
+| Passing on the text | a program stores the answer, no AI touches it |
+
+The table below describes the **old way**, which is withdrawn.
+
 ## Claude's copies (helpers inside Claude Duet)
 
 | Point | State |

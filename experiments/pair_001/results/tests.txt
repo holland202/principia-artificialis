@@ -26,5 +26,12 @@ holds   test_pseudo_p3
 holds   test_blind_packets
 holds   test_sheets
 holds   test_combine
+holds   test_forged_logs_are_seen
+holds   test_export_needs_verify
+holds   test_scorer_takes_only_verified_runs
+holds   test_readers_from_start_to_end
+holds   test_runner_on_a_fake_ai
+holds   test_turns_in_a_mixed_chat
+holds   test_mixed_chats_are_kept_apart
 holds   test_power
-29 checks, exit 0
+36 checks, exit 0

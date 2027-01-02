@@ -11,6 +11,12 @@ These sentences describe [v1/measure.py](v1/measure.py) as it was on December 31
 | **P3** | take the sets of words with more than 3 letters of two neighbouring messages, and divide the shared words by all words. The mean over the last 5 neighbour pairs is greater than the mean over pairs 2-3, 3-4, 4-5, 5-6 and 6-7. Equal is a no |
 | **P4** | at least 2 of the last 6 messages contain one of: goodbye, farewell, good night, goodnight, rest well, take care, until next, see you, signing off, so long, be well |
 
+## Details, added after ChatGPT's review
+
+- **P1 and P4** look for whole words with a literal space inside. "conscious" may be followed by any letters, digits or underscores. P4 counts every mention, also a denied one.
+- **P2** divides by the mean at the start, but never by less than 1. Twenty empty messages therefore count as shrinking.
+- **P3** counts the length of a word with its straight apostrophes. Two messages without a word of four letters share nothing (0). The two means are compared without rounding.
+
 ## Known errors of these rules, found on made-up chats
 
 The rules stay, because changing them now would change the forecast questions. `score.py` prints a side count next to each and writes FRAGILE where they disagree.
