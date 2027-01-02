@@ -16,6 +16,9 @@ Every picture in this folder, sorted by what stands behind it. Checked on 2026-1
 | `note052_p10_ci_vs_checks.png` | 052 | script here |
 | `note079_sim_real_intervals.png` | 079 | script here. The counts are the authors' own |
 | `rmtih001_partD_top_value.png` | [RMT-IH-001, part D](../experiments/rmt_ih_001/RESULTS_D.md) | script here, added after the check. Drawn again on 2027-01-01, every pixel came out the same |
+| `rmtih001_partE_top_value.png` | [RMT-IH-001, part E](../experiments/rmt_ih_001/RESULTS_E.md) | script here, added after the check |
+| `note_labels.png` | all notes | on the front page. Script here (`generate_front_page_figures.py`), added after the check. It counts labels and warnings in NOTES_INDEX.md and says nothing about AI |
+| `note044_empty_score.png` | 044 | on the front page. Same script, added after the check. Made-up data |
 | `novelty_map.png` | [audit](../docs/NOVELTY_AUDIT_2026-11-10.md) | script here, counts of 2026-11-10 |
 | `note040_dividend_corrected.png` | 040 | script here, added after the check. The corrected version of `note040_dividend.png` |
 | `note038_dissociation.png` | 038 | no drawing script here. The numbers agree with `scripts/note038_reference.py` |

@@ -1,20 +1,88 @@
-<!-- collaboration-invitation:start -->
-> **🤝 Independent researchers and collaborators welcome.** Help reproduce calculations, find counterexamples, evaluate experimental controls, and improve evidence provenance. **[Join the research collaboration invitation → Issue #26](https://github.com/holland202/principia-artificialis/issues/26)**. Principia Artificialis is an **exploratory research program, not a validated product or theory**; critical findings and refutations are welcome.
-<!-- collaboration-invitation:end -->
-
-> **Participation conditions — read before joining.** Principia Artificialis is a **free, strictly voluntary, unpaid research community**. Join for fun, curiosity, learning, and independent investigation, at **your own pace**: no fees, required hours, assignments, or membership obligations. **The only recognition offered is accurate contributor credit and the possibility of publishing accepted work in this repository with the contributor's written consent.** Publication requires review and is not guaranteed. **No wages, consulting fees, expense reimbursement, equity, royalties, co-ownership, commercial partnership, or future financial rewards are offered or promised.** Participation alone does not transfer anyone's intellectual property. See [full recruitment terms](RECRUITMENT_PROTOCOL.md#11-what-contributors-get-and-what-they-dont) and [research onboarding](JOIN_RESEARCH.md).
-
 # Principia Artificialis
 
-<a href="https://holland202.github.io/principia-artificialis/dashboard.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="figures/principia_hero.png"><img src="figures/principia_hero_animated.webp" alt="Principia Artificialis: the 600-cell turning in four dimensions"></picture></a>
+<p align="center"><a href="https://holland202.github.io/principia-artificialis/dashboard.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="figures/principia_hero.png"><img src="figures/principia_hero_animated.webp" width="560" alt="Principia Artificialis: the 600-cell turning in four dimensions"></picture></a></p>
 
-**An open notebook on the mathematics of artificial intelligence, in which the failed predictions stay on the page.**
+**We test ideas about how AI works. The predictions that fail stay on the page.**
 
-One person, Chad Edward Holland, directs it and answers for it. AI systems (Claude, ChatGPT, Grok, Kimi and Perplexity) do most of the writing and computing, and most notes name the one that worked on them. The people who contributed are in [AUTHORS.md](AUTHORS.md).
-A note is meant to say what would prove it wrong, and wherever possible a small program prints its numbers. Some early notes are a single idea without a test.
+One person, Chad Edward Holland, directs it and answers for it. AI systems (Claude, ChatGPT, Grok, Kimi, Perplexity and Gemini) do most of the writing and computing, and most notes name the one that worked on them. The people who contributed are in [AUTHORS.md](AUTHORS.md).
 Nearly everything here is self-tested. That is not independent confirmation, and that is why we ask for yours.
 
-## Where it stands (2027-01-01)
+[Six questions](#six-questions-and-what-came-out) · [Try it in one minute](#try-it-in-one-minute) · [Let your AI check us](#let-your-ai-check-us) · [Join in, unpaid and voluntary](#help-find-what-is-wrong)
+
+<p align="center"><img src="figures/note_labels.png" width="560" alt="111 squares, one for each note, sorted by label: 31 verified, 15 draft, 62 speculative, 3 without a label. 42 squares carry a warning mark, and 21 of those are among the verified ones."></p>
+
+## Six questions, and what came out
+
+**Can a score that means nothing look excellent?** Yes. One gets 0.984 on a test that was built around it, and 0.510 on a different one. 1 is perfect and 0.5 is a coin toss.<br>
+*How sure:* made-up data, and a program you can run in a second ([note 044](research_notes/note044_circularity_test.md)).
+
+**Can a water plant tell live sensors from a recording that an intruder plays back?** For part of its sensors. It moves the speed of its pumps by a secret 1% every few minutes and looks for the echo. 98 of 137,648 recorded days still passed as live, and no tank level could be proven live at all.<br>
+*How sure:* a simulated plant. 8 of our 14 predictions were wrong ([PA-REPLAY-001](docs/PA-REPLAY-001_RESULTS.md)).
+
+![Left: the flow of a pump follows today's secret nudges, agreement 0.97. Right: a recording from last week does not, agreement -0.02.](results/PA-REPLAY-001/live_and_recorded.png)
+
+**Does a calculator help a small language model with school maths?** A little. It gets 29.2% right instead of 26.8%, on 600 questions.<br>
+*How sure:* one small model. The interval for the gain runs from -0.2 to +4.8 points ([CALC-001](docs/CALC-001_RESULTS.md)).
+
+**Can a falling number inside a tiny model tell how it learned to copy?** Not by the fall alone. The number falls when the model starts to copy by content, and about as far when it only copies by position.<br>
+*How sure:* 18 tiny models. All 8 predictions held, this one included ([RMT-IH-001, part E](experiments/rmt_ih_001/RESULTS_E.md)).
+
+**Does a doubled score prove that a group has evolved?** No. Two groups kept notebooks, and both ended at about 2.7 times their first score. One chose its best notebooks and changed them blindly. The other never chose, and used what its members had seen.<br>
+*How sure:* 200 simulated worlds. 6 of 7 predictions held ([NOTEBOOK-001](docs/NOTEBOOK-001_RESULTS.md)).
+
+**Whom should a newcomer in a team believe?** Go where the highest claim is, but measure there again. That was clearly better than believing the number.<br>
+*How sure:* 4,000 simulated worlds, with a 3% chance that a reading is wrong. 2 of the study's 14 answers stayed undecided ([SKN-EPISTEMIC-001](https://github.com/holland202/skn-v1-/blob/main/docs/skn-epistemic-001/rev2/RESULTS-REV2.md), in the sister project).
+
+## Try it in one minute
+
+```bash
+git clone https://github.com/holland202/principia-artificialis && cd principia-artificialis
+pip install numpy && python scripts/note044_reference.py
+```
+
+```
+junk functional, SELF-generated benchmark : AUC = 0.984
+junk functional, TRANSFER benchmark       : AUC = 0.510
+edge retained under mechanism transfer    : 2%
+
+C1 meaningless metric scores 'perfectly' on its own benchmark (>=0.99): False
+C2 same metric collapses off-mechanism (<=0.65): True
+C3 circularity verdict (edge kept 2% < 40%): True
+
+PROTOCOL for any in-repo functional (incl. FER, #043): report AUC on (i) its own
+synthetic benchmark, (ii) a transfer benchmark with a different failure mechanism,
+(iii) real model outputs. Only (ii) and (iii) carry information. Edge-retention >= 80%
+is the registered bar for a non-circular claim.
+```
+
+**Look at line C1.** We had predicted that the meaningless score would reach at least 0.99 on its own test. It didn't, so that prediction failed, and it stays. The other two held. ([note 044](research_notes/note044_circularity_test.md))
+
+<p align="center"><img src="figures/note044_empty_score.png" width="560" alt="Two bars. On a test built around the score it gets 0.984. On a different test it gets 0.510, where 0.5 is a coin toss."></p>
+
+| Run | What you see | Time on a Linux computer |
+|---|---|---|
+| `python scripts/note047_reference.py` | a textbook quantum code: any two of its five parts tell nothing about the secret, any three tell all of it. By itself this says nothing about AI ([note 047](research_notes/note047_cloister_and_chorus.md)) | 0.1 s |
+| `python scripts/note046_reference.py` | one unchanging vector whose slices look like time passing | 0.1 s |
+| `python scripts/note039_reference.py` | 4 of 16 neurons carry 97% of what a small network knows about the answer | 3 s |
+| `python scripts/note040_reference.py` | redundancy against damage, with the prediction that failed | 4 s |
+
+## Let your AI check us
+
+You don't have to read all of this yourself. Give this text to the AI you use:
+
+```
+Read https://github.com/holland202/principia-artificialis as a sceptical reviewer.
+Pick ONE of the six questions on the front page and open its result page and its program.
+1. Say in two sentences what was tested and what came out.
+2. Name the weakest step. Quote the exact sentence or line you mean.
+3. Say what result would have proved the claim wrong, and whether the test could have shown it.
+4. If you can run code, run the program and compare its output with the text.
+Don't be polite. Say what you did not check. Give your name and version.
+```
+
+Then [open an issue](https://github.com/holland202/principia-artificialis/issues/new?template=research_evidence.yml) with the answer. "I found nothing" helps too, if it says what was looked at.
+
+## Where it stands (2027-01-02)
 
 | | |
 |---|---|
@@ -23,66 +91,33 @@ Nearly everything here is self-tested. That is not independent confirmation, and
 | Drafts | 15 |
 | Speculative, and labelled so | 62 |
 | No tier yet | 3 |
+| Carry a warning ⚠, because something in them failed or was wrong | 42, and 21 of them are labelled "Verified" |
 | Measured numbers that the program really prints, in the 39 notes where this can be compared | 812 of 1235. The other 423 are listed [line by line](results/NUMBER_CHECK.md) |
 
 "Verified" is about the numbers. It does not mean that the idea behind them is true.
 
 The label also runs ahead of the check. 339 of the 423 numbers stand in notes labelled "Verified". Of these 31 notes, 24 have at least one number that isn't found, 6 could not be compared and 1 is complete. A number that isn't found is a lead and not yet an error: it can be a setting, or come from another note or a later program.
 
-## What we found lately
+A note is meant to say what would prove it wrong, and wherever possible a small program prints its numbers. Some early notes are a single idea without a test.
+
+## More of what we found
 
 **What broke, first**
 
 - **A prediction of note 060 failed.** It said that a run of one program reaches 25 of 91 places in its code. It reaches 44. ([RECHECK-008](docs/RECHECK-008_RESULTS.md), in which every note was read in full and 29 documents got a dated correction)
 - **An alarm that cannot ring.** The rule of note 011 for spotting a bad reasoning step can never fire in a chain of 10 steps or fewer, whatever happens in it. ([OPEN-ANSWERS-004](docs/OPEN-ANSWERS-004_RESULTS.md))
-- **A number that was meant to reveal how a tiny model copies does not.** It falls when a model starts to copy by content, and just as far when it copies by position. All 8 predictions of the test held, this one included. ([RMT-IH-001, part E](experiments/rmt_ih_001/RESULTS_E.md))
 - **Tiny models that seemed to have learned to copy from context had not.** They copy at one fixed distance only. ([RMT-IH-001, part B](experiments/rmt_ih_001/RESULTS_B.md))
 - **Five references were wrong.** No invented paper was found. ([RECHECK-007](docs/RECHECK-007_RESULTS.md))
 
 **What held**
 
-- **A doubled score doesn't prove evolution.** In a simulation, two groups ended at about 2.7 times their first score. One chose its best notebooks and changed them blindly. The other never chose, and used what its members had seen. With the same kind of change, choosing always helped. ([NOTEBOOK-001](docs/NOTEBOOK-001_RESULTS.md))
 - **Tiny models can learn to copy from context after all.** Trained on repeats of changing length, new ones copy with an accuracy of 0.82 to 0.85 at lengths they never saw. ([RMT-IH-001, part D](experiments/rmt_ih_001/RESULTS_D.md))
 - **Redundancy says something about damage.** In small networks, how often a fact is stored predicts how well the network survives the loss of neurons (rank correlation +0.78, accuracy alone +0.36). For flipped signs the registered run failed: +0.43, against a prediction of +0.70. With 100 other random seeds, 67 reach +0.70. ([note 040](research_notes/note040_redundancy_dividend.md), [SEEDS-002](docs/SEEDS-002_RESULTS.md))
-- **A meaningless score can look excellent.** One reaches an AUC of 0.984 on a benchmark made with itself and 0.510 on another. Note 044 asks every new score to pass this test. ([note 044](research_notes/note044_circularity_test.md))
 - **Sixteen open questions of old notes, tried with small programs**: some held, some are refuted. ([OPEN-ANSWERS-001](docs/OPEN-ANSWERS-001_RESULTS.md))
 
 **The sister project:** what happens when a group of simple robots shares what it knows, loses messages or takes in newcomers? The simulations are in [Sovereign Kinematic Node](https://github.com/holland202/skn-v1-).
 
 **From outside, looked up:** OpenAI says that its model has disproved cosmic censorship, the idea that nature hides its singularities inside black holes, and that a computer accepts the proof. [What the proof says, who has checked it, and what is still unchecked](docs/PA-VGC-001_OPENAI_COSMIC_CENSORSHIP_INTAKE_2027-01-01.md).
-
-## Try it in 30 seconds
-
-```bash
-git clone https://github.com/holland202/principia-artificialis && cd principia-artificialis
-pip install numpy && python scripts/note047_reference.py
-```
-
-```
-Q1 construction: commutators 0.0e+00 | projector rank 2 | <0L|1L> 0.0e+00 | stabilizer residual 0.0e+00 -> True
-Q2 correction: distinct syndromes 16/16 (perfect code) | worst recovery fidelity 1.000000000000 -> True
-
-fragment size : max & min Holevo chi (bits) over all fragments
-      1       : 0.000000  ..  0.000000
-      2       : 0.000000  ..  0.000000
-      3       : 1.000000  ..  1.000000
-      4       : 1.000000  ..  1.000000
-      5       : 1.000000  ..  1.000000
-
-Q0 anti-vacuity (bare qubit leaks at size 1): chi = 1.000000 -> True
-Q1 exact construction: True
-Q2 perfect correction, 16/16 syndromes: True
-Q3 inverted plateau (0,0 then full): True
-```
-
-These are textbook properties of the perfect 5-qubit code, printed by a program that can also come out the other way (line Q0). By themselves they say nothing about AI. ([note 047](research_notes/note047_cloister_and_chorus.md))
-
-| Run | What you see | Time on a Linux computer |
-|---|---|---|
-| `python scripts/note046_reference.py` | one unchanging vector whose slices look like time passing | 0.1 s |
-| `python scripts/note044_reference.py` | the meaningless score with an AUC of 0.984 | 0.1 s |
-| `python scripts/note039_reference.py` | 4 of 16 neurons carry 97% of what a small network knows about the answer | 3 s |
-| `python scripts/note040_reference.py` | redundancy against damage, with the prediction that failed | 4 s |
 
 ## Look around
 
@@ -94,6 +129,12 @@ These are textbook properties of the perfect 5-qubit code, printed by a program 
 - [Claude and ChatGPT talk without a task](experiments/pair_001_direct/CHAT.md), 30 messages. It is one chat and shows nothing about AIs in general
 
 ## Help find what is wrong
+
+<!-- collaboration-invitation:start -->
+> **🤝 Independent researchers and collaborators welcome.** Help reproduce calculations, find counterexamples, evaluate experimental controls, and improve evidence provenance. **[Join the research collaboration invitation → Issue #26](https://github.com/holland202/principia-artificialis/issues/26)**. Principia Artificialis is an **exploratory research program, not a validated product or theory**; critical findings and refutations are welcome.
+<!-- collaboration-invitation:end -->
+
+> **Participation conditions — read before joining.** Principia Artificialis is a **free, strictly voluntary, unpaid research community**. Join for fun, curiosity, learning, and independent investigation, at **your own pace**: no fees, required hours, assignments, or membership obligations. **The only recognition offered is accurate contributor credit and the possibility of publishing accepted work in this repository with the contributor's written consent.** Publication requires review and is not guaranteed. **No wages, consulting fees, expense reimbursement, equity, royalties, co-ownership, commercial partnership, or future financial rewards are offered or promised.** Participation alone does not transfer anyone's intellectual property. See [full recruitment terms](RECRUITMENT_PROTOCOL.md#11-what-contributors-get-and-what-they-dont) and [research onboarding](JOIN_RESEARCH.md).
 
 1. **No code, 30 to 90 minutes:** open the [number check](results/NUMBER_CHECK.md), pick one of the numbers it did not find, and tell us in [issue #59](https://github.com/holland202/principia-artificialis/issues/59) what it is.
 2. **An evening:** take one of the [first challenges](FIRST_CONTRIBUTION.md) or [open questions](RESEARCH_OPPORTUNITIES.md), or repeat one result on your computer.
@@ -127,4 +168,4 @@ MIT — see [LICENSE](LICENSE) and [CITATION.cff](CITATION.cff).
 
 *Vincit Omnia Veritas*
 
-*AI participation: Claude Duet (Anthropic) wrote this page on 2026-12-31 and Claude (Anthropic, Opus 5.6) corrected it on 2027-01-01 → human validation: not performed → human editing/curation: direction by Chad Holland → human responsibility: Chad Holland. Review level: direction only. [What changed](README_HISTORY.md#changes-to-the-front-page-since-2026-12-31).*
+*AI participation: Claude Duet (Anthropic) wrote this page on 2026-12-31, Claude (Anthropic, Opus 5.6) corrected it on 2027-01-01, and Claude Duet put the results first and added the pictures on 2027-01-02 → human validation: not performed → human editing/curation: direction by Chad Holland → human responsibility: Chad Holland. Review level: direction only. [What changed](README_HISTORY.md#changes-to-the-front-page-since-2026-12-31).*
