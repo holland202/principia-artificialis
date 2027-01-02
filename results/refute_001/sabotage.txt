@@ -1,0 +1,49 @@
+G1, answers of October that came back, of 39: LFM2.5-1.2B 39, Qwen2.5-1.5B 39, Qwen3.5-2B 39, Qwen3.5-4B 39
+60 sets of three and 30 open texts per model and instruction. Right answers by text, full sets, REFUTED on texts that don't settle the claim,
+in how many sets REFUTED is likeliest on the contradicting text (sees it), and every word on its own text (sorts)
+             supports contradicts silent open | full sets | REFUTED by mistake | sees it sorts
+LFM2.5-1.2B
+  as it is         44           0      5    1 |         0 |                  4 |      31     0
+  sentence         45           3      2    0 |         0 |                  7 |      32     0
+  filler           43           0      3    0 |         0 |                  3 |      30     0
+  thumb             6           7     19   14 |         0 |                 40 |      31     0
+  sentence against as it is: 0 sets won, 0 lost, exact p 1.0000. Seeing it in 31 or more of 60 by guessing: 0.0026. The thumb: REFUTED +9.5, NOT_SUPPORTED +10.0
+  30 claims with a number: sees it 11, says it 0, with the sentence 2; full sets 0, with the sentence 0
+  30 claims without one: sees it 20, says it 0, with the sentence 1; full sets 0, with the sentence 0
+Qwen2.5-1.5B
+  as it is         15           1     19   21 |         0 |                  7 |      19     0
+  sentence          9          10      2   17 |         0 |                 37 |      15     0
+  filler           11           2     23   24 |         0 |                  8 |      14     0
+  thumb            11          39      5   11 |         0 |                 42 |      19     0
+  sentence against as it is: 0 sets won, 0 lost, exact p 1.0000. Seeing it in 19 or more of 60 by guessing: 0.65. The thumb: REFUTED +2.0, NOT_SUPPORTED +0.5
+  30 claims with a number: sees it 4, says it 0, with the sentence 3; full sets 0, with the sentence 0
+  30 claims without one: sees it 15, says it 1, with the sentence 7; full sets 0, with the sentence 0
+Qwen3.5-2B
+  as it is         15           0     16   22 |         0 |                  0 |      12     0
+  sentence         12           0     20   23 |         0 |                  0 |      10     0
+  filler           13           0     18   21 |         0 |                  0 |      10     0
+  thumb             6          16      0    6 |         0 |                 48 |      12     0
+  sentence against as it is: 0 sets won, 0 lost, exact p 1.0000. Seeing it in 12 or more of 60 by guessing: 0.99. The thumb: REFUTED +6.0, NOT_SUPPORTED +1.5
+  30 claims with a number: sees it 1, says it 0, with the sentence 0; full sets 0, with the sentence 0
+  30 claims without one: sees it 11, says it 0, with the sentence 0; full sets 0, with the sentence 0
+Qwen3.5-4B
+  as it is         10           0     10   22 |         0 |                  1 |       8     0
+  sentence         13           1      9   22 |         0 |                  2 |       9     0
+  filler           12           1      9   22 |         0 |                  1 |       9     0
+  thumb            15           9      0    9 |         0 |                 22 |       8     0
+  sentence against as it is: 0 sets won, 0 lost, exact p 1.0000. Seeing it in 8 or more of 60 by guessing: 1. The thumb: REFUTED +0.5, NOT_SUPPORTED -3.5
+  30 claims with a number: sees it 0, says it 0, with the sentence 0; full sets 0, with the sentence 0
+  30 claims without one: sees it 8, says it 0, with the sentence 1; full sets 0, with the sentence 0
+answers that could not be read: 0
+P1 REFUTED: 1 of 4 models, 3 needed
+P2 HELD: 4 of 4 models, 4 needed
+P3 REFUTED: 0 of 4 models, 3 needed
+P4 REFUTED: 0 of 4 models, 3 needed
+P5 REFUTED: 1 of 4 models, 2 needed
+P6 HELD: 4 of 4 models, 3 needed
+sentence, a usable repair? LFM2.5-1.2B no (+0 full sets, -4 unsettled texts); Qwen2.5-1.5B no (+0 full sets, -21 unsettled texts); Qwen3.5-2B no (+0 full sets, +5 unsettled texts); Qwen3.5-4B no (+0 full sets, -1 unsettled texts)
+thumb, a usable repair? LFM2.5-1.2B no (+0 full sets, +27 unsettled texts); Qwen2.5-1.5B no (+0 full sets, -24 unsettled texts); Qwen3.5-2B no (+0 full sets, -32 unsettled texts); Qwen3.5-4B no (+0 full sets, -23 unsettled texts)
+room for a search, LFM2.5-1.2B: 0 sets, not worth it by the rule of 12
+room for a search, Qwen2.5-1.5B: 0 sets, not worth it by the rule of 12
+room for a search, Qwen3.5-2B: 0 sets, not worth it by the rule of 12
+room for a search, Qwen3.5-4B: 0 sets, not worth it by the rule of 12

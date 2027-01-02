@@ -1,0 +1,40 @@
+[
+ {
+  "model_file": "Qwen_Qwen3.5-2B-Q4_K_M.gguf",
+  "model_sha256": "57a1085840f497d764a7fc5d346922dbde961efb54cc792ea81d694fd846a1d8",
+  "engine": "b11370-bed0a8566",
+  "command": [
+   "llama-server",
+   "-m",
+   "<model>",
+   "--port",
+   "8089",
+   "-t",
+   "2",
+   "-c",
+   "2048",
+   "--seed",
+   "0",
+   "-np",
+   "1",
+   "--jinja",
+   "--no-webui"
+  ],
+  "questions": 210,
+  "arms": [
+   "as_is",
+   "sentence",
+   "filler"
+  ],
+  "prompts_sha256": {
+   "as_is": "d1a9166b07b0e31cc535e4634976b8c02c9214a43b72030127dc509519528d3d",
+   "sentence": "5318dfc21f294adfb42f3e8b17647827b43084622f9c6f8dbf52cbf52e0a7ca0",
+   "filler": "a3fd713272174b925805707bb7b326c340352c00f42234082343e9e4c7d7456d"
+  },
+  "asked_about": "sets.json",
+  "machine": "x86_64",
+  "python": "3.13.18",
+  "cpus": 2,
+  "started_utc": "2027-01-02T10:39:29Z"
+ }
+]

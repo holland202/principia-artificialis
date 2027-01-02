@@ -32,5 +32,41 @@
   "python": "3.13.18",
   "cpus": 2,
   "started_utc": "2027-01-02T02:11:51Z"
+ },
+ {
+  "model_file": "Qwen_Qwen3.5-4B-Q4_K_M.gguf",
+  "model_sha256": "13c16f426047e2de38cd075bdade4a7bcbc8c774384876f677740cda65f8a983",
+  "engine": "b11370-bed0a8566",
+  "command": [
+   "llama-server",
+   "-m",
+   "<model>",
+   "--port",
+   "8089",
+   "-t",
+   "2",
+   "-c",
+   "2048",
+   "--seed",
+   "0",
+   "-np",
+   "1",
+   "--jinja",
+   "--no-webui"
+  ],
+  "questions": 27,
+  "arms": [
+   "as_is",
+   "sentence"
+  ],
+  "prompts_sha256": {
+   "as_is": "0814cc5b9a3e22deebfcb2ebc2d2d62f4e31e2c4d34720c4f53d71965d734cd0",
+   "sentence": "d6a48f42a82930e15e1ae3ab50e09a18393ffa16b34173316dbb034b9853b1c2"
+  },
+  "asked_about": "versions.jsonl",
+  "machine": "x86_64",
+  "python": "3.13.18",
+  "cpus": 2,
+  "started_utc": "2027-01-02T12:14:58Z"
  }
 ]

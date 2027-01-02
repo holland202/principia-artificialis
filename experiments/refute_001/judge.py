@@ -12,7 +12,7 @@ REPO = Path(__file__).resolve().parents[2]; ROOT = REPO / "results" / "refute_00
 MODELS = {"LFM2.5-1.2B": "LFM2.5-1.2B-Instruct-Q4_K_M", "Qwen2.5-1.5B": "qwen2.5-1.5b-instruct-q4_k_m", "Qwen3.5-2B": "Qwen_Qwen3.5-2B-Q4_K_M", "Qwen3.5-4B": "Qwen_Qwen3.5-4B-Q4_K_M"}
 KINDS = ("S", "R", "N"); WORD = {"S": "SUPPORTED", "R": "REFUTED", "N": "NOT_SUPPORTED"}; ARMS = ("as_is", "sentence", "filler"); FLOOR = -25.0
 GRID = [x / 2 for x in range(-10, 31)]                                    # the thumb on the scale: from -5 to 15 in steps of a half
-RECORDED = None                                                            # the outcome of the registered run, pinned afterwards
+RECORDED = {"P1": "HELD", "P2": "HELD", "P3": "REFUTED", "P4": "REFUTED", "P5": "HELD", "P6": "HELD"}      # the run of 2027-01-02, pinned afterwards
 class NoVerdict(Exception): pass
 
 def read(folder, stem, arms, n, m):

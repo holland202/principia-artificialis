@@ -90,6 +90,8 @@ of the gain in complete sets that the best evolved instruction brings. None of t
 - **A shorter check:** [check_nine.py](nine_misses/check_nine.py) is one file, needs no NumPy and computes the chances exactly instead of shuffling. It finds the same 3.43 and 8.41. The chances of nine or more shared misses are 0.00041 and 0.4367, where shuffling gave 0.00043 and 0.4401.
 - **The door is being opened:** [REFUTE-001](../../../docs/REFUTE-001_PREREG.md) asks whether the models see a contradiction at all, and tries the one handwritten sentence.
 
+**2027-01-02, later.** [REFUTE-001](../../../docs/REFUTE-001_RESULTS.md) has run, on texts written by other people. Three of the four models see a contradiction far more often than they say REFUTED. So "they avoid one word" holds up better than I had any right to claim yesterday. The handwritten sentence, though, helped only two of the four. The door above is still open: no instruction has been evolved.
+
 ---
 *Provenance (M13): Claude (Anthropic, Opus 5.6) at Chad Holland's direction → human validation: not performed → human
 responsibility: Chad Holland. Review level: direction only.*
