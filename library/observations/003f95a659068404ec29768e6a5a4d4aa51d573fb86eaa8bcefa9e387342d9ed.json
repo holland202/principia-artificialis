@@ -1,0 +1,1 @@
+{"field":"tags","format":"json","key":"api_field:https://huggingface.co/api/datasets/scikit-learn/iris","sha256":"94c636b7507a654c96ff83b3137ca83d741c9c9a59b3bf76881c459257bd9fa3","status":200,"value":["license:cc0-1.0","size_categories:n<1K","format:csv","modality:tabular","modality:text","library:datasets","library:pandas","library:mlcroissant","library:polars","region:us"]}

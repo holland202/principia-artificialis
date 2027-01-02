@@ -1,0 +1,1 @@
+{"field":"tags","format":"json","key":"api_field:https://huggingface.co/api/datasets/huggingface/documentation-images","sha256":"4066edf7ccdac3ffe48c98f67027ffdd49838dbd440667b19405e0d99bc1c3dc","status":200,"value":["license:cc-by-nc-sa-4.0","size_categories:n<1K","format:imagefolder","modality:image","library:datasets","library:mlcroissant","region:us"]}

@@ -1,0 +1,1 @@
+{"field":"tags","format":"json","key":"api_field:https://huggingface.co/api/models/facebook/sam-vit-base","sha256":"efa8b282cde8e61ab4c9f61f589c43f8b39f2fe1f641de17401ebb7567af8c54","status":200,"value":["transformers","pytorch","tf","safetensors","sam","mask-generation","vision","arxiv:2304.02643","license:apache-2.0","endpoints_compatible","region:us"]}

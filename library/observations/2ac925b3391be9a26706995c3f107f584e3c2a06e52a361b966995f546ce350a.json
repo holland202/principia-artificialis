@@ -1,0 +1,1 @@
+{"field":"tags","format":"json","key":"api_field:https://huggingface.co/api/models/google/electra-small-discriminator","sha256":"f703bf8e9fe423b13e8f695155bb22437ba1ffe56e28aa075d3f9627af745bd6","status":200,"value":["transformers","pytorch","tf","jax","electra","pretraining","en","arxiv:1406.2661","license:apache-2.0","endpoints_compatible","region:us"]}

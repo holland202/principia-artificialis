@@ -1,0 +1,1 @@
+{"field":"tags","format":"json","key":"api_field:https://huggingface.co/api/models/facebook/opt-125m","sha256":"38e0db41d0e88a1d5dcb6b94293101669bbf02dba3f79880c0491e02c45a1094","status":200,"value":["transformers","pytorch","tf","jax","opt","text-generation","en","arxiv:2205.01068","arxiv:2005.14165","license:other","text-generation-inference","region:us"]}

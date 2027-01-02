@@ -1,0 +1,1 @@
+{"field":"tags","format":"json","key":"api_field:https://huggingface.co/api/datasets/allenai/objaverse","sha256":"6e8e5370ddc7ced45f756be97c73fc99f45961385e6ba7711eb7362f4478219b","status":200,"value":["language:en","license:odc-by","size_categories:100K<n<1M","modality:3d","library:datasets","library:mlcroissant","arxiv:2212.08051","region:us","3d"]}

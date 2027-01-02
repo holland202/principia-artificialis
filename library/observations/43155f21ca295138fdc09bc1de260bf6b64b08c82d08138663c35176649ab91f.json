@@ -1,0 +1,1 @@
+{"field":"tags","format":"json","key":"api_field:https://huggingface.co/api/models/facebook/dinov2-base","sha256":"fecbd1a8982bf9420e3b57cbab9ae4a6b986fff9b1d4fa98f92bfe229b70ab3d","status":200,"value":["transformers","pytorch","safetensors","dinov2","image-feature-extraction","dino","vision","arxiv:2304.07193","license:apache-2.0","region:us"]}

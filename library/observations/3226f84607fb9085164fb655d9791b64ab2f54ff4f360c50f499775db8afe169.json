@@ -1,0 +1,1 @@
+{"field":"tags","format":"json","key":"api_field:https://huggingface.co/api/datasets/allenai/dolma","sha256":"1a626f48747c4ee3e1701b8014edb368d356aea7b407bc0591731d4cf8a8c8be","status":200,"value":["task_categories:text-generation","language:en","license:odc-by","size_categories:n>1T","arxiv:2402.00159","arxiv:2301.13688","region:us","language-modeling","casual-lm","llm"]}
