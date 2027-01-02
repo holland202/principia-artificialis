@@ -1,6 +1,6 @@
 """Do four small AI models share nine blind spots, or one habit? Counts it again from the public answers.
 
-    python3 check_nine.py            one file, no NumPy, no account, no model. Downloads five small files (150 KB) if they are not here
+    python3 check_nine.py            one file, no NumPy, no account, no model. Downloads five small files (120 KB) if they are not here
     python3 check_nine.py --plant 4  first adds four made-up shared misses; the calculation has to notice them
 
 misses.py finds the same by shuffling. This one computes the chances exactly.
