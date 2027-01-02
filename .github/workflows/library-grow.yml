@@ -8,17 +8,31 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17 9 * * 1'   # Mondays 09:17 UTC
+# Manual and scheduled runs share one ledger. Let the active writer finish.
+concurrency:
+  group: veritas-library-growth
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
   grow:
     runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      PYTHONUNBUFFERED: '1'
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0   # full history: the guard checks every library-growth branch against main
       - name: refuse to fork (an earlier growth run is not merged into main yet)
-        run: python library/growth_guard.py
+        run: |
+          # A queued dispatch may refer to a commit from before a growth merge.
+          git fetch --prune origin '+refs/heads/*:refs/remotes/origin/*'
+          if [ "$GITHUB_REF" != refs/heads/main ] || [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            echo "::error::Start library-grow from current main. This checkout is stale or from another ref."
+            exit 1
+          fi
+          python library/growth_guard.py
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       - run: pip install numpy
@@ -35,12 +49,14 @@ jobs:
             python "$d/build_candidates.py"
             python library/librarian.py ingest "$d/candidates.json" --by "$(cat "$d/CONTRIBUTOR")"
           done
-      - name: crawl, admit, re-check, fold
-        run: |
-          python library/librarian.py crawl all
-          python library/librarian.py admit
-          python library/librarian.py recheck
-          python library/librarian.py fold
+      - name: Crawl sources
+        run: python library/librarian.py crawl all
+      - name: Admit pending candidates
+        run: python .github/scripts/library-progress.py admit
+      - name: Recheck admitted entries
+        run: python .github/scripts/library-progress.py recheck
+      - name: Rebuild catalog from the ledger
+        run: python library/librarian.py fold
       - name: can every new decision be rebuilt from the stored files alone?
         id: examiner
         run: |
@@ -52,6 +68,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
+          # Check again for growth branches published during this run.
+          git fetch --prune origin '+refs/heads/*:refs/remotes/origin/*'
+          python library/growth_guard.py
+          if ! git diff --quiet HEAD origin/main -- library/ledger.jsonl; then
+            echo "::error::The library ledger changed on main during this run. Review before restarting."
+            exit 1
+          fi
           # The owner may have taken his approval back since the first look (LIBRARY-GAPS-001). Unreadable is not approved.
           for wait in 60 60 0; do
             code=0
@@ -65,7 +88,11 @@ jobs:
           b="library-growth/$(date -u +%Y-%m-%d-%H%M)"
           git checkout -b "$b"
           git add library/ledger.jsonl library/catalog.json library/observations
-          git commit -m "library growth $(date -u +%Y-%m-%d): crawl, admit, re-check; examiner exit ${{ steps.examiner.outputs.code }} (automated; review before merge)" || exit 0
+          if git diff --cached --quiet; then
+            echo "No library changes to publish."
+            exit 0
+          fi
+          git commit -m "library growth $(date -u +%Y-%m-%d): crawl, admit, re-check; examiner exit ${{ steps.examiner.outputs.code }} (automated; review before merge)"
           git push origin "$b"
       - name: red unless the examiner rebuilt every new decision
         run: test "${{ steps.examiner.outputs.code }}" = 0
